@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "standard": "中国大陆《普通话异读词审音表》及统编版初高中语文教材注音",
+  "description": "用于离线管线校准 context_pinyin 与系统 TTS 的 tts_text 同音替字，防止系统 TTS 误读破读音/通假字，同时屏蔽台湾萌典审音差异。",
+  "taiwan_vs_mainland_guards": [
+    {
+      "pattern": "一骑红尘|单骑|车骑|骁骑",
+      "char": "骑",
+      "mainland_pinyin": "qí",
+      "forbidden_pinyins": ["jì"],
+      "note": "大陆统编版教材已按现行普通话审音统读 qí"
+    },
+    {
+      "pattern": "阿房宫|阿房",
+      "char": "阿房",
+      "mainland_pinyin": "ē páng",
+      "forbidden_pinyins": ["ā fáng", "ē fáng"],
+      "tts_replace": "额旁",
+      "note": "统编版高中教材固定注音 ē páng gōng"
+    },
+    {
+      "pattern": "从容",
+      "char": "从",
+      "mainland_pinyin": "cóng",
+      "forbidden_pinyins": ["cōng"],
+      "note": "大陆普通话读 cóng róng"
+    },
+    {
+      "pattern": "单于",
+      "char": "单于",
+      "mainland_pinyin": "chán yú",
+      "forbidden_pinyins": ["dān yú", "shàn yú"],
+      "tts_replace": "蝉于",
+      "note": "匈奴君主称号固定读 chán yú"
+    },
+    {
+      "pattern": "可汗",
+      "char": "可汗",
+      "mainland_pinyin": "kè hán",
+      "forbidden_pinyins": ["kě hàn"],
+      "tts_replace": "克寒",
+      "note": "《木兰诗》统编版注音 kè hán"
+    },
+    {
+      "pattern": "远上寒山石径斜",
+      "char": "斜",
+      "mainland_pinyin": "xié",
+      "forbidden_pinyins": ["xiá"],
+      "note": "大陆统编版现行教材读 xié"
+    },
+    {
+      "pattern": "乡音无改鬓毛衰",
+      "char": "衰",
+      "mainland_pinyin": "shuāi",
+      "forbidden_pinyins": ["cuī"],
+      "note": "大陆统编版现行教材读 shuāi"
+    }
+  ],
+  "tongjia_and_podu_rules": [
+    { "char": "说", "pinyin": "yuè", "tts_sub": "悦", "trigger_tags": ["tongjia:说→悦"], "examples": ["不亦说乎", "秦伯说", "公输盘不说"] },
+    { "char": "女", "pinyin": "rǔ", "tts_sub": "汝", "trigger_tags": ["tongjia:女→汝"], "examples": ["诲女知之乎", "三岁贯女"] },
+    { "char": "知", "pinyin": "zhì", "tts_sub": "智", "trigger_tags": ["tongjia:知→智"], "examples": ["孰为汝多知乎", "则知明而行无过矣", "不知为不知，是知也"] },
+    { "char": "被", "pinyin": "pī", "tts_sub": "披", "trigger_tags": ["tongjia:被→披"], "examples": ["同舍生皆被绮绣", "将军身被坚执锐", "屈原至于江滨，被发行吟泽畔"] },
+    { "char": "要", "pinyin": "yāo", "tts_sub": "邀", "trigger_tags": ["tongjia:要→邀"], "examples": ["便要还家", "张良出，要项伯"] },
+    { "char": "见", "pinyin": "xiàn", "tts_sub": "现", "trigger_tags": ["tongjia:见→现"], "examples": ["何时眼前突兀见此屋", "风吹草低见牛羊", "图穷而匕首见", "才美不外见"] },
+    { "char": "反", "pinyin": "fǎn", "tts_sub": "返", "trigger_tags": ["tongjia:反→返"], "examples": ["寒暑易节，始一反焉", "窥谷忘反"] },
+    { "char": "亡", "pinyin": "wú", "tts_sub": "无", "trigger_tags": ["tongjia:亡→无"], "examples": ["河曲智叟亡以应", "日知其所亡", "身亡所寄"] },
+    { "char": "内", "pinyin": "nà", "tts_sub": "纳", "trigger_tags": ["tongjia:内→纳"], "examples": ["距关，毋内诸侯", "交戟之卫士欲止不内"] },
+    { "char": "距", "pinyin": "jù", "tts_sub": "拒", "trigger_tags": ["tongjia:距→拒"], "examples": ["距关，毋内诸侯"] },
+    { "char": "倍", "pinyin": "bèi", "tts_sub": "背", "trigger_tags": ["tongjia:倍→背"], "examples": ["愿伯具言臣之不敢倍德也"] },
+    { "char": "卒", "pinyin": "cù", "tts_sub": "猝", "trigger_tags": ["tongjia:卒→猝"], "examples": ["卒然临之而不惊", "五万兵难卒合"] },
+    { "char": "罢", "pinyin": "pí", "tts_sub": "疲", "trigger_tags": ["tongjia:罢→疲"], "examples": ["率疲弊之卒", "罢夫羸老易子而咬其骨"] },
+    { "char": "曾", "pinyin": "zēng", "tts_sub": "增", "trigger_tags": ["tongjia:曾→增"], "examples": ["曾益其所不能"] },
+    { "char": "衡", "pinyin": "héng", "tts_sub": "横", "trigger_tags": ["tongjia:衡→横"], "examples": ["困于心，衡于虑", "外连衡而斗诸侯"] },
+    { "char": "属", "pinyin": "zhǔ", "tts_sub": "嘱", "trigger_tags": ["tongjia:属→嘱", "podu:属"], "examples": ["属予作文以记之", "举酒属客", "属引凄异"] },
+    { "char": "识", "pinyin": "zhì", "tts_sub": "志", "trigger_tags": ["tongjia:识→志", "podu:识"], "examples": ["默而识之", "小子识之", "汝识之乎"] },
+    { "char": "王", "pinyin": "wàng", "tts_sub": "旺", "trigger_tags": ["podu:王"], "examples": ["大楚兴，陈胜王", "沛公欲王关中", "然而不王者，未之有也"] },
+    { "char": "语", "pinyin": "yù", "tts_sub": "玉", "trigger_tags": ["podu:语"], "examples": ["不足为外人道也", "此中人语云", "语之曰", "公语之故"] },
+    { "char": "食", "pinyin": "sì", "tts_sub": "饲", "trigger_tags": ["podu:食"], "examples": ["食之不能尽其材", "食马者不知其能千里而食也", "谨食之"] },
+    { "char": "遗", "pinyin": "wèi", "tts_sub": "卫", "trigger_tags": ["podu:遗"], "examples": ["是以先帝简拔以遗陛下", "小学而大遗", "留待作遗施"] },
+    { "char": "雨", "pinyin": "yù", "tts_sub": "玉", "trigger_tags": ["podu:雨"], "examples": ["天雨雪", "天雨墙坏"] },
+    { "char": "衣", "pinyin": "yì", "tts_sub": "意", "trigger_tags": ["podu:衣"], "examples": ["衣冠而见之", "解衣衣我", "许子必织布而后衣乎"] },
+    { "char": "妻", "pinyin": "qì", "tts_sub": "气", "trigger_tags": ["podu:妻"], "examples": ["以其子妻之", "以其兄之子妻之"] },
+    { "char": "好", "pinyin": "hào", "tts_sub": "号", "trigger_tags": ["podu:好"], "examples": ["好读书，不求甚解", "好古文", "叶公好龙"] },
+    { "char": "恶", "pinyin": "wū", "tts_sub": "乌", "trigger_tags": ["podu:恶"], "examples": ["以小易大，彼恶知之", "恶乎成名"] },
+    { "char": "恶", "pinyin": "wù", "tts_sub": "务", "trigger_tags": ["podu:恶"], "examples": ["羞恶之心", "所恶有甚于死者"] },
+    { "char": "数", "pinyin": "shuò", "tts_sub": "硕", "trigger_tags": ["podu:数"], "examples": ["扶苏以数谏故", "范增数目项王", "会数而礼勤"] },
+    { "char": "数", "pinyin": "cù", "tts_sub": "促", "trigger_tags": ["podu:数"], "examples": ["数罟不入洿池"] },
+    { "char": "度", "pinyin": "duó", "tts_sub": "夺", "trigger_tags": ["podu:度"], "examples": ["度德量力", "度义而后动", "审时度势", "孤不度德量力"] },
+    { "char": "间", "pinyin": "jiàn", "tts_sub": "见", "trigger_tags": ["podu:间"], "examples": ["肉食者谋之，又何间焉", "又间令吴广之次所旁丛祠中", "中间力拉崩倒之声", "遂与外人间隔", "时时而间进"] },
+    { "char": "鲜", "pinyin": "xiǎn", "tts_sub": "显", "trigger_tags": ["podu:鲜"], "examples": ["陶后鲜有闻", "芳草鲜美", "鲜克有终"] },
+    { "char": "胜", "pinyin": "shēng", "tts_sub": "生", "trigger_tags": ["podu:胜"], "examples": ["驴不胜怒", "刑人如恐不胜", "不可胜数", "沛公不胜桮杓"] },
+    { "char": "相", "pinyin": "xiàng", "tts_sub": "像", "trigger_tags": ["podu:相"], "examples": ["管仲相桓公", "无物以相之", "王侯将相宁有种乎"] },
+    { "char": "与", "pinyin": "yù", "tts_sub": "玉", "trigger_tags": ["podu:与"], "examples": ["骞叔之子与师", "未复有能与其奇者"] },
+    { "char": "与", "pinyin": "yú", "tts_sub": "于", "trigger_tags": ["tongjia:与→欤"], "examples": ["可得闻与", "求，无乃尔是过与"] },
+    { "char": "为", "pinyin": "wèi", "tts_sub": "卫", "trigger_tags": ["podu:为"], "examples": ["不足为外人道也", "为宫室之美", "为天下唱", "谁为大王为此计者"] },
+    { "char": "强", "pinyin": "qiǎng", "tts_sub": "抢", "trigger_tags": ["podu:强"], "examples": ["乃强起扶杖", "强自取柱"] },
+    { "char": "朝", "pinyin": "cháo", "tts_sub": "潮", "trigger_tags": ["podu:朝"], "examples": ["于是入朝见威王", "燕、赵、韩、魏闻之，皆朝于齐"] },
+    { "char": "朝", "pinyin": "zhāo", "tts_sub": "招", "trigger_tags": ["podu:朝"], "examples": ["朝服衣冠", "朝发白帝", "朝济而夕设版焉", "朝晖夕阴"] },
+    { "char": "长", "pinyin": "zhǎng", "tts_sub": "掌", "trigger_tags": ["podu:长"], "examples": ["孰与君少长", "长幼有序", "草长莺飞"] },
+    { "char": "分", "pinyin": "fèn", "tts_sub": "奋", "trigger_tags": ["podu:分"], "examples": ["安分守己", "自知非分"] },
+    { "char": "乐", "pinyin": "yuè", "tts_sub": "悦", "trigger_tags": ["podu:乐"], "examples": ["丝竹之乱耳", "礼乐征伐", "奏乐"] },
+    { "char": "乐", "pinyin": "yào", "tts_sub": "要", "trigger_tags": ["podu:乐"], "examples": ["知者乐水，仁者乐山"] }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "batch_id": "batch_010",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 12,
+    "total_sentences": 123,
+    "issues_found_and_fixed": 13,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ran_7136_01",
+      "rule": "pos_mismatch",
+      "message": "然 (s_ran_7136_01, '这样、如此') 原词性 '连词/代词/助词' 修正为 '代词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ran_7136_02",
+      "rule": "pos_mismatch",
+      "message": "然 (s_ran_7136_02, '然而、但是') 原词性 '连词/代词/助词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ran_7136_03",
+      "rule": "pos_mismatch",
+      "message": "然 (s_ran_7136_03, '……的样子、地') 原词性 '连词/代词/助词' 修正为 '助词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ran_7136_04",
+      "rule": "pos_mismatch",
+      "message": "然 (s_ran_7136_04, '既然这样，那么') 原词性 '连词/代词/助词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yin_56e0_01",
+      "rule": "pos_mismatch",
+      "message": "因 (s_yin_56e0_01, '趁机、乘机') 原词性 '介词/连词' 修正为 '介词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yin_56e0_03_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yin_56e0_03_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yu_4e0e_02",
+      "rule": "pos_mismatch",
+      "message": "与 (s_yu_4e0e_02, '跟、同、和') 原词性 '连词/介词/动词/语气词（通“欤”）' 修正为 '介词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yu_4e0e_03",
+      "rule": "pos_mismatch",
+      "message": "与 (s_yu_4e0e_03, '给、给予') 原词性 '介词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yu_4e0e_04",
+      "rule": "pos_mismatch",
+      "message": "与 (s_yu_4e0e_04, '参与、结交、亲附') 原词性 '连词/介词/动词/语气词（通“欤”）' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yu_4e0e_05_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yu_4e0e_05_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yu_4e0e_05_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yu_4e0e_05_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yu_4e0e_05_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yu_4e0e_05_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yu_4e0e_05_004",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yu_4e0e_05_004 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    }
+  ]
+}

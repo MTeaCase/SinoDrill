@@ -1,0 +1,236 @@
+{
+  "batch_id": "batch_001",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 15,
+    "total_sentences": 186,
+    "issues_found_and_fixed": 28,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_du_5ea6_04_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_du_5ea6_04_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_jue_7edd_02",
+      "rule": "pos_mismatch",
+      "message": "绝 (s_jue_7edd_02, '极') 原词性标注为 '动词'，已修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_lian_601c_03",
+      "rule": "pos_mismatch",
+      "message": "怜 (s_lian_601c_03, '可爱、可惜') 原词性标注为 '动词'，已修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_bing_75c5_01",
+      "rule": "pos_mismatch",
+      "message": "病 (s_bing_75c5_01, '重病') 原词性标注为 '动词'，已修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_bing_75c5_02",
+      "rule": "pos_mismatch",
+      "message": "病 (s_bing_75c5_02, '困苦') 原词性标注为 '动词'，已修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_cheng_8bda_01",
+      "rule": "pos_mismatch",
+      "message": "诚 (s_cheng_8bda_01, '诚心') 原词性标注为 '动词'，已修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_cheng_8bda_02",
+      "rule": "pos_mismatch",
+      "message": "诚 (s_cheng_8bda_02, '确实') 原词性标注为 '动词'，已修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_cheng_8bda_04",
+      "rule": "pos_mismatch",
+      "message": "诚 (s_cheng_8bda_04, '使……真诚') 原词性标注为 '形容词'，已修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_cheng_4e58_04",
+      "rule": "pos_mismatch",
+      "message": "乘 (s_cheng_4e58_04, '辆') 原词性标注为 '动词'，已修正为 '量词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cheng_4e58_04_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_cheng_4e58_04_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cheng_4e58_04_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_cheng_4e58_04_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cheng_4e58_04_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_cheng_4e58_04_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cheng_4e58_01_003",
+      "rule": "sense_mismatch",
+      "message": "“张良曰：\"沛公之参乘樊哙者也。”中“参乘”读 cān shèng（陪乘之人），与义项 s_cheng_4e58_01（chéng，乘坐）不符，已移除。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cheng_4e58_04_004",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_cheng_4e58_04_004 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_chu_9664_01",
+      "rule": "pos_mismatch",
+      "message": "除 (s_chu_9664_01, '台阶') 原词性标注为 '动词'，已修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ci_8f9e_01",
+      "rule": "pos_mismatch",
+      "message": "辞 (s_ci_8f9e_01, '言辞') 原词性标注为 '动词'，已修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cong_4ece_04_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_cong_4ece_04_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cong_4ece_04_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_cong_4ece_04_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_cong_4ece_04_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_cong_4ece_04_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_da_8fbe_04",
+      "rule": "pos_mismatch",
+      "message": "达 (s_da_8fbe_04, '显达') 原词性标注为 '动词'，已修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_dai_6b86_03",
+      "rule": "pos_mismatch",
+      "message": "殆 (s_dai_6b86_03, '懈怠') 原词性标注为 '动词'，已修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_dang_5f53_04",
+      "rule": "pos_mismatch",
+      "message": "当 (s_dang_5f53_04, '适合') 原词性标注为 '动词'，已修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_dao_9053_04",
+      "rule": "pos_mismatch",
+      "message": "道 (s_dao_9053_04, '方法') 原词性标注为 '动词'，已修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_dao_9053_05",
+      "rule": "pos_mismatch",
+      "message": "道 (s_dao_9053_05, '主张') 原词性标注为 '动词'，已修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_dao_9053_02_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_dao_9053_02_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_dao_9053_04_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_dao_9053_04_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_fa_53d1_04_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_fa_53d1_04_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_fa_53d1_05_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "补全 sent_fa_53d1_05_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    }
+  ]
+}

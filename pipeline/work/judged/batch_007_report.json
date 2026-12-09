@@ -1,0 +1,228 @@
+{
+  "batch_id": "batch_007",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 15,
+    "total_sentences": 130,
+    "issues_found_and_fixed": 27,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xu_5f90_01",
+      "rule": "pos_mismatch",
+      "message": "徐 (s_xu_5f90_01, '缓慢、慢慢地') 原词性 '形容词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xu_5f90_02",
+      "rule": "pos_mismatch",
+      "message": "徐 (s_xu_5f90_02, '安闲、舒缓') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yang_9633_01",
+      "rule": "pos_mismatch",
+      "message": "阳 (s_yang_9633_01, '山南水北') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yang_9633_02",
+      "rule": "pos_mismatch",
+      "message": "阳 (s_yang_9633_02, '太阳、阳光') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yang_9633_03",
+      "rule": "pos_mismatch",
+      "message": "阳 (s_yang_9633_03, '温暖、和暖') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yang_9633_04",
+      "rule": "pos_mismatch",
+      "message": "阳 (s_yang_9633_04, '表面上、假装') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yao_8981_01",
+      "rule": "pos_mismatch",
+      "message": "要 (s_yao_8981_01, '腰') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yao_8981_04",
+      "rule": "pos_mismatch",
+      "message": "要 (s_yao_8981_04, '重要、要领') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yao_8981_01_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yao_8981_01_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yao_8981_03_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yao_8981_03_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yao_8981_03_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yao_8981_03_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yi_5b9c_01",
+      "rule": "pos_mismatch",
+      "message": "宜 (s_yi_5b9c_01, '适宜、合适') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yi_5b9c_03",
+      "rule": "pos_mismatch",
+      "message": "宜 (s_yi_5b9c_03, '当然、怪不得') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yi_6613_04",
+      "rule": "pos_mismatch",
+      "message": "易 (s_yi_6613_04, '轻视') 原词性 '形容词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yin_9634_01",
+      "rule": "pos_mismatch",
+      "message": "阴 (s_yin_9634_01, '山北水南') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yin_9634_02",
+      "rule": "pos_mismatch",
+      "message": "阴 (s_yin_9634_02, '阴影、树荫') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yin_9634_03",
+      "rule": "pos_mismatch",
+      "message": "阴 (s_yin_9634_03, '阴暗、阴冷') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yin_9634_05",
+      "rule": "pos_mismatch",
+      "message": "阴 (s_yin_9634_05, '日影、光阴') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_you_53f3_02",
+      "rule": "pos_mismatch",
+      "message": "右 (s_you_53f3_02, '右边') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_you_53f3_03",
+      "rule": "pos_mismatch",
+      "message": "右 (s_you_53f3_03, '尊贵、上位') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_you_53f3_04",
+      "rule": "pos_mismatch",
+      "message": "右 (s_you_53f3_04, '侍从') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zai_518d_01",
+      "rule": "pos_mismatch",
+      "message": "再 (s_zai_518d_01, '第二次/两次') 原词性 '动词' 修正为 '数词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zai_518d_03",
+      "rule": "pos_mismatch",
+      "message": "再 (s_zai_518d_03, '再次/重新') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zhi_77e5_03",
+      "rule": "pos_mismatch",
+      "message": "知 (s_zhi_77e5_03, \"通'智'\") 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zhi_81f4_05",
+      "rule": "pos_mismatch",
+      "message": "致 (s_zhi_81f4_05, '尽/极') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_zhi_81f4_03_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_zhi_81f4_03_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zhi_8d28_04",
+      "rule": "pos_mismatch",
+      "message": "质 (s_zhi_8d28_04, \"通'贽'（见面礼）\") 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    }
+  ]
+}

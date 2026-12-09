@@ -1,0 +1,204 @@
+{
+  "batch_id": "batch_002",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 15,
+    "total_sentences": 201,
+    "issues_found_and_fixed": 24,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gu_6545_03",
+      "rule": "pos_mismatch",
+      "message": "故 (s_gu_6545_03, '原来的') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gu_6545_04",
+      "rule": "pos_mismatch",
+      "message": "故 (s_gu_6545_04, '故意') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gu_6545_05",
+      "rule": "pos_mismatch",
+      "message": "故 (s_gu_6545_05, '老朋友') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gu_56fa_04",
+      "rule": "pos_mismatch",
+      "message": "固 (s_gu_56fa_04, '坚决') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_guo_8fc7_03",
+      "rule": "pos_mismatch",
+      "message": "过 (s_guo_8fc7_03, '过错') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_an_5b89_01",
+      "rule": "pos_mismatch",
+      "message": "安 (s_an_5b89_01, '安稳') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_an_5b89_02",
+      "rule": "pos_mismatch",
+      "message": "安 (s_an_5b89_02, '安适') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_bei_500d_02",
+      "rule": "pos_mismatch",
+      "message": "倍 (s_bei_500d_02, '倍数') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ben_672c_01",
+      "rule": "pos_mismatch",
+      "message": "本 (s_ben_672c_01, '树根') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ben_672c_02",
+      "rule": "pos_mismatch",
+      "message": "本 (s_ben_672c_02, '根本、基础') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_bi_9119_03",
+      "rule": "pos_mismatch",
+      "message": "鄙 (s_bi_9119_03, '轻视') 原词性 '形容词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_bi_9119_04",
+      "rule": "pos_mismatch",
+      "message": "鄙 (s_bi_9119_04, '把……当作边邑') 原词性 '名词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_bing_5175_03",
+      "rule": "pos_mismatch",
+      "message": "兵 (s_bing_5175_03, '战争、军事') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_bing_5175_03_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_bing_5175_03_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_chao_671d_03_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_chao_671d_03_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_fei_975e_01",
+      "rule": "pos_mismatch",
+      "message": "非 (s_fei_975e_01, '不对的、错误的') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gai_76d6_01",
+      "rule": "pos_mismatch",
+      "message": "盖 (s_gai_76d6_01, '车盖') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gai_76d6_04",
+      "rule": "pos_mismatch",
+      "message": "盖 (s_gai_76d6_04, '发语词') 原词性 '动词' 修正为 '助词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gai_76d6_05",
+      "rule": "pos_mismatch",
+      "message": "盖 (s_gai_76d6_05, \"通'盍'，何不\") 原词性 '动词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gai_76d6_07",
+      "rule": "pos_mismatch",
+      "message": "盖 (s_gai_76d6_07, '原来是、因为（大概）') 原词性 '介词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_gai_76d6_09",
+      "rule": "pos_mismatch",
+      "message": "盖 (s_gai_76d6_09, '大概是因为') 原词性 '介词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_guo_56fd_01",
+      "rule": "pos_mismatch",
+      "message": "国 (s_guo_56fd_01, '诸侯国') 原词性 '副词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_guo_56fd_03",
+      "rule": "pos_mismatch",
+      "message": "国 (s_guo_56fd_03, '国都、京城') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_guo_56fd_04_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_guo_56fd_04_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    }
+  ]
+}

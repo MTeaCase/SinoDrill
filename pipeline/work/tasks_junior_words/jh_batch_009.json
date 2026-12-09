@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "task_type": "junior_core_words_batch",
+  "batch_id": "jh_batch_009",
+  "prompt_ref": "pipeline/prompts/04_enrich_junior.md",
+  "target_output_path": "pipeline/work/enriched_junior_words/jh_batch_009.json",
+  "entry_count": 7,
+  "chars": [
+    "志",
+    "终",
+    "众",
+    "重",
+    "自",
+    "足",
+    "作"
+  ],
+  "items": [
+    {
+      "entry_id": "e_zhi_5fd7",
+      "char": "志",
+      "category": "shici",
+      "trad_form": "志",
+      "multi_trad_candidates": [
+        "志"
+      ],
+      "radical": "言",
+      "shuowen_wordhead": "誌",
+      "shuowen_raw": "記誌也。从言志聲。",
+      "seal_glyph_key": "U+5FD7",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3D7AB",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "《子罕》子曰：三军可夺帅也，匹夫不可夺志也。",
+          "work": "《论语》十二章",
+          "author": "孔子及其弟子",
+          "dynasty": "春秋",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "《子罕》子夏曰：博学而笃志，切问而近思，仁在其中矣。",
+          "work": "《论语》十二章",
+          "author": "孔子及其弟子",
+          "dynasty": "春秋",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "非淡泊无以明志，非宁静无以致远。",
+          "work": "诫子书",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "夫学须静也，才须学也，非学无以广才，非志无以成学。",
+          "work": "诫子书",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zhong_7ec8",
+      "char": "终",
+      "category": "shici",
+      "trad_form": "終",
+      "multi_trad_candidates": [
+        "終"
+      ],
+      "radical": "糸",
+      "shuowen_wordhead": "終",
+      "shuowen_raw": "絿絲也。从糸冬聲。",
+      "seal_glyph_key": "U+7D42",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3F65F",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "若屈伸呼吸，终日在天中行止，奈何忧崩坠乎？",
+          "work": "杞人忧天",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "若躇步跐蹈，终日在地上行止，奈何忧其坏？",
+          "work": "杞人忧天",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "未果，寻病终。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "安陵君曰：大王加惠，以大易小，甚善；虽然，受地于先王，愿终守之，弗敢易！",
+          "work": "唐雎不辱使命",
+          "author": "刘向编",
+          "dynasty": "西汉",
+          "textbook_volume": "g9b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zhong_4f17",
+      "char": "众",
+      "category": "shici",
+      "trad_form": "衆",
+      "multi_trad_candidates": [
+        "衆"
+      ],
+      "radical": "㐺",
+      "shuowen_wordhead": "眾",
+      "shuowen_raw": "多也。从乑、目，衆意。",
+      "seal_glyph_key": "U+8846",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3E79F",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "牡丹之爱，宜乎众矣！",
+          "work": "爱莲说",
+          "author": "周敦颐",
+          "dynasty": "北宋",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "宴酣之乐，非丝非竹，射者中，弈者胜，觥筹交错，起坐而喧哗者，众宾欢也。",
+          "work": "醉翁亭记",
+          "author": "欧阳修",
+          "dynasty": "北宋",
+          "textbook_volume": "g9a",
+          "is_textbook": true
+        },
+        {
+          "text": "将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰能，是以众议举宠为督。",
+          "work": "出师表",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "textbook_volume": "g9b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zhong_91cd",
+      "char": "重",
+      "category": "shici",
+      "trad_form": "重",
+      "multi_trad_candidates": [
+        "重"
+      ],
+      "radical": "重",
+      "shuowen_wordhead": "重",
+      "shuowen_raw": "厚也。从壬東聲。凡重之屬皆从重。",
+      "seal_glyph_key": null,
+      "has_seal_svg": false,
+      "unicode_seal": null,
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。",
+          "work": "三峡",
+          "author": "郦道元",
+          "dynasty": "北魏",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "越明年，政通人和，百废具兴，乃重修岳阳楼，增其旧制，刻唐贤今人诗赋于其上。",
+          "work": "岳阳楼记",
+          "author": "范仲淹",
+          "dynasty": "北宋",
+          "textbook_volume": "g9a",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zi_81ea",
+      "char": "自",
+      "category": "shici",
+      "trad_form": "自",
+      "multi_trad_candidates": [
+        "自"
+      ],
+      "radical": "自",
+      "shuowen_wordhead": "自",
+      "shuowen_raw": "鼻也。象鼻形。凡自之屬皆从自。",
+      "seal_glyph_key": "U+81EA",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3DA0C",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "有朋自远方来，不亦乐乎？",
+          "work": "《论语》十二章",
+          "author": "孔子及其弟子",
+          "dynasty": "春秋",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "屠自后断其股，亦毙之。",
+          "work": "狼",
+          "author": "蒲松龄",
+          "dynasty": "清",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "孤常读书，自以为大有所益。",
+          "work": "孙权劝学",
+          "author": "司马光",
+          "dynasty": "北宋",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "陈康肃公善射，当世无双，公亦以此自矜。",
+          "work": "卖油翁",
+          "author": "欧阳修",
+          "dynasty": "北宋",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zu_8db3",
+      "char": "足",
+      "category": "shici",
+      "trad_form": "足",
+      "multi_trad_candidates": [
+        "足"
+      ],
+      "radical": "足",
+      "shuowen_wordhead": "足",
+      "shuowen_raw": "人之足也。在下。从止、口。凡足之屬皆从足。",
+      "seal_glyph_key": "U+8DB3",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3D5E5",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "可汗问所欲，木兰不用尚书郎，愿驰千里足，送儿还故乡。",
+          "work": "木兰诗",
+          "author": "佚名",
+          "dynasty": "南北朝",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "此中人语云：不足为外人道也。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "东坡现右足，鲁直现左足，各微侧，其两膝相比者，各隐卷底衣褶中。",
+          "work": "核舟记",
+          "author": "魏学洢",
+          "dynasty": "明",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "其船背稍夷，则题名其上，文曰天启壬戌秋日，虞山王毅叔远甫刻，细若蚊足，钩画了了，其色墨。",
+          "work": "核舟记",
+          "author": "魏学洢",
+          "dynasty": "明",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zuo_4f5c",
+      "char": "作",
+      "category": "shici",
+      "trad_form": "作",
+      "multi_trad_candidates": [
+        "作"
+      ],
+      "radical": "人",
+      "shuowen_wordhead": "作",
+      "shuowen_raw": "起也。从人从乍。",
+      "seal_glyph_key": "U+4F5C",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3E6F6",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "泉水激石，泠泠作响；好鸟相鸣，嘤嘤成韵。",
+          "work": "与朱元思书",
+          "author": "吴均",
+          "dynasty": "南朝梁",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "人恒过，然后能改；困于心，衡于虑，而后作；征于色，发于声，而后喻。",
+          "work": "生于忧患，死于安乐",
+          "author": "孟子及其弟子",
+          "dynasty": "战国",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "其中往来种作，男女衣着，悉如外人。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "便要还家，设酒杀鸡作食。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    }
+  ]
+}

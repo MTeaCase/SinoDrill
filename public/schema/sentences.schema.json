@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/sentences.schema.json",
+  "title": "SinoDrill Example Sentences Shard",
+  "description": "Schema for sentences_*.json shards linking classical context sentences to specific sense_ids, with span offsets, Mainland TongBian reading annotations, and TTS pronunciation overrides.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sentences"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "shard_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "sentences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Sentence"
+      }
+    }
+  },
+  "$defs": {
+    "StageTag": {
+      "type": "string",
+      "enum": [
+        "junior",
+        "senior",
+        "junior_core",
+        "senior_core",
+        "zhongkao_core",
+        "gaokao_120",
+        "xuci_18",
+        "g7a",
+        "g7b",
+        "g8a",
+        "g8b",
+        "g9a",
+        "g9b",
+        "hs_req1",
+        "hs_req2",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3"
+      ]
+    },
+    "ContextPinyinItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "char",
+        "pinyin"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0-based Unicode code-point index inside sentence.text."
+        },
+        "char": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "description": "The single character at sentence.text[index] for runtime sanity checks."
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tone-marked Mainland Putonghua reading in this classical context (e.g. shuō -> yuè for 说=悦)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional brief note (e.g. 通假字读音, 破读, 统编版教材审定读音)."
+        }
+      }
+    },
+    "SentenceSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work",
+        "is_textbook"
+      ],
+      "properties": {
+        "work": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Classical title without outer guillemets (e.g. 劝学, 曹刿论战, 论语·学而)."
+        },
+        "author": {
+          "type": ["string", "null"]
+        },
+        "dynasty": {
+          "type": ["string", "null"]
+        },
+        "textbook_volume": {
+          "type": ["string", "null"],
+          "enum": [
+            "g7a",
+            "g7b",
+            "g8a",
+            "g8b",
+            "g9a",
+            "g9b",
+            "hs_req1",
+            "hs_req2",
+            "hs_opt1",
+            "hs_opt2",
+            "hs_opt3",
+            null
+          ]
+        },
+        "is_textbook": {
+          "type": "boolean",
+          "description": "True if the sentence comes from a Mainland TongBian required/elective textbook selection."
+        }
+      }
+    },
+    "Sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sentence_id",
+        "entry_id",
+        "sense_id",
+        "text",
+        "target_span",
+        "translation",
+        "source",
+        "stage_tags",
+        "grammar_tags",
+        "context_pinyin",
+        "tts_text",
+        "audio_key",
+        "verified"
+      ],
+      "properties": {
+        "sentence_id": {
+          "type": "string",
+          "pattern": "^sent_[a-z0-9_]+$"
+        },
+        "entry_id": {
+          "type": "string",
+          "pattern": "^e_[a-z0-9]+_[0-9a-f]{4,6}(?:_[0-9a-f]{4,6})*$"
+        },
+        "sense_id": {
+          "type": "string",
+          "pattern": "^s_[a-z0-9_]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Displayed classical sentence in simplified Chinese."
+        },
+        "target_span": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "integer", "minimum": 1 }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": false,
+          "description": "Half-open [start, end) Unicode code-point indices highlighting the target headword inside text."
+        },
+        "translation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Modern Chinese translation."
+        },
+        "source": {
+          "$ref": "#/$defs/SentenceSource"
+        },
+        "stage_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/StageTag" }
+        },
+        "grammar_tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "context_pinyin": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ContextPinyinItem" },
+          "description": "Selective ruby annotations for target polyphones, tongjiazi, archaic readings, and rare characters."
+        },
+        "tts_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Spoken-only string passed to system TTS with homophone substitutions for TongBian archaic/tongjia readings (never displayed visually)."
+        },
+        "audio_key": {
+          "type": "string",
+          "pattern": "^[a-z0-9_/-]+$",
+          "description": "Stable audio asset lookup key for optional offline audio packs (typically equals sentence_id)."
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5089 @@
+{
+  "schema_version": 1,
+  "drills": [
+    {
+      "drill_id": "d_gujin_yiyi_001",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_zou",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "弃甲曳兵而走",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "寡人之于国也",
+      "question": "句中加点词“走”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "跑",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "行走",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "官府、朝廷",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "结交、相识",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“走”在古文中意为“跑”，而现代汉语多指“行走”，切忌望文生义。",
+      "tts_text": "弃甲曳兵而走",
+      "audio_key": "d_gujin_yiyi_001",
+      "entry_id": "e_zou_8d70",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_002",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_qu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "西蜀之去南海",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "为学",
+      "question": "句中加点词“去”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "前往",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "离开",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“去”在古文中意为“离开”，而现代汉语多指“前往”，切忌望文生义。",
+      "tts_text": "西蜀之去南海",
+      "audio_key": "d_gujin_yiyi_002",
+      "entry_id": "e_qu_53bb",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_003",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_qizi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "率妻子邑人来此绝境",
+      "highlight_span": [
+        1,
+        3
+      ],
+      "source_work": "桃花源记",
+      "question": "句中加点词“妻子”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "配偶",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "妻子和儿女",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“妻子”在古文中意为“妻子和儿女”，而现代汉语多指“配偶”，切忌望文生义。",
+      "tts_text": "率妻子邑人来此绝境",
+      "audio_key": "d_gujin_yiyi_003",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_004",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_juejing",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "率妻子邑人来此绝境",
+      "highlight_span": [
+        7,
+        9
+      ],
+      "source_work": "桃花源记",
+      "question": "句中加点词“绝境”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "与世隔绝之地",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "走投无路的境地",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“绝境”在古文中意为“与世隔绝之地”，而现代汉语多指“走投无路的境地”，切忌望文生义。",
+      "tts_text": "率妻子邑人来此绝境",
+      "audio_key": "d_gujin_yiyi_004",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_005",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_wulun",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "无论魏晋",
+      "highlight_span": [
+        0,
+        2
+      ],
+      "source_work": "桃花源记",
+      "question": "句中加点词“无论”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "表条件的连词",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "不要说，更不必说",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“无论”在古文中意为“不要说，更不必说”，而现代汉语多指“表条件的连词”，切忌望文生义。",
+      "tts_text": "无论魏晋",
+      "audio_key": "d_gujin_yiyi_005",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_006",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_beibi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "先帝不以臣卑鄙",
+      "highlight_span": [
+        5,
+        7
+      ],
+      "source_work": "出师表",
+      "question": "句中加点词“卑鄙”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "身份低微、见识短浅",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "品行恶劣",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“卑鄙”在古文中意为“身份低微、见识短浅”，而现代汉语多指“品行恶劣”，切忌望文生义。",
+      "tts_text": "先帝不以臣卑鄙",
+      "audio_key": "d_gujin_yiyi_006",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_007",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_jiaotong",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "阡陌交通",
+      "highlight_span": [
+        2,
+        4
+      ],
+      "source_work": "桃花源记",
+      "question": "句中加点词“交通”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "运输与往来",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "交错相通",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“交通”在古文中意为“交错相通”，而现代汉语多指“运输与往来”，切忌望文生义。",
+      "tts_text": "阡陌交通",
+      "audio_key": "d_gujin_yiyi_007",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_008",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_chengli",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "零丁孤苦，至于成立",
+      "highlight_span": [
+        7,
+        9
+      ],
+      "source_work": "陈情表",
+      "question": "句中加点词“成立”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "组织或说法成立",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "长大成人",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“成立”在古文中意为“长大成人”，而现代汉语多指“组织或说法成立”，切忌望文生义。",
+      "tts_text": "零丁孤苦，至于成立",
+      "audio_key": "d_gujin_yiyi_008",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_009",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_qishi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "其实味不同",
+      "highlight_span": [
+        0,
+        2
+      ],
+      "source_work": "晏子使楚",
+      "question": "句中加点词“其实”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "它的果实 / 那实际情况",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "副词，表转折",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“其实”在古文中意为“它的果实 / 那实际情况”，而现代汉语多指“副词，表转折”，切忌望文生义。",
+      "tts_text": "其实味不同",
+      "audio_key": "d_gujin_yiyi_009",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_010",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_shandong",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "沛公居山东时",
+      "highlight_span": [
+        3,
+        5
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中加点词“山东”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "山东省",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "崤山以东",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“山东”在古文中意为“崤山以东”，而现代汉语多指“山东省”，切忌望文生义。",
+      "tts_text": "沛公居山东时",
+      "audio_key": "d_gujin_yiyi_010",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_011",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_qinqi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "寡助之至，亲戚畔之",
+      "highlight_span": [
+        5,
+        7
+      ],
+      "source_work": "得道多助",
+      "question": "句中加点词“亲戚”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "父母兄弟等内外亲属",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "旁系亲属",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“亲戚”在古文中意为“父母兄弟等内外亲属”，而现代汉语多指“旁系亲属”，切忌望文生义。",
+      "tts_text": "寡助之至，亲戚畔之",
+      "audio_key": "d_gujin_yiyi_011",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_012",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_zhaoya",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "蚓无爪牙之利",
+      "highlight_span": [
+        2,
+        4
+      ],
+      "source_work": "劝学",
+      "question": "句中加点词“爪牙”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "爪子和牙齿（本义）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "帮凶",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“爪牙”在古文中意为“爪子和牙齿（本义）”，而现代汉语多指“帮凶”，切忌望文生义。",
+      "tts_text": "蚓无爪牙之利",
+      "audio_key": "d_gujin_yiyi_012",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_013",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_yanse",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "颜色憔悴",
+      "highlight_span": [
+        0,
+        2
+      ],
+      "source_work": "渔父",
+      "question": "句中加点词“颜色”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "色彩",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "官府、朝廷",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "脸色",
+          "is_correct": true
+        }
+      ],
+      "explanation": "古今异义：“颜色”在古文中意为“脸色”，而现代汉语多指“色彩”，切忌望文生义。",
+      "tts_text": "颜色憔悴",
+      "audio_key": "d_gujin_yiyi_013",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_014",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_lieshi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "烈士暮年",
+      "highlight_span": [
+        0,
+        2
+      ],
+      "source_work": "龟虽寿",
+      "question": "句中加点词“烈士”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "牺牲的人",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "有节操有抱负的人",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“烈士”在古文中意为“有节操有抱负的人”，而现代汉语多指“牺牲的人”，切忌望文生义。",
+      "tts_text": "烈士暮年",
+      "audio_key": "d_gujin_yiyi_014",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_015",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_xisheng",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "牺牲玉帛",
+      "highlight_span": [
+        0,
+        2
+      ],
+      "source_work": "曹刿论战",
+      "question": "句中加点词“牺牲”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "祭祀用的牲畜",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "为正义献身",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“牺牲”在古文中意为“祭祀用的牲畜”，而现代汉语多指“为正义献身”，切忌望文生义。",
+      "tts_text": "牺牲玉帛",
+      "audio_key": "d_gujin_yiyi_015",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_016",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_feichang",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "备他盗之出入与非常也",
+      "highlight_span": [
+        7,
+        9
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中加点词“非常”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "意外的变故",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "很、十分",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“非常”在古文中意为“意外的变故”，而现代汉语多指“很、十分”，切忌望文生义。",
+      "tts_text": "备他盗之出入与非常也",
+      "audio_key": "d_gujin_yiyi_016",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_017",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_duoxie",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "多谢后世人",
+      "highlight_span": [
+        0,
+        2
+      ],
+      "source_work": "孔雀东南飞",
+      "question": "句中加点词“多谢”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "非常感谢",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "多多告诉",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "官府、朝廷",
+          "is_correct": false
+        }
+      ],
+      "explanation": "古今异义：“多谢”在古文中意为“多多告诉”，而现代汉语多指“非常感谢”，切忌望文生义。",
+      "tts_text": "多谢后世人",
+      "audio_key": "d_gujin_yiyi_017",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_gujin_yiyi_018",
+      "drill_type": "gujin_yiyi",
+      "sub_type": "gujin_yinqin",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "致殷勤之意",
+      "highlight_span": [
+        1,
+        3
+      ],
+      "source_work": "赤壁之战",
+      "question": "句中加点词“殷勤”的古义解释正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "热情周到",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "奔走、逃跑",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "官府、朝廷",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "关切、问候",
+          "is_correct": true
+        }
+      ],
+      "explanation": "古今异义：“殷勤”在古文中意为“关切、问候”，而现代汉语多指“热情周到”，切忌望文生义。",
+      "tts_text": "致殷勤之意",
+      "audio_key": "d_gujin_yiyi_018",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_001",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_shuo_yue",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "学而时习之，不亦说乎",
+      "highlight_span": [
+        8,
+        9
+      ],
+      "source_work": "论语·学而",
+      "question": "句中通假字“说”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“智”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“拒”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“悦”，意为“愉快、高兴”",
+          "is_correct": true
+        }
+      ],
+      "explanation": "通假字识别：“说”在此句中通“悦”（读 yuè），意为“愉快、高兴”。",
+      "tts_text": "学而时习之，不亦悦乎",
+      "audio_key": "d_tongjia_001",
+      "entry_id": "e_shuo_8bf4",
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_002",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_you_you",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "舟首尾长约八分有奇",
+      "highlight_span": [
+        7,
+        8
+      ],
+      "source_work": "核舟记",
+      "question": "句中通假字“有”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“又”，意为“用于整数与零数之间”",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“有”在此句中通“又”（读 yòu），意为“用于整数与零数之间”。",
+      "tts_text": "舟首尾长约八分有奇",
+      "audio_key": "d_tongjia_002",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_003",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_fan_fan",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "寒暑易节，始一反焉",
+      "highlight_span": [
+        7,
+        8
+      ],
+      "source_work": "愚公移山",
+      "question": "句中通假字“反”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“智”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“返”，意为“返回、往返”",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "通“拒”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“反”在此句中通“返”（读 fǎn），意为“返回、往返”。",
+      "tts_text": "寒暑易节，始一返焉",
+      "audio_key": "d_tongjia_003",
+      "entry_id": null,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "反",
+          "pinyin": "fǎn",
+          "note": "tongjia:反→返"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_004",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_zhi_zhi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "则知明而行无过矣",
+      "highlight_span": [
+        1,
+        2
+      ],
+      "source_work": "劝学",
+      "question": "句中通假字“知”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“智”，意为“智慧、明智”",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“拒”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“知”在此句中通“智”（读 zhì），意为“智慧、明智”。",
+      "tts_text": "则智明而行无过矣",
+      "audio_key": "d_tongjia_004",
+      "entry_id": "e_zhi_77e5",
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "知",
+          "pinyin": "zhì",
+          "note": "tongjia:知→智"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_005",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_zun_zun",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "一尊还酹江月",
+      "highlight_span": [
+        1,
+        2
+      ],
+      "source_work": "念奴娇·赤壁怀古",
+      "question": "句中通假字“尊”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“樽”，意为“酒杯”",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“尊”在此句中通“樽”（读 zūn），意为“酒杯”。",
+      "tts_text": "一尊还酹江月",
+      "audio_key": "d_tongjia_005",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_006",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_sheng_xing",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "君子生非异也",
+      "highlight_span": [
+        2,
+        3
+      ],
+      "source_work": "劝学",
+      "question": "句中通假字“生”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“智”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“性”，意为“天性、资质”",
+          "is_correct": true
+        }
+      ],
+      "explanation": "通假字识别：“生”在此句中通“性”（读 xìng），意为“天性、资质”。",
+      "tts_text": "君子生非异也",
+      "audio_key": "d_tongjia_006",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_007",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_ju_ju",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "距关，毋内诸侯",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中通假字“距”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“拒”，意为“把守、拒守”",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“距”在此句中通“拒”（读 jù），意为“把守、拒守”。",
+      "tts_text": "拒关，毋纳诸侯",
+      "audio_key": "d_tongjia_007",
+      "entry_id": null,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "距",
+          "pinyin": "jù",
+          "note": "tongjia:距→拒"
+        },
+        {
+          "index": 4,
+          "char": "内",
+          "pinyin": "nà",
+          "note": "tongjia:内→纳"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_008",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_nei_na",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "距关，毋内诸侯",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中通假字“内”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“智”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“纳”，意为“接纳、放进”",
+          "is_correct": true
+        }
+      ],
+      "explanation": "通假字识别：“内”在此句中通“纳”（读 nà），意为“接纳、放进”。",
+      "tts_text": "拒关，毋纳诸侯",
+      "audio_key": "d_tongjia_008",
+      "entry_id": "e_nei_5185",
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "距",
+          "pinyin": "jù",
+          "note": "tongjia:距→拒"
+        },
+        {
+          "index": 4,
+          "char": "内",
+          "pinyin": "nà",
+          "note": "tongjia:内→纳"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_009",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_yao_yao",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "张良出，要项伯",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中通假字“要”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“邀”，意为“邀请”",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“要”在此句中通“邀”（读 yāo），意为“邀请”。",
+      "tts_text": "张良出，邀项伯",
+      "audio_key": "d_tongjia_009",
+      "entry_id": "e_yao_8981",
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "要",
+          "pinyin": "yāo",
+          "note": "tongjia:要→邀"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_010",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_zao_zao",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "旦日不可不蚤自来谢项王",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中通假字“蚤”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“早”，意为“早些、尽早”",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“蚤”在此句中通“早”（读 zǎo），意为“早些、尽早”。",
+      "tts_text": "旦日不可不蚤自来谢项王",
+      "audio_key": "d_tongjia_010",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_011",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_bei_bei",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "愿伯具言臣之不敢倍德也",
+      "highlight_span": [
+        8,
+        9
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中通假字“倍”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“背”，意为“背叛、违背”",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“倍”在此句中通“背”（读 bèi），意为“背叛、违背”。",
+      "tts_text": "愿伯具言臣之不敢背德也",
+      "audio_key": "d_tongjia_011",
+      "entry_id": "e_bei_500d",
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "倍",
+          "pinyin": "bèi",
+          "note": "tongjia:倍→背"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_012",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_pan_pan",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "寡助之至，亲戚畔之",
+      "highlight_span": [
+        7,
+        8
+      ],
+      "source_work": "得道多助",
+      "question": "句中通假字“畔”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“叛”，意为“背叛”",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“畔”在此句中通“叛”（读 pàn），意为“背叛”。",
+      "tts_text": "寡助之至，亲戚畔之",
+      "audio_key": "d_tongjia_012",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_013",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_shu_zhu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "属予作文以记之",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "岳阳楼记",
+      "question": "句中通假字“属”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“智”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“嘱”，意为“嘱托、托付”",
+          "is_correct": true
+        }
+      ],
+      "explanation": "通假字识别：“属”在此句中通“嘱”（读 zhǔ），意为“嘱托、托付”。",
+      "tts_text": "嘱予作文以记之",
+      "audio_key": "d_tongjia_013",
+      "entry_id": "e_shu_5c5e",
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "属",
+          "pinyin": "zhǔ",
+          "note": "tongjia:属→嘱、podu:属"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_014",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_jian_xian",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "才美不外见",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "马说",
+      "question": "句中通假字“见”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“智”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“现”，意为“显现、表现”",
+          "is_correct": true
+        }
+      ],
+      "explanation": "通假字识别：“见”在此句中通“现”（读 xiàn），意为“显现、表现”。",
+      "tts_text": "才美不外现",
+      "audio_key": "d_tongjia_014",
+      "entry_id": "e_jian_89c1",
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "见",
+          "pinyin": "xiàn",
+          "note": "tongjia:见→现"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_tongjia_015",
+      "drill_type": "tongjia",
+      "sub_type": "tongjia_zhang_zhang",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "或隐弗章",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "甘薯疏序",
+      "question": "句中通假字“章”的本字及释义正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "通“彰”，意为“显明、显著”",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "通“悦”",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "通“返”",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "通“智”",
+          "is_correct": false
+        }
+      ],
+      "explanation": "通假字识别：“章”在此句中通“彰”（读 zhāng），意为“显明、显著”。",
+      "tts_text": "或隐弗章",
+      "audio_key": "d_tongjia_015",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_001",
+      "drill_type": "special_syntax",
+      "sub_type": "panduanju",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "廉颇者，赵之良将也",
+      "highlight_span": [
+        2,
+        3
+      ],
+      "source_work": "廉颇蔺相如列传",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "判断句（……者，……也）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "宾语前置句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "定语后置句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“……者，……也”是文言最典型的判断句标志，译时补出“是”。",
+      "tts_text": "廉颇者，赵之良将也",
+      "audio_key": "d_special_syntax_001",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_002",
+      "drill_type": "special_syntax",
+      "sub_type": "panduanju",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "此则岳阳楼之大观也",
+      "highlight_span": [
+        1,
+        2
+      ],
+      "source_work": "岳阳楼记",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "状语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "判断句（……则……也）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "主谓倒装句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "副词“则”与句末“也”呼应表肯定判断，译为“这就是……”。",
+      "tts_text": "此则岳阳楼之大观也",
+      "audio_key": "d_special_syntax_002",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_003",
+      "drill_type": "special_syntax",
+      "sub_type": "beidongju",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "为国者无使为积威之所劫哉",
+      "highlight_span": [
+        5,
+        11
+      ],
+      "source_work": "六国论",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "判断句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "被动句（为……所……）",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "省略句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“为……所……”为固定被动结构，译作“被积久而成的威势所胁迫”。",
+      "tts_text": "为国者无使为积威之所劫哉",
+      "audio_key": "d_special_syntax_003",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_004",
+      "drill_type": "special_syntax",
+      "sub_type": "beidongju",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "臣诚恐见欺于王而负赵",
+      "highlight_span": [
+        3,
+        7
+      ],
+      "source_work": "廉颇蔺相如列传",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "宾语前置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "状语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "被动句（见……于……）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "判断句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“见……于……”是典型被动句标志，“见”表被动，“于”引出施事者“王”。",
+      "tts_text": "臣诚恐见欺于王而负赵",
+      "audio_key": "d_special_syntax_004",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_005",
+      "drill_type": "special_syntax",
+      "sub_type": "binyu_qianzhi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "句读之不知，惑之不解",
+      "highlight_span": [
+        0,
+        5
+      ],
+      "source_work": "师说",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "状语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "宾语前置（“之”字提宾）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "常序为“不知句读，不解惑”，助词“之”作为提宾标志把宾语提前。",
+      "tts_text": "句读之不知，惑之不解",
+      "audio_key": "d_special_syntax_005",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_006",
+      "drill_type": "special_syntax",
+      "sub_type": "binyu_qianzhi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "沛公安在",
+      "highlight_span": [
+        2,
+        4
+      ],
+      "source_work": "鸿门宴",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "宾语前置（疑问代词作宾语）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "主谓倒装句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "被动句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "疑问代词“安”作动词“在”的宾语须前置，“安在”即“在安（在哪里）”。",
+      "tts_text": "沛公安在",
+      "audio_key": "d_special_syntax_006",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_007",
+      "drill_type": "special_syntax",
+      "sub_type": "binyu_qianzhi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "古之人不余欺也",
+      "highlight_span": [
+        3,
+        6
+      ],
+      "source_work": "石钟山记",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "状语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "宾语前置（否定句代词作宾语）",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "判断句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "被动句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "否定句中代词“余”作宾语前置，“不余欺”即“不欺余（没有欺骗我）”。",
+      "tts_text": "古之人不余欺也",
+      "audio_key": "d_special_syntax_007",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_008",
+      "drill_type": "special_syntax",
+      "sub_type": "binyu_qianzhi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "微斯人，吾谁与归",
+      "highlight_span": [
+        5,
+        8
+      ],
+      "source_work": "岳阳楼记",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "宾语前置（疑问代词作介词宾语）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "判断句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "疑问代词“谁”作介词“与”的宾语提前，“谁与归”即“与谁归”。",
+      "tts_text": "微斯人，吾谁与归",
+      "audio_key": "d_special_syntax_008",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_009",
+      "drill_type": "special_syntax",
+      "sub_type": "zhuangyu_houzhi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "青，取之于蓝，而青于蓝",
+      "highlight_span": [
+        4,
+        6
+      ],
+      "source_work": "劝学",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "宾语前置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "状语后置（介词“于”后置）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "介宾短语“于蓝”后置于动词/形容词后，翻译时调回谓语前：“从蓝草中提取”“比蓝草更青”。",
+      "tts_text": "青，取之于蓝，而青于蓝",
+      "audio_key": "d_special_syntax_009",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_010",
+      "drill_type": "special_syntax",
+      "sub_type": "zhuangyu_houzhi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "战于长勺",
+      "highlight_span": [
+        1,
+        4
+      ],
+      "source_work": "曹刿论战",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "宾语前置句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "主谓倒装句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "状语后置（介宾短语后置）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“战于长勺”即“于长勺战”，介词结构作状语后置，译为“在长勺作战”。",
+      "tts_text": "战于长勺",
+      "audio_key": "d_special_syntax_010",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_011",
+      "drill_type": "special_syntax",
+      "sub_type": "dingyu_houzhi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "客有吹洞箫者，倚歌而和之",
+      "highlight_span": [
+        2,
+        6
+      ],
+      "source_work": "赤壁赋",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "定语后置（中心语＋定语＋者）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "宾语前置句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "判断句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“客有吹洞箫者”即“有吹洞箫之客”，定语后置，译时将“吹洞箫的”挪到“客人”前。",
+      "tts_text": "客有吹洞箫者，倚歌而和之",
+      "audio_key": "d_special_syntax_011",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_012",
+      "drill_type": "special_syntax",
+      "sub_type": "dingyu_houzhi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "蚓无爪牙之利，筋骨之强",
+      "highlight_span": [
+        2,
+        6
+      ],
+      "source_work": "劝学",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "状语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "定语后置（中心语＋之＋定语）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "主谓倒装句",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“爪牙之利，筋骨之强”即“利之爪牙，强之筋骨”，译作“锋利的爪牙、强健的筋骨”。",
+      "tts_text": "蚓无爪牙之利，筋骨之强",
+      "audio_key": "d_special_syntax_012",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_013",
+      "drill_type": "special_syntax",
+      "sub_type": "zhuwei_daozhuang",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "甚矣，汝之不惠",
+      "highlight_span": [
+        0,
+        2
+      ],
+      "source_work": "愚公移山",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "宾语前置句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "主谓倒装（谓语前置强调）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "常序为“汝之不惠甚矣”，把谓语“甚矣”提前以加强感叹语气。",
+      "tts_text": "甚矣，汝之不惠",
+      "audio_key": "d_special_syntax_013",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_014",
+      "drill_type": "special_syntax",
+      "sub_type": "shenglueju",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "一鼓作气，再而衰，三而竭",
+      "highlight_span": [
+        5,
+        8
+      ],
+      "source_work": "曹刿论战",
+      "question": "该句所属的文言特殊句式类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "被动句",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "定语后置句",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "宾语前置句",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "省略句（省略谓语“鼓”与主语“气”）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "完整语义为“再（鼓）而（气）衰，三（鼓）而（气）竭”，翻译须补出省略成分。",
+      "tts_text": "一鼓作气，再而衰，三而竭",
+      "audio_key": "d_special_syntax_014",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_015",
+      "drill_type": "special_syntax",
+      "sub_type": "guding_jushi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "学而时习之，不亦说乎",
+      "highlight_span": [
+        6,
+        8
+      ],
+      "source_work": "论语·学而",
+      "question": "下列对句中画线固定句式的译法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "固定句式：不也……吗（委婉反问）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "固定句式：恐怕……吧",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "固定句式：莫非……吗",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "固定句式：与……相比哪个更……",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“不亦……乎”为固定反问格式，表委婉肯定，译作“不也……吗”。",
+      "tts_text": "学而时习之，不亦悦乎",
+      "audio_key": "d_special_syntax_015",
+      "entry_id": null,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_016",
+      "drill_type": "special_syntax",
+      "sub_type": "guding_jushi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "求，无乃尔是过与",
+      "highlight_span": [
+        2,
+        4
+      ],
+      "source_work": "季氏将伐颛臾",
+      "question": "下列对句中画线固定句式的译法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "固定句式：不也……吗",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "固定句式：要……做什么呢",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "固定句式：有什么……呢",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "固定句式：恐怕……吧（委婉推测）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“无乃……乎/与”表委婉推测或责备，整块译作“恐怕……吧”。",
+      "tts_text": "求，无乃尔是过于",
+      "audio_key": "d_special_syntax_016",
+      "entry_id": null,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "与",
+          "pinyin": "yú",
+          "note": "tongjia:与→欤"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_017",
+      "drill_type": "special_syntax",
+      "sub_type": "guding_jushi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "览物之情，得无异乎",
+      "highlight_span": [
+        5,
+        7
+      ],
+      "source_work": "岳阳楼记",
+      "question": "下列对句中画线固定句式的译法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "固定句式：不也……吗",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "固定句式：只……",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "固定句式：用来……的",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "固定句式：莫非、恐怕……吗（揣测）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“得无……乎”为固定揣测格式，译作“莫非……吗”“能不……吗”。",
+      "tts_text": "览物之情，得无异乎",
+      "audio_key": "d_special_syntax_017",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_018",
+      "drill_type": "special_syntax",
+      "sub_type": "guding_jushi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "我孰与城北徐公美",
+      "highlight_span": [
+        1,
+        3
+      ],
+      "source_work": "邹忌讽齐王纳谏",
+      "question": "下列对句中画线固定句式的译法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "固定句式：恐怕……吧",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "固定句式：有什么……呢",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "固定句式：没有办法……",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "固定句式：与……相比，哪个更……",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“孰与”表比较选择，整块译作“与……相比，哪一个更……”。",
+      "tts_text": "我孰与城北徐公美",
+      "audio_key": "d_special_syntax_018",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_019",
+      "drill_type": "special_syntax",
+      "sub_type": "guding_jushi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior"
+      ],
+      "prompt_sentence": "孔子云：何陋之有",
+      "highlight_span": [
+        4,
+        8
+      ],
+      "source_work": "陋室铭",
+      "question": "下列对句中画线固定句式的译法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "固定句式：不也……吗",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "固定句式：恐怕……吧",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "固定句式：有什么……呢（宾语前置反问）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "固定句式：与……相比哪个更……",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“何……之有”是带提宾标志“之”的反问格式，译作“有什么……呢”。",
+      "tts_text": "孔子云：何陋之有",
+      "audio_key": "d_special_syntax_019",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_special_syntax_020",
+      "drill_type": "special_syntax",
+      "sub_type": "guding_jushi",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "prompt_sentence": "故不积跬步，无以至千里",
+      "highlight_span": [
+        6,
+        8
+      ],
+      "source_work": "劝学",
+      "question": "下列对句中画线固定句式的译法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "固定句式：莫非……吗",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "固定句式：只……",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "固定句式：没有用来……的办法",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "固定句式：说的就是……",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“无以”即“无所以”，固定译作“没有用来……的办法”。",
+      "tts_text": "故不积跬步，无以至千里",
+      "audio_key": "d_special_syntax_020",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_001",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_er",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "蟹六跪而二螯",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "劝学",
+      "question": "句中虚词“而”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：就、才、接着（承接）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "连词：并且、而且（递进）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "连词：又、和（并列）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "连词：却、但是（转折）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“而”在此句中作连词，意为“又、和（并列）”。虚词常用义：连接并列成分，前后可互换",
+      "tts_text": "蟹六跪而二螯",
+      "audio_key": "d_xuci_usage_001",
+      "entry_id": "e_er_800c",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_002",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_er",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "人非生而知之者",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "师说",
+      "question": "句中虚词“而”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：又、和（并列）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "连词：并且、而且（递进）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "连词：却、但是（转折）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "连词：就、才、接着（承接）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“而”在此句中作连词，意为“就、才、接着（承接）”。虚词常用义：连接先后连续发生的动作",
+      "tts_text": "人非生而知之者",
+      "audio_key": "d_xuci_usage_002",
+      "entry_id": "e_er_800c",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_003",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_he",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "彼候人兮，何戈与祋",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "诗经·曹风·候人",
+      "question": "句中虚词“何”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：什么人",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "代词：什么",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "代词：为什么",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "副词：怎么",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“何”在此句中作代词，意为“什么人”。疑问代词，指人，译为“谁、什么人”",
+      "tts_text": "彼候人兮，何戈与祋",
+      "audio_key": "d_xuci_usage_003",
+      "entry_id": "e_he_4f55",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_004",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_he",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "大王来何操？",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中虚词“何”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：什么人",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "代词：什么",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "代词：为什么",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "副词：怎么",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“何”在此句中作代词，意为“什么”。疑问代词，作宾语或定语，译为“什么”",
+      "tts_text": "大王来何操？",
+      "audio_key": "d_xuci_usage_004",
+      "entry_id": "e_he_4f55",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_005",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_hu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "夫庸知其年之先后生于吾乎",
+      "highlight_span": [
+        11,
+        12
+      ],
+      "source_work": "师说",
+      "question": "句中虚词“乎”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：吗、呢（语气词）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "助词：吧（语气词）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "助词：啊、呀（感叹）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "助词：不译（句中停顿）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“乎”在此句中作助词，意为“吗、呢（语气词）”。虚词常用义：用于句末表疑问或反问",
+      "tts_text": "夫庸知其年之先后生于吾乎",
+      "audio_key": "d_xuci_usage_005",
+      "entry_id": "e_hu_4e4e",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_006",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_hu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "其皆出于此乎",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "师说",
+      "question": "句中虚词“乎”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：吗、呢（语气词）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "助词：啊、呀（感叹）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "助词：不译（句中停顿）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "助词：吧（语气词）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“乎”在此句中作助词，意为“吧（语气词）”。虚词常用义：用于句末表揣测或商量",
+      "tts_text": "其皆出于此乎",
+      "audio_key": "d_xuci_usage_006",
+      "entry_id": "e_hu_4e4e",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_007",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_nai",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "王师北定中原日，家祭无忘告乃翁",
+      "highlight_span": [
+        13,
+        14
+      ],
+      "source_work": "示儿",
+      "question": "句中虚词“乃”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "副词：于是、就",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "副词：才",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "代词：你、你的",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "副词：竟然",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“乃”在此句中作代词，意为“你、你的”。第二人称代词，译为“你、你的”",
+      "tts_text": "王师北定中原日，家祭无忘告乃翁",
+      "audio_key": "d_xuci_usage_007",
+      "entry_id": "e_nai_4e43",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_008",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_nai",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "公叔既死，鞅闻秦孝公下令国中求贤者，乃遂西入秦",
+      "highlight_span": [
+        18,
+        19
+      ],
+      "source_work": "史记·商君列传",
+      "question": "句中虚词“乃”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：你、你的",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "副词：才",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "副词：于是、就",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "副词：竟然",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“乃”在此句中作副词，意为“于是、就”。承接副词，表示前后相承，“于是、就”",
+      "tts_text": "公叔既死，鞅闻秦孝公下令国中求贤者，乃遂西入秦",
+      "audio_key": "d_xuci_usage_008",
+      "entry_id": "e_nai_4e43",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_009",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_qi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "其声呜呜然",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "赤壁赋",
+      "question": "句中虚词“其”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：那、那个、其中的",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "代词：他（它）的、他（它）们",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "副词：大概、恐怕（语气）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "副词：还是、可要（语气）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“其”在此句中作代词，意为“那、那个、其中的”。虚词常用义：远指或特指，“那、那个、其中的”",
+      "tts_text": "其声呜呜然",
+      "audio_key": "d_xuci_usage_009",
+      "entry_id": "e_qi_5176",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_010",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_qi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "爱其子，择师而教之",
+      "highlight_span": [
+        1,
+        2
+      ],
+      "source_work": "师说",
+      "question": "句中虚词“其”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：那、那个、其中的",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "代词：他（它）的、他（它）们",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "副词：大概、恐怕（语气）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "副词：还是、可要（语气）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“其”在此句中作代词，意为“他（它）的、他（它）们”。虚词常用义：作定语或主语，“他/她/它的、他们”",
+      "tts_text": "爱其子，择师而教之",
+      "audio_key": "d_xuci_usage_010",
+      "entry_id": "e_qi_5176",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_011",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_qie",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "以其无礼于晋，且贰于楚也",
+      "highlight_span": [
+        7,
+        8
+      ],
+      "source_work": "烛之武退秦师",
+      "question": "句中虚词“且”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：况且、那么",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "副词：将要、即将",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "连词：而且、又",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "副词：暂且、姑且",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“且”在此句中作连词，意为“而且、又”。虚词常用义：表并列或递进，“并且、又”",
+      "tts_text": "以其无礼于晋，且贰于楚也",
+      "audio_key": "d_xuci_usage_011",
+      "entry_id": "e_qie_4e14",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_012",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_qie",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "固不如也，且为之奈何",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中虚词“且”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：而且、又",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "副词：将要、即将",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "副词：暂且、姑且",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "连词：况且、那么",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“且”在此句中作连词，意为“况且、那么”。虚词常用义：表示进一步推论，“况且”",
+      "tts_text": "固不如也，且为之奈何",
+      "audio_key": "d_xuci_usage_012",
+      "entry_id": "e_qie_4e14",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_013",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_ruo",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "怒而飞，其翼若垂天之云",
+      "highlight_span": [
+        6,
+        7
+      ],
+      "source_work": "逍遥游",
+      "question": "句中虚词“若”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：你、你的",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "动词：像",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "连词：如果",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "动词：比得上",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“若”在此句中作动词，意为“像”。比况动词，像、好像、如同",
+      "tts_text": "怒而飞，其翼若垂天之云",
+      "audio_key": "d_xuci_usage_013",
+      "entry_id": "e_ruo_82e5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_014",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_ruo",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "若入前为寿，寿毕，请以剑舞",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中虚词“若”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：你、你的",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "动词：像",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "连词：如果",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "动词：比得上",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“若”在此句中作代词，意为“你、你的”。第二人称代词，译为“你、你的”",
+      "tts_text": "若入前为寿，寿毕，请以剑舞",
+      "audio_key": "d_xuci_usage_014",
+      "entry_id": "e_ruo_82e5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_015",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_suo",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "不如须臾之所学也",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "劝学",
+      "question": "句中虚词“所”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：构成“为……所……”表被动",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "助词：……的人/事物（名词性）",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "助词：合用为“所以”（用来/原因）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词：处所、地方",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“所”在此句中作助词，意为“……的人/事物（名词性）”。虚词常用义：放在动词前，指代动作的对象或结果",
+      "tts_text": "不如须臾之所学也",
+      "audio_key": "d_xuci_usage_015",
+      "entry_id": "e_suo_6240",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_016",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_suo",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "为国者无使为积威之所劫哉",
+      "highlight_span": [
+        9,
+        10
+      ],
+      "source_work": "六国论",
+      "question": "句中虚词“所”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：……的人/事物（名词性）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "助词：合用为“所以”（用来/原因）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词：处所、地方",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "助词：构成“为……所……”表被动",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“所”在此句中作助词，意为“构成“为……所……”表被动”。虚词常用义：固定被动句式“为……所……”",
+      "tts_text": "为国者无使为积威之所劫哉",
+      "audio_key": "d_xuci_usage_016",
+      "entry_id": "e_suo_6240",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_017",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_wei",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "为坛而盟，祭以尉首",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "陈涉世家",
+      "question": "句中虚词“为”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "动词：是、成为（表判断）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "动词：做、干、修筑",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "介词：被（表被动）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：替、给、因为（读wèi）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“为”在此句中作动词，意为“做、干、修筑”。读 wéi，实词用法：做、制造、担任、治理",
+      "tts_text": "为坛而盟，祭以尉首",
+      "audio_key": "d_xuci_usage_017",
+      "entry_id": "e_wei_4e3a",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_018",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_wei",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "如今人方为刀俎，我为鱼肉",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中虚词“为”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "动词：做、干、修筑",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "介词：被（表被动）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "动词：是、成为（表判断）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "介词：替、给、因为（读wèi）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“为”在此句中作动词，意为“是、成为（表判断）”。读 wéi，判断动词，译为“是、算作、成为”",
+      "tts_text": "如今人方为刀俎，我为鱼肉",
+      "audio_key": "d_xuci_usage_018",
+      "entry_id": "e_wei_4e3a",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_019",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yan",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "三人行，必有我师焉",
+      "highlight_span": [
+        8,
+        9
+      ],
+      "source_work": "论语·述而",
+      "question": "句中虚词“焉”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "兼词：兼词，相当于“于此/于之”",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "代词：哪里、怎么（疑问）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "助词：句末语气词（不译/啊/呢）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "表转折（却、但是）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“焉”在此句中作兼词，意为“兼词，相当于“于此/于之””。虚词常用义：常用于句末或动词后，相当于“在这里/对他”",
+      "tts_text": "三人行，必有我师焉",
+      "audio_key": "d_xuci_usage_019",
+      "entry_id": "e_yan_7109",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_020",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yan",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "且焉置土石",
+      "highlight_span": [
+        1,
+        2
+      ],
+      "source_work": "愚公移山",
+      "question": "句中虚词“焉”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "兼词：兼词，相当于“于此/于之”",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "代词：哪里、怎么（疑问）",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "助词：句末语气词（不译/啊/呢）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "表转折（却、但是）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“焉”在此句中作代词，意为“哪里、怎么（疑问）”。虚词常用义：疑问代词，作状语或宾语，“哪里、怎么”",
+      "tts_text": "且焉置土石",
+      "audio_key": "d_xuci_usage_020",
+      "entry_id": "e_yan_7109",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_021",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_ye",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "此则岳阳楼之大观也",
+      "highlight_span": [
+        8,
+        9
+      ],
+      "source_work": "岳阳楼记",
+      "question": "句中虚词“也”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：句末表陈述或感叹（啊/呀）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "助词：句中表停顿舒缓（不译）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "助词：句末表判断语气（不译）",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "表转折（却、但是）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“也”在此句中作助词，意为“句末表判断语气（不译）”。虚词常用义：用在判断句句末，配合“……者，……也”",
+      "tts_text": "此则岳阳楼之大观也",
+      "audio_key": "d_xuci_usage_021",
+      "entry_id": "e_ye_4e5f",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_022",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_ye",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "至于誓天断发，泣下沾襟，何其衰也",
+      "highlight_span": [
+        15,
+        16
+      ],
+      "source_work": "五代史伶官传序",
+      "question": "句中虚词“也”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：句末表陈述或感叹（啊/呀）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "助词：句末表判断语气（不译）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "助词：句中表停顿舒缓（不译）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "表转折（却、但是）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“也”在此句中作助词，意为“句末表陈述或感叹（啊/呀）”。虚词常用义：加强陈述或感叹语气",
+      "tts_text": "至于誓天断发，泣下沾襟，何其衰也",
+      "audio_key": "d_xuci_usage_022",
+      "entry_id": "e_ye_4e5f",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_023",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "以神遇而不以目视",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "庖丁解牛",
+      "question": "句中虚词“以”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "介词：凭、靠、凭借",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "介词：用、拿",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "介词：因为、由于",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：把、拿（处置）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“以”在此句中作介词，意为“用、拿”。虚词常用义：引进动作使用的工具或方式，“用、拿”",
+      "tts_text": "以神遇而不以目视",
+      "audio_key": "d_xuci_usage_023",
+      "entry_id": "e_yi_4ee5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_024",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "然秦以区区之地，致万乘之势",
+      "highlight_span": [
+        2,
+        3
+      ],
+      "source_work": "过秦论",
+      "question": "句中虚词“以”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "介词：用、拿",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "介词：凭、靠、凭借",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "介词：因为、由于",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：把、拿（处置）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“以”在此句中作介词，意为“凭、靠、凭借”。虚词常用义：引进依据或条件，“凭借”",
+      "tts_text": "然秦以区区之地，致万乘之势",
+      "audio_key": "d_xuci_usage_024",
+      "entry_id": "e_yi_4ee5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_025",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yin",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "若入前为寿，寿毕，请以剑舞，因击沛公于坐，杀之",
+      "highlight_span": [
+        14,
+        15
+      ],
+      "source_work": "鸿门宴",
+      "question": "句中虚词“因”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "介词：凭借、依靠",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "介词：趁机、乘机",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "连词：于是、就",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：因为、因而",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“因”在此句中作介词，意为“趁机、乘机”。虚词常用义：顺着已有条件，“趁机”（如“因利乘便”）",
+      "tts_text": "若入前为寿，寿毕，请以剑舞，因击沛公于坐，杀之",
+      "audio_key": "d_xuci_usage_025",
+      "entry_id": "e_yin_56e0",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_026",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yin",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "因人之力而敝之，不仁",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "烛之武退秦师",
+      "question": "句中虚词“因”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "介词：趁机、乘机",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "连词：于是、就",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "介词：因为、因而",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：凭借、依靠",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“因”在此句中作介词，意为“凭借、依靠”。虚词常用义：引进动作凭借的条件或依据",
+      "tts_text": "因人之力而敝之，不仁",
+      "audio_key": "d_xuci_usage_026",
+      "entry_id": "e_yin_56e0",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_027",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "迁客骚人，多会于此",
+      "highlight_span": [
+        7,
+        8
+      ],
+      "source_work": "岳阳楼记",
+      "question": "句中虚词“于”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "介词：到、至",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "介词：在",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "介词：对、对于",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：向、跟",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“于”在此句中作介词，意为“在”。虚词常用义：表示动作发生的处所或时间",
+      "tts_text": "迁客骚人，多会于此",
+      "audio_key": "d_xuci_usage_027",
+      "entry_id": "e_yu_4e8e",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_028",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "越长城之限，至于泰安",
+      "highlight_span": [
+        7,
+        8
+      ],
+      "source_work": "登泰山记",
+      "question": "句中虚词“于”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "介词：在",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "介词：对、对于",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "介词：向、跟",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：到、至",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“于”在此句中作介词，意为“到、至”。虚词常用义：引进动作到达的终点",
+      "tts_text": "越长城之限，至于泰安",
+      "audio_key": "d_xuci_usage_028",
+      "entry_id": "e_yu_4e8e",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_029",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "吾与汝毕力平险，指通豫南，达于汉阴",
+      "highlight_span": [
+        1,
+        2
+      ],
+      "source_work": "愚公移山",
+      "question": "句中虚词“与”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：和、跟",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "介词：跟、同、和",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "动词：给、给予",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "动词：参与、结交、亲附",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“与”在此句中作连词，意为“和、跟”。虚词常用义：连接并列名词或代词",
+      "tts_text": "吾与汝毕力平险，指通豫南，达于汉阴",
+      "audio_key": "d_xuci_usage_029",
+      "entry_id": "e_yu_4e0e",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_030",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_yu",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "秦伯说，与郑人盟",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "烛之武退秦师",
+      "question": "句中虚词“与”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：和、跟",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "动词：给、给予",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "动词：参与、结交、亲附",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "介词：跟、同、和",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“与”在此句中作介词，意为“跟、同、和”。虚词常用义：介词，引进动作的协同或比较对象",
+      "tts_text": "秦伯悦，与郑人盟",
+      "audio_key": "d_xuci_usage_030",
+      "entry_id": "e_yu_4e0e",
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_031",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_ze",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "故木受绳则直，金就砺则利",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "劝学",
+      "question": "句中虚词“则”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：就、那么（表承接）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "连词：却、反而（表转折）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "副词：就是（表判断）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "连词：如果、假若（表假设）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“则”在此句中作连词，意为“就、那么（表承接）”。虚词常用义：顺承连词，表示前后紧接或条件结果",
+      "tts_text": "故木受绳则直，金就砺则利",
+      "audio_key": "d_xuci_usage_031",
+      "entry_id": "e_ze_5219",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_032",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_ze",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "于其身也，则耻师焉",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "师说",
+      "question": "句中虚词“则”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "连词：就、那么（表承接）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "副词：就是（表判断）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "连词：如果、假若（表假设）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "连词：却、反而（表转折）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "“则”在此句中作连词，意为“却、反而（表转折）”。虚词常用义：转折连词，表示前后意思相反（如“于其身也，则耻师焉”）",
+      "tts_text": "于其身也，则耻师焉",
+      "audio_key": "d_xuci_usage_032",
+      "entry_id": "e_ze_5219",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_033",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_zhe",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "假舆马者，非利足也，而致千里",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "劝学",
+      "question": "句中虚词“者”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：……的人/事物",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "助词：用在主语后表提顿、判断",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "助词：定语后置标志（不译）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "表转折（却、但是）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“者”在此句中作助词，意为“……的人/事物”。虚词常用义：附在动词/形容词后构成“者”字短语",
+      "tts_text": "假舆马者，非利足也，而致千里",
+      "audio_key": "d_xuci_usage_033",
+      "entry_id": "e_zhe_8005",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_034",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_zhe",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "廉颇者，赵之良将也",
+      "highlight_span": [
+        2,
+        3
+      ],
+      "source_work": "廉颇蔺相如列传",
+      "question": "句中虚词“者”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：……的人/事物",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "助词：用在主语后表提顿、判断",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "助词：定语后置标志（不译）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "表转折（却、但是）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“者”在此句中作助词，意为“用在主语后表提顿、判断”。虚词常用义：用在判断句主语后起提顿作用",
+      "tts_text": "廉颇者，赵之良将也",
+      "audio_key": "d_xuci_usage_034",
+      "entry_id": "e_zhe_8005",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_035",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_zhi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "学而时习之，不亦说乎",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "论语·学而",
+      "question": "句中虚词“之”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "助词：结构助词，的",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "代词：代词，他/她/它/他们",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "助词：取消句子独立性（不译）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "助词：宾语前置标志（不译）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“之”在此句中作代词，意为“代词，他/她/它/他们”。虚词常用义：第三人称代词（或指示代词“这”）",
+      "tts_text": "学而时习之，不亦悦乎",
+      "audio_key": "d_xuci_usage_035",
+      "entry_id": "e_zhi_4e4b",
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_xuci_usage_036",
+      "drill_type": "xuci_usage",
+      "sub_type": "xuci_zhi",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "xuci_18"
+      ],
+      "prompt_sentence": "此则岳阳楼之大观也",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "岳阳楼记",
+      "question": "句中虚词“之”的词性与用法判断正确的一项是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "代词：代词，他/她/它/他们",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "助词：取消句子独立性（不译）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "助词：结构助词，的",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "助词：宾语前置标志（不译）",
+          "is_correct": false
+        }
+      ],
+      "explanation": "“之”在此句中作助词，意为“结构助词，的”。虚词常用义：用在定语和中心语之间，“的”",
+      "tts_text": "此则岳阳楼之大观也",
+      "audio_key": "d_xuci_usage_036",
+      "entry_id": "e_zhi_4e4b",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_001",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "prompt_sentence": "生乎吾前，其闻道也固先乎吾，吾从而师之",
+      "highlight_span": [
+        17,
+        18
+      ],
+      "source_work": "师说",
+      "question": "句中加点词“师”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作状语",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "词类活用：“师”在此属意动用法（以……为……/认为……），意为“以……为师”。意动用法（吾从而师之）",
+      "tts_text": "生乎吾前，其闻道也固先乎吾，吾从而师之",
+      "audio_key": "d_cilei_huoyong_001",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_002",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "prompt_sentence": "生乎吾后，其闻道也亦先乎吾，吾从而师之。",
+      "highlight_span": [
+        17,
+        18
+      ],
+      "source_work": "师说",
+      "question": "句中加点词“师”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“师”在此属意动用法（以……为……/认为……），意为“以……为师”。意动用法（吾从而师之）",
+      "tts_text": "生乎吾后，其闻道也亦先乎吾，吾从而师之。",
+      "audio_key": "d_cilei_huoyong_002",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_003",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "prompt_sentence": "况吾与子渔樵于江渚之上，侣鱼虾而友麋鹿，驾一叶之扁舟，举匏樽以相属。",
+      "highlight_span": [
+        12,
+        13
+      ],
+      "source_work": "赤壁赋",
+      "question": "句中加点词“侣”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“侣”在此属意动用法（以……为……/认为……），意为“以……为伴侣”。意动用法（友麋鹿同理）",
+      "tts_text": "况吾与子渔樵于江渚之上，侣鱼虾而友麋鹿，驾一叶之扁舟，举匏樽以相属。",
+      "audio_key": "d_cilei_huoyong_003",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_004",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_zhuang",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "prompt_sentence": "今所经中岭及山巅，崖限当道者，世皆谓之天门云。",
+      "highlight_span": [
+        10,
+        11
+      ],
+      "source_work": "登泰山记",
+      "question": "句中加点词“限”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作状语",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作动词",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“限”在此属名词活用作状语，意为“像门槛一样”。崖限当道者：像门槛一样挡在路上的山崖，名词作状语",
+      "tts_text": "今所经中岭及山巅，崖限当道者，世皆谓之天门云。",
+      "audio_key": "d_cilei_huoyong_004",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_005",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "子曰：\"以吾一日长乎尔，毋吾以也。",
+      "highlight_span": [
+        14,
+        15
+      ],
+      "source_work": "子路、曾皙、冉有、公西华侍坐",
+      "question": "句中加点词“以”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作状语",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "词类活用：“以”在此属意动用法（以……为……/认为……），意为“认为”。毋吾以：不要认为我（年长而不敢说话）",
+      "tts_text": "子曰：\"以吾一日长乎尔，毋吾以也。",
+      "audio_key": "d_cilei_huoyong_005",
+      "entry_id": "e_yi_4ee5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_006",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "宗庙之事，如会同，端章甫，愿为小相焉。",
+      "highlight_span": [
+        9,
+        12
+      ],
+      "source_work": "子路、曾皙、冉有、公西华侍坐",
+      "question": "句中加点词“端章甫”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“端章甫”在此属名词活用作动词，意为“穿着礼服，戴着礼帽”。端：礼服；章甫：礼帽。名词作动词",
+      "tts_text": "宗庙之事，如会同，端章甫，愿为小相焉。",
+      "audio_key": "d_cilei_huoyong_006",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_007",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "曰：\"莫春者，春服既成，冠者五六人，童子六七人，浴乎沂，风乎舞雩，咏而归。",
+      "highlight_span": [
+        28,
+        29
+      ],
+      "source_work": "子路、曾皙、冉有、公西华侍坐",
+      "question": "句中加点词“风”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“风”在此属名词活用作动词，意为“吹风，乘凉”。风乎舞雩：到舞雩台上吹风。名词作动词",
+      "tts_text": "曰：\"莫春者，春服既成，冠者五六人，童子六七人，浴乎沂，风乎舞雩，咏而归。",
+      "audio_key": "d_cilei_huoyong_007",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_008",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "无以，则王乎？",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“王”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“王”在此属名词活用作动词，意为“称王、称霸”。名词作动词：保民而王",
+      "tts_text": "无以，则王乎？",
+      "audio_key": "d_cilei_huoyong_008",
+      "entry_id": "e_wang_738b",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_009",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "曰：\"德何如，则可以王矣？",
+      "highlight_span": [
+        10,
+        11
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“王”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作状语",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作动词",
+          "is_correct": true
+        }
+      ],
+      "explanation": "词类活用：“王”在此属名词活用作动词，意为“称王、称霸”。名词作动词：保民而王",
+      "tts_text": "曰：\"德何如，则可以王矣？",
+      "audio_key": "d_cilei_huoyong_009",
+      "entry_id": "e_wang_738b",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_010",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "曰：\"保民而王，莫之能御也。",
+      "highlight_span": [
+        6,
+        7
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“王”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作状语",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作动词",
+          "is_correct": true
+        }
+      ],
+      "explanation": "词类活用：“王”在此属名词活用作动词，意为“称王、称霸”。名词作动词：保民而王",
+      "tts_text": "曰：\"保民而王，莫之能御也。",
+      "audio_key": "d_cilei_huoyong_010",
+      "entry_id": "e_wang_738b",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_011",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "故王之不王，不为也，非不能也。",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“王”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“王”在此属名词活用作动词，意为“称王、称霸”。名词作动词：保民而王",
+      "tts_text": "故王之不王，不为也，非不能也。",
+      "audio_key": "d_cilei_huoyong_011",
+      "entry_id": "e_wang_738b",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_012",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "故王之不王，非挟太山以超北海之类也",
+      "highlight_span": [
+        4,
+        5
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“王”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“王”在此属名词活用作动词，意为“称王、称霸”。名词作动词：保民而王",
+      "tts_text": "故王之不王，非挟太山以超北海之类也",
+      "audio_key": "d_cilei_huoyong_012",
+      "entry_id": "e_wang_738b",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_013",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "王之不王，是折枝之类也。",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“王”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“王”在此属名词活用作动词，意为“称王、称霸”。名词作动词：保民而王",
+      "tts_text": "王之不王，是折枝之类也。",
+      "audio_key": "d_cilei_huoyong_013",
+      "entry_id": "e_wang_738b",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_014",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "老者衣帛食肉，黎民不饥不寒，然而不王者，未之有也。",
+      "highlight_span": [
+        17,
+        18
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“王”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“王”在此属名词活用作动词，意为“称王、称霸”。名词作动词：保民而王",
+      "tts_text": "老者衣帛食肉，黎民不饥不寒，然而不旺者，未之有也。",
+      "audio_key": "d_cilei_huoyong_014",
+      "entry_id": "e_wang_738b",
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "王",
+          "pinyin": "wàng",
+          "note": "podu:王"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_015",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "百姓皆以王为爱也，臣固知王之不忍也。",
+      "highlight_span": [
+        3,
+        4
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“以”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“以”在此属意动用法（以……为……/认为……），意为“认为”。百姓皆以王为爱：百姓都认为大王吝惜",
+      "tts_text": "百姓皆以王为爱也，臣固知王之不忍也。",
+      "audio_key": "d_cilei_huoyong_015",
+      "entry_id": "e_yi_4ee5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_016",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "曰：\"王无异于百姓之以王为爱也。",
+      "highlight_span": [
+        10,
+        11
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“以”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作状语",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        }
+      ],
+      "explanation": "词类活用：“以”在此属意动用法（以……为……/认为……），意为“认为”。百姓皆以王为爱：百姓都认为大王吝惜",
+      "tts_text": "曰：\"王无异于百姓之以王为爱也。",
+      "audio_key": "d_cilei_huoyong_016",
+      "entry_id": "e_yi_4ee5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_017",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "曰：\"邹人与楚人战，则王以为孰胜？",
+      "highlight_span": [
+        12,
+        13
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“以”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“以”在此属意动用法（以……为……/认为……），意为“认为”。百姓皆以王为爱：百姓都认为大王吝惜",
+      "tts_text": "曰：\"邹人与楚人战，则王以为孰胜？",
+      "audio_key": "d_cilei_huoyong_017",
+      "entry_id": "e_yi_4ee5",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_018",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "shidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "曰：\"然则王之所大欲可知已：欲辟土地，朝秦楚，莅中国而抚四夷也。",
+      "highlight_span": [
+        19,
+        20
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“朝”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“朝”在此属使动用法（使……怎么样），意为“使……朝拜”。朝秦楚：使秦国楚国来朝拜",
+      "tts_text": "曰：\"然则王之所大欲可知已：欲辟土地，朝秦楚，莅中国而抚四夷也。",
+      "audio_key": "d_cilei_huoyong_018",
+      "entry_id": "e_chao_671d",
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_019",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "yidong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "曰：\"王无异于百姓之以王为爱也。",
+      "highlight_span": [
+        5,
+        6
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“异”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": true
+        },
+        {
+          "id": "B",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "C",
+          "text": "名词活用作动词",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“异”在此属意动用法（以……为……/认为……），意为“对……感到诧异”。王无异于百姓之以王为爱也：意动用法",
+      "tts_text": "曰：\"王无异于百姓之以王为爱也。",
+      "audio_key": "d_cilei_huoyong_019",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    },
+    {
+      "drill_id": "d_cilei_huoyong_020",
+      "drill_type": "cilei_huoyong",
+      "sub_type": "ming_zuo_dong",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "prompt_sentence": "权，然后知轻重",
+      "highlight_span": [
+        0,
+        1
+      ],
+      "source_work": "齐桓晋文之事",
+      "question": "句中加点词“权”的词类活用类型是？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "使动用法（使……怎么样）",
+          "is_correct": false
+        },
+        {
+          "id": "B",
+          "text": "名词活用作动词",
+          "is_correct": true
+        },
+        {
+          "id": "C",
+          "text": "意动用法（以……为……/认为……）",
+          "is_correct": false
+        },
+        {
+          "id": "D",
+          "text": "名词活用作状语",
+          "is_correct": false
+        }
+      ],
+      "explanation": "词类活用：“权”在此属名词活用作动词，意为“称量”。权，然后知轻重。名词作动词",
+      "tts_text": "权，然后知轻重",
+      "audio_key": "d_cilei_huoyong_020",
+      "entry_id": null,
+      "context_pinyin": [],
+      "verified": true
+    }
+  ]
+}

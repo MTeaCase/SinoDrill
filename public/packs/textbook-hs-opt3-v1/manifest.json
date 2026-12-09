@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "pack_id": "textbook-hs-opt3-v1",
+  "pack_type": "textbook",
+  "title": "统编版高中语文选择性必修下册文言精读包",
+  "description": "收录统编版高中语文选择性必修下册 13 篇文言诗文、逐段译文及教材对齐注释。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "textbook_volume": "hs_opt3",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "senior",
+    "hs_opt3"
+  ],
+  "counts": {
+    "wordbooks": 1,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 13,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "a8f4e148045c9f718c1725b397b9642bc6d1097fb32028665e212677c618a916",
+      "size_bytes": 2969,
+      "item_count": 1
+    },
+    {
+      "kind": "passages",
+      "file": "passages.json",
+      "sha256": "bd827adf097211f78d555f9f80453db8578c51e10680aeb6bc3d860114128ebd",
+      "size_bytes": 433888,
+      "item_count": 13
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

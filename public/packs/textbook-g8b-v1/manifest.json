@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "pack_id": "textbook-g8b-v1",
+  "pack_type": "textbook",
+  "title": "统编版八年级下册文言精读包",
+  "description": "收录统编版八年级下册文言精读包共 8 篇文言文精读正文、逐段译文与 173 条教材对齐注释。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "textbook_volume": "g8b",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "junior",
+    "g8b"
+  ],
+  "counts": {
+    "wordbooks": 1,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 8,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "f642851afddfccb7f3e9720c8bd7ebbee142dbf75304b9b2ec80fb4537537aef",
+      "size_bytes": 2266,
+      "item_count": 1
+    },
+    {
+      "kind": "passages",
+      "file": "passages.json",
+      "sha256": "8855a7b081a781d2b0ecea6b8b8c24fd6c21aeb78013668e2915e39398087a43",
+      "size_bytes": 92604,
+      "item_count": 8
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/entries.schema.json",
+  "title": "SinoDrill Lexicon Entries Shard",
+  "description": "Schema for entries_*.json shards containing simplified headwords, etymology branches separated by traditional form (trad_form), sense derivation graphs, and textbook-aligned senses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "shard_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Entry"
+      }
+    }
+  },
+  "$defs": {
+    "StageTag": {
+      "type": "string",
+      "enum": [
+        "junior",
+        "senior",
+        "junior_core",
+        "senior_core",
+        "zhongkao_core",
+        "gaokao_120",
+        "xuci_18",
+        "g7a",
+        "g7b",
+        "g8a",
+        "g8b",
+        "g9a",
+        "g9b",
+        "hs_req1",
+        "hs_req2",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3"
+      ]
+    },
+    "SenseGraphNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "node_type",
+        "tier"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Node identifier unique within this branch's sense_graph."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short gloss displayed inside the SVG/Canvas node (typically 2-8 Chinese characters)."
+        },
+        "sense_id": {
+          "type": ["string", "null"],
+          "pattern": "^s_[a-z0-9_]+$",
+          "description": "Linked sense_id in entry.senses[], or null if this node represents a non-tested archaic root."
+        },
+        "node_type": {
+          "type": "string",
+          "enum": ["root", "extended", "borrowed", "grammaticalized"],
+          "description": "Semantic role: root (本义), extended (引申义), borrowed (假借义), or grammaticalized (虚化义)."
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Deterministic layout depth (0 = root/本义, 1 = primary extension, 2+ = secondary)."
+        }
+      }
+    },
+    "SenseGraphEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "relation"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "extension",
+            "metaphor",
+            "metonymy",
+            "specialization",
+            "generalization",
+            "grammaticalization",
+            "loan",
+            "causative"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional short Chinese connector label (e.g. 引申, 比喻, 借代, 虚化)."
+        }
+      }
+    },
+    "EtymologyBranch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "branch_id",
+        "trad_form",
+        "seal_glyph_key",
+        "shuowen_raw",
+        "shuowen_plain",
+        "extension_summary",
+        "sense_graph"
+      ],
+      "properties": {
+        "branch_id": {
+          "type": "string",
+          "pattern": "^b_[a-z0-9_]+$",
+          "description": "Stable branch ID. Simplified characters merging multiple traditional forms (e.g. 发 -> 發/髮, 适 -> 適/适) MUST split into separate branches."
+        },
+        "trad_form": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "description": "Traditional/orthodox character form governing this etymology branch (e.g. 兵, 發, 髮)."
+        },
+        "seal_glyph_key": {
+          "type": ["string", "null"],
+          "pattern": "^U\\+[0-9A-F]{4,6}$",
+          "description": "Lookup key in glyphs_seal.json matching trad_form (e.g. U+5175), or null for compounds / unavailable seal glyphs."
+        },
+        "shuowen_raw": {
+          "type": "string",
+          "description": "Original Shuowen Jiezi (说文解字) entry text, or empty string for modern compounds."
+        },
+        "shuowen_plain": {
+          "type": "string",
+          "description": "Plain-Chinese student-friendly explanation of the glyph origin and original meaning."
+        },
+        "extension_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One-sentence narrative tracing how senses branch from the original meaning."
+        },
+        "sense_graph": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodes", "edges"],
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/SenseGraphNode" }
+            },
+            "edges": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/SenseGraphEdge" }
+            }
+          }
+        }
+      }
+    },
+    "Sense": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sense_id",
+        "branch_id",
+        "trad_form",
+        "pinyin",
+        "pos",
+        "gloss",
+        "textbook_gloss_align",
+        "stage_tags",
+        "grammar_tags",
+        "mnemonic_tip",
+        "extra_distractors",
+        "verified"
+      ],
+      "properties": {
+        "sense_id": {
+          "type": "string",
+          "pattern": "^s_[a-z0-9_]+$",
+          "description": "Stable FSRS scheduling unit key (e.g. s_bing_5175_01)."
+        },
+        "branch_id": {
+          "type": "string",
+          "pattern": "^b_[a-z0-9_]+$",
+          "description": "References an EtymologyBranch.branch_id within the parent entry."
+        },
+        "trad_form": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "description": "Traditional form for this specific sense; must match its parent branch's trad_form."
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mainland China Putonghua tone-marked pinyin (e.g. bīng, fā, fà)."
+        },
+        "pos": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Part of speech label in Chinese (e.g. 名词, 动词, 形容词, 副词, 介词, 连词, 代词, 助词, 叹词, 兼词, 固定结构)."
+        },
+        "gloss": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concise quiz-ready definition displayed on answer choices (typically <= 14 chars)."
+        },
+        "textbook_gloss_align": {
+          "type": "string",
+          "description": "Exact or verbatim TongBian textbook footnote wording aligned to this sense (empty string if extra-curricular)."
+        },
+        "stage_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/StageTag" }
+        },
+        "grammar_tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "description": "Grammar phenomena associated with this sense (e.g. tongjia, gujin_yiyi, cilei_huoyong, shidong, yidong)."
+        },
+        "mnemonic_tip": {
+          "type": "string",
+          "description": "Short memory hook or etymological cue shown after answering or on hint request."
+        },
+        "extra_distractors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Fallback plausible distractor glosses (e.g. modern false-friend meanings) used when same-char/conflict-group distractors are fewer than 3."
+        },
+        "conflict_group": {
+          "type": ["string", "null"],
+          "pattern": "^cg_[a-z0-9_]+$",
+          "description": "Optional confusion cluster ID linking semantically or visually confusable senses across entries (e.g. cg_military, cg_go_visit)."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True if cross-checked against TongBian textbook footnotes or curated exam reference."
+        }
+      }
+    },
+    "Entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry_id",
+        "char",
+        "category",
+        "stage_tags",
+        "wordbook_ids",
+        "radical",
+        "ids_decomposition",
+        "etymology_branches",
+        "senses"
+      ],
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^e_[a-z0-9]+_[0-9a-f]{4,6}(?:_[0-9a-f]{4,6})*$",
+          "description": "Deterministic entry key: e_<pinyin_ascii>_<hex_codepoint(s)> (e.g. e_bing_5175, e_suoyi_6240_4ee5)."
+        },
+        "char": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "description": "Mainland China simplified Chinese headword (1 char for shici/xuci, 2-4 chars for compound)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["shici", "xuci", "compound"]
+        },
+        "stage_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/StageTag" }
+        },
+        "wordbook_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^wb_[a-z0-9_]+$"
+          }
+        },
+        "radical": {
+          "type": "string",
+          "description": "Primary Kangxi/GB radical (e.g. 八, 丘); empty string allowed for multi-char compounds."
+        },
+        "ids_decomposition": {
+          "type": "string",
+          "description": "Ideographic Description Sequence (e.g. ⿱丘八) for structural breakdown."
+        },
+        "etymology_branches": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EtymologyBranch" }
+        },
+        "senses": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Sense" }
+        }
+      }
+    }
+  }
+}

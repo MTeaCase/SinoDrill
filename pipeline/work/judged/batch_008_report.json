@@ -1,0 +1,180 @@
+{
+  "batch_id": "batch_008",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 15,
+    "total_sentences": 122,
+    "issues_found_and_fixed": 21,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zhi_6cbb_04",
+      "rule": "pos_mismatch",
+      "message": "治 (s_zhi_6cbb_04, '太平/安定') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zhu_8bf8_01",
+      "rule": "pos_mismatch",
+      "message": "诸 (s_zhu_8bf8_01, '众/各') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zhu_8bf8_02",
+      "rule": "pos_mismatch",
+      "message": "诸 (s_zhu_8bf8_02, '之于（兼词）') 原词性 '动词' 修正为 '兼词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zhu_8bf8_03",
+      "rule": "pos_mismatch",
+      "message": "诸 (s_zhu_8bf8_03, '之乎（兼词）') 原词性 '动词' 修正为 '兼词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zei_8d3c_02",
+      "rule": "pos_mismatch",
+      "message": "贼 (s_zei_8d3c_02, '刺客') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zei_8d3c_03",
+      "rule": "pos_mismatch",
+      "message": "贼 (s_zei_8d3c_03, '奸臣/敌人') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zu_65cf_04",
+      "rule": "pos_mismatch",
+      "message": "族 (s_zu_65cf_04, '筋骨交错聚集处') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zu_65cf_05",
+      "rule": "pos_mismatch",
+      "message": "族 (s_zu_65cf_05, '一般的/普通的') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zu_5352_04",
+      "rule": "pos_mismatch",
+      "message": "卒 (s_zu_5352_04, \"通'猝'（突然）\") 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zu_5352_05",
+      "rule": "pos_mismatch",
+      "message": "卒 (s_zu_5352_05, '终究、最终') 原词性 '副词/连词（兼实词边缘：士兵、死）' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zu_5352_07",
+      "rule": "pos_mismatch",
+      "message": "卒 (s_zu_5352_07, '终究、到底') 原词性 '副词/连词（兼实词边缘：士兵、死）' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_zou_8d70_01_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_zou_8d70_01_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zuo_5de6_01",
+      "rule": "pos_mismatch",
+      "message": "左 (s_zuo_5de6_01, '左边') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zuo_5de6_02",
+      "rule": "pos_mismatch",
+      "message": "左 (s_zuo_5de6_02, '较低的地位') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zuo_5de6_03",
+      "rule": "pos_mismatch",
+      "message": "左 (s_zuo_5de6_03, '身边侍从') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_zuo_5750_02",
+      "rule": "pos_mismatch",
+      "message": "坐 (s_zuo_5750_02, \"座位（通'座'）\") 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_ceng_66fe_02_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_ceng_66fe_02_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_ceng_66fe_02_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_ceng_66fe_02_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_duan_77ed_01",
+      "rule": "pos_mismatch",
+      "message": "短 (s_duan_77ed_01, '短/不足') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_duan_77ed_02",
+      "rule": "pos_mismatch",
+      "message": "短 (s_duan_77ed_02, '短处/缺点') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_dai_902e_02",
+      "rule": "pos_mismatch",
+      "message": "逮 (s_dai_902e_02, '等到') 原词性 '动词' 修正为 '介词'。",
+      "auto_fixed": true
+    }
+  ]
+}

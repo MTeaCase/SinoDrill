@@ -1,0 +1,509 @@
+/**
+ * Shared utilities for SinoDrill EdgeOne Pages Sync Edge Functions.
+ * Pure Web Standards (V8 Edge Runtime compatible: no Node.js built-ins).
+ */
+
+const SYNC_KEY_PATTERN = /^[A-Za-z0-9_-]{24,128}$/;
+const FSRS_STATES = new Set(['New', 'Learning', 'Review', 'Relearning']);
+const PLATFORMS = new Set(['web', 'android']);
+const THEME_STYLES = new Set(['paper', 'minimal']);
+const COLOR_MODES = new Set(['light', 'dark', 'system']);
+const BOOKMARK_TYPES = new Set(['entry', 'sense', 'sentence', 'drill', 'passage']);
+
+const encoder = new TextEncoder();
+
+export function getEnvVar(context, name, fallback = '') {
+  const fromCtx = context?.env?.[name];
+  if (fromCtx !== undefined && fromCtx !== null && fromCtx !== '') {
+    return String(fromCtx);
+  }
+  const fromGlobal = typeof globalThis !== 'undefined' ? globalThis[name] : undefined;
+  if (fromGlobal !== undefined && fromGlobal !== null && fromGlobal !== '') {
+    return String(fromGlobal);
+  }
+  return fallback;
+}
+
+export function buildCorsHeaders(context) {
+  const allowedRaw = getEnvVar(context, 'SYNC_ALLOWED_ORIGINS', '*');
+  const requestOrigin = context.request.headers.get('Origin') || '';
+
+  let allowOrigin = '*';
+  if (allowedRaw !== '*') {
+    const allowedList = allowedRaw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (requestOrigin && allowedList.includes(requestOrigin)) {
+      allowOrigin = requestOrigin;
+    } else if (allowedList.length > 0) {
+      allowOrigin = allowedList[0];
+    }
+  }
+
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Sync-Key, If-None-Match',
+    'Access-Control-Expose-Headers': 'ETag, X-Sync-Updated-At, X-Sync-Backend',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+}
+
+export function jsonResponse(context, status, body, extraHeaders = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store, no-cache, max-age=0',
+      ...buildCorsHeaders(context),
+      ...extraHeaders,
+    },
+  });
+}
+
+export function handlePreflight(context) {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      ...buildCorsHeaders(context),
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+export async function sha256Hex(input) {
+  const bytes = typeof input === 'string' ? encoder.encode(input) : input;
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+export async function resolveSyncKey(context) {
+  const url = new URL(context.request.url);
+  if (url.searchParams.has('key') || url.searchParams.has('sync_key')) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'SYNC_KEY_IN_QUERY_FORBIDDEN',
+      message: '请勿将同步口令放在 URL 查询参数中，请通过请求头 X-Sync-Key 传递。',
+    };
+  }
+
+  const rawKey = (context.request.headers.get('X-Sync-Key') || '').trim();
+  if (!SYNC_KEY_PATTERN.test(rawKey)) {
+    return {
+      ok: false,
+      status: 401,
+      error: 'INVALID_SYNC_KEY',
+      message: 'X-Sync-Key 必须为 24–128 位高熵 URL 安全字符 ([A-Za-z0-9_-])。',
+    };
+  }
+
+  const keyHash = await sha256Hex(`sinodrill:sync:v1:${rawKey}`);
+  return {
+    ok: true,
+    keyHash,
+    kvKey: `sync:v1:${keyHash}`,
+    r2Key: `backups/v1/${keyHash}.json`,
+  };
+}
+
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
+}
+
+function isValidIsoDate(val) {
+  return typeof val === 'string' && val.length >= 10 && !Number.isNaN(Date.parse(val));
+}
+
+/**
+ * Lightweight runtime validator aligned with public/schema/backup_v1.schema.json.
+ */
+export function validateBackupV1(data) {
+  if (!isPlainObject(data)) {
+    return '备份根节点必须为 JSON 对象';
+  }
+  if (data.schema_version !== 1) {
+    return 'schema_version 必须为 1';
+  }
+  if (data.fsrs_config_version !== 'fsrs-6-v1') {
+    return 'fsrs_config_version 必须为 "fsrs-6-v1"';
+  }
+  if (!PLATFORMS.has(data.client_platform)) {
+    return 'client_platform 必须为 "web" 或 "android"';
+  }
+  if (!isValidIsoDate(data.exported_at)) {
+    return 'exported_at 必须为合法 ISO-8601 时间字符串';
+  }
+  if (
+    data.client_version !== undefined &&
+    (typeof data.client_version !== 'string' ||
+      !/^[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$/.test(data.client_version))
+  ) {
+    return 'client_version 格式不合法';
+  }
+
+  const s = data.settings;
+  if (!isPlainObject(s)) {
+    return 'settings 必须为对象';
+  }
+  if (!THEME_STYLES.has(s.themeStyle) || !COLOR_MODES.has(s.colorMode)) {
+    return 'settings.themeStyle 或 colorMode 不合法';
+  }
+  if (typeof s.activeWordbookId !== 'string' || !/^wb_[a-z0-9_]+$/.test(s.activeWordbookId)) {
+    return 'settings.activeWordbookId 格式不合法';
+  }
+  if (typeof s.ttsRate !== 'number' || s.ttsRate < 0.5 || s.ttsRate > 1.5) {
+    return 'settings.ttsRate 必须在 0.5–1.5 之间';
+  }
+  if (!Number.isInteger(s.dailyNewLimit) || s.dailyNewLimit < 1 || s.dailyNewLimit > 200) {
+    return 'settings.dailyNewLimit 必须为 1–200 的整数';
+  }
+  if (!Number.isInteger(s.dailyReviewLimit) || s.dailyReviewLimit < 1 || s.dailyReviewLimit > 500) {
+    return 'settings.dailyReviewLimit 必须为 1–500 的整数';
+  }
+
+  const requiredArrays = [
+    'sense_states',
+    'drill_states',
+    'review_logs',
+    'bookmarks',
+    'installed_packs',
+  ];
+  for (const field of requiredArrays) {
+    if (!Array.isArray(data[field])) {
+      return `${field} 必须为数组`;
+    }
+  }
+
+  for (let i = 0; i < data.sense_states.length; i += 1) {
+    const item = data.sense_states[i];
+    if (
+      !isPlainObject(item) ||
+      typeof item.sense_id !== 'string' ||
+      !/^s_[a-z0-9_]+$/.test(item.sense_id) ||
+      !FSRS_STATES.has(item.state) ||
+      !Number.isInteger(item.reps) ||
+      item.reps < 0
+    ) {
+      return `sense_states[${i}] 缺少必要字段或格式不合法`;
+    }
+  }
+
+  for (let i = 0; i < data.drill_states.length; i += 1) {
+    const item = data.drill_states[i];
+    if (
+      !isPlainObject(item) ||
+      typeof item.drill_id !== 'string' ||
+      !/^d_[a-z0-9_]+$/.test(item.drill_id) ||
+      !FSRS_STATES.has(item.state)
+    ) {
+      return `drill_states[${i}] 缺少必要字段或格式不合法`;
+    }
+  }
+
+  for (let i = 0; i < data.review_logs.length; i += 1) {
+    const item = data.review_logs[i];
+    if (
+      !isPlainObject(item) ||
+      typeof item.log_id !== 'string' ||
+      item.log_id.length === 0 ||
+      ![1, 2, 3, 4].includes(item.rating)
+    ) {
+      return `review_logs[${i}] 缺少必要字段或评分不合法`;
+    }
+  }
+
+  for (let i = 0; i < data.bookmarks.length; i += 1) {
+    const item = data.bookmarks[i];
+    if (
+      !isPlainObject(item) ||
+      !BOOKMARK_TYPES.has(item.target_type) ||
+      typeof item.target_id !== 'string' ||
+      item.target_id.length === 0
+    ) {
+      return `bookmarks[${i}] 缺少必要字段或类型不合法`;
+    }
+  }
+
+  for (let i = 0; i < data.installed_packs.length; i += 1) {
+    const item = data.installed_packs[i];
+    if (
+      !isPlainObject(item) ||
+      typeof item.pack_id !== 'string' ||
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.pack_id)
+    ) {
+      return `installed_packs[${i}] 缺少合法 pack_id`;
+    }
+  }
+
+  return null;
+}
+
+export function resolveKVNamespace(context) {
+  const bindingName = getEnvVar(context, 'SYNC_KV_NAMESPACE', 'SINODRILL_SYNC_KV');
+  if (context?.env?.[bindingName]) {
+    return context.env[bindingName];
+  }
+  if (typeof globalThis !== 'undefined' && globalThis[bindingName]) {
+    return globalThis[bindingName];
+  }
+  return null;
+}
+
+function toHex(arrayBuffer) {
+  return Array.from(new Uint8Array(arrayBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function hmacSha256(keyBytes, message) {
+  const cryptoKey = await crypto.subtle.importKey(
+    'raw',
+    typeof keyBytes === 'string' ? encoder.encode(keyBytes) : keyBytes,
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  return crypto.subtle.sign('HMAC', cryptoKey, encoder.encode(message));
+}
+
+function resolveR2Config(context) {
+  const accountId = getEnvVar(context, 'R2_ACCOUNT_ID');
+  const endpoint =
+    getEnvVar(context, 'R2_ENDPOINT') ||
+    (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : '');
+  const bucket = getEnvVar(context, 'R2_BUCKET');
+  const accessKeyId = getEnvVar(context, 'R2_ACCESS_KEY_ID');
+  const secretAccessKey = getEnvVar(context, 'R2_SECRET_ACCESS_KEY');
+
+  if (!endpoint || !bucket || !accessKeyId || !secretAccessKey) {
+    return null;
+  }
+  return {
+    endpoint: endpoint.replace(/\/+$/, ''),
+    bucket,
+    accessKeyId,
+    secretAccessKey,
+  };
+}
+
+/**
+ * Minimal Web-Crypto AWS SigV4 S3 request for Cloudflare R2 (GET / PUT).
+ */
+async function signedR2Fetch(r2Config, method, objectKey, bodyBytes = null, extraHeaders = {}) {
+  const targetUrl = new URL(`${r2Config.endpoint}/${r2Config.bucket}/${objectKey}`);
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
+  const dateStamp = amzDate.slice(0, 8);
+  const region = 'auto';
+  const service = 's3';
+
+  const payloadBytes = bodyBytes || new Uint8Array(0);
+  const payloadHash = await sha256Hex(payloadBytes);
+
+  const signHeaders = {
+    host: targetUrl.host,
+    'x-amz-content-sha256': payloadHash,
+    'x-amz-date': amzDate,
+    ...Object.fromEntries(
+      Object.entries(extraHeaders).map(([k, v]) => [k.toLowerCase(), String(v)])
+    ),
+  };
+
+  const sortedKeys = Object.keys(signHeaders).sort();
+  const canonicalHeaders = sortedKeys.map((k) => `${k}:${signHeaders[k].trim()}\n`).join('');
+  const signedHeaders = sortedKeys.join(';');
+
+  const canonicalUri = targetUrl.pathname
+    .split('/')
+    .map((seg) => encodeURIComponent(seg))
+    .join('/')
+    .replace(/%2F/g, '/');
+
+  const canonicalRequest = [
+    method.toUpperCase(),
+    canonicalUri,
+    '',
+    canonicalHeaders,
+    signedHeaders,
+    payloadHash,
+  ].join('\n');
+
+  const credentialScope = `${dateStamp}/${region}/${service}/tc3_request`;
+  const stringToSign = [
+    'AWS4-HMAC-SHA256',
+    amzDate,
+    credentialScope,
+    await sha256Hex(canonicalRequest),
+  ].join('\n');
+
+  const kDate = await hmacSha256(`AWS4${r2Config.secretAccessKey}`, dateStamp);
+  const kRegion = await hmacSha256(kDate, region);
+  const kService = await hmacSha256(kRegion, service);
+  const kSigning = await hmacSha256(kService, 'aws4_request');
+  const signature = toHex(await hmacSha256(kSigning, stringToSign));
+
+  const authorization =
+    `AWS4-HMAC-SHA256 Credential=${r2Config.accessKeyId}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
+
+  const fetchHeaders = {
+    ...signHeaders,
+    Authorization: authorization,
+  };
+  delete fetchHeaders.host;
+
+  return fetch(targetUrl.toString(), {
+    method,
+    headers: fetchHeaders,
+    body: method === 'PUT' ? payloadBytes : undefined,
+  });
+}
+
+export async function putSyncObject(context, keyInfo, payloadText, meta) {
+  const backend = getEnvVar(context, 'SYNC_STORAGE_BACKEND', 'kv');
+  const softMax = Number.parseInt(getEnvVar(context, 'SYNC_KV_SOFT_MAX_BYTES', '950000'), 10);
+  const kv = resolveKVNamespace(context);
+  const r2Config = resolveR2Config(context);
+
+  const writeToR2 = async () => {
+    if (!r2Config) {
+      throw new Error('R2 存储后端未配置完整环境变量 (R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY)');
+    }
+    const bytes = encoder.encode(payloadText);
+    const res = await signedR2Fetch(r2Config, 'PUT', keyInfo.r2Key, bytes, {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-amz-meta-sync-etag': meta.etag,
+      'x-amz-meta-updated-at': meta.updated_at,
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`R2 PUT 失败 (${res.status}): ${errText.slice(0, 200)}`);
+    }
+  };
+
+  if (backend === 'r2') {
+    await writeToR2();
+    return 'r2';
+  }
+
+  if (!kv) {
+    if (backend === 'kv_with_r2_fallback' && r2Config) {
+      await writeToR2();
+      return 'r2';
+    }
+    throw new Error('未检测到绑定的 EdgeOne KV 命名空间 (SYNC_KV_NAMESPACE)');
+  }
+
+  if (backend === 'kv_with_r2_fallback' && meta.size_bytes > softMax && r2Config) {
+    await writeToR2();
+    const pointer = JSON.stringify({
+      __storage: 'r2',
+      objectKey: keyInfo.r2Key,
+      etag: meta.etag,
+      updated_at: meta.updated_at,
+      size_bytes: meta.size_bytes,
+    });
+    await kv.put(keyInfo.kvKey, pointer);
+    return 'r2';
+  }
+
+  const envelope = JSON.stringify({
+    __storage: 'kv',
+    etag: meta.etag,
+    updated_at: meta.updated_at,
+    size_bytes: meta.size_bytes,
+    payload: payloadText,
+  });
+
+  try {
+    await kv.put(keyInfo.kvKey, envelope);
+    return 'kv';
+  } catch (err) {
+    if (backend === 'kv_with_r2_fallback' && r2Config) {
+      await writeToR2();
+      const pointer = JSON.stringify({
+        __storage: 'r2',
+        objectKey: keyInfo.r2Key,
+        etag: meta.etag,
+        updated_at: meta.updated_at,
+        size_bytes: meta.size_bytes,
+      });
+      await kv.put(keyInfo.kvKey, pointer);
+      return 'r2';
+    }
+    throw err;
+  }
+}
+
+export async function getSyncObject(context, keyInfo) {
+  const backend = getEnvVar(context, 'SYNC_STORAGE_BACKEND', 'kv');
+  const kv = resolveKVNamespace(context);
+  const r2Config = resolveR2Config(context);
+
+  const readFromR2 = async (objectKey, fallbackMeta = {}) => {
+    if (!r2Config) {
+      throw new Error('R2 存储后端未配置完整环境变量');
+    }
+    const res = await signedR2Fetch(r2Config, 'GET', objectKey);
+    if (res.status === 404) {
+      return null;
+    }
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`R2 GET 失败 (${res.status}): ${errText.slice(0, 200)}`);
+    }
+    const payload = await res.text();
+    const headerEtag = res.headers.get('x-amz-meta-sync-etag');
+    const headerUpdatedAt = res.headers.get('x-amz-meta-updated-at');
+    const computedEtag = fallbackMeta.etag || headerEtag || `"${(await sha256Hex(payload)).slice(0, 32)}"`;
+    return {
+      backend: 'r2',
+      payload,
+      etag: computedEtag,
+      updated_at: fallbackMeta.updated_at || headerUpdatedAt || new Date().toISOString(),
+    };
+  };
+
+  if (backend === 'r2') {
+    return readFromR2(keyInfo.r2Key);
+  }
+
+  if (!kv) {
+    if (backend === 'kv_with_r2_fallback' && r2Config) {
+      return readFromR2(keyInfo.r2Key);
+    }
+    throw new Error('未检测到绑定的 EdgeOne KV 命名空间 (SYNC_KV_NAMESPACE)');
+  }
+
+  const raw = await kv.get(keyInfo.kvKey);
+  if (!raw) {
+    return null;
+  }
+
+  const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  if (parsed.__storage === 'r2') {
+    return readFromR2(parsed.objectKey || keyInfo.r2Key, parsed);
+  }
+
+  return {
+    backend: 'kv',
+    payload: parsed.payload,
+    etag: parsed.etag,
+    updated_at: parsed.updated_at,
+  };
+}
+
+export function etagMatches(ifNoneMatchHeader, currentEtag) {
+  if (!ifNoneMatchHeader || !currentEtag) return false;
+  const normalize = (tag) => tag.trim().replace(/^W\//i, '');
+  const target = normalize(currentEtag);
+  return ifNoneMatchHeader
+    .split(',')
+    .map((item) => item.trim())
+    .some((item) => item === '*' || normalize(item) === target);
+}

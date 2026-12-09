@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "pack_id": "textbook-g9a-v1",
+  "pack_type": "textbook",
+  "title": "统编版九年级上册文言精读包",
+  "description": "收录统编版九年级上册文言精读包共 3 篇文言文精读正文、逐段译文与 98 条教材对齐注释。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "textbook_volume": "g9a",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "junior",
+    "g9a"
+  ],
+  "counts": {
+    "wordbooks": 1,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 3,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "b866c63ceda44cd8d0b4aa7f6dc43d416e8ddba947c0523d2490453672fe59ef",
+      "size_bytes": 1075,
+      "item_count": 1
+    },
+    {
+      "kind": "passages",
+      "file": "passages.json",
+      "sha256": "34d1b00d70d3b3754f80079c879f2e172104b7d12f623ec2f192f3017d930132",
+      "size_bytes": 51947,
+      "item_count": 3
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "人工审校锁定的金标准覆写表。Pack Compiler 打包时优先应用此表中的字段，重跑 AGY 洗数或 ETL 绝不会覆盖此处锁定内容。",
+  "entries": {},
+  "sentences": {},
+  "grammar_drills": {}
+}

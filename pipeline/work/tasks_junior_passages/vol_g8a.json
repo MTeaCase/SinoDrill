@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "task_type": "junior_passages_volume",
+  "textbook_volume": "g8a",
+  "pack_id": "textbook-g8a-v1",
+  "wordbook_id": "wb_tb_g8a",
+  "volume_title": "八年级上册",
+  "prompt_ref": "pipeline/prompts/04_enrich_junior.md",
+  "target_output_path": "pipeline/work/enriched_junior_passages/vol_g8a.json",
+  "passage_count": 9,
+  "passages": [
+    {
+      "passage_id": "p_g8a_sanxia",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第三单元",
+      "title": "三峡",
+      "author": "郦道元",
+      "dynasty": "北魏",
+      "source_book": "水经注",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "自三峡七百里中，两岸连山，略无阙处。重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。至于夏水襄陵，沿溯阻绝。或王命急宣，有时朝发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。春冬之时，则素湍绿潭，回清倒影，绝巘多生怪柏，悬泉瀑布，飞漱其间，清荣峻茂，良多趣味。每至晴初霜旦，林寒涧肃，常有高猿长啸，属引凄异，空谷传响，哀转久绝。故渔者歌曰：巴东三峡巫峡长，猿鸣三声泪沾裳。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "属",
+            "pinyin": "zhǔ",
+            "tts_sub": "嘱",
+            "trigger_tags": [
+              "tongjia:属→嘱",
+              "podu:属"
+            ],
+            "examples": [
+              "属予作文以记之",
+              "举酒属客",
+              "属引凄异"
+            ]
+          },
+          {
+            "char": "朝",
+            "pinyin": "zhāo",
+            "tts_sub": "招",
+            "trigger_tags": [
+              "podu:朝"
+            ],
+            "examples": [
+              "朝服衣冠",
+              "朝发白帝",
+              "朝济而夕设版焉",
+              "朝晖夕阴"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "之": "e_zhi_4e4b",
+        "乘": "e_cheng_4e58",
+        "也": "e_ye_4e5f",
+        "于": "e_yu_4e8e",
+        "以": "e_yi_4ee5",
+        "其": "e_qi_5176",
+        "则": "e_ze_5219",
+        "发": "e_fa_53d1",
+        "命": "e_ming_547d",
+        "属": "e_shu_5c5e",
+        "异": "e_yi_5f02",
+        "引": "e_yin_5f15",
+        "或": "e_huo_6216",
+        "故": "e_gu_6545",
+        "无": "e_wu_65e0",
+        "日": "e_ri_65e5",
+        "旦": "e_dan_65e6",
+        "曰": "e_yue_66f0",
+        "朝": "e_chao_671d",
+        "清": "e_qing_6e05",
+        "王": "e_wang_738b",
+        "生": "e_sheng_751f",
+        "略": "e_lve_7565",
+        "疾": "e_ji_75be",
+        "素": "e_su_7d20",
+        "绝": "e_jue_7edd",
+        "者": "e_zhe_8005",
+        "自": "e_zi_81ea",
+        "良": "e_liang_826f",
+        "虽": "e_sui_867d",
+        "见": "e_jian_89c1",
+        "重": "e_zhong_91cd",
+        "间": "e_jian_95f4",
+        "非": "e_fei_975e"
+      }
+    },
+    {
+      "passage_id": "p_g8a_daxie_zhongshu",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第三单元",
+      "title": "答谢中书书",
+      "author": "陶弘景",
+      "dynasty": "南朝齐梁",
+      "source_book": "陶弘景集",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "山川之美，古来共谈。高峰入云，清流见底。两岸石壁，五色交辉。青林翠竹，四时俱备。晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。实是欲界之仙都。自康乐以来，未复有能与其奇者。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "与",
+            "pinyin": "yù",
+            "tts_sub": "玉",
+            "trigger_tags": [
+              "podu:与"
+            ],
+            "examples": [
+              "骞叔之子与师",
+              "未复有能与其奇者"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "与": "e_yu_4e0e",
+        "之": "e_zhi_4e4b",
+        "乐": "e_le_4e50",
+        "云": "e_yun_4e91",
+        "交": "e_jiao_4ea4",
+        "以": "e_yi_4ee5",
+        "俱": "e_ju_4ff1",
+        "入": "e_ru_5165",
+        "其": "e_qi_5176",
+        "复": "e_fu_590d",
+        "奇": "e_qi_5947",
+        "实": "e_shi_5b9e",
+        "日": "e_ri_65e5",
+        "是": "e_shi_662f",
+        "清": "e_qing_6e05",
+        "美": "e_mei_7f8e",
+        "者": "e_zhe_8005",
+        "能": "e_neng_80fd",
+        "自": "e_zi_81ea",
+        "见": "e_jian_89c1"
+      }
+    },
+    {
+      "passage_id": "p_g8a_ji_chengtiansi",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第三单元",
+      "title": "记承天寺夜游",
+      "author": "苏轼",
+      "dynasty": "北宋",
+      "source_book": "苏轼文集",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "元丰六年十月十二日夜，解衣欲睡，月色入户，欣然起行。念无与为乐者，遂至承天寺寻张怀民。怀民亦未寝，相与步于中庭。庭下如积水空明，水中藻、荇交横，盖竹柏影也。何夜无月？何处无竹柏？但少闲人如吾两人者耳。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "下": "e_xia_4e0b",
+        "与": "e_yu_4e0e",
+        "为": "e_wei_4e3a",
+        "乐": "e_le_4e50",
+        "也": "e_ye_4e5f",
+        "于": "e_yu_4e8e",
+        "交": "e_jiao_4ea4",
+        "但": "e_dan_4f46",
+        "何": "e_he_4f55",
+        "入": "e_ru_5165",
+        "如": "e_ru_5982",
+        "寻": "e_xun_5bfb",
+        "少": "e_shao_5c11",
+        "无": "e_wu_65e0",
+        "日": "e_ri_65e5",
+        "明": "e_ming_660e",
+        "然": "e_ran_7136",
+        "盖": "e_gai_76d6",
+        "相": "e_xiang_76f8",
+        "者": "e_zhe_8005",
+        "行": "e_xing_884c",
+        "解": "e_jie_89e3",
+        "起": "e_qi_8d77",
+        "遂": "e_sui_9042"
+      }
+    },
+    {
+      "passage_id": "p_g8a_yu_zhuyuansi",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第三单元",
+      "title": "与朱元思书",
+      "author": "吴均",
+      "dynasty": "南朝梁",
+      "source_book": "艺文类聚",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "风烟俱净，天山共色。从流飘荡，任意东西。自富阳至桐庐一百许里，奇山异水，天下独绝。水皆缥碧，千丈见底。游鱼细石，直视无碍。急湍甚箭，猛浪若奔。夹岸高山，皆生寒树，负势竞上，互相轩邈，争高直指，千百成峰。泉水激石，泠泠作响；好鸟相鸣，嘤嘤成韵。蝉则千转不穷，猿则百叫无绝。鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反。横柯上蔽，在昼犹昏；疏条交映，有时见日。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "反",
+            "pinyin": "fǎn",
+            "tts_sub": "返",
+            "trigger_tags": [
+              "tongjia:反→返"
+            ],
+            "examples": [
+              "寒暑易节，始一反焉",
+              "窥谷忘反"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "下": "e_xia_4e0b",
+        "交": "e_jiao_4ea4",
+        "从": "e_cong_4ece",
+        "任": "e_ren_4efb",
+        "作": "e_zuo_4f5c",
+        "俱": "e_ju_4ff1",
+        "则": "e_ze_5219",
+        "奇": "e_qi_5947",
+        "好": "e_hao_597d",
+        "异": "e_yi_5f02",
+        "息": "e_xi_606f",
+        "意": "e_yi_610f",
+        "无": "e_wu_65e0",
+        "日": "e_ri_65e5",
+        "望": "e_wang_671b",
+        "犹": "e_you_72b9",
+        "独": "e_du_72ec",
+        "甚": "e_shen_751a",
+        "生": "e_sheng_751f",
+        "皆": "e_jie_7686",
+        "相": "e_xiang_76f8",
+        "穷": "e_qiong_7a77",
+        "绝": "e_jue_7edd",
+        "者": "e_zhe_8005",
+        "自": "e_zi_81ea",
+        "若": "e_ruo_82e5",
+        "见": "e_jian_89c1",
+        "许": "e_xu_8bb8",
+        "负": "e_fu_8d1f",
+        "阳": "e_yang_9633"
+      }
+    },
+    {
+      "passage_id": "p_g8a_dedao_duozhu",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第六单元",
+      "title": "得道多助，失道寡助",
+      "author": "孟子及其弟子",
+      "dynasty": "战国",
+      "source_book": "孟子",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "天时不如地利，地利不如人和。三里之城，七里之郭，环而攻之而不胜。夫环而攻之，必有得天时者矣，然而不胜者，是天时不如地利也。城非不高也，池非不深也，兵革非不坚利也，米粟非不多也，委而去之，是地利不如人和也。故曰：域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利。得道者多助，失道者寡助。寡助之至，亲戚畔之；多助之至，天下顺之。以天下之所顺，攻亲戚之所畔，故君子有不战，战必胜矣。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "下": "e_xia_4e0b",
+        "之": "e_zhi_4e4b",
+        "也": "e_ye_4e5f",
+        "亲": "e_qin_4eb2",
+        "以": "e_yi_4ee5",
+        "兵": "e_bing_5175",
+        "去": "e_qu_53bb",
+        "和": "e_he_548c",
+        "固": "e_gu_56fa",
+        "国": "e_guo_56fd",
+        "如": "e_ru_5982",
+        "委": "e_wei_59d4",
+        "得": "e_de_5f97",
+        "所": "e_suo_6240",
+        "故": "e_gu_6545",
+        "是": "e_shi_662f",
+        "曰": "e_yue_66f0",
+        "池": "e_chi_6c60",
+        "然": "e_ran_7136",
+        "者": "e_zhe_8005",
+        "而": "e_er_800c",
+        "胜": "e_sheng_80dc",
+        "道": "e_dao_9053",
+        "非": "e_fei_975e"
+      }
+    },
+    {
+      "passage_id": "p_g8a_fugui_buneng_yin",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第六单元",
+      "title": "富贵不能淫",
+      "author": "孟子及其弟子",
+      "dynasty": "战国",
+      "source_book": "孟子",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "景春曰：公孙衍、张仪岂不诚大丈夫哉？一怒而诸侯惧，安居而天下熄。孟子曰：是焉得为大丈夫乎？子未学礼乎？丈夫之冠也，父命之；女子之嫁也，母命之，往送之门，戒之曰：往之女家，必敬必戒，无违夫子！以顺为正者，妾妇之道也。居天下之广居，立天下之正位，行天下之大道。得志，与民由之；不得志，独行其道。富贵不能淫，贫贱不能移，威武不能屈。此之谓大丈夫。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "下": "e_xia_4e0b",
+        "与": "e_yu_4e0e",
+        "为": "e_wei_4e3a",
+        "之": "e_zhi_4e4b",
+        "乎": "e_hu_4e4e",
+        "也": "e_ye_4e5f",
+        "以": "e_yi_4ee5",
+        "其": "e_qi_5176",
+        "命": "e_ming_547d",
+        "安": "e_an_5b89",
+        "屈": "e_qu_5c48",
+        "得": "e_de_5f97",
+        "志": "e_zhi_5fd7",
+        "无": "e_wu_65e0",
+        "是": "e_shi_662f",
+        "曰": "e_yue_66f0",
+        "焉": "e_yan_7109",
+        "独": "e_du_72ec",
+        "礼": "e_li_793c",
+        "立": "e_li_7acb",
+        "者": "e_zhe_8005",
+        "而": "e_er_800c",
+        "能": "e_neng_80fd",
+        "行": "e_xing_884c",
+        "诚": "e_cheng_8bda",
+        "诸": "e_zhu_8bf8",
+        "道": "e_dao_9053"
+      }
+    },
+    {
+      "passage_id": "p_g8a_shengyu_youhuan",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第六单元",
+      "title": "生于忧患，死于安乐",
+      "author": "孟子及其弟子",
+      "dynasty": "战国",
+      "source_book": "孟子",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "舜发于畎亩之中，傅说举于版筑之间，胶鬲举于鱼盐之中，管夷吾举于士，孙叔敖举于海，百里奚举于市。故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行拂乱其所为，所以动心忍性，曾益其所不能。人恒过，然后能改；困于心，衡于虑，而后作；征于色，发于声，而后喻。入则无法家拂士，出则无敌国外患者，国恒亡。然后知生于忧患而死于安乐也。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "曾",
+            "pinyin": "zēng",
+            "tts_sub": "增",
+            "trigger_tags": [
+              "tongjia:曾→增"
+            ],
+            "examples": [
+              "曾益其所不能"
+            ]
+          },
+          {
+            "char": "衡",
+            "pinyin": "héng",
+            "tts_sub": "横",
+            "trigger_tags": [
+              "tongjia:衡→横"
+            ],
+            "examples": [
+              "困于心，衡于虑",
+              "外连衡而斗诸侯"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "为": "e_wei_4e3a",
+        "举": "e_ju_4e3e",
+        "之": "e_zhi_4e4b",
+        "乐": "e_le_4e50",
+        "也": "e_ye_4e5f",
+        "于": "e_yu_4e8e",
+        "亡": "e_wang_4ea1",
+        "以": "e_yi_4ee5",
+        "任": "e_ren_4efb",
+        "作": "e_zuo_4f5c",
+        "先": "e_xian_5148",
+        "入": "e_ru_5165",
+        "其": "e_qi_5176",
+        "出": "e_chu_51fa",
+        "则": "e_ze_5219",
+        "发": "e_fa_53d1",
+        "国": "e_guo_56fd",
+        "安": "e_an_5b89",
+        "市": "e_shi_5e02",
+        "志": "e_zhi_5fd7",
+        "患": "e_huan_60a3",
+        "所": "e_suo_6240",
+        "故": "e_gu_6545",
+        "敌": "e_di_654c",
+        "无": "e_wu_65e0",
+        "是": "e_shi_662f",
+        "曾": "e_ceng_66fe",
+        "然": "e_ran_7136",
+        "生": "e_sheng_751f",
+        "知": "e_zhi_77e5",
+        "者": "e_zhe_8005",
+        "而": "e_er_800c",
+        "能": "e_neng_80fd",
+        "苦": "e_ku_82e6",
+        "行": "e_xing_884c",
+        "说": "e_shuo_8bf4",
+        "身": "e_shen_8eab",
+        "过": "e_guo_8fc7",
+        "间": "e_jian_95f4"
+      }
+    },
+    {
+      "passage_id": "p_g8a_yugong_yishan",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第六单元",
+      "title": "愚公移山",
+      "author": "列子",
+      "dynasty": "战国",
+      "source_book": "列子",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "太行、王屋二山，方七百里，高万仞，本在冀州之南，河阳之北。北山愚公者，年且九十，面山而居。惩山北之塞，出入之迂也，聚室而谋曰：吾与汝俱平险，指通豫南，达于汉阴，可乎？杂然相许。其妻献疑曰：以君之力，曾不能损魁父之丘，如太行、王屋何？且焉置土石？杂曰：投诸渤海之尾，隐土之北。遂率子孙荷担者三夫，叩石垦壤，箕畚运于渤海之尾。邻人京城氏之孀妻有遗男，始龀，跳往助之。寒暑易节，始一反焉。河曲智叟笑而止之曰：甚矣，汝之不惠！以残年余力，曾不能毁山之一毛，其如土石何？北山愚公长息曰：汝心之固，固不可彻，曾不若孀妻弱子。虽我之死，有子存焉。子又生孙，孙又生子；子又有子，子又有孙；子子孙孙无穷匮也，而山不加增，何苦而不平？河曲智叟亡以应。操蛇之神闻之，惧其不已也，告之于帝。帝感其诚，命夸娥氏二子负二山，一厝朔东，一厝雍南。自此，冀之南，汉之阴，无垄断焉。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "反",
+            "pinyin": "fǎn",
+            "tts_sub": "返",
+            "trigger_tags": [
+              "tongjia:反→返"
+            ],
+            "examples": [
+              "寒暑易节，始一反焉",
+              "窥谷忘反"
+            ]
+          },
+          {
+            "char": "亡",
+            "pinyin": "wú",
+            "tts_sub": "无",
+            "trigger_tags": [
+              "tongjia:亡→无"
+            ],
+            "examples": [
+              "河曲智叟亡以应",
+              "日知其所亡",
+              "身亡所寄"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "matched_entry_ids": {
+        "与": "e_yu_4e0e",
+        "且": "e_qie_4e14",
+        "之": "e_zhi_4e4b",
+        "乎": "e_hu_4e4e",
+        "也": "e_ye_4e5f",
+        "于": "e_yu_4e8e",
+        "亡": "e_wang_4ea1",
+        "以": "e_yi_4ee5",
+        "何": "e_he_4f55",
+        "余": "e_yu_4f59",
+        "俱": "e_ju_4ff1",
+        "入": "e_ru_5165",
+        "其": "e_qi_5176",
+        "出": "e_chu_51fa",
+        "加": "e_jia_52a0",
+        "告": "e_gao_544a",
+        "命": "e_ming_547d",
+        "固": "e_gu_56fa",
+        "塞": "e_sai_585e",
+        "如": "e_ru_5982",
+        "始": "e_shi_59cb",
+        "已": "e_yi_5df2",
+        "平": "e_ping_5e73",
+        "息": "e_xi_606f",
+        "投": "e_tou_6295",
+        "方": "e_fang_65b9",
+        "无": "e_wu_65e0",
+        "易": "e_yi_6613",
+        "曰": "e_yue_66f0",
+        "曾": "e_ceng_66fe",
+        "本": "e_ben_672c",
+        "焉": "e_yan_7109",
+        "然": "e_ran_7136",
+        "率": "e_lv_7387",
+        "王": "e_wang_738b",
+        "甚": "e_shen_751a",
+        "生": "e_sheng_751f",
+        "相": "e_xiang_76f8",
+        "穷": "e_qiong_7a77",
+        "者": "e_zhe_8005",
+        "而": "e_er_800c",
+        "聚": "e_ju_805a",
+        "能": "e_neng_80fd",
+        "自": "e_zi_81ea",
+        "若": "e_ruo_82e5",
+        "苦": "e_ku_82e6",
+        "虽": "e_sui_867d",
+        "行": "e_xing_884c",
+        "许": "e_xu_8bb8",
+        "诚": "e_cheng_8bda",
+        "诸": "e_zhu_8bf8",
+        "谋": "e_mou_8c0b",
+        "负": "e_fu_8d1f",
+        "达": "e_da_8fbe",
+        "通": "e_tong_901a",
+        "遂": "e_sui_9042",
+        "遗": "e_yi_9057",
+        "闻": "e_wen_95fb",
+        "阳": "e_yang_9633",
+        "阴": "e_yin_9634"
+      }
+    },
+    {
+      "passage_id": "p_g8a_zhouyafu_xiliu",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "unit_title": "第六单元",
+      "title": "周亚夫军细柳",
+      "author": "司马迁",
+      "dynasty": "西汉",
+      "source_book": "史记",
+      "genre": "prose",
+      "text_match_status": "matched_public_domain_draft",
+      "verification_note": "请对照中国大陆统编版初中语文教材核对古文正字、分段与标点（注意部分公版草稿可能缺少对话引号或超出教材节选范围，如《北冥有鱼》仅节选至“亦若是则已矣”），补全逐段现代汉语译文与课下注释口径 annotations[]（含精确 Unicode 半开区间 span: [start, end) 及已知词条的 entry_id / sense_id 关联），严格符合 public/schema/passages.schema.json。",
+      "raw_paragraphs": [
+        "文帝之后六年，匈奴大入边。乃以宗正刘礼为将军，军霸上；祝兹侯徐厉为将军，军棘门；以河内守亚夫为将军，军细柳：以备胡。上自劳军。至霸上及棘门军，直驰入，将以下骑送迎。已而之细柳军，军士吏被甲，锐兵刃，彀弓弩，持满。天子先驱至，不得入。先驱曰：天子且至！军门都尉曰：将军令曰：军中闻将军令，不闻天子之诏。居无何，上至，又不得入。于是上乃使使持节诏将军：吾欲入劳军。亚夫乃传言开壁门。壁门士吏谓从属车骑曰：将军约，军中不得驱驰。于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：介胄之士不拜，请以军礼见。天子为动，改容式车。使人称谢：皇帝敬劳将军。成礼而去。既出军门，群臣皆惊。文帝曰：嗟乎，此真将军矣！曩者霸上、棘门军，若儿戏耳，其将固可袭而虏也。至于亚夫，可得而犯邪！称善者久之。"
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": [
+          {
+            "pattern": "一骑红尘|单骑|车骑|骁骑",
+            "char": "骑",
+            "mainland_pinyin": "qí",
+            "forbidden_pinyins": [
+              "jì"
+            ],
+            "note": "大陆统编版教材已按现行普通话审音统读 qí"
+          }
+        ]
+      },
+      "matched_entry_ids": {
+        "下": "e_xia_4e0b",
+        "且": "e_qie_4e14",
+        "为": "e_wei_4e3a",
+        "乃": "e_nai_4e43",
+        "之": "e_zhi_4e4b",
+        "乎": "e_hu_4e4e",
+        "也": "e_ye_4e5f",
+        "于": "e_yu_4e8e",
+        "从": "e_cong_4ece",
+        "令": "e_ling_4ee4",
+        "以": "e_yi_4ee5",
+        "何": "e_he_4f55",
+        "使": "e_shi_4f7f",
+        "先": "e_xian_5148",
+        "入": "e_ru_5165",
+        "兵": "e_bing_5175",
+        "其": "e_qi_5176",
+        "内": "e_nei_5185",
+        "出": "e_chu_51fa",
+        "去": "e_qu_53bb",
+        "及": "e_ji_53ca",
+        "善": "e_shan_5584",
+        "固": "e_gu_56fa",
+        "属": "e_shu_5c5e",
+        "已": "e_yi_5df2",
+        "开": "e_kai_5f00",
+        "徐": "e_xu_5f90",
+        "得": "e_de_5f97",
+        "文": "e_wen_6587",
+        "无": "e_wu_65e0",
+        "既": "e_ji_65e2",
+        "是": "e_shi_662f",
+        "曰": "e_yue_66f0",
+        "犯": "e_fan_72af",
+        "皆": "e_jie_7686",
+        "礼": "e_li_793c",
+        "者": "e_zhe_8005",
+        "而": "e_er_800c",
+        "胡": "e_hu_80e1",
+        "自": "e_zi_81ea",
+        "若": "e_ruo_82e5",
+        "行": "e_xing_884c",
+        "被": "e_bei_88ab",
+        "见": "e_jian_89c1",
+        "言": "e_yan_8a00",
+        "请": "e_qing_8bf7",
+        "谢": "e_xie_8c22",
+        "闻": "e_wen_95fb",
+        "驰": "e_chi_9a70"
+      }
+    }
+  ]
+}

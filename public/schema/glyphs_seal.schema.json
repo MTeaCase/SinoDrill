@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/glyphs_seal.schema.json",
+  "title": "SinoDrill Small Seal Script Vector Glyphs",
+  "description": "Schema for glyphs_seal.json storing normalized SVG path data for Xiaozhuan (小篆) glyphs keyed by traditional-form Unicode codepoints (e.g. U+5175).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "viewBox",
+    "source_font",
+    "license",
+    "glyphs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "viewBox": {
+      "type": "string",
+      "const": "0 0 1000 1000",
+      "description": "Normalized SVG coordinate box with Y-down origin matching Web SVG and Compose PathParser."
+    },
+    "source_font": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source seal script typeface name and version (e.g. Open Xiaozhuan / Shuowen Xiaozhuan)."
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "description": "SPDX or open font license identifier for attribution."
+    },
+    "glyphs": {
+      "type": "object",
+      "description": "Dictionary mapping uppercase Unicode key (U+XXXX / U+XXXXX) to vector glyph record.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^U\\+[0-9A-F]{4,6}$": {
+          "$ref": "#/$defs/SealGlyph"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "SealGlyph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "char",
+        "trad_form",
+        "path_d"
+      ],
+      "properties": {
+        "char": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "description": "Mainland simplified character headword associated with this glyph."
+        },
+        "trad_form": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "description": "Traditional/orthodox character corresponding to the U+XXXX key."
+        },
+        "path_d": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SVG path 'd' attribute string normalized to viewBox 0 0 1000 1000 (supports M/L/Q/C/Z commands compatible with both SVG and Android PathParser)."
+        },
+        "unicode_seal": {
+          "type": ["string", "null"],
+          "pattern": "^U\\+[0-9A-F]{4,6}$",
+          "description": "Optional Private Use Area or proposed Unicode Seal Script codepoint."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "batch_id": "batch_006",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 15,
+    "total_sentences": 188,
+    "issues_found_and_fixed": 24,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_tu_5f92_03",
+      "rule": "pos_mismatch",
+      "message": "徒 (s_tu_5f92_03, '服劳役的人、刑徒') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_tu_5f92_04",
+      "rule": "pos_mismatch",
+      "message": "徒 (s_tu_5f92_04, '空、白白地') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_wang_738b_01",
+      "rule": "pos_mismatch",
+      "message": "王 (s_wang_738b_01, '君王') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_wang_671b_03",
+      "rule": "pos_mismatch",
+      "message": "望 (s_wang_671b_03, '名望、声望') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_wang_671b_04",
+      "rule": "pos_mismatch",
+      "message": "望 (s_wang_671b_04, '农历每月十五') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_e_6076_01",
+      "rule": "pos_mismatch",
+      "message": "恶 (s_e_6076_01, '罪恶、过失') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_e_6076_02",
+      "rule": "pos_mismatch",
+      "message": "恶 (s_e_6076_02, '恶劣、粗劣') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_e_6076_04",
+      "rule": "pos_mismatch",
+      "message": "恶 (s_e_6076_04, '哪里、怎么') 原词性 '副词' 修正为 '代词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_wei_5fae_03",
+      "rule": "pos_mismatch",
+      "message": "微 (s_wei_5fae_03, '含蓄、精微') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_wei_5fae_04",
+      "rule": "pos_mismatch",
+      "message": "微 (s_wei_5fae_04, '地位低、卑贱') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xiang_76f8_02",
+      "rule": "pos_mismatch",
+      "message": "相 (s_xiang_76f8_02, '相貌') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xiang_76f8_05",
+      "rule": "pos_mismatch",
+      "message": "相 (s_xiang_76f8_05, '相随、一同') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xiang_76f8_06",
+      "rule": "pos_mismatch",
+      "message": "相 (s_xiang_76f8_06, '偏指一方') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xin_4fe1_01",
+      "rule": "pos_mismatch",
+      "message": "信 (s_xin_4fe1_01, '诚信') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xin_4fe1_04",
+      "rule": "pos_mismatch",
+      "message": "信 (s_xin_4fe1_04, '确实、实在') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xin_4fe1_05",
+      "rule": "pos_mismatch",
+      "message": "信 (s_xin_4fe1_05, '随意、听任') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_xin_4fe1_06_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_xin_4fe1_06_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xing_5174_04",
+      "rule": "pos_mismatch",
+      "message": "兴 (s_xing_5174_04, '兴致') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xing_884c_02",
+      "rule": "pos_mismatch",
+      "message": "行 (s_xing_884c_02, '行为、品行') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xing_884c_05",
+      "rule": "pos_mismatch",
+      "message": "行 (s_xing_884c_05, '将要') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xing_5e78_01",
+      "rule": "pos_mismatch",
+      "message": "幸 (s_xing_5e78_01, '侥幸') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xing_5e78_02",
+      "rule": "pos_mismatch",
+      "message": "幸 (s_xing_5e78_02, '幸运、福分') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xing_5e78_05",
+      "rule": "pos_mismatch",
+      "message": "幸 (s_xing_5e78_05, '幸而') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_xiu_4fee_05",
+      "rule": "pos_mismatch",
+      "message": "修 (s_xiu_4fee_05, '长、高') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "description": "Web (Vitest) 与 Android (JUnit) 必须共同通过的跨端黄金测试向量，用于硬校验双端在码位切片、2x2 主题解析、自动评分映射、TTS 选择与备份互通上 100% 一致。",
+  "unicode_span_cases": [
+    {
+      "id": "bmp_basic",
+      "text": "学而时习之，不亦说乎？",
+      "span": [8, 9],
+      "expected_slice": "说",
+      "expected_prefix": "学而时习之，不亦",
+      "expected_suffix": "乎？"
+    },
+    {
+      "id": "cjk_ext_b_surrogate_pair",
+      "text": "𠀀之谓也，不亦说乎？",
+      "span": [1, 2],
+      "expected_slice": "之",
+      "note": "U+20000 在 UTF-16 中占 2 个代理项，但按 Unicode 码位只占 index 0；双端必须用 Array.from / offsetByCodePoints 切出 '之'"
+    },
+    {
+      "id": "multi_char_surface",
+      "text": "微斯人，吾谁与归？",
+      "span": [4, 8],
+      "expected_slice": "吾谁与归"
+    }
+  ],
+  "theme_resolution_cases": [
+    { "themeStyle": "paper", "colorMode": "light", "systemIsDark": true, "expectedThemeKey": "paper-light", "expectedLightStatusBarIcons": false },
+    { "themeStyle": "paper", "colorMode": "dark", "systemIsDark": false, "expectedThemeKey": "paper-dark", "expectedLightStatusBarIcons": true },
+    { "themeStyle": "paper", "colorMode": "system", "systemIsDark": true, "expectedThemeKey": "paper-dark", "expectedLightStatusBarIcons": true },
+    { "themeStyle": "minimal", "colorMode": "light", "systemIsDark": true, "expectedThemeKey": "minimal-light", "expectedLightStatusBarIcons": false },
+    { "themeStyle": "minimal", "colorMode": "dark", "systemIsDark": false, "expectedThemeKey": "minimal-dark", "expectedLightStatusBarIcons": true },
+    { "themeStyle": "minimal", "colorMode": "system", "systemIsDark": false, "expectedThemeKey": "minimal-light", "expectedLightStatusBarIcons": false }
+  ],
+  "rating_mapping_cases": [
+    { "correct": false, "usedHint": false, "hesitatedOrChanged": false, "elapsedMs": 3200, "markedEasy": false, "expectedRating": 1 },
+    { "correct": true, "usedHint": true, "hesitatedOrChanged": false, "elapsedMs": 4500, "markedEasy": false, "expectedRating": 1 },
+    { "correct": true, "usedHint": false, "hesitatedOrChanged": true, "elapsedMs": 4200, "markedEasy": false, "expectedRating": 2 },
+    { "correct": true, "usedHint": false, "hesitatedOrChanged": false, "elapsedMs": 12500, "markedEasy": false, "expectedRating": 2 },
+    { "correct": true, "usedHint": false, "hesitatedOrChanged": false, "elapsedMs": 3800, "markedEasy": false, "expectedRating": 3 },
+    { "correct": true, "usedHint": false, "hesitatedOrChanged": false, "elapsedMs": 2100, "markedEasy": true, "expectedRating": 4 }
+  ],
+  "tts_selection_cases": [
+    {
+      "text": "学而时习之，不亦说乎？",
+      "tts_text": "学而时习之，不亦悦乎？",
+      "audio_key": "sent_g7a_lunyu_01",
+      "hasLocalAudioPack": false,
+      "hasSystemZhVoice": true,
+      "expectedMode": "system_tts",
+      "expectedSpokenText": "学而时习之，不亦悦乎？",
+      "expectedRate": 0.88
+    },
+    {
+      "text": "学而时习之，不亦说乎？",
+      "tts_text": "学而时习之，不亦悦乎？",
+      "audio_key": "sent_g7a_lunyu_01",
+      "hasLocalAudioPack": true,
+      "hasSystemZhVoice": true,
+      "expectedMode": "local_audio",
+      "expectedAudioKey": "sent_g7a_lunyu_01"
+    },
+    {
+      "text": "学而时习之，不亦说乎？",
+      "tts_text": "学而时习之，不亦悦乎？",
+      "audio_key": "sent_g7a_lunyu_01",
+      "hasLocalAudioPack": false,
+      "hasSystemZhVoice": false,
+      "expectedMode": "visual_pinyin_fallback"
+    }
+  ],
+  "fsrs_mastery_cases": [
+    { "state": "New", "stability": 0.0, "expectedMastered": false },
+    { "state": "Learning", "stability": 8.5, "expectedMastered": false },
+    { "state": "Review", "stability": 6.99, "expectedMastered": false },
+    { "state": "Review", "stability": 7.0, "expectedMastered": true },
+    { "state": "Relearning", "stability": 12.0, "expectedMastered": false }
+  ],
+  "backup_roundtrip_fixture": {
+    "schema_version": 1,
+    "exported_at": "2026-12-09T14:00:00Z",
+    "client_platform": "web",
+    "fsrs_config_version": "fsrs-6-default-v1",
+    "settings": {
+      "themeStyle": "paper",
+      "colorMode": "system",
+      "activeWordbookId": "wb_gk_120_shici",
+      "ttsRate": 0.88,
+      "dailyNewLimit": 20,
+      "dailyReviewLimit": 80
+    },
+    "sense_states": [
+      {
+        "sense_id": "s_bing_5175_01",
+        "due": "2026-12-16T14:00:00Z",
+        "stability": 7.42,
+        "difficulty": 4.85,
+        "elapsed_days": 3,
+        "scheduled_days": 7,
+        "reps": 3,
+        "lapses": 0,
+        "state": "Review",
+        "last_review": "2026-12-09T14:00:00Z",
+        "recent_sentence_ids": ["sent_bing_5175_01_001"]
+      }
+    ],
+    "drill_states": [],
+    "review_logs": [],
+    "bookmarks": ["e_bing_5175"],
+    "installed_packs": [
+      { "pack_id": "core-exam-v1", "version": "1.0.0", "installed_at": "2026-12-09T13:00:00Z" },
+      { "pack_id": "textbook-g7a-v1", "version": "1.0.0", "installed_at": "2026-12-09T13:05:00Z" }
+    ]
+  }
+}

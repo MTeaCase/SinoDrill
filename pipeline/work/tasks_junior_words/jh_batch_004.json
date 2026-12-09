@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "task_type": "junior_core_words_batch",
+  "batch_id": "jh_batch_004",
+  "prompt_ref": "pipeline/prompts/04_enrich_junior.md",
+  "target_output_path": "pipeline/work/enriched_junior_words/jh_batch_004.json",
+  "entry_count": 15,
+  "chars": [
+    "美",
+    "名",
+    "命",
+    "明",
+    "谋",
+    "能",
+    "宁",
+    "平",
+    "齐",
+    "起",
+    "气",
+    "前",
+    "遣",
+    "强",
+    "窃"
+  ],
+  "items": [
+    {
+      "entry_id": "e_mei_7f8e",
+      "char": "美",
+      "category": "shici",
+      "trad_form": "美",
+      "multi_trad_candidates": [
+        "美"
+      ],
+      "radical": "羊",
+      "shuowen_wordhead": "美",
+      "shuowen_raw": "甘也。从羊从大。羊在六畜主給膳也。美與善同意。",
+      "seal_glyph_key": "U+7F8E",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3DAA3",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "山川之美，古来共谈。",
+          "work": "答谢中书书",
+          "author": "陶弘景",
+          "dynasty": "南朝齐梁",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "忽逢桃花林，夹岸数百步，中无杂树，芳草鲜美，落英缤纷。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "土地平旷，屋舍俨然，有良田美池桑竹之属。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "是马也，虽有千里之能，食不饱，力不足，才美不外见，且欲与常马等不可得，安求其能千里也？",
+          "work": "马说",
+          "author": "韩愈",
+          "dynasty": "唐",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ming_540d",
+      "char": "名",
+      "category": "shici",
+      "trad_form": "名",
+      "multi_trad_candidates": [
+        "名"
+      ],
+      "radical": "口",
+      "shuowen_wordhead": "名",
+      "shuowen_raw": "自命也。从口从夕。夕者，冥也。冥不相見，故以口自名。",
+      "seal_glyph_key": "U+540D",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3D3B3",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "昨夜见军帖，可汗大点兵，军书十二卷，卷卷有爷名。",
+          "work": "木兰诗",
+          "author": "佚名",
+          "dynasty": "南北朝",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "山不在高，有仙则名。",
+          "work": "陋室铭",
+          "author": "刘禹锡",
+          "dynasty": "唐",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "其船背稍夷，则题名其上，文曰天启壬戌秋日，虞山王毅叔远甫刻，细若蚊足，钩画了了，其色墨。",
+          "work": "核舟记",
+          "author": "魏学洢",
+          "dynasty": "明",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "北冥有鱼，其名为鲲。",
+          "work": "北冥有鱼",
+          "author": "庄子及其后学",
+          "dynasty": "战国",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ming_547d",
+      "char": "命",
+      "category": "shici",
+      "trad_form": "命",
+      "multi_trad_candidates": [
+        "命"
+      ],
+      "radical": "口",
+      "shuowen_wordhead": "命",
+      "shuowen_raw": "使也。从口从令。",
+      "seal_glyph_key": "U+547D",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3D3B9",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "或王命急宣，有时朝发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+          "work": "三峡",
+          "author": "郦道元",
+          "dynasty": "北魏",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "丈夫之冠也，父命之；女子之嫁也，母命之，往送之门，戒之曰：往之女家，必敬必戒，无违夫子！",
+          "work": "富贵不能淫",
+          "author": "孟子及其弟子",
+          "dynasty": "战国",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "帝感其诚，命夸娥氏二子负二山，一厝朔东，一厝雍南。",
+          "work": "愚公移山",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "《兑命》曰：学学半，其此之谓乎！",
+          "work": "虽有嘉肴",
+          "author": "戴圣编",
+          "dynasty": "西汉",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ming_660e",
+      "char": "明",
+      "category": "shici",
+      "trad_form": "明",
+      "multi_trad_candidates": [
+        "明"
+      ],
+      "radical": "朙",
+      "shuowen_wordhead": "朙",
+      "shuowen_raw": "照也。从月从囧。凡朙之屬皆从朙。",
+      "seal_glyph_key": "U+660E",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3E38F",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "非淡泊无以明志，非宁静无以致远。",
+          "work": "诫子书",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "归来见天子，天子坐明堂。",
+          "work": "木兰诗",
+          "author": "佚名",
+          "dynasty": "南北朝",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "晋陶渊明独爱菊。",
+          "work": "爱莲说",
+          "author": "周敦颐",
+          "dynasty": "北宋",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "庭下如积水空明，水中藻、荇交横，盖竹柏影也。",
+          "work": "记承天寺夜游",
+          "author": "苏轼",
+          "dynasty": "北宋",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_mou_8c0b",
+      "char": "谋",
+      "category": "shici",
+      "trad_form": "謀",
+      "multi_trad_candidates": [
+        "謀"
+      ],
+      "radical": "言",
+      "shuowen_wordhead": "謀",
+      "shuowen_raw": "慮難曰謀。从言某聲。",
+      "seal_glyph_key": "U+8B00",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3D6AB",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "《学而》曾子曰：吾日三省吾身：为人谋而不忠乎？",
+          "work": "《论语》十二章",
+          "author": "孔子及其弟子",
+          "dynasty": "春秋",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "惩山北之塞，出入之迂也，聚室而谋曰：吾与汝俱平险，指通豫南，达于汉阴，可乎？",
+          "work": "愚公移山",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "是故谋闭而不兴，盗窃乱贼而不作，故外户而不闭。",
+          "work": "大道之行也",
+          "author": "戴圣编",
+          "dynasty": "西汉",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "其乡人曰：肉食者谋之，又何间焉？",
+          "work": "曹刿论战",
+          "author": "左丘明",
+          "dynasty": "春秋",
+          "textbook_volume": "g9b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_neng_80fd",
+      "char": "能",
+      "category": "shici",
+      "trad_form": "能",
+      "multi_trad_candidates": [
+        "能"
+      ],
+      "radical": "能",
+      "shuowen_wordhead": "能",
+      "shuowen_raw": "熊屬。足似鹿。从肉㠯聲。能獸堅中，故稱賢能；而彊壯，稱能傑也。凡能之屬皆从能。",
+      "seal_glyph_key": "U+80FD",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3ECD8",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "淫慢则不能励精，险躁则不能治性。",
+          "work": "诫子书",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "晓之者曰：日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。",
+          "work": "杞人忧天",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？",
+          "work": "木兰诗",
+          "author": "佚名",
+          "dynasty": "南北朝",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "自康乐以来，未复有能与其奇者。",
+          "work": "答谢中书书",
+          "author": "陶弘景",
+          "dynasty": "南朝齐梁",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ning_5b81",
+      "char": "宁",
+      "category": "shici",
+      "trad_form": "寧",
+      "multi_trad_candidates": [
+        "寧"
+      ],
+      "radical": "丂",
+      "shuowen_wordhead": "寧",
+      "shuowen_raw": "願詞也。从丂寍聲。",
+      "seal_glyph_key": "U+5BE7",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3DDE3",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "非淡泊无以明志，非宁静无以致远。",
+          "work": "诫子书",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ping_5e73",
+      "char": "平",
+      "category": "shici",
+      "trad_form": "平",
+      "multi_trad_candidates": [
+        "平"
+      ],
+      "radical": "亏",
+      "shuowen_wordhead": "平",
+      "shuowen_raw": "語平舒也。从亏从八。八，分也。爰禮說。",
+      "seal_glyph_key": null,
+      "has_seal_svg": false,
+      "unicode_seal": null,
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "惩山北之塞，出入之迂也，聚室而谋曰：吾与汝俱平险，指通豫南，达于汉阴，可乎？",
+          "work": "愚公移山",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "子又生孙，孙又生子；子又有子，子又有孙；子子孙孙无穷匮也，而山不加增，何苦而不平？",
+          "work": "愚公移山",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "土地平旷，屋舍俨然，有良田美池桑竹之属。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "又用篆章一，文曰初平山人，其色丹。",
+          "work": "核舟记",
+          "author": "魏学洢",
+          "dynasty": "明",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_qi_9f50",
+      "char": "齐",
+      "category": "shici",
+      "trad_form": "齊",
+      "multi_trad_candidates": [
+        "齊"
+      ],
+      "radical": "齊",
+      "shuowen_wordhead": "齊",
+      "shuowen_raw": "禾麥吐穗上平也。象形。凡亝之屬皆从亝。",
+      "seal_glyph_key": "U+9F4A",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3E3BA",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "《齐谐》者，志怪者也。",
+          "work": "北冥有鱼",
+          "author": "庄子及其后学",
+          "dynasty": "战国",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "十年春，齐师伐我。",
+          "work": "曹刿论战",
+          "author": "左丘明",
+          "dynasty": "春秋",
+          "textbook_volume": "g9b",
+          "is_textbook": true
+        },
+        {
+          "text": "齐人三鼓。",
+          "work": "曹刿论战",
+          "author": "左丘明",
+          "dynasty": "春秋",
+          "textbook_volume": "g9b",
+          "is_textbook": true
+        },
+        {
+          "text": "齐师败绩。",
+          "work": "曹刿论战",
+          "author": "左丘明",
+          "dynasty": "春秋",
+          "textbook_volume": "g9b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_qi_8d77",
+      "char": "起",
+      "category": "shici",
+      "trad_form": "起",
+      "multi_trad_candidates": [
+        "起"
+      ],
+      "radical": "走",
+      "shuowen_wordhead": "起",
+      "shuowen_raw": "能立也。从走巳聲。",
+      "seal_glyph_key": "U+8D77",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3D47A",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "”兄女曰：“未若柳絮因风起。",
+          "work": "咏雪",
+          "author": "刘义庆",
+          "dynasty": "南朝宋",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "屠暴起，以刀劈狼首，又数刀毙之。",
+          "work": "狼",
+          "author": "蒲松龄",
+          "dynasty": "清",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "元丰六年十月十二日夜，解衣欲睡，月色入户，欣然起行。",
+          "work": "记承天寺夜游",
+          "author": "苏轼",
+          "dynasty": "北宋",
+          "textbook_volume": "g8a",
+          "is_textbook": true
+        },
+        {
+          "text": "蜩与学鸠笑之曰：我决起而飞，抢榆枋而止，时则不至，而控于地而已矣，奚以之九万里而南为？",
+          "work": "北冥有鱼",
+          "author": "庄子及其后学",
+          "dynasty": "战国",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_qi_6c14",
+      "char": "气",
+      "category": "shici",
+      "trad_form": "氣",
+      "multi_trad_candidates": [
+        "氣"
+      ],
+      "radical": "米",
+      "shuowen_wordhead": "氣",
+      "shuowen_raw": "饋客芻米也。从米气聲。《春秋傳》曰：“齊人來氣諸矦。”",
+      "seal_glyph_key": "U+6C23",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3E46C",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "又有忧彼之所忧者，因往晓之，曰：天，积气耳，亡处亡气。",
+          "work": "杞人忧天",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "其人曰：天果积气，日月星宿，不当坠耶？",
+          "work": "杞人忧天",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "晓之者曰：日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。",
+          "work": "杞人忧天",
+          "author": "列子",
+          "dynasty": "战国",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "朔气传金柝，寒光照铁衣。",
+          "work": "木兰诗",
+          "author": "佚名",
+          "dynasty": "南北朝",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_qian_524d",
+      "char": "前",
+      "category": "shici",
+      "trad_form": "前",
+      "multi_trad_candidates": [
+        "前"
+      ],
+      "radical": "止",
+      "shuowen_wordhead": "前",
+      "shuowen_raw": "不行而進謂之歬。从止在舟上。",
+      "seal_glyph_key": null,
+      "has_seal_svg": false,
+      "unicode_seal": null,
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "复投之，后狼止而前狼又至。",
+          "work": "狼",
+          "author": "蒲松龄",
+          "dynasty": "清",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "屠大窘，恐前后受其敌。",
+          "work": "狼",
+          "author": "蒲松龄",
+          "dynasty": "清",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "狼不敢前，眈眈相向。",
+          "work": "狼",
+          "author": "蒲松龄",
+          "dynasty": "清",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        },
+        {
+          "text": "少时，一狼径去，其一犬坐于前。",
+          "work": "狼",
+          "author": "蒲松龄",
+          "dynasty": "清",
+          "textbook_volume": "g7a",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_qian_9063",
+      "char": "遣",
+      "category": "shici",
+      "trad_form": "遣",
+      "multi_trad_candidates": [
+        "遣"
+      ],
+      "radical": "辵",
+      "shuowen_wordhead": "遣",
+      "shuowen_raw": "縱也。从辵𠳋聲。",
+      "seal_glyph_key": "U+9063",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3D513",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "康肃笑而遣之。",
+          "work": "卖油翁",
+          "author": "欧阳修",
+          "dynasty": "北宋",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "太守即遣人随其往，寻向所志，遂迷，不复得路。",
+          "work": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_qiang_5f3a",
+      "char": "强",
+      "category": "shici",
+      "trad_form": "強",
+      "multi_trad_candidates": [
+        "強"
+      ],
+      "radical": "虫",
+      "shuowen_wordhead": "強",
+      "shuowen_raw": "蚚也。从虫弘聲。",
+      "seal_glyph_key": "U+5F37",
+      "has_seal_svg": true,
+      "unicode_seal": "U+3F76B",
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "强",
+            "pinyin": "qiǎng",
+            "tts_sub": "抢",
+            "trigger_tags": [
+              "podu:强"
+            ],
+            "examples": [
+              "乃强起扶杖",
+              "强自取柱"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "策勋十二转，赏赐百千强。",
+          "work": "木兰诗",
+          "author": "佚名",
+          "dynasty": "南北朝",
+          "textbook_volume": "g7b",
+          "is_textbook": true
+        },
+        {
+          "text": "知不足，然后能自反也；知困，然后能自强也。",
+          "work": "虽有嘉肴",
+          "author": "戴圣编",
+          "dynasty": "西汉",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        },
+        {
+          "text": "余强饮三大白而别。",
+          "work": "湖心亭看雪",
+          "author": "张岱",
+          "dynasty": "明末清初",
+          "textbook_volume": "g9a",
+          "is_textbook": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_qie_7a83",
+      "char": "窃",
+      "category": "shici",
+      "trad_form": "竊",
+      "multi_trad_candidates": [
+        "竊"
+      ],
+      "radical": "",
+      "shuowen_wordhead": "",
+      "shuowen_raw": "",
+      "seal_glyph_key": null,
+      "has_seal_svg": false,
+      "unicode_seal": null,
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_sentences": [
+        {
+          "text": "是故谋闭而不兴，盗窃乱贼而不作，故外户而不闭。",
+          "work": "大道之行也",
+          "author": "戴圣编",
+          "dynasty": "西汉",
+          "textbook_volume": "g8b",
+          "is_textbook": true
+        }
+      ]
+    }
+  ]
+}

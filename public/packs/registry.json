@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "curriculum_standard": "CN-TongBian-2024",
+  "updated_at": "2026-12-09T14:12:21Z",
+  "packs": [
+    {
+      "pack_id": "core-exam-v1",
+      "pack_type": "core",
+      "title": "SinoDrill 中高考文言核心离线包",
+      "description": "内置核心词库：274个中高考高频文言实虚词、说文解字小篆矢量字源、引申义图谱、统编教材与课外迁移例句及五大语法专项题库。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": true,
+      "stage_coverage": [
+        "junior",
+        "senior",
+        "junior_core",
+        "senior_core",
+        "zhongkao_core",
+        "gaokao_120",
+        "xuci_18"
+      ],
+      "manifest_url": "core-exam-v1/manifest.json",
+      "manifest_sha256": "0276f3742e2160e4d3d14881d5dd42a09015e53a7cf26699279dd1ce8cc5999d",
+      "total_size_bytes": 5254863,
+      "dependencies": [],
+      "counts_preview": {
+        "entries": 274,
+        "senses": 933,
+        "sentences": 2684,
+        "grammar_drills": 109,
+        "passages": 0
+      }
+    },
+    {
+      "pack_id": "textbook-hs-req1-v1",
+      "pack_type": "textbook",
+      "title": "统编版高中语文必修上册文言精读包",
+      "description": "收录统编版高中语文必修上册 16 篇文言诗文、逐段译文及教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "hs_req1",
+      "stage_coverage": [
+        "senior",
+        "hs_req1"
+      ],
+      "manifest_url": "textbook-hs-req1-v1/manifest.json",
+      "manifest_sha256": "9ff5a9249c4fbdd90bff1e7455b4aa112fb8d0fdebaa76a5b8c909fcb98b11bf",
+      "total_size_bytes": 320097,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 16
+      }
+    },
+    {
+      "pack_id": "textbook-hs-req2-v1",
+      "pack_type": "textbook",
+      "title": "统编版高中语文必修下册文言精读包",
+      "description": "收录统编版高中语文必修下册 14 篇文言诗文、逐段译文及教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "hs_req2",
+      "stage_coverage": [
+        "senior",
+        "hs_req2"
+      ],
+      "manifest_url": "textbook-hs-req2-v1/manifest.json",
+      "manifest_sha256": "8e9368b72a7b0a3ba89c28e05bc86cc0dcd19113ce952a7603b9b66c8272a80a",
+      "total_size_bytes": 688957,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 14
+      }
+    },
+    {
+      "pack_id": "textbook-hs-opt1-v1",
+      "pack_type": "textbook",
+      "title": "统编版高中语文选择性必修上册文言精读包",
+      "description": "收录统编版高中语文选择性必修上册 10 篇文言诗文、逐段译文及教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "hs_opt1",
+      "stage_coverage": [
+        "senior",
+        "hs_opt1"
+      ],
+      "manifest_url": "textbook-hs-opt1-v1/manifest.json",
+      "manifest_sha256": "54c1abcfacd203d715358ec9adaab3f12d7fe604a0d45460ed79b3219a86abf0",
+      "total_size_bytes": 290098,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 10
+      }
+    },
+    {
+      "pack_id": "textbook-hs-opt2-v1",
+      "pack_type": "textbook",
+      "title": "统编版高中语文选择性必修中册文言精读包",
+      "description": "收录统编版高中语文选择性必修中册 8 篇文言诗文、逐段译文及教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "hs_opt2",
+      "stage_coverage": [
+        "senior",
+        "hs_opt2"
+      ],
+      "manifest_url": "textbook-hs-opt2-v1/manifest.json",
+      "manifest_sha256": "113761e4296d656675469c8f124905d708be82f6cf5bdc0396966abc5f085d04",
+      "total_size_bytes": 389940,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 8
+      }
+    },
+    {
+      "pack_id": "textbook-hs-opt3-v1",
+      "pack_type": "textbook",
+      "title": "统编版高中语文选择性必修下册文言精读包",
+      "description": "收录统编版高中语文选择性必修下册 13 篇文言诗文、逐段译文及教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "hs_opt3",
+      "stage_coverage": [
+        "senior",
+        "hs_opt3"
+      ],
+      "manifest_url": "textbook-hs-opt3-v1/manifest.json",
+      "manifest_sha256": "fe4a88a854601cf6238256a386d4d9aa81b08b5a757481e7a1d6dcf3eb2a7c6f",
+      "total_size_bytes": 436857,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 13
+      }
+    },
+    {
+      "pack_id": "textbook-g7a-v1",
+      "pack_type": "textbook",
+      "title": "统编版七年级上册文言精读包",
+      "description": "收录统编版七年级上册文言精读包共 7 篇文言文精读正文、逐段译文与 155 条教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "g7a",
+      "stage_coverage": [
+        "junior",
+        "g7a"
+      ],
+      "manifest_url": "textbook-g7a-v1/manifest.json",
+      "manifest_sha256": "01235466676ea566614dc7e0819c793c3e3d17dd4de3d684b1bdec5eb9ed3bb4",
+      "total_size_bytes": 79058,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 7
+      }
+    },
+    {
+      "pack_id": "textbook-g7b-v1",
+      "pack_type": "textbook",
+      "title": "统编版七年级下册文言精读包",
+      "description": "收录统编版七年级下册文言精读包共 7 篇文言文精读正文、逐段译文与 156 条教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "g7b",
+      "stage_coverage": [
+        "junior",
+        "g7b"
+      ],
+      "manifest_url": "textbook-g7b-v1/manifest.json",
+      "manifest_sha256": "186418b150f3e15f9cca06542e99a2fb546a72ceae44658be1b686a0994eb5a4",
+      "total_size_bytes": 82726,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 7
+      }
+    },
+    {
+      "pack_id": "textbook-g8a-v1",
+      "pack_type": "textbook",
+      "title": "统编版八年级上册文言精读包",
+      "description": "收录统编版八年级上册文言精读包共 9 篇文言文精读正文、逐段译文与 174 条教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "g8a",
+      "stage_coverage": [
+        "junior",
+        "g8a"
+      ],
+      "manifest_url": "textbook-g8a-v1/manifest.json",
+      "manifest_sha256": "eadac2218a115b16ccbe4b4247084e2ad89f8072b5962b6917e6c4c888f1d785",
+      "total_size_bytes": 95075,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 9
+      }
+    },
+    {
+      "pack_id": "textbook-g8b-v1",
+      "pack_type": "textbook",
+      "title": "统编版八年级下册文言精读包",
+      "description": "收录统编版八年级下册文言精读包共 8 篇文言文精读正文、逐段译文与 173 条教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "g8b",
+      "stage_coverage": [
+        "junior",
+        "g8b"
+      ],
+      "manifest_url": "textbook-g8b-v1/manifest.json",
+      "manifest_sha256": "fc5a24a31d7eb67643078966db881977a7999c3afa4308e30c7da57f0a978cfa",
+      "total_size_bytes": 94870,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 8
+      }
+    },
+    {
+      "pack_id": "textbook-g9a-v1",
+      "pack_type": "textbook",
+      "title": "统编版九年级上册文言精读包",
+      "description": "收录统编版九年级上册文言精读包共 3 篇文言文精读正文、逐段译文与 98 条教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "g9a",
+      "stage_coverage": [
+        "junior",
+        "g9a"
+      ],
+      "manifest_url": "textbook-g9a-v1/manifest.json",
+      "manifest_sha256": "58155e696a1565db0f02b61b48223f4c177ecc2b91df3b1481e280dc1d6fd00e",
+      "total_size_bytes": 53022,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 3
+      }
+    },
+    {
+      "pack_id": "textbook-g9b-v1",
+      "pack_type": "textbook",
+      "title": "统编版九年级下册文言精读包",
+      "description": "收录统编版九年级下册文言精读包共 6 篇文言文精读正文、逐段译文与 202 条教材对齐注释。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "textbook_volume": "g9b",
+      "stage_coverage": [
+        "junior",
+        "g9b"
+      ],
+      "manifest_url": "textbook-g9b-v1/manifest.json",
+      "manifest_sha256": "e32777f256b368efb1dd2c982859b6dbc70d60a6c09220d2c90fd1cde1eb5536",
+      "total_size_bytes": 115785,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 6
+      }
+    }
+  ]
+}

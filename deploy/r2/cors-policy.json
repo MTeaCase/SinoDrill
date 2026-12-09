@@ -1,0 +1,23 @@
+[
+  {
+    "AllowedOrigins": [
+      "https://app.sinodrill.example.com",
+      "https://sinodrill.pages.edgeone.app",
+      "http://localhost:5173",
+      "http://127.0.0.1:5173"
+    ],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedHeaders": [
+      "Content-Type",
+      "If-None-Match",
+      "Range"
+    ],
+    "ExposeHeaders": [
+      "ETag",
+      "Content-Length",
+      "Content-Type",
+      "Last-Modified"
+    ],
+    "MaxAgeSeconds": 86400
+  }
+]

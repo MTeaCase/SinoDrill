@@ -1,0 +1,79 @@
+import Dexie, { type Table } from 'dexie';
+import type {
+  BookmarkRecord,
+  DrillFsrsState,
+  Entry,
+  GrammarDrill,
+  InstalledPack,
+  InstalledShard,
+  Passage,
+  ReviewLogRecord,
+  SealGlyph,
+  Sense,
+  SenseFsrsState,
+  Sentence,
+  UserSettings,
+  Wordbook,
+} from '@/types/contracts';
+
+export const DEFAULT_USER_SETTINGS: UserSettings = {
+  id: 'user',
+  themeStyle: 'paper',
+  colorMode: 'system',
+  activeWordbookId: 'wb_gk_120_shici',
+  ttsRate: 0.88,
+  dailyNewLimit: 15,
+  dailyReviewLimit: 80,
+  enableFuzz: false,
+  autoPlayTts: false,
+};
+
+export class SinoDrillDB extends Dexie {
+  // Content tables (pack-owned, wiped/updated per pack_id)
+  wordbooks!: Table<Wordbook, string>;
+  entries!: Table<Entry, string>;
+  senses!: Table<Sense, string>;
+  sentences!: Table<Sentence, string>;
+  grammar_drills!: Table<GrammarDrill, string>;
+  passages!: Table<Passage, string>;
+  seal_glyphs!: Table<SealGlyph, string>;
+  installed_packs!: Table<InstalledPack, string>;
+  installed_shards!: Table<InstalledShard, [string, string]>;
+
+  // User state tables (NO foreign keys to content tables so orphan progress is preserved)
+  sense_states!: Table<SenseFsrsState, string>;
+  drill_states!: Table<DrillFsrsState, string>;
+  review_logs!: Table<ReviewLogRecord, string>;
+  bookmarks!: Table<BookmarkRecord, [BookmarkRecord['target_type'], string]>;
+  settings!: Table<UserSettings, string>;
+
+  constructor(name = 'sinodrill-db') {
+    super(name);
+    this.version(1).stores({
+      wordbooks: 'wordbook_id, pack_id, stage, kind, textbook_volume, order',
+      entries: 'entry_id, pack_id, char, category, *stage_tags, *wordbook_ids',
+      senses: 'sense_id, entry_id, branch_id, pack_id, pos, conflict_group, *stage_tags',
+      sentences: 'sentence_id, sense_id, entry_id, pack_id, [sense_id+verified], *stage_tags',
+      grammar_drills: 'drill_id, pack_id, drill_type, sub_type, entry_id, *stage_tags',
+      passages: 'passage_id, pack_id, textbook_volume, stage',
+      seal_glyphs: 'glyph_key, pack_id, char, trad_form',
+      installed_packs: 'pack_id',
+      installed_shards: '[pack_id+file], pack_id, sha256',
+
+      sense_states: 'sense_id, state, due, [state+due]',
+      drill_states: 'drill_id, state, due, [state+due]',
+      review_logs: 'log_id, target_id, target_type, reviewed_at',
+      bookmarks: '[target_type+target_id], target_type, created_at',
+      settings: 'id',
+    });
+  }
+}
+
+export const db = new SinoDrillDB();
+
+export async function ensureDefaultSettings(database: SinoDrillDB = db): Promise<UserSettings> {
+  const existing = await database.settings.get('user');
+  if (existing) return existing;
+  await database.settings.put({ ...DEFAULT_USER_SETTINGS });
+  return { ...DEFAULT_USER_SETTINGS };
+}

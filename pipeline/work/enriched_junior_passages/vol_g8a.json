@@ -1,0 +1,2791 @@
+{
+  "schema_version": 1,
+  "passages": [
+    {
+      "passage_id": "p_g8a_sanxia",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "三峡",
+      "author": "郦道元",
+      "dynasty": "北魏",
+      "unit_title": "第三单元",
+      "background_note": "选自《水经注校证》，描绘了长江三峡雄奇险峻的山水风光与四季景色变化。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "自三峡七百里中，两岸连山，略无阙处。重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。",
+          "translation": "在七百里长的三峡当中，两岸都是连绵的高山，几乎没有中断的地方。层层叠叠的悬崖峭壁，把天空和太阳都遮蔽了，如果不是在正午或半夜，就看不见太阳和月亮。",
+          "tts_text": "自三峡七百里中，两岸连山，略无缺处。重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。",
+          "audio_key": "p_g8a_sanxia_p00",
+          "annotations": [
+            {
+              "span": [
+                0,
+                1
+              ],
+              "surface": "自",
+              "sense_id": null,
+              "entry_id": "e_zi_81ea",
+              "gloss": "在",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                13,
+                15
+              ],
+              "surface": "略无",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "完全没有",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                15,
+                16
+              ],
+              "surface": "阙",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“缺”，空隙、缺口",
+              "pinyin": "quē",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                28,
+                30
+              ],
+              "surface": "自非",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "如果不是",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                30,
+                32
+              ],
+              "surface": "亭午",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "正午",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                32,
+                34
+              ],
+              "surface": "夜分",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "半夜",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                37,
+                38
+              ],
+              "surface": "曦",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "日光，这里指太阳",
+              "pinyin": "xī",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "至于夏水襄陵，沿溯阻绝。或王命急宣，有时朝发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+          "translation": "到了夏天江水漫上山陵的时候，下行和上行的航道都被阻断了。有时皇帝的命令要紧急传达，早晨从白帝城出发，傍晚就到了江陵，这中间相距一千二百里，即使骑着飞奔的骏马、驾着疾风，也不如这样快。",
+          "tts_text": "至于夏水襄陵，沿溯阻绝。或王命急宣，有时招发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+          "audio_key": "p_g8a_sanxia_p01",
+          "annotations": [
+            {
+              "span": [
+                4,
+                5
+              ],
+              "surface": "襄",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "冲上、漫上",
+              "pinyin": "xiāng",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                7,
+                8
+              ],
+              "surface": "沿",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "顺流而下",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "溯",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "逆流而上",
+              "pinyin": "sù",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                12,
+                13
+              ],
+              "surface": "或",
+              "sense_id": null,
+              "entry_id": "e_huo_6216",
+              "gloss": "有时",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                20,
+                21
+              ],
+              "surface": "朝",
+              "sense_id": null,
+              "entry_id": "e_chao_671d",
+              "gloss": "早晨",
+              "pinyin": "zhāo",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                37,
+                38
+              ],
+              "surface": "虽",
+              "sense_id": null,
+              "entry_id": "e_sui_867d",
+              "gloss": "即使",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                39,
+                40
+              ],
+              "surface": "奔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "飞奔的马（动词用作名词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                45,
+                46
+              ],
+              "surface": "疾",
+              "sense_id": null,
+              "entry_id": "e_ji_75be",
+              "gloss": "快",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "春冬之时，则素湍绿潭，回清倒影，绝巘多生怪柏，悬泉瀑布，飞漱其间，清荣峻茂，良多趣味。",
+          "translation": "春冬季节，白色的急流回旋着清波，碧绿的深潭倒映着景物的影子，极高的山峰上多生长着奇形怪状的柏树，悬泉和瀑布在山峰之间飞速冲荡，水清树荣，山高草盛，实在有很多趣味。",
+          "tts_text": "春冬之时，则素湍绿潭，回清倒影，绝巘多生怪柏，悬泉瀑布，飞漱其间，清荣峻茂，良多趣味。",
+          "audio_key": "p_g8a_sanxia_p02",
+          "annotations": [
+            {
+              "span": [
+                6,
+                7
+              ],
+              "surface": "素",
+              "sense_id": null,
+              "entry_id": "e_su_7d20",
+              "gloss": "白色的",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                7,
+                8
+              ],
+              "surface": "湍",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "急流",
+              "pinyin": "tuān",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                16,
+                18
+              ],
+              "surface": "绝巘",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "极高的山峰",
+              "pinyin": "jué yǎn",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                28,
+                30
+              ],
+              "surface": "飞漱",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "飞速地往下冲荡",
+              "pinyin": "fēi shù",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                38,
+                39
+              ],
+              "surface": "良",
+              "sense_id": null,
+              "entry_id": "e_liang_826f",
+              "gloss": "甚，很",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "每至晴初霜旦，林寒涧肃，常有高猿长啸，属引凄异，空谷传响，哀转久绝。故渔者歌曰：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+          "translation": "每到天刚放晴或下霜的早晨，树林和山涧一片清寒寂静，常常有高处的猿猴拉长声音啼叫，声音接连不断，凄惨悲凉，空旷的山谷里传来猿啼的回声，悲哀婉转，很久才消失。所以渔民唱道：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+          "tts_text": "每至晴初霜旦，林寒涧肃，常有高猿长啸，嘱引凄异，空谷传响，哀转久绝。故渔者歌曰：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+          "audio_key": "p_g8a_sanxia_p03",
+          "annotations": [
+            {
+              "span": [
+                2,
+                4
+              ],
+              "surface": "晴初",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "天刚放晴",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                4,
+                6
+              ],
+              "surface": "霜旦",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "下霜的早晨",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "肃",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "肃杀，凄寒",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                19,
+                20
+              ],
+              "surface": "属",
+              "sense_id": null,
+              "entry_id": "e_shu_5c5e",
+              "gloss": "连接",
+              "pinyin": "zhǔ",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                20,
+                21
+              ],
+              "surface": "引",
+              "sense_id": null,
+              "entry_id": "e_yin_5f15",
+              "gloss": "延长",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                27,
+                28
+              ],
+              "surface": "响",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "回声",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                32,
+                33
+              ],
+              "surface": "绝",
+              "sense_id": null,
+              "entry_id": "e_jue_7edd",
+              "gloss": "消失",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                34,
+                35
+              ],
+              "surface": "故",
+              "sense_id": null,
+              "entry_id": "e_gu_6545",
+              "gloss": "所以",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_daxie_zhongshu",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "答谢中书书",
+      "author": "陶弘景",
+      "dynasty": "南朝齐梁",
+      "unit_title": "第三单元",
+      "background_note": "选自《陶弘景集校注》，是作者写给友人谢征的书信，以清丽简练的笔墨赞美江南山水之美。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "山川之美，古来共谈。高峰入云，清流见底。两岸石壁，五色交辉。青林翠竹，四时俱备。晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。实是欲界之仙都。自康乐以来，未复有能与其奇者。",
+          "translation": "山川景色的美丽，自古以来就是文人雅士共同谈赏的。巍峨的山峰耸入云端，明净的溪流清澈见底。两岸的石壁色彩斑斓，交相辉映。青葱的树林、翠绿的竹子，四季都有。清晨的薄雾将要消散，猿猴和百鸟此起彼伏地啼叫；夕阳快要落山了，潜游在水中的鱼儿争相跳出水面。这里实在是人间的仙境啊！自从南朝的谢灵运以来，就再也没有人能够欣赏这种奇丽的景色了。",
+          "tts_text": "山川之美，古来共谈。高峰入云，清流见底。两岸石壁，五色交辉。青林翠竹，四时俱备。晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。实是欲界之仙都。自康乐以来，未复有能玉其奇者。",
+          "audio_key": "p_g8a_daxie_zhongshu_p00",
+          "annotations": [
+            {
+              "span": [
+                7,
+                9
+              ],
+              "surface": "共谈",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "共同谈赏",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                27,
+                29
+              ],
+              "surface": "交辉",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "交相辉映",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                35,
+                37
+              ],
+              "surface": "四时",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "四季",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                37,
+                38
+              ],
+              "surface": "俱",
+              "sense_id": null,
+              "entry_id": "e_ju_4ff1",
+              "gloss": "全，都",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                43,
+                44
+              ],
+              "surface": "歇",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "消散",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                53,
+                54
+              ],
+              "surface": "颓",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "坠落",
+              "pinyin": "tuí",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                55,
+                57
+              ],
+              "surface": "沉鳞",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "指潜游在水中的鱼（借代）",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                57,
+                59
+              ],
+              "surface": "竞跃",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "争相跳跃",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                75,
+                76
+              ],
+              "surface": "复",
+              "sense_id": null,
+              "entry_id": "e_fu_590d",
+              "gloss": "再，又",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                78,
+                79
+              ],
+              "surface": "与",
+              "sense_id": null,
+              "entry_id": "e_yu_4e0e",
+              "gloss": "参与，这里有“欣赏”“领悟”的意思",
+              "pinyin": "yù",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_ji_chengtiansi",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "记承天寺夜游",
+      "author": "苏轼",
+      "dynasty": "北宋",
+      "unit_title": "第三单元",
+      "background_note": "选自《苏轼文集》，写于作者被贬黄州期间，记叙月夜与友人张怀民在承天寺中庭漫步赏月之乐。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "元丰六年十月十二日夜，解衣欲睡，月色入户，欣然起行。念无与为乐者，遂至承天寺寻张怀民。怀民亦未寝，相与步于中庭。庭下如积水空明，水中藻、荇交横，盖竹柏影也。何夜无月？何处无竹柏？但少闲人如吾两人者耳。",
+          "translation": "元丰六年十月十二日夜晚，我正准备脱衣入睡，月光照进门里，便高兴地起身出门。想到没有可以共同游乐的人，于是到承天寺寻找张怀民。张怀民也还没有睡觉，我们便一起在院子里散步。庭院中的月光宛如积水那样清澈透明，水中好像有水藻、荇菜纵横交错，原来那是竹子和柏树的影子。哪一个夜晚没有月亮？哪一个地方没有竹子和柏树呢？只是缺少像我俩这样清闲的人罢了。",
+          "tts_text": "元丰六年十月十二日夜，解衣欲睡，月色入户，欣然起行。念无与为乐者，遂至承天寺寻张怀民。怀民亦未寝，相与步于中庭。庭下如积水空明，水中藻、荇交横，盖竹柏影也。何夜无月？何处无竹柏？但少闲人如吾两人者耳。",
+          "audio_key": "p_g8a_ji_chengtiansi_p00",
+          "annotations": [
+            {
+              "span": [
+                19,
+                20
+              ],
+              "surface": "户",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "单扇门，门",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                21,
+                23
+              ],
+              "surface": "欣然",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "高兴的样子",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                26,
+                27
+              ],
+              "surface": "念",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "考虑，想到",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                33,
+                34
+              ],
+              "surface": "遂",
+              "sense_id": null,
+              "entry_id": "e_sui_9042",
+              "gloss": "于是，就",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                47,
+                48
+              ],
+              "surface": "寝",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "睡觉",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                49,
+                51
+              ],
+              "surface": "相与",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "共同，一起",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                61,
+                63
+              ],
+              "surface": "空明",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "形容水的澄澈",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                72,
+                73
+              ],
+              "surface": "盖",
+              "sense_id": null,
+              "entry_id": "e_gai_76d6",
+              "gloss": "大概是",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                89,
+                90
+              ],
+              "surface": "但",
+              "sense_id": null,
+              "entry_id": "e_dan_4f46",
+              "gloss": "只是",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                98,
+                99
+              ],
+              "surface": "耳",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "罢了",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_yu_zhuyuansi",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "与朱元思书",
+      "author": "吴均",
+      "dynasty": "南朝梁",
+      "unit_title": "第三单元",
+      "background_note": "选自《艺文类聚》，以骈体书信描绘富阳至桐庐一带富春江的奇山异水，流露出对功名利禄的淡泊之情。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "风烟俱净，天山共色。从流飘荡，任意东西。自富阳至桐庐一百许里，奇山异水，天下独绝。",
+          "translation": "风尘和雾气全部消散了，天空和远山呈现出相同的颜色。乘船随着江流飘荡，任凭船随意向东或向西漂流。从富阳到桐庐大约一百里左右，奇异的山水，是天下独一无二的。",
+          "tts_text": "风烟俱净，天山共色。从流飘荡，任意东西。自富阳至桐庐一百许里，奇山异水，天下独绝。",
+          "audio_key": "p_g8a_yu_zhuyuansi_p00",
+          "annotations": [
+            {
+              "span": [
+                2,
+                3
+              ],
+              "surface": "俱",
+              "sense_id": null,
+              "entry_id": "e_ju_4ff1",
+              "gloss": "全，都",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "从",
+              "sense_id": null,
+              "entry_id": "e_cong_4ece",
+              "gloss": "跟、随",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                17,
+                19
+              ],
+              "surface": "东西",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "向东或向西（方位名词作状语）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                28,
+                29
+              ],
+              "surface": "许",
+              "sense_id": null,
+              "entry_id": "e_xu_8bb8",
+              "gloss": "表示约数，左右",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                38,
+                40
+              ],
+              "surface": "独绝",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "独一无二",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "水皆缥碧，千丈见底。游鱼细石，直视无碍。急湍甚箭，猛浪若奔。",
+          "translation": "江水都是青白色的，深达千丈也能看见水底。游动的鱼儿和细小的石子，一直看下去毫无障碍。湍急的水流比箭还快，凶猛的巨浪就像飞奔的骏马。",
+          "tts_text": "水皆缥碧，千丈见底。游鱼细石，直视无碍。急湍甚箭，猛浪若奔。",
+          "audio_key": "p_g8a_yu_zhuyuansi_p01",
+          "annotations": [
+            {
+              "span": [
+                2,
+                4
+              ],
+              "surface": "缥碧",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "青白色",
+              "pinyin": "piǎo bì",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                15,
+                17
+              ],
+              "surface": "直视",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "一直看下去",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                22,
+                23
+              ],
+              "surface": "甚",
+              "sense_id": null,
+              "entry_id": "e_shen_751a",
+              "gloss": "超过，胜过（比……还快）",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                28,
+                29
+              ],
+              "surface": "奔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "飞奔的马（动词用作名词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "夹岸高山，皆生寒树，负势竞上，互相轩邈，争高直指，千百成峰。泉水激石，泠泠作响；好鸟相鸣，嘤嘤成韵。蝉则千转不穷，猿则百叫无绝。鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反。横柯上蔽，在昼犹昏；疏条交映，有时见日。",
+          "translation": "夹江两岸的高山上，都生长着耐寒常绿的树，山峦凭依着高峻的地势争着向上，仿佛彼此都在争着往高处、远处伸展，争相比高，笔直地指向天空，形成了千百座山峰。泉水冲击着石头，发出泠泠的清脆声响；美丽的鸟儿互相和鸣，发出嘤嘤的和谐鸣声。蝉长久不断地叫着，猿猴千百遍地啼叫不绝。那些极力追求名利的人，看到这些雄奇的山峰，就会平息名利之心；那些治理国家大事的人，看到这些幽美的山谷，就会流连忘返。横斜的树枝在上方遮蔽着，在白天也像黄昏一样昏暗；稀疏的枝条互相掩映，有时还能见到阳光。",
+          "tts_text": "夹岸高山，皆生寒树，负势竞上，互相轩邈，争高直指，千百成峰。泉水激石，泠泠作响；好鸟相鸣，嘤嘤成韵。蝉则千啭不穷，猿则百叫无绝。鸢飞戾天者，望峰息心；经纶世务者，窥谷忘返。横柯上蔽，在昼犹昏；疏条交映，有时见日。",
+          "audio_key": "p_g8a_yu_zhuyuansi_p02",
+          "annotations": [
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "负",
+              "sense_id": null,
+              "entry_id": "e_fu_8d1f",
+              "gloss": "凭借，依靠",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                17,
+                19
+              ],
+              "surface": "轩邈",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "往高处、远处伸展（形容词作动词）",
+              "pinyin": "xuān miǎo",
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                53,
+                54
+              ],
+              "surface": "转",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“啭”，鸟婉转地叫，这里指蝉鸣",
+              "pinyin": "zhuàn",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                66,
+                67
+              ],
+              "surface": "戾",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "至、到达",
+              "pinyin": "lì",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                72,
+                73
+              ],
+              "surface": "息",
+              "sense_id": null,
+              "entry_id": "e_xi_606f",
+              "gloss": "平息",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                75,
+                77
+              ],
+              "surface": "经纶",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "筹划、治理",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                84,
+                85
+              ],
+              "surface": "反",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“返”，返回",
+              "pinyin": "fǎn",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                87,
+                88
+              ],
+              "surface": "柯",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "树木的枝干",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_dedao_duozhu",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "得道多助，失道寡助",
+      "author": "孟子及其弟子",
+      "dynasty": "战国",
+      "unit_title": "第六单元",
+      "background_note": "选自《孟子·公孙丑下》，阐述了在决定战争胜负的诸要素中“人和”最为重要，进而提出“得道多助，失道寡助”的仁政主张。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "天时不如地利，地利不如人和。",
+          "translation": "有利于作战的天气、时令，比不上有利于作战的地理形势；有利于作战的地理形势，比不上作战中的人心所向、内部团结。",
+          "tts_text": "天时不如地利，地利不如人和。",
+          "audio_key": "p_g8a_dedao_duozhu_p00",
+          "annotations": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "surface": "天时",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "有利于作战的天气、时令",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                2,
+                4
+              ],
+              "surface": "不如",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "比不上",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                4,
+                6
+              ],
+              "surface": "地利",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "有利于作战的地理形势",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                11,
+                13
+              ],
+              "surface": "人和",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "指人心所向、内部团结",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "三里之城，七里之郭，环而攻之而不胜。夫环而攻之，必有得天时者矣，然而不胜者，是天时不如地利也。",
+          "translation": "方圆三里的内城，方圆七里的外城，包围起来攻打它却不能取胜。采用四面包围的方式攻城，必定有得到有利于作战的天气、时令的时候，然而却不能取胜，这是因为有利于作战的天气、时令比不上有利于作战的地理形势啊。",
+          "tts_text": "三里之城，七里之郭，环而攻之而不胜。扶环而攻之，必有得天时者矣，然而不胜者，是天时不如地利也。",
+          "audio_key": "p_g8a_dedao_duozhu_p01",
+          "annotations": [
+            {
+              "span": [
+                3,
+                4
+              ],
+              "surface": "城",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "内城",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "郭",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "外城",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "环",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "围",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                18,
+                19
+              ],
+              "surface": "夫",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "句首发语词，不译",
+              "pinyin": "fú",
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                32,
+                34
+              ],
+              "surface": "然而",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "这样却",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                38,
+                39
+              ],
+              "surface": "是",
+              "sense_id": null,
+              "entry_id": "e_shi_662f",
+              "gloss": "这",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "城非不高也，池非不深也，兵革非不坚利也，米粟非不多也，委而去之，是地利不如人和也。",
+          "translation": "城墙并不是不高，护城河并不是不深，武器装备并不是不精良，粮食并不是不充足，但守城者却弃城而逃，这是因为有利于作战的地理形势比不上人心所向、内部团结啊。",
+          "tts_text": "城非不高也，池非不深也，兵革非不坚利也，米粟非不多也，委而去之，是地利不如人和也。",
+          "audio_key": "p_g8a_dedao_duozhu_p02",
+          "annotations": [
+            {
+              "span": [
+                6,
+                7
+              ],
+              "surface": "池",
+              "sense_id": null,
+              "entry_id": "e_chi_6c60",
+              "gloss": "护城河",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                12,
+                14
+              ],
+              "surface": "兵革",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "泛指武器装备（兵，兵器；革，甲胄）",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                27,
+                28
+              ],
+              "surface": "委",
+              "sense_id": null,
+              "entry_id": "e_wei_59d4",
+              "gloss": "放弃",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                29,
+                30
+              ],
+              "surface": "去",
+              "sense_id": null,
+              "entry_id": "e_qu_53bb",
+              "gloss": "离开",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "故曰：域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利。得道者多助，失道者寡助。寡助之至，亲戚畔之；多助之至，天下顺之。以天下之所顺，攻亲戚之所畔，故君子有不战，战必胜矣。",
+          "translation": "所以说：使人民定居下来（而不迁到别的地方去），不能靠疆域的边界；巩固国防，不能靠山河的险要；震慑天下，不能靠武器的锐利。能行“仁政”的君主，支持帮助他的人就多；不行“仁政”的君主，支持帮助他的人就少。帮助他的人少到了极点，内外亲属都会背叛他；帮助他的人多到了极点，天下的人都会归顺他。凭着天下人都归顺他的条件，去攻打连亲属都背叛他的寡助之君，所以能行仁政的君主不战则已，战就一定能胜利。",
+          "tts_text": "故曰：域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利。得道者多助，失道者寡助。寡助之至，亲戚叛之；多助之至，天下顺之。以天下之所顺，攻亲戚之所叛，故君子有不战，战必胜矣。",
+          "audio_key": "p_g8a_dedao_duozhu_p03",
+          "annotations": [
+            {
+              "span": [
+                3,
+                4
+              ],
+              "surface": "域",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "限制（名词作动词，这里有“限制在疆域之内”的意思）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                6,
+                7
+              ],
+              "surface": "以",
+              "sense_id": null,
+              "entry_id": "e_yi_4ee5",
+              "gloss": "凭、靠",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                12,
+                13
+              ],
+              "surface": "固",
+              "sense_id": null,
+              "entry_id": "e_gu_56fa",
+              "gloss": "巩固（形容词作使动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong",
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                21,
+                22
+              ],
+              "surface": "威",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "震慑（形容词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                28,
+                29
+              ],
+              "surface": "之",
+              "sense_id": null,
+              "entry_id": "e_zhi_4e4b",
+              "gloss": "到",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                32,
+                33
+              ],
+              "surface": "道",
+              "sense_id": null,
+              "entry_id": "e_dao_9053",
+              "gloss": "指“仁政”",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                48,
+                50
+              ],
+              "surface": "亲戚",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "内外亲属，包括父系亲属和母系亲属",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                50,
+                51
+              ],
+              "surface": "畔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“叛”，背叛",
+              "pinyin": "pàn",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_fugui_buneng_yin",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "富贵不能淫",
+      "author": "孟子及其弟子",
+      "dynasty": "战国",
+      "unit_title": "第六单元",
+      "background_note": "选自《孟子·滕文公下》，通过孟子与景春的对话，阐明了“大丈夫”须坚守仁义礼智、不屈从外物的精神境界。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "景春曰：“公孙衍、张仪岂不诚大丈夫哉？一怒而诸侯惧，安居而天下熄。”",
+          "translation": "景春说：“公孙衍、张仪难道不是真正的大丈夫吗？他们一发怒，诸侯就害怕；他们安静下来，天下就太平无事。”",
+          "tts_text": "景春曰：“公孙衍、张仪岂不诚大丈夫哉？一怒而诸侯惧，安居而天下熄。”",
+          "audio_key": "p_g8a_fugui_buneng_yin_p00",
+          "annotations": [
+            {
+              "span": [
+                11,
+                12
+              ],
+              "surface": "岂",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "难道",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                13,
+                14
+              ],
+              "surface": "诚",
+              "sense_id": null,
+              "entry_id": "e_cheng_8bda",
+              "gloss": "真正，确实",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                21,
+                22
+              ],
+              "surface": "而",
+              "sense_id": null,
+              "entry_id": "e_er_800c",
+              "gloss": "就，表顺承",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                31,
+                32
+              ],
+              "surface": "熄",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "指战争停息，天下太平",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "孟子曰：“是焉得为大丈夫乎？子未学礼乎？丈夫之冠也，父命之；女子之嫁也，母命之，往送之门，戒之曰：‘往之女家，必敬必戒，无违夫子！’以顺为正者，妾妇之道也。居天下之广居，立天下之正位，行天下之大道。得志，与民由之；不得志，独行其道。富贵不能淫，贫贱不能移，威武不能屈。此之谓大丈夫。”",
+          "translation": "孟子说：“这怎么能算是大丈夫呢？你没有学过礼吗？男子行加冠礼时，父亲给予训导；女子出嫁时，母亲给予训导，送她到门口，告诫她说：‘到了你丈夫家里，一定要恭敬，一定要谨慎，不要违背丈夫！’把顺从当作准则，这是妾妇之道。（大丈夫应该）住进天下最宽广的住宅——仁，站在天下最正确的位置——礼，走着天下最光明的大道——义。得志的时候，与百姓一同遵循正道而行；不得志的时候，独自走自己的道路。富贵不能使他迷惑，贫贱不能使他动摇，威武不能使他屈服。这才叫作大丈夫。”",
+          "tts_text": "孟子曰：“是焉得为大丈夫乎？子未学礼乎？丈夫之贯也，父命之；女子之嫁也，母命之，往送之门，戒之曰：‘往之汝家，必敬必戒，无违夫子！’以顺为正者，妾妇之道也。居天下之广居，立天下之正位，行天下之大道。得志，与民由之；不得志，独行其道。富贵不能淫，贫贱不能移，威武不能屈。此之谓大丈夫。”",
+          "audio_key": "p_g8a_fugui_buneng_yin_p01",
+          "annotations": [
+            {
+              "span": [
+                6,
+                7
+              ],
+              "surface": "焉",
+              "sense_id": null,
+              "entry_id": "e_yan_7109",
+              "gloss": "怎么，哪里",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                23,
+                24
+              ],
+              "surface": "冠",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "行冠礼（名词用作动词）",
+              "pinyin": "guàn",
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                27,
+                28
+              ],
+              "surface": "命",
+              "sense_id": null,
+              "entry_id": "e_ming_547d",
+              "gloss": "教导、训诲",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                30,
+                31
+              ],
+              "surface": "女",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“汝”，你",
+              "pinyin": "rǔ",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                58,
+                59
+              ],
+              "surface": "戒",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "谨慎",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                104,
+                105
+              ],
+              "surface": "由",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "遵循",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                120,
+                121
+              ],
+              "surface": "淫",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "惑乱，迷惑（使动用法）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong",
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                126,
+                127
+              ],
+              "surface": "移",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "改变，动摇（使动用法）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong",
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                132,
+                133
+              ],
+              "surface": "屈",
+              "sense_id": null,
+              "entry_id": "e_qu_5c48",
+              "gloss": "屈服（使动用法）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong",
+                "shidong"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_shengyu_youhuan",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "生于忧患，死于安乐",
+      "author": "孟子及其弟子",
+      "dynasty": "战国",
+      "unit_title": "第六单元",
+      "background_note": "选自《孟子·告子下》，通过历代圣贤在逆境中成才的事例，论证了“生于忧患，死于安乐”的道理。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "舜发于畎亩之中，傅说举于版筑之间，胶鬲举于鱼盐之中，管夷吾举于士，孙叔敖举于海，百里奚举于市。",
+          "translation": "舜从田野耕作之中被起用，傅说从筑墙的劳作之中被选拔，胶鬲从贩鱼卖盐中被举用，管夷吾从狱官手里被释放并得到任用，孙叔敖从海滨隐居之地被起用，百里奚从集市上被赎出并重用。",
+          "tts_text": "舜发于畎亩之中，傅悦举于版筑之间，胶鬲举于鱼盐之中，管夷吾举于士，孙叔敖举于海，百里奚举于市。",
+          "audio_key": "p_g8a_shengyu_youhuan_p00",
+          "annotations": [
+            {
+              "span": [
+                1,
+                2
+              ],
+              "surface": "发",
+              "sense_id": null,
+              "entry_id": "e_fa_53d1",
+              "gloss": "兴起，指被任用",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                3,
+                5
+              ],
+              "surface": "畎亩",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "田地",
+              "pinyin": "quǎn mǔ",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                9,
+                10
+              ],
+              "surface": "说",
+              "sense_id": null,
+              "entry_id": "e_shuo_8bf4",
+              "gloss": "人名用字",
+              "pinyin": "yuè",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "举",
+              "sense_id": null,
+              "entry_id": "e_ju_4e3e",
+              "gloss": "选拔、任用",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                31,
+                32
+              ],
+              "surface": "士",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "狱官",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                45,
+                46
+              ],
+              "surface": "市",
+              "sense_id": null,
+              "entry_id": "e_shi_5e02",
+              "gloss": "集市",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行拂乱其所为，所以动心忍性，曾益其所不能。",
+          "translation": "所以上天将要下达重大使命给这样的人，一定要先使他的内心痛苦，使他的筋骨劳累，使他经受饥饿之苦，使他身处贫困之中，使他做事不顺，通过这些来使他的心受到震撼，使他的性格坚忍起来，增加他所不具备的能力。",
+          "tts_text": "故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行拂乱其所为，所以动心忍性，增益其所不能。",
+          "audio_key": "p_g8a_shengyu_youhuan_p01",
+          "annotations": [
+            {
+              "span": [
+                7,
+                8
+              ],
+              "surface": "是",
+              "sense_id": null,
+              "entry_id": "e_shi_662f",
+              "gloss": "这",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                13,
+                14
+              ],
+              "surface": "苦",
+              "sense_id": null,
+              "entry_id": "e_ku_82e6",
+              "gloss": "使……痛苦（使动用法）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong",
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                28,
+                30
+              ],
+              "surface": "空乏",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "财资缺乏，这里指使他受到贫困之苦",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong",
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                34,
+                35
+              ],
+              "surface": "拂",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "违背",
+              "pinyin": "fú",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                40,
+                42
+              ],
+              "surface": "所以",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "用来（通过那样的途径来……）",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                44,
+                45
+              ],
+              "surface": "忍",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "使……坚忍（使动用法）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong",
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                47,
+                48
+              ],
+              "surface": "曾",
+              "sense_id": null,
+              "entry_id": "e_ceng_66fe",
+              "gloss": "同“增”，增加",
+              "pinyin": "zēng",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "人恒过，然后能改；困于心，衡于虑，而后作；征于色，发于声，而后喻。",
+          "translation": "人常常犯错误，然后才能改正；内心忧困，思虑堵塞，然后才能有所作为；（一个人的想法，只有）从脸色上显露出来，流露在言谈中，然后才能为人们所了解。",
+          "tts_text": "人恒过，然后能改；困于心，横于虑，而后作；征于色，发于声，而后喻。",
+          "audio_key": "p_g8a_shengyu_youhuan_p02",
+          "annotations": [
+            {
+              "span": [
+                1,
+                2
+              ],
+              "surface": "恒",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "常常",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                2,
+                3
+              ],
+              "surface": "过",
+              "sense_id": null,
+              "entry_id": "e_guo_8fc7",
+              "gloss": "犯错误（名词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                13,
+                14
+              ],
+              "surface": "衡",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“横”，梗塞、不顺",
+              "pinyin": "héng",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                19,
+                20
+              ],
+              "surface": "作",
+              "sense_id": null,
+              "entry_id": "e_zuo_4f5c",
+              "gloss": "奋起，这里指有所作为",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                21,
+                22
+              ],
+              "surface": "征",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "征验、表现",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                31,
+                32
+              ],
+              "surface": "喻",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "了解、明白",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "入则无法家拂士，出则无敌国外患者，国恒亡。然后知生于忧患而死于安乐也。",
+          "translation": "（一个国家）内部如果没有守法度的大臣和辅佐君王的贤士，外部如果没有能匹敌的邻国和外患的侵扰，这个国家往往就容易灭亡。这样以后才知道忧愁患害使人生存发展，安逸享乐使人萎靡死亡。",
+          "tts_text": "入则无法家弼士，出则无敌国外患者，国恒亡。然后知生于忧患而死于安乐也。",
+          "audio_key": "p_g8a_shengyu_youhuan_p03",
+          "annotations": [
+            {
+              "span": [
+                0,
+                1
+              ],
+              "surface": "入",
+              "sense_id": null,
+              "entry_id": "e_ru_5165",
+              "gloss": "指在国内",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                3,
+                5
+              ],
+              "surface": "法家",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "守法度的大臣",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                5,
+                6
+              ],
+              "surface": "拂",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“弼”，辅佐",
+              "pinyin": "bì",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "出",
+              "sense_id": null,
+              "entry_id": "e_chu_51fa",
+              "gloss": "指在国外",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                11,
+                13
+              ],
+              "surface": "敌国",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "势力、地位相等的国家",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                19,
+                20
+              ],
+              "surface": "亡",
+              "sense_id": null,
+              "entry_id": "e_wang_4ea1",
+              "gloss": "灭亡",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_yugong_yishan",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "愚公移山",
+      "author": "列子",
+      "dynasty": "战国",
+      "unit_title": "第六单元",
+      "background_note": "选自《列子·汤问》，通过愚公移山的故事，表现了我国古代劳动人民改造自然的伟大气魄和坚定毅力。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "太行、王屋二山，方七百里，高万仞，本在冀州之南，河阳之北。",
+          "translation": "太行、王屋两座山，方圆七百里，高七八万尺，本来在冀州的南面、黄河北岸的北面。",
+          "tts_text": "太行、王屋二山，方七百里，高万仞，本在冀州之南，河阳之北。",
+          "audio_key": "p_g8a_yugong_yishan_p00",
+          "annotations": [
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "方",
+              "sense_id": null,
+              "entry_id": "e_fang_65b9",
+              "gloss": "方圆，指面积",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                15,
+                16
+              ],
+              "surface": "仞",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "古代长度单位，以七尺或八尺为一仞",
+              "pinyin": "rèn",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                17,
+                18
+              ],
+              "surface": "本",
+              "sense_id": null,
+              "entry_id": "e_ben_672c",
+              "gloss": "本来",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                24,
+                26
+              ],
+              "surface": "河阳",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "黄河北岸（山南水北谓之阳）",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "北山愚公者，年且九十，面山而居。惩山北之塞，出入之迂也，聚室而谋曰：“吾与汝毕力平险，指通豫南，达于汉阴，可乎？”杂然相许。其妻献疑曰：“以君之力，曾不能损魁父之丘，如太行、王屋何？且焉置土石？”杂曰：“投诸渤海之尾，隐土之北。”遂率子孙荷担者三夫，叩石垦壤，箕畚运于渤海之尾。邻人京城氏之孀妻有遗男，始龀，跳往助之。寒暑易节，始一反焉。",
+          "translation": "北山有位叫愚公的老人，年纪将近九十岁了，面对着大山居住。他苦于山区北部的阻塞，出来进去都要绕道，就召集全家人商量说：“我跟你们竭尽全力铲平险峻的大山，使道路一直通向豫州南部，到达汉水南岸，行吗？”大家纷纷表示赞同。他的妻子提出疑问说：“凭你的力气，连魁父这样的小山丘都不能削减，能把太行山、王屋山怎么样呢？况且往哪里放置挖下来的土和石头？”众人纷纷说：“把它扔到渤海边上，隐土的北面。”于是愚公率领子孙中能挑担子的三个人，凿石头，挖泥土，用箕畚装土石运到渤海边上。邻居京城氏的寡妇有个孤儿，刚换牙，也蹦蹦跳跳地去帮助他们。冬夏换季，才往返一次。",
+          "tts_text": "北山愚公者，年且九十，面山而居。惩山北之塞，出入之迂也，聚室而谋曰：“吾与汝毕力平险，指通豫南，达于汉阴，可乎？”杂然相许。其妻献疑曰：“以君之力，曾不能损魁父之丘，如太行、王屋何？且焉置土石？”杂曰：“投诸渤海之尾，隐土之北。”遂率子孙贺担者三夫，叩石垦壤，箕畚运于渤海之尾。邻人京城氏之孀妻有遗男，始龀，跳往助之。寒暑易节，始一返焉。",
+          "audio_key": "p_g8a_yugong_yishan_p01",
+          "annotations": [
+            {
+              "span": [
+                7,
+                8
+              ],
+              "surface": "且",
+              "sense_id": null,
+              "entry_id": "e_qie_4e14",
+              "gloss": "将近",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                16,
+                17
+              ],
+              "surface": "惩",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "苦于",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                20,
+                21
+              ],
+              "surface": "塞",
+              "sense_id": null,
+              "entry_id": "e_sai_585e",
+              "gloss": "阻塞",
+              "pinyin": "sè",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                38,
+                40
+              ],
+              "surface": "毕力",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "竭尽全力",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                60,
+                61
+              ],
+              "surface": "许",
+              "sense_id": null,
+              "entry_id": "e_xu_8bb8",
+              "gloss": "赞同",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                74,
+                75
+              ],
+              "surface": "曾",
+              "sense_id": null,
+              "entry_id": "e_ceng_66fe",
+              "gloss": "用在“不”前，加强否定语气，可译为“连……都……”",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                92,
+                93
+              ],
+              "surface": "焉",
+              "sense_id": null,
+              "entry_id": "e_yan_7109",
+              "gloss": "哪里",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                103,
+                104
+              ],
+              "surface": "诸",
+              "sense_id": null,
+              "entry_id": "e_zhu_8bf8",
+              "gloss": "相当于“之于”",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                119,
+                120
+              ],
+              "surface": "荷",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "肩负、扛",
+              "pinyin": "hè",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                151,
+                153
+              ],
+              "surface": "始龀",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "刚刚换牙，指七八岁",
+              "pinyin": "shǐ chèn",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                161,
+                162
+              ],
+              "surface": "易",
+              "sense_id": null,
+              "entry_id": "e_yi_6613",
+              "gloss": "更替，交换",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                166,
+                167
+              ],
+              "surface": "反",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“返”，往返",
+              "pinyin": "fǎn",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "河曲智叟笑而止之曰：“甚矣，汝之不惠！以残年余力，曾不能毁山之一毛，其如土石何？”北山愚公长息曰：“汝心之固，固不可彻，曾不若孀妻弱子。虽我之死，有子存焉。子又生孙，孙又生子；子又有子，子又有孙；子子孙孙无穷匮也，而山不加增，何苦而不平？”河曲智叟亡以应。",
+          "translation": "河曲智叟笑着阻止他说：“你太不明智了！凭你残余的岁月和剩下的力气，连山上的一棵草木都不能毁掉，又能把泥土石头怎么样呢？”北山愚公长叹一声说：“你思想顽固，顽固到了不可改变的地步，连寡妇和小孩都比不上。即使我死了，还有儿子在呀；儿子又生孙子，孙子又生儿子；儿子又有儿子，儿子又有孙子；子子孙孙没有穷尽，可是山却不会增高加大，还愁什么挖不平呢？”河曲智叟没有话来回答。",
+          "tts_text": "河曲智叟笑而止之曰：“甚矣，汝之不慧！以残年余力，曾不能毁山之一毛，其如土石何？”北山愚公长息曰：“汝心之固，固不可彻，曾不若孀妻弱子。虽我之死，有子存焉。子又生孙，孙又生子；子又有子，子又有孙；子子孙孙无穷匮也，而山不加增，何苦而不平？”河曲智叟无以应。",
+          "audio_key": "p_g8a_yugong_yishan_p02",
+          "annotations": [
+            {
+              "span": [
+                17,
+                18
+              ],
+              "surface": "惠",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“慧”，聪明",
+              "pinyin": "huì",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                32,
+                33
+              ],
+              "surface": "毛",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "草木",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                45,
+                47
+              ],
+              "surface": "长息",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "长叹",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                58,
+                59
+              ],
+              "surface": "彻",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "通达，这里指改变",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                68,
+                69
+              ],
+              "surface": "虽",
+              "sense_id": null,
+              "entry_id": "e_sui_867d",
+              "gloss": "即使",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                103,
+                105
+              ],
+              "surface": "穷匮",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "穷尽",
+              "pinyin": "qióng kuì",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                114,
+                115
+              ],
+              "surface": "苦",
+              "sense_id": null,
+              "entry_id": "e_ku_82e6",
+              "gloss": "愁苦，这里指担心",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                124,
+                125
+              ],
+              "surface": "亡",
+              "sense_id": null,
+              "entry_id": "e_wang_4ea1",
+              "gloss": "同“无”，没有",
+              "pinyin": "wú",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "操蛇之神闻之，惧其不已也，告之于帝。帝感其诚，命夸娥氏二子负二山，一厝朔东，一厝雍南。自此，冀之南，汉之阴，无陇断焉。",
+          "translation": "握着蛇的山神听说了这件事，怕他不停地挖下去，便向天帝报告。天帝被他的诚心感动，命令大力神夸娥氏的两个儿子背走了那两座山，一座放在朔方的东部，一座放在雍州的南部。从此以后，冀州的南部、汉水的南岸，再也没有高山阻隔了。",
+          "tts_text": "操蛇之神闻之，惧其不已也，告之于帝。帝感其诚，命夸娥氏二子负二山，一厝朔东，一厝雍南。自此，冀之南，汉之阴，无垄断焉。",
+          "audio_key": "p_g8a_yugong_yishan_p03",
+          "annotations": [
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "已",
+              "sense_id": null,
+              "entry_id": "e_yi_5df2",
+              "gloss": "停止",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                19,
+                20
+              ],
+              "surface": "感",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "被……感动（被动）",
+              "pinyin": null,
+              "grammar_tags": [
+                "beidongju"
+              ]
+            },
+            {
+              "span": [
+                29,
+                30
+              ],
+              "surface": "负",
+              "sense_id": null,
+              "entry_id": "e_fu_8d1f",
+              "gloss": "背",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                34,
+                35
+              ],
+              "surface": "厝",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "放置，安放",
+              "pinyin": "cuò",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                55,
+                57
+              ],
+              "surface": "陇断",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“垄断”，山冈阻隔",
+              "pinyin": "lǒng duàn",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g8a_zhouyafu_xiliu",
+      "textbook_volume": "g8a",
+      "stage": "junior",
+      "title": "周亚夫军细柳",
+      "author": "司马迁",
+      "dynasty": "西汉",
+      "unit_title": "第六单元",
+      "background_note": "选自《史记·绛侯周勃世家》，通过汉文帝慰劳细柳营的见闻，鲜明地刻画了周亚夫治军严明、忠于职守的“真将军”形象。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "文帝之后六年，匈奴大入边。乃以宗正刘礼为将军，军霸上；祝兹侯徐厉为将军，军棘门；以河内守亚夫为将军，军细柳：以备胡。",
+          "translation": "汉文帝后元六年，匈奴大规模侵入边境。于是朝廷委派宗正官刘礼担任将军，驻军在霸上；委派祝兹侯徐厉担任将军，驻军在棘门；委派河内郡太守周亚夫担任将军，驻军在细柳：来防备匈奴。",
+          "tts_text": "文帝之后六年，匈奴大入边。乃以宗正刘礼为将军，军霸上；祝兹侯徐厉为将军，军棘门；以河内守亚夫为将军，军细柳：以备胡。",
+          "audio_key": "p_g8a_zhouyafu_xiliu_p00",
+          "annotations": [
+            {
+              "span": [
+                13,
+                14
+              ],
+              "surface": "乃",
+              "sense_id": null,
+              "entry_id": "e_nai_4e43",
+              "gloss": "于是，就",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                14,
+                15
+              ],
+              "surface": "以",
+              "sense_id": null,
+              "entry_id": "e_yi_4ee5",
+              "gloss": "委任，任命",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                19,
+                20
+              ],
+              "surface": "为",
+              "sense_id": null,
+              "entry_id": "e_wei_4e3a",
+              "gloss": "作为，担任",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                23,
+                24
+              ],
+              "surface": "军",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "驻军，驻扎（名词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "上自劳军。至霸上及棘门军，直驰入，将以下骑送迎。已而之细柳军，军士吏被甲，锐兵刃，彀弓弩，持满。天子先驱至，不得入。先驱曰：“天子且至！”军门都尉曰：“将军令曰：‘军中闻将军令，不闻天子之诏。’”居无何，上至，又不得入。于是上乃使使持节诏将军：“吾欲入劳军。”亚夫乃传言开壁门。壁门士吏谓从属车骑曰：“将军约，军中不得驱驰。”于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”天子为动，改容式车。使人称谢：“皇帝敬劳将军。”成礼而去。",
+          "translation": "皇上亲自去慰劳军队。到了霸上和棘门的军营，直接驱车驰入，将军以下的官兵骑马迎送。不久来到细柳军营，军中官兵都披戴盔甲，手持锋利的兵器，张开弓弩，把弓拉满。皇上的先导人员到了，却不能进入军营。先导人员说：“皇上将要到了！”守卫军营大门的都尉说：“将军命令说：‘军中只听从将军的命令，不听从天子的诏令。’”过了不久，皇上到了，又不能进入。于是皇上就派使臣拿着符节去告诉将军：“我要进营慰劳军队。”周亚夫才传令打开营门。守卫营门的官兵对跟随皇上的车马随从说：“将军规定，军营中不准驱车奔驰。”于是皇上就拉紧缰绳慢慢前行。到了大营，将军周亚夫手持兵器拱手行礼说：“穿戴盔甲的将士不行跪拜礼，请允许我按照军礼拜见皇上。”皇上被感动了，表情变得严肃起来，扶着车前横木俯下身子表示敬意。并派人向周亚夫致意说：“皇帝敬重地慰劳将军。”行礼完毕后才离开。",
+          "tts_text": "上自涝军。至霸上及棘门军，直驰入，将以下骑送迎。已而之细柳军，军士吏披甲，锐兵刃，彀弓弩，持满。天子先驱至，不得入。先驱曰：“天子且至！”军门都尉曰：“将军令曰：‘军中闻将军令，不闻天子之诏。’”居无何，上至，又不得入。于是上乃使使持节诏将军：“吾欲入涝军。”亚夫乃传言开壁门。壁门士吏谓从属车骑曰：“将军约，军中不得驱驰。”于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”天子为动，改容式车。使人称谢：“皇帝敬涝将军。”成礼而去。",
+          "audio_key": "p_g8a_zhouyafu_xiliu_p01",
+          "annotations": [
+            {
+              "span": [
+                2,
+                3
+              ],
+              "surface": "劳",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "慰劳",
+              "pinyin": "lào",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                24,
+                26
+              ],
+              "surface": "已而",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "不久",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                26,
+                27
+              ],
+              "surface": "之",
+              "sense_id": null,
+              "entry_id": "e_zhi_4e4b",
+              "gloss": "到，往",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                34,
+                35
+              ],
+              "surface": "被",
+              "sense_id": null,
+              "entry_id": "e_bei_88ab",
+              "gloss": "同“披”，穿着",
+              "pinyin": "pī",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                41,
+                42
+              ],
+              "surface": "彀",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "张开",
+              "pinyin": "gòu",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                65,
+                66
+              ],
+              "surface": "且",
+              "sense_id": null,
+              "entry_id": "e_qie_4e14",
+              "gloss": "将要",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                98,
+                101
+              ],
+              "surface": "居无何",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "过了不久",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                168,
+                170
+              ],
+              "surface": "按辔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "控制着马缰绳",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                170,
+                171
+              ],
+              "surface": "徐",
+              "sense_id": null,
+              "entry_id": "e_xu_5f90",
+              "gloss": "慢慢地",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                207,
+                208
+              ],
+              "surface": "式",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“轼”，扶轼（名词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "tongjia",
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                212,
+                214
+              ],
+              "surface": "称谢",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "向人致意，表示问候",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "既出军门，群臣皆惊。文帝曰：“嗟乎，此真将军矣！曩者霸上、棘门军，若儿戏耳，其将固可袭而虏也。至于亚夫，可得而犯邪！”称善者久之。",
+          "translation": "出了军营大门以后，大臣们都感到惊异。汉文帝说：“啊，这才是真正的将军啊！先前看到的霸上、棘门的军营，简直就像儿戏一样，那里的将军是一定可以偷袭并俘虏的。至于周亚夫，哪能侵犯他呢！”汉文帝称赞了好久。",
+          "tts_text": "既出军门，群臣皆惊。文帝曰：“嗟乎，此真将军矣！曩者霸上、棘门军，若儿戏耳，其将固可袭而虏也。至于亚夫，可得而犯耶！”称善者久之。",
+          "audio_key": "p_g8a_zhouyafu_xiliu_p02",
+          "annotations": [
+            {
+              "span": [
+                0,
+                1
+              ],
+              "surface": "既",
+              "sense_id": null,
+              "entry_id": "e_ji_65e2",
+              "gloss": "已经",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                24,
+                26
+              ],
+              "surface": "曩者",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "先前",
+              "pinyin": "nǎng zhě",
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                40,
+                41
+              ],
+              "surface": "固",
+              "sense_id": null,
+              "entry_id": "e_gu_56fa",
+              "gloss": "必，一定",
+              "pinyin": null,
+              "grammar_tags": [
+                "changyong_ci"
+              ]
+            },
+            {
+              "span": [
+                56,
+                57
+              ],
+              "surface": "邪",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“耶”，语气词，相当于“呢”",
+              "pinyin": "yé",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                63,
+                64
+              ],
+              "surface": "之",
+              "sense_id": null,
+              "entry_id": "e_zhi_4e4b",
+              "gloss": "音节助词，无实义",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

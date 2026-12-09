@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F3EA" id="meta-theme-color" />
+    <title>SinoDrill 文言精练</title>
+    <script>
+      (function () {
+        var THEME_COLORS = {
+          'paper-light': '#F7F3EA',
+          'paper-dark': '#1A1815',
+          'minimal-light': '#F8F9FB',
+          'minimal-dark': '#0E1014'
+        };
+        var style = 'paper';
+        var mode = 'system';
+        try {
+          style = localStorage.getItem('sinodrill:themeStyle') || 'paper';
+          mode = localStorage.getItem('sinodrill:colorMode') || 'system';
+        } catch (e) {}
+        if (style !== 'paper' && style !== 'minimal') style = 'paper';
+        if (mode !== 'light' && mode !== 'dark' && mode !== 'system') mode = 'system';
+        var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var resolved = dark ? 'dark' : 'light';
+        var key = style + '-' + resolved;
+        var root = document.documentElement;
+        root.dataset.theme = key;
+        root.dataset.style = style;
+        root.style.colorScheme = resolved;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta && THEME_COLORS[key]) meta.setAttribute('content', THEME_COLORS[key]);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

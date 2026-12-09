@@ -1,0 +1,6072 @@
+{
+  "schema_version": 1,
+  "shard_id": "entries_04",
+  "entries": [
+    {
+      "entry_id": "e_ci_6b21",
+      "char": "次",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "欠",
+      "ids_decomposition": "⿰冫欠",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ci_6b21_01",
+          "trad_form": "次",
+          "seal_glyph_key": "U+6B21",
+          "shuowen_raw": "不前，不精也。从欠二聲。",
+          "shuowen_plain": "本义为停顿不前、不精良，由停顿引申为行军或旅行中的临时驻扎、停留。",
+          "extension_summary": "“次”由停顿本义引申为临时驻扎、编次排列及等第顺序。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "停顿不前",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "临时驻扎",
+                "sense_id": "s_ci_6b21_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "编次排列",
+                "sense_id": "s_ci_6b21_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ci_6b21_01",
+          "branch_id": "b_ci_6b21_01",
+          "trad_form": "次",
+          "pinyin": "cì",
+          "pos": "动词",
+          "gloss": "临时驻扎、停留",
+          "textbook_gloss_align": "旅行或行军在途中停留",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "行军途中停下来过夜叫“次”（如“次北固山下”“次所”）",
+          "extra_distractors": [
+            "仓促撤退",
+            "急速行军",
+            "长期定居"
+          ],
+          "conflict_group": "cg_stay_camp",
+          "verified": true
+        },
+        {
+          "sense_id": "s_ci_6b21_02",
+          "branch_id": "b_ci_6b21_01",
+          "trad_form": "次",
+          "pinyin": "cì",
+          "pos": "动词",
+          "gloss": "编次、按顺序排列",
+          "textbook_gloss_align": "编次",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“皆次当行”指都被编在应当出发的行列中",
+          "extra_distractors": [
+            "随意打乱",
+            "反复核查",
+            "单独行动"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_dan_4f46",
+      "char": "但",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "人",
+      "ids_decomposition": "⿰亻旦",
+      "etymology_branches": [
+        {
+          "branch_id": "b_dan_4f46_01",
+          "trad_form": "但",
+          "seal_glyph_key": "U+4F46",
+          "shuowen_raw": "裼也。从人旦聲。",
+          "shuowen_plain": "本义为脱衣露体，后假借用作限制范围的副词“只、仅仅”。",
+          "extension_summary": "“但”由本义假借虚化为副词“只、只是”，又引申为条件连词“只要”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "脱衣露体",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "只、只是",
+                "sense_id": "s_dan_4f46_01",
+                "node_type": "borrowed",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "只要",
+                "sense_id": "s_dan_4f46_02",
+                "node_type": "grammaticalized",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "loan",
+                "label": "假借"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "grammaticalization",
+                "label": "虚化"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_dan_4f46_01",
+          "branch_id": "b_dan_4f46_01",
+          "trad_form": "但",
+          "pinyin": "dàn",
+          "pos": "副词",
+          "gloss": "只、只是",
+          "textbook_gloss_align": "只，只是",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "文言中“但”90%以上译作“只、只是”，切忌误译成“但是”（古今异义）",
+          "extra_distractors": [
+            "但是、然而",
+            "大概、或许",
+            "曾经、已经"
+          ],
+          "conflict_group": "cg_only_just",
+          "verified": true
+        },
+        {
+          "sense_id": "s_dan_4f46_02",
+          "branch_id": "b_dan_4f46_01",
+          "trad_form": "但",
+          "pinyin": "dàn",
+          "pos": "连词",
+          "gloss": "只要",
+          "textbook_gloss_align": "只要",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“但愿人长久”即“只要人们都能长久健在”",
+          "extra_distractors": [
+            "但是",
+            "如果",
+            "即使"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_dan_65e6",
+      "char": "旦",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "旦",
+      "ids_decomposition": "⿱日一",
+      "etymology_branches": [
+        {
+          "branch_id": "b_dan_65e6_01",
+          "trad_form": "旦",
+          "seal_glyph_key": "U+65E6",
+          "shuowen_raw": "明也。从日見一上。一，地也。凡旦之屬皆从旦。",
+          "shuowen_plain": "日从地平线（一）升起之形，本义为天亮、早晨。",
+          "extension_summary": "“旦”由日出天亮的本义引申为早晨，再引申为一天或第二天（旦日）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "早晨、清晨",
+                "sense_id": "s_dan_65e6_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "天、日（次日）",
+                "sense_id": "s_dan_65e6_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metonymy",
+                "label": "借代"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_dan_65e6_01",
+          "branch_id": "b_dan_65e6_01",
+          "trad_form": "旦",
+          "pinyin": "dàn",
+          "pos": "名词",
+          "gloss": "早晨、清晨",
+          "textbook_gloss_align": "早晨",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“旦”像太阳刚升出地平线，常与“暮”（傍晚）对举",
+          "extra_distractors": [
+            "傍晚",
+            "深夜",
+            "中午"
+          ],
+          "conflict_group": "cg_time_day",
+          "verified": true
+        },
+        {
+          "sense_id": "s_dan_65e6_02",
+          "branch_id": "b_dan_65e6_01",
+          "trad_form": "旦",
+          "pinyin": "dàn",
+          "pos": "名词",
+          "gloss": "天、日（多指次日）",
+          "textbook_gloss_align": "天，日（旦日：第二天）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“旦日”指第二天早晨、次日",
+          "extra_distractors": [
+            "去年",
+            "片刻",
+            "整月"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_deng_7b49",
+      "char": "等",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "竹",
+      "ids_decomposition": "⿱⺮寺",
+      "etymology_branches": [
+        {
+          "branch_id": "b_deng_7b49_01",
+          "trad_form": "等",
+          "seal_glyph_key": "U+7B49",
+          "shuowen_raw": "齊簡也。从竹从寺。寺，官曹之等平也。",
+          "shuowen_plain": "本义为把竹简整理齐平，从竹、寺声，表示齐平、同等。",
+          "extension_summary": "“等”由竹简齐平引申为等同、一样，又虚化为列举未尽的助词“诸位、辈”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "齐平、等同",
+                "sense_id": "s_deng_7b49_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "诸位、辈",
+                "sense_id": "s_deng_7b49_02",
+                "node_type": "grammaticalized",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "grammaticalization",
+                "label": "虚化"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_deng_7b49_01",
+          "branch_id": "b_deng_7b49_01",
+          "trad_form": "等",
+          "pinyin": "děng",
+          "pos": "动词",
+          "gloss": "等同、一样",
+          "textbook_gloss_align": "等同，一样",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“欲与常马等不可得”即想要和普通马一样都做不到",
+          "extra_distractors": [
+            "超越",
+            "等候",
+            "减少"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_deng_7b49_02",
+          "branch_id": "b_deng_7b49_01",
+          "trad_form": "等",
+          "pinyin": "děng",
+          "pos": "助词",
+          "gloss": "诸位、辈（列举用）",
+          "textbook_gloss_align": "表示列举未尽或复数",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "用在人名后表示列举或诸位，如“郭攸之、费祎、董允等”",
+          "extra_distractors": [
+            "等待",
+            "等级",
+            "完全"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_di_654c",
+      "char": "敌",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "攴",
+      "ids_decomposition": "⿰舌攵",
+      "etymology_branches": [
+        {
+          "branch_id": "b_di_654c_01",
+          "trad_form": "敵",
+          "seal_glyph_key": null,
+          "shuowen_raw": "仇也。从攴啻聲。",
+          "shuowen_plain": "本义为仇敌、对抗，从攴（打击）、啻声。",
+          "extension_summary": "“敌”由对抗仇敌本义活用为动词“攻击、胁迫”，并指敌对的一方。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "敌人、敌方",
+                "sense_id": "s_di_654c_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "攻击、胁迫",
+                "sense_id": "s_di_654c_01",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_di_654c_01",
+          "branch_id": "b_di_654c_01",
+          "trad_form": "敵",
+          "pinyin": "dí",
+          "pos": "动词",
+          "gloss": "攻击、胁迫",
+          "textbook_gloss_align": "攻击，胁迫",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《狼》“恐前后受其敌”意为担心前后遭受两只狼的攻击",
+          "extra_distractors": [
+            "援助",
+            "躲避",
+            "投降"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_di_654c_02",
+          "branch_id": "b_di_654c_01",
+          "trad_form": "敵",
+          "pinyin": "dí",
+          "pos": "名词",
+          "gloss": "敌人、敌方",
+          "textbook_gloss_align": "敌人，敌方",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "指敌对的人或势力，如“诱敌”“敌国”",
+          "extra_distractors": [
+            "朋友",
+            "百姓",
+            "使者"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_er_5c14",
+      "char": "尔",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "㸚",
+      "ids_decomposition": "尔",
+      "etymology_branches": [
+        {
+          "branch_id": "b_er_5c14_01",
+          "trad_form": "爾",
+          "seal_glyph_key": null,
+          "shuowen_raw": "麗爾，猶靡麗也。从冂从㸚，其孔㸚，尒聲。此與爽同意。",
+          "shuowen_plain": "本义为繁盛华美之貌，后假借为第二人称代词、句末语气助词及形容词词尾。",
+          "extension_summary": "“尔”假借虚化为代词“你”、句末助词“罢了”及词尾“……的样子”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "繁盛貌",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "罢了",
+                "sense_id": "s_er_5c14_01",
+                "node_type": "borrowed",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "你、你们",
+                "sense_id": "s_er_5c14_02",
+                "node_type": "borrowed",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "……的样子",
+                "sense_id": "s_er_5c14_03",
+                "node_type": "grammaticalized",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "loan",
+                "label": "假借"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "loan",
+                "label": "假借"
+              },
+              {
+                "from": "n0",
+                "to": "n3",
+                "relation": "grammaticalization",
+                "label": "虚化"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_er_5c14_01",
+          "branch_id": "b_er_5c14_01",
+          "trad_form": "爾",
+          "pinyin": "ěr",
+          "pos": "助词",
+          "gloss": "罢了（同“耳”）",
+          "textbook_gloss_align": "同“耳”，罢了",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "用在句末表限止语气，如“但手熟尔”",
+          "extra_distractors": [
+            "大家",
+            "如此",
+            "忽然"
+          ],
+          "conflict_group": "cg_er_particle",
+          "verified": true
+        },
+        {
+          "sense_id": "s_er_5c14_02",
+          "branch_id": "b_er_5c14_01",
+          "trad_form": "爾",
+          "pinyin": "ěr",
+          "pos": "代词",
+          "gloss": "你、你们",
+          "textbook_gloss_align": "你，你们",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《卖油翁》“尔安敢轻吾射”中的“尔”指代卖油翁（你）",
+          "extra_distractors": [
+            "他们",
+            "自己",
+            "这里"
+          ],
+          "conflict_group": "cg_second_person",
+          "verified": true
+        },
+        {
+          "sense_id": "s_er_5c14_03",
+          "branch_id": "b_er_5c14_01",
+          "trad_form": "爾",
+          "pinyin": "ěr",
+          "pos": "助词",
+          "gloss": "……的样子（词尾）",
+          "textbook_gloss_align": "相当于“然”，……的样子",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“俶尔”即忽然的样子，相当于“然”",
+          "extra_distractors": [
+            "大约",
+            "难道",
+            "因此"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_fa_4f10",
+      "char": "伐",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "人",
+      "ids_decomposition": "⿰亻戈",
+      "etymology_branches": [
+        {
+          "branch_id": "b_fa_4f10_01",
+          "trad_form": "伐",
+          "seal_glyph_key": "U+4F10",
+          "shuowen_raw": "擊也。从人持戈。一曰敗也。",
+          "shuowen_plain": "从人持戈，本义为用兵器击刺、攻打。",
+          "extension_summary": "“伐”由持戈击刺引申为军队攻打、讨伐，以及用刀斧砍伐草木。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "攻打、讨伐",
+                "sense_id": "s_fa_4f10_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "砍伐",
+                "sense_id": "s_fa_4f10_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_fa_4f10_01",
+          "branch_id": "b_fa_4f10_01",
+          "trad_form": "伐",
+          "pinyin": "fá",
+          "pos": "动词",
+          "gloss": "攻打、讨伐",
+          "textbook_gloss_align": "攻打，讨伐",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“齐师伐我”即齐国军队攻打鲁国",
+          "extra_distractors": [
+            "投降",
+            "防守",
+            "结盟"
+          ],
+          "conflict_group": "cg_attack",
+          "verified": true
+        },
+        {
+          "sense_id": "s_fa_4f10_02",
+          "branch_id": "b_fa_4f10_01",
+          "trad_form": "伐",
+          "pinyin": "fá",
+          "pos": "动词",
+          "gloss": "砍伐",
+          "textbook_gloss_align": "砍伐",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“伐竹取道”意为砍倒竹子开辟出一条道路",
+          "extra_distractors": [
+            "种植",
+            "修理",
+            "搬运"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_fan_72af",
+      "char": "犯",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "犬",
+      "ids_decomposition": "⿰犭㔾",
+      "etymology_branches": [
+        {
+          "branch_id": "b_fan_72af_01",
+          "trad_form": "犯",
+          "seal_glyph_key": null,
+          "shuowen_raw": "侵也。从犬巳（段註改為㔾）聲。",
+          "shuowen_plain": "本义为侵犯、冒犯，从犬、㔾声。",
+          "extension_summary": "“犯”由侵犯本义引申为冒犯威严与触犯法纪。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "冒犯、侵犯",
+                "sense_id": "s_fan_72af_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "触犯、违背",
+                "sense_id": "s_fan_72af_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "specialization",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_fan_72af_01",
+          "branch_id": "b_fan_72af_01",
+          "trad_form": "犯",
+          "pinyin": "fàn",
+          "pos": "动词",
+          "gloss": "冒犯、侵犯",
+          "textbook_gloss_align": "冒犯，侵犯",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“可得而犯邪”指哪能轻易侵犯（他的军营）呢",
+          "extra_distractors": [
+            "顺从",
+            "躲避",
+            "赏赐"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_fan_72af_02",
+          "branch_id": "b_fan_72af_01",
+          "trad_form": "犯",
+          "pinyin": "fàn",
+          "pos": "动词",
+          "gloss": "触犯、违背",
+          "textbook_gloss_align": "触犯",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“作奸犯科”指做坏事、触犯法令条文",
+          "extra_distractors": [
+            "遵守",
+            "制定",
+            "宣扬"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_fang_65b9",
+      "char": "方",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g7a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "方",
+      "ids_decomposition": "方",
+      "etymology_branches": [
+        {
+          "branch_id": "b_fang_65b9_01",
+          "trad_form": "方",
+          "seal_glyph_key": "U+65B9",
+          "shuowen_raw": "併船也。象兩舟省、緫頭形。凡方之屬皆从方。",
+          "shuowen_plain": "象两船并排之形，本义为并船，后引申为方形、方圆、地域及副词“正、将要”。",
+          "extension_summary": "“方”由并船本义引申为地域、方圆面积，再虚化为时间副词“正、将要”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "并船",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "地方、地域",
+                "sense_id": "s_fang_65b9_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "方圆（见方）",
+                "sense_id": "s_fang_65b9_01",
+                "node_type": "extended",
+                "tier": 2
+              },
+              {
+                "id": "n3",
+                "label": "正、将要",
+                "sense_id": "s_fang_65b9_02",
+                "node_type": "borrowed",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "specialization",
+                "label": "特指"
+              },
+              {
+                "from": "n0",
+                "to": "n3",
+                "relation": "loan",
+                "label": "假借"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_fang_65b9_01",
+          "branch_id": "b_fang_65b9_01",
+          "trad_form": "方",
+          "pinyin": "fāng",
+          "pos": "名词",
+          "gloss": "方圆（见方）",
+          "textbook_gloss_align": "方圆，指面积",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "“方七百里”指纵横各七百里（面积），并非方向（古今异义）",
+          "extra_distractors": [
+            "方向",
+            "方法",
+            "正好"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_fang_65b9_02",
+          "branch_id": "b_fang_65b9_01",
+          "trad_form": "方",
+          "pinyin": "fāng",
+          "pos": "副词",
+          "gloss": "正、将要",
+          "textbook_gloss_align": "正，正要",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“方欲行”指正准备离开，作时间副词",
+          "extra_distractors": [
+            "已经",
+            "才",
+            "四处"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_fang_65b9_03",
+          "branch_id": "b_fang_65b9_01",
+          "trad_form": "方",
+          "pinyin": "fāng",
+          "pos": "名词",
+          "gloss": "地方、地域",
+          "textbook_gloss_align": "地方",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“远方”指遥远的地方",
+          "extra_distractors": [
+            "道理",
+            "时期",
+            "正派"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_fu_6276",
+      "char": "扶",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "手",
+      "ids_decomposition": "⿰扌夫",
+      "etymology_branches": [
+        {
+          "branch_id": "b_fu_6276_01",
+          "trad_form": "扶",
+          "seal_glyph_key": "U+6276",
+          "shuowen_raw": "左也。从手夫聲。",
+          "shuowen_plain": "从手、夫声，本义为用手搀扶、辅助。",
+          "extension_summary": "“扶”由搀扶本义引申为沿着、顺着前行，以及名词“扶摇（旋风）”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "搀扶、扶持",
+                "sense_id": "s_fu_6276_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "沿着、顺着",
+                "sense_id": "s_fu_6276_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "扶摇（旋风）",
+                "sense_id": "s_fu_6276_03",
+                "node_type": "borrowed",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "loan",
+                "label": "联绵词"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_fu_6276_01",
+          "branch_id": "b_fu_6276_01",
+          "trad_form": "扶",
+          "pinyin": "fú",
+          "pos": "动词",
+          "gloss": "搀扶、扶持",
+          "textbook_gloss_align": "搀扶，扶持",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“出郭相扶将”指父母互相搀扶着出城迎接",
+          "extra_distractors": [
+            "推开",
+            "追赶",
+            "阻拦"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_fu_6276_02",
+          "branch_id": "b_fu_6276_01",
+          "trad_form": "扶",
+          "pinyin": "fú",
+          "pos": "动词",
+          "gloss": "沿着、顺着",
+          "textbook_gloss_align": "沿着，顺着",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“便扶向路”指就顺着原先来时的路回去",
+          "extra_distractors": [
+            "离开",
+            "回头",
+            "丢失"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_fu_6276_03",
+          "branch_id": "b_fu_6276_01",
+          "trad_form": "扶",
+          "pinyin": "fú",
+          "pos": "名词",
+          "gloss": "扶摇（旋风）",
+          "textbook_gloss_align": "扶摇，一种盘旋而上的暴风",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“抟扶摇而上”中“扶摇”连用指盘旋向上的大风",
+          "extra_distractors": [
+            "云彩",
+            "浪花",
+            "山峰"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_fu_670d",
+      "char": "服",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "舟",
+      "ids_decomposition": "⿰月𠬝",
+      "etymology_branches": [
+        {
+          "branch_id": "b_fu_670d_01",
+          "trad_form": "服",
+          "seal_glyph_key": "U+670D",
+          "shuowen_raw": "用也。一曰車右騑，所以舟旋。从舟𠬝聲。",
+          "shuowen_plain": "本义为使用、驾驭，引申为穿戴服饰及信服、服从。",
+          "extension_summary": "“服”由使用、驾驭引申为穿戴衣冠，以及使人佩服、服从。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "使用、驾驭",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "穿戴",
+                "sense_id": "s_fu_670d_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "佩服、服从",
+                "sense_id": "s_fu_670d_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_fu_670d_01",
+          "branch_id": "b_fu_670d_01",
+          "trad_form": "服",
+          "pinyin": "fú",
+          "pos": "动词",
+          "gloss": "穿戴",
+          "textbook_gloss_align": "穿戴",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong"
+          ],
+          "mnemonic_tip": "“朝服衣冠”中“服”名词活用作动词，意为穿戴",
+          "extra_distractors": [
+            "整理",
+            "脱下",
+            "购买"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_fu_670d_02",
+          "branch_id": "b_fu_670d_01",
+          "trad_form": "服",
+          "pinyin": "fú",
+          "pos": "动词",
+          "gloss": "佩服、服从",
+          "textbook_gloss_align": "信服，服从",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“以德服人”“心服”均指信服、服从",
+          "extra_distractors": [
+            "厌恶",
+            "欺骗",
+            "怀疑"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_gao_544a",
+      "char": "告",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g9b",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "告",
+      "ids_decomposition": "⿱牛口",
+      "etymology_branches": [
+        {
+          "branch_id": "b_gao_544a_01",
+          "trad_form": "告",
+          "seal_glyph_key": "U+544A",
+          "shuowen_raw": "牛觸人，角箸橫木，所以告人也。从口从牛。《易》曰：“僮牛之告。”凡告之屬皆从告。",
+          "shuowen_plain": "从牛从口，本义为用口头语言告诉、报告。",
+          "extension_summary": "“告”由口头告知引申为向上级或神明报告、禀告。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "告诉、告知",
+                "sense_id": "s_gao_544a_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "报告、禀告",
+                "sense_id": "s_gao_544a_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "specialization",
+                "label": "特指"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_gao_544a_01",
+          "branch_id": "b_gao_544a_01",
+          "trad_form": "告",
+          "pinyin": "gào",
+          "pos": "动词",
+          "gloss": "告诉、告知",
+          "textbook_gloss_align": "告诉",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "最常考义项，如“告人曰”“以告之”",
+          "extra_distractors": [
+            "询问",
+            "隐瞒",
+            "责备"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_gao_544a_02",
+          "branch_id": "b_gao_544a_01",
+          "trad_form": "告",
+          "pinyin": "gào",
+          "pos": "动词",
+          "gloss": "报告、禀告",
+          "textbook_gloss_align": "报告，向上禀告",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "对天帝或先帝言说时译为“报告、禀告”",
+          "extra_distractors": [
+            "请求",
+            "赏赐",
+            "辞别"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_geng_66f4",
+      "char": "更",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "攴",
+      "ids_decomposition": "更",
+      "etymology_branches": [
+        {
+          "branch_id": "b_geng_66f4_01",
+          "trad_form": "更",
+          "seal_glyph_key": null,
+          "shuowen_raw": "改也。从攴丙聲。",
+          "shuowen_plain": "从攴、丙声，本义为改变、更换。",
+          "extension_summary": "“更”由改变引申为重新（gēng）与夜间计时单位“更”（gēng），再虚化为副词“又、更加”（gèng）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "改变、更换",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "另、重新",
+                "sense_id": "s_geng_66f4_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "古代夜间计时",
+                "sense_id": "s_geng_66f4_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "还、又、更加",
+                "sense_id": "s_geng_66f4_02",
+                "node_type": "grammaticalized",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "specialization",
+                "label": "特指"
+              },
+              {
+                "from": "n1",
+                "to": "n3",
+                "relation": "grammaticalization",
+                "label": "虚化"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_geng_66f4_01",
+          "branch_id": "b_geng_66f4_01",
+          "trad_form": "更",
+          "pinyin": "gēng",
+          "pos": "副词",
+          "gloss": "另、重新",
+          "textbook_gloss_align": "另，另外（读gēng）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“即更刮目相待”中读 gēng，意为“另、重新”",
+          "extra_distractors": [
+            "尤其",
+            "曾经",
+            "于是"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_geng_66f4_02",
+          "branch_id": "b_geng_66f4_01",
+          "trad_form": "更",
+          "pinyin": "gèng",
+          "pos": "副词",
+          "gloss": "还、又、更加",
+          "textbook_gloss_align": "还，又",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“更有痴似相公者”中读 gèng，表示递进",
+          "extra_distractors": [
+            "改变",
+            "停止",
+            "姑且"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_geng_66f4_03",
+          "branch_id": "b_geng_66f4_01",
+          "trad_form": "更",
+          "pinyin": "gēng",
+          "pos": "名词",
+          "gloss": "古代夜间计时单位",
+          "textbook_gloss_align": "古代夜间的计时单位，一夜分为五更",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“是日更定矣”指初更以后（晚上八点左右），读 gēng",
+          "extra_distractors": [
+            "变更",
+            "季节",
+            "路程"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_gou_82df",
+      "char": "苟",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "艸",
+      "ids_decomposition": "⿱艹句",
+      "etymology_branches": [
+        {
+          "branch_id": "b_gou_82df_01",
+          "trad_form": "苟",
+          "seal_glyph_key": "U+82DF",
+          "shuowen_raw": "艸也。从艸句聲。",
+          "shuowen_plain": "本义为一种草，后假借用作“苟且、随便”及假设连词“如果、假使”。",
+          "extension_summary": "“苟”由假借义“苟且、随便”进一步虚化为假设连词“如果”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "草名",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "苟且、随便",
+                "sense_id": "s_gou_82df_01",
+                "node_type": "borrowed",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "如果、假使",
+                "sense_id": "s_gou_82df_02",
+                "node_type": "grammaticalized",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "loan",
+                "label": "假借"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "grammaticalization",
+                "label": "虚化"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_gou_82df_01",
+          "branch_id": "b_gou_82df_01",
+          "trad_form": "苟",
+          "pinyin": "gǒu",
+          "pos": "副词",
+          "gloss": "苟且、随便",
+          "textbook_gloss_align": "苟且",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“苟得”即苟且偷生，“苟全”即苟且保全",
+          "extra_distractors": [
+            "假如",
+            "真诚",
+            "急切"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_gou_82df_02",
+          "branch_id": "b_gou_82df_01",
+          "trad_form": "苟",
+          "pinyin": "gǒu",
+          "pos": "连词",
+          "gloss": "如果、假使",
+          "textbook_gloss_align": "如果，假使",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "用在分句开头表假设，如“苟富贵，无相忘”",
+          "extra_distractors": [
+            "勉强",
+            "虽然",
+            "因此"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_guan_89c2",
+      "char": "观",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "見",
+      "ids_decomposition": "⿰又见",
+      "etymology_branches": [
+        {
+          "branch_id": "b_guan_89c2_01",
+          "trad_form": "觀",
+          "seal_glyph_key": "U+89C0",
+          "shuowen_raw": "諦視也。从見雚聲。",
+          "shuowen_plain": "从见、雚声，本义为仔细地看、观察。",
+          "extension_summary": "“观”由动词“看、观赏”引申为名词“被观赏的景象（大观）”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "看、观赏",
+                "sense_id": "s_guan_89c2_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "景象、壮观景象",
+                "sense_id": "s_guan_89c2_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metonymy",
+                "label": "借代"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_guan_89c2_01",
+          "branch_id": "b_guan_89c2_01",
+          "trad_form": "觀",
+          "pinyin": "guān",
+          "pos": "动词",
+          "gloss": "看、观赏",
+          "textbook_gloss_align": "看，观赏",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b",
+            "g9a",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "从“见”，本义就是看，如“启窗而观”“致书以观”",
+          "extra_distractors": [
+            "风物",
+            "思考",
+            "离开"
+          ],
+          "conflict_group": "cg_look_see",
+          "verified": true
+        },
+        {
+          "sense_id": "s_guan_89c2_02",
+          "branch_id": "b_guan_89c2_01",
+          "trad_form": "觀",
+          "pinyin": "guān",
+          "pos": "名词",
+          "gloss": "景象、壮观景象",
+          "textbook_gloss_align": "景象",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“岳阳楼之大观”指雄伟壮丽的景象",
+          "extra_distractors": [
+            "观察",
+            "建筑",
+            "规矩"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_guang_5149",
+      "char": "光",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8b",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "火",
+      "ids_decomposition": "⿱⺌兀",
+      "etymology_branches": [
+        {
+          "branch_id": "b_guang_5149_01",
+          "trad_form": "光",
+          "seal_glyph_key": "U+5149",
+          "shuowen_raw": "明也。从火在人上，光明意也。",
+          "shuowen_plain": "火在人上，照亮四方，本义为光芒、光亮。",
+          "extension_summary": "“光”由光线、光亮本义活用为动词“使……发扬光大”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "光线、光亮",
+                "sense_id": "s_guang_5149_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "发扬光大",
+                "sense_id": "s_guang_5149_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "causative",
+                "label": "使动"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_guang_5149_01",
+          "branch_id": "b_guang_5149_01",
+          "trad_form": "光",
+          "pinyin": "guāng",
+          "pos": "名词",
+          "gloss": "光线、光亮",
+          "textbook_gloss_align": "光亮，光线",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "指日光、寒光或微弱的光亮",
+          "extra_distractors": [
+            "影子",
+            "颜色",
+            "声音"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_guang_5149_02",
+          "branch_id": "b_guang_5149_01",
+          "trad_form": "光",
+          "pinyin": "guāng",
+          "pos": "动词",
+          "gloss": "发扬光大",
+          "textbook_gloss_align": "发扬光大",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong"
+          ],
+          "mnemonic_tip": "“以光先帝遗德”中形容词/名词活用为动词，使……发扬光大",
+          "extra_distractors": [
+            "照耀",
+            "耗尽",
+            "隐藏"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_hao_597d",
+      "char": "好",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "女",
+      "ids_decomposition": "⿰女子",
+      "etymology_branches": [
+        {
+          "branch_id": "b_hao_597d_01",
+          "trad_form": "好",
+          "seal_glyph_key": "U+597D",
+          "shuowen_raw": "美也。从女、子。",
+          "shuowen_plain": "从女、子，本义为美好、美丽，引申为动词“喜爱”（读hào）。",
+          "extension_summary": "“好”由美好（hǎo）的形容词义引申为动词“喜爱、爱好”（hào）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "美丽、美好",
+                "sense_id": "s_hao_597d_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "喜爱、爱好",
+                "sense_id": "s_hao_597d_01",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "破读引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_hao_597d_01",
+          "branch_id": "b_hao_597d_01",
+          "trad_form": "好",
+          "pinyin": "hào",
+          "pos": "动词",
+          "gloss": "喜爱、爱好",
+          "textbook_gloss_align": "喜爱，爱好（读hào）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《论语》“好之者”读 hào，意为喜爱它的人",
+          "extra_distractors": [
+            "良善",
+            "友好",
+            "擅长"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_hao_597d_02",
+          "branch_id": "b_hao_597d_01",
+          "trad_form": "好",
+          "pinyin": "hǎo",
+          "pos": "形容词",
+          "gloss": "美丽、美好",
+          "textbook_gloss_align": "美丽的",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“好鸟相鸣”指美丽的鸟儿互相鸣叫，读 hǎo",
+          "extra_distractors": [
+            "喜欢",
+            "完备",
+            "年老"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_hao_53f7",
+      "char": "号",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "号",
+      "ids_decomposition": "⿱口丂",
+      "etymology_branches": [
+        {
+          "branch_id": "b_hao_53f7_01",
+          "trad_form": "號",
+          "seal_glyph_key": "U+865F",
+          "shuowen_raw": "呼也。从号从虎。",
+          "shuowen_plain": "从号从虎，本义为大声呼喊、吼叫（háo），引申为称号、取别号（hào）。",
+          "extension_summary": "“号”由大声呼喊（háo）引申为命名、取别号（hào）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "大声呼喊",
+                "sense_id": "s_hao_53f7_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "取别号、自称",
+                "sense_id": "s_hao_53f7_01",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_hao_53f7_01",
+          "branch_id": "b_hao_53f7_01",
+          "trad_form": "號",
+          "pinyin": "hào",
+          "pos": "动词",
+          "gloss": "取别号、自称",
+          "textbook_gloss_align": "取别号",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“自号曰醉翁”指给自己起别号叫“醉翁”",
+          "extra_distractors": [
+            "哀鸣",
+            "命令",
+            "哭泣"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_hao_53f7_02",
+          "branch_id": "b_hao_53f7_01",
+          "trad_form": "號",
+          "pinyin": "háo",
+          "pos": "动词",
+          "gloss": "大声呼喊、吼叫",
+          "textbook_gloss_align": "呼啸，吼叫（读háo）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“风怒号”中读 háo，形容狂风怒吼",
+          "extra_distractors": [
+            "称号",
+            "记号",
+            "吹奏"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_he_548c",
+      "char": "和",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "口",
+      "ids_decomposition": "⿰禾口",
+      "etymology_branches": [
+        {
+          "branch_id": "b_he_548c_01",
+          "trad_form": "和",
+          "seal_glyph_key": null,
+          "shuowen_raw": "相譍也。从口禾聲。",
+          "shuowen_plain": "从口、禾声，本义为声音相应和，引申为和谐融洽与气候和煦。",
+          "extension_summary": "“和”由应和本义引申为人际和谐融洽及天气温和暖和。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "应和",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "和谐、融洽",
+                "sense_id": "s_he_548c_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "和煦、暖和",
+                "sense_id": "s_he_548c_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_he_548c_01",
+          "branch_id": "b_he_548c_01",
+          "trad_form": "和",
+          "pinyin": "hé",
+          "pos": "形容词",
+          "gloss": "和谐、融洽",
+          "textbook_gloss_align": "和睦，融洽",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“人和”“政通人和”均指人心团结、百姓和乐",
+          "extra_distractors": [
+            "温和",
+            "连同",
+            "唱和"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_he_548c_02",
+          "branch_id": "b_he_548c_01",
+          "trad_form": "和",
+          "pinyin": "hé",
+          "pos": "形容词",
+          "gloss": "和煦、暖和",
+          "textbook_gloss_align": "和煦",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“春和景明”形容春风和煦、阳光明媚",
+          "extra_distractors": [
+            "团结",
+            "平息",
+            "混合"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ji_6781",
+      "char": "极",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "木",
+      "ids_decomposition": "⿰木及",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ji_6781_01",
+          "trad_form": "極",
+          "seal_glyph_key": "U+6975",
+          "shuowen_raw": "棟也。从木亟聲。",
+          "shuowen_plain": "从木、亟声，本义为房屋正梁（最高处），引申为尽头、到达终点与程度副词“非常”。",
+          "extension_summary": "“极”由屋顶正梁引申为尽头、极限，进而活用为动词“到达”及副词“非常”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "屋梁",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "尽头、极限",
+                "sense_id": "s_ji_6781_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "尽、到达",
+                "sense_id": "s_ji_6781_03",
+                "node_type": "extended",
+                "tier": 2
+              },
+              {
+                "id": "n3",
+                "label": "非常、极其",
+                "sense_id": "s_ji_6781_01",
+                "node_type": "grammaticalized",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "比喻"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n1",
+                "to": "n3",
+                "relation": "grammaticalization",
+                "label": "虚化"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ji_6781_01",
+          "branch_id": "b_ji_6781_01",
+          "trad_form": "極",
+          "pinyin": "jí",
+          "pos": "副词",
+          "gloss": "非常、极其",
+          "textbook_gloss_align": "极，非常",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“初极狭”即起初非常狭窄，修饰形容词",
+          "extra_distractors": [
+            "顶点",
+            "远离",
+            "急切"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ji_6781_02",
+          "branch_id": "b_ji_6781_01",
+          "trad_form": "極",
+          "pinyin": "jí",
+          "pos": "名词",
+          "gloss": "尽头、极限",
+          "textbook_gloss_align": "尽头",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“无所至极”意为没有尽头",
+          "extra_distractors": [
+            "十分",
+            "延伸",
+            "最高"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ji_6781_03",
+          "branch_id": "b_ji_6781_01",
+          "trad_form": "極",
+          "pinyin": "jí",
+          "pos": "动词",
+          "gloss": "尽、到达",
+          "textbook_gloss_align": "直通，到达",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“南极潇湘”意为向南直到潇水、湘水一带",
+          "extra_distractors": [
+            "极度",
+            "偏远",
+            "隔绝"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ji_8ba1",
+      "char": "计",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "言",
+      "ids_decomposition": "⿰讠十",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ji_8ba1_01",
+          "trad_form": "計",
+          "seal_glyph_key": "U+8A08",
+          "shuowen_raw": "會也。筭也。从言从十。",
+          "shuowen_plain": "从言从十，会意计算总合，本义为计算、核算。",
+          "extension_summary": "“计”由计算本义引申为考虑、谋划及计策、谋略。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "计算",
+                "sense_id": "s_ji_8ba1_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "计策、谋略",
+                "sense_id": "s_ji_8ba1_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ji_8ba1_01",
+          "branch_id": "b_ji_8ba1_01",
+          "trad_form": "計",
+          "pinyin": "jì",
+          "pos": "动词",
+          "gloss": "计算",
+          "textbook_gloss_align": "计算",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "从言从十，意为点数计算，如“计其长”“计日以还”",
+          "extra_distractors": [
+            "心机",
+            "商议",
+            "记录"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ji_8ba1_02",
+          "branch_id": "b_ji_8ba1_01",
+          "trad_form": "計",
+          "pinyin": "jì",
+          "pos": "名词",
+          "gloss": "计策、谋略",
+          "textbook_gloss_align": "计策，谋略",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“大计”指大事、大计谋",
+          "extra_distractors": [
+            "核算",
+            "统计",
+            "合计"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ji_8bb0",
+      "char": "记",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "言",
+      "ids_decomposition": "⿰讠己",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ji_8bb0_01",
+          "trad_form": "記",
+          "seal_glyph_key": "U+8A18",
+          "shuowen_raw": "疏也。从言己聲。",
+          "shuowen_plain": "从言、己声，本义为分别记载、记录。",
+          "extension_summary": "“记”由记录本义引申为写文章记述（如“游记”“亭记”）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "记下、记录",
+                "sense_id": "s_ji_8bb0_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "写文章记述",
+                "sense_id": "s_ji_8bb0_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "specialization",
+                "label": "特指"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ji_8bb0_01",
+          "branch_id": "b_ji_8bb0_01",
+          "trad_form": "記",
+          "pinyin": "jì",
+          "pos": "动词",
+          "gloss": "记下、记录",
+          "textbook_gloss_align": "记下",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“乃记之而去”指记下所见所感后离开",
+          "extra_distractors": [
+            "记住",
+            "忘记",
+            "寄托"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ji_8bb0_02",
+          "branch_id": "b_ji_8bb0_01",
+          "trad_form": "記",
+          "pinyin": "jì",
+          "pos": "动词",
+          "gloss": "写文章记述",
+          "textbook_gloss_align": "写文章记述",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“作文以记之”指写一篇文章来记述重修岳阳楼之事",
+          "extra_distractors": [
+            "背诵",
+            "托付",
+            "纪念"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jia_52a0",
+      "char": "加",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "力",
+      "ids_decomposition": "⿰力口",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jia_52a0_01",
+          "trad_form": "加",
+          "seal_glyph_key": "U+52A0",
+          "shuowen_raw": "語相增加也。从力从口。",
+          "shuowen_plain": "从力从口，本义为言语相增加、虚夸，引申为增益、施予、戴上及古今异义词“益处”。",
+          "extension_summary": "“加”由增加本义引申为名词“益处、好处”（古今异义）、动词“施予”与“戴上”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "增加、增多",
+                "sense_id": "s_jia_52a0_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "益处、好处",
+                "sense_id": "s_jia_52a0_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "施予、给予",
+                "sense_id": "s_jia_52a0_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "戴上（加冠）",
+                "sense_id": "s_jia_52a0_04",
+                "node_type": "extended",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n2",
+                "to": "n3",
+                "relation": "specialization",
+                "label": "特指"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jia_52a0_01",
+          "branch_id": "b_jia_52a0_01",
+          "trad_form": "加",
+          "pinyin": "jiā",
+          "pos": "动词",
+          "gloss": "增加、增多",
+          "textbook_gloss_align": "增加",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“山不加增”中“加”与“增”同义复指，意为增加",
+          "extra_distractors": [
+            "损失",
+            "施加",
+            "减少"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jia_52a0_02",
+          "branch_id": "b_jia_52a0_01",
+          "trad_form": "加",
+          "pinyin": "jiā",
+          "pos": "名词",
+          "gloss": "益处、好处",
+          "textbook_gloss_align": "益处，好处",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "《鱼我所欲也》“于我何加焉”是中考高频古今异义考点，译为“有什么益处”",
+          "extra_distractors": [
+            "参加",
+            "更加",
+            "超越"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jia_52a0_03",
+          "branch_id": "b_jia_52a0_01",
+          "trad_form": "加",
+          "pinyin": "jiā",
+          "pos": "动词",
+          "gloss": "施予、给予",
+          "textbook_gloss_align": "给予，施予",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“大王加惠”即大王给予恩惠",
+          "extra_distractors": [
+            "索取",
+            "加倍",
+            "拿取"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jia_52a0_04",
+          "branch_id": "b_jia_52a0_01",
+          "trad_form": "加",
+          "pinyin": "jiā",
+          "pos": "动词",
+          "gloss": "戴上（加冠）",
+          "textbook_gloss_align": "戴上（加冠指行冠礼成年）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“既加冠”指已经行了成年礼（戴上成年人的帽子）",
+          "extra_distractors": [
+            "减少",
+            "授予",
+            "脱下"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jian_7b80",
+      "char": "简",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9b",
+        "g7a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "竹",
+      "ids_decomposition": "⿱⺮间",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jian_7b80_01",
+          "trad_form": "簡",
+          "seal_glyph_key": null,
+          "shuowen_raw": "牒也。从竹閒聲。",
+          "shuowen_plain": "从竹、间声，本义为古代写字用的竹简，引申为挑选、简拔及简单、简陋。",
+          "extension_summary": "“简”由竹简本义引申为挑选、选拔（“简拔”），以及形容词“简单、简略”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "竹简",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "挑选、选择",
+                "sense_id": "s_jian_7b80_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "简略、简单",
+                "sense_id": "s_jian_7b80_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jian_7b80_01",
+          "branch_id": "b_jian_7b80_01",
+          "trad_form": "簡",
+          "pinyin": "jiǎn",
+          "pos": "动词",
+          "gloss": "挑选、选择",
+          "textbook_gloss_align": "挑选，选拔",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《核舟记》“简桃核”与《出师表》“简拔”均指挑选（古今异义）",
+          "extra_distractors": [
+            "繁多",
+            "省略",
+            "竹简"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jian_7b80_02",
+          "branch_id": "b_jian_7b80_01",
+          "trad_form": "簡",
+          "pinyin": "jiǎn",
+          "pos": "形容词",
+          "gloss": "简略、简单",
+          "textbook_gloss_align": "简略，简单",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "与“繁”相对，指简略、不繁琐",
+          "extra_distractors": [
+            "选拔",
+            "繁琐",
+            "整齐"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jiao_4ea4",
+      "char": "交",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "交",
+      "ids_decomposition": "⿱亠父",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jiao_4ea4_01",
+          "trad_form": "交",
+          "seal_glyph_key": "U+4EA4",
+          "shuowen_raw": "交脛也。从大，象交形。凡交之屬皆从交。",
+          "shuowen_plain": "象人两腿交叉之形，本义为交叉、交错。",
+          "extension_summary": "“交”由交叉引申为交相、互相，并引申为人与人之间的交往、结交。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "交叉",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "交相、互相",
+                "sense_id": "s_jiao_4ea4_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "交往、结交",
+                "sense_id": "s_jiao_4ea4_01",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jiao_4ea4_01",
+          "branch_id": "b_jiao_4ea4_01",
+          "trad_form": "交",
+          "pinyin": "jiāo",
+          "pos": "动词",
+          "gloss": "交往、结交",
+          "textbook_gloss_align": "交往",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“与朋友交”即与朋友交往",
+          "extra_distractors": [
+            "交错",
+            "交付",
+            "争吵"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jiao_4ea4_02",
+          "branch_id": "b_jiao_4ea4_01",
+          "trad_form": "交",
+          "pinyin": "jiāo",
+          "pos": "副词",
+          "gloss": "交相、互相",
+          "textbook_gloss_align": "交相，相互",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“五色交辉”“藻荇交横”“疏条交映”均指交相、交错",
+          "extra_distractors": [
+            "疏远",
+            "交替",
+            "单独"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jie_7686",
+      "char": "皆",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "𪞶",
+      "ids_decomposition": "⿱比白",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jie_7686_01",
+          "trad_form": "皆",
+          "seal_glyph_key": "U+7686",
+          "shuowen_raw": "俱詞也。从比从𪞶。",
+          "shuowen_plain": "从比从白，本义为全、都（表示全部、一律）。",
+          "extension_summary": "“皆”由全体范围副词“全、都”引申为指代地点或情况的“处处、一律”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "全、都",
+                "sense_id": "s_jie_7686_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "处处、一律",
+                "sense_id": "s_jie_7686_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jie_7686_01",
+          "branch_id": "b_jie_7686_01",
+          "trad_form": "皆",
+          "pinyin": "jiē",
+          "pos": "副词",
+          "gloss": "全、都",
+          "textbook_gloss_align": "全，都",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "文言最常见的总括范围副词，如“皆惊忙”“皆缥碧”",
+          "extra_distractors": [
+            "各自",
+            "仅仅",
+            "大约"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jie_7686_02",
+          "branch_id": "b_jie_7686_01",
+          "trad_form": "皆",
+          "pinyin": "jiē",
+          "pos": "副词",
+          "gloss": "处处、一律",
+          "textbook_gloss_align": "全都，一律",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“水皆缥碧”“皆生寒树”强调无一例外",
+          "extra_distractors": [
+            "偶尔",
+            "部分",
+            "渐渐"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jie_7aed",
+      "char": "竭",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "立",
+      "ids_decomposition": "⿰立曷",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jie_7aed_01",
+          "trad_form": "竭",
+          "seal_glyph_key": "U+7AED",
+          "shuowen_raw": "負舉也。从立曷聲。",
+          "shuowen_plain": "从立、曷声，本义为用力背负举起，引申为力量耗尽、枯竭与用尽。",
+          "extension_summary": "“竭”由用力举物引申为气力枯竭、消失殆尽，以及主动用尽、竭尽（心力）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "负举",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "枯竭、消失殆尽",
+                "sense_id": "s_jie_7aed_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "用尽、竭尽",
+                "sense_id": "s_jie_7aed_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jie_7aed_01",
+          "branch_id": "b_jie_7aed_01",
+          "trad_form": "竭",
+          "pinyin": "jié",
+          "pos": "动词",
+          "gloss": "枯竭、消失殆尽",
+          "textbook_gloss_align": "枯竭，穷尽",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《曹刿论战》“三而竭”“彼竭我盈”指士气耗尽",
+          "extra_distractors": [
+            "振作",
+            "充盈",
+            "增加"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jie_7aed_02",
+          "branch_id": "b_jie_7aed_01",
+          "trad_form": "竭",
+          "pinyin": "jié",
+          "pos": "动词",
+          "gloss": "用尽、竭尽",
+          "textbook_gloss_align": "竭尽，用尽",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《出师表》“庶竭驽钝”意为希望竭尽自己低下的才能",
+          "extra_distractors": [
+            "耗损",
+            "保留",
+            "隐藏"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jin_5c3d",
+      "char": "尽",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "皿",
+      "ids_decomposition": "⿱尺⺀",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jin_01",
+          "trad_form": "盡",
+          "seal_glyph_key": null,
+          "shuowen_raw": "器中空也。从皿㶳聲。",
+          "shuowen_plain": "从皿，㶳（火熄余烬）声，本义是器皿中的东西用空、没有了。",
+          "extension_summary": "由器物中空无余引申为完结、到尽头，再引申为吃光、竭尽。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "器中空无余",
+                "sense_id": "s_jin_5c3d_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "到尽头，穷尽",
+                "sense_id": "s_jin_5c3d_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "吃光，竭尽",
+                "sense_id": "s_jin_5c3d_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "空间引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "causative",
+                "label": "使动引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jin_5c3d_01",
+          "branch_id": "b_jin_01",
+          "trad_form": "盡",
+          "pinyin": "jìn",
+          "pos": "动词",
+          "gloss": "完，没有了",
+          "textbook_gloss_align": "完，没有了（《狼》“担中肉尽”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "皿中火烬，器物中东西全部用空。",
+          "extra_distractors": [
+            "尽量",
+            "尽管",
+            "尽力"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jin_5c3d_02",
+          "branch_id": "b_jin_01",
+          "trad_form": "盡",
+          "pinyin": "jìn",
+          "pos": "动词",
+          "gloss": "到尽头，穷尽",
+          "textbook_gloss_align": "走到尽头（《桃花源记》“林尽水源”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "树林到水源处就没了，即走到尽头。",
+          "extra_distractors": [
+            "尽情",
+            "尽管",
+            "尽量"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_jin_5c3d_03",
+          "branch_id": "b_jin_01",
+          "trad_form": "盡",
+          "pinyin": "jìn",
+          "pos": "动词",
+          "gloss": "吃光，竭尽",
+          "textbook_gloss_align": "吃光，竭尽（《马说》“一食或尽粟一石”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "一顿有时能把一石粮食全部吃光。",
+          "extra_distractors": [
+            "尽管",
+            "尽量",
+            "尽职"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jin_8fdb",
+      "char": "进",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "辵",
+      "ids_decomposition": "⿺辶井",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jin_01",
+          "trad_form": "進",
+          "seal_glyph_key": "U+9032",
+          "shuowen_raw": "登也。从辵，閵省聲。",
+          "shuowen_plain": "从辵（走），閵省声，本义是向上登、向前行进。",
+          "extension_summary": "由向前行进引申为入朝做官，又引申为向尊长进献忠言。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "登进，前行",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "入朝做官",
+                "sense_id": "s_jin_8fdb_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "进献，呈上",
+                "sense_id": "s_jin_8fdb_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "specialization",
+                "label": "仕途引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "奉上引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jin_8fdb_01",
+          "branch_id": "b_jin_01",
+          "trad_form": "進",
+          "pinyin": "jìn",
+          "pos": "动词",
+          "gloss": "在朝廷做官",
+          "textbook_gloss_align": "在朝廷做官（《岳阳楼记》“是进亦忧”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "“进”与“退”相对，古人以入朝为进，退隐江湖为退。",
+          "extra_distractors": [
+            "进步",
+            "进入",
+            "进攻"
+          ],
+          "conflict_group": "cg_jin_tui",
+          "verified": true
+        },
+        {
+          "sense_id": "s_jin_8fdb_02",
+          "branch_id": "b_jin_01",
+          "trad_form": "進",
+          "pinyin": "jìn",
+          "pos": "动词",
+          "gloss": "进献，进谏",
+          "textbook_gloss_align": "进献、呈上（《邹忌讽齐王纳谏》“群臣进谏”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "臣子向君主献上言辞或忠告，即进谏、进尽。",
+          "extra_distractors": [
+            "前进",
+            "进入",
+            "进步"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ju_4ff1",
+      "char": "俱",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "人",
+      "ids_decomposition": "⿰亻具",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ju_01",
+          "trad_form": "俱",
+          "seal_glyph_key": null,
+          "shuowen_raw": "偕也。从人具聲。",
+          "shuowen_plain": "从人，具声，本义是偕同、一起。",
+          "extension_summary": "由两人或多人一起偕同，引申为全部、都。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "一起，共同",
+                "sense_id": "s_ju_4ff1_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "全，都",
+                "sense_id": "s_ju_4ff1_01",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "generalization",
+                "label": "范围扩大"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ju_4ff1_01",
+          "branch_id": "b_ju_01",
+          "trad_form": "俱",
+          "pinyin": "jù",
+          "pos": "副词",
+          "gloss": "全，都",
+          "textbook_gloss_align": "全，都（《答谢中书书》“四时俱备”/《与朱元思书》“风烟俱净”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "四时“俱”备、风烟“俱”净，即全部、都。",
+          "extra_distractors": [
+            "具体",
+            "具备",
+            "恐惧"
+          ],
+          "conflict_group": "cg_all_both",
+          "verified": true
+        },
+        {
+          "sense_id": "s_ju_4ff1_02",
+          "branch_id": "b_ju_01",
+          "trad_form": "俱",
+          "pinyin": "jù",
+          "pos": "副词",
+          "gloss": "一起，共同",
+          "textbook_gloss_align": "一起，共同（《愚公移山》“吾与汝俱平险”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《说文》“俱，偕也”，即我和你一起去铲平险阻。",
+          "extra_distractors": [
+            "具体",
+            "俱乐部",
+            "恐惧"
+          ],
+          "conflict_group": "cg_all_both",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ju_805a",
+      "char": "聚",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "㐺",
+      "ids_decomposition": "⿱取乑",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ju_01",
+          "trad_form": "聚",
+          "seal_glyph_key": "U+805A",
+          "shuowen_raw": "會也。从乑取聲。邑落云聚。",
+          "shuowen_plain": "从乑（众），取声，本义是会合、聚集。",
+          "extension_summary": "由人群会合引申为聚拢、积聚储备。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "聚集，召集",
+                "sense_id": "s_ju_805a_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "积蓄，储备",
+                "sense_id": "s_ju_805a_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "聚拢财物"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ju_805a_01",
+          "branch_id": "b_ju_01",
+          "trad_form": "聚",
+          "pinyin": "jù",
+          "pos": "动词",
+          "gloss": "聚集，召集",
+          "textbook_gloss_align": "聚集、召集（《愚公移山》“聚室而谋”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "下部“乑”像三人并立，把全家人召集到一起。",
+          "extra_distractors": [
+            "聚会",
+            "聚焦",
+            "分散"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ju_805a_02",
+          "branch_id": "b_ju_01",
+          "trad_form": "聚",
+          "pinyin": "jù",
+          "pos": "动词",
+          "gloss": "积蓄，储备",
+          "textbook_gloss_align": "积蓄、准备（《北冥有鱼》“三月聚粮”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "去千里之外要花三个月把粮食积聚备齐。",
+          "extra_distractors": [
+            "聚拢",
+            "聚焦",
+            "欢聚"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ju_907d",
+      "char": "遽",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g7b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "辵",
+      "ids_decomposition": "⿺辶豦",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ju_01",
+          "trad_form": "遽",
+          "seal_glyph_key": "U+907D",
+          "shuowen_raw": "傳也。一曰窘也。从辵豦聲。",
+          "shuowen_plain": "从辵（走），豦声，本义是驿车传令，引申为急迫、仓促。",
+          "extension_summary": "由驿传急迫引申为急忙、立刻，又虚化为反问副词“难道、怎么就”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "急迫，驿传",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "急忙，立刻",
+                "sense_id": "s_ju_907d_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "难道，怎么就",
+                "sense_id": "s_ju_907d_02",
+                "node_type": "grammaticalized",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "情状引申"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "grammaticalization",
+                "label": "虚化副词"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ju_907d_01",
+          "branch_id": "b_ju_01",
+          "trad_form": "遽",
+          "pinyin": "jù",
+          "pos": "副词",
+          "gloss": "急忙，立刻",
+          "textbook_gloss_align": "急忙、立刻（文言常用副词，“其邻人遽而伐之”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "带走之底“辶”，表示急匆匆地马上去做。",
+          "extra_distractors": [
+            "根据",
+            "距离",
+            "占据"
+          ],
+          "conflict_group": "cg_fast_urgent",
+          "verified": true
+        },
+        {
+          "sense_id": "s_ju_907d_02",
+          "branch_id": "b_ju_01",
+          "trad_form": "遽",
+          "pinyin": "jù",
+          "pos": "副词",
+          "gloss": "难道，怎么就",
+          "textbook_gloss_align": "难道、怎么就（《塞翁失马》“此何遽不为福乎”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“何遽”连用，相当于“怎么就、难道”。",
+          "extra_distractors": [
+            "依据",
+            "急剧",
+            "距离"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jue_51b3",
+      "char": "决",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "水",
+      "ids_decomposition": "⿰氵夬",
+      "etymology_branches": [
+        {
+          "branch_id": "b_jue_01",
+          "trad_form": "決",
+          "seal_glyph_key": null,
+          "shuowen_raw": "行流也。从水从夬。廬江有決水，出於大別山。",
+          "shuowen_plain": "从水从夬，本义是疏通水流、打开水口。",
+          "extension_summary": "由决开水流引申为水流奔涌般迅疾的样子。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "疏通，开导水流",
+                "sense_id": "s_jue_51b3_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "快速的样子",
+                "sense_id": "s_jue_51b3_01",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "比喻迅疾"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_jue_51b3_01",
+          "branch_id": "b_jue_01",
+          "trad_form": "決",
+          "pinyin": "jué",
+          "pos": "形容词",
+          "gloss": "快速的样子",
+          "textbook_gloss_align": "快速的样子（《北冥有鱼》“我决起而飞”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "决堤之水势不可挡，故“决起”指迅速飞起。",
+          "extra_distractors": [
+            "决定",
+            "坚决",
+            "决心"
+          ],
+          "conflict_group": "cg_fast_urgent",
+          "verified": true
+        },
+        {
+          "sense_id": "s_jue_51b3_02",
+          "branch_id": "b_jue_01",
+          "trad_form": "決",
+          "pinyin": "jué",
+          "pos": "动词",
+          "gloss": "疏通，开导（水流）",
+          "textbook_gloss_align": "疏通水流（《说文》本义，见《孟子》“决诸东方则东流”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "从“氵”，本义是挖开缺口疏导水流。",
+          "extra_distractors": [
+            "决断",
+            "决赛",
+            "判决"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_kai_5f00",
+      "char": "开",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "門",
+      "ids_decomposition": "⿱一廾",
+      "etymology_branches": [
+        {
+          "branch_id": "b_kai_01",
+          "trad_form": "開",
+          "seal_glyph_key": "U+958B",
+          "shuowen_raw": "張也。从門从幵。",
+          "shuowen_plain": "从门从幵，本义是拉开大门。",
+          "extension_summary": "由开门引申为开凿设置窗户，又引申为视野开阔敞亮。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "打开，开启",
+                "sense_id": "s_kai_5f00_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "开阔，敞亮",
+                "sense_id": "s_kai_5f00_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "开设，开凿",
+                "sense_id": "s_kai_5f00_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "空间舒展"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "specialization",
+                "label": "建筑开凿"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_kai_5f00_01",
+          "branch_id": "b_kai_01",
+          "trad_form": "開",
+          "pinyin": "kāi",
+          "pos": "动词",
+          "gloss": "打开，开启",
+          "textbook_gloss_align": "打开（《木兰诗》“开我东阁门”/《周亚夫军细柳》“开壁门”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "繁体“開”字外面是门，里面是两手拉门闩。",
+          "extra_distractors": [
+            "开始",
+            "离开",
+            "开花"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_kai_5f00_02",
+          "branch_id": "b_kai_01",
+          "trad_form": "開",
+          "pinyin": "kāi",
+          "pos": "形容词",
+          "gloss": "开阔，敞亮",
+          "textbook_gloss_align": "开阔敞亮（《桃花源记》“豁然开朗”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "走出狭窄洞口后眼前一下子变得宽阔明亮。",
+          "extra_distractors": [
+            "开始",
+            "离开",
+            "开水"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_kai_5f00_03",
+          "branch_id": "b_kai_01",
+          "trad_form": "開",
+          "pinyin": "kāi",
+          "pos": "动词",
+          "gloss": "开设，开凿",
+          "textbook_gloss_align": "开凿、设置（《核舟记》“旁开小窗”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "在船舱两旁雕刻开设出小窗户。",
+          "extra_distractors": [
+            "离开",
+            "开端",
+            "开除"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ku_82e6",
+      "char": "苦",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "艸",
+      "ids_decomposition": "⿱艹古",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ku_01",
+          "trad_form": "苦",
+          "seal_glyph_key": "U+82E6",
+          "shuowen_raw": "大苦，苓也。从艸古聲。",
+          "shuowen_plain": "从艸古声，本义是一种味苦的植物（大苦、苓）。",
+          "extension_summary": "由味道苦引申为心境愁苦、苦恼，再活用为使动“使……痛苦”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "苦味之草",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "愁，苦恼",
+                "sense_id": "s_ku_82e6_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "使……痛苦",
+                "sense_id": "s_ku_82e6_02",
+                "node_type": "extended",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "味觉转心理"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "causative",
+                "label": "使动用法"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ku_82e6_01",
+          "branch_id": "b_ku_01",
+          "trad_form": "苦",
+          "pinyin": "kǔ",
+          "pos": "动词",
+          "gloss": "愁，担心",
+          "textbook_gloss_align": "愁、担心（《愚公移山》“何苦而不平”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“何苦”即“何愁”，有什么可发愁的呢。",
+          "extra_distractors": [
+            "艰苦",
+            "辛苦",
+            "苦味"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ku_82e6_02",
+          "branch_id": "b_ku_01",
+          "trad_form": "苦",
+          "pinyin": "kǔ",
+          "pos": "动词",
+          "gloss": "使……痛苦",
+          "textbook_gloss_align": "使……痛苦（《生于忧患，死于安乐》“必先苦其心志”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong",
+            "shidong"
+          ],
+          "mnemonic_tip": "形容词“苦”带宾语“其心志”，活用为使动用法。",
+          "extra_distractors": [
+            "苦味",
+            "刻苦",
+            "苦难"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_le_4e50",
+      "char": "乐",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g7b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "木",
+      "ids_decomposition": "乐",
+      "etymology_branches": [
+        {
+          "branch_id": "b_le_01",
+          "trad_form": "樂",
+          "seal_glyph_key": "U+6A02",
+          "shuowen_raw": "五聲八音緫名。象鼓鞞。木，虡也。",
+          "shuowen_plain": "象木架上悬鼓鞞之形，本义是五声八音之总名（音乐）。",
+          "extension_summary": "由奏乐读 yuè 引申为听乐而喜悦（lè），再引申为乐趣、以……为乐。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "音乐，乐曲",
+                "sense_id": "s_le_4e50_04",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "快乐，高兴",
+                "sense_id": "s_le_4e50_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "乐趣",
+                "sense_id": "s_le_4e50_02",
+                "node_type": "extended",
+                "tier": 2
+              },
+              {
+                "id": "n3",
+                "label": "以……为乐",
+                "sense_id": "s_le_4e50_03",
+                "node_type": "extended",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "闻乐而喜"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "extension",
+                "label": "名物化"
+              },
+              {
+                "from": "n1",
+                "to": "n3",
+                "relation": "causative",
+                "label": "意动用法"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_le_4e50_01",
+          "branch_id": "b_le_01",
+          "trad_form": "樂",
+          "pinyin": "lè",
+          "pos": "形容词",
+          "gloss": "快乐，高兴",
+          "textbook_gloss_align": "快乐、高兴（《论语》“不亦乐乎”/《咏雪》“公大笑乐”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "有朋友从远方来，心里非常高兴快乐。",
+          "extra_distractors": [
+            "乐队",
+            "乐器",
+            "乐章"
+          ],
+          "conflict_group": "cg_joy_happy",
+          "verified": true
+        },
+        {
+          "sense_id": "s_le_4e50_02",
+          "branch_id": "b_le_01",
+          "trad_form": "樂",
+          "pinyin": "lè",
+          "pos": "名词",
+          "gloss": "乐趣",
+          "textbook_gloss_align": "乐趣（《论语》“回也不改其乐”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "前面有“其”字修饰，表示“他的乐趣”。",
+          "extra_distractors": [
+            "乐谱",
+            "乐队",
+            "乐观"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_le_4e50_03",
+          "branch_id": "b_le_01",
+          "trad_form": "樂",
+          "pinyin": "lè",
+          "pos": "动词",
+          "gloss": "以……为快乐",
+          "textbook_gloss_align": "以……为快乐（《论语》“好之者不如乐之者”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong",
+            "yidong"
+          ],
+          "mnemonic_tip": "意动用法，把学习这件事当作最大的快乐。",
+          "extra_distractors": [
+            "乐器",
+            "乐谱",
+            "乐意"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_le_4e50_04",
+          "branch_id": "b_le_01",
+          "trad_form": "樂",
+          "pinyin": "yuè",
+          "pos": "名词",
+          "gloss": "音乐，礼乐",
+          "textbook_gloss_align": "音乐（统编版审定读音 yuè，“礼乐征伐”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《说文》本义即音乐，读作 yuè，与“礼”并称礼乐。",
+          "extra_distractors": [
+            "乐观",
+            "乐园",
+            "欢喜"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_li_793c",
+      "char": "礼",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "示",
+      "ids_decomposition": "⿰礻乚",
+      "etymology_branches": [
+        {
+          "branch_id": "b_li_01",
+          "trad_form": "禮",
+          "seal_glyph_key": "U+79AE",
+          "shuowen_raw": "履也。所以事神致福也。从示从豊，豊亦聲。",
+          "shuowen_plain": "从示从豊，本义是祭神致福的仪式。",
+          "extension_summary": "由祭祀仪式引申为社会伦理规范（礼法），再引申为日常待人接物的礼貌、礼节。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "祭神仪式",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "礼法，礼仪制度",
+                "sense_id": "s_li_793c_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "礼貌，礼节",
+                "sense_id": "s_li_793c_01",
+                "node_type": "extended",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "generalization",
+                "label": "制度化"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "specialization",
+                "label": "日常言行"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_li_793c_01",
+          "branch_id": "b_li_01",
+          "trad_form": "禮",
+          "pinyin": "lǐ",
+          "pos": "名词",
+          "gloss": "礼貌，礼节",
+          "textbook_gloss_align": "礼貌、礼节（《陈太丘与友期行》“则是无礼”/《周亚夫军细柳》“军礼”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "对着儿子骂父亲，就是没有礼貌。",
+          "extra_distractors": [
+            "礼物",
+            "礼品",
+            "礼拜"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_li_793c_02",
+          "branch_id": "b_li_01",
+          "trad_form": "禮",
+          "pinyin": "lǐ",
+          "pos": "名词",
+          "gloss": "礼法，礼制",
+          "textbook_gloss_align": "礼法、礼制（《富贵不能淫》“子未学礼乎”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "孟子问景春“难道没有学过礼法吗”，指儒家礼制规范。",
+          "extra_distractors": [
+            "礼物",
+            "赠礼",
+            "婚礼"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_li_7acb",
+      "char": "立",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "立",
+      "ids_decomposition": "立",
+      "etymology_branches": [
+        {
+          "branch_id": "b_li_01",
+          "trad_form": "立",
+          "seal_glyph_key": null,
+          "shuowen_raw": "住也。从大立一之上。凡立之屬皆从立。",
+          "shuowen_plain": "象人（大）站在地面（一）上，本义是站立。",
+          "extension_summary": "由站立不动引申为在世间确立根基、立足。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "站立，站着",
+                "sense_id": "s_li_7acb_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "立足，立身",
+                "sense_id": "s_li_7acb_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "抽象立身"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_li_7acb_01",
+          "branch_id": "b_li_01",
+          "trad_form": "立",
+          "pinyin": "lì",
+          "pos": "动词",
+          "gloss": "站立，站着",
+          "textbook_gloss_align": "站立（《卖油翁》“释担而立”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“立”字像人两脚分开站在地上，放下担子站着看。",
+          "extra_distractors": [
+            "立刻",
+            "建立",
+            "立功"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_li_7acb_02",
+          "branch_id": "b_li_01",
+          "trad_form": "立",
+          "pinyin": "lì",
+          "pos": "动词",
+          "gloss": "立足，立身",
+          "textbook_gloss_align": "立足、立身（《富贵不能淫》“立天下之正位”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "站在天下最端正的位置上，即坚守礼义以立身。",
+          "extra_distractors": [
+            "立刻",
+            "创立",
+            "订立"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_liang_826f",
+      "char": "良",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "畗",
+      "ids_decomposition": "⿱丶艮",
+      "etymology_branches": [
+        {
+          "branch_id": "b_liang_01",
+          "trad_form": "良",
+          "seal_glyph_key": "U+826F",
+          "shuowen_raw": "善也。从畗省，亡聲。",
+          "shuowen_plain": "从畗省，亡声，本义是善良、美好。",
+          "extension_summary": "由事物美好引申为品德贤良、土地肥沃，又虚化为程度副词“甚、很”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "美好，良好",
+                "sense_id": "s_liang_826f_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "贤良，忠良",
+                "sense_id": "s_liang_826f_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "甚，很",
+                "sense_id": "s_liang_826f_01",
+                "node_type": "grammaticalized",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "specialization",
+                "label": "指人品德"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "grammaticalization",
+                "label": "虚化副词"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_liang_826f_01",
+          "branch_id": "b_liang_01",
+          "trad_form": "良",
+          "pinyin": "liáng",
+          "pos": "副词",
+          "gloss": "甚，很",
+          "textbook_gloss_align": "甚，很（《三峡》“良多趣味”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "“良多趣味”并非“好、多趣味”，而是“实在很有趣味”。",
+          "extra_distractors": [
+            "良好",
+            "善良",
+            "良心"
+          ],
+          "conflict_group": "cg_very_much",
+          "verified": true
+        },
+        {
+          "sense_id": "s_liang_826f_02",
+          "branch_id": "b_liang_01",
+          "trad_form": "良",
+          "pinyin": "liáng",
+          "pos": "形容词",
+          "gloss": "肥沃，美好",
+          "textbook_gloss_align": "肥沃美好（《桃花源记》“有良田美池桑竹之属”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“良田”即肥沃美好的田地。",
+          "extra_distractors": [
+            "良久",
+            "善良",
+            "良心"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_liang_826f_03",
+          "branch_id": "b_liang_01",
+          "trad_form": "良",
+          "pinyin": "liáng",
+          "pos": "形容词",
+          "gloss": "贤良，忠良",
+          "textbook_gloss_align": "贤良、忠良（《出师表》“此皆良实”/“贞良死节之臣”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“良实”指忠良诚实之人，“贞良”指忠贞贤良。",
+          "extra_distractors": [
+            "良久",
+            "精良",
+            "良机"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_lin_4e34",
+      "char": "临",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "臥",
+      "ids_decomposition": "⿰丨⿱𠂉吅",
+      "etymology_branches": [
+        {
+          "branch_id": "b_lin_01",
+          "trad_form": "臨",
+          "seal_glyph_key": "U+81E8",
+          "shuowen_raw": "監臨也。从臥品聲。",
+          "shuowen_plain": "从卧（人俯身），品声，本义是居高向下看。",
+          "extension_summary": "由居高俯视引申为居高面下靠近，再引申为面对、来到。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "居高面下，俯视",
+                "sense_id": "s_lin_4e34_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "面对，对着",
+                "sense_id": "s_lin_4e34_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "来到，到……旁",
+                "sense_id": "s_lin_4e34_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "视角平视"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "空间抵达"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_lin_4e34_01",
+          "branch_id": "b_lin_01",
+          "trad_form": "臨",
+          "pinyin": "lín",
+          "pos": "动词",
+          "gloss": "面对，迎着",
+          "textbook_gloss_align": "面对、迎着（《马说》“执策而临之”/《岳阳楼记》“把酒临风”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "拿着马鞭面对着它，端着酒杯迎着清风。",
+          "extra_distractors": [
+            "临时",
+            "临摹",
+            "濒临"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_lin_4e34_02",
+          "branch_id": "b_lin_01",
+          "trad_form": "臨",
+          "pinyin": "lín",
+          "pos": "动词",
+          "gloss": "居高面下，靠近",
+          "textbook_gloss_align": "居高面下（《醉翁亭记》“有亭翼然临于泉上者”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "亭子高高地俯临在泉水上方。",
+          "extra_distractors": [
+            "临时",
+            "降临",
+            "临床"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_lin_4e34_03",
+          "branch_id": "b_lin_01",
+          "trad_form": "臨",
+          "pinyin": "lín",
+          "pos": "动词",
+          "gloss": "来到，到……旁",
+          "textbook_gloss_align": "来到、到……旁（《醉翁亭记》“临溪而渔”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "来到溪水边上捕鱼。",
+          "extra_distractors": [
+            "临时",
+            "临摹",
+            "临终"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ling_4ee4",
+      "char": "令",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "卩",
+      "ids_decomposition": "⿱亼ㄗ",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ling_01",
+          "trad_form": "令",
+          "seal_glyph_key": "U+4EE4",
+          "shuowen_raw": "發號也。从亼、卪。",
+          "shuowen_plain": "从亼（集）从卪（符节），本义是召集众人发布号令。",
+          "extension_summary": "由发布号令（动词：派遣、让）引申为所发布的命令、政令（名词）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "发布号令，派遣",
+                "sense_id": "s_ling_4ee4_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "命令，政令",
+                "sense_id": "s_ling_4ee4_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "动转名"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ling_4ee4_01",
+          "branch_id": "b_ling_01",
+          "trad_form": "令",
+          "pinyin": "lìng",
+          "pos": "动词",
+          "gloss": "派，让",
+          "textbook_gloss_align": "派、让（《穿井得一人》“宋君令人问之于丁氏”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "宋国国君派人向丁氏询问这件事。",
+          "extra_distractors": [
+            "敬辞（令尊）",
+            "季节（时令）",
+            "县令"
+          ],
+          "conflict_group": "cg_send_order",
+          "verified": true
+        },
+        {
+          "sense_id": "s_ling_4ee4_02",
+          "branch_id": "b_ling_01",
+          "trad_form": "令",
+          "pinyin": "lìng",
+          "pos": "名词",
+          "gloss": "命令，政令",
+          "textbook_gloss_align": "命令、政令（《周亚夫军细柳》“将军令”/《邹忌讽齐王纳谏》“令初下”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“令初下”指政令刚颁布，“将军令”指军令。",
+          "extra_distractors": [
+            "美好（令名）",
+            "时令",
+            "县令"
+          ],
+          "conflict_group": "cg_send_order",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_lve_7565",
+      "char": "略",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "田",
+      "ids_decomposition": "⿰田各",
+      "etymology_branches": [
+        {
+          "branch_id": "b_lve_01",
+          "trad_form": "略",
+          "seal_glyph_key": "U+7565",
+          "shuowen_raw": "經略土地也。从田各聲。",
+          "shuowen_plain": "从田各声，本义是巡行规划疆界土地。",
+          "extension_summary": "由规划土地引申为谋略才干，又由大略概览引申为丝毫、一点儿（多用于否定“略无”）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "经略土地",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "谋略，才略",
+                "sense_id": "s_lve_7565_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "丝毫，完全（略无）",
+                "sense_id": "s_lve_7565_02",
+                "node_type": "grammaticalized",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "筹划引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "grammaticalization",
+                "label": "虚化副词"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_lve_7565_01",
+          "branch_id": "b_lve_01",
+          "trad_form": "略",
+          "pinyin": "lüè",
+          "pos": "名词",
+          "gloss": "谋略，才略",
+          "textbook_gloss_align": "谋略、才干（《孙权劝学》“卿今者才略”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“才略”指军事与政治上的才干和谋略。",
+          "extra_distractors": [
+            "省略",
+            "侵略",
+            "大致"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_lve_7565_02",
+          "branch_id": "b_lve_01",
+          "trad_form": "略",
+          "pinyin": "lüè",
+          "pos": "副词",
+          "gloss": "完全，丝毫",
+          "textbook_gloss_align": "完全、丝毫（《三峡》“略无阙处”，略无：丝毫没有）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "“略无阙处”是完全没有缺口，切勿误解为“略微没有”。",
+          "extra_distractors": [
+            "略微",
+            "策略",
+            "省略"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_mei_7f8e",
+      "char": "美",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "羊",
+      "ids_decomposition": "⿱𦍌大",
+      "etymology_branches": [
+        {
+          "branch_id": "b_mei_01",
+          "trad_form": "美",
+          "seal_glyph_key": "U+7F8E",
+          "shuowen_raw": "甘也。从羊从大。羊在六畜主給膳也。美與善同意。",
+          "shuowen_plain": "从羊从大，肥大的羊味甘美，本义是味道甘美。",
+          "extension_summary": "由味觉甘美引申为景色、容貌美丽，再名物化指优美之处、才华。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "甘美，美味",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "美丽，美好",
+                "sense_id": "s_mei_7f8e_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "优美之处，才华",
+                "sense_id": "s_mei_7f8e_02",
+                "node_type": "extended",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "generalization",
+                "label": "感官扩大"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "extension",
+                "label": "形转名"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_mei_7f8e_01",
+          "branch_id": "b_mei_01",
+          "trad_form": "美",
+          "pinyin": "měi",
+          "pos": "形容词",
+          "gloss": "美丽，美好",
+          "textbook_gloss_align": "美丽、美好（《答谢中书书》“山川之美”/《桃花源记》“芳草鲜美”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "羊大为美，形容山川景色或花草鲜艳美丽。",
+          "extra_distractors": [
+            "赞美",
+            "美国",
+            "美味"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_mei_7f8e_02",
+          "branch_id": "b_mei_01",
+          "trad_form": "美",
+          "pinyin": "měi",
+          "pos": "名词",
+          "gloss": "优美之处，才华",
+          "textbook_gloss_align": "优美之处、才华（《马说》“才美不外见”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“才美”并列作主语，指千里马的才能和优秀素质。",
+          "extra_distractors": [
+            "赞美",
+            "美化",
+            "美元"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ming_540d",
+      "char": "名",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "口",
+      "ids_decomposition": "⿱夕口",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ming_01",
+          "trad_form": "名",
+          "seal_glyph_key": "U+540D",
+          "shuowen_raw": "自命也。从口从夕。夕者，冥也。冥不相見，故以口自名。",
+          "shuowen_plain": "从口从夕，夜晚黑暗彼此看不见，须用口喊出名字来相认。",
+          "extension_summary": "由名字引申为动词“题写名字”与“出名、有名”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "名字，名称",
+                "sense_id": "s_ming_540d_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "出名，有名",
+                "sense_id": "s_ming_540d_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "题名，命名",
+                "sense_id": "s_ming_540d_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "名声远播"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "名作动"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ming_540d_01",
+          "branch_id": "b_ming_01",
+          "trad_form": "名",
+          "pinyin": "míng",
+          "pos": "名词",
+          "gloss": "名字，名称",
+          "textbook_gloss_align": "名字（《木兰诗》“卷卷有爷名”/《北冥有鱼》“其名为鲲”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "黄昏夜晚用口自报姓名，即名字、名称。",
+          "extra_distractors": [
+            "名声",
+            "名次",
+            "名额"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ming_540d_02",
+          "branch_id": "b_ming_01",
+          "trad_form": "名",
+          "pinyin": "míng",
+          "pos": "动词",
+          "gloss": "出名，有名",
+          "textbook_gloss_align": "出名、有名（《陋室铭》“有仙则名”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong",
+            "ming_zuo_dong"
+          ],
+          "mnemonic_tip": "“则名”中名词活用作动词，意为“就出名了”。",
+          "extra_distractors": [
+            "命名",
+            "名义",
+            "名片"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ming_540d_03",
+          "branch_id": "b_ming_01",
+          "trad_form": "名",
+          "pinyin": "míng",
+          "pos": "动词",
+          "gloss": "题写名字，署名",
+          "textbook_gloss_align": "题写名字（《核舟记》“则题名其上”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "在核舟背面刻写上作者自己的名字。",
+          "extra_distractors": [
+            "名声",
+            "著名",
+            "名利"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ming_547d",
+      "char": "命",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "口",
+      "ids_decomposition": "⿱亼叩",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ming_01",
+          "trad_form": "命",
+          "seal_glyph_key": "U+547D",
+          "shuowen_raw": "使也。从口从令。",
+          "shuowen_plain": "从口从令，本义是口头差遣、发布命令。",
+          "extension_summary": "由发布命令（动词：命令、教导）引申为所颁布的命令、诏命（名词）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "命令，派遣",
+                "sense_id": "s_ming_547d_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "命令，诏命",
+                "sense_id": "s_ming_547d_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "教导，训诲",
+                "sense_id": "s_ming_547d_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "动转名"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "specialization",
+                "label": "长辈嘱托"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ming_547d_01",
+          "branch_id": "b_ming_01",
+          "trad_form": "命",
+          "pinyin": "mìng",
+          "pos": "名词",
+          "gloss": "命令，诏命",
+          "textbook_gloss_align": "命令（《三峡》“或王命急宣”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“王命”即君王的命令。",
+          "extra_distractors": [
+            "生命",
+            "命运",
+            "性命"
+          ],
+          "conflict_group": "cg_send_order",
+          "verified": true
+        },
+        {
+          "sense_id": "s_ming_547d_02",
+          "branch_id": "b_ming_01",
+          "trad_form": "命",
+          "pinyin": "mìng",
+          "pos": "动词",
+          "gloss": "命令，派遣",
+          "textbook_gloss_align": "命令（《愚公移山》“命夸娥氏二子负二山”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "天帝被愚公的诚心感动，便派遣夸娥氏的两个儿子背走大山。",
+          "extra_distractors": [
+            "生命",
+            "命运",
+            "命名"
+          ],
+          "conflict_group": "cg_send_order",
+          "verified": true
+        },
+        {
+          "sense_id": "s_ming_547d_03",
+          "branch_id": "b_ming_01",
+          "trad_form": "命",
+          "pinyin": "mìng",
+          "pos": "动词",
+          "gloss": "教导，训诲",
+          "textbook_gloss_align": "教导、训诲（《富贵不能淫》“父命之”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "父母对行冠礼、出嫁的子女叮嘱教导。",
+          "extra_distractors": [
+            "性命",
+            "命运",
+            "算命"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ming_660e",
+      "char": "明",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g7b",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "朙",
+      "ids_decomposition": "⿰日月",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ming_01",
+          "trad_form": "明",
+          "seal_glyph_key": "U+660E",
+          "shuowen_raw": "照也。从月从囧。凡朙之屬皆从朙。",
+          "shuowen_plain": "从月从囧（窗），月光照进窗户，本义是照耀、明亮。",
+          "extension_summary": "由光线明亮引申为政治清明、天子朝堂（明堂），又活用为使动“使……明确坚定”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "明亮，澄澈",
+                "sense_id": "s_ming_660e_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "明确，坚定",
+                "sense_id": "s_ming_660e_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "清明，神圣",
+                "sense_id": "s_ming_660e_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "causative",
+                "label": "使动用法"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "metaphor",
+                "label": "政教光明"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ming_660e_01",
+          "branch_id": "b_ming_01",
+          "trad_form": "明",
+          "pinyin": "míng",
+          "pos": "形容词",
+          "gloss": "明亮，澄澈",
+          "textbook_gloss_align": "澄澈明亮（《记承天寺夜游》“庭下如积水空明”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "月光洒满庭院，像积水一样澄澈明亮。",
+          "extra_distractors": [
+            "明天",
+            "明白",
+            "证明"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ming_660e_02",
+          "branch_id": "b_ming_01",
+          "trad_form": "明",
+          "pinyin": "míng",
+          "pos": "动词",
+          "gloss": "明确，坚定（使动）",
+          "textbook_gloss_align": "明确、坚定（《诫子书》“非淡泊无以明志”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong",
+            "shidong"
+          ],
+          "mnemonic_tip": "“明志”即“使志向明确坚定”。",
+          "extra_distractors": [
+            "明天",
+            "明显",
+            "聪明"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ming_660e_03",
+          "branch_id": "b_ming_01",
+          "trad_form": "明",
+          "pinyin": "míng",
+          "pos": "形容词",
+          "gloss": "光明的，朝堂的",
+          "textbook_gloss_align": "光明正大，天子朝堂（《木兰诗》“天子坐明堂”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“明堂”是古代天子接见诸侯、布政施令的朝堂。",
+          "extra_distractors": [
+            "明天",
+            "明朝",
+            "声明"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_mou_8c0b",
+      "char": "谋",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a",
+        "g8b",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "言",
+      "ids_decomposition": "⿰讠某",
+      "etymology_branches": [
+        {
+          "branch_id": "b_mou_01",
+          "trad_form": "謀",
+          "seal_glyph_key": "U+8B00",
+          "shuowen_raw": "慮難曰謀。从言某聲。",
+          "shuowen_plain": "从言某声，本义是考虑、谋划应对难事。",
+          "extension_summary": "由谋划、商议（动词）引申为计谋、图谋（名词）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "谋划，商议",
+                "sense_id": "s_mou_8c0b_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "奸诈之心，图谋",
+                "sense_id": "s_mou_8c0b_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "动转名"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_mou_8c0b_01",
+          "branch_id": "b_mou_01",
+          "trad_form": "謀",
+          "pinyin": "móu",
+          "pos": "动词",
+          "gloss": "谋划，商议",
+          "textbook_gloss_align": "谋划、商量（《论语》“为人谋而不忠乎”/《曹刿论战》“肉食者谋之”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a",
+            "g8a",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "用言语反复商议考虑，即谋划、筹划。",
+          "extra_distractors": [
+            "阴谋",
+            "谋生",
+            "参谋"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_mou_8c0b_02",
+          "branch_id": "b_mou_01",
+          "trad_form": "謀",
+          "pinyin": "móu",
+          "pos": "名词",
+          "gloss": "奸诈之心，图谋",
+          "textbook_gloss_align": "奸诈之心（《大道之行也》“谋闭而不兴”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "奸邪的图谋被杜绝而不会兴起。",
+          "extra_distractors": [
+            "谋生",
+            "谋求",
+            "谋面"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_neng_80fd",
+      "char": "能",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g7b",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "能",
+      "ids_decomposition": "⿰⿱厶月⿱匕匕",
+      "etymology_branches": [
+        {
+          "branch_id": "b_neng_01",
+          "trad_form": "能",
+          "seal_glyph_key": "U+80FD",
+          "shuowen_raw": "熊屬。足似鹿。从肉㠯聲。能獸堅中，故稱賢能；而彊壯，稱能傑也。凡能之屬皆从能。",
+          "shuowen_plain": "像一种坚韧强壮的熊类猛兽，故引申称贤能、有才干。",
+          "extension_summary": "由有才干、才能（名词）引申为能愿动词“能够、可以”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "才能，才干",
+                "sense_id": "s_neng_80fd_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "能够，可以",
+                "sense_id": "s_neng_80fd_01",
+                "node_type": "grammaticalized",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "grammaticalization",
+                "label": "虚化能愿"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_neng_80fd_01",
+          "branch_id": "b_neng_01",
+          "trad_form": "能",
+          "pinyin": "néng",
+          "pos": "动词",
+          "gloss": "能够，可以",
+          "textbook_gloss_align": "能够（《诫子书》“不能励精”/《木兰诗》“安能辨我是雄雌”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a",
+            "g7b",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "作能愿动词，常与否定词“不”或疑问词“安”搭配。",
+          "extra_distractors": [
+            "能量",
+            "能源",
+            "功能"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_neng_80fd_02",
+          "branch_id": "b_neng_01",
+          "trad_form": "能",
+          "pinyin": "néng",
+          "pos": "名词",
+          "gloss": "才能，能力",
+          "textbook_gloss_align": "才能、能力（《马说》“虽有千里之能”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“千里之能”即日行千里的本领、才能。",
+          "extra_distractors": [
+            "能源",
+            "可能",
+            "性能"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ning_5b81",
+      "char": "宁",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "丂",
+      "ids_decomposition": "⿱宀丁",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ning_01",
+          "trad_form": "寧",
+          "seal_glyph_key": "U+5BE7",
+          "shuowen_raw": "願詞也。从丂寍聲。",
+          "shuowen_plain": "从丂寍声，本义是祈愿安宁。",
+          "extension_summary": "由心境安宁（níng）虚化为反问副词“难道、岂”（nìng）。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "安宁，安静",
+                "sense_id": "s_ning_5b81_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "难道，岂",
+                "sense_id": "s_ning_5b81_02",
+                "node_type": "grammaticalized",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "grammaticalization",
+                "label": "虚化副词"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ning_5b81_01",
+          "branch_id": "b_ning_01",
+          "trad_form": "寧",
+          "pinyin": "níng",
+          "pos": "形容词",
+          "gloss": "安宁，安静",
+          "textbook_gloss_align": "安宁、静心（《诫子书》“非宁静无以致远”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "内心安宁清静，才能达到远大的目标。",
+          "extra_distractors": [
+            "宁可",
+            "宁愿",
+            "宁肯"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ning_5b81_02",
+          "branch_id": "b_ning_01",
+          "trad_form": "寧",
+          "pinyin": "nìng",
+          "pos": "副词",
+          "gloss": "难道，岂",
+          "textbook_gloss_align": "难道（《陈涉世家》“王侯将相宁有种乎”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "作反问副词读 nìng，表示“难道”。",
+          "extra_distractors": [
+            "宁可",
+            "宁愿",
+            "康宁"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ping_5e73",
+      "char": "平",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_junior_core",
+        "wb_zhongkao_core"
+      ],
+      "radical": "亏",
+      "ids_decomposition": "平",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ping_01",
+          "trad_form": "平",
+          "seal_glyph_key": null,
+          "shuowen_raw": "語平舒也。从亏从八。八，分也。爰禮說。",
+          "shuowen_plain": "从亏从八，本义是语气平舒，引申为平坦、平整。",
+          "extension_summary": "由地势平坦（形容词）引申为动词“铲平、使之平坦”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "平坦，平旷",
+                "sense_id": "s_ping_5e73_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "铲平，削平",
+                "sense_id": "s_ping_5e73_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "causative",
+                "label": "使动用法"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ping_5e73_01",
+          "branch_id": "b_ping_01",
+          "trad_form": "平",
+          "pinyin": "píng",
+          "pos": "形容词",
+          "gloss": "平坦，平旷",
+          "textbook_gloss_align": "平坦（《桃花源记》“土地平旷”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“平旷”即平坦开阔。",
+          "extra_distractors": [
+            "平常",
+            "平时",
+            "公平"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ping_5e73_02",
+          "branch_id": "b_ping_01",
+          "trad_form": "平",
+          "pinyin": "píng",
+          "pos": "动词",
+          "gloss": "铲平，削平",
+          "textbook_gloss_align": "铲平、挖平（《愚公移山》“吾与汝俱平险”）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong",
+            "shidong"
+          ],
+          "mnemonic_tip": "“平险”即把险峻的大山铲平。",
+          "extra_distractors": [
+            "平常",
+            "平和",
+            "平衡"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

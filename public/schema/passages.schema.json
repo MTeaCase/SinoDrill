@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/passages.schema.json",
+  "title": "SinoDrill Textbook Passages Shard",
+  "description": "Schema for passages.json inside downloadable TongBian textbook volume packs (g7a..g9b, hs_req1..hs_opt3), supporting annotated full-text reading and direct sense jumps.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "passages"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "passages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Passage"
+      }
+    }
+  },
+  "$defs": {
+    "TextbookVolume": {
+      "type": "string",
+      "enum": [
+        "g7a",
+        "g7b",
+        "g8a",
+        "g8b",
+        "g9a",
+        "g9b",
+        "hs_req1",
+        "hs_req2",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3"
+      ]
+    },
+    "Annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "span",
+        "surface",
+        "gloss",
+        "grammar_tags"
+      ],
+      "properties": {
+        "span": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "integer", "minimum": 1 }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": false,
+          "description": "Half-open [start, end) Unicode code-point span inside paragraph.text."
+        },
+        "surface": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact substring at paragraph.text[span[0]:span[1]]."
+        },
+        "sense_id": {
+          "type": ["string", "null"],
+          "pattern": "^s_[a-z0-9_]+$",
+          "description": "Optional link to a schedulable FSRS sense_id."
+        },
+        "entry_id": {
+          "type": ["string", "null"],
+          "pattern": "^e_[a-z0-9]+_[0-9a-f]{4,6}(?:_[0-9a-f]{4,6})*$",
+          "description": "Optional link to the parent entry_id for full etymology lookup."
+        },
+        "gloss": {
+          "type": "string",
+          "minLength": 1,
+          "description": "TongBian footnote-aligned explanation in context."
+        },
+        "pinyin": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Optional tone-marked Putonghua reading for polyphones, archaic readings, or rare characters."
+        },
+        "grammar_tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        }
+      }
+    },
+    "Paragraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "para_index",
+        "text",
+        "translation",
+        "annotations"
+      ],
+      "properties": {
+        "para_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "translation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tts_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional paragraph-level spoken text with TongBian pronunciation overrides."
+        },
+        "audio_key": {
+          "type": "string",
+          "pattern": "^[a-z0-9_/-]+$"
+        },
+        "annotations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Annotation" }
+        }
+      }
+    },
+    "Passage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passage_id",
+        "textbook_volume",
+        "stage",
+        "title",
+        "author",
+        "dynasty",
+        "paragraphs"
+      ],
+      "properties": {
+        "passage_id": {
+          "type": "string",
+          "pattern": "^p_[a-z0-9_]+$"
+        },
+        "textbook_volume": {
+          "$ref": "#/$defs/TextbookVolume"
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["junior", "senior"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dynasty": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_title": {
+          "type": "string",
+          "description": "Optional TongBian textbook unit label (e.g. 第三单元)."
+        },
+        "background_note": {
+          "type": "string",
+          "description": "Optional brief literary/historical context note."
+        },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Paragraph" }
+        }
+      }
+    }
+  }
+}

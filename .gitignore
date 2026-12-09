@@ -1,0 +1,35 @@
+# Upstream raw data repositories & pipeline scratch
+pipeline/sources/
+pipeline/work/tmp/
+pipeline/work/cache/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.pytest_cache/
+
+# Node / Web
+node_modules/
+dist/
+.vite/
+
+# Android / Gradle / JetBrains
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# EdgeOne / Cloudflare R2 local secrets & deploy dependencies
+.env.local
+.env.*.local
+deploy/.env.local
+deploy/node_modules/
+deploy/app-version.json

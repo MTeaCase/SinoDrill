@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "pack_id": "textbook-hs-req2-v1",
+  "pack_type": "textbook",
+  "title": "统编版高中语文必修下册文言精读包",
+  "description": "收录统编版高中语文必修下册 14 篇文言诗文、逐段译文及教材对齐注释。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "textbook_volume": "hs_req2",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "senior",
+    "hs_req2"
+  ],
+  "counts": {
+    "wordbooks": 1,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 14,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "461d8211f6265e8cbd78216560d17c0913806ce9903271b91e3a032e87801d66",
+      "size_bytes": 3056,
+      "item_count": 1
+    },
+    {
+      "kind": "passages",
+      "file": "passages.json",
+      "sha256": "6d520263c3a44b52f3534cf44cdb52bd2027025cd9d9fab5fa53f7c25dbb4337",
+      "size_bytes": 685901,
+      "item_count": 14
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

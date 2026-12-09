@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "latest_version_code": 10000,
+  "latest_version_name": "1.0.0",
+  "min_supported_code": 10000,
+  "apk_url": "https://cdn.sinodrill.example.com/releases/android/v1.0.0/sinodrill-1.0.0-release.apk",
+  "apk_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "apk_size_bytes": 18874368,
+  "released_at": "2026-12-09T14:30:00Z",
+  "changelog": [
+    "内置中高考核心词库（274 实虚词、小篆字源、引申义图谱与 FSRS-6 记忆曲线）。",
+    "支持统编版初高中 11 册教材文言精读包离线增量下载与 SHA-256 校验。",
+    "支持 Web ↔ Android 无损导出/导入 sinodrill-backup-v1.json 备份。"
+  ],
+  "force_update_message": "当前版本过低，请更新至最新版以继续同步教材包与学习进度。"
+}

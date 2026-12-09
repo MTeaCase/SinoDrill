@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "curriculum": "中国大陆统编版初中语文（七年级上册—九年级下册）",
+  "description": "统编版初中语文 6 册核心文言文与叙事长诗篇目大纲（40 篇），及与 core-exam-v1（147 词）严格去重后的 120 个中考独有高频核心实词表。",
+  "volumes": [
+    {
+      "textbook_volume": "g7a",
+      "pack_id": "textbook-g7a-v1",
+      "wordbook_id": "wb_tb_g7a",
+      "volume_title": "七年级上册",
+      "passages": [
+        {
+          "passage_id": "p_g7a_yongxue",
+          "textbook_volume": "g7a",
+          "unit_title": "第二单元",
+          "title": "咏雪",
+          "author": "刘义庆",
+          "dynasty": "南朝宋",
+          "source_book": "世说新语",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7a_chentaiqiu",
+          "textbook_volume": "g7a",
+          "unit_title": "第二单元",
+          "title": "陈太丘与友期行",
+          "author": "刘义庆",
+          "dynasty": "南朝宋",
+          "source_book": "世说新语",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7a_lunyu_12",
+          "textbook_volume": "g7a",
+          "unit_title": "第三单元",
+          "title": "《论语》十二章",
+          "author": "孔子及其弟子",
+          "dynasty": "春秋",
+          "source_book": "论语",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7a_jiezishu",
+          "textbook_volume": "g7a",
+          "unit_title": "第四单元",
+          "title": "诫子书",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "source_book": "诸葛亮集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7a_lang",
+          "textbook_volume": "g7a",
+          "unit_title": "第五单元",
+          "title": "狼",
+          "author": "蒲松龄",
+          "dynasty": "清",
+          "source_book": "聊斋志异",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7a_chuanjing",
+          "textbook_volume": "g7a",
+          "unit_title": "第六单元",
+          "title": "穿井得一人",
+          "author": "吕不韦",
+          "dynasty": "战国",
+          "source_book": "吕氏春秋",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7a_qiren_youtian",
+          "textbook_volume": "g7a",
+          "unit_title": "第六单元",
+          "title": "杞人忧天",
+          "author": "列子",
+          "dynasty": "战国",
+          "source_book": "列子",
+          "genre": "prose"
+        }
+      ]
+    },
+    {
+      "textbook_volume": "g7b",
+      "pack_id": "textbook-g7b-v1",
+      "wordbook_id": "wb_tb_g7b",
+      "volume_title": "七年级下册",
+      "passages": [
+        {
+          "passage_id": "p_g7b_sunquan_quanxue",
+          "textbook_volume": "g7b",
+          "unit_title": "第一单元",
+          "title": "孙权劝学",
+          "author": "司马光",
+          "dynasty": "北宋",
+          "source_book": "资治通鉴",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7b_mulanshi",
+          "textbook_volume": "g7b",
+          "unit_title": "第二单元",
+          "title": "木兰诗",
+          "author": "佚名",
+          "dynasty": "南北朝",
+          "source_book": "乐府诗集",
+          "genre": "narrative_poem"
+        },
+        {
+          "passage_id": "p_g7b_maiyouweng",
+          "textbook_volume": "g7b",
+          "unit_title": "第三单元",
+          "title": "卖油翁",
+          "author": "欧阳修",
+          "dynasty": "北宋",
+          "source_book": "归田录",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7b_loushiming",
+          "textbook_volume": "g7b",
+          "unit_title": "第四单元",
+          "title": "陋室铭",
+          "author": "刘禹锡",
+          "dynasty": "唐",
+          "source_book": "刘禹锡集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7b_ailianshuo",
+          "textbook_volume": "g7b",
+          "unit_title": "第四单元",
+          "title": "爱莲说",
+          "author": "周敦颐",
+          "dynasty": "北宋",
+          "source_book": "周敦颐集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7b_huoban",
+          "textbook_volume": "g7b",
+          "unit_title": "第六单元",
+          "title": "活板",
+          "author": "沈括",
+          "dynasty": "北宋",
+          "source_book": "梦溪笔谈",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g7b_hezhong_shishou",
+          "textbook_volume": "g7b",
+          "unit_title": "第六单元（旧版统编）",
+          "title": "河中石兽",
+          "author": "纪昀",
+          "dynasty": "清",
+          "source_book": "阅微草堂笔记",
+          "genre": "prose"
+        }
+      ]
+    },
+    {
+      "textbook_volume": "g8a",
+      "pack_id": "textbook-g8a-v1",
+      "wordbook_id": "wb_tb_g8a",
+      "volume_title": "八年级上册",
+      "passages": [
+        {
+          "passage_id": "p_g8a_sanxia",
+          "textbook_volume": "g8a",
+          "unit_title": "第三单元",
+          "title": "三峡",
+          "author": "郦道元",
+          "dynasty": "北魏",
+          "source_book": "水经注",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_daxie_zhongshu",
+          "textbook_volume": "g8a",
+          "unit_title": "第三单元",
+          "title": "答谢中书书",
+          "author": "陶弘景",
+          "dynasty": "南朝齐梁",
+          "source_book": "陶弘景集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_ji_chengtiansi",
+          "textbook_volume": "g8a",
+          "unit_title": "第三单元",
+          "title": "记承天寺夜游",
+          "author": "苏轼",
+          "dynasty": "北宋",
+          "source_book": "苏轼文集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_yu_zhuyuansi",
+          "textbook_volume": "g8a",
+          "unit_title": "第三单元",
+          "title": "与朱元思书",
+          "author": "吴均",
+          "dynasty": "南朝梁",
+          "source_book": "艺文类聚",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_dedao_duozhu",
+          "textbook_volume": "g8a",
+          "unit_title": "第六单元",
+          "title": "得道多助，失道寡助",
+          "author": "孟子及其弟子",
+          "dynasty": "战国",
+          "source_book": "孟子",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_fugui_buneng_yin",
+          "textbook_volume": "g8a",
+          "unit_title": "第六单元",
+          "title": "富贵不能淫",
+          "author": "孟子及其弟子",
+          "dynasty": "战国",
+          "source_book": "孟子",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_shengyu_youhuan",
+          "textbook_volume": "g8a",
+          "unit_title": "第六单元",
+          "title": "生于忧患，死于安乐",
+          "author": "孟子及其弟子",
+          "dynasty": "战国",
+          "source_book": "孟子",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_yugong_yishan",
+          "textbook_volume": "g8a",
+          "unit_title": "第六单元",
+          "title": "愚公移山",
+          "author": "列子",
+          "dynasty": "战国",
+          "source_book": "列子",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8a_zhouyafu_xiliu",
+          "textbook_volume": "g8a",
+          "unit_title": "第六单元",
+          "title": "周亚夫军细柳",
+          "author": "司马迁",
+          "dynasty": "西汉",
+          "source_book": "史记",
+          "genre": "prose"
+        }
+      ]
+    },
+    {
+      "textbook_volume": "g8b",
+      "pack_id": "textbook-g8b-v1",
+      "wordbook_id": "wb_tb_g8b",
+      "volume_title": "八年级下册",
+      "passages": [
+        {
+          "passage_id": "p_g8b_taohuayuanji",
+          "textbook_volume": "g8b",
+          "unit_title": "第三单元",
+          "title": "桃花源记",
+          "author": "陶渊明",
+          "dynasty": "东晋",
+          "source_book": "陶渊明集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8b_xiaoshitanji",
+          "textbook_volume": "g8b",
+          "unit_title": "第三单元",
+          "title": "小石潭记",
+          "author": "柳宗元",
+          "dynasty": "唐",
+          "source_book": "柳河东集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8b_hezhouji",
+          "textbook_volume": "g8b",
+          "unit_title": "第三单元",
+          "title": "核舟记",
+          "author": "魏学洢",
+          "dynasty": "明",
+          "source_book": "虞初新志",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8b_beiming_youyu",
+          "textbook_volume": "g8b",
+          "unit_title": "第六单元",
+          "title": "北冥有鱼",
+          "author": "庄子及其后学",
+          "dynasty": "战国",
+          "source_book": "庄子",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8b_haoliang_zhishang",
+          "textbook_volume": "g8b",
+          "unit_title": "第六单元",
+          "title": "庄子与惠子游于濠梁之上",
+          "author": "庄子及其后学",
+          "dynasty": "战国",
+          "source_book": "庄子",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8b_suiyou_jiayao",
+          "textbook_volume": "g8b",
+          "unit_title": "第六单元",
+          "title": "虽有嘉肴",
+          "author": "戴圣编",
+          "dynasty": "西汉",
+          "source_book": "礼记",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8b_dadao_zhixing",
+          "textbook_volume": "g8b",
+          "unit_title": "第六单元",
+          "title": "大道之行也",
+          "author": "戴圣编",
+          "dynasty": "西汉",
+          "source_book": "礼记",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g8b_mashuo",
+          "textbook_volume": "g8b",
+          "unit_title": "第六单元",
+          "title": "马说",
+          "author": "韩愈",
+          "dynasty": "唐",
+          "source_book": "韩愈文选",
+          "genre": "prose"
+        }
+      ]
+    },
+    {
+      "textbook_volume": "g9a",
+      "pack_id": "textbook-g9a-v1",
+      "wordbook_id": "wb_tb_g9a",
+      "volume_title": "九年级上册",
+      "passages": [
+        {
+          "passage_id": "p_g9a_yueyanglouji",
+          "textbook_volume": "g9a",
+          "unit_title": "第三单元",
+          "title": "岳阳楼记",
+          "author": "范仲淹",
+          "dynasty": "北宋",
+          "source_book": "范仲淹全集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g9a_zuiwengtingji",
+          "textbook_volume": "g9a",
+          "unit_title": "第三单元",
+          "title": "醉翁亭记",
+          "author": "欧阳修",
+          "dynasty": "北宋",
+          "source_book": "欧阳修全集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g9a_huxinting_kanxue",
+          "textbook_volume": "g9a",
+          "unit_title": "第三单元",
+          "title": "湖心亭看雪",
+          "author": "张岱",
+          "dynasty": "明末清初",
+          "source_book": "陶庵梦忆",
+          "genre": "prose"
+        }
+      ]
+    },
+    {
+      "textbook_volume": "g9b",
+      "pack_id": "textbook-g9b-v1",
+      "wordbook_id": "wb_tb_g9b",
+      "volume_title": "九年级下册",
+      "passages": [
+        {
+          "passage_id": "p_g9b_yu_wosuoyuye",
+          "textbook_volume": "g9b",
+          "unit_title": "第三单元",
+          "title": "鱼我所欲也",
+          "author": "孟子及其弟子",
+          "dynasty": "战国",
+          "source_book": "孟子",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g9b_tangju_buru_shiming",
+          "textbook_volume": "g9b",
+          "unit_title": "第三单元",
+          "title": "唐雎不辱使命",
+          "author": "刘向编",
+          "dynasty": "西汉",
+          "source_book": "战国策",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g9b_song_dongyang_masheng",
+          "textbook_volume": "g9b",
+          "unit_title": "第三单元",
+          "title": "送东阳马生序",
+          "author": "宋濂",
+          "dynasty": "明",
+          "source_book": "宋濂全集",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g9b_caogui_lunzhan",
+          "textbook_volume": "g9b",
+          "unit_title": "第六单元",
+          "title": "曹刿论战",
+          "author": "左丘明",
+          "dynasty": "春秋",
+          "source_book": "左传",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g9b_zouji_feng_qiwang",
+          "textbook_volume": "g9b",
+          "unit_title": "第六单元",
+          "title": "邹忌讽齐王纳谏",
+          "author": "刘向编",
+          "dynasty": "西汉",
+          "source_book": "战国策",
+          "genre": "prose"
+        },
+        {
+          "passage_id": "p_g9b_chushibiao",
+          "textbook_volume": "g9b",
+          "unit_title": "第六单元",
+          "title": "出师表",
+          "author": "诸葛亮",
+          "dynasty": "三国蜀汉",
+          "source_book": "诸葛亮集",
+          "genre": "prose"
+        }
+      ]
+    }
+  ],
+  "junior_unique_core_words": [
+    "池", "驰", "出", "次", "但", "旦", "等", "敌", "尔", "伐",
+    "犯", "方", "扶", "服", "告", "更", "苟", "观", "光", "好",
+    "号", "和", "极", "计", "记", "加", "简", "交", "皆", "竭",
+    "尽", "进", "俱", "聚", "遽", "决", "开", "苦", "乐", "礼",
+    "立", "良", "临", "令", "略", "美", "名", "命", "明", "谋",
+    "能", "宁", "平", "齐", "起", "气", "前", "遣", "强", "窃",
+    "亲", "轻", "清", "情", "屈", "全", "任", "日", "入", "塞",
+    "舍", "身", "甚", "生", "师", "实", "食", "始", "市", "通",
+    "投", "图", "退", "委", "文", "闻", "问", "无", "物", "息",
+    "习", "徙", "喜", "下", "先", "鲜", "贤", "咸", "向", "效",
+    "形", "寻", "延", "言", "已", "义", "异", "诣", "意", "引",
+    "盈", "用", "犹", "余", "狱", "缘", "远", "曰", "云", "责",
+    "志", "终", "众", "重", "自", "足", "作"
+  ]
+}

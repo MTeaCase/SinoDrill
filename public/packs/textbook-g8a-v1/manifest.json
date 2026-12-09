@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "pack_id": "textbook-g8a-v1",
+  "pack_type": "textbook",
+  "title": "统编版八年级上册文言精读包",
+  "description": "收录统编版八年级上册文言精读包共 9 篇文言文精读正文、逐段译文与 174 条教材对齐注释。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "textbook_volume": "g8a",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "junior",
+    "g8a"
+  ],
+  "counts": {
+    "wordbooks": 1,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 9,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "0f93b59286bc84c5c97aafa3da1b4e3f4fbb222fb5c27e8754b67e466ee14045",
+      "size_bytes": 1702,
+      "item_count": 1
+    },
+    {
+      "kind": "passages",
+      "file": "passages.json",
+      "sha256": "5af0dac18ec5cf8f98168cff912326545328ab037f69c3cdde647e160f811e3b",
+      "size_bytes": 93373,
+      "item_count": 9
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

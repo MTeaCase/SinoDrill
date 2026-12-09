@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "pack_id": "core-exam-v1",
+  "pack_type": "core",
+  "title": "SinoDrill 中高考文言核心离线包",
+  "description": "内置核心词库：274个中高考高频文言实虚词、说文解字小篆矢量字源、引申义图谱、统编教材与课外迁移例句及五大语法专项题库。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "junior",
+    "senior",
+    "junior_core",
+    "senior_core",
+    "zhongkao_core",
+    "gaokao_120",
+    "xuci_18"
+  ],
+  "counts": {
+    "wordbooks": 4,
+    "entries": 274,
+    "senses": 933,
+    "sentences": 2684,
+    "grammar_drills": 109,
+    "passages": 0,
+    "seal_glyphs": 241
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "ba3d0814960a34f3a12f08ec750aab32e8af0c3b448c23316a1340d07123d27a",
+      "size_bytes": 18366,
+      "item_count": 4
+    },
+    {
+      "kind": "entries",
+      "file": "entries_01.json",
+      "sha256": "5ae266a7ee4cb5a370ef240c7516691a508d7468544137e2d20bbf4e3eca575c",
+      "size_bytes": 309936,
+      "item_count": 50
+    },
+    {
+      "kind": "entries",
+      "file": "entries_02.json",
+      "sha256": "d7e946aebe609b8311249c6f996341c89aff9af80ad051890766ea12925656b5",
+      "size_bytes": 291243,
+      "item_count": 50
+    },
+    {
+      "kind": "entries",
+      "file": "entries_03.json",
+      "sha256": "f5ff1dc36f0fa63ce9c88631d08ed1d5189c3cfa49c8e19d03ef3c58b65421ad",
+      "size_bytes": 292175,
+      "item_count": 50
+    },
+    {
+      "kind": "entries",
+      "file": "entries_04.json",
+      "sha256": "c2bd729e3f00f41932988ed4357a5054d372643fe400faed01acfd5d285badde",
+      "size_bytes": 175965,
+      "item_count": 50
+    },
+    {
+      "kind": "entries",
+      "file": "entries_05.json",
+      "sha256": "7c8d1e786b2a49ec2810cc2bd686741da92a74b133c1a77b525352eed9517cb4",
+      "size_bytes": 181696,
+      "item_count": 50
+    },
+    {
+      "kind": "entries",
+      "file": "entries_06.json",
+      "sha256": "c9cbd62cc8d02b8da79fce50e9984f232b0e8129efa31b5bce3f3ea44f329da5",
+      "size_bytes": 92595,
+      "item_count": 24
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_01.json",
+      "sha256": "10d509ae966ee2a4d84766ba97e0dc98236a1c9357cf31c49ccbfcdce951c626",
+      "size_bytes": 234426,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_02.json",
+      "sha256": "8349295f6be43aa1e3d9e9792d19d27729b36e62c70729bd3fee00fe3ceb9d83",
+      "size_bytes": 236527,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_03.json",
+      "sha256": "4d57411df9a8afc0e4fdd5726fa90ef071fe27e0829f660dcce860ad123782e6",
+      "size_bytes": 244425,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_04.json",
+      "sha256": "06642cff44d7b095e17eb72be1f2e01112d2e6ed6cf523236ca1047d207e3b55",
+      "size_bytes": 251526,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_05.json",
+      "sha256": "4cc9fd35e9aecfc599913867a1d6b0a84a7253d24ac765a63e859ee6801403f4",
+      "size_bytes": 253838,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_06.json",
+      "sha256": "cdd59f42282cfc5c29d3a1c808780fba1fa3d12a109e077fc15fbe6c98d5a9f6",
+      "size_bytes": 263230,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_07.json",
+      "sha256": "9ef7c6d8a62ab26b493ad6f8fa60ae1b4780f9613b7de40211d04922f18c8357",
+      "size_bytes": 276982,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_08.json",
+      "sha256": "bf443326955233edd768ad5d30d7896e199e818ee2676d090ab58b8246a03f6a",
+      "size_bytes": 293380,
+      "item_count": 300
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_09.json",
+      "sha256": "ce876e112c7fc1f064e024289ddfdf718aabb762af8659a097f06db3c9ba98b7",
+      "size_bytes": 273549,
+      "item_count": 284
+    },
+    {
+      "kind": "grammar_drills",
+      "file": "grammar_drills.json",
+      "sha256": "d1555811643d0ebcdc7e8a13bf7df66ae7833a427c93a85b3e717f108eec71fd",
+      "size_bytes": 142025,
+      "item_count": 109
+    },
+    {
+      "kind": "glyphs_seal",
+      "file": "glyphs_seal.json",
+      "sha256": "22a5c4d3a1c60a22cb1d5e5cc9745df8711b6c2f4ca997bfdedf00905780d3c3",
+      "size_bytes": 1422979,
+      "item_count": 241
+    }
+  ],
+  "dependencies": []
+}

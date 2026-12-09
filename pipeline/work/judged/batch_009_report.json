@@ -1,0 +1,156 @@
+{
+  "batch_id": "batch_009",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 15,
+    "total_sentences": 214,
+    "issues_found_and_fixed": 18,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_de_5f97_04",
+      "rule": "pos_mismatch",
+      "message": "得 (s_de_5f97_04, '得当、正确') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_gui_5f52_05_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_gui_5f52_05_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_gui_5f52_05_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_gui_5f52_05_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_huan_60a3_02",
+      "rule": "pos_mismatch",
+      "message": "患 (s_huan_60a3_02, '祸患、灾难') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_huan_60a3_03",
+      "rule": "pos_mismatch",
+      "message": "患 (s_huan_60a3_03, '疾病') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ji_65e2_02",
+      "rule": "pos_mismatch",
+      "message": "既 (s_ji_65e2_02, '已经、……以后') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ji_65e2_03",
+      "rule": "pos_mismatch",
+      "message": "既 (s_ji_65e2_03, '既然') 原词性 '动词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ji_65e2_04",
+      "rule": "pos_mismatch",
+      "message": "既 (s_ji_65e2_04, '与“又（亦）”呼应，表并列') 原词性 '动词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_shi_8bc6_04",
+      "rule": "pos_mismatch",
+      "message": "识 (s_shi_8bc6_04, '见识、知识') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qi_5176_03",
+      "rule": "pos_mismatch",
+      "message": "其 (s_qi_5176_03, '大概、恐怕（语气）') 原词性 '助词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qi_5176_04",
+      "rule": "pos_mismatch",
+      "message": "其 (s_qi_5176_04, '还是、可要（语气）') 原词性 '助词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qie_4e14_04",
+      "rule": "pos_mismatch",
+      "message": "且 (s_qie_4e14_04, '暂且、姑且') 原词性 '连词/副词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yi_4ee5_04",
+      "rule": "pos_mismatch",
+      "message": "以 (s_yi_4ee5_04, '把、拿（处置）') 原词性 '代词' 修正为 '介词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yi_4ee5_05",
+      "rule": "pos_mismatch",
+      "message": "以 (s_yi_4ee5_05, '来、用来') 原词性 '介词' 修正为 '连词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yi_4ee5_06",
+      "rule": "pos_mismatch",
+      "message": "以 (s_yi_4ee5_06, '按照、依照') 原词性 '介词/连词/动词' 修正为 '介词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_yi_4ee5_07",
+      "rule": "pos_mismatch",
+      "message": "以 (s_yi_4ee5_07, '认为、以为') 原词性 '介词/连词/动词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yi_4ee5_02_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yi_4ee5_02_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_yi_4ee5_04_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_yi_4ee5_04_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    }
+  ]
+}

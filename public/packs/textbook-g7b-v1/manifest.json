@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "pack_id": "textbook-g7b-v1",
+  "pack_type": "textbook",
+  "title": "统编版七年级下册文言精读包",
+  "description": "收录统编版七年级下册文言精读包共 7 篇文言文精读正文、逐段译文与 156 条教材对齐注释。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "textbook_volume": "g7b",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "junior",
+    "g7b"
+  ],
+  "counts": {
+    "wordbooks": 1,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 7,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "146fe47207d5dbacc1ed8f93fc5f585dbd7e12db68945cf6017c21df423bdfde",
+      "size_bytes": 1256,
+      "item_count": 1
+    },
+    {
+      "kind": "passages",
+      "file": "passages.json",
+      "sha256": "0ee59ef03e203ab895dada01300fb08805706519ea2a3a01fac8b7fef7f96f62",
+      "size_bytes": 81470,
+      "item_count": 7
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

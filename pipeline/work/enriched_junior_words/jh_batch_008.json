@@ -1,0 +1,3159 @@
+{
+  "batch_id": "jh_batch_008",
+  "enriched_by": "agy-4-hydrogen",
+  "entries": [
+    {
+      "entry_id": "e_yi_4e49",
+      "char": "义",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "我",
+      "ids_decomposition": "⿱丶乂",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yi_4e49_01",
+          "trad_form": "義",
+          "seal_glyph_key": "U+7FA9",
+          "shuowen_raw": "己之威儀也。從我、羊。",
+          "shuowen_plain": "从我从羊，羊象征吉祥美好，本义为威仪、合乎道德礼仪的行为。",
+          "extension_summary": "由“威仪、正当行为”引申为“道义、正义”“合乎道义的”及“意义、道理”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "威仪，大义",
+                "sense_id": "s_yi_4e49_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "合乎道义的",
+                "sense_id": "s_yi_4e49_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "意义，道理",
+                "sense_id": "s_yi_4e49_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "形容词化"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "抽象为义理"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yi_4e49_01",
+          "branch_id": "b_yi_4e49_01",
+          "trad_form": "義",
+          "pinyin": "yì",
+          "pos": "名词",
+          "gloss": "大义，正义",
+          "textbook_gloss_align": "正义，道义",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《鱼我所欲也》“舍生而取义者也”指舍弃生命而选择正义。",
+          "extra_distractors": [
+            "利益，好处",
+            "名声，荣誉",
+            "情分，交情"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yi_4e49_02",
+          "branch_id": "b_yi_4e49_01",
+          "trad_form": "義",
+          "pinyin": "yì",
+          "pos": "名词",
+          "gloss": "意义，文章义理",
+          "textbook_gloss_align": "文章的义理",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《咏雪》“讲论文义”指讲解讨论文章的义理。",
+          "extra_distractors": [
+            "格式，体裁",
+            "声律，音韵",
+            "典故，出处"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yi_4e49_03",
+          "branch_id": "b_yi_4e49_01",
+          "trad_form": "義",
+          "pinyin": "yì",
+          "pos": "形容词",
+          "gloss": "合乎道义的",
+          "textbook_gloss_align": "正当的，合乎道义的",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“不义而富且贵”即用不正当手段得来的富贵。",
+          "extra_distractors": [
+            "仁慈的，宽厚的",
+            "聪明的，贤能的",
+            "合法的，合规的"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yi_5f02",
+      "char": "异",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b",
+        "g9a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "異",
+      "ids_decomposition": "⿱巳廾",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yi_5f02_01",
+          "trad_form": "異",
+          "seal_glyph_key": "U+7570",
+          "shuowen_raw": "分也。从廾从畀。畀，予也。凡異之屬皆从異。",
+          "shuowen_plain": "从廾从畀，本义为分开、分别，引申为不同、奇异、感到惊异。",
+          "extension_summary": "由“分开、不同”引申为与众不同的“奇异”，进而意动活用为“对……感到惊异”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "不同，有差异",
+                "sense_id": "s_yi_5f02_03",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "奇异，奇特",
+                "sense_id": "s_yi_5f02_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "对……感到惊异",
+                "sense_id": "s_yi_5f02_02",
+                "node_type": "extended",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "异于寻常"
+              },
+              {
+                "from": "n1",
+                "to": "n2",
+                "relation": "causative",
+                "label": "意动用法"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yi_5f02_01",
+          "branch_id": "b_yi_5f02_01",
+          "trad_form": "異",
+          "pinyin": "yì",
+          "pos": "形容词",
+          "gloss": "奇异，奇特",
+          "textbook_gloss_align": "奇特，异样",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“奇山异水”“属引凄异”皆指异于寻常的奇特、凄切。",
+          "extra_distractors": [
+            "清澈，明净",
+            "幽深，寂静",
+            "陡峭，险峻"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yi_5f02_02",
+          "branch_id": "b_yi_5f02_01",
+          "trad_form": "異",
+          "pinyin": "yì",
+          "pos": "动词",
+          "gloss": "对……感到惊异",
+          "textbook_gloss_align": "对……感到惊异（意动）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [
+            "yidong"
+          ],
+          "mnemonic_tip": "《桃花源记》“渔人甚异之”是典型意动用法：以之为异。",
+          "extra_distractors": [
+            "喜爱，欣赏",
+            "怀疑，猜忌",
+            "畏惧，害怕"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yi_5f02_03",
+          "branch_id": "b_yi_5f02_01",
+          "trad_form": "異",
+          "pinyin": "yì",
+          "pos": "形容词",
+          "gloss": "不同，有差异",
+          "textbook_gloss_align": "不同",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“览物之情，得无异乎”即观赏景物的心情能没有不同吗。",
+          "extra_distractors": [
+            "改变，变化",
+            "相同，一致",
+            "分离，分散"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yi_8be3",
+      "char": "诣",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "言",
+      "ids_decomposition": "⿰讠旨",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yi_8be3_01",
+          "trad_form": "詣",
+          "seal_glyph_key": "U+8A63",
+          "shuowen_raw": "𠋫至也。从言旨聲。",
+          "shuowen_plain": "从言旨声，本义为到、前往，特指前往拜访尊长或官长。",
+          "extension_summary": "由“到达、前往”特指怀着敬意去“拜访、谒见”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "到，前往",
+                "sense_id": "s_yi_8be3_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "拜访，谒见",
+                "sense_id": "s_yi_8be3_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "specialization",
+                "label": "特指访人"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yi_8be3_01",
+          "branch_id": "b_yi_8be3_01",
+          "trad_form": "詣",
+          "pinyin": "yì",
+          "pos": "动词",
+          "gloss": "到，前往",
+          "textbook_gloss_align": "到，往",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《桃花源记》“诣太守”指到太守那里去。",
+          "extra_distractors": [
+            "离开，辞别",
+            "告诉，禀报",
+            "迎接，接待"
+          ],
+          "conflict_group": "cg_go_visit",
+          "verified": true
+        },
+        {
+          "sense_id": "s_yi_8be3_02",
+          "branch_id": "b_yi_8be3_01",
+          "trad_form": "詣",
+          "pinyin": "yì",
+          "pos": "动词",
+          "gloss": "拜访，谒见",
+          "textbook_gloss_align": "登门拜访",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“先主遂诣亮”即刘备亲自前去拜访诸葛亮。",
+          "extra_distractors": [
+            "邀请，延请",
+            "询问，请教",
+            "推举，举荐"
+          ],
+          "conflict_group": "cg_go_visit",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yi_610f",
+      "char": "意",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "心",
+      "ids_decomposition": "⿱音心",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yi_610f_01",
+          "trad_form": "意",
+          "seal_glyph_key": "U+610F",
+          "shuowen_raw": "志也。从心察言而知意也。从心从音。",
+          "shuowen_plain": "从音从心，听其言而知其心志，本义为心意、意志。",
+          "extension_summary": "由“心志、意志”引申为流露于外的“神情、态度”及动词“企图、打算”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "心意，意志",
+                "sense_id": "s_yi_610f_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "神情，态度",
+                "sense_id": "s_yi_610f_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "企图，打算",
+                "sense_id": "s_yi_610f_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metonymy",
+                "label": "内心外显"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "意念所向"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yi_610f_01",
+          "branch_id": "b_yi_610f_01",
+          "trad_form": "意",
+          "pinyin": "yì",
+          "pos": "名词",
+          "gloss": "心意，意志",
+          "textbook_gloss_align": "意志，意愿",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“意与日去”指意志随日子消逝，“任意”指顺随心意。",
+          "extra_distractors": [
+            "容貌，仪表",
+            "才华，智慧",
+            "记忆，印象"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yi_610f_02",
+          "branch_id": "b_yi_610f_01",
+          "trad_form": "意",
+          "pinyin": "yì",
+          "pos": "名词",
+          "gloss": "神情，态度",
+          "textbook_gloss_align": "神情、态度",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《狼》“意暇甚”指狼的神情显得非常悠闲。",
+          "extra_distractors": [
+            "动作，姿态",
+            "声音，气息",
+            "时间，光阴"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yi_610f_03",
+          "branch_id": "b_yi_610f_01",
+          "trad_form": "意",
+          "pinyin": "yì",
+          "pos": "动词",
+          "gloss": "企图，打算",
+          "textbook_gloss_align": "打算，企图",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《狼》“意将隧入以攻其后也”指企图从通道钻入。",
+          "extra_distractors": [
+            "料想，猜测",
+            "犹豫，徘徊",
+            "害怕，退缩"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yin_5f15",
+      "char": "引",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8a",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "弓",
+      "ids_decomposition": "⿰弓丨",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yin_5f15_01",
+          "trad_form": "引",
+          "seal_glyph_key": "U+5F15",
+          "shuowen_raw": "開弓也。从弓、丨。",
+          "shuowen_plain": "从弓从丨，本义为拉弓，引申为拉、牵引、延长以及援引、引用。",
+          "extension_summary": "由“拉弓”引申为“拉、牵拉”，进一步引申为声音的“延长”和言辞的“引用”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "拉，牵拉",
+                "sense_id": "s_yin_5f15_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "延长，持续",
+                "sense_id": "s_yin_5f15_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "引用，援引",
+                "sense_id": "s_yin_5f15_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "拉长声音"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引据事例"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yin_5f15_01",
+          "branch_id": "b_yin_5f15_01",
+          "trad_form": "引",
+          "pinyin": "yǐn",
+          "pos": "动词",
+          "gloss": "拉，牵拉",
+          "textbook_gloss_align": "拉，牵拉",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《陈太丘与友期行》“下车引之”指走下车去拉元方。",
+          "extra_distractors": [
+            "推开，拒绝",
+            "训斥，责备",
+            "抱起，扶起"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yin_5f15_02",
+          "branch_id": "b_yin_5f15_01",
+          "trad_form": "引",
+          "pinyin": "yǐn",
+          "pos": "动词",
+          "gloss": "延长，持续",
+          "textbook_gloss_align": "延长",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《三峡》“属引凄异”指接连不断地拉长声音鸣叫。",
+          "extra_distractors": [
+            "停止，断绝",
+            "回荡，折射",
+            "减弱，消散"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yin_5f15_03",
+          "branch_id": "b_yin_5f15_01",
+          "trad_form": "引",
+          "pinyin": "yǐn",
+          "pos": "动词",
+          "gloss": "引用，称引",
+          "textbook_gloss_align": "称引，引用",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《出师表》“引喻失义”指引用不恰当的比喻。",
+          "extra_distractors": [
+            "编造，虚构",
+            "隐瞒，回避",
+            "删减，省略"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ying_76c8",
+      "char": "盈",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "皿",
+      "ids_decomposition": "⿱𠄎皿",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ying_76c8_01",
+          "trad_form": "盈",
+          "seal_glyph_key": "U+76C8",
+          "shuowen_raw": "滿器也。从皿、夃。",
+          "shuowen_plain": "从皿（器皿），本义为器皿装满，引申为充满、达到以及士气饱满旺盛。",
+          "extension_summary": "由“器皿装满”引申为数量、长度上的“满、达到”，以及精神状态上的“士气旺盛”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "满，充满",
+                "sense_id": "s_ying_76c8_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "饱满，旺盛",
+                "sense_id": "s_ying_76c8_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "喻士气充足"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ying_76c8_01",
+          "branch_id": "b_ying_76c8_01",
+          "trad_form": "盈",
+          "pinyin": "yíng",
+          "pos": "动词",
+          "gloss": "满，够",
+          "textbook_gloss_align": "满",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "器皿（皿）装得满满的，“曾不盈寸”即竟然不满一寸。",
+          "extra_distractors": [
+            "超过，超出",
+            "缺少，亏空",
+            "接近，大约"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ying_76c8_02",
+          "branch_id": "b_ying_76c8_01",
+          "trad_form": "盈",
+          "pinyin": "yíng",
+          "pos": "形容词",
+          "gloss": "士气饱满，旺盛",
+          "textbook_gloss_align": "充满，这里指士气正旺盛",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《曹刿论战》“彼竭我盈”与“竭”（枯竭）相对，指我方士气正盛。",
+          "extra_distractors": [
+            "骄傲，自满",
+            "盈余，富足",
+            "众多，密集"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yong_7528",
+      "char": "用",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b",
+        "g8b",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "用",
+      "ids_decomposition": "用",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yong_7528_01",
+          "trad_form": "用",
+          "seal_glyph_key": "U+7528",
+          "shuowen_raw": "可施行也。从卜从中。衞宏說。凡用之屬皆从用。",
+          "shuowen_plain": "本义为可施行、使用，引申为采用、任用。",
+          "extension_summary": "由“使用、采用”引申为对人才的“任用、做官”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "使用，采用",
+                "sense_id": "s_yong_7528_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "任用，做官",
+                "sense_id": "s_yong_7528_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "specialization",
+                "label": "专指用人"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yong_7528_01",
+          "branch_id": "b_yong_7528_01",
+          "trad_form": "用",
+          "pinyin": "yòng",
+          "pos": "动词",
+          "gloss": "使用，采用",
+          "textbook_gloss_align": "使用，采用",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“又用篆章一”“凡可以得生者何不用也”皆为使用、采用。",
+          "extra_distractors": [
+            "花费，消耗",
+            "需要，应当",
+            "治理，管理"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yong_7528_02",
+          "branch_id": "b_yong_7528_01",
+          "trad_form": "用",
+          "pinyin": "yòng",
+          "pos": "动词",
+          "gloss": "任用，做官",
+          "textbook_gloss_align": "做，担任（官职）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《木兰诗》“木兰不用尚书郎”指木兰不愿做尚书郎。",
+          "extra_distractors": [
+            "需要，用得着",
+            "赏赐，封授",
+            "辞去，罢免"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_you_72b9",
+      "char": "犹",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "犬",
+      "ids_decomposition": "⿰犭尤",
+      "etymology_branches": [
+        {
+          "branch_id": "b_you_72b9_01",
+          "trad_form": "猶",
+          "seal_glyph_key": "U+7336",
+          "shuowen_raw": "玃屬。从犬酋聲。一曰隴西謂犬子爲猷。",
+          "shuowen_plain": "本为兽名，假借用作比喻动词“好像、如同”和副词“还、仍然”。",
+          "extension_summary": "由假借而成为文言高频词，常用作“像、如同”及“还、仍然”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "兽名（本义）",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "像，如同",
+                "sense_id": "s_you_72b9_01",
+                "node_type": "borrowed",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "还，仍然",
+                "sense_id": "s_you_72b9_02",
+                "node_type": "borrowed",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "loan",
+                "label": "同音假借"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "loan",
+                "label": "同音假借"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_you_72b9_01",
+          "branch_id": "b_you_72b9_01",
+          "trad_form": "猶",
+          "pinyin": "yóu",
+          "pos": "动词",
+          "gloss": "像，如同",
+          "textbook_gloss_align": "好像，如同",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《与朱元思书》“在昼犹昏”指在白天也如同黄昏一样。",
+          "extra_distractors": [
+            "变成，成为",
+            "更加，越发",
+            "已经，早已"
+          ],
+          "conflict_group": "cg_like_as",
+          "verified": true
+        },
+        {
+          "sense_id": "s_you_72b9_02",
+          "branch_id": "b_you_72b9_01",
+          "trad_form": "猶",
+          "pinyin": "yóu",
+          "pos": "副词",
+          "gloss": "还，仍然",
+          "textbook_gloss_align": "还，仍然",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《北冥有鱼》“腹犹果然”指肚子还饱饱的，“犹豫”亦从“犹”。",
+          "extra_distractors": [
+            "将要，快要",
+            "尚且，况且",
+            "竟然，居然"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yu_4f59",
+      "char": "余",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "食",
+      "ids_decomposition": "⿱人示",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yu_4f59_4f59",
+          "trad_form": "余",
+          "seal_glyph_key": null,
+          "shuowen_raw": "語之舒也。从八，舍省聲。",
+          "shuowen_plain": "本字“余”在文言文中用作第一人称代词“我”。",
+          "extension_summary": "本字“余”由语气舒缓词假借为第一人称代词“我”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "我（第一人称）",
+                "sense_id": "s_yu_4f59_01",
+                "node_type": "root",
+                "tier": 0
+              }
+            ],
+            "edges": []
+          }
+        },
+        {
+          "branch_id": "b_yu_4f59_9918",
+          "trad_form": "餘",
+          "seal_glyph_key": "U+9918",
+          "shuowen_raw": "饒也。从食余聲。",
+          "shuowen_plain": "从食余声，食物丰饶有余，本义为剩余、其余。",
+          "extension_summary": "繁体“餘”从食，本义为食物充裕，引申为剩余、其余的。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "剩余，其余的",
+                "sense_id": "s_yu_4f59_02",
+                "node_type": "root",
+                "tier": 0
+              }
+            ],
+            "edges": []
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yu_4f59_01",
+          "branch_id": "b_yu_4f59_4f59",
+          "trad_form": "余",
+          "pinyin": "yú",
+          "pos": "代词",
+          "gloss": "我，第一人称",
+          "textbook_gloss_align": "我",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《小石潭记》“余弟宗玄”即我的弟弟宗玄，繁体写作“余”。",
+          "extra_distractors": [
+            "你，第二人称",
+            "他，第三人称",
+            "大家，众人"
+          ],
+          "conflict_group": "cg_first_person",
+          "verified": true
+        },
+        {
+          "sense_id": "s_yu_4f59_02",
+          "branch_id": "b_yu_4f59_9918",
+          "trad_form": "餘",
+          "pinyin": "yú",
+          "pos": "形容词",
+          "gloss": "剩余的，其余的",
+          "textbook_gloss_align": "剩下的，其余的",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8a",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "繁体“餘”从“食”，吃不完剩下的就是“余力”“余人”。",
+          "extra_distractors": [
+            "全部的，所有的",
+            "微小的，薄弱的",
+            "最初的，原来的"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yu_72f1",
+      "char": "狱",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "㹜",
+      "ids_decomposition": "⿲犭讠犬",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yu_72f1_01",
+          "trad_form": "獄",
+          "seal_glyph_key": "U+7344",
+          "shuowen_raw": "确也。从㹜从言。二犬，所以守也。",
+          "shuowen_plain": "两犬夹言，本义为诉讼案件、官司（古今异义），后引申为关押罪犯的监狱。",
+          "extension_summary": "由先秦两汉高频义“诉讼案件”引申为关押嫌犯的处所“监狱”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "诉讼案件",
+                "sense_id": "s_yu_72f1_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "监狱，牢房",
+                "sense_id": "s_yu_72f1_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metonymy",
+                "label": "涉案羁押之所"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yu_72f1_01",
+          "branch_id": "b_yu_72f1_01",
+          "trad_form": "獄",
+          "pinyin": "yù",
+          "pos": "名词",
+          "gloss": "诉讼事件，案件",
+          "textbook_gloss_align": "指诉讼事件（古今异义）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "《曹刿论战》“小大之狱”是典型古今异义：指大大小小的诉讼案件，不是“监狱”。",
+          "extra_distractors": [
+            "监狱，牢房",
+            "刑罚，惩罚",
+            "法令，法规"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yu_72f1_02",
+          "branch_id": "b_yu_72f1_01",
+          "trad_form": "獄",
+          "pinyin": "yù",
+          "pos": "名词",
+          "gloss": "监狱，监牢",
+          "textbook_gloss_align": "关押犯人的地方",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "两犬看守之处，引申为关押犯人的监狱。",
+          "extra_distractors": [
+            "官府，衙门",
+            "兵营，营寨",
+            "法庭，公堂"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yuan_7f18",
+      "char": "缘",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "糸",
+      "ids_decomposition": "⿰纟彖",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yuan_7f18_01",
+          "trad_form": "緣",
+          "seal_glyph_key": "U+7DE3",
+          "shuowen_raw": "衣純也。从糸彖聲。",
+          "shuowen_plain": "从糸（丝线），本义为衣服的镶边，引申为沿着边走（沿着、顺着）以及因由、因为。",
+          "extension_summary": "由“衣服镶边”引申为“沿着、顺着”边缘行进，又引申为“因为、由于”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "衣边（本义）",
+                "sense_id": null,
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "沿着，顺着",
+                "sense_id": "s_yuan_7f18_01",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "因为，由于",
+                "sense_id": "s_yuan_7f18_02",
+                "node_type": "grammaticalized",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "沿边而行"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "grammaticalization",
+                "label": "虚化为连词"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yuan_7f18_01",
+          "branch_id": "b_yuan_7f18_01",
+          "trad_form": "緣",
+          "pinyin": "yuán",
+          "pos": "介词",
+          "gloss": "沿着，顺着",
+          "textbook_gloss_align": "沿着，顺着",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《桃花源记》“缘溪行”指沿着溪水边划船前行。",
+          "extra_distractors": [
+            "渡过，横穿",
+            "离开，背向",
+            "寻找，探求"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yuan_7f18_02",
+          "branch_id": "b_yuan_7f18_01",
+          "trad_form": "緣",
+          "pinyin": "yuán",
+          "pos": "连词",
+          "gloss": "因为，由于",
+          "textbook_gloss_align": "因为，由于",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "苏轼“只缘身在此山中”意为只因为自己身在这座山中。",
+          "extra_distractors": [
+            "虽然，尽管",
+            "如果，假使",
+            "因此，所以"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yuan_8fdc",
+      "char": "远",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "辵",
+      "ids_decomposition": "⿺辶元",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yuan_8fdc_01",
+          "trad_form": "遠",
+          "seal_glyph_key": "U+9060",
+          "shuowen_raw": "遼也。从辵袁聲。",
+          "shuowen_plain": "从辵（行走）袁声，本义为空间距离长、遥远。",
+          "extension_summary": "由“遥远”引申为指代距离的“远近”以及抽象志向的“远大目标”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "遥远，距离长",
+                "sense_id": "s_yuan_8fdc_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "远大目标",
+                "sense_id": "s_yuan_8fdc_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "远近，距离",
+                "sense_id": "s_yuan_8fdc_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "形作名·志向"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "指代路程"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yuan_8fdc_01",
+          "branch_id": "b_yuan_8fdc_01",
+          "trad_form": "遠",
+          "pinyin": "yuǎn",
+          "pos": "形容词",
+          "gloss": "遥远，距离长",
+          "textbook_gloss_align": "距离长，遥远",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“远方”“缀行甚远”均指空间距离长。",
+          "extra_distractors": [
+            "偏僻，荒凉",
+            "宽广，辽阔",
+            "高峻，险要"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yuan_8fdc_02",
+          "branch_id": "b_yuan_8fdc_01",
+          "trad_form": "遠",
+          "pinyin": "yuǎn",
+          "pos": "名词",
+          "gloss": "远大目标",
+          "textbook_gloss_align": "远大目标（形作名）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong"
+          ],
+          "mnemonic_tip": "《诫子书》“致远”即实现远大目标。",
+          "extra_distractors": [
+            "名声，地位",
+            "功劳，业绩",
+            "富贵，利禄"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yuan_8fdc_03",
+          "branch_id": "b_yuan_8fdc_01",
+          "trad_form": "遠",
+          "pinyin": "yuǎn",
+          "pos": "名词",
+          "gloss": "距离，路程",
+          "textbook_gloss_align": "远近，路程长短",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“忘路之远近”中“远近”偏义或并列指路程的长短距离。",
+          "extra_distractors": [
+            "方向，方位",
+            "时间，长久",
+            "险阻，艰难"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yue_66f0",
+      "char": "曰",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g8b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "曰",
+      "ids_decomposition": "曰",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yue_66f0_01",
+          "trad_form": "曰",
+          "seal_glyph_key": "U+66F0",
+          "shuowen_raw": "詞也。从口乙聲。亦象口气出也。凡曰之屬皆从曰。",
+          "shuowen_plain": "从口中气息吐出之象，本义为说、讲，引申为称作、叫做。",
+          "extension_summary": "由“说话、讲述”引申为命名、称呼某人或某物的“叫做、称为”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "说，讲",
+                "sense_id": "s_yue_66f0_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "叫做，称为",
+                "sense_id": "s_yue_66f0_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "称呼命名"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yue_66f0_01",
+          "branch_id": "b_yue_66f0_01",
+          "trad_form": "曰",
+          "pinyin": "yuē",
+          "pos": "动词",
+          "gloss": "说，讲",
+          "textbook_gloss_align": "说",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《咏雪》“公欣然曰”、《陈太丘》“答曰”都是“说”。",
+          "extra_distractors": [
+            "问，询问",
+            "叹息，感叹",
+            "写，记载"
+          ],
+          "conflict_group": "cg_say_speak",
+          "verified": true
+        },
+        {
+          "sense_id": "s_yue_66f0_02",
+          "branch_id": "b_yue_66f0_01",
+          "trad_form": "曰",
+          "pinyin": "yuē",
+          "pos": "动词",
+          "gloss": "叫做，称为",
+          "textbook_gloss_align": "名叫，叫做",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g8b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《核舟记》“奇巧人曰王叔远”指名叫王叔远。",
+          "extra_distractors": [
+            "好像，如同",
+            "担任，成为",
+            "拜访，寻找"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_yun_4e91",
+      "char": "云",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a",
+        "g7b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "雲",
+      "ids_decomposition": "⿱二厶",
+      "etymology_branches": [
+        {
+          "branch_id": "b_yun_4e91_96f2",
+          "trad_form": "雲",
+          "seal_glyph_key": "U+96F2",
+          "shuowen_raw": "山川气也。从雨，云象雲回轉形。凡雲之屬皆从雲。",
+          "shuowen_plain": "从雨，下象云气回转之形，本义为天上的云彩，比喻如云般柔美盛多。",
+          "extension_summary": "由自然界的“云彩”比喻形容女子鬓发如云般柔美丰盛。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "云彩，浮云",
+                "sense_id": "s_yun_4e91_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "像云一样的",
+                "sense_id": "s_yun_4e91_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "metaphor",
+                "label": "状物比喻"
+              }
+            ]
+          }
+        },
+        {
+          "branch_id": "b_yun_4e91_4e91",
+          "trad_form": "云",
+          "seal_glyph_key": null,
+          "shuowen_raw": "",
+          "shuowen_plain": "本字“云”在文言文中常假借作动词“说、讲”。",
+          "extension_summary": "古字“云”假借作言语动词“说、讲”，与“雲”源流不同。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "说，讲",
+                "sense_id": "s_yun_4e91_03",
+                "node_type": "root",
+                "tier": 0
+              }
+            ],
+            "edges": []
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_yun_4e91_01",
+          "branch_id": "b_yun_4e91_96f2",
+          "trad_form": "雲",
+          "pinyin": "yún",
+          "pos": "名词",
+          "gloss": "云彩，浮云",
+          "textbook_gloss_align": "云彩",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7a"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "“于我如浮云”指看作天上飘浮的云彩。",
+          "extra_distractors": [
+            "烟雾，迷雾",
+            "尘土，灰尘",
+            "雨水，露水"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yun_4e91_02",
+          "branch_id": "b_yun_4e91_96f2",
+          "trad_form": "雲",
+          "pinyin": "yún",
+          "pos": "名词",
+          "gloss": "像云一样柔美的",
+          "textbook_gloss_align": "像云那样的（名作状/定）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong"
+          ],
+          "mnemonic_tip": "《木兰诗》“理云鬓”指梳理像云朵一样柔美浓密的鬓发。",
+          "extra_distractors": [
+            "乌黑，光亮",
+            "散乱，蓬松",
+            "洁白，花白"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_yun_4e91_03",
+          "branch_id": "b_yun_4e91_4e91",
+          "trad_form": "云",
+          "pinyin": "yún",
+          "pos": "动词",
+          "gloss": "说，讲",
+          "textbook_gloss_align": "说",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g7b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《陋室铭》“孔子云：何陋之有？”意为孔子说，繁体仍写作“云”。",
+          "extra_distractors": [
+            "询问，请教",
+            "叹息，感慨",
+            "教导，告诫"
+          ],
+          "conflict_group": "cg_say_speak",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ze_8d23",
+      "char": "责",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq"
+      ],
+      "radical": "貝",
+      "ids_decomposition": "⿱𰀁贝",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ze_8d23_01",
+          "trad_form": "責",
+          "seal_glyph_key": null,
+          "shuowen_raw": "求也。从貝朿聲。",
+          "shuowen_plain": "从贝朿声，本义为索求、要求，引申为责问、责备、处罚。",
+          "extension_summary": "由“索求、要求”引申为因未尽职而进行的“责备、责罚”。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "要求，索求",
+                "sense_id": "s_ze_8d23_02",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "责备，处罚",
+                "sense_id": "s_ze_8d23_01",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "督责问罪"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ze_8d23_01",
+          "branch_id": "b_ze_8d23_01",
+          "trad_form": "責",
+          "pinyin": "zé",
+          "pos": "动词",
+          "gloss": "责备，处罚",
+          "textbook_gloss_align": "责备，追究责任",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《出师表》“则责攸之、祎、允等之慢”指责备、追究他们的怠慢。",
+          "extra_distractors": [
+            "罢免，撤职",
+            "原谅，宽恕",
+            "表彰，奖励"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ze_8d23_02",
+          "branch_id": "b_ze_8d23_01",
+          "trad_form": "責",
+          "pinyin": "zé",
+          "pos": "动词",
+          "gloss": "要求，督促",
+          "textbook_gloss_align": "要求，苛求",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "g9b"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "《论语》“躬自厚而薄责于人”指严于律己而宽以待人（少要求别人）。",
+          "extra_distractors": [
+            "依赖，仰仗",
+            "嫉妒，怨恨",
+            "赞美，推崇"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "sent_yi_4e49_01_01",
+      "entry_id": "e_yi_4e49",
+      "sense_id": "s_yi_4e49_01",
+      "text": "生，亦我所欲也；义，亦我所欲也。",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "生命是我所喜爱的，大义也是我所喜爱的。",
+      "source": {
+        "work": "鱼我所欲也",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "生，亦我所欲也；义，亦我所欲也。",
+      "audio_key": "sent_yi_4e49_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_4e49_01_02",
+      "entry_id": "e_yi_4e49",
+      "sense_id": "s_yi_4e49_01",
+      "text": "二者不可得兼，舍生而取义者也。",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "如果这两样东西不能同时得到，那么我就舍弃生命而选取大义。",
+      "source": {
+        "work": "鱼我所欲也",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "二者不可得兼，舍生而取义者也。",
+      "audio_key": "sent_yi_4e49_01_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_4e49_02_01",
+      "entry_id": "e_yi_4e49",
+      "sense_id": "s_yi_4e49_02",
+      "text": "谢太傅寒雪日内集，与儿女讲论文义。",
+      "target_span": [
+        15,
+        16
+      ],
+      "translation": "谢安在寒冷下雪的日子举行家庭聚会，和子侄辈们讲解讨论文章的义理。",
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "谢太傅寒雪日内集，与儿女讲论文义。",
+      "audio_key": "sent_yi_4e49_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_4e49_03_01",
+      "entry_id": "e_yi_4e49",
+      "sense_id": "s_yi_4e49_03",
+      "text": "不义而富且贵，于我如浮云。",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "用不正当的手段得来的富贵，对我来说就像天上的浮云一样。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "不义而富且贵，于我如浮云。",
+      "audio_key": "sent_yi_4e49_03_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_5f02_01_01",
+      "entry_id": "e_yi_5f02",
+      "sense_id": "s_yi_5f02_01",
+      "text": "自富阳至桐庐一百许里，奇山异水，天下独绝。",
+      "target_span": [
+        13,
+        14
+      ],
+      "translation": "从富阳到桐庐大约一百里左右，奇异的山、奇特的水，是天下独一无二的。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "自富阳至桐庐一百许里，奇山异水，天下独绝。",
+      "audio_key": "sent_yi_5f02_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_5f02_01_02",
+      "entry_id": "e_yi_5f02",
+      "sense_id": "s_yi_5f02_01",
+      "text": "每至晴初霜旦，林寒涧肃，常有高猿长啸，属引凄异，空谷传响，哀转久绝。",
+      "target_span": [
+        22,
+        23
+      ],
+      "translation": "每逢初晴的日子或下霜的早晨，树林和山涧显出一片清凉寂静，常常有高处的猿猴拉长声音鸣叫，声音连续不断，凄凉怪异，空旷的山谷传来回响，悲哀婉转，很久才消失。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 19,
+          "char": "属",
+          "pinyin": "zhǔ",
+          "note": "破读，意为连接、连续"
+        }
+      ],
+      "tts_text": "每至晴初霜旦，林寒涧肃，常有高猿长啸，嘱引凄异，空谷传响，哀转久绝。",
+      "audio_key": "sent_yi_5f02_01_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_5f02_02_01",
+      "entry_id": "e_yi_5f02",
+      "sense_id": "s_yi_5f02_02",
+      "text": "渔人甚异之，复前行，欲穷其林。",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "渔人对此感到十分惊异，继续往前划船，想走到那片林子的尽头。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [
+        "yidong"
+      ],
+      "context_pinyin": [],
+      "tts_text": "渔人甚异之，复前行，欲穷其林。",
+      "audio_key": "sent_yi_5f02_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_5f02_03_01",
+      "entry_id": "e_yi_5f02",
+      "sense_id": "s_yi_5f02_03",
+      "text": "然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？",
+      "target_span": [
+        29,
+        30
+      ],
+      "translation": "既然这样，那么向北通向巫峡，向南直到潇水、湘水，被贬的政客和诗人，大多在这里聚会，他们观赏自然景物而触发的感情，大概会有所不同吧？",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？",
+      "audio_key": "sent_yi_5f02_03_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_8be3_01_01",
+      "entry_id": "e_yi_8be3",
+      "sense_id": "s_yi_8be3_01",
+      "text": "及郡下，诣太守，说如此。",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "到了郡城，去见太守，报告了这番经历。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "及郡下，诣太守，说如此。",
+      "audio_key": "sent_yi_8be3_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_8be3_02_01",
+      "entry_id": "e_yi_8be3",
+      "sense_id": "s_yi_8be3_02",
+      "text": "先主遂诣亮，凡三往，乃见。",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "刘备于是前去拜访诸葛亮，总共去了三次，才见到。",
+      "source": {
+        "work": "三国志·蜀书·诸葛亮传",
+        "author": "陈寿",
+        "dynasty": "西晋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "先主遂诣亮，凡三往，乃见。",
+      "audio_key": "sent_yi_8be3_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_610f_01_01",
+      "entry_id": "e_yi_610f",
+      "sense_id": "s_yi_610f_01",
+      "text": "年与时驰，意与日去，遂成枯落，多不接世，悲守穷庐，将复何及！",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "年纪随同时光而疾速逝去，意志随同岁月而丧失，最终成为枯枝落叶，大多对社会没有任何贡献，只能悲哀地守着穷困的茅屋，那时再后悔又怎么来得及呢！",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "年与时驰，意与日去，遂成枯落，多不接世，悲守穷庐，将复何及！",
+      "audio_key": "sent_yi_610f_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_610f_01_02",
+      "entry_id": "e_yi_610f",
+      "sense_id": "s_yi_610f_01",
+      "text": "从流飘荡，任意东西。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "（船）随着江流飘荡，任凭自己的心意时而向东时而向西。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "从流飘荡，任意东西。",
+      "audio_key": "sent_yi_610f_01_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_610f_02_01",
+      "entry_id": "e_yi_610f",
+      "sense_id": "s_yi_610f_02",
+      "text": "久之，目似瞑，意暇甚。",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "时间长了，狼的眼睛好像闭上了，神情显得很悠闲。",
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "久之，目似瞑，意暇甚。",
+      "audio_key": "sent_yi_610f_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yi_610f_03_01",
+      "entry_id": "e_yi_610f",
+      "sense_id": "s_yi_610f_03",
+      "text": "方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。",
+      "target_span": [
+        16,
+        17
+      ],
+      "translation": "（屠户）刚想走，转身看柴草堆后面，只见一只狼正在柴草堆里打洞，企图从通道钻进去从后面攻击他。",
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。",
+      "audio_key": "sent_yi_610f_03_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yin_5f15_01_01",
+      "entry_id": "e_yin_5f15",
+      "sense_id": "s_yin_5f15_01",
+      "text": "友人惭，下车引之。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "朋友感到惭愧，下车去拉元方。",
+      "source": {
+        "work": "陈太丘与友期行",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "友人惭，下车引之。",
+      "audio_key": "sent_yin_5f15_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yin_5f15_02_01",
+      "entry_id": "e_yin_5f15",
+      "sense_id": "s_yin_5f15_02",
+      "text": "每至晴初霜旦，林寒涧肃，常有高猿长啸，属引凄异，空谷传响，哀转久绝。",
+      "target_span": [
+        20,
+        21
+      ],
+      "translation": "每逢初晴的日子或下霜的早晨，树林和山涧显出一片清凉寂静，常常有高处的猿猴拉长声音鸣叫，声音连续不断，凄凉怪异，空旷的山谷传来回响，悲哀婉转，很久才消失。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 19,
+          "char": "属",
+          "pinyin": "zhǔ",
+          "note": "破读，意为连接、连续"
+        }
+      ],
+      "tts_text": "每至晴初霜旦，林寒涧肃，常有高猿长啸，嘱引凄异，空谷传响，哀转久绝。",
+      "audio_key": "sent_yin_5f15_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yin_5f15_03_01",
+      "entry_id": "e_yin_5f15",
+      "sense_id": "s_yin_5f15_03",
+      "text": "诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。",
+      "target_span": [
+        28,
+        29
+      ],
+      "translation": "实在应该广泛地听取别人的意见，来发扬光大先帝遗留下来的美德，振奋有志之士的勇气，不应当随便看轻自己，说不恰当的话，以致堵塞忠臣劝谏的道路啊。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。",
+      "audio_key": "sent_yin_5f15_03_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ying_76c8_01_01",
+      "entry_id": "e_ying_76c8",
+      "sense_id": "s_ying_76c8_01",
+      "text": "而计其长曾不盈寸。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "可是计算它的长度，竟然还不满一寸。",
+      "source": {
+        "work": "核舟记",
+        "author": "魏学洢",
+        "dynasty": "明",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "曾",
+          "pinyin": "zēng",
+          "note": "竟然，尚且"
+        }
+      ],
+      "tts_text": "而计其长增不盈寸。",
+      "audio_key": "sent_ying_76c8_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ying_76c8_02_01",
+      "entry_id": "e_ying_76c8",
+      "sense_id": "s_ying_76c8_02",
+      "text": "彼竭我盈，故克之。",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "敌方的士气已经枯竭，而我方的士气正旺盛，所以战胜了他们。",
+      "source": {
+        "work": "曹刿论战",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "彼竭我盈，故克之。",
+      "audio_key": "sent_ying_76c8_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yong_7528_01_01",
+      "entry_id": "e_yong_7528",
+      "sense_id": "s_yong_7528_01",
+      "text": "又用篆章一，文曰初平山人，其色丹。",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "又刻着一枚篆字图章，文字是“初平山人”，它的颜色是朱红的。",
+      "source": {
+        "work": "核舟记",
+        "author": "魏学洢",
+        "dynasty": "明",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "又用篆章一，文曰初平山人，其色丹。",
+      "audio_key": "sent_yong_7528_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yong_7528_01_02",
+      "entry_id": "e_yong_7528",
+      "sense_id": "s_yong_7528_01",
+      "text": "如使人之所欲莫甚于生，则凡可以得生者何不用也？",
+      "target_span": [
+        20,
+        21
+      ],
+      "translation": "假使人们所喜爱的东西没有比生命更重要的，那么凡是可以保住生命的手段，哪一种不可以采用呢？",
+      "source": {
+        "work": "鱼我所欲也",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "如使人之所欲莫甚于生，则凡可以得生者何不用也？",
+      "audio_key": "sent_yong_7528_01_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yong_7528_02_01",
+      "entry_id": "e_yong_7528",
+      "sense_id": "s_yong_7528_02",
+      "text": "可汗问所欲，木兰不用尚书郎，愿驰千里足，送儿还故乡。",
+      "target_span": [
+        9,
+        10
+      ],
+      "translation": "可汗问木兰想要什么赏赐，木兰说不愿做尚书郎，只愿骑着日行千里的骏马，送我回到故乡。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "可",
+          "pinyin": "kè",
+          "note": "统编版审定读音 kè hán"
+        },
+        {
+          "index": 1,
+          "char": "汗",
+          "pinyin": "hán",
+          "note": "统编版审定读音 kè hán"
+        }
+      ],
+      "tts_text": "克寒问所欲，木兰不用尚书郎，愿驰千里足，送儿还故乡。",
+      "audio_key": "sent_yong_7528_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_you_72b9_01_01",
+      "entry_id": "e_you_72b9",
+      "sense_id": "s_you_72b9_01",
+      "text": "横柯上蔽，在昼犹昏；疏条交映，有时见日。",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "横斜的树枝在上面遮蔽着，即使在白天也像黄昏一样昏暗；稀疏的枝条互相掩映，有时能见到阳光。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "横柯上蔽，在昼犹昏；疏条交映，有时见日。",
+      "audio_key": "sent_you_72b9_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_you_72b9_02_01",
+      "entry_id": "e_you_72b9",
+      "sense_id": "s_you_72b9_02",
+      "text": "适莽苍者，三餐而反，腹犹果然；适百里者，宿舂粮；适千里者，三月聚粮。",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "到近郊去的人，带三顿饭当天往返，肚子还是饱饱的；到百里之外去的人，要提前一晚舂米备粮；到千里之外去的人，要提前三个月积聚粮食。",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "反",
+          "pinyin": "fǎn",
+          "note": "通假字，同“返”"
+        }
+      ],
+      "tts_text": "适莽苍者，三餐而返，腹犹果然；适百里者，宿舂粮；适千里者，三月聚粮。",
+      "audio_key": "sent_you_72b9_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yu_4f59_01_01",
+      "entry_id": "e_yu_4f59",
+      "sense_id": "s_yu_4f59_01",
+      "text": "同游者：吴武陵，龚古，余弟宗玄。",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "一同游览的人有：吴武陵、龚古、我的弟弟宗玄。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "同游者：吴武陵，龚古，余弟宗玄。",
+      "audio_key": "sent_yu_4f59_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yu_4f59_01_02",
+      "entry_id": "e_yu_4f59",
+      "sense_id": "s_yu_4f59_01",
+      "text": "尝贻余核舟一，盖大苏泛赤壁云。",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "（王叔远）曾经赠送给我一只用桃核雕刻的小船，刻的是苏轼泛舟游赤壁的情景。",
+      "source": {
+        "work": "核舟记",
+        "author": "魏学洢",
+        "dynasty": "明",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "尝贻余核舟一，盖大苏泛赤壁云。",
+      "audio_key": "sent_yu_4f59_01_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yu_4f59_02_01",
+      "entry_id": "e_yu_4f59",
+      "sense_id": "s_yu_4f59_02",
+      "text": "以残年余力，曾不能毁山之一毛，其如土石何？",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "凭你风烛残年剩下的力气，连山上的一棵草木都毁不掉，又能把泥土石头怎么样呢？",
+      "source": {
+        "work": "愚公移山",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "曾",
+          "pinyin": "zēng",
+          "note": "竟，连……都"
+        }
+      ],
+      "tts_text": "以残年余力，增不能毁山之一毛，其如土石何？",
+      "audio_key": "sent_yu_4f59_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yu_4f59_02_02",
+      "entry_id": "e_yu_4f59",
+      "sense_id": "s_yu_4f59_02",
+      "text": "余人各复延至其家，皆出酒食。",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "其余的人各自又邀请（渔人）到自己家里去，都拿出酒饭款待他。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "余人各复延至其家，皆出酒食。",
+      "audio_key": "sent_yu_4f59_02_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yu_72f1_01_01",
+      "entry_id": "e_yu_72f1",
+      "sense_id": "s_yu_72f1_01",
+      "text": "公曰：小大之狱，虽不能察，必以情。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "鲁庄公说：大大小小的诉讼案件，即使不能件件明察，也一定凭实情处理。",
+      "source": {
+        "work": "曹刿论战",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [],
+      "tts_text": "公曰：小大之狱，虽不能察，必以情。",
+      "audio_key": "sent_yu_72f1_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yu_72f1_02_01",
+      "entry_id": "e_yu_72f1",
+      "sense_id": "s_yu_72f1_02",
+      "text": "勃以千金与狱吏，狱吏乃书牍背示之。",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "周勃把千金送给监狱官吏，狱吏才在木简背面写字暗示他。",
+      "source": {
+        "work": "史记·绛侯周勃世家",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "勃以千金与狱吏，狱吏乃书牍背示之。",
+      "audio_key": "sent_yu_72f1_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yuan_7f18_01_01",
+      "entry_id": "e_yuan_7f18",
+      "sense_id": "s_yuan_7f18_01",
+      "text": "缘溪行，忘路之远近。",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（渔人）沿着溪水往前行船，忘记了路程的远近。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "缘溪行，忘路之远近。",
+      "audio_key": "sent_yuan_7f18_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yuan_7f18_02_01",
+      "entry_id": "e_yuan_7f18",
+      "sense_id": "s_yuan_7f18_02",
+      "text": "不识庐山真面目，只缘身在此山中。",
+      "target_span": [
+        9,
+        10
+      ],
+      "translation": "之所以辨不清庐山真正的面目，只是因为我自己身处在这座山中。",
+      "source": {
+        "work": "题西林壁",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "不识庐山真面目，只缘身在此山中。",
+      "audio_key": "sent_yuan_7f18_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yuan_8fdc_01_01",
+      "entry_id": "e_yuan_8fdc",
+      "sense_id": "s_yuan_8fdc_01",
+      "text": "有朋自远方来，不亦乐乎？",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "有志同道合的朋友从远方来，不也是很快乐吗？",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "有朋自远方来，不亦乐乎？",
+      "audio_key": "sent_yuan_8fdc_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yuan_8fdc_01_02",
+      "entry_id": "e_yuan_8fdc",
+      "sense_id": "s_yuan_8fdc_01",
+      "text": "途中两狼，缀行甚远。",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "路上遇到两只狼，紧跟着走了很远。",
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "途中两狼，缀行甚远。",
+      "audio_key": "sent_yuan_8fdc_01_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yuan_8fdc_02_01",
+      "entry_id": "e_yuan_8fdc",
+      "sense_id": "s_yuan_8fdc_02",
+      "text": "非淡泊无以明志，非宁静无以致远。",
+      "target_span": [
+        14,
+        15
+      ],
+      "translation": "不恬淡寡欲就无法明确志向，不宁静专一就无法达到远大目标。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [
+        "cilei_huoyong"
+      ],
+      "context_pinyin": [],
+      "tts_text": "非淡泊无以明志，非宁静无以致远。",
+      "audio_key": "sent_yuan_8fdc_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yuan_8fdc_03_01",
+      "entry_id": "e_yuan_8fdc",
+      "sense_id": "s_yuan_8fdc_03",
+      "text": "缘溪行，忘路之远近。",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（渔人）沿着溪水往前行船，忘记了路程的远近。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "缘溪行，忘路之远近。",
+      "audio_key": "sent_yuan_8fdc_03_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yue_66f0_01_01",
+      "entry_id": "e_yue_66f0",
+      "sense_id": "s_yue_66f0_01",
+      "text": "答曰：待君久不至，已去。",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "（元方）回答说：等您好久您没来，他已经离开了。",
+      "source": {
+        "work": "陈太丘与友期行",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "答曰：待君久不至，已去。",
+      "audio_key": "sent_yue_66f0_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yue_66f0_01_02",
+      "entry_id": "e_yue_66f0",
+      "sense_id": "s_yue_66f0_01",
+      "text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "不久雪下得紧了，太傅高兴地说：“这纷纷扬扬的白雪像什么呢？”",
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”",
+      "audio_key": "sent_yue_66f0_01_02",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yue_66f0_02_01",
+      "entry_id": "e_yue_66f0",
+      "sense_id": "s_yue_66f0_02",
+      "text": "明有奇巧人曰王叔远，能以径寸之木，为宫室、器皿、人物，以至鸟兽、木石，罔不因势象形，各具情态。",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "明朝有个手艺奇妙精巧的人名叫王叔远，能用直径一寸的木头雕刻出宫殿、器皿、人物，乃至飞鸟走兽、树木石头，无不顺着木头原来的样子模拟形状，各自具有神情姿态。",
+      "source": {
+        "work": "核舟记",
+        "author": "魏学洢",
+        "dynasty": "明",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "明有奇巧人曰王叔远，能以径寸之木，为宫室、器皿、人物，以至鸟兽、木石，罔不因势象形，各具情态。",
+      "audio_key": "sent_yue_66f0_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yun_4e91_01_01",
+      "entry_id": "e_yun_4e91",
+      "sense_id": "s_yun_4e91_01",
+      "text": "不义而富且贵，于我如浮云。",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "用不正当的手段得来的富贵，对我来说就像天上的浮云一样。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "不义而富且贵，于我如浮云。",
+      "audio_key": "sent_yun_4e91_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yun_4e91_02_01",
+      "entry_id": "e_yun_4e91",
+      "sense_id": "s_yun_4e91_02",
+      "text": "当窗理云鬓，对镜帖花黄。",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "对着窗户梳理像云一样柔美的鬓发，对着镜子贴上花黄。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "grammar_tags": [
+        "cilei_huoyong"
+      ],
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "帖",
+          "pinyin": "tiē",
+          "note": "同“贴”"
+        }
+      ],
+      "tts_text": "当窗理云鬓，对镜贴花黄。",
+      "audio_key": "sent_yun_4e91_02_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_yun_4e91_03_01",
+      "entry_id": "e_yun_4e91",
+      "sense_id": "s_yun_4e91_03",
+      "text": "孔子云：何陋之有？",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "孔子说：有什么简陋的呢？",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "孔子云：何陋之有？",
+      "audio_key": "sent_yun_4e91_03_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ze_8d23_01_01",
+      "entry_id": "e_ze_8d23",
+      "sense_id": "s_ze_8d23_01",
+      "text": "若无兴德之言，则责攸之、祎、允等之慢，以彰其咎。",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "如果没有发扬圣德的忠言，就责备郭攸之、费祎、董允等人的怠慢，以揭示他们的过失。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "若无兴德之言，则责攸之、祎、允等之慢，以彰其咎。",
+      "audio_key": "sent_ze_8d23_01_01",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ze_8d23_02_01",
+      "entry_id": "e_ze_8d23",
+      "sense_id": "s_ze_8d23_02",
+      "text": "躬自厚而薄责于人，则远怨矣。",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "对自己多加要求，对别人少加责求，就能远离怨恨了。",
+      "source": {
+        "work": "论语·卫灵公",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "躬自厚而薄责于人，则远怨矣。",
+      "audio_key": "sent_ze_8d23_02_01",
+      "verified": true
+    }
+  ]
+}

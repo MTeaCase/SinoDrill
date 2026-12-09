@@ -1,0 +1,3130 @@
+{
+  "schema_version": 1,
+  "passages": [
+    {
+      "passage_id": "p_g9b_yu_wosuoyuye",
+      "textbook_volume": "g9b",
+      "stage": "junior",
+      "title": "鱼我所欲也",
+      "author": "孟子及其弟子",
+      "dynasty": "战国",
+      "unit_title": "第三单元",
+      "background_note": "选自《孟子·告子上》，论证“舍生取义”的儒家道德观。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "鱼，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍鱼而取熊掌者也。生，亦我所欲也；义，亦我所欲也。二者不可得兼，舍生而取义者也。生亦我所欲，所欲有甚于生者，故不为苟得也；死亦我所恶，所恶有甚于死者，故患有所不辟也。如使人之所欲莫甚于生，则凡可以得生者何不用也？使人之所恶莫甚于死者，则凡可以辟患者何不为也？由是则生而有不用也，由是则可以辟患而有不为也。是故所欲有甚于生者，所恶有甚于死者。非独贤者有是心也，人皆有之，贤者能勿丧耳。",
+          "translation": "鱼是我所喜爱的，熊掌也是我所喜爱的。如果这两种东西不能同时得到，那么我就舍弃鱼而选取熊掌。生命是我所喜爱的，大义也是我所喜爱的。如果这两样东西不能同时具有，那么我就舍弃生命而选取大义。生命也是我所喜爱的，但所喜爱的东西还有比生命更重要的，所以不做苟且偷生的事；死亡也是我所厌恶的，但所厌恶的东西还有比死亡更令人厌恶的，所以有的祸患我不躲避。如果人们所喜爱的东西没有比生命更重要的，那么凡是可以用来求得生存的手段，哪一种不可以采用呢？如果人们所厌恶的东西没有比死亡更甚的，那么凡是可以用来躲避祸患的办法，哪一种不可以去做呢？按照某种办法就可以生存，但有人却不采用；按照某种办法就可以躲避祸患，但有人却不去做。由此可见，所喜爱的东西有比生命更重要的，所厌恶的东西有比死亡更甚的。不仅贤明的人有这种本心，人人都有，只不过贤明的人能够不丧失罢了。",
+          "tts_text": "鱼，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍鱼而取熊掌者也。生，亦我所欲也；义，亦我所欲也。二者不可得兼，舍生而取义者也。生亦我所欲，所欲有甚于生者，故不为苟得也；死亦我所务，所务有甚于死者，故患有所不避也。如使人之所欲莫甚于生，则凡可以得生者何不用也？使人之所务莫甚于死者，则凡可以避患者何不为也？由是则生而有不用也，由是则可以避患而有不为也。是故所欲有甚于生者，所务有甚于死者。非独贤者有是心也，人皆有之，贤者能勿丧耳。",
+          "audio_key": "p_g9b_yu_wosuoyuye_p00",
+          "annotations": [
+            {
+              "span": [
+                20,
+                22
+              ],
+              "surface": "得兼",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同时得到",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                23,
+                24
+              ],
+              "surface": "舍",
+              "sense_id": null,
+              "entry_id": "e_she_820d",
+              "gloss": "舍弃、放弃",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                72,
+                73
+              ],
+              "surface": "甚",
+              "sense_id": null,
+              "entry_id": "e_shen_751a",
+              "gloss": "超过、胜过",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                80,
+                82
+              ],
+              "surface": "苟得",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "苟且取得，指苟且偷生",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                88,
+                89
+              ],
+              "surface": "恶",
+              "sense_id": null,
+              "entry_id": "e_e_6076",
+              "gloss": "厌恶",
+              "pinyin": "wù",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                99,
+                100
+              ],
+              "surface": "患",
+              "sense_id": null,
+              "entry_id": "e_huan_60a3",
+              "gloss": "祸患、灾难",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                103,
+                104
+              ],
+              "surface": "辟",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“避”，躲避",
+              "pinyin": "bì",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                106,
+                108
+              ],
+              "surface": "如使",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "假如、假使",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                152,
+                154
+              ],
+              "surface": "由是",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "按照这种方法",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                211,
+                212
+              ],
+              "surface": "丧",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "丧失、丢掉",
+              "pinyin": "sàng",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "一箪食，一豆羹，得之则生，弗得则死。呼尔而与之，行道之人弗受；蹴尔而与之，乞人不屑也。万钟则不辩礼义而受之，万钟于我何加焉！为宫室之美、妻妾之奉、所识穷乏者得我与？乡为身死而不受，今为宫室之美为之；乡为身死而不受，今为妻妾之奉为之；乡为身死而不受，今为所识穷乏者得我而为之：是亦不可以已乎？此之谓失其本心。",
+          "translation": "一碗饭，一碗汤，得到它就能活下去，得不到它就会饿死。如果轻蔑地呵斥着给别人吃，过路的饥民也不会接受；如果用脚踩踏过再给别人吃，乞丐也不屑于接受。可是对于优厚的俸禄，如果不辨别是否符合礼义就接受了，那么这优厚的俸禄对我有什么益处呢！是为了住宅的华美、妻妾的侍奉和所认识的穷困的人感激我吗？先前宁肯舍身去死也不肯接受，现在却为了住宅的华美而接受了；先前宁肯舍身去死也不肯接受，现在却为了妻妾的侍奉而接受了；先前宁肯舍身去死也不肯接受，现在却为了所认识的穷困的人感激自己而接受了：这种做法不是也可以停止了吗？这就叫作丧失了人固有的羞恶之心。",
+          "tts_text": "一箪食，一豆羹，得之则生，弗得则死。呼尔而与之，行道之人弗受；蹴尔而与之，乞人不屑也。万钟则不辨礼义而受之，万钟于我何加焉！卫宫室之美、妻妾之奉、所识穷乏者得我于？向卫身死而不受，今卫宫室之美为之；向卫身死而不受，今卫妻妾之奉为之；向卫身死而不受，今卫所识穷乏者得我而为之：是亦不可以已乎？此之谓失其本心。",
+          "audio_key": "p_g9b_yu_wosuoyuye_p01",
+          "annotations": [
+            {
+              "span": [
+                5,
+                6
+              ],
+              "surface": "豆",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "古代盛食物的器皿",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                14,
+                15
+              ],
+              "surface": "得",
+              "sense_id": null,
+              "entry_id": "e_de_5f97",
+              "gloss": "同“德”，感恩、感激",
+              "pinyin": "dé",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                18,
+                20
+              ],
+              "surface": "呼尔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "轻蔑呵斥的样子",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                31,
+                33
+              ],
+              "surface": "蹴尔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "踩踏的样子",
+              "pinyin": "cù ěr",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                43,
+                45
+              ],
+              "surface": "万钟",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "优厚的俸禄",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                47,
+                48
+              ],
+              "surface": "辩",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“辨”，辨别",
+              "pinyin": "biàn",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                58,
+                60
+              ],
+              "surface": "何加",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "有什么益处",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                62,
+                63
+              ],
+              "surface": "为",
+              "sense_id": null,
+              "entry_id": "e_wei_4e3a",
+              "gloss": "为了",
+              "pinyin": "wèi",
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                80,
+                81
+              ],
+              "surface": "与",
+              "sense_id": null,
+              "entry_id": "e_yu_4e0e",
+              "gloss": "同“欤”，语气助词，表示反问",
+              "pinyin": "yú",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                82,
+                83
+              ],
+              "surface": "乡",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“向”，先前、从前",
+              "pinyin": "xiàng",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                142,
+                143
+              ],
+              "surface": "已",
+              "sense_id": null,
+              "entry_id": "e_yi_5df2",
+              "gloss": "停止、放弃",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                150,
+                152
+              ],
+              "surface": "本心",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "本性，这里指人的羞恶之心",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g9b_tangju_buru_shiming",
+      "textbook_volume": "g9b",
+      "stage": "junior",
+      "title": "唐雎不辱使命",
+      "author": "刘向编",
+      "dynasty": "西汉",
+      "unit_title": "第三单元",
+      "background_note": "选自《战国策·魏策四》，记叙唐雎出使秦国与秦王展开针锋相对的外交斗争。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "秦王使人谓安陵君曰：“寡人欲以五百里之地易安陵，安陵君其许寡人！”安陵君曰：“大王加惠，以大易小，甚善；虽然，受地于先王，愿终守之，弗敢易！”秦王不说。安陵君因使唐雎使于秦。",
+          "translation": "秦王派人对安陵君说：“我想用方圆五百里的土地交换安陵，安陵君可要答应我！”安陵君说：“大王给予恩惠，用大的土地交换小的土地，很好；即使这样，我从先王那里继承了封地，愿意一直守卫它，不敢交换！”秦王不高兴。安陵君于是派遣唐雎出使到秦国。",
+          "tts_text": "秦王使人谓安陵君曰：“寡人欲以五百里之地易安陵，安陵君其许寡人！”安陵君曰：“大王加惠，以大易小，甚善；虽然，受地于先王，愿终守之，弗敢易！”秦王不悦。安陵君因使唐雎使于秦。",
+          "audio_key": "p_g9b_tangju_buru_shiming_p00",
+          "annotations": [
+            {
+              "span": [
+                2,
+                3
+              ],
+              "surface": "使",
+              "sense_id": null,
+              "entry_id": "e_shi_4f7f",
+              "gloss": "派遣",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                20,
+                21
+              ],
+              "surface": "易",
+              "sense_id": null,
+              "entry_id": "e_yi_6613",
+              "gloss": "交换",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                27,
+                28
+              ],
+              "surface": "其",
+              "sense_id": null,
+              "entry_id": "e_qi_5176",
+              "gloss": "表示祈使语气，可译为“可要”",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                41,
+                43
+              ],
+              "surface": "加惠",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "给予恩惠",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                52,
+                54
+              ],
+              "surface": "虽然",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "即使这样",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                74,
+                75
+              ],
+              "surface": "说",
+              "sense_id": null,
+              "entry_id": "e_shuo_8bf4",
+              "gloss": "同“悦”，高兴、愉快",
+              "pinyin": "yuè",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                79,
+                80
+              ],
+              "surface": "因",
+              "sense_id": null,
+              "entry_id": "e_yin_56e0",
+              "gloss": "于是、就",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                83,
+                84
+              ],
+              "surface": "使",
+              "sense_id": null,
+              "entry_id": "e_shi_4f7f",
+              "gloss": "出使",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "秦王谓唐雎曰：“寡人以五百里之地易安陵，安陵君不听寡人，何也？且秦灭韩亡魏，而君以五十里之地存者，以君为长者，故不错意也。今吾以十倍之地，请广于君，而君逆寡人者，轻寡人与？”唐雎对曰：“否，非若是也。安陵君受地于先王而守之，虽千里不敢易也，岂直五百里哉？”",
+          "translation": "秦王对唐雎说：“我用方圆五百里的土地交换安陵，安陵君不听从我，这是为什么？况且秦国灭亡了韩国和魏国，而安陵君却凭借方圆五十里的土地幸存下来，是因为我把安陵君看作忠厚的长者，所以才不放在心上。现在我用十倍的土地，让安陵君扩大领土，但是他违背我的意愿，难道是轻视我吗？”唐雎回答说：“不，不是像您说的这样。安陵君从先王那里继承了封地并守卫它，即使是方圆千里的土地也不敢交换，哪里只是五百里呢？”",
+          "tts_text": "秦王谓唐雎曰：“寡人以五百里之地易安陵，安陵君不听寡人，何也？且秦灭韩亡魏，而君以五十里之地存者，以君为长者，故不错意也。今吾以十倍之地，请广于君，而君逆寡人者，轻寡人于？”唐雎对曰：“否，非若是也。安陵君受地于先王而守之，虽千里不敢易也，岂直五百里哉？”",
+          "audio_key": "p_g9b_tangju_buru_shiming_p01",
+          "annotations": [
+            {
+              "span": [
+                35,
+                36
+              ],
+              "surface": "亡",
+              "sense_id": null,
+              "entry_id": "e_wang_4ea1",
+              "gloss": "灭亡，这里是使动用法，使……灭亡",
+              "pinyin": null,
+              "grammar_tags": [
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                49,
+                50
+              ],
+              "surface": "以",
+              "sense_id": null,
+              "entry_id": "e_yi_4ee5",
+              "gloss": "把",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                52,
+                54
+              ],
+              "surface": "长者",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "忠厚有德行的人",
+              "pinyin": "zhǎng zhě",
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                57,
+                59
+              ],
+              "surface": "错意",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "在意、放在心上。“错”同“措”",
+              "pinyin": "cuò yì",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                70,
+                71
+              ],
+              "surface": "广",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "扩充、扩大",
+              "pinyin": null,
+              "grammar_tags": [
+                "xing_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                81,
+                82
+              ],
+              "surface": "轻",
+              "sense_id": null,
+              "entry_id": "e_qing_8f7b",
+              "gloss": "轻视、看不起",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                84,
+                85
+              ],
+              "surface": "与",
+              "sense_id": null,
+              "entry_id": "e_yu_4e0e",
+              "gloss": "同“欤”，语气助词，表疑问",
+              "pinyin": "yú",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                112,
+                113
+              ],
+              "surface": "虽",
+              "sense_id": null,
+              "entry_id": "e_sui_867d",
+              "gloss": "即使",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                120,
+                122
+              ],
+              "surface": "岂直",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "哪里只是",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "秦王怫然怒，谓唐雎曰：“公亦尝闻天子之怒乎？”唐雎对曰：“臣未尝闻也。”秦王曰：“天子之怒，伏尸百万，流血千里。”唐雎曰：“大王尝闻布衣之怒乎？”秦王曰：“布衣之怒，亦免冠徒跣，以头抢地尔。”唐雎曰：“此庸夫之怒也，非士之怒也。夫专诸之刺王僚也，彗星袭月；聂政之刺韩傀也，白虹贯日；要离之刺庆忌也，仓鹰击于殿上。此三子者，皆布衣之士也，怀怒未发，休祲降于天，与臣而将四矣。若士必怒，伏尸二人，流血五步，天下缟素，今日是也。”挺剑而起。",
+          "translation": "秦王勃然大怒，对唐雎说：“您也曾听说过天子发怒吗？”唐雎回答说：“我未曾听说过。”秦王说：“天子发怒，会让百万具尸体倒下，鲜血顺流千里。”唐雎说：“大王曾听说过平民发怒吗？”秦王说：“平民发怒，也不过是摘掉帽子，光着脚，把头往地上撞罢了。”唐雎说：“这是平庸无能的人发怒，不是有胆识有骨气的人发怒。专诸刺杀吴王僚的时候，彗星的尾巴扫过月亮；聂政刺杀韩傀的时候，一道白光直冲上太阳；要离刺杀庆忌的时候，苍鹰扑击在殿堂上。这三个人，都是平民中的有志之士，心里的愤怒还没发作，上天就降示了吉凶的征兆，加上我就将成为四个人了。如果有胆识的人一定发怒，就要让两个人倒下，鲜血流淌五步，天下人都会穿上白色的丧服，今天就是这样！”说完拔剑起身。",
+          "tts_text": "秦王怫然怒，谓唐雎曰：“公亦尝闻天子之怒乎？”唐雎对曰：“臣未尝闻也。”秦王曰：“天子之怒，伏尸百万，流血千里。”唐雎曰：“大王尝闻布衣之怒乎？”秦王曰：“布衣之怒，亦免冠徒跣，以头枪地尔。”唐雎曰：“此庸夫之怒也，非士之怒也。夫专诸之刺王僚也，彗星袭月；聂政之刺韩傀也，白虹贯日；邀离之刺庆忌也，仓鹰击于殿上。此三子者，皆布衣之士也，怀怒未发，休近降于天，与臣而将四矣。若士必怒，伏尸二人，流血五步，天下缟素，今日是也。”挺剑而起。",
+          "audio_key": "p_g9b_tangju_buru_shiming_p02",
+          "annotations": [
+            {
+              "span": [
+                2,
+                4
+              ],
+              "surface": "怫然",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "盛怒的样子",
+              "pinyin": "fú rán",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                14,
+                15
+              ],
+              "surface": "尝",
+              "sense_id": null,
+              "entry_id": "e_chang_5c1d",
+              "gloss": "曾经",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                66,
+                68
+              ],
+              "surface": "布衣",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "平民",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                86,
+                88
+              ],
+              "surface": "徒跣",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "光着脚",
+              "pinyin": "tú xiǎn",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                91,
+                92
+              ],
+              "surface": "抢",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "撞击",
+              "pinyin": "qiāng",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                141,
+                143
+              ],
+              "surface": "要离",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "战国刺客名",
+              "pinyin": "Yāo Lí",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                149,
+                150
+              ],
+              "surface": "仓",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“苍”，青色",
+              "pinyin": "cāng",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                173,
+                175
+              ],
+              "surface": "休祲",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "吉凶的征兆",
+              "pinyin": "xiū jìn",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                203,
+                205
+              ],
+              "surface": "缟素",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "白色的丧服，这里指穿丧服",
+              "pinyin": "gǎo sù",
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "秦王色挠，长跪而谢之曰：“先生坐！何至于此！寡人谕矣：夫韩、魏灭亡，而安陵以五十里之地存者，徒以有先生也。”",
+          "translation": "秦王变了脸色，直身而跪向唐雎道歉说：“先生请坐！怎么到这种地步！我明白了：韩国、魏国灭亡，而安陵国凭借方圆五十里的土地幸存下来，只是因为有先生您啊。”",
+          "tts_text": "秦王色挠，长跪而谢之曰：“先生坐！何至于此！寡人谕矣：夫韩、魏灭亡，而安陵以五十里之地存者，徒以有先生也。”",
+          "audio_key": "p_g9b_tangju_buru_shiming_p03",
+          "annotations": [
+            {
+              "span": [
+                2,
+                4
+              ],
+              "surface": "色挠",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "脸色变了，显得屈服",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                5,
+                7
+              ],
+              "surface": "长跪",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "直身而跪",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "谢",
+              "sense_id": null,
+              "entry_id": "e_xie_8c22",
+              "gloss": "道歉",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                24,
+                25
+              ],
+              "surface": "谕",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“喻”，明白、懂得",
+              "pinyin": "yù",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                46,
+                47
+              ],
+              "surface": "徒",
+              "sense_id": null,
+              "entry_id": "e_tu_5f92",
+              "gloss": "只、仅仅",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                47,
+                48
+              ],
+              "surface": "以",
+              "sense_id": null,
+              "entry_id": "e_yi_4ee5",
+              "gloss": "因为",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g9b_song_dongyang_masheng",
+      "textbook_volume": "g9b",
+      "stage": "junior",
+      "title": "送东阳马生序",
+      "author": "宋濂",
+      "dynasty": "明",
+      "unit_title": "第三单元",
+      "background_note": "选自《宋濂全集》，作者以自身青少年时期求学的艰苦经历勉励同乡晚辈马君则勤奋学习。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "余幼时即嗜学。家贫，无从致书以观，每假借于藏书之家，手自笔录，计日以还。天大寒，砚冰坚，手指不可屈伸，弗之怠。录毕，走送之，不敢稍逾约。以是人多以书假余，余因得遍观群书。既加冠，益慕圣贤之道。又患无硕师名人与游，尝趋百里外，从乡之先达执经叩问。先达德隆望尊，门人弟子填其室，未尝稍降辞色。余立侍左右，援疑质理，俯身倾耳以请；或遇其叱咄，色愈恭，礼愈至，不敢出一言以复；俟其欣悦，则又请焉。故余虽愚，卒获有所闻。",
+          "translation": "我年幼时就非常喜欢读书。家里贫穷，没有办法得到书来读，常常向藏书的人家借，亲手用笔抄录，计算着约定的日子按期归还。天气非常寒冷时，砚台里的墨汁都结成坚冰，手指冻得不能弯曲和伸直，也不敢懈怠。抄写完毕，跑着送还人家，不敢稍微超过约定的期限。因此人们大多愿意把书借给我，我于是能够广泛地阅读各种书籍。成年以后，更加仰慕圣贤的学说。又担心没有学问渊博的老师和名人交往，曾经快步走到百里之外，拿着经书向当地有道德有学问的前辈请教。前辈德高望重，门人弟子挤满了他的屋子，他从来不稍微把言辞和脸色放温和些。我站着侍候在他左右，提出疑难，询问道理，弯下身子、侧着耳朵来请教；有时遇到他训斥，脸色更加恭敬，礼节更加周到，不敢说一句话来辩解；等到他高兴了，就又去请教。所以我虽然愚钝，终于还是有所收获。",
+          "tts_text": "余幼时即嗜学。家贫，无从致书以观，每假借于藏书之家，手自笔录，计日以还。天大寒，砚冰坚，手指不可屈伸，弗之怠。录毕，走送之，不敢稍逾约。以是人多以书假余，余因得遍观群书。既加冠，益慕圣贤之道。又患无硕师名人与游，尝趋百里外，从乡之先达执经叩问。先达德隆望尊，门人弟子填其室，未尝稍降辞色。余立侍左右，援疑质理，俯身倾耳以请；或遇其叱咄，色愈恭，礼愈至，不敢出一言以复；俟其欣悦，则又请焉。故余虽愚，卒获有所闻。",
+          "audio_key": "p_g9b_song_dongyang_masheng_p00",
+          "annotations": [
+            {
+              "span": [
+                12,
+                13
+              ],
+              "surface": "致",
+              "sense_id": null,
+              "entry_id": "e_zhi_81f4",
+              "gloss": "得到",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                18,
+                20
+              ],
+              "surface": "假借",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "借",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                51,
+                54
+              ],
+              "surface": "弗之怠",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "不懈怠，宾语前置句",
+              "pinyin": null,
+              "grammar_tags": [
+                "daozhuangju"
+              ]
+            },
+            {
+              "span": [
+                58,
+                59
+              ],
+              "surface": "走",
+              "sense_id": null,
+              "entry_id": "e_zou_8d70",
+              "gloss": "跑",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                68,
+                70
+              ],
+              "surface": "以是",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "因此",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                86,
+                88
+              ],
+              "surface": "加冠",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "古代男子二十岁行加冠礼，表示成年",
+              "pinyin": "jiā guān",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                99,
+                101
+              ],
+              "surface": "硕师",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "学问渊博的老师",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                107,
+                108
+              ],
+              "surface": "趋",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "快步走",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                152,
+                153
+              ],
+              "surface": "质",
+              "sense_id": null,
+              "entry_id": "e_zhi_8d28",
+              "gloss": "询问",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                165,
+                167
+              ],
+              "surface": "叱咄",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "训斥、呵责",
+              "pinyin": "chì duō",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                184,
+                185
+              ],
+              "surface": "俟",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "等待",
+              "pinyin": "sì",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                199,
+                200
+              ],
+              "surface": "卒",
+              "sense_id": null,
+              "entry_id": "e_zu_5352",
+              "gloss": "终于",
+              "pinyin": "zú",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "当余之从师也，负箧曳屣行深山巨谷中。穷冬烈风，大雪深数尺，足肤皲裂而不知。至舍，四支僵劲不能动，媵人持汤沃灌，以衾拥覆，久而乃和。寓逆旅，主人日再食，无鲜肥滋味之享。同舍生皆被绮绣，戴朱缨宝饰之帽，腰白玉之环，左佩刀，右备容臭，烨然若神人；余则缊袍敝衣处其间，略无慕艳意，以中有足乐者，不知口体之奉不若人也。盖余之勤且艰若此。",
+          "translation": "当我去从师求学的时候，背着书箱、拖着鞋子行走在深山大谷之中。严冬寒风凛冽，大雪有几尺深，脚上的皮肤因受冻裂开都不知道。到了学舍，四肢冻得僵硬不能动弹，服侍的人拿来热水给我浇洗，用被子裹盖住我，很久才暖和过来。寄居在旅店里，店主每天供给两顿饭，没有新鲜肥美食物的享受。同住的学生都穿着华丽的丝绸衣服，戴着有红缨和宝石装饰的帽子，腰间挂着白玉环，左边佩戴着佩刀，右边挂着香袋，光彩照人像神仙一样；我却穿着破旧的麻絮袍子和衣裳生活在他们中间，毫无羡慕的心思，因为内心有足以快乐的事，就不觉得吃的穿的享受不如别人了。大致我求学的勤奋和艰苦就是这样。",
+          "tts_text": "当余之从师也，负箧曳屣行深山巨谷中。穷冬烈风，大雪深数尺，足肤皲裂而不知。至舍，四支僵劲不能动，媵人持汤沃灌，以衾拥覆，久而乃和。寓逆旅，主人日再食，无鲜肥滋味之享。同舍生皆披绮绣，戴朱缨宝饰之帽，腰白玉之环，左佩刀，右备容嗅，烨然若神人；余则缊袍敝衣处其间，略无慕艳意，以中有足乐者，不知口体之奉不若人也。盖余之勤且艰若此。",
+          "audio_key": "p_g9b_song_dongyang_masheng_p01",
+          "annotations": [
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "箧",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "书箱",
+              "pinyin": "qiè",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                9,
+                11
+              ],
+              "surface": "曳屣",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "拖着鞋子",
+              "pinyin": "yè xǐ",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                41,
+                42
+              ],
+              "surface": "支",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“肢”，肢体",
+              "pinyin": "zhī",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                51,
+                52
+              ],
+              "surface": "汤",
+              "sense_id": null,
+              "entry_id": "e_tang_6c64",
+              "gloss": "热水",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                66,
+                68
+              ],
+              "surface": "逆旅",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "旅店",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                72,
+                73
+              ],
+              "surface": "再",
+              "sense_id": null,
+              "entry_id": "e_zai_518d",
+              "gloss": "两次",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                87,
+                88
+              ],
+              "surface": "被",
+              "sense_id": null,
+              "entry_id": "e_bei_88ab",
+              "gloss": "同“披”，穿着",
+              "pinyin": "pī",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                99,
+                100
+              ],
+              "surface": "腰",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "在腰间佩戴",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                111,
+                113
+              ],
+              "surface": "容臭",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "香袋。“臭”，香气",
+              "pinyin": "róng xiù",
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                122,
+                126
+              ],
+              "surface": "缊袍敝衣",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "粗麻絮做的袍子和破旧的衣服",
+              "pinyin": "yùn páo bì yī",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "今虽耄老，未有所成，犹幸预君子之列，而承天子之宠光，缀公卿之后，日侍坐备顾问，四海亦谬称其氏名，况才之过于余者乎？今诸生学于太学，县官日有廪稍之供，父母岁有裘葛之遗，无冻馁之患矣；坐大厦之下而诵诗书，无奔走之劳矣；有司业、博士为之师，未有问而不告、求而不得者也；凡所宜有之书，皆集于此，不必若余之手录，假诸人而后见也。其业有不精、德有不成者，非天质之卑，则心不若余之专耳，岂他人之过哉？",
+          "translation": "现在我虽然年老，没有什么成就，但还侥幸能参与君子的行列，承受天子的恩宠光耀，跟随在公卿之后，每天侍奉在皇上身边以备咨询，天下人也错误地称道我的姓氏名字，更何况才能超过我的人呢？如今太学生们在太学里学习，朝廷每天供给粮食，父母每年送来冬夏的衣服，没有受冻挨饿的忧虑了；坐在高大的屋舍下面诵读诗书，没有四处奔走的辛劳了；有司业、博士做他们的老师，没有询问而不告诉、求教而得不到的情况了；凡是应该有的书，都聚集在这里，不必像我那样亲手抄录，向别人借来然后才能看到。他们学业如果有不精通的、品德如果有未修养成的，不是天资低下，就是用心不如我专一罢了，难道是别人的过错吗？",
+          "tts_text": "今虽耄老，未有所成，犹幸预君子之列，而承天子之宠光，缀公卿之后，日侍坐备顾问，四海亦谬称其氏名，况才之过于余者乎？今诸生学于太学，县官日有廪稍之供，父母岁有裘葛之卫，无冻馁之患矣；坐大厦之下而诵诗书，无奔走之劳矣；有司业、博士为之师，未有问而不告、求而不得者也；凡所宜有之书，皆集于此，不必若余之手录，假诸人而后见也。其业有不精、德有不成者，非天质之卑，则心不若余之专耳，岂他人之过哉？",
+          "audio_key": "p_g9b_song_dongyang_masheng_p02",
+          "annotations": [
+            {
+              "span": [
+                2,
+                4
+              ],
+              "surface": "耄老",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "年老",
+              "pinyin": "mào lǎo",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                12,
+                13
+              ],
+              "surface": "预",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "参与",
+              "pinyin": "yù",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                32,
+                33
+              ],
+              "surface": "日",
+              "sense_id": null,
+              "entry_id": "e_ri_65e5",
+              "gloss": "每天",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_zhuang"
+              ]
+            },
+            {
+              "span": [
+                51,
+                52
+              ],
+              "surface": "过",
+              "sense_id": null,
+              "entry_id": "e_guo_8fc7",
+              "gloss": "过错",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                58,
+                59
+              ],
+              "surface": "诸",
+              "sense_id": null,
+              "entry_id": "e_zhu_8bf8",
+              "gloss": "兼词，相当于“之于”",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                65,
+                67
+              ],
+              "surface": "县官",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "朝廷、官府",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                69,
+                71
+              ],
+              "surface": "廪稍",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "官府发给的粮食",
+              "pinyin": "lǐn shāo",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                81,
+                82
+              ],
+              "surface": "遗",
+              "sense_id": null,
+              "entry_id": "e_yi_9057",
+              "gloss": "给予、赠送",
+              "pinyin": "wèi",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                84,
+                86
+              ],
+              "surface": "冻馁",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "受冻挨饿",
+              "pinyin": "dòng něi",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                151,
+                152
+              ],
+              "surface": "假",
+              "sense_id": null,
+              "entry_id": "e_jia_5047",
+              "gloss": "借",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "东阳马生君则，在太学已二年，流辈甚称其贤。余朝京师，生以乡人子谒余，撰长书以为贽，辞甚畅达，与之论辨，言和而色夷。自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。谓余勉乡人以学者，余之志也；诋我夸际遇之盛而骄乡人者，岂知余者哉！",
+          "translation": "东阳的太学生马君则，在太学已经两年了，同辈人很称赞他贤能。我回京师朝见皇上，马生以同乡晚辈的身份来拜见我，写了一封长信作为见面的礼物，文辞很流畅通达，同他辩论，言语温和而态度谦恭。他自己说年轻时在学习上非常用心劳苦，这可以称得上是善于学习的人了。在他将要回家探望父母的时候，我特意把求学的艰难讲出来告诉他。说我勉励同乡努力学习，是我的本意；诋毁我夸耀自己际遇的显赫而向同乡炫耀的人，难道是了解我的人吗！",
+          "tts_text": "东阳马生君则，在太学已二年，流辈甚称其贤。余潮京师，生以乡人子谒余，撰长书以为贽，辞甚畅达，与之论辨，言和而色夷。自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。谓余勉乡人以学者，余之志也；诋我夸际遇之盛而骄乡人者，岂知余者哉！",
+          "audio_key": "p_g9b_song_dongyang_masheng_p03",
+          "annotations": [
+            {
+              "span": [
+                14,
+                16
+              ],
+              "surface": "流辈",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同辈",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                22,
+                23
+              ],
+              "surface": "朝",
+              "sense_id": null,
+              "entry_id": "e_chao_671d",
+              "gloss": "朝见",
+              "pinyin": "cháo",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                31,
+                32
+              ],
+              "surface": "谒",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "拜见",
+              "pinyin": "yè",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                39,
+                40
+              ],
+              "surface": "贽",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "初次进见尊长时所送的礼物",
+              "pinyin": "zhì",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                49,
+                50
+              ],
+              "surface": "辨",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“辩”，辩论",
+              "pinyin": "biàn",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                55,
+                56
+              ],
+              "surface": "夷",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "平和",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                66,
+                67
+              ],
+              "surface": "劳",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "辛劳、勤苦",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                117,
+                118
+              ],
+              "surface": "骄",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "轻视、看不起",
+              "pinyin": null,
+              "grammar_tags": [
+                "xing_zuo_dong"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g9b_caogui_lunzhan",
+      "textbook_volume": "g9b",
+      "stage": "junior",
+      "title": "曹刿论战",
+      "author": "左丘明",
+      "dynasty": "春秋",
+      "unit_title": "第六单元",
+      "background_note": "选自《左传·庄公十年》，记述鲁庄公十年齐鲁长勺之战中曹刿的政治远见与军事才能。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "十年春，齐师伐我。公将战，曹刿请见。其乡人曰：“肉食者谋之，又何间焉？”刿曰：“肉食者鄙，未能远谋。”乃入见。问：“何以战？”公曰：“衣食所安，弗敢专也，必以分人。”对曰：“小惠未遍，民弗从也。”公曰：“牺牲玉帛，弗敢加也，必以信。”对曰：“小信未孚，神弗福也。”公曰：“小大之狱，虽不能察，必以情。”对曰：“忠之属也。可以一战。战则请从。”",
+          "translation": "鲁庄公十年春天，齐国军队攻打我们鲁国。鲁庄公将要迎战，曹刿请求拜见。他的同乡说：“当权的人会谋划这件事，你又何必参与呢？”曹刿说：“当权的人目光短浅，不能深谋远虑。”于是进宫拜见。曹刿问：“您凭什么作战？”鲁庄公说：“衣食这类用来养生的东西，我不敢独自专有，一定拿来分给别人。”曹刿回答说：“这种小恩小惠不能遍及百姓，老百姓是不会听从您的。”鲁庄公说：“祭祀用的牛羊玉帛，我不敢虚报夸大，一定用诚信对待神灵。”曹刿回答说：“这点小信用还不能使神灵信服，神灵是不会保佑您的。”鲁庄公说：“大大小小的诉讼案件，即使不能件件明察，也一定凭实情处理。”曹刿回答说：“这是尽职分之类的事情。可以凭这个条件打一仗。作战时请允许我跟从您去。”",
+          "tts_text": "十年春，齐师伐我。公将战，曹刿请见。其乡人曰：“肉食者谋之，又何见焉？”刿曰：“肉食者鄙，未能远谋。”乃入见。问：“何以战？”公曰：“衣食所安，弗敢专也，必以分人。”对曰：“小惠未遍，民弗从也。”公曰：“牺牲玉帛，弗敢加也，必以信。”对曰：“小信未孚，神弗福也。”公曰：“小大之狱，虽不能察，必以情。”对曰：“忠之属也。可以一战。战则请从。”",
+          "audio_key": "p_g9b_caogui_lunzhan_p00",
+          "annotations": [
+            {
+              "span": [
+                6,
+                7
+              ],
+              "surface": "伐",
+              "sense_id": null,
+              "entry_id": "e_fa_4f10",
+              "gloss": "攻打",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                24,
+                27
+              ],
+              "surface": "肉食者",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "吃肉的人，这里指居高位、享厚禄的人",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                32,
+                33
+              ],
+              "surface": "间",
+              "sense_id": null,
+              "entry_id": "e_jian_95f4",
+              "gloss": "参与",
+              "pinyin": "jiàn",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                43,
+                44
+              ],
+              "surface": "鄙",
+              "sense_id": null,
+              "entry_id": "e_bi_9119",
+              "gloss": "浅陋，这里指目光短浅",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                70,
+                71
+              ],
+              "surface": "安",
+              "sense_id": null,
+              "entry_id": "e_an_5b89",
+              "gloss": "养",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                102,
+                104
+              ],
+              "surface": "牺牲",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "指祭祀用的纯色全体牲畜",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                109,
+                110
+              ],
+              "surface": "加",
+              "sense_id": null,
+              "entry_id": "e_jia_52a0",
+              "gloss": "虚夸，夸大",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                124,
+                125
+              ],
+              "surface": "孚",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "使人信服",
+              "pinyin": "fú",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                128,
+                129
+              ],
+              "surface": "福",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "赐福、保佑",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                139,
+                140
+              ],
+              "surface": "狱",
+              "sense_id": null,
+              "entry_id": "e_yu_72f1",
+              "gloss": "诉讼事件",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                155,
+                159
+              ],
+              "surface": "忠之属也",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "尽力做好分内的事，判断句",
+              "pinyin": null,
+              "grammar_tags": [
+                "panduanju"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "公与之乘，战于长勺。公将鼓之。刿曰：“未可。”齐人三鼓。刿曰：“可矣。”齐师败绩。公将驰之。刿曰：“未可。”下视其辙，登轼而望之，曰：“可矣。”遂逐齐师。",
+          "translation": "鲁庄公和曹刿同乘一辆战车，在长勺和齐军作战。鲁庄公将要击鼓进军。曹刿说：“还不行。”齐国军队击了三次鼓。曹刿说：“可以了。”齐军大败。鲁庄公将要驱车追赶。曹刿说：“还不行。”他下车察看齐军战车的车辙，又登上车前的横木望向齐军，说：“可以了。”于是追击齐军。",
+          "tts_text": "公与之乘，战于长勺。公将鼓之。刿曰：“未可。”齐人三鼓。刿曰：“可矣。”齐师败绩。公将驰之。刿曰：“未可。”下视其辙，登轼而望之，曰：“可矣。”遂逐齐师。",
+          "audio_key": "p_g9b_caogui_lunzhan_p01",
+          "annotations": [
+            {
+              "span": [
+                3,
+                4
+              ],
+              "surface": "乘",
+              "sense_id": null,
+              "entry_id": "e_cheng_4e58",
+              "gloss": "共同乘坐一辆战车",
+              "pinyin": "chéng",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                12,
+                13
+              ],
+              "surface": "鼓",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "击鼓进军",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                38,
+                40
+              ],
+              "surface": "败绩",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "大败",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                43,
+                44
+              ],
+              "surface": "驰",
+              "sense_id": null,
+              "entry_id": "e_chi_9a70",
+              "gloss": "驱车追赶",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                60,
+                61
+              ],
+              "surface": "轼",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "车厢前面供人扶手的横木",
+              "pinyin": "shì",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                72,
+                73
+              ],
+              "surface": "遂",
+              "sense_id": null,
+              "entry_id": "e_sui_9042",
+              "gloss": "于是、就",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "既克，公问其故。对曰：“夫战，勇气也。一鼓作气，再而衰，三而竭。彼竭我盈，故克之。夫大国，难测也，惧有伏焉。吾视其辙乱，望其旗靡，故逐之。”",
+          "translation": "战胜之后，鲁庄公询问取胜的原因。曹刿回答说：“作战，靠的是士气。第一次击鼓能够振作士气，第二次击鼓士气就衰减了，第三次击鼓士气就耗尽了。敌方的士气已经耗尽而我方的士气正旺盛，所以打败了他们。齐国是大国，难以摸清底细，我担心那里设有埋伏。我看到他们的车辙混乱，望见他们的军旗倒下，所以下令追击他们。”",
+          "tts_text": "既克，公问其故。对曰：“夫战，勇气也。一鼓作气，再而衰，三而竭。彼竭我盈，故克之。夫大国，难测也，惧有伏焉。吾视其辙乱，望其旗靡，故逐之。”",
+          "audio_key": "p_g9b_caogui_lunzhan_p02",
+          "annotations": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "surface": "既克",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "已经战胜",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                12,
+                13
+              ],
+              "surface": "夫",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "句首发语词，无实义",
+              "pinyin": "fú",
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                24,
+                25
+              ],
+              "surface": "再",
+              "sense_id": null,
+              "entry_id": "e_zai_518d",
+              "gloss": "第二次",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                35,
+                36
+              ],
+              "surface": "盈",
+              "sense_id": null,
+              "entry_id": "e_ying_76c8",
+              "gloss": "充满，这里指士气正旺盛",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                46,
+                47
+              ],
+              "surface": "测",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "推测、估计",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                63,
+                64
+              ],
+              "surface": "靡",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "倒下",
+              "pinyin": "mǐ",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g9b_zouji_feng_qiwang",
+      "textbook_volume": "g9b",
+      "stage": "junior",
+      "title": "邹忌讽齐王纳谏",
+      "author": "刘向编",
+      "dynasty": "西汉",
+      "unit_title": "第六单元",
+      "background_note": "选自《战国策·齐策一》，记述邹忌以自身与徐公比美的生活小事类比进谏齐威王纳谏除蔽的故事。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "邹忌修八尺有余，而形貌昳丽。朝服衣冠，窥镜，谓其妻曰：“我孰与城北徐公美？”其妻曰：“君美甚，徐公何能及君也？”城北徐公，齐国之美丽者也。忌不自信，而复问其妾曰：“吾孰与徐公美？”妾曰：“徐公何能及君也？”旦日，客从外来，与坐谈，问之客曰：“吾与徐公孰美？”客曰：“徐公不若君之美也。”明日徐公来，孰视之，自以为不如；窥镜而自视，又弗如远甚。暮寝而思之，曰：“吾妻之美我者，私我也；妾之美我者，畏我也；客之美我者，欲有求于我也。”",
+          "translation": "邹忌身高八尺多，而且容貌光艳美丽。一天早晨他穿戴好衣帽，照着镜子，对他的妻子说：“我与城北的徐公相比，哪一个更美？”他的妻子说：“您美极了，徐公怎么能比得上您呢？”城北的徐公，是齐国的美男子。邹忌不相信自己会比徐公美，就又问他的妾说：“我与徐公相比，哪一个更美？”妾说：“徐公怎么能比得上您呢？”第二天，有客人从外面来，邹忌同他坐着交谈，又问客人说：“我和徐公哪一个更美？”客人说：“徐公不如您美。”又过了一天，徐公来了，邹忌仔细地端详他，自己觉得不如徐公美；再照镜子看看自己，更觉得远远比不上。晚上躺着思考这件事，说：“我的妻子认为我美，是偏爱我；我的妾认为我美，是害怕我；我的客人认为我美，是想有求于我。”",
+          "tts_text": "邹忌修八尺有余，而形貌昳丽。招服衣冠，窥镜，谓其妻曰：“我孰与城北徐公美？”其妻曰：“君美甚，徐公何能及君也？”城北徐公，齐国之美丽者也。忌不自信，而复问其妾曰：“吾孰与徐公美？”妾曰：“徐公何能及君也？”旦日，客从外来，与坐谈，问之客曰：“吾与徐公孰美？”客曰：“徐公不若君之美也。”明日徐公来，孰视之，自以为不如；窥镜而自视，又弗如远甚。暮寝而思之，曰：“吾妻之美我者，私我也；妾之美我者，畏我也；客之美我者，欲有求于我也。”",
+          "audio_key": "p_g9b_zouji_feng_qiwang_p00",
+          "annotations": [
+            {
+              "span": [
+                2,
+                3
+              ],
+              "surface": "修",
+              "sense_id": null,
+              "entry_id": "e_xiu_4fee",
+              "gloss": "长，这里指身高",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                11,
+                13
+              ],
+              "surface": "昳丽",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "光艳美丽",
+              "pinyin": "yì lì",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                14,
+                15
+              ],
+              "surface": "朝",
+              "sense_id": null,
+              "entry_id": "e_chao_671d",
+              "gloss": "早晨",
+              "pinyin": "zhāo",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                15,
+                16
+              ],
+              "surface": "服",
+              "sense_id": null,
+              "entry_id": "e_fu_670d",
+              "gloss": "穿戴",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                29,
+                31
+              ],
+              "surface": "孰与",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "与……相比，哪一个更……",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                103,
+                105
+              ],
+              "surface": "旦日",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "第二天",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                139,
+                140
+              ],
+              "surface": "美",
+              "sense_id": null,
+              "entry_id": "e_mei_7f8e",
+              "gloss": "认为……美",
+              "pinyin": null,
+              "grammar_tags": [
+                "yidong"
+              ]
+            },
+            {
+              "span": [
+                149,
+                150
+              ],
+              "surface": "孰",
+              "sense_id": null,
+              "entry_id": "e_shu_5b70",
+              "gloss": "同“熟”，仔细",
+              "pinyin": "shú",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                187,
+                188
+              ],
+              "surface": "私",
+              "sense_id": null,
+              "entry_id": "e_si_79c1",
+              "gloss": "偏爱",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "于是入朝见威王，曰：“臣诚知不如徐公美。臣之妻私臣，臣之妾畏臣，臣之客欲有求于臣，皆以美于徐公。今齐地方千里，百二十城，宫妇左右莫不私王，朝廷之臣莫不畏王，四境之内莫不有求于王：由此观之，王之蔽甚矣。”",
+          "translation": "于是邹忌上朝拜见齐威王，说：“我确实知道自己不如徐公美。我的妻子偏爱我，我的妾害怕我，我的客人有求于我，他们都认为我比徐公美。如今齐国土地方圆千里，有一百二十座城池，宫里的妃子和左右的侍从没有不偏爱大王的，朝廷上的大臣没有不害怕大王的，全国境内的人没有不想有求于大王的：由此看来，大王您受到的蒙蔽太严重了。”",
+          "tts_text": "于是入潮见威王，曰：“臣诚知不如徐公美。臣之妻私臣，臣之妾畏臣，臣之客欲有求于臣，皆以美于徐公。今齐地方千里，百二十城，宫妇左右莫不私王，朝廷之臣莫不畏王，四境之内莫不有求于王：由此观之，王之蔽甚矣。”",
+          "audio_key": "p_g9b_zouji_feng_qiwang_p01",
+          "annotations": [
+            {
+              "span": [
+                3,
+                4
+              ],
+              "surface": "朝",
+              "sense_id": null,
+              "entry_id": "e_chao_671d",
+              "gloss": "朝廷",
+              "pinyin": "cháo",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                12,
+                13
+              ],
+              "surface": "诚",
+              "sense_id": null,
+              "entry_id": "e_cheng_8bda",
+              "gloss": "确实、实在",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                42,
+                43
+              ],
+              "surface": "以",
+              "sense_id": null,
+              "entry_id": "e_yi_4ee5",
+              "gloss": "认为",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                50,
+                52
+              ],
+              "surface": "地方",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "土地方圆",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                62,
+                64
+              ],
+              "surface": "左右",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "君王左右的近侍",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                96,
+                97
+              ],
+              "surface": "蔽",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "受蒙蔽",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "王曰：“善。”乃下令：“群臣吏民能面刺寡人之过者，受上赏；上书谏寡人者，受中赏；能谤讥于市朝，闻寡人之耳者，受下赏。”",
+          "translation": "齐威王说：“好！”于是下达命令：“大小官吏和百姓能够当面指责我过失的，受上等奖赏；上书劝谏我的，受中等奖赏；能够在公共场合议论批评我，使我耳朵听到的，受下等奖赏。”",
+          "tts_text": "王曰：“善。”乃下令：“群臣吏民能面刺寡人之过者，受上赏；上书谏寡人者，受中赏；能谤讥于市朝，闻寡人之耳者，受下赏。”",
+          "audio_key": "p_g9b_zouji_feng_qiwang_p02",
+          "annotations": [
+            {
+              "span": [
+                4,
+                5
+              ],
+              "surface": "善",
+              "sense_id": null,
+              "entry_id": "e_shan_5584",
+              "gloss": "好",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                17,
+                19
+              ],
+              "surface": "面刺",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "当面指责",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_zhuang"
+              ]
+            },
+            {
+              "span": [
+                41,
+                43
+              ],
+              "surface": "谤讥",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "指责议论",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                44,
+                46
+              ],
+              "surface": "市朝",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "集市和朝廷，指公共场合",
+              "pinyin": "shì cháo",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                47,
+                48
+              ],
+              "surface": "闻",
+              "sense_id": null,
+              "entry_id": "e_wen_95fb",
+              "gloss": "使……听到",
+              "pinyin": null,
+              "grammar_tags": [
+                "shidong"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "令初下，群臣进谏，门庭若市；数月之后，时时而间进；期年之后，虽欲言，无可进者。燕、赵、韩、魏闻之，皆朝于齐。此所谓战胜于朝廷。",
+          "translation": "命令刚下达时，群臣纷纷进谏，门前院内像集市一样热闹；几个月以后，还时常有人偶尔进谏；满一年以后，即使想说，也没有什么可以进谏的了。燕、赵、韩、魏四国听说这件事，都到齐国来朝见。这就是人们所说的在朝廷上就战胜了别国。",
+          "tts_text": "令初下，群臣进谏，门庭若市；数月之后，时时而见进；基年之后，虽欲言，无可进者。燕、赵、韩、魏闻之，皆潮于齐。此所谓战胜于朝廷。",
+          "audio_key": "p_g9b_zouji_feng_qiwang_p03",
+          "annotations": [
+            {
+              "span": [
+                9,
+                13
+              ],
+              "surface": "门庭若市",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "门前和院子里像集市一样热闹，形容进谏的人很多",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                22,
+                23
+              ],
+              "surface": "间",
+              "sense_id": null,
+              "entry_id": "e_jian_95f4",
+              "gloss": "间或、偶然",
+              "pinyin": "jiàn",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                25,
+                27
+              ],
+              "surface": "期年",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "满一年",
+              "pinyin": "jī nián",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                50,
+                51
+              ],
+              "surface": "朝",
+              "sense_id": null,
+              "entry_id": "e_chao_671d",
+              "gloss": "朝拜、朝见",
+              "pinyin": "cháo",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                57,
+                62
+              ],
+              "surface": "战胜于朝廷",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "在朝廷上就战胜了别国，状语后置",
+              "pinyin": null,
+              "grammar_tags": [
+                "daozhuangju"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g9b_chushibiao",
+      "textbook_volume": "g9b",
+      "stage": "junior",
+      "title": "出师表",
+      "author": "诸葛亮",
+      "dynasty": "三国蜀汉",
+      "unit_title": "第六单元",
+      "background_note": "选自《诸葛亮集》，是诸葛亮出师北伐前写给后主刘禅的奏表，表达了“北定中原、兴复汉室”的决心与忠贞。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。",
+          "translation": "先帝开创大业还没有完成一半就中途去世了，如今天下分为三国，益州地区人力物力疲惫困乏，这实在是国家危急存亡的时刻。然而侍卫朝廷的臣子在宫内毫不懈怠，忠贞有志的将士在疆场奋不顾身，都是因为追念先帝给予的优厚待遇，想要报答在陛下身上。陛下实在应该广泛听取群臣的意见，来发扬光大先帝遗留下来的美德，振奋有志之士的勇气，不应该随便看轻自己，说话不恰当，以致堵塞了忠臣劝谏的道路。",
+          "tts_text": "先帝创业未半而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。诚宜开张圣听，以光先帝遗德，恢弘志士之气，不宜妄自菲薄，引喻失义，以塞忠谏之路也。",
+          "audio_key": "p_g9b_chushibiao_p00",
+          "annotations": [
+            {
+              "span": [
+                9,
+                11
+              ],
+              "surface": "崩殂",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "古代指帝王死",
+              "pinyin": "bēng cú",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                30,
+                31
+              ],
+              "surface": "秋",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "时期、时候",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                58,
+                60
+              ],
+              "surface": "殊遇",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "优厚的待遇",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                71,
+                75
+              ],
+              "surface": "开张圣听",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "扩大圣明的听闻，意思是广泛听取意见",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                77,
+                78
+              ],
+              "surface": "光",
+              "sense_id": null,
+              "entry_id": "e_guang_5149",
+              "gloss": "发扬光大",
+              "pinyin": null,
+              "grammar_tags": [
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                83,
+                85
+              ],
+              "surface": "恢弘",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "发扬、扩大",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                92,
+                96
+              ],
+              "surface": "妄自菲薄",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "过分看轻自己",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                97,
+                101
+              ],
+              "surface": "引喻失义",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "说话不恰当，不合道理",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                103,
+                104
+              ],
+              "surface": "塞",
+              "sense_id": null,
+              "entry_id": "e_sai_585e",
+              "gloss": "堵塞",
+              "pinyin": "sè",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "宫中府中，俱为一体，陟罚臧否，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下平明之理，不宜偏私，使内外异法也。",
+          "translation": "皇宫中和丞相府中的官员，都是一个整体，奖惩功过、评判好坏，不应该有不同的标准。如果有做坏事、触犯法纪的人以及尽忠行善的人，应该交给主管的官吏评定对他们的惩罚或奖赏，来显示陛下公正严明的治理，不应该偏袒徇私，使宫内和朝廷的法度不同。",
+          "tts_text": "宫中府中，俱为一体，陟罚臧否，不宜异同。若有作奸犯科及为忠善者，宜付有司论其刑赏，以昭陛下平明之理，不宜偏私，使内外异法也。",
+          "audio_key": "p_g9b_chushibiao_p01",
+          "annotations": [
+            {
+              "span": [
+                5,
+                6
+              ],
+              "surface": "俱",
+              "sense_id": null,
+              "entry_id": "e_ju_4ff1",
+              "gloss": "都",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                10,
+                14
+              ],
+              "surface": "陟罚臧否",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "奖惩功过，评判人物好坏",
+              "pinyin": "zhì fá zāng pǐ",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                17,
+                19
+              ],
+              "surface": "异同",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "偏心，这里指不同",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                22,
+                26
+              ],
+              "surface": "作奸犯科",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "做坏事，触犯科条法令",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                34,
+                36
+              ],
+              "surface": "有司",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "掌管某项事务的官吏",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                42,
+                43
+              ],
+              "surface": "昭",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "显示、表明",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                48,
+                49
+              ],
+              "surface": "理",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "治理",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "侍中、侍郎郭攸之、费祎、董允等，此皆良实，志虑忠纯，是以先帝简拔以遗陛下。愚以为宫中之事，事无大小，悉以咨之，然后施行，必能裨补阙漏，有所广益。",
+          "translation": "侍中郭攸之、费祎，侍郎董允等人，他们都是忠良诚实的人，志向和心思忠诚纯正，因此先帝选拔他们来留给陛下。我认为宫中的事情，无论大小，都拿去征询他们的意见，然后再去实施，一定能够弥补缺点和疏漏之处，获得更多的成效。",
+          "tts_text": "侍中、侍郎郭攸之、费祎、董允等，此皆良实，志虑忠纯，是以先帝简拔以卫陛下。愚以为宫中之事，事无大小，悉以咨之，然后施行，必能裨补阙漏，有所广益。",
+          "audio_key": "p_g9b_chushibiao_p02",
+          "annotations": [
+            {
+              "span": [
+                18,
+                20
+              ],
+              "surface": "良实",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "忠良诚实的人",
+              "pinyin": null,
+              "grammar_tags": [
+                "xing_zuo_ming"
+              ]
+            },
+            {
+              "span": [
+                26,
+                28
+              ],
+              "surface": "是以",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "因此",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                30,
+                32
+              ],
+              "surface": "简拔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "选拔",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                33,
+                34
+              ],
+              "surface": "遗",
+              "sense_id": null,
+              "entry_id": "e_yi_9057",
+              "gloss": "给予",
+              "pinyin": "wèi",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                50,
+                51
+              ],
+              "surface": "悉",
+              "sense_id": null,
+              "entry_id": "e_xi_6089",
+              "gloss": "全、都",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                52,
+                53
+              ],
+              "surface": "咨",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "询问",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                62,
+                66
+              ],
+              "surface": "裨补阙漏",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "弥补缺点和疏漏之处。“阙”同“缺”",
+              "pinyin": "bì bǔ quē lòu",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰能，是以众议举宠为督。愚以为营中之事，悉以咨之，必能使行阵和睦，优劣得所。",
+          "translation": "将军向宠，性格品行善良公正，精通军事，过去曾经被试用过，先帝称赞他有才能，因此大家商议推举他做中部督。我认为军营中的事情，都拿去征询他的意见，一定能够使军队团结和睦，才能高和才能低的人都能得到恰当的安排。",
+          "tts_text": "将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰能，是以众议举宠为督。愚以为营中之事，悉以咨之，必能使行阵和睦，优劣得所。",
+          "audio_key": "p_g9b_chushibiao_p03",
+          "annotations": [
+            {
+              "span": [
+                5,
+                7
+              ],
+              "surface": "性行",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "性格品行",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                7,
+                9
+              ],
+              "surface": "淑均",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "善良公正",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                10,
+                12
+              ],
+              "surface": "晓畅",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "通晓、熟练",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                32,
+                33
+              ],
+              "surface": "举",
+              "sense_id": null,
+              "entry_id": "e_ju_4e3e",
+              "gloss": "推举",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                53,
+                55
+              ],
+              "surface": "行阵",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "部队行列",
+              "pinyin": "háng zhèn",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                58,
+                62
+              ],
+              "surface": "优劣得所",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "才能高的和才能低的都得到恰当的安排",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 4,
+          "text": "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。先帝在时，每与臣论此事，未尝不叹息痛恨于桓、灵也。侍中、尚书、长史、参军，此悉贞良死节之臣，愿陛下亲之信之，则汉室之隆，可计日而待也。",
+          "translation": "亲近贤臣，疏远小人，这是西汉之所以兴盛的原因；亲近小人，疏远贤臣，这是东汉之所以衰败的原因。先帝在世的时候，每次同我谈论这件事，没有不对桓帝、灵帝的做法感到痛心和遗憾的。侍中、尚书、长史、参军，这些人都是坚贞可靠、能够以死报国的忠臣，希望陛下亲近他们、信任他们，那么汉朝的兴盛，就指日可待了。",
+          "tts_text": "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。先帝在时，每与臣论此事，未尝不叹息痛恨于桓、灵也。侍中、尚书、长史、参军，此悉贞良死节之臣，愿陛下亲之信之，则汉室之隆，可计日而待也。",
+          "audio_key": "p_g9b_chushibiao_p04",
+          "annotations": [
+            {
+              "span": [
+                0,
+                1
+              ],
+              "surface": "亲",
+              "sense_id": null,
+              "entry_id": "e_qin_4eb2",
+              "gloss": "亲近",
+              "pinyin": null,
+              "grammar_tags": [
+                "xing_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                4,
+                5
+              ],
+              "surface": "远",
+              "sense_id": null,
+              "entry_id": "e_yuan_8fdc",
+              "gloss": "疏远",
+              "pinyin": null,
+              "grammar_tags": [
+                "xing_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                11,
+                13
+              ],
+              "surface": "所以",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "……的原因",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                51,
+                53
+              ],
+              "surface": "痛恨",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "痛心、遗憾",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                73,
+                77
+              ],
+              "surface": "贞良死节",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "坚贞可靠、能够以死报国",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                95,
+                99
+              ],
+              "surface": "计日而待",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "计算着日子就可以等待（实现），指为期不远",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 5,
+          "text": "臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中，咨臣以当世之事，由是感激，遂许先帝以驱驰。后值倾覆，受任于败军之际，奉命于危难之间，尔来二十有一年矣。先帝知臣谨慎，故临崩寄臣以大事也。",
+          "translation": "我本来是个平民，在南阳亲自耕田，只想在乱世中保全性命，不奢求在诸侯中显达闻名。先帝不因为我身份低微、见识短浅，委屈自己，三次到草庐中来拜访我，询问我当代的大事，我因此感奋激发，就答应为先帝奔走效劳。后来遇到兵败，我在战败的时候接受重任，在危难的关头奉命出使，从那时以来已有二十一年了。先帝知道我做事谨慎，所以在临终时把国家大事托付给我。",
+          "tts_text": "臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中，咨臣以当世之事，由是感激，遂许先帝以驱驰。后值倾覆，受任于败军之际，奉命于危难之间，尔来二十有一年矣。先帝知臣谨慎，故临崩寄臣以大事也。",
+          "audio_key": "p_g9b_chushibiao_p05",
+          "annotations": [
+            {
+              "span": [
+                5,
+                7
+              ],
+              "surface": "躬耕",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "亲自耕种",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                21,
+                23
+              ],
+              "surface": "闻达",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "有名望，显达",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                32,
+                34
+              ],
+              "surface": "卑鄙",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "社会地位低微，见识短浅",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                35,
+                39
+              ],
+              "surface": "猥自枉屈",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "委屈自己，降低身份",
+              "pinyin": "wěi zì wǎng qū",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                41,
+                42
+              ],
+              "surface": "顾",
+              "sense_id": null,
+              "entry_id": "e_gu_987e",
+              "gloss": "拜访",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                59,
+                61
+              ],
+              "surface": "感激",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "感奋激发",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                67,
+                69
+              ],
+              "surface": "驱驰",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "奔走效劳",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                91,
+                93
+              ],
+              "surface": "尔来",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "从那时以来",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 6,
+          "text": "受命以来，夙夜忧叹，恐托付不效，以伤先帝之明，故五月渡泸，深入不毛。今南方已定，兵甲已足，当奖率三军，北定中原，庶竭驽钝，攘除奸凶，兴复汉室，还于旧都。此臣所以报先帝而忠陛下之职分也。",
+          "translation": "接受遗命以来，我早晚忧虑叹息，惟恐先帝托付的大事不能实现，而损害了先帝的英明，所以五月渡过泸水，深入荒凉的不毛之地。现在南方已经平定，武器装备已经充足，应当勉励并率领全军，向北平定中原，希望能竭尽自己平庸的才能，铲除奸邪凶恶的敌人，复兴汉朝，迁回原来的都城洛阳。这就是我用来报答先帝、尽忠陛下的职责本分。",
+          "tts_text": "受命以来，夙夜忧叹，恐托付不效，以伤先帝之明，故五月渡泸，深入不毛。今南方已定，兵甲已足，当奖率三军，北定中原，庶竭驽钝，攘除奸凶，兴复汉室，还于旧都。此臣所以报先帝而忠陛下之职分也。",
+          "audio_key": "p_g9b_chushibiao_p06",
+          "annotations": [
+            {
+              "span": [
+                5,
+                7
+              ],
+              "surface": "夙夜",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "早晚",
+              "pinyin": "sù yè",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                31,
+                33
+              ],
+              "surface": "不毛",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "不长庄稼的地方，指荒凉之地",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                46,
+                48
+              ],
+              "surface": "奖率",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "勉励率领",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                51,
+                52
+              ],
+              "surface": "北",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "向北",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_zhuang"
+              ]
+            },
+            {
+              "span": [
+                56,
+                57
+              ],
+              "surface": "庶",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "表示希望，相当于“希望能够”",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                58,
+                60
+              ],
+              "surface": "驽钝",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "比喻才能平庸",
+              "pinyin": "nú dùn",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                61,
+                63
+              ],
+              "surface": "攘除",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "排除、铲除",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                88,
+                90
+              ],
+              "surface": "职分",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "职责本分",
+              "pinyin": "zhí fèn",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 7,
+          "text": "至于斟酌损益，进尽忠言，则攸之、祎、允之任也。愿陛下托臣以讨贼兴复之效，不效，则治臣之罪，以告先帝之灵。若无兴德之言，则责攸之、祎、允等之慢，以彰其咎；陛下亦宜自谋，以咨诹善道，察纳雅言，深追先帝遗诏。臣不胜受恩感激。今当远离，临表涕零，不知所言。",
+          "translation": "至于斟酌兴利除弊，毫无保留地进献忠言，那是郭攸之、费祎、董允的责任。希望陛下把讨伐奸贼、复兴汉室的任务交给我，如果没有成效，就治我的罪，来告慰先帝在天之灵。如果没有发扬圣德的忠言，就责罚郭攸之、费祎、董允等人的怠慢，来揭示他们的过失；陛下也应该自己多加谋划，询问治国的好方法，明察并采纳正确的言论，深切追念先帝的遗诏。我承受恩德感激不尽。现在我将要远离陛下，面对奏表热泪直流，不知说了些什么。",
+          "tts_text": "至于斟酌损益，进尽忠言，则攸之、祎、允之任也。愿陛下托臣以讨贼兴复之效，不效，则治臣之罪，以告先帝之灵。若无兴德之言，则责攸之、祎、允等之慢，以彰其咎；陛下亦宜自谋，以咨诹善道，察纳雅言，深追先帝遗诏。臣不生受恩感激。今当远离，临表涕零，不知所言。",
+          "audio_key": "p_g9b_chushibiao_p07",
+          "annotations": [
+            {
+              "span": [
+                4,
+                6
+              ],
+              "surface": "损益",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "兴利除弊，即减少（弊端）和增加（利益）",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                34,
+                35
+              ],
+              "surface": "效",
+              "sense_id": null,
+              "entry_id": "e_xiao_6548",
+              "gloss": "功效、成效",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                69,
+                70
+              ],
+              "surface": "慢",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "怠慢、疏忽",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                72,
+                73
+              ],
+              "surface": "彰",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "揭示、表明",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                74,
+                75
+              ],
+              "surface": "咎",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "过失",
+              "pinyin": "jiù",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                84,
+                86
+              ],
+              "surface": "咨诹",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "询问",
+              "pinyin": "zī zōu",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                91,
+                93
+              ],
+              "surface": "雅言",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "正言，指正确的言论",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                103,
+                104
+              ],
+              "surface": "胜",
+              "sense_id": null,
+              "entry_id": "e_sheng_80dc",
+              "gloss": "尽",
+              "pinyin": "shēng",
+              "grammar_tags": [
+                "shici_usage"
+              ]
+            },
+            {
+              "span": [
+                116,
+                118
+              ],
+              "surface": "涕零",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "流泪",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

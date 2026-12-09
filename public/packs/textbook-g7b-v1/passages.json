@@ -1,0 +1,2456 @@
+{
+  "schema_version": 1,
+  "passages": [
+    {
+      "passage_id": "p_g7b_sunquan_quanxue",
+      "textbook_volume": "g7b",
+      "stage": "junior",
+      "title": "孙权劝学",
+      "author": "司马光",
+      "dynasty": "北宋",
+      "unit_title": "第一单元",
+      "background_note": "节选自《资治通鉴》卷六十六，记述东吴孙权劝勉大将吕蒙读书向学、吕蒙学有所成而令鲁肃惊叹并与其结友的故事。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "初，权谓吕蒙曰：“卿今当涂掌事，不可不学！”蒙辞以军中多务。权曰：“孤岂欲卿治经为博士邪！但当涉猎，见往事耳。卿言多务，孰若孤？孤常读书，自以为大有所益。”蒙乃始就学。及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”蒙曰：“士别三日，即更刮目相待，大兄何见事之晚乎！”肃遂拜蒙母，结友而别。",
+          "translation": "当初，孙权对吕蒙说：“你现在当权掌管政事，不可以不学习！”吕蒙用军中事务繁多来推辞。孙权说：“我难道想要你研究儒家经典成为专掌经学传授的学官吗！只是应当粗略地阅读，了解历史罢了。你说军中事务繁多，谁比得上我呢？我经常读书，自己觉得大有收益。”吕蒙于是开始学习。等到鲁肃经过寻阳，和吕蒙谈论议事，非常吃惊地说：“你现在的才干和谋略，不再是过去那个吴县的阿蒙了！”吕蒙说：“有志之士分别几天，就应该重新用新的眼光来看待，长兄怎么认清事物这么晚呢！”鲁肃于是拜见吕蒙的母亲，与吕蒙结为朋友后告别。",
+          "tts_text": "初，权谓吕蒙曰：“卿今当涂掌事，不可不学！”蒙辞以军中多务。权曰：“孤岂欲卿治经为博士耶！但当涉猎，见往事耳。卿言多务，孰若孤？孤常读书，自以为大有所益。”蒙乃始就学。及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”蒙曰：“士别三日，即更刮目相待，大兄何见事之晚乎！”肃遂拜蒙母，结友而别。",
+          "audio_key": "p_g7b_sunquan_quanxue_p00",
+          "annotations": [
+            {
+              "span": [
+                11,
+                13
+              ],
+              "surface": "当涂",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "当道，当权",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                23,
+                24
+              ],
+              "surface": "辞",
+              "sense_id": null,
+              "entry_id": "e_ci_8f9e",
+              "gloss": "推托",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                38,
+                39
+              ],
+              "surface": "治",
+              "sense_id": null,
+              "entry_id": "e_zhi_6cbb",
+              "gloss": "研究",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                41,
+                43
+              ],
+              "surface": "博士",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "专掌经学传授的学官",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                43,
+                44
+              ],
+              "surface": "邪",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“耶”，语气词，表反问",
+              "pinyin": "yé",
+              "grammar_tags": [
+                "tongjia",
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                45,
+                46
+              ],
+              "surface": "但",
+              "sense_id": null,
+              "entry_id": "e_dan_4f46",
+              "gloss": "只，只是",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                47,
+                49
+              ],
+              "surface": "涉猎",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "粗略地阅读",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                50,
+                51
+              ],
+              "surface": "见",
+              "sense_id": null,
+              "entry_id": "e_jian_89c1",
+              "gloss": "了解",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                60,
+                62
+              ],
+              "surface": "孰若",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "谁比得上",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                79,
+                80
+              ],
+              "surface": "乃",
+              "sense_id": null,
+              "entry_id": "e_nai_4e43",
+              "gloss": "于是，就",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                84,
+                85
+              ],
+              "surface": "及",
+              "sense_id": null,
+              "entry_id": "e_ji_53ca",
+              "gloss": "到，等到",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                125,
+                126
+              ],
+              "surface": "更",
+              "sense_id": null,
+              "entry_id": "e_geng_66f4",
+              "gloss": "重新，另",
+              "pinyin": "gēng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g7b_mulanshi",
+      "textbook_volume": "g7b",
+      "stage": "junior",
+      "title": "木兰诗",
+      "author": "佚名",
+      "dynasty": "南北朝",
+      "unit_title": "第二单元",
+      "background_note": "选自宋代郭茂倩编《乐府诗集》，是北朝著名的叙事民歌，歌颂了花木兰代父从军、保家卫国、不慕荣利的英雄气概。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "唧唧复唧唧，木兰当户织。不闻机杼声，唯闻女叹息。",
+          "translation": "叹息声一声接着一声，木兰正对着门织布。听不见织布机发出的响声，只听见姑娘在叹息。",
+          "tts_text": "唧唧复唧唧，木兰当户织。不闻机杼声，唯闻女叹息。",
+          "audio_key": "p_g7b_mulanshi_p00",
+          "annotations": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "surface": "唧唧",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "叹息声",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                2,
+                3
+              ],
+              "surface": "复",
+              "sense_id": null,
+              "entry_id": "e_fu_590d",
+              "gloss": "又，再",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "当",
+              "sense_id": null,
+              "entry_id": "e_dang_5f53",
+              "gloss": "对着",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                9,
+                10
+              ],
+              "surface": "户",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "门",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                18,
+                19
+              ],
+              "surface": "唯",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "只",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "问女何所思，问女何所忆。女亦无所思，女亦无所忆。昨夜见军帖，可汗大点兵，军书十二卷，卷卷有爷名。阿爷无大儿，木兰无长兄，愿为市鞍马，从此替爷征。",
+          "translation": "问姑娘在想什么，问姑娘在思念什么。姑娘并没有想什么，也没有思念什么。昨天夜里看见征兵文书，可汗大规模征兵，征兵的名册有很多卷，每一卷上都有父亲的名字。父亲没有大儿子，木兰没有长兄，木兰愿意为此去买鞍子和马，从今以后替父亲去出征。",
+          "tts_text": "问女何所思，问女何所忆。女亦无所思，女亦无所忆。昨夜见军帖，克寒大点兵，军书十二卷，卷卷有爷名。阿爷无大儿，木兰无长兄，愿卫市鞍马，从此替爷征。",
+          "audio_key": "p_g7b_mulanshi_p01",
+          "annotations": [
+            {
+              "span": [
+                2,
+                5
+              ],
+              "surface": "何所思",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "想的是什么（宾语前置）",
+              "pinyin": null,
+              "grammar_tags": [
+                "daozhuangju"
+              ]
+            },
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "忆",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "思念",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                28,
+                29
+              ],
+              "surface": "帖",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "文书、告示",
+              "pinyin": "tiě",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                30,
+                32
+              ],
+              "surface": "可汗",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "古代西北民族对君主的称号",
+              "pinyin": "kè hán",
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                38,
+                40
+              ],
+              "surface": "十二",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "表示多数，并非实指",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                45,
+                46
+              ],
+              "surface": "爷",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "指父亲",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                61,
+                62
+              ],
+              "surface": "为",
+              "sense_id": null,
+              "entry_id": "e_wei_4e3a",
+              "gloss": "为此，替父亲",
+              "pinyin": "wèi",
+              "grammar_tags": [
+                "xuci_usage",
+                "shenglueju"
+              ]
+            },
+            {
+              "span": [
+                62,
+                63
+              ],
+              "surface": "市",
+              "sense_id": null,
+              "entry_id": "e_shi_5e02",
+              "gloss": "买（名词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "东市买骏马，西市买鞍鞯，南市买辔头，北市买长鞭。旦辞爷娘去，暮宿黄河边，不闻爷娘唤女声，但闻黄河流水鸣溅溅。旦辞黄河去，暮至黑山头，不闻爷娘唤女声，但闻燕山胡骑鸣啾啾。",
+          "translation": "到东市买了骏马，到西市买了马鞍和鞍下的垫子，到南市买了马嚼子和缰绳，到北市买了长鞭。早晨告别父母离开，傍晚宿营在黄河边，听不见父母呼唤女儿的声音，只听见黄河流水发出溅溅的声响。早晨离开黄河继续前行，傍晚到达黑山头，听不见父母呼唤女儿的声音，只听见燕山北兵战马啾啾的鸣叫声。",
+          "tts_text": "东市买骏马，西市买鞍鞯，南市买辔头，北市买长鞭。旦辞爷娘去，暮宿黄河边，不闻爷娘唤女声，但闻黄河流水鸣兼兼。旦辞黄河去，暮至黑山头，不闻爷娘唤女声，但闻烟山胡骑鸣啾啾。",
+          "audio_key": "p_g7b_mulanshi_p02",
+          "annotations": [
+            {
+              "span": [
+                1,
+                2
+              ],
+              "surface": "市",
+              "sense_id": null,
+              "entry_id": "e_shi_5e02",
+              "gloss": "集市",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                24,
+                25
+              ],
+              "surface": "旦",
+              "sense_id": null,
+              "entry_id": "e_dan_65e6",
+              "gloss": "早晨",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                28,
+                29
+              ],
+              "surface": "去",
+              "sense_id": null,
+              "entry_id": "e_qu_53bb",
+              "gloss": "离开",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                44,
+                45
+              ],
+              "surface": "但",
+              "sense_id": null,
+              "entry_id": "e_dan_4f46",
+              "gloss": "只",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                51,
+                53
+              ],
+              "surface": "溅溅",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "水流声",
+              "pinyin": "jiān jiān",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                76,
+                78
+              ],
+              "surface": "燕山",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "山名，指燕然山",
+              "pinyin": "yān shān",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                78,
+                80
+              ],
+              "surface": "胡骑",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "胡人的战马（“骑”统读 qí）",
+              "pinyin": "hú qí",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "万里赴戎机，关山度若飞。朔气传金柝，寒光照铁衣。将军百战死，壮士十年归。",
+          "translation": "不远万里奔赴战场，飞速越过重重关隘和山岭。北方的寒气传送着打更的梆声，清冷的月光照耀着将士的铠甲。将士们身经百战，有的战死沙场，有的多年后胜利归来。",
+          "tts_text": "万里赴戎机，关山度若飞。朔气传金柝，寒光照铁衣。将军百战死，壮士十年归。",
+          "audio_key": "p_g7b_mulanshi_p03",
+          "annotations": [
+            {
+              "span": [
+                2,
+                3
+              ],
+              "surface": "赴",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "奔赴",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                3,
+                5
+              ],
+              "surface": "戎机",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "战事，军机",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "度",
+              "sense_id": null,
+              "entry_id": "e_du_5ea6",
+              "gloss": "越过",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                12,
+                14
+              ],
+              "surface": "朔气",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "北方的寒气",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                15,
+                17
+              ],
+              "surface": "金柝",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "古代军中报时的铜制打更器具",
+              "pinyin": "jīn tuò",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                21,
+                23
+              ],
+              "surface": "铁衣",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "铠甲",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 4,
+          "text": "归来见天子，天子坐明堂。策勋十二转，赏赐百千强。可汗问所欲，木兰不用尚书郎，愿驰千里足，送儿还故乡。",
+          "translation": "胜利归来朝见天子，天子端坐在明堂之上。记功勋很多次，赏赐的财物成百上千还有余。可汗问木兰想要什么，木兰不愿做尚书郎，只愿骑上能日行千里的骏马，送自己回到故乡。",
+          "tts_text": "归来见天子，天子坐明堂。策勋十二赚，赏赐百千强。克寒问所欲，木兰不用尚书郎，愿驰千里足，送儿还故乡。",
+          "audio_key": "p_g7b_mulanshi_p04",
+          "annotations": [
+            {
+              "span": [
+                12,
+                14
+              ],
+              "surface": "策勋",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "记功",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                16,
+                17
+              ],
+              "surface": "转",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "勋级每升一次为一转",
+              "pinyin": "zhuàn",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                22,
+                23
+              ],
+              "surface": "强",
+              "sense_id": null,
+              "entry_id": "e_qiang_5f3a",
+              "gloss": "有余",
+              "pinyin": "qiáng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                24,
+                26
+              ],
+              "surface": "可汗",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "古代西北民族对君主的称号",
+              "pinyin": "kè hán",
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                32,
+                34
+              ],
+              "surface": "不用",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "不愿做",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                39,
+                40
+              ],
+              "surface": "驰",
+              "sense_id": null,
+              "entry_id": "e_chi_9a70",
+              "gloss": "赶马快跑",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                46,
+                47
+              ],
+              "surface": "还",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "返回",
+              "pinyin": "huán",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 5,
+          "text": "爷娘闻女来，出郭相扶将；阿姊闻妹来，当户理红妆；小弟闻姊来，磨刀霍霍向猪羊。开我东阁门，坐我西阁床。脱我战时袍，著我旧时裳。当窗理云鬓，对镜帖花黄。出门看火伴，火伴皆惊忙：同行十二年，不知木兰是女郎。",
+          "translation": "父母听说女儿回来了，互相搀扶着出外城迎接；姐姐听说妹妹回来了，对着门窗梳妆打扮；小弟听说姐姐回来了，霍霍地磨刀准备宰杀猪羊。打开我东屋的门，坐在我西屋的床上。脱下我打仗时穿的战袍，穿上我以前穿的衣裳。对着窗户梳理像云一样柔美的鬓发，对着镜子贴上花黄。出门去看同伴，同伴们都很惊讶：共同行军作战十二年，竟然不知道木兰是个姑娘。",
+          "tts_text": "爷娘闻女来，出郭相扶将；阿姊闻妹来，当户理红妆；小弟闻姊来，磨刀霍霍向猪羊。开我东阁门，坐我西阁床。脱我战时袍，酌我旧时裳。当窗理云鬓，对镜贴花黄。出门看火伴，火伴皆惊忙：同行十二年，不知木兰是女郎。",
+          "audio_key": "p_g7b_mulanshi_p05",
+          "annotations": [
+            {
+              "span": [
+                7,
+                8
+              ],
+              "surface": "郭",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "外城",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "相",
+              "sense_id": null,
+              "entry_id": "e_xiang_76f8",
+              "gloss": "偏指一方，这里指互相搀扶",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                18,
+                19
+              ],
+              "surface": "当",
+              "sense_id": null,
+              "entry_id": "e_dang_5f53",
+              "gloss": "对着",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                56,
+                57
+              ],
+              "surface": "著",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "穿",
+              "pinyin": "zhuó",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                60,
+                61
+              ],
+              "surface": "裳",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "下衣，裙子",
+              "pinyin": "cháng",
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                70,
+                71
+              ],
+              "surface": "帖",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“贴”",
+              "pinyin": "tiē",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                77,
+                79
+              ],
+              "surface": "火伴",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“伙伴”，军中同火的士兵",
+              "pinyin": null,
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                86,
+                88
+              ],
+              "surface": "同行",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "一同行军作战",
+              "pinyin": "tóng xíng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 6,
+          "text": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？",
+          "translation": "雄兔的两只前脚时常动弹，雌兔的两只眼睛时常眯着；两只兔子贴着地面并排奔跑，怎能分辨出哪只是雄兔哪只是雌兔呢？",
+          "tts_text": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？",
+          "audio_key": "p_g7b_mulanshi_p06",
+          "annotations": [
+            {
+              "span": [
+                3,
+                5
+              ],
+              "surface": "扑朔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "动弹，爬搔",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                9,
+                11
+              ],
+              "surface": "迷离",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "眯着眼的样子",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                14,
+                15
+              ],
+              "surface": "傍",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "靠近，临近",
+              "pinyin": "bàng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                16,
+                17
+              ],
+              "surface": "走",
+              "sense_id": null,
+              "entry_id": "e_zou_8d70",
+              "gloss": "跑",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                18,
+                19
+              ],
+              "surface": "安",
+              "sense_id": null,
+              "entry_id": "e_an_5b89",
+              "gloss": "怎么，哪里",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g7b_maiyouweng",
+      "textbook_volume": "g7b",
+      "stage": "junior",
+      "title": "卖油翁",
+      "author": "欧阳修",
+      "dynasty": "北宋",
+      "unit_title": "第三单元",
+      "background_note": "选自《归田录》卷一，通过陈尧咨善射自矜与卖油翁酌油不湿铜钱的对比，说明熟能生巧的道理。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "陈康肃公善射，当世无双，公亦以此自矜。尝射于家圃，有卖油翁释担而立，睨之久而不去。见其发矢十中八九，但微颔之。",
+          "translation": "陈康肃公擅长射箭，当时世上没有第二个人能相比，他也因此自夸。曾经在自家的园子里射箭，有个卖油的老翁放下担子站着，斜着眼看他，很久都不离开。看见他射出箭十支能射中八九支，只是微微点头赞许。",
+          "tts_text": "陈康肃公善射，当世无双，公亦以此自矜。尝射于家圃，有卖油翁释担而立，睨之久而不去。见其发矢十中八九，但微颔之。",
+          "audio_key": "p_g7b_maiyouweng_p00",
+          "annotations": [
+            {
+              "span": [
+                4,
+                5
+              ],
+              "surface": "善",
+              "sense_id": null,
+              "entry_id": "e_shan_5584",
+              "gloss": "擅长",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                16,
+                18
+              ],
+              "surface": "自矜",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "自夸",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                19,
+                20
+              ],
+              "surface": "尝",
+              "sense_id": null,
+              "entry_id": "e_chang_5c1d",
+              "gloss": "曾经",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                29,
+                30
+              ],
+              "surface": "释",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "放下",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                34,
+                35
+              ],
+              "surface": "睨",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "斜着眼看，形容不在意的样子",
+              "pinyin": "nì",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                39,
+                40
+              ],
+              "surface": "去",
+              "sense_id": null,
+              "entry_id": "e_qu_53bb",
+              "gloss": "离开",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                46,
+                47
+              ],
+              "surface": "中",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "射中",
+              "pinyin": "zhòng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                50,
+                51
+              ],
+              "surface": "但",
+              "sense_id": null,
+              "entry_id": "e_dan_4f46",
+              "gloss": "只，不过",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                52,
+                53
+              ],
+              "surface": "颔",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "点头",
+              "pinyin": "hàn",
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "康肃问曰：“汝亦知射乎？吾射不亦精乎？”翁曰：“无他，但手熟尔。”康肃忿然曰：“尔安敢轻吾射！”翁曰：“以我酌油知之。”乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。因曰：“我亦无他，惟手熟尔。”康肃笑而遣之。",
+          "translation": "康肃公问道：“你也懂得射箭吗？我的射箭技艺难道不精湛吗？”老翁说：“没有别的奥妙，只是手熟罢了。”康肃公气愤地说：“你怎么敢轻视我的射箭本领！”老翁说：“凭我倒油的经验知道这个道理。”于是拿出一个葫芦放在地上，用铜钱盖住它的口，慢慢地用勺子舀油滴入葫芦，油从铜钱的方孔注入，而铜钱却没有沾湿。接着说：“我也没有别的奥妙，只是手熟罢了。”康肃公笑着打发他走了。",
+          "tts_text": "康肃问曰：“汝亦知射乎？吾射不亦精乎？”翁曰：“无他，但手熟尔。”康肃忿然曰：“尔安敢轻吾射！”翁曰：“以我酌油知之。”乃取一葫芦置于地，以钱覆其口，徐以勺酌油沥之，自钱孔入，而钱不湿。因曰：“我亦无他，惟手熟尔。”康肃笑而遣之。",
+          "audio_key": "p_g7b_maiyouweng_p01",
+          "annotations": [
+            {
+              "span": [
+                30,
+                31
+              ],
+              "surface": "尔",
+              "sense_id": null,
+              "entry_id": "e_er_5c14",
+              "gloss": "同“耳”，罢了",
+              "pinyin": null,
+              "grammar_tags": [
+                "tongjia",
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                35,
+                37
+              ],
+              "surface": "忿然",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "气愤的样子",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                41,
+                42
+              ],
+              "surface": "安",
+              "sense_id": null,
+              "entry_id": "e_an_5b89",
+              "gloss": "怎么",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                43,
+                44
+              ],
+              "surface": "轻",
+              "sense_id": null,
+              "entry_id": "e_qing_8f7b",
+              "gloss": "轻视（形容词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                52,
+                53
+              ],
+              "surface": "以",
+              "sense_id": null,
+              "entry_id": "e_yi_4ee5",
+              "gloss": "凭借",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                60,
+                61
+              ],
+              "surface": "乃",
+              "sense_id": null,
+              "entry_id": "e_nai_4e43",
+              "gloss": "于是，就",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                71,
+                72
+              ],
+              "surface": "覆",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "盖",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                75,
+                76
+              ],
+              "surface": "徐",
+              "sense_id": null,
+              "entry_id": "e_xu_5f90",
+              "gloss": "慢慢地",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                77,
+                78
+              ],
+              "surface": "杓",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“勺”，勺子",
+              "pinyin": "sháo",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                80,
+                81
+              ],
+              "surface": "沥",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "往下滴",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                93,
+                94
+              ],
+              "surface": "因",
+              "sense_id": null,
+              "entry_id": "e_yin_56e0",
+              "gloss": "接着，于是",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                112,
+                113
+              ],
+              "surface": "遣",
+              "sense_id": null,
+              "entry_id": "e_qian_9063",
+              "gloss": "打发",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g7b_loushiming",
+      "textbook_volume": "g7b",
+      "stage": "junior",
+      "title": "陋室铭",
+      "author": "刘禹锡",
+      "dynasty": "唐",
+      "unit_title": "第四单元",
+      "background_note": "选自《刘禹锡集》外集，作者借赞美简陋居室，抒发了自己安贫乐道、高洁傲岸的情操。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "山不在高，有仙则名。水不在深，有龙则灵。斯是陋室，惟吾德馨。苔痕上阶绿，草色入帘青。谈笑有鸿儒，往来无白丁。可以调素琴，阅金经。无丝竹之乱耳，无案牍之劳形。南阳诸葛庐，西蜀子云亭。孔子云：“何陋之有？”",
+          "translation": "山不在于高，有仙人居住就出名；水不在于深，有龙潜藏就显得灵异。这是简陋的屋子，只是我品德高尚（就不觉得简陋了）。苔藓的痕迹长上台阶显得碧绿，草色映入竹帘使屋里一片青翠。到这里谈笑的都是学识渊博的人，交往的没有平民庸俗之辈。可以弹奏不加装饰的琴，阅读珍贵的佛经。没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。孔子说：“有什么简陋的呢？”",
+          "tts_text": "山不在高，有仙则名。水不在深，有龙则灵。斯是陋室，惟吾德馨。苔痕上阶绿，草色入帘青。谈笑有鸿儒，往来无白丁。可以调素琴，阅金经。无丝竹之乱耳，无案牍之劳形。南阳诸葛庐，西蜀子云亭。孔子云：“何陋之有？”",
+          "audio_key": "p_g7b_loushiming_p00",
+          "annotations": [
+            {
+              "span": [
+                8,
+                9
+              ],
+              "surface": "名",
+              "sense_id": null,
+              "entry_id": "e_ming_540d",
+              "gloss": "出名，闻名（名词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                20,
+                21
+              ],
+              "surface": "斯",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "这",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                21,
+                22
+              ],
+              "surface": "是",
+              "sense_id": null,
+              "entry_id": "e_shi_662f",
+              "gloss": "判断动词，是",
+              "pinyin": null,
+              "grammar_tags": [
+                "panduanju"
+              ]
+            },
+            {
+              "span": [
+                25,
+                26
+              ],
+              "surface": "惟",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "只，只是",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                28,
+                29
+              ],
+              "surface": "馨",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "能散布很远的香气，这里指德行美好",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                45,
+                47
+              ],
+              "surface": "鸿儒",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "博学的人",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                51,
+                53
+              ],
+              "surface": "白丁",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "平民，指没有功名的人",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                57,
+                59
+              ],
+              "surface": "素琴",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "不加装饰的琴",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                65,
+                67
+              ],
+              "surface": "丝竹",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "指奏乐的声音，代指世俗音乐",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                68,
+                69
+              ],
+              "surface": "乱",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "使……扰乱（使动用法）",
+              "pinyin": null,
+              "grammar_tags": [
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                75,
+                76
+              ],
+              "surface": "劳",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "使……劳累（使动用法）",
+              "pinyin": null,
+              "grammar_tags": [
+                "shidong"
+              ]
+            },
+            {
+              "span": [
+                95,
+                99
+              ],
+              "surface": "何陋之有",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "有什么简陋的（宾语前置，“之”为提宾标志）",
+              "pinyin": null,
+              "grammar_tags": [
+                "daozhuangju"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g7b_ailianshuo",
+      "textbook_volume": "g7b",
+      "stage": "junior",
+      "title": "爱莲说",
+      "author": "周敦颐",
+      "dynasty": "北宋",
+      "unit_title": "第四单元",
+      "background_note": "选自《周敦颐集》，作者以莲花“出淤泥而不染”自况，表达了不慕名利、洁身自好的人生态度。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "水陆草木之花，可爱者甚蕃。晋陶渊明独爱菊。自李唐来，世人甚爱牡丹。予独爱莲之出淤泥而不染，濯清涟而不妖，中通外直，不蔓不枝，香远益清，亭亭净植，可远观而不可亵玩焉。",
+          "translation": "水上和陆地上各种草本木本的花，值得喜爱的非常多。晋代的陶渊明唯独喜爱菊花。从唐朝以来，世上的人们非常喜爱牡丹。我唯独喜爱莲花从淤泥里长出来却不被沾染，经过清水的洗涤却不显得妖艳，它的茎内空外直，不生蔓不长枝，香气传得越远越显得清芬，笔直洁净地立在水中，只可以从远处观赏，却不可以靠近去轻慢地玩弄它啊。",
+          "tts_text": "水陆草木之花，可爱者甚蕃。晋陶渊明独爱菊。自李唐来，世人甚爱牡丹。予独爱莲之出淤泥而不染，濯清涟而不妖，中通外直，不蔓不枝，香远益清，亭亭净植，可远观而不可亵玩焉。",
+          "audio_key": "p_g7b_ailianshuo_p00",
+          "annotations": [
+            {
+              "span": [
+                11,
+                12
+              ],
+              "surface": "蕃",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "多",
+              "pinyin": "fán",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                17,
+                18
+              ],
+              "surface": "独",
+              "sense_id": null,
+              "entry_id": "e_du_72ec",
+              "gloss": "唯独，只",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                37,
+                38
+              ],
+              "surface": "之",
+              "sense_id": null,
+              "entry_id": "e_zhi_4e4b",
+              "gloss": "用于主谓之间，取消句子独立性",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                43,
+                44
+              ],
+              "surface": "染",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "沾染（污秽）",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                45,
+                46
+              ],
+              "surface": "濯",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "洗",
+              "pinyin": "zhuó",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                50,
+                51
+              ],
+              "surface": "妖",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "过分艳丽",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                58,
+                59
+              ],
+              "surface": "蔓",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "生藤蔓（名词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                60,
+                61
+              ],
+              "surface": "枝",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "长枝节（名词作动词）",
+              "pinyin": null,
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                64,
+                65
+              ],
+              "surface": "益",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "更加",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                70,
+                71
+              ],
+              "surface": "植",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "竖立",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                78,
+                80
+              ],
+              "surface": "亵玩",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "靠近玩弄，有轻慢之意",
+              "pinyin": "xiè wán",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。噫！菊之爱，陶后鲜有闻。莲之爱，同予者何人？牡丹之爱，宜乎众矣！",
+          "translation": "我认为，菊花是花中的隐士；牡丹是花中的富贵者；莲花是花中的君子。唉！对于菊花的喜爱，陶渊明之后就很少听到了。对于莲花的喜爱，像我一样的还有什么人呢？对于牡丹的喜爱，人应该是很多的了！",
+          "tts_text": "予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。噫！菊之爱，陶后显有闻。莲之爱，同予者何人？牡丹之爱，宜乎众矣！",
+          "audio_key": "p_g7b_ailianshuo_p01",
+          "annotations": [
+            {
+              "span": [
+                1,
+                2
+              ],
+              "surface": "谓",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "认为",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                8,
+                10
+              ],
+              "surface": "者也",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "语气助词连用，表判断",
+              "pinyin": null,
+              "grammar_tags": [
+                "panduanju"
+              ]
+            },
+            {
+              "span": [
+                30,
+                31
+              ],
+              "surface": "噫",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "叹词，表示感叹",
+              "pinyin": "yī",
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                38,
+                39
+              ],
+              "surface": "鲜",
+              "sense_id": null,
+              "entry_id": "e_xian_9c9c",
+              "gloss": "少",
+              "pinyin": "xiǎn",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                40,
+                41
+              ],
+              "surface": "闻",
+              "sense_id": null,
+              "entry_id": "e_wen_95fb",
+              "gloss": "听说",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                57,
+                58
+              ],
+              "surface": "宜",
+              "sense_id": null,
+              "entry_id": "e_yi_5b9c",
+              "gloss": "应当",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                59,
+                60
+              ],
+              "surface": "众",
+              "sense_id": null,
+              "entry_id": "e_zhong_4f17",
+              "gloss": "多",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g7b_huoban",
+      "textbook_volume": "g7b",
+      "stage": "junior",
+      "title": "活板",
+      "author": "沈括",
+      "dynasty": "北宋",
+      "unit_title": "第六单元",
+      "background_note": "选自《梦溪笔谈》卷十八，详细记述了北宋平民毕昇发明活字印刷术的制作工艺、排版印刷流程及高效优越性。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "板印书籍，唐人尚未盛为之。自冯瀛王始印五经，已后典籍皆为板本。",
+          "translation": "用雕版印刷书籍，唐代人还没有大规模地做这件事。从五代冯道开始用雕版印刷《五经》，以后的重要文献典籍就都是雕版印本了。",
+          "tts_text": "板印书籍，唐人尚未盛为之。自冯瀛王始印五经，已后典籍皆为板本。",
+          "audio_key": "p_g7b_huoban_p00",
+          "annotations": [
+            {
+              "span": [
+                0,
+                1
+              ],
+              "surface": "板",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“版”，指雕版",
+              "pinyin": null,
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                9,
+                10
+              ],
+              "surface": "盛",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "大规模地",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                10,
+                11
+              ],
+              "surface": "为",
+              "sense_id": null,
+              "entry_id": "e_wei_4e3a",
+              "gloss": "做，这里指印刷",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                22,
+                23
+              ],
+              "surface": "已",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“以”",
+              "pinyin": null,
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "庆历中，有布衣毕昇，又为活板。其法：用胶泥刻字，薄如钱唇，每字为一印，火烧令坚。先设一铁板，其上以松脂、蜡和纸灰之类冒之。欲印，则以一铁范置铁板上，乃密布字印，满铁范为一板，持就火炀之；药稍镕，则以一平板按其面，则字平如砥。若止印三二本，未为简易；若印数十百千本，则极为神速。常作二铁板，一板印刷，一板已自布字，此印者才毕，则第二板已具，更互用之，瞬息可就。每一字皆有数印，如“之”“也”等字，每字有二十余印，以备一板内有重复者。不用，则以纸帖之，每韵为一帖，木格贮之。有奇字素无备者，旋刻之，以草火烧，瞬息可成。不以木为之者，木理有疏密，沾水则高下不平，兼与药相粘，不可取；不若燔土，用讫再火令药镕，以手拂之，其印自落，殊不沾污。",
+          "translation": "庆历年间，有个平民叫毕昇，又发明了活字版印刷。他的方法是：用黏土刻字，字模薄得像铜钱的边缘，每个字刻一个印模，用火烧使它坚硬。先设置一块铁板，在上面用松脂、蜡混合纸灰一类的东西覆盖它。想要印刷时，就把一个铁框放在铁板上，于是在里面密密地排布字印，排满铁框就成为一版，拿着靠近火去烘烤；等到松脂和蜡稍微熔化，就用一块平板按压字面，于是字印就像磨刀石一样平。如果只印两三本，不算简便；如果印几十乃至成百上千本，那就极为神速了。通常制作两块铁板，一块板在印刷，另一块板已经另外在排字了，这一块刚印完，第二块板就已经准备好了，两块交替使用，极短时间内就能完成。每一个字都备有好几个字印，像“之”“也”等常用字，每个字有二十多个印模，用来防备同一版内有重复使用的字。不用的时候，就用纸条给它们做标记，按照韵部分类作为一个标签，用木格存放。遇到平时没有准备的生僻字，随即刻出来，用草火烧烤，很快就能制成。不用木头刻字模的原因，是因为木头的纹理有疏有密，沾了水就会高低不平，而且和松脂、蜡粘在一起，拿不下来；不如用烧过的黏土，印完后再用火烤使药物熔化，用手轻轻一抹，字印自己就掉下来，一点儿也不会被药物弄脏。",
+          "tts_text": "庆历中，有布衣毕昇，又为活板。其法：用胶泥刻字，薄如钱唇，每字为一印，火烧令坚。先设一铁板，其上以松脂、蜡货纸灰之类冒之。欲印，则以一铁范置铁板上，乃密布字印，满铁范为一板，持就火炀之；药稍熔，则以一平板按其面，则字平如砥。若只印三二本，未为简易；若印数十百千本，则极为神速。常作二铁板，一板印刷，一板已自布字，此印者才毕，则第二板已具，耕互用之，瞬息可就。每一字皆有数印，如“之”“也”等字，每字有二十余印，以备一板内有重复者。不用，则以纸贴之，每韵为一铁，木格贮之。有奇字素无备者，旋刻之，以草火烧，瞬息可成。不以木为之者，木理有疏密，沾水则高下不平，兼与药相粘，不可取；不若燔土，用讫再火令药熔，以手拂之，其印自落，殊不沾污。",
+          "audio_key": "p_g7b_huoban_p01",
+          "annotations": [
+            {
+              "span": [
+                5,
+                7
+              ],
+              "surface": "布衣",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "平民",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                35,
+                36
+              ],
+              "surface": "火",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "用火（名词作状语）",
+              "pinyin": null,
+              "grammar_tags": [
+                "cilei_huoyong"
+              ]
+            },
+            {
+              "span": [
+                53,
+                54
+              ],
+              "surface": "和",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "混合",
+              "pinyin": "huò",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                58,
+                59
+              ],
+              "surface": "冒",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "覆盖",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                88,
+                89
+              ],
+              "surface": "就",
+              "sense_id": null,
+              "entry_id": "e_jiu_5c31",
+              "gloss": "靠近",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                90,
+                91
+              ],
+              "surface": "炀",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "烘烤",
+              "pinyin": "yáng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                113,
+                114
+              ],
+              "surface": "止",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“只”",
+              "pinyin": null,
+              "grammar_tags": [
+                "tongjia"
+              ]
+            },
+            {
+              "span": [
+                167,
+                168
+              ],
+              "surface": "具",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "准备好",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                169,
+                171
+              ],
+              "surface": "更互",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "交替，轮流",
+              "pinyin": "gēng hù",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                221,
+                222
+              ],
+              "surface": "帖",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "用纸做标记（名词作动词）",
+              "pinyin": "tiē",
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                243,
+                244
+              ],
+              "surface": "旋",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "随即，立刻",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                311,
+                312
+              ],
+              "surface": "殊",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "根本，一点儿",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "昇死，其印为余群从所得，至今宝藏。",
+          "translation": "毕昇去世后，他的活字印模被我的堂兄弟和侄子们得到，至今还珍贵地收藏着。",
+          "tts_text": "昇死，其印为余群从所得，至今宝藏。",
+          "audio_key": "p_g7b_huoban_p02",
+          "annotations": [
+            {
+              "span": [
+                5,
+                6
+              ],
+              "surface": "为",
+              "sense_id": null,
+              "entry_id": "e_wei_4e3a",
+              "gloss": "被（表被动）",
+              "pinyin": "wéi",
+              "grammar_tags": [
+                "beidongju"
+              ]
+            },
+            {
+              "span": [
+                6,
+                7
+              ],
+              "surface": "余",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "我",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                7,
+                9
+              ],
+              "surface": "群从",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "堂兄弟及诸侄",
+              "pinyin": "qún cóng",
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                14,
+                16
+              ],
+              "surface": "宝藏",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "珍贵地收藏",
+              "pinyin": "bǎo cáng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "passage_id": "p_g7b_hezhong_shishou",
+      "textbook_volume": "g7b",
+      "stage": "junior",
+      "title": "河中石兽",
+      "author": "纪昀",
+      "dynasty": "清",
+      "unit_title": "第六单元（旧版统编）",
+      "background_note": "选自《阅微草堂笔记》卷十六，通过寻找沉入河中的石兽这一故事，说明做事不能只凭主观臆断，必须从实际出发的道理。",
+      "paragraphs": [
+        {
+          "para_index": 0,
+          "text": "沧州南一寺临河干，山门圮于河，二石兽并沉焉。阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。棹数小舟，曳铁钯，寻十余里无迹。",
+          "translation": "沧州南面有一座寺庙靠近河岸，寺庙的大门倒塌在河里，门口的两只石兽一起沉入水中。过了十多年，和尚们募集钱财重修寺庙，在河水中寻找那两只石兽，竟然找不到，便认为石兽顺着水流冲到下游去了。于是划着几只小船，拖着铁耙，向下游寻找了十多里，没有一点踪迹。",
+          "tts_text": "沧州南一寺临河干，山门圮于河，二石兽并沉焉。阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。棹数小舟，曳铁耙，寻十余里无迹。",
+          "audio_key": "p_g7b_hezhong_shishou_p00",
+          "annotations": [
+            {
+              "span": [
+                7,
+                8
+              ],
+              "surface": "干",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "岸",
+              "pinyin": "gān",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                11,
+                12
+              ],
+              "surface": "圮",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "倒塌",
+              "pinyin": "pǐ",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                18,
+                19
+              ],
+              "surface": "并",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "一起",
+              "pinyin": "bìng",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                22,
+                23
+              ],
+              "surface": "阅",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "经过，经历",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                41,
+                42
+              ],
+              "surface": "竟",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "终究，竟然",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                53,
+                54
+              ],
+              "surface": "棹",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "划（船）",
+              "pinyin": "zhào",
+              "grammar_tags": [
+                "ming_zuo_dong"
+              ]
+            },
+            {
+              "span": [
+                58,
+                59
+              ],
+              "surface": "曳",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "拖",
+              "pinyin": "yè",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                60,
+                61
+              ],
+              "surface": "钯",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "同“耙”，农具",
+              "pinyin": "pá",
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 1,
+          "text": "一讲学家设帐寺中，闻之笑曰：“尔辈不能究物理。是非木杮，岂能为暴涨携之去？乃石性坚重，沙性松浮，湮于沙上，渐沉渐深耳。沿河求之，不亦颠乎？”众服为确论。",
+          "translation": "一位讲学家在寺庙里设馆教书，听说了这件事笑着说：“你们这些人不能推究事物的道理。这不是木片，怎么能被暴涨的洪水带走呢？石头的性质坚硬沉重，沙子的性质松散轻浮，石兽埋没在沙土上，越沉越深罢了。顺着河道往下游找它，岂不是太荒唐了吗？”大家都很信服，认为这是精当确切的言论。",
+          "tts_text": "一讲学家设帐寺中，闻之笑曰：“尔辈不能究物理。是非木费，岂能为暴涨携之去？乃石性坚重，沙性松浮，湮于沙上，渐沉渐深耳。沿河求之，不亦颠乎？”众服为确论。",
+          "audio_key": "p_g7b_hezhong_shishou_p01",
+          "annotations": [
+            {
+              "span": [
+                4,
+                6
+              ],
+              "surface": "设帐",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "设立学馆教书",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                20,
+                22
+              ],
+              "surface": "物理",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "事物的道理、规律",
+              "pinyin": null,
+              "grammar_tags": [
+                "gujin_yiyi"
+              ]
+            },
+            {
+              "span": [
+                23,
+                24
+              ],
+              "surface": "是",
+              "sense_id": null,
+              "entry_id": "e_shi_662f",
+              "gloss": "这",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                25,
+                27
+              ],
+              "surface": "木杮",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "削下来的木片",
+              "pinyin": "mù fèi",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                30,
+                31
+              ],
+              "surface": "为",
+              "sense_id": null,
+              "entry_id": "e_wei_4e3a",
+              "gloss": "被",
+              "pinyin": "wéi",
+              "grammar_tags": [
+                "beidongju"
+              ]
+            },
+            {
+              "span": [
+                48,
+                49
+              ],
+              "surface": "湮",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "埋没",
+              "pinyin": "yān",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                66,
+                67
+              ],
+              "surface": "颠",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "通“癫”，荒唐",
+              "pinyin": null,
+              "grammar_tags": [
+                "tongjia"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 2,
+          "text": "一老河兵闻之，又笑曰：“凡河中失石，当求之于上流。盖石性坚重，沙性松浮，水不能冲石，其反激之力，必于石下迎水处啮沙为坎穴。渐激渐深，至石之半，石必倒掷坎穴中。如是再啮，石又再转。转转不已，遂反溯流逆上矣。求之下流，固颠；求之地中，不更颠乎？”如其言，果得于数里外。",
+          "translation": "一位老河兵听说了这件事，又笑着说：“凡是掉进河里的石头，都应当到上游去寻找。因为石头的性质坚硬沉重，沙子的性质松散轻浮，水流冲不动石头，水流反激的力量，一定会在石头下面迎着水冲刷的地方把沙子冲走，形成坑洞。越冲越深，冲到石头底面一半的时候，石头一定会倒陷进坑洞里。像这样再次冲刷，石头又会再次向前翻转。不停地翻转，石头反而逆着水流朝上游移动了。到下游去寻找它，固然荒唐；到沙土下面去寻找它，不是更荒唐吗？”众人按照他的话去寻找，果然在几里外的上游找到了石兽。",
+          "tts_text": "一老河兵闻之，又笑曰：“凡河中失石，当求之于上流。盖石性坚重，沙性松浮，水不能冲石，其反激之力，必于石下迎水处啮沙为坎穴。渐激渐深，至石之半，石必倒掷坎穴中。如是再啮，石又再转。转转不已，遂反溯流逆上矣。求之下流，固颠；求之地中，不更颠乎？”如其言，果得于数里外。",
+          "audio_key": "p_g7b_hezhong_shishou_p02",
+          "annotations": [
+            {
+              "span": [
+                25,
+                26
+              ],
+              "surface": "盖",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "因为",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                55,
+                56
+              ],
+              "surface": "啮",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "咬，这里是冲刷的意思",
+              "pinyin": "niè",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                79,
+                81
+              ],
+              "surface": "如是",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "像这样",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                92,
+                93
+              ],
+              "surface": "已",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "停止",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                94,
+                95
+              ],
+              "surface": "遂",
+              "sense_id": null,
+              "entry_id": "e_sui_9042",
+              "gloss": "于是，就",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                96,
+                98
+              ],
+              "surface": "溯流",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "逆流",
+              "pinyin": "sù liú",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                107,
+                108
+              ],
+              "surface": "固",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "固然",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                121,
+                122
+              ],
+              "surface": "如",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "依照，按照",
+              "pinyin": null,
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            }
+          ]
+        },
+        {
+          "para_index": 3,
+          "text": "然则天下之事，但知其一，不知其二者多矣，可据理臆断欤？",
+          "translation": "既然这样，那么天下的事情，只了解表面的一方面，不了解内在的另一方面的情况太多了，难道可以根据某个道理就主观地作出判断吗？",
+          "tts_text": "然则天下之事，但知其一，不知其二者多矣，可据理臆断欤？",
+          "audio_key": "p_g7b_hezhong_shishou_p03",
+          "annotations": [
+            {
+              "span": [
+                0,
+                2
+              ],
+              "surface": "然则",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "既然这样，那么",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                7,
+                8
+              ],
+              "surface": "但",
+              "sense_id": null,
+              "entry_id": "e_dan_4f46",
+              "gloss": "只",
+              "pinyin": null,
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            },
+            {
+              "span": [
+                23,
+                25
+              ],
+              "surface": "臆断",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "主观地判断",
+              "pinyin": "yì duàn",
+              "grammar_tags": [
+                "shici_yixiang"
+              ]
+            },
+            {
+              "span": [
+                25,
+                26
+              ],
+              "surface": "欤",
+              "sense_id": null,
+              "entry_id": null,
+              "gloss": "语气词，相当于“吗”",
+              "pinyin": "yú",
+              "grammar_tags": [
+                "xuci_usage"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_by": "agy-judge",
+  "summary": {
+    "total_batches": 10,
+    "total_entries": 147,
+    "total_senses": 623,
+    "total_sentences": 1686,
+    "total_issues_auto_fixed": 241,
+    "pending_manual_review": 2
+  },
+  "items": [
+    {
+      "batch_id": "batch_009",
+      "entry_id": "e_huan_60a3",
+      "char": "患",
+      "sense_id": "s_huan_60a3_03",
+      "gloss": "疾病",
+      "reason": "no_sentences_attached"
+    },
+    {
+      "batch_id": "batch_009",
+      "entry_id": "e_jie_89e3",
+      "char": "解",
+      "sense_id": "s_jie_89e3_05",
+      "gloss": "通“懈”，懈怠",
+      "reason": "no_sentences_attached"
+    }
+  ]
+}

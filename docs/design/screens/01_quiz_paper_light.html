@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SinoDrill 文言精练</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "on-surface": "#181c20",
+            "primary-fixed-dim": "#9cd1c8",
+            "on-secondary-fixed": "#410000",
+            "on-surface-variant": "#404947",
+            "secondary": "#ac3227",
+            "on-primary-fixed": "#00201c",
+            "surface-container-highest": "#e0e3e8",
+            "secondary-container": "#fe6d5c",
+            "background": "#f7f9ff",
+            "inverse-surface": "#2d3135",
+            "tertiary-container": "#7f4a0c",
+            "surface-tint": "#336760",
+            "on-error": "#ffffff",
+            "surface-variant": "#e0e3e8",
+            "outline-variant": "#bfc8c6",
+            "secondary-fixed": "#ffdad5",
+            "surface-container": "#ebeef3",
+            "inverse-primary": "#9cd1c8",
+            "inverse-on-surface": "#eef1f6",
+            "on-secondary-container": "#6d0002",
+            "tertiary-fixed": "#ffdcc0",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb876",
+            "on-primary-fixed-variant": "#184f48",
+            "surface-bright": "#f7f9ff",
+            "surface-container-high": "#e5e8ee",
+            "on-background": "#181c20",
+            "primary-container": "#2b5f58",
+            "tertiary": "#613500",
+            "on-tertiary-container": "#ffc087",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#6b3b00",
+            "on-secondary-fixed-variant": "#8b1a12",
+            "primary": "#0e4741",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#d7dadf",
+            "surface": "#f7f9ff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#b7ede4",
+            "secondary-fixed-dim": "#ffb4a9",
+            "outline": "#707977",
+            "on-primary-container": "#a2d7ce",
+            "surface-container-low": "#f1f4f9",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#2d1600"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Noto Serif", "Noto Serif SC", "serif"],
+            "label-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-lg-mobile": ["Noto Serif", "Noto Serif SC", "serif"],
+            "headline-sm": ["Noto Serif", "Noto Serif SC", "serif"],
+            "body-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "caption": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-md": ["Noto Serif", "Noto Serif SC", "serif"],
+            "label-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-lg": ["Noto Serif", "Noto Serif SC", "serif"],
+            "headline-lg": ["Noto Serif", "Noto Serif SC", "serif"],
+            "label-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "34px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "38px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "body-sm": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "caption": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "400" }],
+            "body-md": ["17px", { "lineHeight": "30px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-lg": ["22px", { "lineHeight": "40px", "letterSpacing": "0.04em", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "48px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    ruby rt {
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] min-h-screen bg-surface flex flex-col justify-between relative">
+<!-- 1. Top Bar -->
+<header class="w-full px-margin pt-space-md pb-space-sm flex items-center justify-between gap-space-md">
+<button aria-label="返回" class="w-9 h-9 -ml-2 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex-1 flex flex-col items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">今日新学 8/20 · 复习 12</span>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-2/5 bg-primary-container rounded-full transition-all duration-300"></div>
+</div>
+</div>
+<button aria-label="更多设置" class="w-9 h-9 -mr-2 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin pt-space-sm pb-24 flex flex-col gap-space-md">
+<!-- 2. Context Stage Badge Row -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-primary-fixed/60 text-primary font-label-sm text-label-sm border border-primary-fixed-dim/50">
+          初高中考纲 · 语境辨义
+        </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-tertiary-fixed/70 text-tertiary font-label-sm text-label-sm border border-tertiary-fixed-dim/50">
+          通假字
+        </span>
+</div>
+<!-- 3. Hero Classical Sentence Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg flex flex-col items-center text-center shadow-[0_4px_16px_rgba(30,34,38,0.04)]">
+<div class="py-space-md">
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-wider">
+            学而时习之，不亦<ruby class="text-secondary border-b-2 border-secondary pb-0.5 mx-0.5">说<rt class="font-caption text-secondary transition-opacity duration-200" id="pinyin-annotation">yuè</rt></ruby>乎？
+          </p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          《论语·学而》· 七上
+        </p>
+<div class="w-full h-px bg-outline-variant/60 my-space-md"></div>
+<!-- Utility Control Row -->
+<div class="w-full flex items-center justify-between gap-space-sm">
+<button aria-pressed="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-fixed/60 text-primary border border-primary-fixed-dim font-label-sm text-label-sm active:scale-95 transition-all duration-150" id="pinyin-toggle" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container" id="pinyin-dot"></span>
+<span>拼音注音</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant border border-outline-variant font-label-sm text-label-sm hover:bg-surface-container active:scale-95 transition-all duration-150" id="tts-button" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="graphic_eq">graphic_eq</span>
+<span>0.88x 朗读</span>
+</button>
+</div>
+</section>
+<!-- 4. Question Prompt Label -->
+<div class="pt-space-xs">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant">
+          请选择加点字「说」在句中的含义
+        </h2>
+</div>
+<!-- 5. Four Vertically Stacked Option Cards -->
+<div aria-label="选项" class="flex flex-col gap-space-sm" role="radiogroup">
+<button class="option-card w-full min-h-[54px] px-space-md py-3 bg-surface-container-lowest rounded-xl border border-outline-variant flex items-center gap-space-md text-left hover:border-primary-container hover:bg-surface-container-low/50 active:scale-[0.99] transition-all duration-150" type="button">
+<span class="option-badge w-7 h-7 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md flex items-center justify-center shrink-0 transition-colors">
+            A
+          </span>
+<span class="font-body-md text-body-md text-on-surface">愉快，高兴</span>
+</button>
+<button class="option-card w-full min-h-[54px] px-space-md py-3 bg-surface-container-lowest rounded-xl border border-outline-variant flex items-center gap-space-md text-left hover:border-primary-container hover:bg-surface-container-low/50 active:scale-[0.99] transition-all duration-150" type="button">
+<span class="option-badge w-7 h-7 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md flex items-center justify-center shrink-0 transition-colors">
+            B
+          </span>
+<span class="font-body-md text-body-md text-on-surface">陈述，说明</span>
+</button>
+<button class="option-card w-full min-h-[54px] px-space-md py-3 bg-surface-container-lowest rounded-xl border border-outline-variant flex items-center gap-space-md text-left hover:border-primary-container hover:bg-surface-container-low/50 active:scale-[0.99] transition-all duration-150" type="button">
+<span class="option-badge w-7 h-7 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md flex items-center justify-center shrink-0 transition-colors">
+            C
+          </span>
+<span class="font-body-md text-body-md text-on-surface">劝说，说服</span>
+</button>
+<button class="option-card w-full min-h-[54px] px-space-md py-3 bg-surface-container-lowest rounded-xl border border-outline-variant flex items-center gap-space-md text-left hover:border-primary-container hover:bg-surface-container-low/50 active:scale-[0.99] transition-all duration-150" type="button">
+<span class="option-badge w-7 h-7 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md flex items-center justify-center shrink-0 transition-colors">
+            D
+          </span>
+<span class="font-body-md text-body-md text-on-surface">言论，主张</span>
+</button>
+</div>
+</main>
+<!-- 6. Bottom Action Bar -->
+<footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-outline-variant px-margin py-3 flex items-center justify-between gap-space-sm z-40">
+<button class="flex-1 h-11 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md inline-flex items-center justify-center gap-1.5 hover:bg-surface-container-low active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="account_tree">account_tree</span>
+<span>查看字源图谱</span>
+</button>
+<button class="h-11 px-4 rounded-lg bg-secondary-fixed/30 border border-secondary/40 text-secondary font-label-md text-label-md inline-flex items-center justify-center hover:bg-secondary-fixed/50 active:scale-95 transition-all duration-150" type="button">
+        太简单 · 斩
+      </button>
+</footer>
+</div>
+<script>
+    // Pinyin toggle micro-interaction
+    const pinyinToggle = document.getElementById('pinyin-toggle');
+    const pinyinAnnotation = document.getElementById('pinyin-annotation');
+    const pinyinDot = document.getElementById('pinyin-dot');
+    let pinyinVisible = true;
+
+    pinyinToggle.addEventListener('click', () => {
+      pinyinVisible = !pinyinVisible;
+      pinyinToggle.setAttribute('aria-pressed', String(pinyinVisible));
+      if (pinyinVisible) {
+        pinyinAnnotation.classList.remove('opacity-0');
+        pinyinToggle.classList.add('bg-primary-fixed/60', 'text-primary', 'border-primary-fixed-dim');
+        pinyinToggle.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        pinyinDot.classList.add('bg-primary-container');
+        pinyinDot.classList.remove('bg-outline');
+      } else {
+        pinyinAnnotation.classList.add('opacity-0');
+        pinyinToggle.classList.remove('bg-primary-fixed/60', 'text-primary', 'border-primary-fixed-dim');
+        pinyinToggle.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        pinyinDot.classList.remove('bg-primary-container');
+        pinyinDot.classList.add('bg-outline');
+      }
+    });
+
+    // Option selection micro-interaction
+    const optionCards = document.querySelectorAll('.option-card');
+    optionCards.forEach(card => {
+      card.addEventListener('click', () => {
+        optionCards.forEach(c => {
+          c.classList.remove('border-primary-container', 'bg-primary-fixed/20');
+          c.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+          const badge = c.querySelector('.option-badge');
+          badge.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary-container');
+          badge.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        card.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+        card.classList.add('border-primary-container', 'bg-primary-fixed/20');
+        const activeBadge = card.querySelector('.option-badge');
+        activeBadge.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+        activeBadge.classList.add('bg-primary-container', 'text-on-primary', 'border-primary-container');
+      });
+    });
+
+    // TTS button subtle feedback
+    const ttsButton = document.getElementById('tts-button');
+    ttsButton.addEventListener('click', () => {
+      ttsButton.classList.add('border-primary-container', 'text-primary');
+      setTimeout(() => {
+        ttsButton.classList.remove('border-primary-container', 'text-primary');
+      }, 900);
+    });
+  </script>
+</body></html>

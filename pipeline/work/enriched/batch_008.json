@@ -1,0 +1,6000 @@
+{
+  "batch_id": "batch_008",
+  "enriched_by": "agy-4-hydrogen",
+  "entries": [
+    {
+      "entry_id": "e_zhi_6cbb",
+      "char": "治",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "水",
+      "ids_decomposition": "水台",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zhi_6cbb_6cbb",
+          "trad_form": "治",
+          "seal_glyph_key": "U+6CBB",
+          "shuowen_raw": "水。出東萊曲城陽丘山，南入海。从水台聲。",
+          "shuowen_plain": "本义为“治理（原为水名，治水即疏导）”。一条泛滥的大河被开渠疏导，水流乖乖地归了槽",
+          "extension_summary": "“治”由本义“治理（原为水名，治水即疏导）”出发，引申或虚化出治理、医治、惩处、太平/安定、研究/讲求等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "治理",
+                "sense_id": "s_zhi_6cbb_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "医治",
+                "sense_id": "s_zhi_6cbb_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "惩处",
+                "sense_id": "s_zhi_6cbb_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "太平/安定",
+                "sense_id": "s_zhi_6cbb_04",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n4",
+                "label": "研究/讲求",
+                "sense_id": "s_zhi_6cbb_05",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n3",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n4",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zhi_6cbb_01",
+          "branch_id": "b_zhi_6cbb_6cbb",
+          "trad_form": "治",
+          "pinyin": "zhì",
+          "pos": "动词",
+          "gloss": "治理",
+          "textbook_gloss_align": "治理、管理",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "本义为治水，引申为治理国家、管理事务",
+          "extra_distractors": [
+            "扰乱、破坏",
+            "放任、不管",
+            "废除、抛弃"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zhi_6cbb_02",
+          "branch_id": "b_zhi_6cbb_6cbb",
+          "trad_form": "治",
+          "pinyin": "zhì",
+          "pos": "动词",
+          "gloss": "医治",
+          "textbook_gloss_align": "医治、治疗",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "治疗疾病",
+          "extra_distractors": [
+            "患病、染疾",
+            "加重、恶化",
+            "隐瞒、讳疾"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zhi_6cbb_03",
+          "branch_id": "b_zhi_6cbb_6cbb",
+          "trad_form": "治",
+          "pinyin": "zhì",
+          "pos": "动词",
+          "gloss": "惩处",
+          "textbook_gloss_align": "惩处、治罪",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "依法惩治、处分（如“不效，则治臣之罪”）",
+          "extra_distractors": [
+            "赦免、宽恕",
+            "奖赏、提拔",
+            "包庇、纵容"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zhi_6cbb_04",
+          "branch_id": "b_zhi_6cbb_6cbb",
+          "trad_form": "治",
+          "pinyin": "zhì",
+          "pos": "形容词",
+          "gloss": "太平/安定",
+          "textbook_gloss_align": "太平、安定",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "社会安定、政治清明（与“乱”相对）",
+          "extra_distractors": [
+            "动乱、混乱",
+            "衰败、灭亡",
+            "贫穷、困苦"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zhi_6cbb_05",
+          "branch_id": "b_zhi_6cbb_6cbb",
+          "trad_form": "治",
+          "pinyin": "zhì",
+          "pos": "动词",
+          "gloss": "研究/讲求",
+          "textbook_gloss_align": "研究、讲求",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "钻研、探讨（学问、典籍）",
+          "extra_distractors": [
+            "荒废、抛弃",
+            "背诵、抄录",
+            "怀疑、否定"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zhu_8bf8",
+      "char": "诸",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "言",
+      "ids_decomposition": "言者",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zhu_8bf8_8af8",
+          "trad_form": "諸",
+          "seal_glyph_key": "U+8AF8",
+          "shuowen_raw": "辯也。从言者聲。",
+          "shuowen_plain": "本义为“众、各个”。许多人肩并肩站成一片，数一数人多得出奇",
+          "extension_summary": "“諸”由本义“众、各个”出发，引申或虚化出众/各、之于（兼词）、之乎（兼词）等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "众/各",
+                "sense_id": "s_zhu_8bf8_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "之于（兼词）",
+                "sense_id": "s_zhu_8bf8_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "之乎（兼词）",
+                "sense_id": "s_zhu_8bf8_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zhu_8bf8_01",
+          "branch_id": "b_zhu_8bf8_8af8",
+          "trad_form": "諸",
+          "pinyin": "zhū",
+          "pos": "形容词",
+          "gloss": "众/各",
+          "textbook_gloss_align": "众、各、许多",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "众多、各个（如“诸侯”“诸子”）",
+          "extra_distractors": [
+            "唯一、单个",
+            "少数、个别",
+            "他人、别人"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zhu_8bf8_02",
+          "branch_id": "b_zhu_8bf8_8af8",
+          "trad_form": "諸",
+          "pinyin": "zhū",
+          "pos": "兼词",
+          "gloss": "之于（兼词）",
+          "textbook_gloss_align": "兼词，相当于“之于”",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "兼词，“之于”的合音，用于句中",
+          "extra_distractors": [
+            "相当于“之乎”",
+            "相当于“所以”",
+            "相当于“然而”"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zhu_8bf8_03",
+          "branch_id": "b_zhu_8bf8_8af8",
+          "trad_form": "諸",
+          "pinyin": "zhū",
+          "pos": "兼词",
+          "gloss": "之乎（兼词）",
+          "textbook_gloss_align": "兼词，相当于“之乎”",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "兼词，“之乎”的合音，常用于句末表疑问",
+          "extra_distractors": [
+            "相当于“之于”",
+            "相当于“而已”",
+            "相当于“于是”"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zei_8d3c",
+      "char": "贼",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_gk_120_shici"
+      ],
+      "radical": "戈",
+      "ids_decomposition": "則戈",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zei_8d3c_8cca",
+          "trad_form": "賊",
+          "seal_glyph_key": "U+8CCA",
+          "shuowen_raw": "敗也。从戈則聲。",
+          "shuowen_plain": "本义为“害、伤害”。一把戈刀砍向人与财物，杀人越货者即是贼",
+          "extension_summary": "“賊”由本义“害、伤害”出发，引申或虚化出害/杀害、刺客、奸臣/敌人等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "害/杀害",
+                "sense_id": "s_zei_8d3c_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "刺客",
+                "sense_id": "s_zei_8d3c_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "奸臣/敌人",
+                "sense_id": "s_zei_8d3c_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zei_8d3c_01",
+          "branch_id": "b_zei_8d3c_8cca",
+          "trad_form": "賊",
+          "pinyin": "zéi",
+          "pos": "动词",
+          "gloss": "害/杀害",
+          "textbook_gloss_align": "伤害、杀害",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "古今异义：本义为伤害、杀害（如“贼仁者谓之贼”）",
+          "extra_distractors": [
+            "保护、救助",
+            "偷盗、窃取",
+            "欺骗、蒙蔽"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zei_8d3c_02",
+          "branch_id": "b_zei_8d3c_8cca",
+          "trad_form": "賊",
+          "pinyin": "zéi",
+          "pos": "名词",
+          "gloss": "刺客",
+          "textbook_gloss_align": "刺客、行凶者",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "杀人行凶的人、刺客",
+          "extra_distractors": [
+            "将领、元帅",
+            "使者、行人",
+            "百姓、平民"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zei_8d3c_03",
+          "branch_id": "b_zei_8d3c_8cca",
+          "trad_form": "賊",
+          "pinyin": "zéi",
+          "pos": "名词",
+          "gloss": "奸臣/敌人",
+          "textbook_gloss_align": "奸臣、叛逆、敌人",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "危害国家的人、奸贼、敌寇",
+          "extra_distractors": [
+            "忠臣、良将",
+            "盟友、友邦",
+            "隐士、贤人"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zu_65cf",
+      "char": "族",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_gk_120_shici"
+      ],
+      "radical": "㫃",
+      "ids_decomposition": "矢",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zu_65cf_65cf",
+          "trad_form": "族",
+          "seal_glyph_key": "U+65CF",
+          "shuowen_raw": "矢鋒也。束之族族也。从㫃从矢。",
+          "shuowen_plain": "本义为“家族、宗族”。一面大旗之下，聚着同一位祖先的众多子孙",
+          "extension_summary": "“族”由本义“家族、宗族”出发，引申或虚化出家族/宗族、灭族、类/群、筋骨交错聚集处、一般的/普通的等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "家族/宗族",
+                "sense_id": "s_zu_65cf_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "灭族",
+                "sense_id": "s_zu_65cf_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "类/群",
+                "sense_id": "s_zu_65cf_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "筋骨交错聚集处",
+                "sense_id": "s_zu_65cf_04",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n4",
+                "label": "一般的/普通的",
+                "sense_id": "s_zu_65cf_05",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n3",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n4",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zu_65cf_01",
+          "branch_id": "b_zu_65cf_65cf",
+          "trad_form": "族",
+          "pinyin": "zú",
+          "pos": "名词",
+          "gloss": "家族/宗族",
+          "textbook_gloss_align": "家族、宗族",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "同一血缘的亲属群体，家族、宗族",
+          "extra_distractors": [
+            "个人、个体",
+            "外人、异姓",
+            "朝廷、官府"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_65cf_02",
+          "branch_id": "b_zu_65cf_65cf",
+          "trad_form": "族",
+          "pinyin": "zú",
+          "pos": "动词",
+          "gloss": "灭族",
+          "textbook_gloss_align": "灭族、诛杀全族",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "cilei_huoyong"
+          ],
+          "mnemonic_tip": "名词用作动词，杀尽全族（如“谁得而族灭也”）",
+          "extra_distractors": [
+            "封赏、加官",
+            "流放、贬谪",
+            "宽恕、赦免"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_65cf_03",
+          "branch_id": "b_zu_65cf_65cf",
+          "trad_form": "族",
+          "pinyin": "zú",
+          "pos": "名词",
+          "gloss": "类/群",
+          "textbook_gloss_align": "类、群",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "聚在一起的同类事物（如“士大夫之族”）",
+          "extra_distractors": [
+            "单独、个别",
+            "异类、敌对",
+            "首领、长官"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_65cf_04",
+          "branch_id": "b_zu_65cf_65cf",
+          "trad_form": "族",
+          "pinyin": "zú",
+          "pos": "名词",
+          "gloss": "筋骨交错聚集处",
+          "textbook_gloss_align": "筋骨交错聚集之处",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "指事物交错聚结的地方（如《庖丁解牛》“每至于族”）",
+          "extra_distractors": [
+            "空隙、缝隙",
+            "平坦、顺滑",
+            "边缘、末端"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_65cf_05",
+          "branch_id": "b_zu_65cf_65cf",
+          "trad_form": "族",
+          "pinyin": "zú",
+          "pos": "形容词",
+          "gloss": "一般的/普通的",
+          "textbook_gloss_align": "众多的、一般的",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "指平常的、一般的（如“族庖月更刀”）",
+          "extra_distractors": [
+            "高明的、卓越",
+            "稀有的、珍贵",
+            "年老的、资深的"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zu_5352",
+      "char": "卒",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "xuci_18",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici",
+        "wb_gk_18_xuci",
+        "wb_grammar_special"
+      ],
+      "radical": "衣",
+      "ids_decomposition": "卒",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "seal_glyph_key": "U+5352",
+          "shuowen_raw": "隸人給事者衣爲卒。卒，衣有題識者。",
+          "shuowen_plain": "本义为“士兵、差役”。一队差役穿着统一的号衣列队站好，走到头就算办完了差事",
+          "extension_summary": "“卒”由本义“士兵、差役”出发，引申或虚化出士兵/差役、终了/死、终于/最终、通'猝'（突然）、终究、最终等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "士兵/差役",
+                "sense_id": "s_zu_5352_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "终了/死",
+                "sense_id": "s_zu_5352_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "终于/最终",
+                "sense_id": "s_zu_5352_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "通'猝'（突然）",
+                "sense_id": "s_zu_5352_04",
+                "node_type": "borrowed",
+                "tier": 1
+              },
+              {
+                "id": "n4",
+                "label": "终究、最终",
+                "sense_id": "s_zu_5352_05",
+                "node_type": "grammaticalized",
+                "tier": 1
+              },
+              {
+                "id": "n5",
+                "label": "终于",
+                "sense_id": "s_zu_5352_06",
+                "node_type": "grammaticalized",
+                "tier": 2
+              },
+              {
+                "id": "n6",
+                "label": "终究、到底（最终）",
+                "sense_id": "s_zu_5352_07",
+                "node_type": "grammaticalized",
+                "tier": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n3",
+                "relation": "loan",
+                "label": "通假"
+              },
+              {
+                "from": "n0",
+                "to": "n4",
+                "relation": "grammaticalization",
+                "label": "最终"
+              },
+              {
+                "from": "n1",
+                "to": "n5",
+                "relation": "grammaticalization",
+                "label": "终于"
+              },
+              {
+                "from": "n2",
+                "to": "n6",
+                "relation": "grammaticalization",
+                "label": "最终"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zu_5352_01",
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "pinyin": "zú",
+          "pos": "名词",
+          "gloss": "士兵/差役",
+          "textbook_gloss_align": "士兵、差役",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "读 zú，古代步兵，亦指差役",
+          "extra_distractors": [
+            "将帅、统领",
+            "百姓、农夫",
+            "谋士、策士"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_5352_02",
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "pinyin": "zú",
+          "pos": "动词",
+          "gloss": "终了/死",
+          "textbook_gloss_align": "终了、死亡",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "读 zú，完毕、终结，特指人死（大夫死曰卒）",
+          "extra_distractors": [
+            "出生、诞生",
+            "开始、起步",
+            "存活、延续"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_5352_03",
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "pinyin": "zú",
+          "pos": "副词",
+          "gloss": "终于/最终",
+          "textbook_gloss_align": "终于、最终",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "读 zú，时间副词，到底、终于",
+          "extra_distractors": [
+            "起初、最初",
+            "忽然、突然",
+            "立刻、马上"
+          ],
+          "conflict_group": "cg_zu_zhongyu",
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_5352_04",
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "pinyin": "cù",
+          "pos": "副词",
+          "gloss": "通'猝'（突然）",
+          "textbook_gloss_align": "通“猝”，突然",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "tongjia",
+            "podu"
+          ],
+          "mnemonic_tip": "通“猝”，读 cù，仓促、突然（如“卒然临之而不惊”）",
+          "extra_distractors": [
+            "缓慢、渐渐",
+            "预先、事先",
+            "一直、始终"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_5352_05",
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "pinyin": "zú",
+          "pos": "副词",
+          "gloss": "终究、最终",
+          "textbook_gloss_align": "终究、最终",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_zu"
+          ],
+          "mnemonic_tip": "虚词常用义：表示结果到底如此",
+          "extra_distractors": [
+            "起初、开始",
+            "仓促、急忙",
+            "大概、或许"
+          ],
+          "conflict_group": "cg_zu_zhongyu",
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_5352_06",
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "pinyin": "zú",
+          "pos": "副词",
+          "gloss": "终于",
+          "textbook_gloss_align": "终于",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_zu"
+          ],
+          "mnemonic_tip": "虚词常用义：到底、最后",
+          "extra_distractors": [
+            "曾经、已经",
+            "马上、立刻",
+            "忽然、骤然"
+          ],
+          "conflict_group": "cg_zu_zhongyu",
+          "verified": true
+        },
+        {
+          "sense_id": "s_zu_5352_07",
+          "branch_id": "b_zu_5352_5352",
+          "trad_form": "卒",
+          "pinyin": "zú",
+          "pos": "副词",
+          "gloss": "终究、到底",
+          "textbook_gloss_align": "终究、到底",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_zu"
+          ],
+          "mnemonic_tip": "虚词常用义：表示事情发展的最终结果",
+          "extra_distractors": [
+            "暂且、姑且",
+            "偶然、恰好",
+            "本来、原本"
+          ],
+          "conflict_group": "cg_zu_zhongyu",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zou_8d70",
+      "char": "走",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "走",
+      "ids_decomposition": "止夭",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zou_8d70_8d70",
+          "trad_form": "走",
+          "seal_glyph_key": "U+8D70",
+          "shuowen_raw": "趨也。从夭、止。夭止者，屈也。凡走之屬皆从走。",
+          "shuowen_plain": "本义为“跑”。一个人甩开双臂、迈开大步向前奔跑，脚下尘土飞扬",
+          "extension_summary": "“走”由本义“跑”出发，引申或虚化出跑、逃跑、奔向/趋向等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "跑",
+                "sense_id": "s_zou_8d70_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "逃跑",
+                "sense_id": "s_zou_8d70_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "奔向/趋向",
+                "sense_id": "s_zou_8d70_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zou_8d70_01",
+          "branch_id": "b_zou_8d70_8d70",
+          "trad_form": "走",
+          "pinyin": "zǒu",
+          "pos": "动词",
+          "gloss": "跑",
+          "textbook_gloss_align": "跑、疾走",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "古今异义：古文“走”指跑、快跑（“行”才是走）",
+          "extra_distractors": [
+            "慢步、散步",
+            "站立、停留",
+            "坐卧、休息"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zou_8d70_02",
+          "branch_id": "b_zou_8d70_8d70",
+          "trad_form": "走",
+          "pinyin": "zǒu",
+          "pos": "动词",
+          "gloss": "逃跑",
+          "textbook_gloss_align": "逃跑、逃亡",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "战败或遇险而逃跑（如“老翁逾墙走”）",
+          "extra_distractors": [
+            "追击、进攻",
+            "迎战、抵抗",
+            "投降、归顺"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zou_8d70_03",
+          "branch_id": "b_zou_8d70_8d70",
+          "trad_form": "走",
+          "pinyin": "zǒu",
+          "pos": "动词",
+          "gloss": "奔向/趋向",
+          "textbook_gloss_align": "奔向、趋向",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "朝着某个方向跑去、趋附（如“骊山北构而西折，直走咸阳”）",
+          "extra_distractors": [
+            "离开、背离",
+            "返回、退回",
+            "停留、盘桓"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zuo_5de6",
+      "char": "左",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "左",
+      "ids_decomposition": "工",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zuo_5de6_5de6",
+          "trad_form": "左",
+          "seal_glyph_key": "U+5DE6",
+          "shuowen_raw": "手相左助也。从𠂇、工。凡左之屬皆从左。",
+          "shuowen_plain": "本义为“左边”。一只左手举在身侧，替着右手搭把手，帮着一起干活",
+          "extension_summary": "“左”由本义“左边”出发，引申或虚化出左边、较低的地位、身边侍从、空出尊位等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "左边",
+                "sense_id": "s_zuo_5de6_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "较低的地位",
+                "sense_id": "s_zuo_5de6_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "身边侍从",
+                "sense_id": "s_zuo_5de6_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "空出尊位",
+                "sense_id": "s_zuo_5de6_04",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n3",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zuo_5de6_01",
+          "branch_id": "b_zuo_5de6_5de6",
+          "trad_form": "左",
+          "pinyin": "zuǒ",
+          "pos": "名词",
+          "gloss": "左边",
+          "textbook_gloss_align": "左边、左侧",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "方位名词，左边、东边",
+          "extra_distractors": [
+            "右边、右侧",
+            "前面、前方",
+            "后面、后方"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zuo_5de6_02",
+          "branch_id": "b_zuo_5de6_5de6",
+          "trad_form": "左",
+          "pinyin": "zuǒ",
+          "pos": "名词",
+          "gloss": "较低的地位",
+          "textbook_gloss_align": "较低的地位；降职",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "gujin_yiyi"
+          ],
+          "mnemonic_tip": "古人常以左为卑，故贬官称“左迁”",
+          "extra_distractors": [
+            "尊位、高位",
+            "升迁、提拔",
+            "平调、留任"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zuo_5de6_03",
+          "branch_id": "b_zuo_5de6_5de6",
+          "trad_form": "左",
+          "pinyin": "zuǒ",
+          "pos": "名词",
+          "gloss": "身边侍从",
+          "textbook_gloss_align": "左右侍从",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "在身边侍候的人，常作“左右”",
+          "extra_distractors": [
+            "远方宾客",
+            "敌国使者",
+            "地方官吏"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zuo_5de6_04",
+          "branch_id": "b_zuo_5de6_5de6",
+          "trad_form": "左",
+          "pinyin": "zuǒ",
+          "pos": "动词",
+          "gloss": "空出尊位",
+          "textbook_gloss_align": "空出左边的尊位",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "在车上空出左边尊位以待贤者（如“公子从车骑，虚左”）",
+          "extra_distractors": [
+            "占据上位",
+            "起身让座",
+            "并肩而坐"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_zuo_5750",
+      "char": "坐",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "土",
+      "ids_decomposition": "人畱土",
+      "etymology_branches": [
+        {
+          "branch_id": "b_zuo_5750_5750",
+          "trad_form": "坐",
+          "seal_glyph_key": "U+5750",
+          "shuowen_raw": "止也。从土，从畱省。土，所止也。此與畱同意。",
+          "shuowen_plain": "本义为“坐下（席地而坐）”。两个人面对面跪坐在一张土台上的席子里交谈",
+          "extension_summary": "“坐”由本义“坐下（席地而坐）”出发，引申或虚化出坐下、座位（通'座'）、犯罪/获罪、因为等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "坐下",
+                "sense_id": "s_zuo_5750_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "座位（通'座'）",
+                "sense_id": "s_zuo_5750_02",
+                "node_type": "borrowed",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "犯罪/获罪",
+                "sense_id": "s_zuo_5750_03",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n3",
+                "label": "因为",
+                "sense_id": "s_zuo_5750_04",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "loan",
+                "label": "通假"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n3",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_zuo_5750_01",
+          "branch_id": "b_zuo_5750_5750",
+          "trad_form": "坐",
+          "pinyin": "zuò",
+          "pos": "动词",
+          "gloss": "坐下",
+          "textbook_gloss_align": "坐下、跪坐",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "古人席地跪坐，引申为坐下",
+          "extra_distractors": [
+            "站立、起身",
+            "行走、奔跑",
+            "躺卧、安睡"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zuo_5750_02",
+          "branch_id": "b_zuo_5750_5750",
+          "trad_form": "坐",
+          "pinyin": "zuò",
+          "pos": "名词",
+          "gloss": "座位（通'座'）",
+          "textbook_gloss_align": "通“座”，座位",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "tongjia"
+          ],
+          "mnemonic_tip": "通“座”，坐席、座位",
+          "extra_distractors": [
+            "门户、台阶",
+            "车马、舟船",
+            "床榻、几案"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zuo_5750_03",
+          "branch_id": "b_zuo_5750_5750",
+          "trad_form": "坐",
+          "pinyin": "zuò",
+          "pos": "动词",
+          "gloss": "犯罪/获罪",
+          "textbook_gloss_align": "因……而获罪",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "触犯法律而获罪、被判罪（如“王曰，何坐？”）",
+          "extra_distractors": [
+            "立功、受赏",
+            "赦免、无罪",
+            "审判、断案"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_zuo_5750_04",
+          "branch_id": "b_zuo_5750_5750",
+          "trad_form": "坐",
+          "pinyin": "zuò",
+          "pos": "连词",
+          "gloss": "因为",
+          "textbook_gloss_align": "因为、由于",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "介词/连词，表示原因，译为“因为”（如“停车坐爱枫林晚”）",
+          "extra_distractors": [
+            "虽然、即使",
+            "如果、假如",
+            "然而、但是"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ceng_66fe",
+      "char": "曾",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "八",
+      "ids_decomposition": "八曰",
+      "etymology_branches": [
+        {
+          "branch_id": "b_ceng_66fe_66fe",
+          "trad_form": "曾",
+          "seal_glyph_key": "U+66FE",
+          "shuowen_raw": "詞之舒也。从八从曰，𡆧聲。",
+          "shuowen_plain": "本义为“重叠、重复（'甑'的初文）”。一口蒸锅里摞着两层甑，热气一层一层向上翻",
+          "extension_summary": "“曾”由本义“重叠、重复（'甑'的初文）”出发，引申或虚化出曾经、竟然/连……都、通'增'等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "曾经",
+                "sense_id": "s_ceng_66fe_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "竟然/连……都",
+                "sense_id": "s_ceng_66fe_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "通'增'",
+                "sense_id": "s_ceng_66fe_03",
+                "node_type": "borrowed",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "loan",
+                "label": "通假"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_ceng_66fe_01",
+          "branch_id": "b_ceng_66fe_66fe",
+          "trad_form": "曾",
+          "pinyin": "céng",
+          "pos": "副词",
+          "gloss": "曾经",
+          "textbook_gloss_align": "曾经",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "读 céng，时间副词，表示从前有过某事",
+          "extra_distractors": [
+            "将要、快要",
+            "正在、恰逢",
+            "从未、不曾"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ceng_66fe_02",
+          "branch_id": "b_ceng_66fe_66fe",
+          "trad_form": "曾",
+          "pinyin": "zēng",
+          "pos": "副词",
+          "gloss": "竟然/连……都",
+          "textbook_gloss_align": "竟然、连……都",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "podu"
+          ],
+          "mnemonic_tip": "破读 zēng，语气副词，常与否定词连用加强语气（如“曾不能毁山之一毛”）",
+          "extra_distractors": [
+            "果然、确实",
+            "大概、或许",
+            "已经、早已"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_ceng_66fe_03",
+          "branch_id": "b_ceng_66fe_66fe",
+          "trad_form": "曾",
+          "pinyin": "zēng",
+          "pos": "动词",
+          "gloss": "通'增'",
+          "textbook_gloss_align": "通“增”，增加",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "tongjia",
+            "podu"
+          ],
+          "mnemonic_tip": "通“增”，读 zēng，增加、增益（如“曾益其所不能”）",
+          "extra_distractors": [
+            "减少、削减",
+            "保持、维持",
+            "失去、丧失"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_chang_5c1d",
+      "char": "尝",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "旨",
+      "ids_decomposition": "尚旨",
+      "etymology_branches": [
+        {
+          "branch_id": "b_chang_5c1d_5617",
+          "trad_form": "嘗",
+          "seal_glyph_key": "U+5617",
+          "shuowen_raw": "口味之也。从旨尚聲。",
+          "shuowen_plain": "本义为“辨别滋味（品尝）”。一个人伸出舌头，正细细地辨别着口中食物的味道",
+          "extension_summary": "“嘗”由本义“辨别滋味（品尝）”出发，引申或虚化出品尝、经历、曾经等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "品尝",
+                "sense_id": "s_chang_5c1d_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "经历",
+                "sense_id": "s_chang_5c1d_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "曾经",
+                "sense_id": "s_chang_5c1d_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_chang_5c1d_01",
+          "branch_id": "b_chang_5c1d_5617",
+          "trad_form": "嘗",
+          "pinyin": "cháng",
+          "pos": "动词",
+          "gloss": "品尝",
+          "textbook_gloss_align": "品尝、尝试",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "本义为辨别滋味，即品尝、尝试",
+          "extra_distractors": [
+            "吞咽、饱食",
+            "厌恶、吐弃",
+            "饥饿、忍饥"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_chang_5c1d_02",
+          "branch_id": "b_chang_5c1d_5617",
+          "trad_form": "嘗",
+          "pinyin": "cháng",
+          "pos": "动词",
+          "gloss": "经历",
+          "textbook_gloss_align": "经历、体验",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "亲身经历、体验过",
+          "extra_distractors": [
+            "逃避、躲开",
+            "想象、猜测",
+            "忘记、遗忘"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_chang_5c1d_03",
+          "branch_id": "b_chang_5c1d_5617",
+          "trad_form": "嘗",
+          "pinyin": "cháng",
+          "pos": "副词",
+          "gloss": "曾经",
+          "textbook_gloss_align": "曾经",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "时间副词，表示过去做过，“曾经”",
+          "extra_distractors": [
+            "将要、即将",
+            "常常、总是",
+            "正在、刚刚"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_du_72ec",
+      "char": "独",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_zk_highfreq",
+        "wb_gk_120_shici"
+      ],
+      "radical": "犬",
+      "ids_decomposition": "犬蜀",
+      "etymology_branches": [
+        {
+          "branch_id": "b_du_72ec_7368",
+          "trad_form": "獨",
+          "seal_glyph_key": "U+7368",
+          "shuowen_raw": "犬相得而鬬也。从犬蜀聲。羊爲羣，犬爲獨也。一曰北嚻山有獨𤞞獸，如虎，白身，豕鬣，尾如馬。",
+          "shuowen_plain": "本义为“单独、独自”。一个人独自立在山头，四下张望，身边再无他人",
+          "extension_summary": "“獨”由本义“单独、独自”出发，引申或虚化出单独/独自、唯独/只、难道等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "单独/独自",
+                "sense_id": "s_du_72ec_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "唯独/只",
+                "sense_id": "s_du_72ec_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "难道",
+                "sense_id": "s_du_72ec_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_du_72ec_01",
+          "branch_id": "b_du_72ec_7368",
+          "trad_form": "獨",
+          "pinyin": "dú",
+          "pos": "副词",
+          "gloss": "单独/独自",
+          "textbook_gloss_align": "单独、独自",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "一个人、独自、孤单",
+          "extra_distractors": [
+            "共同、一起",
+            "相互、彼此",
+            "众多、成群"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_du_72ec_02",
+          "branch_id": "b_du_72ec_7368",
+          "trad_form": "獨",
+          "pinyin": "dú",
+          "pos": "副词",
+          "gloss": "唯独/只",
+          "textbook_gloss_align": "唯独、仅仅",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "范围副词，只有、唯独",
+          "extra_distractors": [
+            "全部、全都",
+            "大概、或许",
+            "已经、曾经"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_du_72ec_03",
+          "branch_id": "b_du_72ec_7368",
+          "trad_form": "獨",
+          "pinyin": "dú",
+          "pos": "副词",
+          "gloss": "难道",
+          "textbook_gloss_align": "难道、岂",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "反问语气副词，相当于“难道、岂”（如“独不见夫蜻蛉乎”）",
+          "extra_distractors": [
+            "果然、确实",
+            "大概、也许",
+            "因为、由于"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_duan_77ed",
+      "char": "短",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt3",
+        "hs_req2"
+      ],
+      "wordbook_ids": [
+        "wb_gk_120_shici"
+      ],
+      "radical": "矢",
+      "ids_decomposition": "矢豆",
+      "etymology_branches": [
+        {
+          "branch_id": "b_duan_77ed_77ed",
+          "trad_form": "短",
+          "seal_glyph_key": "U+77ED",
+          "shuowen_raw": "有所長短，以矢爲正。从矢豆聲。",
+          "shuowen_plain": "本义为“短（与'长'相对）”。一把尺子把两匹布比着量，长短优劣一下就分明",
+          "extension_summary": "“短”由本义“短（与'长'相对）”出发，引申或虚化出短/不足、短处/缺点、说坏话/诋毁等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "短/不足",
+                "sense_id": "s_duan_77ed_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "短处/缺点",
+                "sense_id": "s_duan_77ed_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "说坏话/诋毁",
+                "sense_id": "s_duan_77ed_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_duan_77ed_01",
+          "branch_id": "b_duan_77ed_77ed",
+          "trad_form": "短",
+          "pinyin": "duǎn",
+          "pos": "形容词",
+          "gloss": "短/不足",
+          "textbook_gloss_align": "短、不足",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "长度小，或寿命短、时间短",
+          "extra_distractors": [
+            "漫长、长久",
+            "高大、宏伟",
+            "充足、有余"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_duan_77ed_02",
+          "branch_id": "b_duan_77ed_77ed",
+          "trad_form": "短",
+          "pinyin": "duǎn",
+          "pos": "名词",
+          "gloss": "短处/缺点",
+          "textbook_gloss_align": "短处、缺点",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "过失、缺点、不足之处",
+          "extra_distractors": [
+            "长处、优点",
+            "功劳、成绩",
+            "才华、本领"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_duan_77ed_03",
+          "branch_id": "b_duan_77ed_77ed",
+          "trad_form": "短",
+          "pinyin": "duǎn",
+          "pos": "动词",
+          "gloss": "说坏话/诋毁",
+          "textbook_gloss_align": "说坏话、揭短",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "指出别人的短处，即诋毁、说坏话（如“令尹子兰闻之，大怒，卒使上官大夫短屈原于顷襄王”）",
+          "extra_distractors": [
+            "赞美、称颂",
+            "推荐、举荐",
+            "同情、怜悯"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_dai_8d37",
+      "char": "贷",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120"
+      ],
+      "wordbook_ids": [
+        "wb_gk_120_shici"
+      ],
+      "radical": "貝",
+      "ids_decomposition": "貝代",
+      "etymology_branches": [
+        {
+          "branch_id": "b_dai_8d37_8cb8",
+          "trad_form": "貸",
+          "seal_glyph_key": "U+8CB8",
+          "shuowen_raw": "施也。从貝代聲。",
+          "shuowen_plain": "本义为“借出、借入（借贷）”。两双手一递一接：一手把钱送出去，一手把钱接进来",
+          "extension_summary": "“貸”由本义“借出、借入（借贷）”出发，引申或虚化出借出/借入、宽恕/饶恕等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "借出/借入",
+                "sense_id": "s_dai_8d37_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "宽恕/饶恕",
+                "sense_id": "s_dai_8d37_02",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_dai_8d37_01",
+          "branch_id": "b_dai_8d37_8cb8",
+          "trad_form": "貸",
+          "pinyin": "dài",
+          "pos": "动词",
+          "gloss": "借出/借入",
+          "textbook_gloss_align": "借出、借给",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "施予、借出（或借入）财物",
+          "extra_distractors": [
+            "归还、偿还",
+            "抢夺、侵吞",
+            "积攒、储藏"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_dai_8d37_02",
+          "branch_id": "b_dai_8d37_8cb8",
+          "trad_form": "貸",
+          "pinyin": "dài",
+          "pos": "动词",
+          "gloss": "宽恕/饶恕",
+          "textbook_gloss_align": "宽恕、饶恕",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "宽容、饶恕罪过（常用于否定“严惩不贷”）",
+          "extra_distractors": [
+            "严惩、处罚",
+            "冤枉、诬陷",
+            "报复、记恨"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_dai_902e",
+      "char": "逮",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt3"
+      ],
+      "wordbook_ids": [
+        "wb_gk_120_shici"
+      ],
+      "radical": "辵",
+      "ids_decomposition": "辵隶",
+      "etymology_branches": [
+        {
+          "branch_id": "b_dai_902e_902e",
+          "trad_form": "逮",
+          "seal_glyph_key": "U+902E",
+          "shuowen_raw": "唐逮，及也。从辵隶聲。",
+          "shuowen_plain": "本义为“及、赶上”。一个人踮起脚、伸长手臂，去够前方够不着的东西",
+          "extension_summary": "“逮”由本义“及、赶上”出发，引申或虚化出及/赶上、等到、逮捕等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "及/赶上",
+                "sense_id": "s_dai_902e_01",
+                "node_type": "root",
+                "tier": 0
+              },
+              {
+                "id": "n1",
+                "label": "等到",
+                "sense_id": "s_dai_902e_02",
+                "node_type": "extended",
+                "tier": 1
+              },
+              {
+                "id": "n2",
+                "label": "逮捕",
+                "sense_id": "s_dai_902e_03",
+                "node_type": "extended",
+                "tier": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "n0",
+                "to": "n1",
+                "relation": "extension",
+                "label": "引申"
+              },
+              {
+                "from": "n0",
+                "to": "n2",
+                "relation": "extension",
+                "label": "引申"
+              }
+            ]
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_dai_902e_01",
+          "branch_id": "b_dai_902e_902e",
+          "trad_form": "逮",
+          "pinyin": "dài",
+          "pos": "动词",
+          "gloss": "及/赶上",
+          "textbook_gloss_align": "及、赶上",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "从后面追及、赶上",
+          "extra_distractors": [
+            "落后、不及",
+            "逃离、躲开",
+            "等待、停留"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_dai_902e_02",
+          "branch_id": "b_dai_902e_902e",
+          "trad_form": "逮",
+          "pinyin": "dài",
+          "pos": "介词",
+          "gloss": "等到",
+          "textbook_gloss_align": "等到、到了",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "时间介词/动词，等到（如“逮奉圣朝”）",
+          "extra_distractors": [
+            "自从、从前",
+            "趁着、借助",
+            "虽然、即使"
+          ],
+          "conflict_group": null,
+          "verified": true
+        },
+        {
+          "sense_id": "s_dai_902e_03",
+          "branch_id": "b_dai_902e_902e",
+          "trad_form": "逮",
+          "pinyin": "dài",
+          "pos": "动词",
+          "gloss": "逮捕",
+          "textbook_gloss_align": "逮捕、拘捕",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "捉拿、逮捕（如“逮系狱”）",
+          "extra_distractors": [
+            "释放、赦免",
+            "护送、陪同",
+            "逃亡、潜逃"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "entry_id": "e_du_7779",
+      "char": "睹",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_req1"
+      ],
+      "wordbook_ids": [
+        "wb_gk_120_shici"
+      ],
+      "radical": "目",
+      "ids_decomposition": "目見者",
+      "etymology_branches": [
+        {
+          "branch_id": "b_du_7779_7779",
+          "trad_form": "睹",
+          "seal_glyph_key": "U+7779",
+          "shuowen_raw": "見也。从目者聲。",
+          "shuowen_plain": "本义为“看见”。一只眼睛盯着眼前的东西，看在眼里，记在心里",
+          "extension_summary": "“睹”由本义“看见”出发，引申或虚化出看见等核心义项。",
+          "sense_graph": {
+            "nodes": [
+              {
+                "id": "n0",
+                "label": "看见",
+                "sense_id": "s_du_7779_01",
+                "node_type": "root",
+                "tier": 0
+              }
+            ],
+            "edges": []
+          }
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "s_du_7779_01",
+          "branch_id": "b_du_7779_7779",
+          "trad_form": "睹",
+          "pinyin": "dǔ",
+          "pos": "动词",
+          "gloss": "看见",
+          "textbook_gloss_align": "看见、目睹",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "mnemonic_tip": "亲眼看到、看见",
+          "extra_distractors": [
+            "听见、闻及",
+            "遮蔽、隐藏",
+            "想象、揣测"
+          ],
+          "conflict_group": null,
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "sent_zhi_6cbb_01_001",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_01",
+      "text": "欲治其国者，先齐其家",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "想要治理好自己的国家，先要整治好自己的家庭",
+      "source": {
+        "work": "礼记·大学之道",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "欲治其国者，先齐其家",
+      "audio_key": "sent_zhi_6cbb_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_02_001",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_02",
+      "text": "君有疾在腠理，不治将恐深",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "您的病在皮肤纹理之间，不医治恐怕要加重",
+      "source": {
+        "work": "扁鹊见蔡桓公",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "君有疾在腠理，不治将恐深",
+      "audio_key": "sent_zhi_6cbb_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_03_001",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_03",
+      "text": "不效则治臣之罪，以告先帝之灵",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "如果不能奏效就惩治我的罪过，来禀告先帝的在天之灵",
+      "source": {
+        "work": "出师表",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "不效则治臣之罪，以告先帝之灵",
+      "audio_key": "sent_zhi_6cbb_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_04_001",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_04",
+      "text": "博闻强志，明于治乱，娴于辞令",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "见闻广博、记忆力强，通晓国家太平与动乱的道理，擅长外交辞令",
+      "source": {
+        "work": "屈原列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "博闻强志，明于治乱，娴于辞令",
+      "audio_key": "sent_zhi_6cbb_04_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_05_001",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_05",
+      "text": "此惟救死而恐不赡，奚暇治礼义哉",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "这样只把自己从死亡中救出来还怕来不及，哪里有空闲讲求礼义呢",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "此惟救死而恐不赡，奚暇治礼义哉",
+      "audio_key": "sent_zhi_6cbb_05_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_05_002",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_05",
+      "text": "此惟救死而恐不赡，奚暇治礼义哉！",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "（齐桓晋文之事）治：研究/讲求；奚暇治礼义哉：哪有空闲讲求礼义",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "此惟救死而恐不赡，奚暇治礼义哉！",
+      "audio_key": "sent_zhi_6cbb_05_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_01_002",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_01",
+      "text": "古之欲明明德于天下者，先治其国",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "（大学之道）治：治理；治其国：治理国家",
+      "source": {
+        "work": "大学之道",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "古之欲明明德于天下者，先治其国",
+      "audio_key": "sent_zhi_6cbb_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_01_003",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_01",
+      "text": "为之于未有，治之于未乱。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "（老子四章）治：治理；治之于未乱：在未乱之时治理",
+      "source": {
+        "work": "老子四章",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "为之于未有，治之于未乱。",
+      "audio_key": "sent_zhi_6cbb_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_01_004",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_01",
+      "text": "以不忍人之心，行不忍人之政，治天下可运之掌上。",
+      "target_span": [
+        14,
+        15
+      ],
+      "translation": "（人皆有不忍人之心）治：治理；治天下：治理天下",
+      "source": {
+        "work": "人皆有不忍人之心",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "以不忍人之心，行不忍人之政，治天下可运之掌上。",
+      "audio_key": "sent_zhi_6cbb_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_04_002",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_04",
+      "text": "若使天下兼相爱，国与国不相攻，家与家不相乱，盗贼无有，君臣父子皆能孝慈，若此，则天下治。",
+      "target_span": [
+        42,
+        43
+      ],
+      "translation": "（兼爱）治：太平/安定；天下治：天下得到治理",
+      "source": {
+        "work": "兼爱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "若使天下兼相爱，国与国不相攻，家与家不相乱，盗贼无有，君臣父子皆能孝慈，若此，则天下治。",
+      "audio_key": "sent_zhi_6cbb_04_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_04_003",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_04",
+      "text": "故天下兼相爱则治，交相恶则乱。",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（兼爱）治：太平/安定；天下治：天下得到治理",
+      "source": {
+        "work": "兼爱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "故天下兼相爱则治，交相恶则乱。",
+      "audio_key": "sent_zhi_6cbb_04_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhi_6cbb_04_004",
+      "entry_id": "e_zhi_6cbb",
+      "sense_id": "s_zhi_6cbb_04",
+      "text": "博闻强志，明于治乱，娴于辞令。",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（屈原列传）治：太平；明于治乱／治乱之条贯：治，太平（与“乱”相对）",
+      "source": {
+        "work": "屈原列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "博闻强志，明于治乱，娴于辞令。",
+      "audio_key": "sent_zhi_6cbb_04_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_01_001",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_01",
+      "text": "诸郡县苦秦吏者，皆刑其长吏",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "各郡县苦于秦朝官吏统治的人，都惩罚当地郡县长官",
+      "source": {
+        "work": "陈涉世家",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "诸郡县苦秦吏者，皆刑其长吏",
+      "audio_key": "sent_zhu_8bf8_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_02_001",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_02",
+      "text": "投诸渤海之尾，隐土之北",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "把它投放到渤海边上、隐土北面",
+      "source": {
+        "work": "愚公移山",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "投诸渤海之尾，隐土之北",
+      "audio_key": "sent_zhu_8bf8_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_03_001",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_03",
+      "text": "王尝语庄子以好乐，有诸",
+      "target_span": [
+        10,
+        11
+      ],
+      "translation": "大王曾经把爱好音乐的事告诉庄暴，有这回事吗",
+      "source": {
+        "work": "孟子·梁惠王下",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "王尝语庄子以好乐，有诸",
+      "audio_key": "sent_zhu_8bf8_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_01_002",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_01",
+      "text": "宗庙会同，非诸侯而何？",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "（子路、曾皙、冉有、公西华侍坐）诸：众/各；诸侯：各国的国君",
+      "source": {
+        "work": "子路、曾皙、冉有、公西华侍坐",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "宗庙会同，非诸侯而何？",
+      "audio_key": "sent_zhu_8bf8_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_03_002",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_03",
+      "text": "不识有诸？",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "（齐桓晋文之事）诸：之乎（兼词）；不识有诸：不知道有没有这件事",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "不识有诸？",
+      "audio_key": "sent_zhu_8bf8_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_02_002",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_02",
+      "text": "言举斯心加诸彼而已。",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "（齐桓晋文之事）诸：之于（兼词）；加诸彼：施加在别人身上",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "言举斯心加诸彼而已。",
+      "audio_key": "sent_zhu_8bf8_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_01_003",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_01",
+      "text": "抑王兴甲兵，危士臣，构怨于诸侯，然后快于心与？",
+      "target_span": [
+        13,
+        14
+      ],
+      "translation": "（齐桓晋文之事）诸：众/各",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "抑王兴甲兵，危士臣，构怨于诸侯，然后快于心与？",
+      "audio_key": "sent_zhu_8bf8_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_01_004",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_01",
+      "text": "王之诸臣皆足以供之，而王岂为是哉？",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "（齐桓晋文之事）诸：众/各",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "王之诸臣皆足以供之，而王岂为是哉？",
+      "audio_key": "sent_zhu_8bf8_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_02_003",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_02",
+      "text": "吾妻归宁，述诸小妹语曰：“闻姊家有阁子，且何谓阁子也？",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "（项脊轩志）诸：之于（兼词）",
+      "source": {
+        "work": "项脊轩志",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "吾妻归宁，述诸小妹语曰：“闻姊家有阁子，且何谓阁子也？",
+      "audio_key": "sent_zhu_8bf8_02_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zhu_8bf8_02_004",
+      "entry_id": "e_zhu_8bf8",
+      "sense_id": "s_zhu_8bf8_02",
+      "text": "或取诸怀抱，悟言一室之内",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "（兰亭集序）诸：之于（兼词）",
+      "source": {
+        "work": "兰亭集序",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "或取诸怀抱，悟言一室之内",
+      "audio_key": "sent_zhu_8bf8_02_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_01_001",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_01",
+      "text": "贼仁者谓之贼，贼义者谓之残",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "伤害仁爱的人叫做贼，伤害道义的人叫做残",
+      "source": {
+        "work": "孟子·梁惠王下",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [],
+      "tts_text": "贼仁者谓之贼，贼义者谓之残",
+      "audio_key": "sent_zei_8d3c_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_02_001",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_02",
+      "text": "贼二人得我，我幸皆杀之矣",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "两个贼人捉住了我，我幸好把他们全都杀了",
+      "source": {
+        "work": "童区寄传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "贼二人得我，我幸皆杀之矣",
+      "audio_key": "sent_zei_8d3c_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_03_001",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_03",
+      "text": "操虽托名汉相，其实汉贼也",
+      "target_span": [
+        10,
+        11
+      ],
+      "translation": "曹操虽然名义上是汉朝的丞相，实际上是汉朝的奸贼",
+      "source": {
+        "work": "赤壁之战",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "操虽托名汉相，其实汉贼也",
+      "audio_key": "sent_zei_8d3c_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_01_002",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_01",
+      "text": "有是四端而自谓不能者，自贼者也",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "（人皆有不忍人之心）贼：害/杀害；自贼：伤害自己（的本性）；贼其君：伤害他的君主",
+      "source": {
+        "work": "人皆有不忍人之心",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [],
+      "tts_text": "有是四端而自谓不能者，自贼者也",
+      "audio_key": "sent_zei_8d3c_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_01_003",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_01",
+      "text": "谓其君不能者，贼其君者也。",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（人皆有不忍人之心）贼：害/杀害；自贼：伤害自己（的本性）；贼其君：伤害他的君主",
+      "source": {
+        "work": "人皆有不忍人之心",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [],
+      "tts_text": "谓其君不能者，贼其君者也。",
+      "audio_key": "sent_zei_8d3c_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_01_004",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_01",
+      "text": "贼爱其身，不爱人，故贼人以利其身。",
+      "target_span": [
+        10,
+        11
+      ],
+      "translation": "（兼爱）贼：害/杀害；贼人／谁贼：残害（他人）",
+      "source": {
+        "work": "兼爱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [],
+      "tts_text": "贼爱其身，不爱人，故贼人以利其身。",
+      "audio_key": "sent_zei_8d3c_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_02_002",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_02",
+      "text": "虽至天下之为盗贼者亦然：盗爱其室，不爱异室，故窃异室以利其室",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（兼爱）贼：刺客；贼：劫掠残害他人的人（盗贼）",
+      "source": {
+        "work": "兼爱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "虽至天下之为盗贼者亦然：盗爱其室，不爱异室，故窃异室以利其室",
+      "audio_key": "sent_zei_8d3c_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_02_003",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_02",
+      "text": "贼爱其身，不爱人，故贼人以利其身。",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（兼爱）贼：刺客；贼：劫掠残害他人的人（盗贼）",
+      "source": {
+        "work": "兼爱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "贼爱其身，不爱人，故贼人以利其身。",
+      "audio_key": "sent_zei_8d3c_02_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_02_004",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_02",
+      "text": "犹有盗贼乎？",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "（兼爱）贼：刺客；贼：劫掠残害他人的人（盗贼）",
+      "source": {
+        "work": "兼爱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "犹有盗贼乎？",
+      "audio_key": "sent_zei_8d3c_02_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zei_8d3c_03_002",
+      "entry_id": "e_zei_8d3c",
+      "sense_id": "s_zei_8d3c_03",
+      "text": "汉家烟尘在东北，汉将辞家破残贼。",
+      "target_span": [
+        14,
+        15
+      ],
+      "translation": "（燕歌行）贼：敌人；汉将辞家破残贼：残暴的敌人",
+      "source": {
+        "work": "燕歌行",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "汉家烟尘在东北，汉将辞家破残贼。",
+      "audio_key": "sent_zei_8d3c_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_01_001",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_01",
+      "text": "山东豪俊遂并起而亡秦族矣",
+      "target_span": [
+        10,
+        11
+      ],
+      "translation": "崤山以东的英雄豪杰于是一齐起来，使秦朝的宗族灭亡了",
+      "source": {
+        "work": "过秦论",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "山东豪俊遂并起而亡秦族矣",
+      "audio_key": "sent_zu_65cf_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_02_001",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_02",
+      "text": "族秦者秦也，非天下也",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "灭掉秦族的是秦朝自己，不是天下的人",
+      "source": {
+        "work": "阿房宫赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "cilei_huoyong"
+      ],
+      "context_pinyin": [],
+      "tts_text": "族秦者秦也，非天下也",
+      "audio_key": "sent_zu_65cf_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_03_001",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_03",
+      "text": "士大夫之族，曰师曰弟子云者，则群聚而笑之",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "士大夫这一类人，说到谁是老师谁是弟子这样的话，就聚在一起嘲笑他",
+      "source": {
+        "work": "师说",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "士大夫之族，曰师曰弟子云者，则群聚而笑之",
+      "audio_key": "sent_zu_65cf_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_04_001",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_04",
+      "text": "每至于族，吾见其难为，怵然为戒",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "每当碰到筋骨交错聚集的地方，我看到难以下刀，就小心翼翼地警惕起来",
+      "source": {
+        "work": "庖丁解牛",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "每至于族，吾见其难为，怵然为戒",
+      "audio_key": "sent_zu_65cf_04_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_05_001",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_05",
+      "text": "良庖岁更刀，割也；族庖月更刀，折也",
+      "target_span": [
+        9,
+        10
+      ],
+      "translation": "好厨师一年换一把刀，因为他们是用刀割肉；一般的厨师一个月就换一把刀，因为他们是用刀砍骨头",
+      "source": {
+        "work": "庖丁解牛",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "良庖岁更刀，割也；族庖月更刀，折也",
+      "audio_key": "sent_zu_65cf_05_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_03_002",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_03",
+      "text": "士大夫之族，曰师曰弟子云者，则群聚而笑之。",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "（师说）族：类/群；士大夫之族：这一类人",
+      "source": {
+        "work": "师说",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "士大夫之族，曰师曰弟子云者，则群聚而笑之。",
+      "audio_key": "sent_zu_65cf_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_05_002",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_05",
+      "text": "族庖月更刀，折也。",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（庖丁解牛）族：一般的/普通的；族庖：普通的厨师",
+      "source": {
+        "work": "庖丁解牛",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "族庖月更刀，折也。",
+      "audio_key": "sent_zu_65cf_05_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_04_002",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_04",
+      "text": "虽然，每至于族，吾见其难为，怵然为戒，视为止，行为迟，动刀甚微。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "（庖丁解牛）族：筋骨交错聚集处；每至于族",
+      "source": {
+        "work": "庖丁解牛",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "虽然，每至于族，吾见其难为，怵然为戒，视为止，行为迟，动刀甚微。",
+      "audio_key": "sent_zu_65cf_04_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_02_002",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_02",
+      "text": "族秦者，秦也，非天下也。",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（阿房宫赋）族：灭族；族秦者，秦也。名词作动词",
+      "source": {
+        "work": "阿房宫赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "cilei_huoyong"
+      ],
+      "context_pinyin": [],
+      "tts_text": "族秦者，秦也，非天下也。",
+      "audio_key": "sent_zu_65cf_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_02_003",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_02",
+      "text": "使秦复爱六国之人，则递三世可至万世而为君，谁得而族灭也？",
+      "target_span": [
+        24,
+        25
+      ],
+      "translation": "（阿房宫赋）族：灭族；族秦者，秦也。名词作动词",
+      "source": {
+        "work": "阿房宫赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "cilei_huoyong"
+      ],
+      "context_pinyin": [],
+      "tts_text": "使秦复爱六国之人，则递三世可至万世而为君，谁得而族灭也？",
+      "audio_key": "sent_zu_65cf_02_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_01_002",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_01",
+      "text": "聚族而谋曰：‘我世世为洴澼絖，不过数金",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "（五石之瓠）族：家族/宗族；聚族而谋：聚集全家人商量",
+      "source": {
+        "work": "五石之瓠",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "聚族而谋曰：‘我世世为洴澼絖，不过数金",
+      "audio_key": "sent_zu_65cf_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_02_004",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_02",
+      "text": "收族陵家，为世大戮，陵尚复何顾乎？",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "（苏武传）族：灭族；收族陵家：诛杀其家族",
+      "source": {
+        "work": "苏武传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [
+        "cilei_huoyong"
+      ],
+      "context_pinyin": [],
+      "tts_text": "收族陵家，为世大戮，陵尚复何顾乎？",
+      "audio_key": "sent_zu_65cf_02_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_65cf_01_003",
+      "entry_id": "e_zu_65cf",
+      "sense_id": "s_zu_65cf_01",
+      "text": "山东豪俊遂并起而亡秦族矣。",
+      "target_span": [
+        10,
+        11
+      ],
+      "translation": "（过秦论）族：家族；遂并起而亡秦族：秦朝宗族",
+      "source": {
+        "work": "过秦论",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "山东豪俊遂并起而亡秦族矣。",
+      "audio_key": "sent_zu_65cf_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_01_001",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_01",
+      "text": "旦日飨士卒，为击破沛公军",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "第二天犒劳士兵，替我击败沛公的军队",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "旦日飨士卒，为击破沛公军",
+      "audio_key": "sent_zu_5352_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_02_001",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_02",
+      "text": "年六十二，永和四年卒",
+      "target_span": [
+        9,
+        10
+      ],
+      "translation": "（张衡）享年六十二岁，在永和四年去世",
+      "source": {
+        "work": "张衡传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "年六十二，永和四年卒",
+      "audio_key": "sent_zu_5352_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_03_001",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_03",
+      "text": "卒相与欢，为刎颈之交",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（两人）终于彼此和好，成为誓同生死的朋友",
+      "source": {
+        "work": "廉颇蔺相如列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "卒相与欢，为刎颈之交",
+      "audio_key": "sent_zu_5352_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_03_002",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_03",
+      "text": "盈虚者如彼，而卒莫消长也",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（月亮）像那样时圆时缺，却终究没有一点增减",
+      "source": {
+        "work": "赤壁赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "盈虚者如彼，而卒莫消长也",
+      "audio_key": "sent_zu_5352_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_04_001",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_04",
+      "text": "卒起不意，尽失其度",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（事情）突然发生，出乎意料，群臣全都失去了常态",
+      "source": {
+        "work": "荆轲刺秦王",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [
+        "podu",
+        "tongjia"
+      ],
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "卒",
+          "pinyin": "cù",
+          "note": "通'猝'（突然）"
+        }
+      ],
+      "tts_text": "猝起不意，尽失其度",
+      "audio_key": "sent_zu_5352_04_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_05_001",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_05",
+      "text": "盈虚者如彼，而卒莫消长也",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（月亮）时圆时缺像那样变化，却终究没有一点增减",
+      "source": {
+        "work": "赤壁赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [
+        "xuci_usage",
+        "xuci_zu"
+      ],
+      "context_pinyin": [],
+      "tts_text": "盈虚者如彼，而卒莫消长也",
+      "audio_key": "sent_zu_5352_05_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_06_001",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_06",
+      "text": "卒相与欢，为刎颈之交",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（将相）终于彼此和好，成为誓同生死的朋友",
+      "source": {
+        "work": "廉颇蔺相如列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [
+        "xuci_usage",
+        "xuci_zu"
+      ],
+      "context_pinyin": [],
+      "tts_text": "卒相与欢，为刎颈之交",
+      "audio_key": "sent_zu_5352_06_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_07_001",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_07",
+      "text": "嗟夫！谁知吾卒先汝而死乎",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "唉！谁知道我终究还是比你先死呢",
+      "source": {
+        "work": "与妻书",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "xuci_usage",
+        "xuci_zu"
+      ],
+      "context_pinyin": [],
+      "tts_text": "嗟夫！谁知吾卒先汝而死乎",
+      "audio_key": "sent_zu_5352_07_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_03_003",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_03",
+      "text": "盈虚者如彼，而卒莫消长也。",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "（赤壁赋）卒：最终；而卒莫消长也",
+      "source": {
+        "work": "赤壁赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "盈虚者如彼，而卒莫消长也。",
+      "audio_key": "sent_zu_5352_03_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_01_002",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_01",
+      "text": "项羽大怒，曰：\"旦日飨士卒，为击破沛公军！",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "（鸿门宴）卒：士兵",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "项羽大怒，曰：\"旦日飨士卒，为击破沛公军！",
+      "audio_key": "sent_zu_5352_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_01_003",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_01",
+      "text": "良曰：\"料大王士卒足以当项王乎？",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "（鸿门宴）卒：士兵",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "良曰：\"料大王士卒足以当项王乎？",
+      "audio_key": "sent_zu_5352_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_01_004",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_01",
+      "text": "戍卒叫，函谷举，楚人一炬，可怜焦土。",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "（阿房宫赋）卒：士兵；戍卒叫：戍边的士卒呐喊起来",
+      "source": {
+        "work": "阿房宫赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "戍卒叫，函谷举，楚人一炬，可怜焦土。",
+      "audio_key": "sent_zu_5352_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zu_5352_03_004",
+      "entry_id": "e_zu_5352",
+      "sense_id": "s_zu_5352_03",
+      "text": "谁知吾卒先汝而死乎？",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "（与妻书）卒：最终；谁知吾卒先汝而死乎",
+      "source": {
+        "work": "与妻书",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "谁知吾卒先汝而死乎？",
+      "audio_key": "sent_zu_5352_03_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zou_8d70_01_001",
+      "entry_id": "e_zou_8d70",
+      "sense_id": "s_zou_8d70_01",
+      "text": "双兔傍地走，安能辨我是雄雌",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "雄雌两只兔子贴着地面奔跑，怎么能分辨我是雄是雌",
+      "source": {
+        "work": "木兰诗",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [],
+      "tts_text": "双兔傍地走，安能辨我是雄雌",
+      "audio_key": "sent_zou_8d70_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zou_8d70_02_001",
+      "entry_id": "e_zou_8d70",
+      "sense_id": "s_zou_8d70_02",
+      "text": "填然鼓之，兵刃既接，弃甲曳兵而走",
+      "target_span": [
+        15,
+        16
+      ],
+      "translation": "咚咚地敲响战鼓，兵器已经交锋，就抛弃铠甲、拖着兵器逃跑",
+      "source": {
+        "work": "寡人之于国也",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "填然鼓之，兵刃既接，弃甲曳兵而走",
+      "audio_key": "sent_zou_8d70_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zou_8d70_02_002",
+      "entry_id": "e_zou_8d70",
+      "sense_id": "s_zou_8d70_02",
+      "text": "老翁逾墙走，老妇出门看",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "老翁翻墙逃跑了，老妇出门去应付",
+      "source": {
+        "work": "石壕吏",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "老翁逾墙走，老妇出门看",
+      "audio_key": "sent_zou_8d70_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zou_8d70_03_001",
+      "entry_id": "e_zou_8d70",
+      "sense_id": "s_zou_8d70_03",
+      "text": "骊山北构而西折，直走咸阳",
+      "target_span": [
+        9,
+        10
+      ],
+      "translation": "（阿房宫）从骊山向北构建，向西折去，一直延伸到咸阳",
+      "source": {
+        "work": "阿房宫赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "骊山北构而西折，直走咸阳",
+      "audio_key": "sent_zou_8d70_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zou_8d70_01_002",
+      "entry_id": "e_zou_8d70",
+      "sense_id": "s_zou_8d70_01",
+      "text": "沛公则置车骑，脱身独骑，与樊哙、夏侯婴、靳强、纪信等四人持剑盾步走，从郦山下，道芷阳间行。",
+      "target_span": [
+        32,
+        33
+      ],
+      "translation": "（鸿门宴）走：跑；步走：徒步跑",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "骑",
+          "pinyin": "qí",
+          "note": "大陆统编版教材已按现行普通话审音统读 qí"
+        },
+        {
+          "index": 10,
+          "char": "骑",
+          "pinyin": "qí",
+          "note": "大陆统编版教材已按现行普通话审音统读 qí"
+        }
+      ],
+      "tts_text": "沛公则置车骑，脱身独骑，与樊哙、夏侯婴、靳强、纪信等四人持剑盾步走，从郦山下，道芷阳间行。",
+      "audio_key": "sent_zou_8d70_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zou_8d70_03_002",
+      "entry_id": "e_zou_8d70",
+      "sense_id": "s_zou_8d70_03",
+      "text": "骊山北构而西折，直走咸阳。",
+      "target_span": [
+        9,
+        10
+      ],
+      "translation": "（阿房宫赋）走：奔向/趋向；直走咸阳",
+      "source": {
+        "work": "阿房宫赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "骊山北构而西折，直走咸阳。",
+      "audio_key": "sent_zou_8d70_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_01_001",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_01",
+      "text": "左手持刀尺，右手执绫罗",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（兰芝）左手拿着剪刀和尺子，右手拿着绫罗绸缎",
+      "source": {
+        "work": "孔雀东南飞（并序）",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "左手持刀尺，右手执绫罗",
+      "audio_key": "sent_zuo_5de6_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_02_001",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_02",
+      "text": "元和十年，予左迁九江郡司马",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "元和十年，我被贬官为九江郡司马",
+      "source": {
+        "work": "琵琶行（并序）",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [
+        "gujin_yiyi"
+      ],
+      "context_pinyin": [],
+      "tts_text": "元和十年，予左迁九江郡司马",
+      "audio_key": "sent_zuo_5de6_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_03_001",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_03",
+      "text": "左右欲刃相如，相如张目叱之，左右皆靡",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "秦王身边的侍从想杀死蔺相如，相如瞪眼呵斥他们，侍从们都吓得退却",
+      "source": {
+        "work": "廉颇蔺相如列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "左右欲刃相如，相如张目叱之，左右皆靡",
+      "audio_key": "sent_zuo_5de6_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_04_001",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_04",
+      "text": "公子从车骑，虚左，自迎夷门侯生",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "公子带着车马，空出左边的尊位，亲自去迎接夷门的侯生",
+      "source": {
+        "work": "信陵君窃符救赵",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "骑",
+          "pinyin": "qí",
+          "note": "大陆统编版教材已按现行普通话审音统读 qí"
+        }
+      ],
+      "tts_text": "公子从车骑，虚左，自迎夷门侯生",
+      "audio_key": "sent_zuo_5de6_04_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_01_002",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_01",
+      "text": "沛公左司马曹无伤使人言于项羽曰：\"沛公欲王关中，使子婴为相，珍宝尽有之。",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "（鸿门宴）左：左边；左司马、左尹：官名",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 20,
+          "char": "王",
+          "pinyin": "wàng",
+          "note": "podu:王"
+        }
+      ],
+      "tts_text": "沛公左司马曹无伤使人言于项羽曰：\"沛公欲旺关中，使子婴为相，珍宝尽有之。",
+      "audio_key": "sent_zuo_5de6_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_01_003",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_01",
+      "text": "楚左尹项伯者，项羽季父也，素善留侯张良。",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "（鸿门宴）左：左边；左司马、左尹：官名",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "楚左尹项伯者，项羽季父也，素善留侯张良。",
+      "audio_key": "sent_zuo_5de6_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_01_004",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_01",
+      "text": "项王曰：\"此沛公左司马曹无伤言之。",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "（鸿门宴）左：左边；左司马、左尹：官名",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "项王曰：\"此沛公左司马曹无伤言之。",
+      "audio_key": "sent_zuo_5de6_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5de6_03_002",
+      "entry_id": "e_zuo_5de6",
+      "sense_id": "s_zuo_5de6_03",
+      "text": "单于视左右而惊，谢汉使曰：“武等实在。",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "（苏武传）左：身边侍从；单于视左右而惊：左右，身边的人",
+      "source": {
+        "work": "苏武传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 1,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text": "单于视左右而惊，谢汉使曰：“武等实在。",
+      "audio_key": "sent_zuo_5de6_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_01_001",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_01",
+      "text": "项王、项伯东向坐；亚父南向坐——亚父者，范增也",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "项王、项伯朝东坐；范增朝南坐——亚父就是范增",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "项王、项伯东向坐；亚父南向坐——亚父者，范增也",
+      "audio_key": "sent_zuo_5750_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_02_001",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_02",
+      "text": "项王则受璧，置之坐上",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "项王就接受了玉璧，把它放在座位上",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "tongjia"
+      ],
+      "context_pinyin": [],
+      "tts_text": "项王则受璧，置之坐上",
+      "audio_key": "sent_zuo_5750_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_03_001",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_03",
+      "text": "王曰：'何坐？'曰：'坐盗。'",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "楚王问：'犯了什么罪？'回答：'犯了偷窃罪。'",
+      "source": {
+        "work": "晏子使楚",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "王曰：'何坐？'曰：'坐盗。'",
+      "audio_key": "sent_zuo_5750_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_04_001",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_04",
+      "text": "停车坐爱枫林晚，霜叶红于二月花",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "停下车来是因为喜爱傍晚的枫林，经霜的枫叶比二月的鲜花还要红",
+      "source": {
+        "work": "山行",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "停车坐爱枫林晚，霜叶红于二月花",
+      "audio_key": "sent_zuo_5750_04_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_01_002",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_01",
+      "text": "苏子愀然，正襟危坐，而问客曰：“何为其然也？",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "（赤壁赋）坐：坐下；正襟危坐：端正地坐着",
+      "source": {
+        "work": "赤壁赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "苏子愀然，正襟危坐，而问客曰：“何为其然也？",
+      "audio_key": "sent_zuo_5750_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_01_003",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_01",
+      "text": "戊申晦，五鼓，与子颍坐日观亭，待日出。",
+      "target_span": [
+        10,
+        11
+      ],
+      "translation": "（登泰山记）坐：坐下；与子颍坐日观亭",
+      "source": {
+        "work": "登泰山记",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "戊申晦，五鼓，与子颍坐日观亭，待日出。",
+      "audio_key": "sent_zuo_5750_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_01_004",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_01",
+      "text": "莫辞更坐弹一曲，为君翻作《琵琶行》。",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "（琵琶行）坐：坐下；更坐弹一曲；却坐促弦",
+      "source": {
+        "work": "琵琶行",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "莫辞更坐弹一曲，为君翻作《琵琶行》。",
+      "audio_key": "sent_zuo_5750_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_02_002",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_02",
+      "text": "若入前为寿，寿毕，请以剑舞，因击沛公于坐，杀之。",
+      "target_span": [
+        19,
+        20
+      ],
+      "translation": "（鸿门宴）坐：座位（通'座'）；因击沛公于坐；置之坐上",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "tongjia"
+      ],
+      "context_pinyin": [],
+      "tts_text": "若入前为寿，寿毕，请以剑舞，因击沛公于坐，杀之。",
+      "audio_key": "sent_zuo_5750_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_02_003",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_02",
+      "text": "项王则受璧，置之坐上。",
+      "target_span": [
+        8,
+        9
+      ],
+      "translation": "（鸿门宴）坐：座位（通'座'）；因击沛公于坐；置之坐上",
+      "source": {
+        "work": "鸿门宴",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [
+        "tongjia"
+      ],
+      "context_pinyin": [],
+      "tts_text": "项王则受璧，置之坐上。",
+      "audio_key": "sent_zuo_5750_02_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_03_002",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_03",
+      "text": "律谓武曰：“副有罪，当相坐。",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "（苏武传）坐：犯罪/获罪；当相坐／何谓相坐：连带治罪",
+      "source": {
+        "work": "苏武传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "律谓武曰：“副有罪，当相坐。",
+      "audio_key": "sent_zuo_5750_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_zuo_5750_03_003",
+      "entry_id": "e_zuo_5750",
+      "sense_id": "s_zuo_5750_03",
+      "text": "武曰：“本无谋，又非亲属，何谓相坐？",
+      "target_span": [
+        16,
+        17
+      ],
+      "translation": "（苏武传）坐：犯罪/获罪；当相坐／何谓相坐：连带治罪",
+      "source": {
+        "work": "苏武传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "武曰：“本无谋，又非亲属，何谓相坐？",
+      "audio_key": "sent_zuo_5750_03_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ceng_66fe_01_001",
+      "entry_id": "e_ceng_66fe",
+      "sense_id": "s_ceng_66fe_01",
+      "text": "斜阳草树，寻常巷陌，人道寄奴曾住",
+      "target_span": [
+        14,
+        15
+      ],
+      "translation": "夕阳下的草树、普通的街巷，人们说寄奴（刘裕）曾经在这里住过",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "斜阳草树，寻常巷陌，人道寄奴曾住",
+      "audio_key": "sent_ceng_66fe_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ceng_66fe_01_002",
+      "entry_id": "e_ceng_66fe",
+      "sense_id": "s_ceng_66fe_01",
+      "text": "同是天涯沦落人，相逢何必曾相识",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "同样是流落天涯的人，相逢何必要曾经相识呢",
+      "source": {
+        "work": "琵琶行（并序）",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "同是天涯沦落人，相逢何必曾相识",
+      "audio_key": "sent_ceng_66fe_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ceng_66fe_02_001",
+      "entry_id": "e_ceng_66fe",
+      "sense_id": "s_ceng_66fe_02",
+      "text": "曾不能毁山之一毛，其如土石何",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "连山上的一根草都毁不了，又能把土石怎么样呢",
+      "source": {
+        "work": "愚公移山",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [
+        "podu"
+      ],
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "曾",
+          "pinyin": "zēng",
+          "note": "podu:曾（竟然/连……都）"
+        }
+      ],
+      "tts_text": "增不能毁山之一毛，其如土石何",
+      "audio_key": "sent_ceng_66fe_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ceng_66fe_03_001",
+      "entry_id": "e_ceng_66fe",
+      "sense_id": "s_ceng_66fe_03",
+      "text": "所以动心忍性，曾益其所不能",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "用这些来使他的心受到震撼、性格变得坚韧，增加他所不具备的才能",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [
+        "podu",
+        "tongjia"
+      ],
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "曾",
+          "pinyin": "zēng",
+          "note": "tongjia:曾→增"
+        }
+      ],
+      "tts_text": "所以动心忍性，增益其所不能",
+      "audio_key": "sent_ceng_66fe_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ceng_66fe_02_002",
+      "entry_id": "e_ceng_66fe",
+      "sense_id": "s_ceng_66fe_02",
+      "text": "盖将自其变者而观之，则天地曾不能以一瞬",
+      "target_span": [
+        13,
+        14
+      ],
+      "translation": "（赤壁赋）曾：竟然/连……都；曾不能以一瞬：连一瞬都不能",
+      "source": {
+        "work": "赤壁赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [
+        "podu"
+      ],
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "曾",
+          "pinyin": "zēng",
+          "note": "podu:曾（竟然/连……都）"
+        }
+      ],
+      "tts_text": "盖将自其变者而观之，则天地增不能以一瞬",
+      "audio_key": "sent_ceng_66fe_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ceng_66fe_01_003",
+      "entry_id": "e_ceng_66fe",
+      "sense_id": "s_ceng_66fe_01",
+      "text": "曲罢曾教善才服，妆成每被秋娘妒。",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "（琵琶行）曾：曾经；曲罢曾教善才服；相逢何必曾相识",
+      "source": {
+        "work": "琵琶行",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "曲罢曾教善才服，妆成每被秋娘妒。",
+      "audio_key": "sent_ceng_66fe_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_ceng_66fe_01_004",
+      "entry_id": "e_ceng_66fe",
+      "sense_id": "s_ceng_66fe_01",
+      "text": "同是天涯沦落人，相逢何必曾相识！",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "（琵琶行）曾：曾经；曲罢曾教善才服；相逢何必曾相识",
+      "source": {
+        "work": "琵琶行",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "同是天涯沦落人，相逢何必曾相识！",
+      "audio_key": "sent_ceng_66fe_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_chang_5c1d_01_001",
+      "entry_id": "e_chang_5c1d",
+      "sense_id": "s_chang_5c1d_01",
+      "text": "尝一脟肉，而知一镬之味，一鼎之调",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "尝一块锅里的肉，就能知道一锅的味道、全鼎的调味",
+      "source": {
+        "work": "吕氏春秋·察今",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "尝一脟肉，而知一镬之味，一鼎之调",
+      "audio_key": "sent_chang_5c1d_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_chang_5c1d_02_001",
+      "entry_id": "e_chang_5c1d",
+      "sense_id": "s_chang_5c1d_02",
+      "text": "险阻艰难，备尝之矣",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "艰难险阻，（他）都一一经历过了",
+      "source": {
+        "work": "左传·僖公二十八年",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "险阻艰难，备尝之矣",
+      "audio_key": "sent_chang_5c1d_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_chang_5c1d_03_001",
+      "entry_id": "e_chang_5c1d",
+      "sense_id": "s_chang_5c1d_03",
+      "text": "吾尝终日而思矣，不如须臾之所学也",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "我曾经整天地思索，却不如片刻学习收获大",
+      "source": {
+        "work": "劝学",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "吾尝终日而思矣，不如须臾之所学也",
+      "audio_key": "sent_chang_5c1d_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_chang_5c1d_03_002",
+      "entry_id": "e_chang_5c1d",
+      "sense_id": "s_chang_5c1d_03",
+      "text": "予尝求古仁人之心，或异二者之为",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "我曾经探求古代品德高尚的人的心思，或许不同于以上两种表现",
+      "source": {
+        "work": "岳阳楼记",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "予尝求古仁人之心，或异二者之为",
+      "audio_key": "sent_chang_5c1d_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_chang_5c1d_03_003",
+      "entry_id": "e_chang_5c1d",
+      "sense_id": "s_chang_5c1d_03",
+      "text": "逝者如斯，而未尝往也",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "江水像这样流去，却从没有流走",
+      "source": {
+        "work": "赤壁赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "逝者如斯，而未尝往也",
+      "audio_key": "sent_chang_5c1d_03_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_chang_5c1d_03_004",
+      "entry_id": "e_chang_5c1d",
+      "sense_id": "s_chang_5c1d_03",
+      "text": "苏轼尝见其诗文，以为超轶绝尘",
+      "target_span": [
+        2,
+        3
+      ],
+      "translation": "苏轼曾经看到他的诗文，认为超逸绝尘",
+      "source": {
+        "work": "宋史·黄庭坚传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "苏轼尝见其诗文，以为超轶绝尘",
+      "audio_key": "sent_chang_5c1d_03_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_01_001",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_01",
+      "text": "独与迈乘小舟，至绝壁下",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "独自和苏迈乘坐小船，来到陡峭的崖壁下",
+      "source": {
+        "work": "石钟山记",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "独与迈乘小舟，至绝壁下",
+      "audio_key": "sent_du_72ec_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_01_002",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_01",
+      "text": "盖失强援，不能独完",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "大概失去了强大的援助，就不能独自保全",
+      "source": {
+        "work": "六国论",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "盖失强援，不能独完",
+      "audio_key": "sent_du_72ec_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_02_001",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_02",
+      "text": "举世混浊而我独清，众人皆醉而我独醒",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "整个世道都混浊，只有我清白；众人都醉倒，只有我清醒",
+      "source": {
+        "work": "屈原列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "举世混浊而我独清，众人皆醉而我独醒",
+      "audio_key": "sent_du_72ec_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_03_001",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_03",
+      "text": "相如虽驽，独畏廉将军哉",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "相如虽然才能低下，难道偏偏害怕廉将军吗",
+      "source": {
+        "work": "廉颇蔺相如列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "junior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "相如虽驽，独畏廉将军哉",
+      "audio_key": "sent_du_72ec_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_01_003",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_01",
+      "text": "飘飘乎如遗世独立，羽化而登仙。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "（赤壁赋）独：单独；遗世独立",
+      "source": {
+        "work": "赤壁赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "飘飘乎如遗世独立，羽化而登仙。",
+      "audio_key": "sent_du_72ec_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_01_004",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_01",
+      "text": "万里悲秋常作客，百年多病独登台。",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "（登高）独：单独/独自；百年多病独登台：独自",
+      "source": {
+        "work": "登高",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "万里悲秋常作客，百年多病独登台。",
+      "audio_key": "sent_du_72ec_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_02_002",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_02",
+      "text": "今恩足以及禽兽，而功不至于百姓者，独何与？",
+      "target_span": [
+        17,
+        18
+      ],
+      "translation": "（齐桓晋文之事）独：唯独/只；独何与：偏偏是为什么呢",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "今恩足以及禽兽，而功不至于百姓者，独何与？",
+      "audio_key": "sent_du_72ec_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_02_003",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_02",
+      "text": "卒不忍独善其身。",
+      "target_span": [
+        3,
+        4
+      ],
+      "translation": "（与妻书）独：唯独/只；卒不忍独善其身",
+      "source": {
+        "work": "与妻书",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "卒不忍独善其身。",
+      "audio_key": "sent_du_72ec_02_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_03_002",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_03",
+      "text": "治乱者何独不然？",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "（兼爱）独：难道；何独不然：何尝不是这样",
+      "source": {
+        "work": "兼爱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "治乱者何独不然？",
+      "audio_key": "sent_du_72ec_03_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_72ec_02_004",
+      "entry_id": "e_du_72ec",
+      "sense_id": "s_du_72ec_02",
+      "text": "屈原曰：“举世混浊而我独清，众人皆醉而我独醒，是以见放。",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "（屈原列传）独：唯独/只；举世混浊而我独清／众人皆醉而我独醒",
+      "source": {
+        "work": "屈原列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "屈原曰：“举世混浊而我独清，众人皆醉而我独醒，是以见放。",
+      "audio_key": "sent_du_72ec_02_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_duan_77ed_01_001",
+      "entry_id": "e_duan_77ed",
+      "sense_id": "s_duan_77ed_01",
+      "text": "短绠不可以汲深井之泉",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "短绳子不能用来汲取深井里的泉水",
+      "source": {
+        "work": "荀子·荣辱",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "短绠不可以汲深井之泉",
+      "audio_key": "sent_duan_77ed_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_duan_77ed_02_001",
+      "entry_id": "e_duan_77ed",
+      "sense_id": "s_duan_77ed_02",
+      "text": "夫尺有所短，寸有所长",
+      "target_span": [
+        4,
+        5
+      ],
+      "translation": "尺有它显短的地方，寸有它显长的地方",
+      "source": {
+        "work": "楚辞·卜居",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "夫尺有所短，寸有所长",
+      "audio_key": "sent_duan_77ed_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_duan_77ed_03_001",
+      "entry_id": "e_duan_77ed",
+      "sense_id": "s_duan_77ed_03",
+      "text": "卒使上官大夫短屈原于顷襄王",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "最终让上官大夫在顷襄王面前诋毁屈原",
+      "source": {
+        "work": "屈原列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "卒使上官大夫短屈原于顷襄王",
+      "audio_key": "sent_duan_77ed_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_duan_77ed_01_002",
+      "entry_id": "e_duan_77ed",
+      "sense_id": "s_duan_77ed_01",
+      "text": "度，然后知长短。",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "（齐桓晋文之事）短：短/不足；知长短",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "度，然后知长短。",
+      "audio_key": "sent_duan_77ed_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_duan_77ed_01_003",
+      "entry_id": "e_duan_77ed",
+      "sense_id": "s_duan_77ed_01",
+      "text": "巾短情长，所未尽者，尚有万千，汝可以模拟得之。",
+      "target_span": [
+        1,
+        2
+      ],
+      "translation": "（与妻书）短：短/不足；巾短情长",
+      "source": {
+        "work": "与妻书",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "巾短情长，所未尽者，尚有万千，汝可以模拟得之。",
+      "audio_key": "sent_duan_77ed_01_003",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_duan_77ed_01_004",
+      "entry_id": "e_duan_77ed",
+      "sense_id": "s_duan_77ed_01",
+      "text": "短发萧骚襟袖冷，稳泛沧浪空阔。",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（念奴娇·过洞庭）短：短/不足；短发：稀疏的头发",
+      "source": {
+        "work": "念奴娇·过洞庭",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "短发萧骚襟袖冷，稳泛沧浪空阔。",
+      "audio_key": "sent_duan_77ed_01_004",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_dai_8d37_01_001",
+      "entry_id": "e_dai_8d37",
+      "sense_id": "s_dai_8d37_01",
+      "text": "岁余不入，贷钱者多不能与其息",
+      "target_span": [
+        5,
+        6
+      ],
+      "translation": "过了一年多收不上钱来，借了钱的很多人付不出利息",
+      "source": {
+        "work": "史记·孟尝君列传",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "岁余不入，贷钱者多不能与其息",
+      "audio_key": "sent_dai_8d37_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_dai_8d37_01_002",
+      "entry_id": "e_dai_8d37",
+      "sense_id": "s_dai_8d37_01",
+      "text": "庄周家贫，故往贷粟于监河侯",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "庄周家里贫困，所以去向监河侯借粮",
+      "source": {
+        "work": "庄子·外物",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "庄周家贫，故往贷粟于监河侯",
+      "audio_key": "sent_dai_8d37_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_dai_8d37_02_001",
+      "entry_id": "e_dai_8d37",
+      "sense_id": "s_dai_8d37_02",
+      "text": "汝罪宜死，今姑贷汝",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "你的罪应当处死，现在暂且宽恕你",
+      "source": {
+        "work": "书博鸡者事",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "汝罪宜死，今姑贷汝",
+      "audio_key": "sent_dai_8d37_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_dai_902e_01_001",
+      "entry_id": "e_dai_902e",
+      "sense_id": "s_dai_902e_01",
+      "text": "古者言之不出，耻躬之不逮也",
+      "target_span": [
+        11,
+        12
+      ],
+      "translation": "古时候的人不轻易把话说出口，因为以自身做不到为耻",
+      "source": {
+        "work": "论语·里仁",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "古者言之不出，耻躬之不逮也",
+      "audio_key": "sent_dai_902e_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_dai_902e_02_001",
+      "entry_id": "e_dai_902e",
+      "sense_id": "s_dai_902e_02",
+      "text": "逮奉圣朝，沐浴清化",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "到了晋朝建立，我蒙受着清明的政治教化",
+      "source": {
+        "work": "陈情表",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "逮奉圣朝，沐浴清化",
+      "audio_key": "sent_dai_902e_02_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_dai_902e_03_001",
+      "entry_id": "e_dai_902e",
+      "sense_id": "s_dai_902e_03",
+      "text": "予犹记周公之被逮，在丙寅三月之望",
+      "target_span": [
+        7,
+        8
+      ],
+      "translation": "我还记得周公被捕，是在丙寅年三月十五日",
+      "source": {
+        "work": "五人墓碑记",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "予犹记周公之被逮，在丙寅三月之望",
+      "audio_key": "sent_dai_902e_03_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_dai_902e_02_002",
+      "entry_id": "e_dai_902e",
+      "sense_id": "s_dai_902e_02",
+      "text": "逮奉圣朝，沐浴清化。",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "（陈情表）逮：等到",
+      "source": {
+        "work": "陈情表",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "逮奉圣朝，沐浴清化。",
+      "audio_key": "sent_dai_902e_02_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_7779_01_001",
+      "entry_id": "e_du_7779",
+      "sense_id": "s_du_7779_01",
+      "text": "睹一丽人，于岩之畔",
+      "target_span": [
+        0,
+        1
+      ],
+      "translation": "看见一位美丽的女子，在山岩旁边",
+      "source": {
+        "work": "洛神赋",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "睹一丽人，于岩之畔",
+      "audio_key": "sent_du_7779_01_001",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_7779_01_002",
+      "entry_id": "e_du_7779",
+      "sense_id": "s_du_7779_01",
+      "text": "云霞明灭或可睹",
+      "target_span": [
+        6,
+        7
+      ],
+      "translation": "云霞忽明忽暗，或许能够看见（天姥山）",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "云霞明灭或可睹",
+      "audio_key": "sent_du_7779_01_002",
+      "verified": true
+    },
+    {
+      "sentence_id": "sent_du_7779_01_003",
+      "entry_id": "e_du_7779",
+      "sense_id": "s_du_7779_01",
+      "text": "越人语天姥，云霞明灭或可睹。",
+      "target_span": [
+        12,
+        13
+      ],
+      "translation": "（梦游天姥吟留别）睹：看见；云霞明灭或可睹",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": null,
+        "dynasty": null,
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "grammar_tags": [],
+      "context_pinyin": [],
+      "tts_text": "越人语天姥，云霞明灭或可睹。",
+      "audio_key": "sent_du_7779_01_003",
+      "verified": true
+    }
+  ],
+  "grammar_drills": []
+}

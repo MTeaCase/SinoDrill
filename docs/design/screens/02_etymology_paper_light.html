@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SinoDrill 文言精练 · 字源图谱</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#613500",
+            "on-secondary-fixed": "#410000",
+            "on-tertiary-fixed-variant": "#6b3b00",
+            "outline": "#707977",
+            "tertiary-fixed": "#ffdcc0",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb876",
+            "primary-fixed-dim": "#9cd1c8",
+            "tertiary-container": "#7f4a0c",
+            "surface-variant": "#e0e3e8",
+            "on-tertiary-container": "#ffc087",
+            "secondary-container": "#fe6d5c",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#e5e8ee",
+            "on-primary-container": "#a2d7ce",
+            "primary-fixed": "#b7ede4",
+            "on-background": "#181c20",
+            "primary-container": "#2b5f58",
+            "on-tertiary-fixed": "#2d1600",
+            "surface-container": "#ebeef3",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#336760",
+            "background": "#f7f9ff",
+            "outline-variant": "#bfc8c6",
+            "inverse-surface": "#2d3135",
+            "error-container": "#ffdad6",
+            "on-surface": "#181c20",
+            "on-primary-fixed-variant": "#184f48",
+            "primary": "#0e4741",
+            "surface-dim": "#d7dadf",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#e0e3e8",
+            "surface-container-low": "#f1f4f9",
+            "on-secondary-fixed-variant": "#8b1a12",
+            "on-secondary-container": "#6d0002",
+            "secondary-fixed": "#ffdad5",
+            "inverse-on-surface": "#eef1f6",
+            "inverse-primary": "#9cd1c8",
+            "surface-bright": "#f7f9ff",
+            "on-primary-fixed": "#00201c",
+            "secondary": "#ac3227",
+            "secondary-fixed-dim": "#ffb4a9",
+            "on-surface-variant": "#404947",
+            "surface": "#f7f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Noto Serif SC", "Noto Serif", "serif"],
+            "body-lg": ["Noto Serif SC", "Noto Serif", "serif"],
+            "label-lg": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "headline-md": ["Noto Serif SC", "Noto Serif", "serif"],
+            "body-sm": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "headline-lg": ["Noto Serif SC", "Noto Serif", "serif"],
+            "label-sm": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "headline-lg-mobile": ["Noto Serif SC", "Noto Serif", "serif"],
+            "caption": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "body-md": ["Noto Serif SC", "Noto Serif", "serif"],
+            "label-md": ["Noto Sans SC", "Noto Sans", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "body-lg": ["22px", { "lineHeight": "40px", "letterSpacing": "0.04em", "fontWeight": "400" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "34px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "48px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "38px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "caption": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "400" }],
+            "body-md": ["17px", { "lineHeight": "30px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    .paper-dot-grid {
+      background-image: radial-gradient(rgba(112, 121, 119, 0.22) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .seal-texture {
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface antialiased min-h-screen flex justify-center">
+<!-- Mobile 390x844 Viewport Container -->
+<div class="w-full max-w-[390px] min-h-screen bg-surface-container-low flex flex-col relative">
+<!-- 1. Top Navigation Bar (Shell Border Ban: tonal shift, no border-b) -->
+<header class="sticky top-0 z-40 bg-surface-container-low/95 backdrop-blur-sm px-margin py-space-sm flex items-center justify-between">
+<button aria-label="返回" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">字源图谱</h1>
+<button aria-label="收藏" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-150" id="bookmark-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="bookmark_border" id="bookmark-icon">bookmark_border</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-margin pb-space-lg pt-space-xs flex flex-col gap-space-md">
+<!-- 2. Character Hero Header Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md flex items-center gap-space-md">
+<!-- Left: Cinnabar Seal Stamp + Large Serif Headword -->
+<div class="flex items-center gap-space-sm shrink-0">
+<!-- Traditional Cinnabar-Red Square Carved Seal Stamp -->
+<div class="w-12 h-12 rounded-lg bg-secondary seal-texture flex items-center justify-center shrink-0 relative overflow-hidden" title="小篆：兵">
+<svg aria-hidden="true" class="w-9 h-9 text-on-secondary fill-none stroke-current" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 48 48">
+<!-- Small Seal Script (小篆) motif for 兵: upper 斤 (axe) + lower 廾 (two hands) -->
+<path d="M16 12 C21 10, 28 10, 32 11"></path>
+<path d="M17 12 L17 24 C17 27, 15 29, 13 30"></path>
+<path d="M17 18 L31 18"></path>
+<path d="M25 18 L25 28"></path>
+<!-- Lower 廾 (two hands holding) -->
+<path d="M12 31 L36 31"></path>
+<path d="M19 26 L19 37 C19 39, 16 40, 14 40"></path>
+<path d="M29 26 L29 40"></path>
+</svg>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface leading-none select-all">兵</span>
+</div>
+<!-- Right: Metadata & Mastery Pill -->
+<div class="flex-1 min-w-0 flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">bīng</span>
+<span class="text-outline-variant">·</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">实词</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+              已掌握 3/4 义项
+            </span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate">
+            部首：八 · 部件：⿱丘八
+          </p>
+</div>
+</section>
+<!-- 3. 《说文解字》 Etymology Card -->
+<section class="bg-surface-container-lowest border border-outline-variant border-l-4 border-l-secondary rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="menu_book">menu_book</span>
+<h2 class="font-label-md text-label-md font-semibold text-secondary">《说文解字》溯源</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          “械也。从廾持斤，并力之皃。”
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          双手持斧钺类武器，本义为兵器。
+        </p>
+</section>
+<!-- 4. Interactive "本义 → 引申义" Derivation Tree / Node Graph Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md paper-dot-grid flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg font-semibold text-on-surface">义项引申关系图</h2>
+<span class="font-caption text-caption text-on-surface-variant">点击节点查看例句</span>
+</div>
+<!-- Node-Link Diagram -->
+<div class="flex flex-col items-center py-space-xs">
+<!-- Root Node: 兵器 -->
+<button class="sense-node group relative flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary-fixed/50 border-2 border-secondary text-on-surface transition-all duration-150 active:scale-95" data-sense="weapon" type="button">
+<span class="px-1.5 py-0.5 rounded bg-secondary text-on-secondary font-caption text-caption font-medium">本义</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">兵器</span>
+</button>
+<!-- Branching Connectors SVG + Labels -->
+<div class="w-full grid grid-cols-2 gap-3 mt-1">
+<!-- Left Branch: 借代 -> 士兵 / 军队 -> 关联 -> 战争 / 战事 -->
+<div class="flex flex-col items-center">
+<!-- Arrow 1 -->
+<div class="flex flex-col items-center my-1">
+<div class="w-px h-3 bg-outline-variant"></div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-caption text-caption text-on-surface-variant">借代</span>
+<div class="w-px h-2 bg-outline-variant"></div>
+<span class="material-symbols-outlined text-[14px] text-outline leading-none -mt-1" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+<!-- Node: 士兵 / 军队 -->
+<button class="sense-node w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest border border-primary-container text-on-surface hover:bg-surface-container-low transition-all duration-150 active:scale-95" data-sense="soldier" type="button">
+<span class="font-label-md text-label-md font-medium truncate">士兵 / 军队</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container shrink-0" title="已掌握"></span>
+</button>
+<!-- Arrow 2 -->
+<div class="flex flex-col items-center my-1">
+<div class="w-px h-2.5 bg-outline-variant"></div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-caption text-caption text-on-surface-variant">关联</span>
+<div class="w-px h-2 bg-outline-variant"></div>
+<span class="material-symbols-outlined text-[14px] text-outline leading-none -mt-1" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+<!-- Node: 战争 / 战事 -->
+<button class="sense-node w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest border border-primary-container text-on-surface hover:bg-surface-container-low transition-all duration-150 active:scale-95" data-sense="war" type="button">
+<span class="font-label-md text-label-md font-medium truncate">战争 / 战事</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container shrink-0" title="已掌握"></span>
+</button>
+</div>
+<!-- Right Branch: 名作动 -> 用兵器杀 -->
+<div class="flex flex-col items-center">
+<!-- Arrow 3 -->
+<div class="flex flex-col items-center my-1">
+<div class="w-px h-3 bg-outline-variant"></div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container border border-outline-variant font-caption text-caption text-on-surface-variant">名作动</span>
+<div class="w-px h-2 bg-outline-variant"></div>
+<span class="material-symbols-outlined text-[14px] text-outline leading-none -mt-1" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+<!-- Node: 用兵器杀 (Learning state) -->
+<button class="sense-node w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-lg bg-surface-container-lowest border border-dashed border-outline text-on-surface-variant hover:bg-surface-container-low transition-all duration-150 active:scale-95" data-sense="kill" type="button">
+<span class="font-label-md text-label-md font-medium truncate">用兵器杀</span>
+<span class="w-2.5 h-2.5 rounded-full border border-outline shrink-0" title="学习中"></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Bottom Textbook Example Sentence Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md flex flex-col gap-space-sm mt-auto">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm" id="example-tag">
+            统编版教材例句 · 选中义项：兵器
+          </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface" id="example-sentence">
+          收天下之<span class="text-secondary font-semibold underline decoration-secondary/40 underline-offset-4">兵</span>，聚之咸阳
+        </p>
+<div class="flex items-center justify-between gap-2 pt-1 border-t border-outline-variant/60">
+<span class="font-caption text-caption text-on-surface-variant truncate" id="example-citation">
+            《过秦论》· 贾谊 · 选择性必修中册
+          </span>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-90 active:scale-95 transition-all duration-150 shrink-0" id="tts-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="volume_up">volume_up</span>
+<span>朗读</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const senseData = {
+      weapon: {
+        label: '兵器',
+        sentence: '收天下之<span class="text-secondary font-semibold underline decoration-secondary/40 underline-offset-4">兵</span>，聚之咸阳',
+        citation: '《过秦论》· 贾谊 · 选择性必修中册'
+      },
+      soldier: {
+        label: '士兵 / 军队',
+        sentence: '可汗大点<span class="text-secondary font-semibold underline decoration-secondary/40 underline-offset-4">兵</span>',
+        citation: '《木兰诗》· 乐府诗集 · 七年级下册'
+      },
+      war: {
+        label: '战争 / 战事',
+        sentence: '<span class="text-secondary font-semibold underline decoration-secondary/40 underline-offset-4">兵</span>者，国之大事，死生之地',
+        citation: '《孙子兵法》· 谋攻篇 · 拓展阅读'
+      },
+      kill: {
+        label: '用兵器杀',
+        sentence: '左右欲<span class="text-secondary font-semibold underline decoration-secondary/40 underline-offset-4">兵</span>之',
+        citation: '《史记·伯夷列传》· 司马迁 · 文言精练'
+      }
+    };
+
+    const nodes = document.querySelectorAll('.sense-node');
+    const tagEl = document.getElementById('example-tag');
+    const sentenceEl = document.getElementById('example-sentence');
+    const citationEl = document.getElementById('example-citation');
+
+    nodes.forEach(node => {
+      node.addEventListener('click', () => {
+        const key = node.getAttribute('data-sense');
+        const data = senseData[key];
+        if (!data) return;
+
+        tagEl.textContent = `统编版教材例句 · 选中义项：${data.label}`;
+        sentenceEl.innerHTML = data.sentence;
+        citationEl.textContent = data.citation;
+
+        nodes.forEach(n => n.classList.remove('ring-2', 'ring-primary-container/40'));
+        node.classList.add('ring-2', 'ring-primary-container/40');
+      });
+    });
+
+    const bookmarkBtn = document.getElementById('bookmark-btn');
+    const bookmarkIcon = document.getElementById('bookmark-icon');
+    let bookmarked = false;
+    bookmarkBtn.addEventListener('click', () => {
+      bookmarked = !bookmarked;
+      bookmarkIcon.textContent = bookmarked ? 'bookmark' : 'bookmark_border';
+      bookmarkIcon.style.fontVariationSettings = bookmarked ? "'FILL' 1" : "'FILL' 0";
+      bookmarkBtn.classList.toggle('text-secondary', bookmarked);
+      bookmarkBtn.classList.toggle('text-on-surface-variant', !bookmarked);
+    });
+  </script>
+</body></html>

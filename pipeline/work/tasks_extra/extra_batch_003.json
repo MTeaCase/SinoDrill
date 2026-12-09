@@ -1,0 +1,3423 @@
+{
+  "schema_version": 1,
+  "batch_id": "extra_batch_003",
+  "prompt_ref": "pipeline/prompts/03_enrich_extracurricular.md",
+  "source_corpus": "NiuTrans/Classical-Modern (MIT)",
+  "entry_count": 15,
+  "sense_count": 50,
+  "candidate_pair_count": 210,
+  "chars": [
+    "何",
+    "胡",
+    "或",
+    "亟",
+    "及",
+    "即",
+    "疾",
+    "假",
+    "间",
+    "见",
+    "就",
+    "举",
+    "堪",
+    "克",
+    "类"
+  ],
+  "items": [
+    {
+      "entry_id": "e_he_4f55",
+      "char": "何",
+      "category": "xuci",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "xuci_18",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_he_4f55_01",
+          "pinyin": "hé",
+          "pos": "代词",
+          "gloss": "什么人",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 1,
+          "current_extra_count": 1,
+          "need_reasons": [
+            "lt_2_sentences"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_01_ex"
+        },
+        {
+          "sense_id": "s_he_4f55_02",
+          "pinyin": "hé",
+          "pos": "代词",
+          "gloss": "什么",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_02_ex"
+        },
+        {
+          "sense_id": "s_he_4f55_04",
+          "pinyin": "hé",
+          "pos": "副词",
+          "gloss": "怎么",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_04_ex"
+        },
+        {
+          "sense_id": "s_he_4f55_05",
+          "pinyin": "hé",
+          "pos": "副词",
+          "gloss": "多么",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_05_ex"
+        },
+        {
+          "sense_id": "s_he_4f55_06",
+          "pinyin": "hé",
+          "pos": "代词",
+          "gloss": "为什么、凭什么",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_he"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_06_ex"
+        },
+        {
+          "sense_id": "s_he_4f55_07",
+          "pinyin": "hé",
+          "pos": "副词",
+          "gloss": "怎么、怎么样",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_he"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_07_ex"
+        },
+        {
+          "sense_id": "s_he_4f55_08",
+          "pinyin": "hé",
+          "pos": "代词",
+          "gloss": "什么（宾语前置）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "binyu_qianzhi",
+            "xuci_usage",
+            "xuci_he"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_08_ex"
+        },
+        {
+          "sense_id": "s_he_4f55_09",
+          "pinyin": "hé",
+          "pos": "副词",
+          "gloss": "多么、何等",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_he"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_he_4f55_09_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 18,
+      "candidate_pairs": [
+        {
+          "text": "余以所闻由、光义至高，其文辞不少概见，何哉？",
+          "modern_translation": "我认为所听到的许由、务光的德行是最高尚的，但是经书里连一点大略的文字记载也见不到，这是为什么呢？",
+          "source_work": "史记·伯夷列传",
+          "book": "史记",
+          "target_indices": [
+            19
+          ]
+        },
+        {
+          "text": "子玉之败，子之举也，举以败国，将何贺焉？",
+          "modern_translation": "子玉的对外作战失败，是由于您的推举。推举而使国家失败，有什么可贺的呢？",
+          "source_work": "左传·僖公二十七年",
+          "book": "左传",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "故楚王何不以新城为主郡也?边邑甚利之。",
+          "modern_translation": "所以楚王为什么不把新城作为楚国的郡县，这对保卫边邑太有利了。",
+          "source_work": "战国策·楚一",
+          "book": "战国策",
+          "target_indices": [
+            3
+          ]
+        },
+        {
+          "text": "得之为有财，古之人皆用之，吾何为独不然？",
+          "modern_translation": "既为礼制所允许，又有财力，古人都会这么做，我怎么就不可以呢？",
+          "source_work": "孟子·公孙丑下",
+          "book": "孟子",
+          "target_indices": [
+            14
+          ]
+        },
+        {
+          "text": "夫戮死无名，罪当丧者无利，人何故为之也？",
+          "modern_translation": "尸体遭到刑戮，无名可言；主丧的人被处罚了，无利可言：人们干吗还要厚葬呢？",
+          "source_work": "韩非子·内储说上七术",
+          "book": "韩非子",
+          "target_indices": [
+            14
+          ]
+        },
+        {
+          "text": "独不见杜中令、安襄阳、李河中竟何所成乎！",
+          "modern_translation": "难道没看见杜重威、安从进、李守贞结果干成什么了吗！",
+          "source_work": "资治通鉴·后周纪一",
+          "book": "资治通鉴",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "王大将军下，庾公问： 卿有四友，何者是？",
+          "modern_translation": "大将军王敦从武昌东下建康后，庚亮问他： 听说你有四位好友，是哪几位？",
+          "source_work": "世说新语·品藻",
+          "book": "世说新语",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "人主无不恶暴劫者，而日致之，恶之何益？",
+          "modern_translation": "君主无一不痛恨侵暴劫夺的行径，然而自己的所作所为却在天天招致它，痛恨它又有什么益处？",
+          "source_work": "吕氏春秋·仲冬纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "虽然，吾兵业已加鲁矣，去而之吴，大臣疑我，柰何？",
+          "modern_translation": "虽然如此，可是我的军队已经开赴鲁国了，现在从鲁国撤军转而进兵吴国。大臣们怀疑我，怎么办？",
+          "source_work": "史记·仲尼弟子列传",
+          "book": "史记",
+          "target_indices": [
+            22
+          ]
+        },
+        {
+          "text": "明耻教战，求杀敌也，伤未及死，如何勿重？",
+          "modern_translation": "说明国家耻辱是什么，以此教导士兵作战，目的就是为了多杀敌人。敌人受伤而没有死，为什么不可以再次打击他一次？",
+          "source_work": "左传·僖公二十二年",
+          "book": "左传",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "不以今时大纷之，解而复合，则后不可奈何也。",
+          "modern_translation": "不趁观在大乱的时机离散齐、赵两国，它们的矛盾解开后重新联合起来，那么以后对它们就无可奈何了。",
+          "source_work": "战国策·燕二",
+          "book": "战国策",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "故凡同类者，举相似也，何独至于人而疑之？",
+          "modern_translation": "所以凡是同类的，大体都相同，为什么单单对人要怀疑呢？",
+          "source_work": "孟子·告子上",
+          "book": "孟子",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "刑余之人，何事乃敢乞饮长者！ 刖跪走退。",
+          "modern_translation": "受过刑的人怎么竟敢向尊长要酒喝！ 别跪慌忙退下。",
+          "source_work": "韩非子·内储说下六微",
+          "book": "韩非子",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "我辈从大王出万死取湖南，何罪而囚役之！",
+          "modern_translation": "我们跟从大王出生入死攻取湖南，有什么罪过要像囚犯那样服苦役呀！",
+          "source_work": "资治通鉴·后周纪一",
+          "book": "资治通鉴",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "司马文王问武陔： 陈玄伯何如其父司空？",
+          "modern_translation": "晋文王司马昭问武陔： 陈玄伯和他父亲相比，该怎样评价？",
+          "source_work": "世说新语·品藻",
+          "book": "世说新语",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "譬之若射者，射而不中，反修于招，何益於中？",
+          "modern_translation": "这就象射箭的人，射箭没有射中箭靶，不纠正自己的毛病，反而去修正箭靶的位置，这对射中箭靶能有什么帮助?",
+          "source_work": "吕氏春秋·季春纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "居则曰 不吾知也 如或知尔，则何以哉？",
+          "modern_translation": "平时常说： 没有人了解我呀！ 假如有人了解你们，那么你们打算怎么做呢？",
+          "source_work": "论语·先进篇",
+          "book": "论语",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "志卑者轻物，轻物者不求助；苟不求助，何能举？",
+          "modern_translation": "志向不远大的人看轻事业，看轻事业的人不找人帮助。如果不找人帮助，哪能成就事业呢？",
+          "source_work": "荀子·大略",
+          "book": "荀子",
+          "target_indices": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_hu_80e1",
+      "char": "胡",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_hu_80e1_02",
+          "pinyin": "hú",
+          "pos": "代词",
+          "gloss": "什么",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 1,
+          "current_extra_count": 1,
+          "need_reasons": [
+            "lt_2_sentences"
+          ],
+          "suggested_sentence_id_prefix": "sent_hu_80e1_02_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "齐之言春秋者多受胡毋生，公孙弘亦颇受焉。",
+          "modern_translation": "齐地讲论《春秋》的人很多受教于胡毋生，公孙弘也受过他的教诲。",
+          "source_work": "史记·儒林列传",
+          "book": "史记",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "今有司曰，女胡执人于王宫，将焉执之？",
+          "modern_translation": "现在官员说： 你为什么在王宫里抓人？ 不在王宫，又在哪里抓他呢？",
+          "source_work": "左传·昭公七年",
+          "book": "左传",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "今吾将胡服骑射以教百姓，而世必议寡人矣。",
+          "modern_translation": "现在我准备教导民众穿着胡服练习骑马射箭，这样一来，国内一定会有人非议指责我。",
+          "source_work": "战国策·赵二",
+          "book": "战国策",
+          "target_indices": [
+            3
+          ]
+        },
+        {
+          "text": "夫未立有罪，即位之后，宿罪而诛，齐胡之所以灭也。",
+          "modern_translation": "君主未即位之前臣子有了罪，即位之后却把臣子的旧罪重提加以论处，这就是齐君胡公靖灭亡的原因。",
+          "source_work": "韩非子·难四",
+          "book": "韩非子",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "自是契丹不敢涉胡卢河，河南之民始得休息。",
+          "modern_translation": "从此契丹军队不敢再过胡卢河，胡卢河以南的百姓开始得到休养生息。",
+          "source_work": "资治通鉴·后周纪三",
+          "book": "资治通鉴",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "陶胡奴为乌程令，送一船米遗之，却不肯取。",
+          "modern_translation": "陶胡奴当时任乌程县令，就运一船米去送给他。",
+          "source_work": "世说新语·方正",
+          "book": "世说新语",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "今自以贤过于尧舜，彼且胡可以开说哉？",
+          "modern_translation": "现在齐王自以为贤明超过了尧舜，这还怎么让人对他陈说劝谏呢？",
+          "source_work": "吕氏春秋·贵直论",
+          "book": "吕氏春秋",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "无事，可以备胡；诸侯有变，亦足率以东伐。",
+          "modern_translation": "国内平安无事，可以防备匈奴；若诸侯国发生变乱，也能率领他们东进讨伐。",
+          "source_work": "史记·刘敬叔孙通列传",
+          "book": "史记",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "于是莒务娄、瞀胡及公子灭明以大厖与常仪靡奔齐。",
+          "modern_translation": "在这时候莒国的务娄、瞀胡和公子灭明带着大厖和常仪靡逃亡到齐国。",
+          "source_work": "左传·昭公元年",
+          "book": "左传",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "遂赐周绍胡服衣冠，贝带黄金师比，以傅王子也。",
+          "modern_translation": "于是赏赐周绍胡人的衣服帽子、有装饰的革带、用黄金做成的胡带之钩，来辅佐王子。",
+          "source_work": "战国策·赵二",
+          "book": "战国策",
+          "target_indices": [
+            4
+          ]
+        },
+        {
+          "text": "子言伐之，何也？ 胡君闻之，以郑为亲己，遂不备郑。",
+          "modern_translation": "大夫关其思回答说： 胡国可以讨伐。 武公发怒而杀了他，说： 胡国是兄弟国家，你说讨伐它，是何道理？ 胡国君主听说了，认为郑国和自己友好，于是不再防备郑国。",
+          "source_work": "韩非子·说难",
+          "book": "韩非子",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "帝以郭彦钦扰群胡，致其作乱，黜废于家。",
+          "modern_translation": "后周太祖因为郭彦钦骚扰各胡人部族，导致发生叛乱，将他革职为民。",
+          "source_work": "资治通鉴·后周纪二",
+          "book": "资治通鉴",
+          "target_indices": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_huo_6216",
+      "char": "或",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "xuci_18",
+        "hs_opt1",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_huo_6216_03",
+          "pinyin": "huò",
+          "pos": "副词",
+          "gloss": "或许",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_huo_6216_03_ex"
+        },
+        {
+          "sense_id": "s_huo_6216_04",
+          "pinyin": "huò",
+          "pos": "代词",
+          "gloss": "有的人……",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_huo"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_huo_6216_04_ex"
+        },
+        {
+          "sense_id": "s_huo_6216_05",
+          "pinyin": "huò",
+          "pos": "副词",
+          "gloss": "或许、也许",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_huo"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_huo_6216_05_ex"
+        },
+        {
+          "sense_id": "s_huo_6216_06",
+          "pinyin": "huò",
+          "pos": "代词",
+          "gloss": "有人（有的人）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120",
+            "xuci_18"
+          ],
+          "grammar_tags": [
+            "xuci_usage",
+            "xuci_huo"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 1,
+          "need_reasons": [
+            "lt_2_sentences"
+          ],
+          "suggested_sentence_id_prefix": "sent_huo_6216_06_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 16,
+      "candidate_pairs": [
+        {
+          "text": "民困兵尽，或剡木为矛矢，而君器物锺磬自若。",
+          "modern_translation": "百姓困乏，兵器用尽，有的人削尖木头当长矛箭矢，而您的珍宝玩器铜钟玉罄照旧无损。",
+          "source_work": "史记·平原君虞卿列传",
+          "book": "史记",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "晋公子有三焉，天其或者将建诸，君其礼焉。",
+          "modern_translation": "晋公子具有三条，上天或者将要立他为国君吧，您最好还是以礼相待。",
+          "source_work": "左传·僖公二十三年",
+          "book": "左传",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "或谓建信： 君之所以事王者，色也。",
+          "modern_translation": "有人对建信君说： 您之所以能事奉君王，是因为您容貌长得好。",
+          "source_work": "战国策·赵三",
+          "book": "战国策",
+          "target_indices": [
+            0
+          ]
+        },
+        {
+          "text": "今有杀人者，或问之曰 人可杀与 ？",
+          "modern_translation": "比如现在有一个杀了人的人，有人问道： 这个犯人可以杀吗？",
+          "source_work": "孟子·公孙丑下",
+          "book": "孟子",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "请许学者而行宛曼于先王，或者不宜今乎？",
+          "modern_translation": "允许学者瞎说，实行渺茫迂阔的先王之道，恐怕不适用于现在吧？",
+          "source_work": "韩非子·外储说左上",
+          "book": "韩非子",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "军中讹言相惊，或相剽掠，军须失亡不可胜计。",
+          "modern_translation": "军队中谣言流传相互惊扰，有的互相抢劫，军用物资损失无法计算。",
+          "source_work": "资治通鉴·后周纪三",
+          "book": "资治通鉴",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "或言玄能者，融召令算，一转便决，众咸骇服。",
+          "modern_translation": "有人说郑玄能演算，马融便叫他来，要他演算，郑玄一算就解决了，大家都很惊奇，佩服。",
+          "source_work": "世说新语·文学",
+          "book": "世说新语",
+          "target_indices": [
+            0
+          ]
+        },
+        {
+          "text": "生也者，其身固静，感而後知，或使之也。",
+          "modern_translation": "生命这个东西，自身本是清静无知的，感受到外物而后才有知觉，这是由于外物的影响啊！",
+          "source_work": "吕氏春秋·仲夏纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            14
+          ]
+        },
+        {
+          "text": "群臣饮酒争功，醉或妄呼，拔剑击柱，高帝患之。",
+          "modern_translation": "可是群臣在朝廷饮酒作乐争论功劳，醉了有的狂呼乱叫，甚至拔出剑来坎削庭中立柱，高帝为这事感到头疼。",
+          "source_work": "史记·刘敬叔孙通列传",
+          "book": "史记",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "公谓鲍子： 或谮子，子姑居于潞以察之。",
+          "modern_translation": "齐悼公对鲍牧说： 有人说您的坏话，您姑且住在潞地观察一下。",
+          "source_work": "左传·哀公八年",
+          "book": "左传",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "蔡泽相秦王数月，人或恶之，惧诛，乃谢病归相印，号刚成君。",
+          "modern_translation": "蔡泽助秦昭王吞并了东周国。蔡泽出任相国没几个月，便有人恶意诽谤他，由于恐招致杀身之祸，便称病辞官，得封为刚成君。",
+          "source_work": "战国策·秦三",
+          "book": "战国策",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "或问乎曾西曰； 吾子与子路孰贤？",
+          "modern_translation": "曾经有人问曾西： 您与子路哪个更有才能？",
+          "source_work": "孟子·公孙丑上",
+          "book": "孟子",
+          "target_indices": [
+            0
+          ]
+        },
+        {
+          "text": "尧、舜、汤、武或反群臣之义，乱后世之教者也。",
+          "modern_translation": "尧、舜、汤、武或许正是违反君臣之间道义、扰乱后世教令的人物。",
+          "source_work": "韩非子·忠孝",
+          "book": "韩非子",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "梁诸籓镇稍稍入朝，或上表待罪，帝皆慰释之。",
+          "modern_translation": "后梁的各藩镇都逐渐进朝投降，有的上表请求治罪，后唐帝都安慰、释放了他们。",
+          "source_work": "资治通鉴·后唐纪一",
+          "book": "资治通鉴",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "刘公荣与人饮酒，杂秽非类，人或讥之。",
+          "modern_translation": "刘公荣和别人喝酒时，会和不同身分、地位的人在一起，杂乱不纯，有人因此指责他。",
+          "source_work": "世说新语·任诞",
+          "book": "世说新语",
+          "target_indices": [
+            14
+          ]
+        },
+        {
+          "text": "君用其言而赏後其身，或者不可乎！",
+          "modern_translation": "您采纳了他的意见，可是行赏却把他放在后边，这或许不可以吧！",
+          "source_work": "吕氏春秋·孝行览",
+          "book": "吕氏春秋",
+          "target_indices": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ji_4e9f",
+      "char": "亟",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_ji_4e9f_02",
+          "pinyin": "qì",
+          "pos": "副词",
+          "gloss": "屡次、再三",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "podu"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 1,
+          "need_reasons": [
+            "lt_2_sentences"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_4e9f_02_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "原君逮楚、赵之兵未至於梁，亟以少割收魏。",
+          "modern_translation": "希望您抓住楚、赵援军尚未到达大梁的时机，赶快以少割土地来收服魏国。",
+          "source_work": "史记·穰侯列传",
+          "book": "史记",
+          "target_indices": [
+            13
+          ]
+        },
+        {
+          "text": "礼之本末，将于此乎在，而屑屑焉习仪以亟。",
+          "modern_translation": "礼的根本和枝节在于此，他却琐琐屑屑地急于学习仪式。",
+          "source_work": "左传·昭公五年",
+          "book": "左传",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "愿之及楚、赵之兵未任于大梁也，亟以少割收。",
+          "modern_translation": "希望您趁楚国、赵国的军队还没有赶到大梁，赶快用少割得土地的办法拉拢魏国。",
+          "source_work": "战国策·魏三",
+          "book": "战国策",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "子思以为鼎肉，使己仆仆尔亟拜也，非养君子之道也。",
+          "modern_translation": "子思认为，馈送肉食使自己十分麻烦地一再作拜行礼，这不是供养君子的办法。",
+          "source_work": "孟子·万章下",
+          "book": "孟子",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "听大国为救亡也，而亡亟于不听，故不听。",
+          "modern_translation": "为了挽救国家危亡而听从大国，这比不听从亡得更快，所以不去听从。",
+          "source_work": "韩非子·八奸",
+          "book": "韩非子",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "丁未，帝至陈州，亟遣李重进引兵趣淮上。",
+          "modern_translation": "丁未，世宗到达陈州，立即派遣李重进领兵赶赴淮上。",
+          "source_work": "资治通鉴·后周纪三",
+          "book": "资治通鉴",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "无射之月，疾断有罪，当法勿赦，无留狱讼，以亟以故。",
+          "modern_translation": "律应无射的月份，要迅速判决有罪的人，应当法办的不要赦免，不要滞留诉讼案件，处理要从速，要合乎旧典。",
+          "source_work": "吕氏春秋·季夏纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            21
+          ]
+        },
+        {
+          "text": "然迫近北夷，师旅亟往，中国委输时有奇羡。",
+          "modern_translation": "但因邻近北方夷狄，军队经常往来，中原运输来的物资，时有剩余。",
+          "source_work": "史记·货殖列传",
+          "book": "史记",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "楚小位下，而亟暴于二王，能无咎乎？",
+          "modern_translation": "楚国疆域小地位低，而屡次表现得比上面两个国王还要暴虐，能够没有灾祸吗？",
+          "source_work": "左传·昭公十一年",
+          "book": "左传",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "故不若亟割地求和，以疑天下，慰秦心。",
+          "modern_translation": "所以大王不如赶快割地求和，以此使天下诸侯心生疑虑，安慰秦王的心。",
+          "source_work": "战国策·赵三",
+          "book": "战国策",
+          "target_indices": [
+            3
+          ]
+        },
+        {
+          "text": "乐其道而忘人之势。故王公不致敬尽礼，则不得亟见之。",
+          "modern_translation": "乐于自己的道路而忘记别人的权势，所以王侯将相们对他们不恭敬礼貌，就不能够多次见到他们。",
+          "source_work": "孟子·尽心上",
+          "book": "孟子",
+          "target_indices": [
+            21
+          ]
+        },
+        {
+          "text": "古人亟于德，中世逐于智，当今争于力。",
+          "modern_translation": "古代的人在道德上竞争，中世的人在智谋上角逐，现在的人在力量上较量。",
+          "source_work": "韩非子·八说",
+          "book": "韩非子",
+          "target_indices": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ji_53ca",
+      "char": "及",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_ji_53ca_01",
+          "pinyin": "jí",
+          "pos": "动词",
+          "gloss": "追上、赶上",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_53ca_01_ex"
+        },
+        {
+          "sense_id": "s_ji_53ca_02",
+          "pinyin": "jí",
+          "pos": "动词",
+          "gloss": "达到",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_53ca_02_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "故教化之行也，建首善自京师始，由内及外。",
+          "modern_translation": "所以教化的实施，要首先从京城开始树立榜样，再从京城推广到地方。",
+          "source_work": "史记·儒林列传",
+          "book": "史记",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "及齐，齐桓公妻之，有马二十乘，公子安之。",
+          "modern_translation": "重耳到达齐国，齐桓公也给他娶妻，有马八十匹。公子安于齐国的生活。",
+          "source_work": "左传·僖公二十三年",
+          "book": "左传",
+          "target_indices": [
+            0
+          ]
+        },
+        {
+          "text": "太子及宾客知其事者，皆白衣冠以送之。",
+          "modern_translation": "太子以及知道这件事的宾客，都身穿白衣，头戴白帽来为荆轲送行。",
+          "source_work": "战国策·燕三",
+          "book": "战国策",
+          "target_indices": [
+            2
+          ]
+        },
+        {
+          "text": "今国家闲暇，及是时般乐怠敖，是自求祸也。",
+          "modern_translation": "现今国家局势稳定，趁此时机，一味地追求享乐，且又怠慢国政，这简直是自取祸害。",
+          "source_work": "孟子·公孙丑上",
+          "book": "孟子",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "及夷射去，刖跪因捐水郎门霤下，类溺者之状。",
+          "modern_translation": "等到夷射离开后，别跪就把水泼在廊门的檐沟下，像尿湿的样子。",
+          "source_work": "韩非子·内储说下六微",
+          "book": "韩非子",
+          "target_indices": [
+            0
+          ]
+        },
+        {
+          "text": "会久雨，士卒疲病，及史彦超死，乃议引还。",
+          "modern_translation": "遇上长时间下雨，士兵疲劳生病，于是商议退兵回还。",
+          "source_work": "资治通鉴·后周纪三",
+          "book": "资治通鉴",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "诸葛瑾弟亮及从弟诞，并有盛名，各在一国。",
+          "modern_translation": "诸葛谨和弟弟诸葛亮以及堂弟诸葛诞都有很大的名望，各在一个国家任职。",
+          "source_work": "世说新语·品藻",
+          "book": "世说新语",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "乃命四监收秩薪柴，以供寝庙及百祀之薪燎。",
+          "modern_translation": "命令王畿内的郡县大夫收缴按常规应该交纳的木柴，来供给祖庙及各种祭祀举行燔燎之用。",
+          "source_work": "吕氏春秋·季冬纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            13
+          ]
+        },
+        {
+          "text": "原王释齐而先越；若不然，後将悔之无及。",
+          "modern_translation": "希望大王放弃齐国，先攻打越国；如不这样，今后悔恨也来不及了。",
+          "source_work": "史记·伍子胥列传",
+          "book": "史记",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "明耻教战，求杀敌也，伤未及死，如何勿重？",
+          "modern_translation": "说明国家耻辱是什么，以此教导士兵作战，目的就是为了多杀敌人。敌人受伤而没有死，为什么不可以再次打击他一次？",
+          "source_work": "左传·僖公二十二年",
+          "book": "左传",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "今燕又攻阳城及狸，是以天幸自为功也。",
+          "modern_translation": "现在燕国又攻打阳城和狸邑，这是把上天的保佑当作自己的功劳。",
+          "source_work": "战国策·燕二",
+          "book": "战国策",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "人能无以饥渴之害为心害，则不及人不为忧矣。",
+          "modern_translation": "人们如能使他们的心不受像饥渴对于嘴巴和肠胃那样的妨害，那就不会因及不上别人而忧愁了。",
+          "source_work": "孟子·尽心上",
+          "book": "孟子",
+          "target_indices": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ji_5373",
+      "char": "即",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_ji_5373_01",
+          "pinyin": "jí",
+          "pos": "动词",
+          "gloss": "靠近、走近",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_5373_01_ex"
+        },
+        {
+          "sense_id": "s_ji_5373_02",
+          "pinyin": "jí",
+          "pos": "动词",
+          "gloss": "登上（君位）",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_5373_02_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "皆曰 善 。即鏦杀王，使使奉其头致大行。",
+          "modern_translation": "于是就用矛戟杀死了郢，派使者带着他的头送给了大行王恢。",
+          "source_work": "史记·东越列传",
+          "book": "史记",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "擐甲执兵，固即死也。病未及死，吾子勉之！",
+          "modern_translation": "身披盔甲，手执武器，本来就抱定必死的决心，受伤还没有到死的程度，你还是尽力而为吧！",
+          "source_work": "左传·成公二年",
+          "book": "左传",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "即有所取者，是商贾之人也，仲连不忍为也。",
+          "modern_translation": "如果说收取报酬，那就和买卖人没有什么区别了。我鲁仲连不忍心做这样的事。",
+          "source_work": "战国策·赵三",
+          "book": "战国策",
+          "target_indices": [
+            0
+          ]
+        },
+        {
+          "text": "歠粥，面深墨。即位而哭，百官有司，莫敢不哀，先之也。",
+          "modern_translation": "脸色深黑，就临孝子之位便哭泣，大小官吏没有谁敢不悲哀，这是因为太子亲自带头的缘故。",
+          "source_work": "孟子·滕文公上",
+          "book": "孟子",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "举往以悉其前，即迩以知其内，疏置以知其外。",
+          "modern_translation": "列举往事来了解臣下的旧况，留在身边来了解臣下的内情，派到远地来探知臣下的表现。",
+          "source_work": "韩非子·八经",
+          "book": "韩非子",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "唐主心愠，即命中书舍人豫章陈乔草诏行之。",
+          "modern_translation": "南唐主心中怨恨，立即命令中书舍人豫章人陈乔起草诏书实行。",
+          "source_work": "资治通鉴·后周纪五",
+          "book": "资治通鉴",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "忽忆戴安道，时戴在剡，即便夜乘小船就之。",
+          "modern_translation": "戴逵当时住在剡溪附近，于是王徽之立刻乘着小船去造访他。",
+          "source_work": "世说新语·任诞",
+          "book": "世说新语",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "居无几何，陈成常果攻宰予於庭，即简公於庙。",
+          "modern_translation": "过了没多久，陈常果然在朝廷上攻打宰予，在宗庙里追上了简公。",
+          "source_work": "吕氏春秋·审分览",
+          "book": "吕氏春秋",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "会先王弃群臣，寡人新即位，左右误寡人。",
+          "modern_translation": "正遇上先王辞世，我本人初即位，是左右人耽误了我。",
+          "source_work": "史记·乐毅列传",
+          "book": "史记",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "言誓未就，景公即世。我寡君是以有令狐之会。",
+          "modern_translation": "盟誓还没有完成，我晋景公就去世了，因此我们国君才和秦国有令狐的会见。",
+          "source_work": "左传·成公十三年",
+          "book": "左传",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "秦以三军强弩坐羊唐之上，即地去邯郸二十里。",
+          "modern_translation": "秦国用三军中的驽箭手据守在羊肠险要的地方，那么此地距离邯郸只有一百二十里。",
+          "source_work": "战国策·赵一",
+          "book": "战国策",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "即无受鱼而不免于相，虽嗜鱼，我能长自给鱼。",
+          "modern_translation": "假使不收鱼，因而不被免相，尽管再爱吃鱼，我也能够经常自己搞到鱼。",
+          "source_work": "韩非子·外储说右下",
+          "book": "韩非子",
+          "target_indices": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ji_75be",
+      "char": "疾",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_ji_75be_02",
+          "pinyin": "jí",
+          "pos": "形容词",
+          "gloss": "快、迅速",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 1,
+          "current_extra_count": 1,
+          "need_reasons": [
+            "lt_2_sentences"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_75be_02_ex"
+        },
+        {
+          "sense_id": "s_ji_75be_03",
+          "pinyin": "jí",
+          "pos": "形容词",
+          "gloss": "强、猛烈",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_75be_03_ex"
+        },
+        {
+          "sense_id": "s_ji_75be_04",
+          "pinyin": "jí",
+          "pos": "动词",
+          "gloss": "痛恨",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ji_75be_04_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "男子疾耕不足於粮饟，女子纺绩不足於帷幕。",
+          "modern_translation": "男人努力种田，也不能满足粮饷的需求，女子纺布绩麻也不能满足军队帷幕的需求。",
+          "source_work": "史记·平津侯主父列传",
+          "book": "史记",
+          "target_indices": [
+            2
+          ]
+        },
+        {
+          "text": "公疾，使国惠子、高昭子立荼，置群公子于莱。",
+          "modern_translation": "齐景公生病，让国惠子、高昭子立荼为太子，把公子们安置在莱地。",
+          "source_work": "左传·哀公五年",
+          "book": "左传",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "是樗里疾、公孙衍无事也，秦众尽怨之深矣。",
+          "modern_translation": "樗里疾和公孙衍也再找不到事情攻击您了，秦国老百姓就将深深地怨恨他们两个了",
+          "source_work": "战国策·秦二",
+          "book": "战国策",
+          "target_indices": [
+            3
+          ]
+        },
+        {
+          "text": "养其一指而失其肩背，而不知也，则为狼疾人也。",
+          "modern_translation": "养护一根指头，却遗忘了肩背，这就是一个昏乱糊涂的人。",
+          "source_work": "孟子·告子上",
+          "book": "孟子",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "然木虽蠹，无疾风不折；墙虽隙，无大雨不坏。",
+          "modern_translation": "然而树木虽然蛀蚀了，没有大风是无法折断的，墙壁虽然有了裂缝，没有出现大雨也不会倒塌。",
+          "source_work": "韩非子·亡征",
+          "book": "韩非子",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "峻心嫉之，累表称疾，求解机务，以诇帝意。",
+          "modern_translation": "王峻心中妒嫉，便多次上表称说有病，请求解除政务，以此试探太祖的意思。",
+          "source_work": "资治通鉴·后周纪一",
+          "book": "资治通鉴",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "恺既惋惜，又以为疾己之宝，声色甚厉。",
+          "modern_translation": "王恺既惋惜，又认为石崇是在妒忌自己的宝物，便声色俱厉起来。",
+          "source_work": "世说新语·汰侈",
+          "book": "世说新语",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "文挚因出辞以重怒王，王叱而起，疾乃遂已。",
+          "modern_translation": "文挚于是口出不逊之辞激怒齐王。齐王大声呵斥着站了起来，病于是就好了。",
+          "source_work": "吕氏春秋·仲冬纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "斯人也而有斯疾，命也夫！ 冉雍字仲弓。",
+          "modern_translation": "这样好的人却得了这样的病，这是命啊！ 冉雍，字仲弓。",
+          "source_work": "史记·仲尼弟子列传",
+          "book": "史记",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "辞，伪有疾。乃使向巢如晋盟，且逆子梁之尸。",
+          "modern_translation": "乐大心推辞，假装有病，于是就派向巢去到晋国结盟，并且迎接乐祁的灵柩。",
+          "source_work": "左传·定公九年",
+          "book": "左传",
+          "target_indices": [
+            4
+          ]
+        },
+        {
+          "text": "孝公行之八年，疾且不起，欲传商君，辞不受。",
+          "modern_translation": "秦孝公用商君法令治国八年后，大病不起，想把王位传给商君，商君辞谢不接受。",
+          "source_work": "战国策·秦一",
+          "book": "战国策",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "弗为耳。徐行后长者谓之弟，疾行先长者谓之不弟。",
+          "modern_translation": "缓慢地走在长者后面叫做悌，很快地走到长者前面的叫不悌。",
+          "source_work": "孟子·告子下",
+          "book": "孟子",
+          "target_indices": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jia_5047",
+      "char": "假",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_req1"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_jia_5047_01",
+          "pinyin": "jiǎ",
+          "pos": "动词",
+          "gloss": "借",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jia_5047_01_ex"
+        },
+        {
+          "sense_id": "s_jia_5047_02",
+          "pinyin": "jiǎ",
+          "pos": "动词",
+          "gloss": "借助、凭借",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 3,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jia_5047_02_ex"
+        },
+        {
+          "sense_id": "s_jia_5047_03",
+          "pinyin": "jiǎ",
+          "pos": "形容词",
+          "gloss": "非正式的、临时充任",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jia_5047_03_ex"
+        },
+        {
+          "sense_id": "s_jia_5047_04",
+          "pinyin": "jiǎ",
+          "pos": "动词",
+          "gloss": "假装",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jia_5047_04_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 16,
+      "candidate_pairs": [
+        {
+          "text": "韩信遂平齐，乞自立为齐假王，汉因而立之。",
+          "modern_translation": "这样，韩信便平定了齐地，向刘邦上书，请立自己为齐国假王，刘邦也就因势立韩信为齐王。",
+          "source_work": "史记·田儋列传",
+          "book": "史记",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "晋荀吴伪会齐师者，假道于鲜虞，遂入昔阳。",
+          "modern_translation": "晋国的荀吴假装会合齐军的样子，向鲜虞借路，就乘机进入昔阳。",
+          "source_work": "左传·昭公十二年",
+          "book": "左传",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "秦假道韩、魏以攻齐，齐威王使章子将而应之。",
+          "modern_translation": "秦军要借道韩、魏两国攻打齐国，齐威王派章子率领军队应战。",
+          "source_work": "战国策·齐一",
+          "book": "战国策",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "久假而不归，恶知其非有也。",
+          "modern_translation": "假借久了而不归还，哪能知道他们不是真的有爱民呢？",
+          "source_work": "孟子·尽心上",
+          "book": "孟子",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "乃使荀息以垂棘之璧与屈产之乘赂虞公而求假道焉。",
+          "modern_translation": "就让苟息用垂棘宝玉和屈产良马，去贿赂虞公，向他借路。",
+          "source_work": "韩非子·十过",
+          "book": "韩非子",
+          "target_indices": [
+            19
+          ]
+        },
+        {
+          "text": "师厚，斤沟人；嗣昭，克用弟克柔之假子也。",
+          "modern_translation": "杨师厚是斤沟镇人，李嗣昭是李克用胞弟李克柔的养子。",
+          "source_work": "资治通鉴·唐纪七十七",
+          "book": "资治通鉴",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "庾太尉风仪伟长，不轻举止，时人皆以为假。",
+          "modern_translation": "太尉庾亮风度仪容，奇伟出众，举止稳重，当时人们都认为这是一种假象。",
+          "source_work": "世说新语·雅量",
+          "book": "世说新语",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "楚庄王使文无畏于齐，过于宋，不先假道。",
+          "modern_translation": "楚庄王派文无畏出使齐国，途经宋国，没有事先借道。",
+          "source_work": "吕氏春秋·恃君览",
+          "book": "吕氏春秋",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "乃贳贷买陂田千馀顷，假贫民，役使数千家。",
+          "modern_translation": "于是他借钱买了一千多顷可灌溉的土地，出租给贫苦的百姓，给他种地受奴役的有几千家。",
+          "source_work": "史记·酷吏列传",
+          "book": "史记",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "晨往，寝门辟矣，盛服将朝，尚早，坐而假寐。",
+          "modern_translation": "一天清早，赵盾的卧室门已经打开了，穿得整整齐齐，准备入朝。时间还早，赵盾正坐着打瞌睡。",
+          "source_work": "左传·宣公二年",
+          "book": "左传",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "鲁人投其籥，不果纳，不得入于鲁。将之薛，假涂于邹。",
+          "modern_translation": "鲁国人一听这番话，立刻锁门下匙，没有让他们进城。",
+          "source_work": "战国策·赵三",
+          "book": "战国策",
+          "target_indices": [
+            20
+          ]
+        },
+        {
+          "text": "曰： 交得见于邹君，可以假馆，愿留而受业于门。",
+          "modern_translation": "曹交说： 我要去拜见邹君，可以借到住所，愿意留下来在您门下学习。",
+          "source_work": "孟子·告子下",
+          "book": "孟子",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "若假之道，则虢朝亡而虞夕从之矣。不可，愿勿许。",
+          "modern_translation": "假如借路给他们，那么虢国早上灭亡，虞国晚上就要跟着灭亡了。不能借，希望您不要答应。",
+          "source_work": "韩非子·十过",
+          "book": "韩非子",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "酒酣，命其假子瑶杀己及同饮者，然后自杀。",
+          "modern_translation": "顾彦晖开怀畅饮之后，命令养子顾瑶将自己和一同喝酒的人杀死，然后顾瑶本人自杀。",
+          "source_work": "资治通鉴·唐纪七十七",
+          "book": "资治通鉴",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "顾长康作殷荆州佐，请假还东。",
+          "modern_translation": "顾恺之在荆州刺史殷仲堪手下做属吏，有一次请假回建康。",
+          "source_work": "世说新语·排调",
+          "book": "世说新语",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "齐有善相狗者，其邻假以买取鼠之狗。",
+          "modern_translation": "齐国有个擅长相狗的人，邻居委托他买一条捕鼠的狗。",
+          "source_work": "吕氏春秋·士容论",
+          "book": "吕氏春秋",
+          "target_indices": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jian_95f4",
+      "char": "间",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_jian_95f4_01",
+          "pinyin": "jiān",
+          "pos": "名词",
+          "gloss": "缝隙",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_95f4_01_ex"
+        },
+        {
+          "sense_id": "s_jian_95f4_02",
+          "pinyin": "jiān",
+          "pos": "名词",
+          "gloss": "中间、其间",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_95f4_02_ex"
+        },
+        {
+          "sense_id": "s_jian_95f4_03",
+          "pinyin": "jiàn",
+          "pos": "动词",
+          "gloss": "离间",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "podu"
+          ],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_95f4_03_ex"
+        },
+        {
+          "sense_id": "s_jian_95f4_04",
+          "pinyin": "jiàn",
+          "pos": "副词",
+          "gloss": "间或、断断续续",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "podu"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_95f4_04_ex"
+        },
+        {
+          "sense_id": "s_jian_95f4_05",
+          "pinyin": "jiàn",
+          "pos": "副词",
+          "gloss": "暗中、抄小路",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "podu"
+          ],
+          "current_sentence_count": 3,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_95f4_05_ex"
+        },
+        {
+          "sense_id": "s_jian_95f4_06",
+          "pinyin": "jiàn",
+          "pos": "动词",
+          "gloss": "间隔、错落",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "podu"
+          ],
+          "current_sentence_count": 1,
+          "current_extra_count": 1,
+          "need_reasons": [
+            "lt_2_sentences"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_95f4_06_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "间",
+            "pinyin": "jiàn",
+            "tts_sub": "见",
+            "trigger_tags": [
+              "podu:间"
+            ],
+            "examples": [
+              "肉食者谋之，又何间焉",
+              "又间令吴广之次所旁丛祠中",
+              "中间力拉崩倒之声",
+              "遂与外人间隔",
+              "时时而间进"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 18,
+      "candidate_pairs": [
+        {
+          "text": "上以为廉，忠实无他肠，乃拜绾为河间王太傅。",
+          "modern_translation": "皇帝认为他品行方正，对自己忠诚没有杂念，就任命他做了河间王刘德的太傅。",
+          "source_work": "史记·万石张叔列传",
+          "book": "史记",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "郑有叔詹、堵叔、师叔三良为政，未可间也。",
+          "modern_translation": "郑国有叔詹、堵叔、师叔三个贤明的人执政，还不能去钻它的空子。",
+          "source_work": "左传·僖公七年",
+          "book": "左传",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "至于平原君之属，皆令妻妾补缝于行伍之间。",
+          "modern_translation": "至于平原君那样的人，都让自己的妻妾到军队中为将士们缝缝补补。",
+          "source_work": "战国策·中山",
+          "book": "战国策",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "欲知舜与跖之分，无他，利与善之间也。",
+          "modern_translation": "要想知道舜和跖的区别，没有别的，只是求利和求善的不同。",
+          "source_work": "孟子·尽心上",
+          "book": "孟子",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "君人者，势重于人臣之间，失则不可复得矣。",
+          "modern_translation": "君主的权势一旦落到了臣下的手中，失去后就不可能再得到了。",
+          "source_work": "韩非子·喻老",
+          "book": "韩非子",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "朕惟一子，专务间阻，暂令诣阙，已怀怨望。",
+          "modern_translation": "朕只有一子，王峻却专门设置障碍，临时让他进京入朝，王峻得知便已满腔怨恨。",
+          "source_work": "资治通鉴·后周纪二",
+          "book": "资治通鉴",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "及桓还荆州，将西之间，意气甚笃，奕弗之疑。",
+          "modern_translation": "到桓温调任荆州刺史，将要西去赴任之际，桓温对谢奕的情意就特别深厚了，谢奕对此也没有什么猜测。",
+          "source_work": "世说新语·简傲",
+          "book": "世说新语",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "孔子穷於陈、蔡之间，七日不尝食，藜羹不糁。",
+          "modern_translation": "孔子在陈国、蔡国之闻处于困境，七天没吃粮食，煮的野菜里也没有米粒。",
+          "source_work": "吕氏春秋·孝行览",
+          "book": "吕氏春秋",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "东瓯请举国徙中国，乃悉举众来，处江淮之间。",
+          "modern_translation": "东瓯请求把全国都迁徙到朝廷能直接管理的地区来，于是就率领全部民众迁来，居住在江淮一带。",
+          "source_work": "史记·东越列传",
+          "book": "史记",
+          "target_indices": [
+            19
+          ]
+        },
+        {
+          "text": "若出于陈、郑之间，共其资粮屝屦，其可也。",
+          "modern_translation": "如果取道陈国和郑国之间，由两国供给军队的粮食、军鞋，这就可以了。",
+          "source_work": "左传·僖公四年",
+          "book": "左传",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "乐间、乐乘怨不用其计，二人卒留赵，不报。",
+          "modern_translation": "乐间怨恨燕王没有采用自己的计策，最终还是留在赵国，没有回报燕王。",
+          "source_work": "战国策·燕三",
+          "book": "战国策",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "五百年必有王者兴，其间必有名世者。",
+          "modern_translation": "从历史上来看，每五百年就会有一位圣贤君主兴起，其中必定还有以才德闻名于时的人出现。",
+          "source_work": "孟子·公孙丑下",
+          "book": "孟子",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "荆伐陈，吴救之，军间三十里，雨十日，夜星。",
+          "modern_translation": "楚国攻打陈国，吴国去解救，楚吴两军相距三十里。下了十天雨后，晚上放晴了。",
+          "source_work": "韩非子·说林下",
+          "book": "韩非子",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "民间讹言帝欲自击吴，又云欲制置东方诸侯。",
+          "modern_translation": "民间谣传后唐帝打算亲自率兵攻打吴国，又传说要制服东方诸侯。",
+          "source_work": "资治通鉴·后唐纪五",
+          "book": "资治通鉴",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "王大将军称太尉： 处众人中，似珠玉在瓦石间。",
+          "modern_translation": "大将军王敦称赞太尉王衍说： 他处在众人之中，就像将珠玉放在瓦砾石块中间。",
+          "source_work": "世说新语·容止",
+          "book": "世说新语",
+          "target_indices": [
+            20
+          ]
+        },
+        {
+          "text": "孔子穷乎陈、蔡之间，藜羹不斟，七日不尝粒。",
+          "modern_translation": "孔子被困在陈国，蔡国之间，只能吃些没有米粒的野菜，七天没有吃到粮食。",
+          "source_work": "吕氏春秋·审分览",
+          "book": "吕氏春秋",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "君子无终食之间违仁，造次必于是，颠沛必于是。",
+          "modern_translation": "君子不会有吃一顿饭的时间离开仁德，即使在匆忙紧迫的情况下也一定要遵守仁的准则，在颠沛流离的时候也和仁同在。",
+          "source_work": "论语·里仁篇",
+          "book": "论语",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "言之信者，在乎区盖之间。",
+          "modern_translation": "说话真实的人，存在于阙疑之中。",
+          "source_work": "荀子·大略",
+          "book": "荀子",
+          "target_indices": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jian_89c1",
+      "char": "见",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_jian_89c1_02",
+          "pinyin": "jiàn",
+          "pos": "动词",
+          "gloss": "会见、谒见",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_89c1_02_ex"
+        },
+        {
+          "sense_id": "s_jian_89c1_03",
+          "pinyin": "jiàn",
+          "pos": "助词",
+          "gloss": "表被动",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "beidongju"
+          ],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_89c1_03_ex"
+        },
+        {
+          "sense_id": "s_jian_89c1_05",
+          "pinyin": "xiàn",
+          "pos": "动词",
+          "gloss": "通'现'，出现",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [
+            "tongjia"
+          ],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jian_89c1_05_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [
+          {
+            "char": "见",
+            "pinyin": "xiàn",
+            "tts_sub": "现",
+            "trigger_tags": [
+              "tongjia:见→现"
+            ],
+            "examples": [
+              "何时眼前突兀见此屋",
+              "风吹草低见牛羊",
+              "图穷而匕首见",
+              "才美不外见"
+            ]
+          }
+        ],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "过宫门阙，万石君必下车趋，见路马必式焉。",
+          "modern_translation": "经过皇宫门楼时，万石君一定要下车急走，表示恭敬，见到皇帝的车驾一定要手扶在车轼上表示致意。",
+          "source_work": "史记·万石张叔列传",
+          "book": "史记",
+          "target_indices": [
+            13
+          ]
+        },
+        {
+          "text": "登铁上，望见郑师众，大子惧，自投于车下。",
+          "modern_translation": "登上铁丘，远望郑军人数众多，卫太子害怕，自己跳到车下。",
+          "source_work": "左传·哀公二年",
+          "book": "左传",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "其狗尝溺井，其邻人见狗之溺井也，欲入言之。",
+          "modern_translation": "他的狗曾经往井里撒尿，他的邻居看见狗往井里撒尿，想要进去告诉它的主人。",
+          "source_work": "战国策·楚一",
+          "book": "战国策",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "欲见贤人而不以其道，犹欲其入而闭之门也。",
+          "modern_translation": "想要见贤能的人而不遵守一定的道路，就好比要人家进来却紧闭着大门一样。",
+          "source_work": "孟子·万章下",
+          "book": "孟子",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "心毅，则憎心见于下；易诛，则妄杀加于人。",
+          "modern_translation": "心地残忍，憎恶态度就会在下属面前暴露；轻易杀伐，就会胡乱地屠戮无辜。",
+          "source_work": "韩非子·八说",
+          "book": "韩非子",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "独不见杜中令、安襄阳、李河中竟何所成乎！",
+          "modern_translation": "难道没看见杜重威、安从进、李守贞结果干成什么了吗！",
+          "source_work": "资治通鉴·后周纪一",
+          "book": "资治通鉴",
+          "target_indices": [
+            2
+          ]
+        },
+        {
+          "text": "王大将军在西朝时，见周侯辄扇障面不得住。",
+          "modern_translation": "大将军王敦在西晋时期，每次见到武城侯周伯仁，总是要用扇子遮住脸。",
+          "source_work": "世说新语·品藻",
+          "book": "世说新语",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "水始冰，地始冻，雉入大水为蜃。虹藏不见。",
+          "modern_translation": "这个月水开始结冰，地开始封冻，雉钻起家淮水变成了蛤蜊，彩虹消失不再出现。",
+          "source_work": "吕氏春秋·孟冬纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "江都王望见，以为天子，辟从者，伏谒道傍。",
+          "modern_translation": "江都王远远望见，以为是皇上前来，便让随从避开，自己趴伏在路旁拜见。",
+          "source_work": "史记·佞幸列传",
+          "book": "史记",
+          "target_indices": [
+            4
+          ]
+        },
+        {
+          "text": "是会也，晋侯召王，以诸侯见，且使王狩。",
+          "modern_translation": "这次温地的会盟，晋文公召请周襄王前来，并且带领诸侯朝见他，又让周襄王打猎。",
+          "source_work": "左传·僖公二十八年",
+          "book": "左传",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "卫客患之，乃见梧下先生，许之以百金。",
+          "modern_translation": "卫国的客卿很忧虑，就去拜见梧下先生，承诺给梧下先生一百金。",
+          "source_work": "战国策·宋卫",
+          "book": "战国策",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "王驩朝暮见，反齐滕之路，未尝与之言行事也。",
+          "modern_translation": "王驩早晚同孟子相见，但在往返于齐滕的路上，孟子却从未和他讨论过公事。",
+          "source_work": "孟子·公孙丑下",
+          "book": "孟子",
+          "target_indices": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_jiu_5c31",
+      "char": "就",
+      "category": "shici",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_jiu_5c31_01",
+          "pinyin": "jiù",
+          "pos": "动词",
+          "gloss": "靠近",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jiu_5c31_01_ex"
+        },
+        {
+          "sense_id": "s_jiu_5c31_03",
+          "pinyin": "jiù",
+          "pos": "动词",
+          "gloss": "趋向、走向",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jiu_5c31_03_ex"
+        },
+        {
+          "sense_id": "s_jiu_5c31_04",
+          "pinyin": "jiù",
+          "pos": "动词",
+          "gloss": "完成",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jiu_5c31_04_ex"
+        },
+        {
+          "sense_id": "s_jiu_5c31_05",
+          "pinyin": "jiù",
+          "pos": "动词",
+          "gloss": "赴任",
+          "stage_tags": [
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 3,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_jiu_5c31_05_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 16,
+      "candidate_pairs": [
+        {
+          "text": "吴起於是欲就名，遂杀其妻，以明不与齐也。",
+          "modern_translation": "当时，吴起一心想成名，就杀了自己的妻子，用来表明他不亲附齐国。",
+          "source_work": "史记·孙子吴起列传",
+          "book": "史记",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "诸侯备闻此言，斯是用痛心疾首，暱就寡人。",
+          "modern_translation": "诸侯们都听到你在楚国说的这些话，对你痛恨到极点，都亲近我们晋国。",
+          "source_work": "左传·成公十三年",
+          "book": "左传",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "曷为与人俱称帝王，卒就脯醢之地也？",
+          "modern_translation": "是什么原因使这些和别人同样是号称帝王的人，最后却沦落到被人制成肉酱、肉干的下场呢？",
+          "source_work": "战国策·赵三",
+          "book": "战国策",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "诚如是也，民归之，由水之就下，沛然谁能御之？",
+          "modern_translation": "真像这样，老百姓归服他，就像水向下奔流一样，哗啦哗啦谁能阻挡？",
+          "source_work": "孟子·梁惠王上",
+          "book": "孟子",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "夫安利者就之，危害者去之，此人之情也。",
+          "modern_translation": "安全有利的就都抢着去做，危险有害的就全都躲避，这是人之常情。",
+          "source_work": "韩非子·奸劫弑臣",
+          "book": "韩非子",
+          "target_indices": [
+            4
+          ]
+        },
+        {
+          "text": "契丹恃其强盛，遣使就帝求幽州以处卢文进。",
+          "modern_translation": "契丹人依仗自己的强大，派遣使者到后唐帝那里请求用幽州安置卢文进。",
+          "source_work": "资治通鉴·后唐纪二",
+          "book": "资治通鉴",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "忽忆戴安道，时戴在剡，即便夜乘小船就之。",
+          "modern_translation": "戴逵当时住在剡溪附近，于是王徽之立刻乘着小船去造访他。",
+          "source_work": "世说新语·任诞",
+          "book": "世说新语",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "耳目遗俗而可与定世，富贵弗就而贫贱弗朅。",
+          "modern_translation": "视听超尘绝俗可以安定社会，不追求富贵不屏弃贫贱。",
+          "source_work": "吕氏春秋·士容论",
+          "book": "吕氏春秋",
+          "target_indices": [
+            13
+          ]
+        },
+        {
+          "text": "读服乌赋，同死生，轻去就，又爽然自失矣。",
+          "modern_translation": "读了《服鸟赋》之后，领悟到死生可等同视之，身世的浮沉也不足重视，我不禁茫然若失了。",
+          "source_work": "史记·屈原贾生列传",
+          "book": "史记",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "言誓未就，景公即世。我寡君是以有令狐之会。",
+          "modern_translation": "盟誓还没有完成，我晋景公就去世了，因此我们国君才和秦国有令狐的会见。",
+          "source_work": "左传·成公十三年",
+          "book": "左传",
+          "target_indices": [
+            3
+          ]
+        },
+        {
+          "text": "故去就之变，知者不能一；远近之服，贤圣不能同。",
+          "modern_translation": "所以说对于风俗礼制的取舍变化多端，即使聪明人也无法统一；不同地区的服式，即使圣贤君主也难以使其一致。",
+          "source_work": "战国策·赵二",
+          "book": "战国策",
+          "target_indices": [
+            2
+          ]
+        },
+        {
+          "text": "民之归仁也，犹水之就下、兽之走圹也。",
+          "modern_translation": "百姓归向于仁爱，就像水向低处流，野兽喜欢跑在旷野一样。",
+          "source_work": "孟子·离娄上",
+          "book": "孟子",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "若如臣者，犹兽鹿也，唯荐草而就。",
+          "modern_translation": "至于臣子们，也就像兽鹿一样，只要有肥美的草地，就会跑过去的。",
+          "source_work": "韩非子·内储说上七术",
+          "book": "韩非子",
+          "target_indices": [
+            14
+          ]
+        },
+        {
+          "text": "涤士卒饥疲，退就食。彭师暠战于城东北隅。",
+          "modern_translation": "杨涤的士兵饥饿疲乏，撤退吃饭；彭师在城东北角战斗。",
+          "source_work": "资治通鉴·后汉纪四",
+          "book": "资治通鉴",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "罗既至，初不问郡事；径就谢数日，饮酒而还。",
+          "modern_translation": "罗君章到江夏后，从不问郡里的政事，径直到谢尚那里喝了几天酒就回去了。",
+          "source_work": "世说新语·规箴",
+          "book": "世说新语",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "斩木不时，不折必穗；稼就而不获，必遇天菑。",
+          "modern_translation": "伐木不顺应天时，木材不是折断就是弯曲。庄稼熟了不及时收获，一定会遭到天灾。",
+          "source_work": "吕氏春秋·士容论",
+          "book": "吕氏春秋",
+          "target_indices": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ju_4e3e",
+      "char": "举",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_ju_4e3e_01",
+          "pinyin": "jǔ",
+          "pos": "动词",
+          "gloss": "举起",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ju_4e3e_01_ex"
+        },
+        {
+          "sense_id": "s_ju_4e3e_03",
+          "pinyin": "jǔ",
+          "pos": "动词",
+          "gloss": "发动",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ju_4e3e_03_ex"
+        },
+        {
+          "sense_id": "s_ju_4e3e_04",
+          "pinyin": "jǔ",
+          "pos": "动词",
+          "gloss": "举出、提出",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ju_4e3e_04_ex"
+        },
+        {
+          "sense_id": "s_ju_4e3e_05",
+          "pinyin": "jǔ",
+          "pos": "动词",
+          "gloss": "攻占、攻下",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 3,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ju_4e3e_05_ex"
+        },
+        {
+          "sense_id": "s_ju_4e3e_06",
+          "pinyin": "jǔ",
+          "pos": "副词",
+          "gloss": "尽、完",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ju_4e3e_06_ex"
+        },
+        {
+          "sense_id": "s_ju_4e3e_07",
+          "pinyin": "jǔ",
+          "pos": "副词",
+          "gloss": "全",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 3,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ju_4e3e_07_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 18,
+      "candidate_pairs": [
+        {
+          "text": "今已作，百姓皆知之，今坏此，则示有过举。",
+          "modern_translation": "现在已经建成了，百姓全知道这件事，如果又要毁掉这座天桥，那就是显露出您有错误的举动。",
+          "source_work": "史记·刘敬叔孙通列传",
+          "book": "史记",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "其四人者，皆受县而后见于魏子，以贤举也。",
+          "modern_translation": "另外四个人，都先接受县的职务然后进见魏献子，是由于贤能而加以提拔的。",
+          "source_work": "左传·昭公二十八年",
+          "book": "左传",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "今夫乌获举千钧之重，行年八十，而求扶持。",
+          "modern_translation": "即使如今有乌获这样的力士，能举起千钧重量，年龄到了八十岁的时候也要人搀扶。",
+          "source_work": "战国策·燕一",
+          "book": "战国策",
+          "target_indices": [
+            4
+          ]
+        },
+        {
+          "text": "故凡同类者，举相似也，何独至于人而疑之？",
+          "modern_translation": "所以凡是同类的，大体都相同，为什么单单对人要怀疑呢？",
+          "source_work": "孟子·告子上",
+          "book": "孟子",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "事大未必有实，则举图而委，效玺而请兵矣。",
+          "modern_translation": "侍奉大国不一定有什么实际效应，倒必须先献出本国地图，呈上政府玺印，这样才得以请求军事援助。",
+          "source_work": "韩非子·五蠹",
+          "book": "韩非子",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "时执政皆不由科第，相与沮毁，竟罢贡举。",
+          "modern_translation": "当时朝廷执政官员都不是经科举任职，便一齐阻挠诋毁，结果停止了科举选仕。",
+          "source_work": "资治通鉴·后周纪一",
+          "book": "资治通鉴",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "语言辞旨，曾无愧色。领略粗举，一往参诣。",
+          "modern_translation": "康僧渊的言谈意趣，竟然毫无愧色；不管是有深刻领会的，还是粗略提出的义理，都是他一向深入钻研过的。",
+          "source_work": "世说新语·文学",
+          "book": "世说新语",
+          "target_indices": [
+            13
+          ]
+        },
+        {
+          "text": "命太尉赞杰俊，遂贤良，举长大；行爵出禄。",
+          "modern_translation": "命令太尉向天子禀报才能出众的人，举荐德行超群的人，任职时间长的人。",
+          "source_work": "吕氏春秋·孟夏纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "举事而候星月，月盛壮则攻战，月亏则退兵。",
+          "modern_translation": "准备打仗时，要先观察星月，如果月亮圆满就去进攻，月亮亏缺就退兵。",
+          "source_work": "史记·匈奴列传",
+          "book": "史记",
+          "target_indices": [
+            0
+          ]
+        },
+        {
+          "text": "其子蔡仲，改行帅德，周公举之，以为己卿士。",
+          "modern_translation": "蔡叔的儿子蔡仲改恶从善，周公提拔他，让他作为自己的卿士。",
+          "source_work": "左传·定公四年",
+          "book": "左传",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "是我一举而名实两附，而又有禁暴正乱之名。",
+          "modern_translation": "可是我们只要做伐蜀一件事，就可以名利双收，甚至还可以得到除暴安良的美名。",
+          "source_work": "战国策·秦一",
+          "book": "战国策",
+          "target_indices": [
+            3
+          ]
+        },
+        {
+          "text": "所恶执一者，为其贼道也，举一而废百也。",
+          "modern_translation": "但是折中却不知变通，就像坚持一个极端一样。厌恶坚持一端的做法，是因为它是损害正道的，只抓住一端而废弃了其余所有的部分。",
+          "source_work": "孟子·尽心上",
+          "book": "孟子",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "藏怒持罪而不发曰增乱，其患侥幸妄举之人起。",
+          "modern_translation": "君主隐藏自己的愤怒而不发作，掌握了臣下的罪行而不揭露，叫做增乱；它的危害在于怀着侥幸心理而轻举妄动的人会起来活动。",
+          "source_work": "韩非子·八经",
+          "book": "韩非子",
+          "target_indices": [
+            16
+          ]
+        },
+        {
+          "text": "壬辰，上至乾宁军，契丹宁州刺史王洪举城降。",
+          "modern_translation": "壬辰，世宗到达乾宁军，契丹宁州刺使王洪率城投降。",
+          "source_work": "资治通鉴·后周纪五",
+          "book": "资治通鉴",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "林公道王长史： 敛衿作一来，何其轩轩韶举！",
+          "modern_translation": "支道林评论长史王濛说： 他收拢衣襟站起来时，仪态是多么的优美啊！",
+          "source_work": "世说新语·容止",
+          "book": "世说新语",
+          "target_indices": [
+            19
+          ]
+        },
+        {
+          "text": "水潦盛昌，命神农将巡功，举大事则有天殃。",
+          "modern_translation": "达个月雨水正多，命令农官巡视田亩修治的情况。",
+          "source_work": "吕氏春秋·季夏纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "兴灭国，继绝世，举逸民，天下之民归心焉。",
+          "modern_translation": "复兴灭亡了的国家，承续已断绝的宗族，提拔被遗落的人才，天下的百姓就会诚心归服了。",
+          "source_work": "论语·尧曰篇",
+          "book": "论语",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "以族论罪，以世举贤，虽欲无乱，得乎哉！",
+          "modern_translation": "按照宗族来论处罪行，根据世系来举用贤人，即使想没有祸乱，可能吗？",
+          "source_work": "荀子·君子",
+          "book": "荀子",
+          "target_indices": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_kan_582a",
+      "char": "堪",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req1"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_kan_582a_02",
+          "pinyin": "kān",
+          "pos": "动词",
+          "gloss": "能够",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 3,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_kan_582a_02_ex"
+        },
+        {
+          "sense_id": "s_kan_582a_03",
+          "pinyin": "kān",
+          "pos": "动词",
+          "gloss": "忍受",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_kan_582a_03_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "夫粲，美之物也。众以美物归女，而何德以堪之？",
+          "modern_translation": "众人以美好的东西送给你，你有什么德行配去享用呢？",
+          "source_work": "史记·周本纪",
+          "book": "史记",
+          "target_indices": [
+            19
+          ]
+        },
+        {
+          "text": "若获诸侯，其虐滋甚。民弗堪也，将何以终？",
+          "modern_translation": "如果得到了诸侯，他的暴虐就更厉害，百姓不能忍受他的残暴，他如何能善终？",
+          "source_work": "左传·昭公元年",
+          "book": "左传",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "除君之恶，恐不堪。蒲人、翟人，余何有焉？",
+          "modern_translation": "除掉君主仇敌，唯恐不能完成，我管你什么蒲人、狄人呢？",
+          "source_work": "韩非子·难三",
+          "book": "韩非子",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "禄山密遣亲信选健马堪战者数千匹，别饲之。",
+          "modern_translation": "安禄山暗中派亲信挑选能征善战的健壮军马数千匹，另选地方饲养。",
+          "source_work": "资治通鉴·唐纪三十三",
+          "book": "资治通鉴",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "殷仲堪云： 三日不读道德经，便觉舌本闲强。",
+          "modern_translation": "殷仲堪说： 三天下读《道德经，就会觉得舌根发硬。",
+          "source_work": "世说新语·文学",
+          "book": "世说新语",
+          "target_indices": [
+            2
+          ]
+        },
+        {
+          "text": "乃命有司曰: 寒气总至，民力不堪，其皆入室。",
+          "modern_translation": "同时命令司徒说： 寒气突然来到，百姓经受不起，让他们都进屋准备过冬。",
+          "source_work": "吕氏春秋·季秋纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "颜子当乱世，居于陋巷。一箪食，一瓢饮。人不堪其忧，颜子不改其乐，孔子贤之。",
+          "modern_translation": "颜渊生活在乱世，居住在简陋巷子，一筐饭，一瓢水，人们都无法忍受这种清苦的生活，而颜渊却不改变他乐观的心态。孔子也称赞他。",
+          "source_work": "孟子·离娄下",
+          "book": "孟子",
+          "target_indices": [
+            21
+          ]
+        },
+        {
+          "text": "有子四人，长子伯霜，中子仲雪，次子叔堪，少子季徇。",
+          "modern_translation": "熊延有四个儿子，长子叫伯霜，二子叫仲雪，次子叫叔堪，小儿子叫季徇。",
+          "source_work": "史记·楚世家",
+          "book": "史记",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "鲁不堪晋求，谗慝弘多，是以有平丘之会。",
+          "modern_translation": "鲁国难以担负晋国的要求，奸邪小人很多，因此有了平丘的会见。",
+          "source_work": "左传·襄公三十一年",
+          "book": "左传",
+          "target_indices": [
+            2
+          ]
+        },
+        {
+          "text": "一曰：宋人有少者亦欲效善，见长者饮无余，非堪酒饮也，而欲尽之。书曰： 绅之束之。",
+          "modern_translation": "另一种说法：宋国有个年轻的人也想仿效高明的样子，看见年纪大的人喝酒一饮而尽，自己不会喝酒也想一饮而尽。古书上说： 反复约束自己。",
+          "source_work": "韩非子·外储说左上",
+          "book": "韩非子",
+          "target_indices": [
+            21
+          ]
+        },
+        {
+          "text": "乃命内外五品已上，各举堪为县令者，以名闻。",
+          "modern_translation": "于是下令朝廷内外五品以上官员，各荐举能胜任县令职位的人，呈报他们的姓名。",
+          "source_work": "资治通鉴·唐纪九",
+          "book": "资治通鉴",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "殷仲堪父病虚悸，闻床下蚁动，谓是牛斗。",
+          "modern_translation": "殷仲堪的父亲有病，身体虚弱，心跳，听到床下蚂蚁活动，认为是牛在斗架。",
+          "source_work": "世说新语·纰漏",
+          "book": "世说新语",
+          "target_indices": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_ke_514b",
+      "char": "克",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt1",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_ke_514b_01",
+          "pinyin": "kè",
+          "pos": "动词",
+          "gloss": "能够",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 2,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ke_514b_01_ex"
+        },
+        {
+          "sense_id": "s_ke_514b_02",
+          "pinyin": "kè",
+          "pos": "动词",
+          "gloss": "战胜",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 1,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "lt_2_sentences",
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ke_514b_02_ex"
+        },
+        {
+          "sense_id": "s_ke_514b_03",
+          "pinyin": "kè",
+          "pos": "动词",
+          "gloss": "克制",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 3,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_ke_514b_03_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "是时周武王克殷，求太伯、仲雍之后，得周章。",
+          "modern_translation": "那时正值武王战胜殷纣，寻找太伯、仲雍的后代，找到了周章。",
+          "source_work": "史记·吴太伯世家",
+          "book": "史记",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "夏，晋里克、荀息帅师会虞师伐虢，灭下阳。",
+          "modern_translation": "夏季，晋国的里克、荀息领兵会合虞军，进攻虢国，灭亡了下阳。",
+          "source_work": "左传·僖公二年",
+          "book": "左传",
+          "target_indices": [
+            4
+          ]
+        },
+        {
+          "text": "今赵非有七克之威也，而燕非有长平之祸也。",
+          "modern_translation": "如今赵国没有七胜的烕武，然而燕国也没有长乎之战的祸患。",
+          "source_work": "战国策·赵三",
+          "book": "战国策",
+          "target_indices": [
+            5
+          ]
+        },
+        {
+          "text": "入其疆，土地荒芜，遗老失贤，掊克在位，则有让。",
+          "modern_translation": "进入某诸侯的疆界，如果土地荒芜，老人被遗弃，贤人散在野，搜刮民财者任官职，就给予责罚。",
+          "source_work": "孟子·告子下",
+          "book": "孟子",
+          "target_indices": [
+            15
+          ]
+        },
+        {
+          "text": "昔者文王侵孟、克莒、举酆，三举事而纣恶之。",
+          "modern_translation": "从前周文王侵占盂地、攻克莒地、夺取酆地，办过三件事后，引起了纣王的厌恶。",
+          "source_work": "韩非子·难二",
+          "book": "韩非子",
+          "target_indices": [
+            7
+          ]
+        },
+        {
+          "text": "王彦超、韩通攻石州，克之，执刺史安彦进。",
+          "modern_translation": "王彦超、韩通进攻石州，攻克州城，抓获刺史安彦进。",
+          "source_work": "资治通鉴·后周纪二",
+          "book": "资治通鉴",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "使者徵摄甚急，淮使戒装，克日当发。",
+          "modern_translation": "派来逮捕她的官吏要人要得很急，郭淮让妻子准备好行装，限定日子就要上路。",
+          "source_work": "世说新语·方正",
+          "book": "世说新语",
+          "target_indices": [
+            12
+          ]
+        },
+        {
+          "text": "故克其国，不及其民，独诛所诛而已矣。",
+          "modern_translation": "所以，攻克敌国，不罪及士民百姓，只杀所当杀的人罢了。",
+          "source_work": "吕氏春秋·孟秋纪",
+          "book": "吕氏春秋",
+          "target_indices": [
+            1
+          ]
+        },
+        {
+          "text": "其明年，厓有为季氏将师，与齐战於郎，克之。",
+          "modern_translation": "第二年，冉有为季氏统率军队，在郎地同齐国作战，打败了齐国的军队。",
+          "source_work": "史记·孔子世家",
+          "book": "史记",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "吴师克东阳而进，舍于五梧，明日舍于蚕室。",
+          "modern_translation": "吴军攻下东阳而后前进，驻扎在五梧。第二天，驻扎在蚕室。",
+          "source_work": "左传·哀公八年",
+          "book": "左传",
+          "target_indices": [
+            2
+          ]
+        },
+        {
+          "text": "遂攻狄，三月而不克之也。",
+          "modern_translation": "于是就领兵攻打狄地，果然三个月都没有攻下。",
+          "source_work": "战国策·齐六",
+          "book": "战国策",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "君不乡道，不志于仁，而求富之，是富桀也。 我能为君约与国，战必克。",
+          "modern_translation": "君主不走过去的道路，不立志于爱民，你却谋求使他富足，这等于使夏桀富足。又说： 我能替君主盟约其他国家，打仗肯定能取胜。",
+          "source_work": "孟子·告子下",
+          "book": "孟子",
+          "target_indices": [
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "entry_id": "e_lei_7c7b",
+      "char": "类",
+      "category": "shici",
+      "stage_tags": [
+        "junior",
+        "junior_core",
+        "zhongkao_core",
+        "senior",
+        "senior_core",
+        "gaokao_120",
+        "hs_opt2",
+        "hs_opt3",
+        "hs_req2"
+      ],
+      "senses_needing_extra": [
+        {
+          "sense_id": "s_lei_7c7b_01",
+          "pinyin": "lèi",
+          "pos": "名词",
+          "gloss": "种类、类别",
+          "stage_tags": [
+            "junior",
+            "junior_core",
+            "zhongkao_core",
+            "senior",
+            "senior_core",
+            "gaokao_120"
+          ],
+          "grammar_tags": [],
+          "current_sentence_count": 4,
+          "current_extra_count": 0,
+          "need_reasons": [
+            "zero_extra"
+          ],
+          "suggested_sentence_id_prefix": "sent_lei_7c7b_01_ex"
+        }
+      ],
+      "mainland_pronunciation_hits": {
+        "tongjia_and_podu_rules": [],
+        "taiwan_vs_mainland_guards": []
+      },
+      "candidate_count": 12,
+      "candidate_pairs": [
+        {
+          "text": "於是汉王求人类张耳者斩之，持其头遗陈馀。",
+          "modern_translation": "于是汉王找到一个和张耳长得相像的人斩首，派人拿着人头送给陈馀。",
+          "source_work": "史记·张耳陈馀列传",
+          "book": "史记",
+          "target_indices": [
+            6
+          ]
+        },
+        {
+          "text": "为刑罚、威狱，使民畏忌，以类其震曜杀戮。",
+          "modern_translation": "制定刑罚、牢狱让百姓害怕，以模仿雷电的杀伤。",
+          "source_work": "左传·昭公二十五年",
+          "book": "左传",
+          "target_indices": [
+            13
+          ]
+        },
+        {
+          "text": "今以三万之众而应强国之兵，是薄柱击石之类也。",
+          "modern_translation": "现在用三万兵力去对付强大国家的军队，这就像是把宝剑靠在柱子上、垫在石头上砸它一样。",
+          "source_work": "战国策·赵三",
+          "book": "战国策",
+          "target_indices": [
+            19
+          ]
+        },
+        {
+          "text": "夫谓非其有而取之者盗也，充类至义之尽也。",
+          "modern_translation": "所谓不属于自己的东西而去巧取豪夺的叫强盗，这是从高度抽象的角度考虑的。",
+          "source_work": "孟子·万章下",
+          "book": "孟子",
+          "target_indices": [
+            13
+          ]
+        },
+        {
+          "text": "今欲以先王之政，治当世之民，皆守株之类也。",
+          "modern_translation": "现在假使还要用先王的政治来治理当代的民众，那就无疑属于守株待兔之类的人了。",
+          "source_work": "韩非子·五蠹",
+          "book": "韩非子",
+          "target_indices": [
+            18
+          ]
+        },
+        {
+          "text": "今臣观四贵之用事，此亦淖齿、李兑之类也。",
+          "modern_translation": "如今我看秦国四种权贵的所作所为，也正像淖齿、李兑一类。",
+          "source_work": "资治通鉴·周纪五",
+          "book": "资治通鉴",
+          "target_indices": [
+            17
+          ]
+        },
+        {
+          "text": "刘公荣与人饮酒，杂秽非类，人或讥之。",
+          "modern_translation": "刘公荣和别人喝酒时，会和不同身分、地位的人在一起，杂乱不纯，有人因此指责他。",
+          "source_work": "世说新语·任诞",
+          "book": "世说新语",
+          "target_indices": [
+            11
+          ]
+        },
+        {
+          "text": "或湿而干，或燔而淖，类固不必，可推知也？",
+          "modern_translation": "有的东西弄湿反倒变得干燥，有的东西焚烧反倒变成流体，物类本来就不是固定不变的，怎么能够推知呢？",
+          "source_work": "吕氏春秋·似顺论",
+          "book": "吕氏春秋",
+          "target_indices": [
+            10
+          ]
+        },
+        {
+          "text": "破雍将军焉氏，周类军栒邑，苏駔军於泥阳。",
+          "modern_translation": "在焉氏打败了雍王章邯部下所率领的军队，在栒邑打败了周类所率领的军队，在泥阳打败了苏驵所率领的军队。",
+          "source_work": "史记·樊郦滕灌列传",
+          "book": "史记",
+          "target_indices": [
+            8
+          ]
+        },
+        {
+          "text": "若以不孝令于诸侯，其无乃非德类也乎？",
+          "modern_translation": "如果用不孝号令诸侯，这恐怕不是道德的准则吧！",
+          "source_work": "左传·成公二年",
+          "book": "左传",
+          "target_indices": [
+            14
+          ]
+        },
+        {
+          "text": "臣之事，适不幸而有类妾之弃酒也。",
+          "modern_translation": "现在我的处境，正好不幸和那个女仆泼掉毒酒反而受罚的处境一样。",
+          "source_work": "战国策·燕一",
+          "book": "战国策",
+          "target_indices": [
+            9
+          ]
+        },
+        {
+          "text": "故凡同类者，举相似也，何独至于人而疑之？",
+          "modern_translation": "所以凡是同类的，大体都相同，为什么单单对人要怀疑呢？",
+          "source_work": "孟子·告子上",
+          "book": "孟子",
+          "target_indices": [
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

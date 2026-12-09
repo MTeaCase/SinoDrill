@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/grammar_drills.schema.json",
+  "title": "SinoDrill Grammar & Xuci Drills Shard",
+  "description": "Schema for grammar_drills.json covering 18 Xuci usages, special classical syntax, word-class flexibility (词类活用), phonetic loans (通假字), and ancient-modern semantic shifts (古今异义).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "drills"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "drills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GrammarDrill"
+      }
+    }
+  },
+  "$defs": {
+    "StageTag": {
+      "type": "string",
+      "enum": [
+        "junior",
+        "senior",
+        "junior_core",
+        "senior_core",
+        "zhongkao_core",
+        "gaokao_120",
+        "xuci_18",
+        "g7a",
+        "g7b",
+        "g8a",
+        "g8b",
+        "g9a",
+        "g9b",
+        "hs_req1",
+        "hs_req2",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3"
+      ]
+    },
+    "DrillChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "is_correct"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_correct": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ContextPinyinItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "char", "pinyin"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "char": { "type": "string", "minLength": 1, "maxLength": 2 },
+        "pinyin": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      }
+    },
+    "GrammarDrill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drill_id",
+        "drill_type",
+        "sub_type",
+        "stage_tags",
+        "prompt_sentence",
+        "highlight_span",
+        "source_work",
+        "question",
+        "choices",
+        "explanation",
+        "tts_text",
+        "audio_key"
+      ],
+      "properties": {
+        "drill_id": {
+          "type": "string",
+          "pattern": "^d_[a-z0-9_]+$"
+        },
+        "drill_type": {
+          "type": "string",
+          "enum": [
+            "xuci_usage",
+            "special_syntax",
+            "cilei_huoyong",
+            "tongjia",
+            "gujin_yiyi"
+          ]
+        },
+        "sub_type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specific grammatical subtype (e.g. xuci_zhi_qudu, binyu_qianzhi, panduanju, beidongju, shidong, yidong, ming_zuo_zhuang, tongjia_yue)."
+        },
+        "stage_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/StageTag" }
+        },
+        "prompt_sentence": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Classical sentence displayed as the drill stem."
+        },
+        "highlight_span": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "integer", "minimum": 1 }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": false,
+          "description": "Half-open [start, end) Unicode code-point span highlighted inside prompt_sentence."
+        },
+        "source_work": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Classical source work title without outer guillemets (e.g. 师说, 曹刿论战)."
+        },
+        "question": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Concise exam-style question prompt."
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/DrillChoice" },
+          "description": "Exactly 4 choices (A-D) with exactly 1 choice having is_correct: true."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Detailed post-answer grammatical explanation referencing TongBian terminology."
+        },
+        "tts_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Spoken-only TTS text for prompt_sentence with Mainland TongBian pronunciation overrides."
+        },
+        "audio_key": {
+          "type": "string",
+          "pattern": "^[a-z0-9_/-]+$"
+        },
+        "entry_id": {
+          "type": ["string", "null"],
+          "pattern": "^e_[a-z0-9]+_[0-9a-f]{4,6}(?:_[0-9a-f]{4,6})*$",
+          "description": "Optional related entry_id for cross-linking to dictionary lookup."
+        },
+        "context_pinyin": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ContextPinyinItem" }
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

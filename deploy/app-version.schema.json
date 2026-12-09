@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/app-version.schema.json",
+  "title": "SinoDrill Android Static Update Manifest",
+  "description": "Static app-version.json hosted on EdgeOne Pages or Cloudflare R2+CDN for zero-backend Android APK update checks and SHA-256 integrity verification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "latest_version_code",
+    "latest_version_name",
+    "min_supported_code",
+    "apk_url",
+    "apk_sha256",
+    "apk_size_bytes",
+    "released_at",
+    "changelog"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Static update manifest contract version."
+    },
+    "latest_version_code": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Latest Android BuildConfig.VERSION_CODE available for download."
+    },
+    "latest_version_name": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$",
+      "description": "Semantic version name (e.g. 1.0.0) matching Android BuildConfig.VERSION_NAME."
+    },
+    "min_supported_code": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Minimum supported VERSION_CODE. Clients below this threshold must prompt a mandatory update."
+    },
+    "apk_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://.+\\.apk$",
+      "description": "HTTPS URL pointing to the signed release APK on Cloudflare R2 behind EdgeOne CDN."
+    },
+    "apk_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase 64-character SHA-256 hex digest of the exact APK file bytes."
+    },
+    "apk_size_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Exact byte size of the release APK for download progress and sanity checks."
+    },
+    "released_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO-8601 timestamp when this release was published."
+    },
+    "changelog": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Ordered release notes rendered in the Android in-app update dialog."
+    },
+    "force_update_message": {
+      "type": "string",
+      "description": "Optional custom banner shown when current VERSION_CODE < min_supported_code."
+    }
+  }
+}

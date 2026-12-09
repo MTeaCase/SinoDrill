@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "pack_id": "textbook-g7a-v1",
+  "pack_type": "textbook",
+  "title": "统编版七年级上册文言精读包",
+  "description": "收录统编版七年级上册文言精读包共 7 篇文言文精读正文、逐段译文与 155 条教材对齐注释。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "textbook_volume": "g7a",
+  "built_at": "2026-12-09T14:12:21Z",
+  "stage_coverage": [
+    "junior",
+    "g7a"
+  ],
+  "counts": {
+    "wordbooks": 1,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 7,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "c2f1733494520ebd88b608d42050be16fa8940af9bd5ee8c142b97c1f8dbdfca",
+      "size_bytes": 1569,
+      "item_count": 1
+    },
+    {
+      "kind": "passages",
+      "file": "passages.json",
+      "sha256": "611130ebde1eddf0f761894f42680e7a41d9ed02d25219273696a2186ade6f74",
+      "size_bytes": 77489,
+      "item_count": 7
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

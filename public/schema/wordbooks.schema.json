@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/wordbooks.schema.json",
+  "title": "SinoDrill Wordbooks Shard",
+  "description": "Schema for wordbooks.json defining structured study decks (exam core sets, textbook volume decks, and grammar special decks).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "wordbooks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "wordbooks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Wordbook"
+      }
+    }
+  },
+  "$defs": {
+    "Wordbook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wordbook_id",
+        "title",
+        "stage",
+        "kind",
+        "description",
+        "entry_ids",
+        "drill_ids",
+        "order"
+      ],
+      "properties": {
+        "wordbook_id": {
+          "type": "string",
+          "pattern": "^wb_[a-z0-9_]+$",
+          "description": "Stable wordbook identifier (e.g. wb_zhongkao_core, wb_gaokao_120, wb_tb_g7a)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["junior", "senior", "all"]
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["exam_core", "textbook", "grammar_special"]
+        },
+        "textbook_volume": {
+          "type": "string",
+          "enum": [
+            "g7a",
+            "g7b",
+            "g8a",
+            "g8b",
+            "g9a",
+            "g9b",
+            "hs_req1",
+            "hs_req2",
+            "hs_opt1",
+            "hs_opt2",
+            "hs_opt3"
+          ],
+          "description": "Required when kind is 'textbook'."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^e_[a-z0-9]+_[0-9a-f]{4,6}(?:_[0-9a-f]{4,6})*$"
+          },
+          "description": "Ordered list of entry_ids belonging to this wordbook."
+        },
+        "drill_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^d_[a-z0-9_]+$"
+          },
+          "description": "Ordered list of grammar drill_ids included in this wordbook."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Display sort index in the Wordbook Library."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "kind": { "const": "textbook" } },
+            "required": ["kind"]
+          },
+          "then": {
+            "required": ["textbook_volume"]
+          }
+        }
+      ]
+    }
+  }
+}

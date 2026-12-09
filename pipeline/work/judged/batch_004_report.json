@@ -1,0 +1,228 @@
+{
+  "batch_id": "batch_004",
+  "judged_by": "agy-judge",
+  "summary": {
+    "total_entries": 15,
+    "total_sentences": 174,
+    "issues_found_and_fixed": 27,
+    "needs_manual_review": 0
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_mi_5f25_01",
+      "rule": "pos_mismatch",
+      "message": "弥 (s_mi_5f25_01, '满、遍') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_mo_83ab_01",
+      "rule": "pos_mismatch",
+      "message": "莫 (s_mo_83ab_01, '日暮') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_mo_83ab_03",
+      "rule": "pos_mismatch",
+      "message": "莫 (s_mo_83ab_03, '不要、不能') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_nai_4e43_01",
+      "rule": "pos_mismatch",
+      "message": "乃 (s_nai_4e43_01, '你、你的') 原词性 '动词' 修正为 '代词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_nai_4e43_07",
+      "rule": "pos_mismatch",
+      "message": "乃 (s_nai_4e43_07, '又、也') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_nai_4e43_08",
+      "rule": "pos_mismatch",
+      "message": "乃 (s_nai_4e43_08, '竟然、却') 原词性 '连词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_nei_5185_02",
+      "rule": "pos_mismatch",
+      "message": "内 (s_nei_5185_02, '内部、里面') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_nei_5185_03",
+      "rule": "pos_mismatch",
+      "message": "内 (s_nei_5185_03, '对内、国内') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_nei_5185_04",
+      "rule": "pos_mismatch",
+      "message": "内 (s_nei_5185_04, '内心') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_nei_5185_05",
+      "rule": "pos_mismatch",
+      "message": "内 (s_nei_5185_05, '家内、妻室') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qi_671f_02",
+      "rule": "pos_mismatch",
+      "message": "期 (s_qi_671f_02, '期限') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qi_671f_04",
+      "rule": "pos_mismatch",
+      "message": "期 (s_qi_671f_04, '一周年') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_qi_671f_04_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_qi_671f_04_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_qi_671f_04_002",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_qi_671f_04_002 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_qi_671f_04_003",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_qi_671f_04_003 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qi_5947_02",
+      "rule": "pos_mismatch",
+      "message": "奇 (s_qi_5947_02, '珍奇') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qi_5947_03",
+      "rule": "pos_mismatch",
+      "message": "奇 (s_qi_5947_03, '出众') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qi_5947_04",
+      "rule": "pos_mismatch",
+      "message": "奇 (s_qi_5947_04, '零数、余数') 原词性 '动词' 修正为 '名词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sentence",
+      "target_id": "sent_qi_5947_04_001",
+      "rule": "podu_or_tongjia_tts_fix",
+      "message": "自动补全 sent_qi_5947_04_001 的 context_pinyin 与 tts_text 破读/通假替字。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qian_8fc1_04",
+      "rule": "pos_mismatch",
+      "message": "迁 (s_qian_8fc1_04, '迁移、迁都') 原词性 '副词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_qiong_7a77_02",
+      "rule": "pos_mismatch",
+      "message": "穷 (s_qiong_7a77_02, '困窘、不得志') 原词性 '动词' 修正为 '形容词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_que_5374_04",
+      "rule": "pos_mismatch",
+      "message": "却 (s_que_5374_04, '再、还') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ru_5982_03",
+      "rule": "pos_mismatch",
+      "message": "如 (s_ru_5982_03, '遵从、按照') 原词性 '介词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ruo_82e5_02",
+      "rule": "pos_mismatch",
+      "message": "若 (s_ruo_82e5_02, '你、你的') 原词性 '动词' 修正为 '代词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_ruo_82e5_07",
+      "rule": "pos_mismatch",
+      "message": "若 (s_ruo_82e5_07, '像、好像') 原词性 '连词/代词/动词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_shan_5584_02",
+      "rule": "pos_mismatch",
+      "message": "善 (s_shan_5584_02, '擅长、善于') 原词性 '形容词' 修正为 '动词'。",
+      "auto_fixed": true
+    },
+    {
+      "severity": "error",
+      "target_type": "sense",
+      "target_id": "s_shan_5584_04",
+      "rule": "pos_mismatch",
+      "message": "善 (s_shan_5584_04, '好好地') 原词性 '动词' 修正为 '副词'。",
+      "auto_fixed": true
+    }
+  ]
+}

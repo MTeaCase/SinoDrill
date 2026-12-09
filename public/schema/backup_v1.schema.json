@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/backup_v1.schema.json",
+  "title": "SinoDrill Cross-Platform User Backup v1",
+  "description": "Schema for sinodrill-backup-v1.json enabling lossless export/import of FSRS-6 scheduling state, review history, settings, bookmarks, and installed pack inventory between Web (Dexie) and Android (Room).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "exported_at",
+    "client_platform",
+    "fsrs_config_version",
+    "settings",
+    "sense_states",
+    "drill_states",
+    "review_logs",
+    "bookmarks",
+    "installed_packs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO-8601 timestamp when backup was exported."
+    },
+    "client_platform": {
+      "type": "string",
+      "enum": ["web", "android"]
+    },
+    "client_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$"
+    },
+    "fsrs_config_version": {
+      "type": "string",
+      "const": "fsrs-6-v1",
+      "description": "Matches fsrs_config.json fsrs_config_version to guarantee Web <-> Android schedule parity."
+    },
+    "settings": {
+      "$ref": "#/$defs/UserSettings"
+    },
+    "sense_states": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/SenseFsrsState" }
+    },
+    "drill_states": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/DrillFsrsState" }
+    },
+    "review_logs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ReviewLog" }
+    },
+    "bookmarks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Bookmark" }
+    },
+    "installed_packs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/InstalledPack" }
+    }
+  },
+  "$defs": {
+    "FsrsCardState": {
+      "type": "string",
+      "enum": ["New", "Learning", "Review", "Relearning"]
+    },
+    "UserSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "themeStyle",
+        "colorMode",
+        "activeWordbookId",
+        "ttsRate",
+        "dailyNewLimit",
+        "dailyReviewLimit"
+      ],
+      "properties": {
+        "themeStyle": {
+          "type": "string",
+          "enum": ["paper", "minimal"]
+        },
+        "colorMode": {
+          "type": "string",
+          "enum": ["light", "dark", "system"]
+        },
+        "activeWordbookId": {
+          "type": "string",
+          "pattern": "^wb_[a-z0-9_]+$"
+        },
+        "ttsRate": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5,
+          "default": 0.88
+        },
+        "dailyNewLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 15
+        },
+        "dailyReviewLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 80
+        },
+        "enableFuzz": {
+          "type": "boolean",
+          "default": false
+        },
+        "autoPlayTts": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "SenseFsrsState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sense_id",
+        "state",
+        "due",
+        "stability",
+        "difficulty",
+        "elapsed_days",
+        "scheduled_days",
+        "learning_steps",
+        "reps",
+        "lapses",
+        "last_review",
+        "recent_sentence_ids"
+      ],
+      "properties": {
+        "sense_id": {
+          "type": "string",
+          "pattern": "^s_[a-z0-9_]+$"
+        },
+        "state": { "$ref": "#/$defs/FsrsCardState" },
+        "due": { "type": "string", "format": "date-time" },
+        "stability": { "type": "number", "minimum": 0 },
+        "difficulty": { "type": "number", "minimum": 0, "maximum": 10 },
+        "elapsed_days": { "type": "number", "minimum": 0 },
+        "scheduled_days": { "type": "number", "minimum": 0 },
+        "learning_steps": { "type": "integer", "minimum": 0 },
+        "reps": { "type": "integer", "minimum": 0 },
+        "lapses": { "type": "integer", "minimum": 0 },
+        "last_review": { "type": ["string", "null"], "format": "date-time" },
+        "recent_sentence_ids": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "pattern": "^sent_[a-z0-9_]+$"
+          },
+          "description": "Most-recent-first ring buffer of sentence_ids shown for this sense to prevent consecutive repetition."
+        }
+      }
+    },
+    "DrillFsrsState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drill_id",
+        "state",
+        "due",
+        "stability",
+        "difficulty",
+        "elapsed_days",
+        "scheduled_days",
+        "learning_steps",
+        "reps",
+        "lapses",
+        "last_review"
+      ],
+      "properties": {
+        "drill_id": {
+          "type": "string",
+          "pattern": "^d_[a-z0-9_]+$"
+        },
+        "state": { "$ref": "#/$defs/FsrsCardState" },
+        "due": { "type": "string", "format": "date-time" },
+        "stability": { "type": "number", "minimum": 0 },
+        "difficulty": { "type": "number", "minimum": 0, "maximum": 10 },
+        "elapsed_days": { "type": "number", "minimum": 0 },
+        "scheduled_days": { "type": "number", "minimum": 0 },
+        "learning_steps": { "type": "integer", "minimum": 0 },
+        "reps": { "type": "integer", "minimum": 0 },
+        "lapses": { "type": "integer", "minimum": 0 },
+        "last_review": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "ReviewLog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "log_id",
+        "target_type",
+        "target_id",
+        "exercise_mode",
+        "rating",
+        "state_before",
+        "due_before",
+        "stability_before",
+        "difficulty_before",
+        "elapsed_days",
+        "scheduled_days",
+        "response_ms",
+        "used_hint",
+        "is_correct",
+        "reviewed_at"
+      ],
+      "properties": {
+        "log_id": { "type": "string", "minLength": 1 },
+        "target_type": { "type": "string", "enum": ["sense", "drill"] },
+        "target_id": { "type": "string", "minLength": 1 },
+        "exercise_mode": {
+          "type": "string",
+          "enum": ["context_choice", "same_char_compare", "grammar_drill"]
+        },
+        "sentence_id": {
+          "type": ["string", "null"],
+          "pattern": "^sent_[a-z0-9_]+$"
+        },
+        "rating": {
+          "type": "integer",
+          "enum": [1, 2, 3, 4],
+          "description": "1=Again, 2=Hard, 3=Good, 4=Easy."
+        },
+        "state_before": { "$ref": "#/$defs/FsrsCardState" },
+        "due_before": { "type": "string", "format": "date-time" },
+        "stability_before": { "type": "number", "minimum": 0 },
+        "difficulty_before": { "type": "number", "minimum": 0, "maximum": 10 },
+        "elapsed_days": { "type": "number", "minimum": 0 },
+        "scheduled_days": { "type": "number", "minimum": 0 },
+        "response_ms": { "type": "integer", "minimum": 0 },
+        "used_hint": { "type": "boolean" },
+        "is_correct": { "type": "boolean" },
+        "reviewed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Bookmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_type",
+        "target_id",
+        "created_at"
+      ],
+      "properties": {
+        "target_type": {
+          "type": "string",
+          "enum": ["entry", "sense", "sentence", "drill", "passage"]
+        },
+        "target_id": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "InstalledPack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pack_id",
+        "version",
+        "installed_at"
+      ],
+      "properties": {
+        "pack_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$"
+        },
+        "installed_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
