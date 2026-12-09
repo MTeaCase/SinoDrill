@@ -5,6 +5,7 @@
   "type": "module",
   "description": "SinoDrill R2 asset publisher and EdgeOne Pages serverless verification tools",
   "scripts": {
+    "prepare:edgeone": "node ./scripts/prepare_edgeone_assets.mjs",
     "publish:packs": "node ./scripts/publish_r2.mjs --scope packs",
     "publish:packs:dry": "node ./scripts/publish_r2.mjs --scope packs --dry-run",
     "publish:all": "node ./scripts/publish_r2.mjs --scope all",

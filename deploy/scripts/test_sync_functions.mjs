@@ -5,8 +5,8 @@
  */
 
 import assert from 'node:assert/strict';
-import { onRequest as pushHandler } from '../../functions/api/sync/push.js';
-import { onRequest as pullHandler } from '../../functions/api/sync/pull.js';
+import { onRequest as pushHandler } from '../../edge-functions/api/sync/push.js';
+import { onRequest as pullHandler } from '../../edge-functions/api/sync/pull.js';
 
 function createMockKV() {
   const store = new Map();

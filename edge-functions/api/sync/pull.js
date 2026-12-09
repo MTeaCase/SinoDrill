@@ -5,7 +5,7 @@ import {
   handlePreflight,
   jsonResponse,
   resolveSyncKey,
-} from './_shared.js';
+} from '../../_lib/sync_shared.js';
 
 async function handlePull(context, { headOnly = false } = {}) {
   try {

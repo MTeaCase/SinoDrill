@@ -6,7 +6,7 @@ import {
   resolveSyncKey,
   sha256Hex,
   validateBackupV1,
-} from './_shared.js';
+} from '../../_lib/sync_shared.js';
 
 const DEFAULT_MAX_BYTES = 2 * 1024 * 1024; // 2 MiB
 const encoder = new TextEncoder();
