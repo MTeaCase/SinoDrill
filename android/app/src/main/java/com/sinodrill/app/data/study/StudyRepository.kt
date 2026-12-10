@@ -77,7 +77,7 @@ class StudyRepository @Inject constructor(
         contentDao.observeEntries(),
         contentDao.observeSenses()
     ) { entries, senses ->
-        val byEntry = senses.map { it.toModel() }.groupBy { it.entryId }
+        val byEntry = senses.groupBy { it.entryId }.mapValues { (_, list) -> list.map { it.toModel() } }
         entries.map { e -> e.toModel(byEntry[e.entryId].orEmpty()) }
     }
 
@@ -101,7 +101,7 @@ class StudyRepository @Inject constructor(
 
     suspend fun getWordbookSummaries(): List<WordbookSummary> = withContext(Dispatchers.IO) {
         val wordbooks = contentDao.getAllWordbooks().map { it.toModel() }
-        val sensesByEntry = contentDao.getAllSenses().map { it.toModel() }.groupBy { it.entryId }
+        val sensesByEntry = contentDao.getAllSenses().groupBy { it.entryId }.mapValues { (_, list) -> list.map { it.toModel() } }
         val senseStates = stateDao.getAllSenseStates().associateBy { it.senseId }
         val drillStates = stateDao.getAllDrillStates().associateBy { it.drillId }
         val nowMs = Instant.now().toEpochMilli()
@@ -260,9 +260,10 @@ class StudyRepository @Inject constructor(
         val conflictSenses = targetSense.conflictGroup?.let { cg ->
             contentDao.getSensesByConflictGroup(cg).map { it.toModel() }
         }.orEmpty()
-        val allSenses = contentDao.getAllSenses().map { it.toModel() }
+        val allSenseEntities = contentDao.getAllSenses()
+        val allSenses = allSenseEntities.map { it.toModel() }
         val wbEntrySet = wordbook.entryIds.toHashSet()
-        val wbSenses = allSenses.filter { it.entryId in wbEntrySet }
+        val wbSenses = allSenseEntities.filter { it.entryId in wbEntrySet }.map { it.toModel() }
 
         QuizEngine.buildContextChoiceQuestion(
             entry = entry,
