@@ -268,14 +268,14 @@ class FsrsEngine(val config: FsrsConfig) {
                 state = toState,
                 learningSteps = nextStep,
                 scheduledDays = 0.0,
-                due = now.plusMinutes(scheduledMinutes.toLong())
+                due = now.plus(scheduledMinutes.toLong(), ChronoUnit.MINUTES)
             )
         } else if (scheduledMinutes >= 1440) {
             candidate.copy(
                 state = FsrsCardState.Review,
                 learningSteps = nextStep,
                 scheduledDays = floor(scheduledMinutes / 1440.0),
-                due = now.plusMinutes(scheduledMinutes.toLong())
+                due = now.plus(scheduledMinutes.toLong(), ChronoUnit.MINUTES)
             )
         } else {
             val ivl = nextInterval(candidate.stability, elapsedDays, enableFuzz)
