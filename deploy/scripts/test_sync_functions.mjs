@@ -220,7 +220,77 @@ async function main() {
     assert.equal(await res.text(), '');
   }
 
-  console.log('[PASS] All 9 EdgeOne Sync Edge Function assertions passed.');
+  // 10. R2 SigV4 backend signs with aws4_request (not tc3_request) and supports push/pull
+  {
+    const originalFetch = globalThis.fetch;
+    const r2Objects = new Map();
+    let capturedAuthHeader = '';
+    globalThis.fetch = async (url, init = {}) => {
+      const target = String(url);
+      if (target.includes('.r2.cloudflarestorage.com')) {
+        capturedAuthHeader = init.headers?.Authorization || '';
+        const method = (init.method || 'GET').toUpperCase();
+        if (method === 'PUT') {
+          r2Objects.set(target, {
+            body: new TextDecoder().decode(init.body),
+            headers: init.headers || {},
+          });
+          return new Response('', { status: 200 });
+        }
+        if (method === 'GET') {
+          const item = r2Objects.get(target);
+          if (!item) return new Response('Not Found', { status: 404 });
+          return new Response(item.body, {
+            status: 200,
+            headers: {
+              'x-amz-meta-sync-etag': item.headers['x-amz-meta-sync-etag'] || '',
+              'x-amz-meta-updated-at': item.headers['x-amz-meta-updated-at'] || '',
+            },
+          });
+        }
+      }
+      return originalFetch(url, init);
+    };
+
+    try {
+      const r2Env = {
+        SYNC_STORAGE_BACKEND: 'r2',
+        SYNC_MAX_BYTES: '2097152',
+        SYNC_ALLOWED_ORIGINS: '*',
+        R2_ACCOUNT_ID: '766a7c0d3acf63918d9747bfcf5b4802',
+        R2_ENDPOINT: 'https://766a7c0d3acf63918d9747bfcf5b4802.r2.cloudflarestorage.com',
+        R2_BUCKET: 'sinodrill-assets',
+        R2_ACCESS_KEY_ID: 'test-key-id',
+        R2_SECRET_ACCESS_KEY: 'test-secret',
+      };
+      const pushR2 = await pushHandler({
+        request: new Request('https://example.com/api/sync/push', {
+          method: 'POST',
+          headers: { 'X-Sync-Key': validKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify(makeBackupPayload()),
+        }),
+        env: r2Env,
+      });
+      assert.equal(pushR2.status, 200);
+      assert.match(capturedAuthHeader, /\/auto\/s3\/aws4_request,/);
+      const pushBody = await pushR2.json();
+      assert.equal(pushBody.backend, 'r2');
+
+      const pullR2 = await pullHandler({
+        request: new Request('https://example.com/api/sync/pull', {
+          method: 'GET',
+          headers: { 'X-Sync-Key': validKey },
+        }),
+        env: r2Env,
+      });
+      assert.equal(pullR2.status, 200);
+      assert.equal(pullR2.headers.get('X-Sync-Backend'), 'r2');
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+
+  console.log('[PASS] All 10 EdgeOne Sync Edge Function assertions passed.');
 }
 
 main().catch((err) => {

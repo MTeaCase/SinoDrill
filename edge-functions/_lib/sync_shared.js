@@ -333,7 +333,7 @@ async function signedR2Fetch(r2Config, method, objectKey, bodyBytes = null, extr
     payloadHash,
   ].join('\n');
 
-  const credentialScope = `${dateStamp}/${region}/${service}/tc3_request`;
+  const credentialScope = `${dateStamp}/${region}/${service}/aws4_request`;
   const stringToSign = [
     'AWS4-HMAC-SHA256',
     amzDate,

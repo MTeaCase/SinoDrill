@@ -17,18 +17,18 @@
       ]
     },
     {
-      "source": "/packs/registry.json",
+      "source": "/packs/*",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=60" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type, If-None-Match" }
       ]
     },
     {
-      "source": "/packs/*/*",
+      "source": "/packs/registry.json",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=60" },
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" },
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type, If-None-Match" }
