@@ -122,7 +122,7 @@ class UiNavigationAndScreenshotTest {
         ).glyphs.mapValues { it.value.pathD }
 
         val g7aPassages = json.decodeFromString<PassagesShard>(
-            pub.resolve("packs/textbook-g7a-v1/passages_01.json").readText(Charsets.UTF_8)
+            pub.resolve("packs/textbook-g7a-v1/passages.json").readText(Charsets.UTF_8)
         ).passages
 
         val entryMap = entries.associateBy { it.entryId }
