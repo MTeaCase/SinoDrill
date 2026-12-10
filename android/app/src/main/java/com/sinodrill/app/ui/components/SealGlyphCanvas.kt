@@ -78,13 +78,13 @@ fun SealGlyphCanvas(
                 .padding((size * 0.1f).coerceAtLeast(4.dp)),
             contentAlignment = Alignment.Center
         ) {
-            if (parsedPath != null) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    drawRoundRect(
-                        color = innerBorder,
-                        cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx()),
-                        style = Stroke(width = 0.8.dp.toPx())
-                    )
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                drawRoundRect(
+                    color = innerBorder,
+                    cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx()),
+                    style = Stroke(width = 0.8.dp.toPx())
+                )
+                if (parsedPath != null) {
                     val scale = min(this.size.width, this.size.height) / 1000f
                     val offsetX = (this.size.width - 1000f * scale) / 2f
                     val offsetY = (this.size.height - 1000f * scale) / 2f
@@ -102,11 +102,12 @@ fun SealGlyphCanvas(
                         color = stampInk
                     )
                 }
-            } else {
+            }
+            if (parsedPath == null) {
                 Text(
                     text = tradForm,
                     fontFamily = FontFamily.Serif,
-                    fontSize = (size.value * 0.46f).sp,
+                    fontSize = (size.value * 0.44f).sp,
                     fontWeight = FontWeight.Bold,
                     color = stampInk
                 )

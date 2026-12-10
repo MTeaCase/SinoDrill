@@ -84,7 +84,7 @@ fun RubySentence(
                         .then(
                             if (token.isHighlighted) {
                                 Modifier
-                                    .background(colors.highlightTargetBg, RoundedCornerShape(4.dp))
+                                    .background(colors.highlightTargetBg.copy(alpha = 0.35f), RoundedCornerShape(4.dp))
                                     .drawBehind {
                                         val strokePx = 2.dp.toPx()
                                         val y = size.height - strokePx / 2f

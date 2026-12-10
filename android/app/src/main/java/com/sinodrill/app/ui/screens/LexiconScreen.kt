@@ -124,8 +124,10 @@ fun LexiconScreenContent(
                 onValueChange = onQueryChange,
                 placeholder = {
                     Text(
-                        "搜索简/繁体字、拼音或释义（如：兵、說、yuè）",
+                        "搜索字词、拼音或释义（如：兵、yuè）",
                         fontSize = 13.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         color = colors.textMuted
                     )
                 },

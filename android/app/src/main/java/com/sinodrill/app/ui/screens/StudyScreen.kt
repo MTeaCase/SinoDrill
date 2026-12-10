@@ -240,7 +240,9 @@ fun StudyScreenContent(
                                     .clip(RoundedCornerShape(999.dp)),
                                 color = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary,
                                 trackColor = colors.surfaceVariant,
-                                strokeCap = StrokeCap.Round
+                                strokeCap = StrokeCap.Round,
+                                gapSize = 0.dp,
+                                drawStopIndicator = {}
                             )
                         }
                     }
@@ -261,7 +263,9 @@ fun StudyScreenContent(
                             .fillMaxWidth()
                             .height(2.5.dp),
                         color = colors.primary,
-                        trackColor = colors.divider
+                        trackColor = colors.divider,
+                        gapSize = 0.dp,
+                        drawStopIndicator = {}
                     )
                 }
             }
@@ -732,22 +736,23 @@ fun StudyScreenContent(
                                                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                                                         verticalAlignment = Alignment.CenterVertically
                                                     ) {
-                                                        Surface(
-                                                            shape = RoundedCornerShape(radii.xs),
-                                                            color = if (choice.sentence.source.isTextbook) colors.secondaryContainer else colors.grammarTagBg
-                                                        ) {
-                                                            Text(
-                                                                text = if (choice.sentence.source.isTextbook) "课内" else "课外",
-                                                                fontSize = 10.sp,
-                                                                color = if (choice.sentence.source.isTextbook) colors.onSecondaryContainer else colors.grammarTagText,
-                                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                                            )
-                                                        }
                                                         Text(
                                                             text = "《${choice.sentence.source.work}》",
                                                             fontSize = 11.sp,
                                                             color = colors.textMuted
                                                         )
+                                                        Surface(
+                                                            shape = RoundedCornerShape(radii.xs),
+                                                            color = if (choice.sentence.source.isTextbook) colors.secondaryContainer else colors.surfaceVariant,
+                                                            border = BorderStroke(0.5.dp, colors.border)
+                                                        ) {
+                                                            Text(
+                                                                text = if (choice.sentence.source.isTextbook) "课内" else "课外",
+                                                                fontSize = 10.sp,
+                                                                color = if (choice.sentence.source.isTextbook) colors.onSecondaryContainer else colors.textSecondary,
+                                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                                            )
+                                                        }
                                                         if (state.hasSubmitted) {
                                                             Text(
                                                                 text = "→ ${choice.sense.gloss}",

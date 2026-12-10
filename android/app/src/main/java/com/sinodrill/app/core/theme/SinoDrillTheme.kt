@@ -114,11 +114,11 @@ fun buildSinoDrillTypography(themeStyle: ThemeStyle): Typography {
             fontWeight = FontWeight.SemiBold
         ),
         bodyLarge = TextStyle(
-            fontFamily = readingFamily,
-            fontSize = 18.sp,
-            lineHeight = 35.sp,
+            fontFamily = uiFamily,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
             fontWeight = FontWeight.Normal,
-            letterSpacing = 0.54.sp
+            letterSpacing = 0.sp
         ),
         bodyMedium = TextStyle(
             fontFamily = uiFamily,

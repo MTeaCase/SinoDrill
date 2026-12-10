@@ -216,30 +216,43 @@ class UiNavigationAndScreenshotTest {
             stageFilter = "senior",
             summaries = fx.wordbookSummaries,
             activeWordbookId = fx.wordbookSummaries.first().wordbook.wordbookId,
-            themeStyle = ThemeStyle.PAPER,
+            themeStyle = ThemeStyle.MINIMAL,
             colorMode = ColorMode.LIGHT,
             textbookPacks = tbPacks,
-            installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1")
+            installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1", "textbook-hs-req1-v1")
         )
         val statsState = StatsUiState(
-            masteredSenses = 64,
+            masteredSenses = 186,
             totalSenses = 933,
-            masteredDrills = 18,
-            accuracyPercent = 87,
-            totalReviews = 342,
+            masteredDrills = 42,
+            accuracyPercent = 91,
+            totalReviews = 615,
             sevenDayCounts = listOf(
-                DayCount("12/4", 12),
-                DayCount("12/5", 18),
-                DayCount("12/6", 9),
-                DayCount("12/7", 24),
-                DayCount("12/8", 16),
-                DayCount("12/9", 28),
-                DayCount("12/10", 21)
+                DayCount("12/4", 14),
+                DayCount("12/5", 22),
+                DayCount("12/6", 8),
+                DayCount("12/7", 31),
+                DayCount("12/8", 19),
+                DayCount("12/9", 26),
+                DayCount("12/10", 35)
+            ),
+            bookmarks = listOf(
+                BookmarkDisplayItem(
+                    BookmarkEntity("entry", fx.entries.first().entryId, null, "2026-12-10T10:00:00Z"),
+                    "词条「${fx.entries.first().char}」"
+                ),
+                BookmarkDisplayItem(
+                    BookmarkEntity("passage", fx.passages.first().passageId, null, "2026-12-09T18:00:00Z"),
+                    "课文《${fx.passages.first().title}》"
+                )
             )
         )
 
+        var activeThemeStyle by mutableStateOf(ThemeStyle.PAPER)
+        var activeColorMode by mutableStateOf(ColorMode.LIGHT)
+
         composeRule.setContent {
-            SinoDrillTheme(themeStyle = ThemeStyle.PAPER, colorMode = ColorMode.LIGHT) {
+            SinoDrillTheme(themeStyle = activeThemeStyle, colorMode = activeColorMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     SinoDrillMainNavContent(
                         dashboardSlot = { onStartStudy, onOpenLexicon, onOpenPassages, onOpenWordbooks, onOpenSettings ->
@@ -337,14 +350,24 @@ class UiNavigationAndScreenshotTest {
 
         composeRule.onNodeWithTag("nav_tab_词书").performClick()
         composeRule.onNodeWithText("词书与教材分册").assertIsDisplayed()
+        activeThemeStyle = ThemeStyle.MINIMAL
+        activeColorMode = ColorMode.LIGHT
+        capturePng("07_wordbooks_minimal_light.png")
 
+        activeThemeStyle = ThemeStyle.PAPER
+        activeColorMode = ColorMode.LIGHT
         composeRule.onNodeWithTag("nav_tab_字源").performClick()
         composeRule.onNodeWithText("说文小篆 · 字源词典").assertIsDisplayed()
         capturePng("10_lexicon_paper_light.png")
 
         composeRule.onNodeWithTag("nav_tab_统计").performClick()
         composeRule.onNodeWithText("学习统计与收藏夹").assertIsDisplayed()
+        activeThemeStyle = ThemeStyle.PAPER
+        activeColorMode = ColorMode.DARK
+        capturePng("08_stats_paper_dark.png")
 
+        activeThemeStyle = ThemeStyle.PAPER
+        activeColorMode = ColorMode.LIGHT
         composeRule.onNodeWithTag("nav_tab_刷题").performClick()
         composeRule.onNodeWithText("SinoDrill 文言精练").assertIsDisplayed()
     }
@@ -570,16 +593,6 @@ class UiNavigationAndScreenshotTest {
         currentColorMode = ColorMode.LIGHT
         activeScreen = "etymology"
         capturePng("04_etymology_paper_light.png")
-
-        currentThemeStyle = ThemeStyle.MINIMAL
-        currentColorMode = ColorMode.LIGHT
-        activeScreen = "wordbooks"
-        capturePng("07_wordbooks_minimal_light.png")
-
-        currentThemeStyle = ThemeStyle.PAPER
-        currentColorMode = ColorMode.DARK
-        activeScreen = "stats"
-        capturePng("08_stats_paper_dark.png")
 
         currentThemeStyle = ThemeStyle.MINIMAL
         currentColorMode = ColorMode.LIGHT

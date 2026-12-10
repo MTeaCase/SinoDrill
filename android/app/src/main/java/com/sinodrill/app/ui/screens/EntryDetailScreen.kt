@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -49,6 +50,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.components.SealGlyphCanvas
 import com.sinodrill.app.ui.components.SenseGraphView
@@ -225,8 +227,10 @@ fun EntryDetailScreenContent(
                                 color = colors.textSecondary
                             )
                         }
+                        val cleanRadical = UnicodeSpan.normalizeDisplayCjk(entry.radical).ifBlank { "—" }
+                        val cleanIds = UnicodeSpan.normalizeDisplayCjk(entry.idsDecomposition).ifBlank { "—" }
                         Text(
-                            text = "部首：${entry.radical.ifBlank { "—" }} · 部件：${entry.idsDecomposition.ifBlank { "—" }}",
+                            text = "部首：$cleanRadical · 部件：$cleanIds",
                             fontSize = 12.sp,
                             color = colors.textMuted
                         )
@@ -276,7 +280,11 @@ fun EntryDetailScreenContent(
                 color = colors.surface,
                 border = BorderStroke(1.dp, colors.border)
             ) {
-                Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(radii.lg))
+                        .height(IntrinsicSize.Min)
+                ) {
                     Box(
                         modifier = Modifier
                             .width(4.dp)
@@ -308,22 +316,25 @@ fun EntryDetailScreenContent(
                         }
                         if (activeBranch.shuowenRaw.isNotBlank()) {
                             Text(
-                                text = "“${activeBranch.shuowenRaw}”",
+                                text = "“${UnicodeSpan.normalizeDisplayCjk(activeBranch.shuowenRaw).trim()}”",
                                 fontFamily = readingFont,
                                 fontSize = 16.sp,
+                                lineHeight = 23.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = colors.textPrimary
                             )
                         }
                         Text(
                             text = activeBranch.shuowenPlain,
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp,
                             color = colors.textSecondary
                         )
                         if (activeBranch.extensionSummary.isNotBlank()) {
                             Text(
                                 text = activeBranch.extensionSummary,
                                 fontSize = 12.sp,
+                                lineHeight = 18.sp,
                                 color = colors.textMuted
                             )
                         }
@@ -342,14 +353,13 @@ fun EntryDetailScreenContent(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val maxTier = activeBranch.senseGraph.nodes.maxOfOrNull { it.tier } ?: 0
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "义项引申关系图（tier 0 → $maxTier）",
+                            text = "义项引申关系图",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary

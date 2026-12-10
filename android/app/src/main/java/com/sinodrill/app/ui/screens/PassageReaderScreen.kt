@@ -59,6 +59,7 @@ import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.GrammarTagLabels
+import com.sinodrill.app.ui.components.TextbookLabels
 import com.sinodrill.app.ui.viewmodel.PassageReaderUiState
 import com.sinodrill.app.ui.viewmodel.PassageReaderViewModel
 
@@ -127,7 +128,7 @@ fun PassageReaderScreenContent(
                             )
                             if (passage != null) {
                                 Text(
-                                    text = "${passage.dynasty} · ${passage.author} · ${passage.textbookVolume}",
+                                    text = "${passage.dynasty} · ${passage.author} · ${TextbookLabels.fullLabel(passage.textbookVolume)}",
                                     fontSize = 11.sp,
                                     color = colors.textMuted
                                 )
@@ -209,7 +210,7 @@ fun PassageReaderScreenContent(
             }
 
             Text(
-                text = "提示：点击文中带下划线的字词即可弹出统编版课下注释并跳转字源。",
+                text = "点击文中带下划线的字词即可查看课下注释与字源。",
                 fontSize = 12.sp,
                 color = colors.textMuted
             )
@@ -235,7 +236,7 @@ fun PassageReaderScreenContent(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(radii.xs),
+                                shape = RoundedCornerShape(radii.pill),
                                 color = colors.surfaceVariant
                             ) {
                                 Text(
@@ -243,7 +244,7 @@ fun PassageReaderScreenContent(
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.textSecondary,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
                             }
                             Surface(
@@ -289,7 +290,7 @@ fun PassageReaderScreenContent(
                                     pushStyle(
                                         SpanStyle(
                                             color = if (isSelected) colors.highlightTarget else colors.primary,
-                                            background = if (isSelected) colors.highlightTargetBg else colors.primaryContainer.copy(alpha = 0.25f),
+                                            background = if (isSelected) colors.highlightTargetBg else colors.primary.copy(alpha = 0.06f),
                                             textDecoration = TextDecoration.Underline,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                         )

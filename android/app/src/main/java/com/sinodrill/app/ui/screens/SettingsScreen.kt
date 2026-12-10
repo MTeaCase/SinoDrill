@@ -35,6 +35,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -288,6 +289,14 @@ fun SettingsScreenContent(
                 ) {
                     Text("学习配额与朗读参数", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
 
+                        val sliderColors = SliderDefaults.colors(
+                            thumbColor = colors.primary,
+                            activeTrackColor = colors.primary,
+                            inactiveTrackColor = colors.surfaceVariant,
+                            activeTickColor = colors.primary,
+                            inactiveTickColor = colors.surfaceVariant
+                        )
+
                     Column {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("每日新学上限", fontSize = 13.sp, color = colors.textSecondary)
@@ -296,7 +305,8 @@ fun SettingsScreenContent(
                         Slider(
                             value = settings.dailyNewLimit.toFloat(),
                             onValueChange = { onDailyNewLimitChange(it.toInt()) },
-                            valueRange = 5f..60f
+                            valueRange = 5f..60f,
+                            colors = sliderColors
                         )
                     }
 
@@ -308,7 +318,8 @@ fun SettingsScreenContent(
                         Slider(
                             value = settings.dailyReviewLimit.toFloat(),
                             onValueChange = { onDailyReviewLimitChange(it.toInt()) },
-                            valueRange = 20f..250f
+                            valueRange = 20f..250f,
+                            colors = sliderColors
                         )
                     }
 
@@ -320,7 +331,8 @@ fun SettingsScreenContent(
                         Slider(
                             value = settings.ttsRate,
                             onValueChange = onTtsRateChange,
-                            valueRange = 0.6f..1.3f
+                            valueRange = 0.6f..1.3f,
+                            colors = sliderColors
                         )
                     }
 
@@ -330,8 +342,8 @@ fun SettingsScreenContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("复习间隔微调（Fuzz）", fontSize = 13.sp, color = colors.textPrimary)
-                            Text("默认关闭以保持 Web / Android 调度一致", fontSize = 11.sp, color = colors.textMuted)
+                            Text("复习间隔随机微调", fontSize = 13.sp, color = colors.textPrimary)
+                            Text("默认关闭，确保与网页端复习日程完全一致", fontSize = 11.sp, color = colors.textMuted)
                         }
                         Switch(
                             checked = settings.enableFuzz,
@@ -346,7 +358,7 @@ fun SettingsScreenContent(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text("出题自动朗读原句", fontSize = 13.sp, color = colors.textPrimary)
-                            Text("使用 tts_text 破读音修正朗读", fontSize = 11.sp, color = colors.textMuted)
+                            Text("朗读时自动校对古今破读音", fontSize = 11.sp, color = colors.textMuted)
                         }
                         Switch(
                             checked = settings.autoPlayTts,

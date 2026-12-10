@@ -35,8 +35,8 @@ data class SenseGraphLayoutResult(
  */
 object SenseGraphLayout {
     private const val NODE_WIDTH = 148f
-    private const val NODE_HEIGHT = 48f
-    private const val ROW_GAP = 96f
+    private const val NODE_HEIGHT = 46f
+    private const val ROW_GAP = 104f
     private const val COL_GAP = 24f
     private const val PADDING_X = 24f
     private const val PADDING_Y = 24f

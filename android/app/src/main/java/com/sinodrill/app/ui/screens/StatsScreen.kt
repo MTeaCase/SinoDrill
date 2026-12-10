@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.TrendingUp
@@ -33,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -127,10 +129,10 @@ fun StatsScreenContent(
                     )
                     MetricBox(
                         icon = Icons.Outlined.TrendingUp,
-                        iconTint = colors.primary,
+                        iconTint = colors.secondary,
                         label = "综合正确率",
                         value = "${state.accuracyPercent}%",
-                        valueColor = colors.primary,
+                        valueColor = colors.secondary,
                         modifier = Modifier.weight(1f)
                     )
                     MetricBox(
@@ -156,7 +158,7 @@ fun StatsScreenContent(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(
-                            text = "近 7 日刷题量（UTC 日期统计）",
+                            text = "近 7 日刷题量",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.textPrimary
@@ -196,7 +198,8 @@ fun StatsScreenContent(
                                         modifier = Modifier
                                             .width(24.dp)
                                             .weight(1f)
-                                            .background(colors.surfaceVariant.copy(alpha = 0.7f), RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp)),
+                                            .clip(RoundedCornerShape(5.dp))
+                                            .background(colors.surfaceVariant.copy(alpha = 0.7f)),
                                         contentAlignment = Alignment.BottomCenter
                                     ) {
                                         Box(
@@ -208,8 +211,7 @@ fun StatsScreenContent(
                                                         d.count == 0 -> colors.border
                                                         isToday -> colors.primary
                                                         else -> colors.secondary
-                                                    },
-                                                    RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp)
+                                                    }
                                                 )
                                         )
                                     }
@@ -287,7 +289,13 @@ fun StatsScreenContent(
                                 )
                             }
                             if (clickable) {
-                                Text("查看", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                ) {
+                                    Text("查看", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                    Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                                }
                             }
                         }
                     }

@@ -30,3 +30,36 @@ object GrammarTagLabels {
 
     fun labelFor(tag: String): String = LABELS[tag] ?: tag
 }
+
+object TextbookLabels {
+    private val FULL_NAMES = mapOf(
+        "g7a" to "七年级上册",
+        "g7b" to "七年级下册",
+        "g8a" to "八年级上册",
+        "g8b" to "八年级下册",
+        "g9a" to "九年级上册",
+        "g9b" to "九年级下册",
+        "hs_req1" to "高中必修上册",
+        "hs_req2" to "高中必修下册",
+        "hs_opt1" to "选择性必修上册",
+        "hs_opt2" to "选择性必修中册",
+        "hs_opt3" to "选择性必修下册"
+    )
+
+    private val SHORT_NAMES = mapOf(
+        "g7a" to "七上",
+        "g7b" to "七下",
+        "g8a" to "八上",
+        "g8b" to "八下",
+        "g9a" to "九上",
+        "g9b" to "九下",
+        "hs_req1" to "必修上",
+        "hs_req2" to "必修下",
+        "hs_opt1" to "选必上",
+        "hs_opt2" to "选必中",
+        "hs_opt3" to "选必下"
+    )
+
+    fun fullLabel(volume: String): String = FULL_NAMES[volume] ?: volume
+    fun shortLabel(volume: String): String = SHORT_NAMES[volume] ?: volume
+}

@@ -113,8 +113,8 @@ fun DashboardScreenContent(
             .background(colors.background)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // Header
         Row(
@@ -207,7 +207,11 @@ fun DashboardScreenContent(
             border = BorderStroke(1.dp, colors.border),
             shadowElevation = 2.dp
         ) {
-            Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(radii.lg))
+                    .height(IntrinsicSize.Min)
+            ) {
                 Box(
                     modifier = Modifier
                         .width(4.dp)
@@ -287,7 +291,9 @@ fun DashboardScreenContent(
                                 .clip(RoundedCornerShape(999.dp)),
                             color = colors.secondary,
                             trackColor = colors.surfaceVariant,
-                            strokeCap = StrokeCap.Round
+                            strokeCap = StrokeCap.Round,
+                            gapSize = 0.dp,
+                            drawStopIndicator = {}
                         )
                     }
 
@@ -525,7 +531,7 @@ private fun PracticeModeCard(
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                Text(subtitle, fontSize = 12.sp, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(subtitle, fontSize = 12.sp, lineHeight = 17.sp, color = colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
             Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))

@@ -46,6 +46,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.components.TextbookLabels
 import com.sinodrill.app.ui.viewmodel.PassagesUiState
 import com.sinodrill.app.ui.viewmodel.PassagesViewModel
 
@@ -246,10 +247,11 @@ fun PassagesScreenContent(
                                         color = colors.surfaceVariant
                                     ) {
                                         Text(
-                                            text = p.textbookVolume,
+                                            text = TextbookLabels.shortLabel(p.textbookVolume),
                                             fontSize = 11.sp,
+                                            fontWeight = FontWeight.Medium,
                                             color = colors.textSecondary,
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                         )
                                     }
                                 }
@@ -330,7 +332,7 @@ fun PassagesScreenContent(
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
-                                    text = pack.title,
+                                    text = pack.textbookVolume?.let { TextbookLabels.fullLabel(it) } ?: pack.title,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.textPrimary,

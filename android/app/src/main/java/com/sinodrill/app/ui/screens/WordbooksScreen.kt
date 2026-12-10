@@ -31,14 +31,10 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -61,6 +57,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.components.TextbookLabels
 import com.sinodrill.app.ui.components.ThemeSwitcherCard
 import com.sinodrill.app.ui.viewmodel.WordbooksUiState
 import com.sinodrill.app.ui.viewmodel.WordbooksViewModel
@@ -84,7 +81,6 @@ fun WordbooksScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordbooksScreenContent(
     state: WordbooksUiState,
@@ -167,20 +163,33 @@ fun WordbooksScreenContent(
                     "senior" to "高中高考",
                     "grammar_special" to "语法专项"
                 )
-                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                    tabs.forEachIndexed { idx, (key, label) ->
-                        SegmentedButton(
-                            selected = state.stageFilter == key,
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(radii.md))
+                        .background(colors.surfaceVariant)
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    tabs.forEach { (key, label) ->
+                        val active = state.stageFilter == key
+                        Surface(
                             onClick = { onSelectStageFilter(key) },
-                            shape = SegmentedButtonDefaults.itemShape(index = idx, count = tabs.size),
-                            colors = SegmentedButtonDefaults.colors(
-                                activeContainerColor = colors.surface,
-                                activeContentColor = colors.primary,
-                                inactiveContainerColor = colors.surfaceVariant,
-                                inactiveContentColor = colors.textSecondary
-                            )
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 38.dp),
+                            shape = RoundedCornerShape(radii.sm),
+                            color = if (active) colors.surface else colors.surfaceVariant,
+                            shadowElevation = if (active) 1.dp else 0.dp
                         ) {
-                            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
+                                Text(
+                                    text = label,
+                                    fontSize = 13.sp,
+                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (active) colors.primary else colors.textSecondary
+                                )
+                            }
                         }
                     }
                 }
@@ -192,15 +201,20 @@ fun WordbooksScreenContent(
                 val pct = if (summary.totalTargets > 0) {
                     ((summary.masteredCount * 100f) / summary.totalTargets).toInt()
                 } else 0
+                val barColor = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary
 
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(radii.lg),
                     color = colors.surface,
-                    border = BorderStroke(1.dp, if (isActive) colors.primary.copy(alpha = 0.65f) else colors.border),
+                    border = BorderStroke(1.dp, if (isActive) colors.primary.copy(alpha = 0.55f) else colors.border),
                     shadowElevation = if (isActive) 1.dp else 0.dp
                 ) {
-                    Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(radii.lg))
+                            .height(IntrinsicSize.Min)
+                    ) {
                         if (isActive) {
                             Box(
                                 modifier = Modifier
@@ -265,7 +279,7 @@ fun WordbooksScreenContent(
                                     Text(
                                         text = "$pct%",
                                         style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
-                                        color = colors.secondary
+                                        color = barColor
                                     )
                                 }
                                 LinearProgressIndicator(
@@ -274,9 +288,11 @@ fun WordbooksScreenContent(
                                         .fillMaxWidth()
                                         .height(8.dp)
                                         .clip(RoundedCornerShape(999.dp)),
-                                    color = colors.secondary,
+                                    color = barColor,
                                     trackColor = colors.surfaceVariant,
-                                    strokeCap = StrokeCap.Round
+                                    strokeCap = StrokeCap.Round,
+                                    gapSize = 0.dp,
+                                    drawStopIndicator = {}
                                 )
                             }
 
@@ -389,7 +405,7 @@ fun WordbooksScreenContent(
                     ) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = pack.title,
+                                text = pack.textbookVolume?.let { TextbookLabels.fullLabel(it) } ?: pack.title,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = colors.textPrimary,

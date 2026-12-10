@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import java.time.Instant
-import java.time.ZoneOffset
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
@@ -89,13 +89,15 @@ class StatsViewModel @Inject constructor(
         val correct = logs.count { it.isCorrect }
         val accuracy = if (logs.isNotEmpty()) ((correct * 100.0) / logs.size).toInt() else 0
 
-        val now = Instant.now().atZone(ZoneOffset.UTC).toLocalDate()
+        val zone = ZoneId.systemDefault()
+        val now = Instant.now().atZone(zone).toLocalDate()
         val fmt = DateTimeFormatter.ofPattern("M/d")
-        val isoFmt = DateTimeFormatter.ISO_LOCAL_DATE
+        val logDates = logs.mapNotNull {
+            runCatching { Instant.parse(it.reviewedAtIso).atZone(zone).toLocalDate() }.getOrNull()
+        }
         val days = (6 downTo 0).map { offset ->
             val d = now.minusDays(offset.toLong())
-            val prefix = d.format(isoFmt)
-            val cnt = logs.count { it.reviewedAtIso.startsWith(prefix) }
+            val cnt = logDates.count { it == d }
             DayCount(d.format(fmt), cnt)
         }
 
