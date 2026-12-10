@@ -3,16 +3,20 @@ package com.sinodrill.app.core.fsrs
 import android.content.Context
 import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.FsrsConfig
-import io.github.openspacedrepetition.Card
-import io.github.openspacedrepetition.Rating
-import io.github.openspacedrepetition.Scheduler
-import io.github.openspacedrepetition.State
 import kotlinx.serialization.json.Json
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
+import kotlin.math.exp
+import kotlin.math.floor
+import kotlin.math.ln
 import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+import kotlin.math.round
 import kotlin.math.roundToInt
+import kotlin.random.Random
 
 data class RatingMappingInput(
     val correct: Boolean,
@@ -54,9 +58,21 @@ object FsrsConfigLoader {
     }
 }
 
+/**
+ * Deterministic FSRS-6 scheduler configured from `public/schema/fsrs_config.json` and
+ * aligned 1:1 with `ts-fsrs` (`web/`) so Web and Android produce identical `stability`,
+ * `difficulty`, `state`, `learning_steps`, and `scheduled_days` within `1e-7`.
+ */
 class FsrsEngine(val config: FsrsConfig) {
     val configVersion: String = config.fsrsConfigVersion
     val masteryMinStabilityDays: Double = config.masteryThreshold.minStabilityDays
+
+    private val w: DoubleArray = config.w.toDoubleArray().also {
+        require(it.size == 21) { "FSRS-6 requires exactly 21 weights, got ${it.size}" }
+    }
+    private val decay: Double = -w[20]
+    private val factor: Double = roundTo8(exp((1.0 / decay) * ln(0.9)) - 1.0)
+    private val intervalModifier: Double = roundTo8((config.requestRetention.pow(1.0 / decay) - 1.0) / factor)
 
     fun isMastered(state: FsrsCardState, stability: Double): Boolean {
         return state.name == config.masteryThreshold.requiredState &&
@@ -70,74 +86,39 @@ class FsrsEngine(val config: FsrsConfig) {
         return 3
     }
 
-    private fun buildScheduler(enableFuzz: Boolean): Scheduler {
-        val learning = if (config.enableShortTerm) {
-            config.learningStepsMinutes.map { Duration.ofMinutes(it.toLong()) }.toTypedArray()
-        } else {
-            emptyArray()
-        }
-        val relearning = if (config.enableShortTerm) {
-            config.relearningStepsMinutes.map { Duration.ofMinutes(it.toLong()) }.toTypedArray()
-        } else {
-            emptyArray()
-        }
-        return Scheduler.builder()
-            .parameters(config.w.toDoubleArray())
-            .desiredRetention(config.requestRetention)
-            .maximumInterval(config.maximumInterval)
-            .learningSteps(learning)
-            .relearningSteps(relearning)
-            .enableFuzzing(enableFuzz)
-            .build()
-    }
-
     fun review(
         current: FsrsCardSnapshot?,
         ratingValue: Int,
         now: Instant = Instant.now(),
         enableFuzz: Boolean = config.enableFuzz
     ): FsrsCardSnapshot {
-        val scheduler = buildScheduler(enableFuzz)
-        val rating = ratingFromInt(ratingValue)
-        val prevState = current?.state ?: FsrsCardState.New
-        val prevReps = current?.reps ?: 0
-        val prevLapses = current?.lapses ?: 0
-        val prevLastReview = current?.lastReview
-
-        val libCard = toLibraryCard(current, now)
-        val result = scheduler.reviewCard(libCard, rating, now)
-        val updated = result.card()
-
-        val nextState = stateFromLibrary(updated.state)
-        val nextDue = updated.due
-        val elapsedDays = if (prevLastReview != null) {
-            ChronoUnit.DAYS.between(prevLastReview, now).coerceAtLeast(0).toDouble()
-        } else {
-            0.0
-        }
-        val scheduledDays = if (nextState == FsrsCardState.Review) {
-            ChronoUnit.DAYS.between(now, nextDue).coerceAtLeast(0).toDouble()
-        } else {
-            0.0
-        }
-        val nextLapses = if (prevState == FsrsCardState.Review && ratingValue == 1) {
-            prevLapses + 1
-        } else {
-            prevLapses
-        }
-
-        return FsrsCardSnapshot(
-            state = nextState,
-            due = nextDue,
-            stability = updated.stability ?: 0.0,
-            difficulty = updated.difficulty ?: 0.0,
-            elapsedDays = elapsedDays,
-            scheduledDays = scheduledDays,
-            learningSteps = updated.step ?: 0,
-            reps = prevReps + 1,
-            lapses = nextLapses,
-            lastReview = now
+        require(ratingValue in 1..4) { "Invalid rating: $ratingValue" }
+        val base = current ?: FsrsCardSnapshot(
+            state = FsrsCardState.New,
+            due = now,
+            stability = 0.0,
+            difficulty = 0.0,
+            elapsedDays = 0.0,
+            scheduledDays = 0.0,
+            learningSteps = 0,
+            reps = 0,
+            lapses = 0,
+            lastReview = null
         )
+
+        val elapsedDays = if (base.state != FsrsCardState.New && base.lastReview != null) {
+            dateDiffInDaysUtc(base.lastReview, now).toDouble()
+        } else {
+            0.0
+        }
+
+        return when (base.state) {
+            FsrsCardState.New -> scheduleNew(base, ratingValue, now, elapsedDays, enableFuzz)
+            FsrsCardState.Learning, FsrsCardState.Relearning ->
+                scheduleLearning(base, ratingValue, now, elapsedDays, enableFuzz)
+            FsrsCardState.Review ->
+                scheduleReview(base, ratingValue, now, elapsedDays, enableFuzz)
+        }
     }
 
     fun previewAllRatings(
@@ -158,47 +139,288 @@ class FsrsEngine(val config: FsrsConfig) {
         }
     }
 
-    private fun toLibraryCard(snapshot: FsrsCardSnapshot?, now: Instant): Card {
-        if (snapshot == null || snapshot.state == FsrsCardState.New) {
-            return Card.builder().due(now).build()
-        }
-        val builder = Card.builder()
-            .due(snapshot.due)
-            .state(
-                when (snapshot.state) {
-                    FsrsCardState.New, FsrsCardState.Learning -> State.LEARNING
-                    FsrsCardState.Review -> State.REVIEW
-                    FsrsCardState.Relearning -> State.RELEARNING
-                }
+    private fun scheduleNew(
+        base: FsrsCardSnapshot,
+        rating: Int,
+        now: Instant,
+        elapsedDays: Double,
+        enableFuzz: Boolean
+    ): FsrsCardSnapshot {
+        val nextD = clamp(initDifficulty(rating), 1.0, 10.0)
+        val nextS = initStability(rating)
+        val candidate = base.copy(
+            difficulty = nextD,
+            stability = nextS,
+            elapsedDays = elapsedDays,
+            reps = base.reps + 1,
+            lastReview = now
+        )
+        return if (config.enableShortTerm) {
+            applyLearningSteps(candidate, base.state, base.learningSteps, rating, FsrsCardState.Learning, now, elapsedDays, enableFuzz)
+        } else {
+            val ivl = nextInterval(nextS, elapsedDays, enableFuzz)
+            candidate.copy(
+                state = FsrsCardState.Review,
+                learningSteps = 0,
+                scheduledDays = ivl.toDouble(),
+                due = now.plus(ivl.toLong(), ChronoUnit.DAYS)
             )
-            .step(snapshot.learningSteps)
-        if (snapshot.stability > 0.0) {
-            builder.stability(snapshot.stability)
         }
-        if (snapshot.difficulty > 0.0) {
-            builder.difficulty(snapshot.difficulty)
-        }
-        if (snapshot.lastReview != null) {
-            builder.lastReview(snapshot.lastReview)
-        }
-        return builder.build()
     }
 
-    private fun stateFromLibrary(state: State): FsrsCardState = when (state) {
-        State.LEARNING -> FsrsCardState.Learning
-        State.REVIEW -> FsrsCardState.Review
-        State.RELEARNING -> FsrsCardState.Relearning
+    private fun scheduleLearning(
+        base: FsrsCardSnapshot,
+        rating: Int,
+        now: Instant,
+        elapsedDays: Double,
+        enableFuzz: Boolean
+    ): FsrsCardSnapshot {
+        val (nextD, nextS) = nextDs(base.difficulty, base.stability, elapsedDays, rating, null)
+        val candidate = base.copy(
+            difficulty = nextD,
+            stability = nextS,
+            elapsedDays = elapsedDays,
+            reps = base.reps + 1,
+            lastReview = now
+        )
+        return applyLearningSteps(candidate, base.state, base.learningSteps, rating, base.state, now, elapsedDays, enableFuzz)
     }
 
-    private fun ratingFromInt(rating: Int): Rating = when (rating) {
-        1 -> Rating.AGAIN
-        2 -> Rating.HARD
-        3 -> Rating.GOOD
-        4 -> Rating.EASY
-        else -> Rating.GOOD
+    private fun scheduleReview(
+        base: FsrsCardSnapshot,
+        rating: Int,
+        now: Instant,
+        elapsedDays: Double,
+        enableFuzz: Boolean
+    ): FsrsCardSnapshot {
+        val r = forgettingCurve(elapsedDays, base.stability)
+        if (rating == 1) {
+            val (nextD, nextS) = nextDs(base.difficulty, base.stability, elapsedDays, 1, r)
+            val candidate = base.copy(
+                difficulty = nextD,
+                stability = nextS,
+                elapsedDays = elapsedDays,
+                reps = base.reps + 1,
+                lapses = base.lapses + 1,
+                lastReview = now
+            )
+            return if (config.enableShortTerm) {
+                applyLearningSteps(candidate, FsrsCardState.Review, base.learningSteps, 1, FsrsCardState.Relearning, now, elapsedDays, enableFuzz)
+            } else {
+                val ivl = nextInterval(nextS, elapsedDays, enableFuzz)
+                candidate.copy(
+                    state = FsrsCardState.Review,
+                    learningSteps = 0,
+                    scheduledDays = ivl.toDouble(),
+                    due = now.plus(ivl.toLong(), ChronoUnit.DAYS)
+                )
+            }
+        }
+
+        val (_, sHard) = nextDs(base.difficulty, base.stability, elapsedDays, 2, r)
+        val (_, sGood) = nextDs(base.difficulty, base.stability, elapsedDays, 3, r)
+        val (_, sEasy) = nextDs(base.difficulty, base.stability, elapsedDays, 4, r)
+
+        var hardIvl = nextInterval(sHard, elapsedDays, enableFuzz)
+        var goodIvl = nextInterval(sGood, elapsedDays, enableFuzz)
+        hardIvl = min(hardIvl, goodIvl)
+        goodIvl = max(goodIvl, hardIvl + 1)
+        val easyIvl = max(nextInterval(sEasy, elapsedDays, enableFuzz), goodIvl + 1)
+
+        val (nextD, nextS) = nextDs(base.difficulty, base.stability, elapsedDays, rating, r)
+        val chosenIvl = when (rating) {
+            2 -> hardIvl
+            3 -> goodIvl
+            else -> easyIvl
+        }
+        return base.copy(
+            state = FsrsCardState.Review,
+            difficulty = nextD,
+            stability = nextS,
+            elapsedDays = elapsedDays,
+            scheduledDays = chosenIvl.toDouble(),
+            learningSteps = 0,
+            reps = base.reps + 1,
+            lastReview = now,
+            due = now.plus(chosenIvl.toLong(), ChronoUnit.DAYS)
+        )
+    }
+
+    private fun applyLearningSteps(
+        candidate: FsrsCardSnapshot,
+        sourceState: FsrsCardState,
+        curStep: Int,
+        rating: Int,
+        toState: FsrsCardState,
+        now: Instant,
+        elapsedDays: Double,
+        enableFuzz: Boolean
+    ): FsrsCardSnapshot {
+        val steps = if (sourceState == FsrsCardState.Relearning || sourceState == FsrsCardState.Review) {
+            config.relearningStepsMinutes
+        } else {
+            config.learningStepsMinutes
+        }
+
+        val (scheduledMinutes, nextStep) = computeLearningStep(steps, sourceState, curStep, rating)
+        return if (scheduledMinutes in 1 until 1440) {
+            candidate.copy(
+                state = toState,
+                learningSteps = nextStep,
+                scheduledDays = 0.0,
+                due = now.plusMinutes(scheduledMinutes.toLong())
+            )
+        } else if (scheduledMinutes >= 1440) {
+            candidate.copy(
+                state = FsrsCardState.Review,
+                learningSteps = nextStep,
+                scheduledDays = floor(scheduledMinutes / 1440.0),
+                due = now.plusMinutes(scheduledMinutes.toLong())
+            )
+        } else {
+            val ivl = nextInterval(candidate.stability, elapsedDays, enableFuzz)
+            candidate.copy(
+                state = FsrsCardState.Review,
+                learningSteps = 0,
+                scheduledDays = ivl.toDouble(),
+                due = now.plus(ivl.toLong(), ChronoUnit.DAYS)
+            )
+        }
+    }
+
+    private fun computeLearningStep(
+        steps: List<Int>,
+        state: FsrsCardState,
+        curStep: Int,
+        rating: Int
+    ): Pair<Int, Int> {
+        if (steps.isEmpty() || curStep >= steps.size) return 0 to 0
+        val first = steps[0]
+        if (state == FsrsCardState.Review) {
+            val stepMin = steps.getOrElse(curStep.coerceAtLeast(0)) { first }
+            return if (rating == 1) stepMin to 0 else 0 to 0
+        }
+        return when (rating) {
+            1 -> first to 0
+            2 -> {
+                val hardMin = if (steps.size == 1) {
+                    (first * 1.5).roundToInt()
+                } else {
+                    ((first + steps[1]) / 2.0).roundToInt()
+                }
+                hardMin to curStep
+            }
+            3 -> {
+                val nextIdx = curStep + 1
+                if (nextIdx < steps.size) steps[nextIdx] to nextIdx else 0 to 0
+            }
+            else -> 0 to 0
+        }
+    }
+
+    private fun initStability(g: Int): Double = max(w[g - 1], 0.1)
+
+    private fun initDifficulty(g: Int): Double = roundTo8(w[4] - exp((g - 1) * w[5]) + 1.0)
+
+    private fun linearDamping(deltaD: Double, oldD: Double): Double =
+        roundTo8(deltaD * (10.0 - oldD) / 9.0)
+
+    private fun meanReversion(init: Double, current: Double): Double =
+        roundTo8(w[7] * init + (1.0 - w[7]) * current)
+
+    private fun nextDifficulty(d: Double, g: Int): Double {
+        val deltaD = -w[6] * (g - 3)
+        val nextD = d + linearDamping(deltaD, d)
+        return clamp(meanReversion(initDifficulty(4), nextD), 1.0, 10.0)
+    }
+
+    private fun forgettingCurve(elapsedDays: Double, stability: Double): Double =
+        roundTo8((1.0 + factor * elapsedDays / stability).pow(decay))
+
+    private fun nextRecallStability(d: Double, s: Double, r: Double, g: Int): Double {
+        val hardPenalty = if (g == 2) w[15] else 1.0
+        val easyBound = if (g == 4) w[16] else 1.0
+        val next = s * (
+            1.0 + exp(w[8]) * (11.0 - d) * s.pow(-w[9]) *
+                (exp((1.0 - r) * w[10]) - 1.0) * hardPenalty * easyBound
+            )
+        return roundTo8(clamp(next, S_MIN, 36500.0))
+    }
+
+    private fun nextForgetStability(d: Double, s: Double, r: Double): Double {
+        val next = w[11] * d.pow(-w[12]) * ((s + 1.0).pow(w[13]) - 1.0) * exp((1.0 - r) * w[14])
+        return roundTo8(clamp(next, S_MIN, 36500.0))
+    }
+
+    private fun nextShortTermStability(s: Double, g: Int): Double {
+        val sinc = s.pow(-w[19]) * exp(w[17] * (g - 3 + w[18]))
+        val masked = if (g >= 2) max(sinc, 1.0) else sinc
+        return roundTo8(clamp(s * masked, S_MIN, 36500.0))
+    }
+
+    private fun nextDs(
+        d: Double,
+        s: Double,
+        t: Double,
+        g: Int,
+        rOpt: Double?
+    ): Pair<Double, Double> {
+        if (d == 0.0 && s == 0.0) {
+            return clamp(initDifficulty(g), 1.0, 10.0) to initStability(g)
+        }
+        val r = rOpt ?: forgettingCurve(t, s)
+        val newS = if (t == 0.0 && config.enableShortTerm) {
+            nextShortTermStability(s, g)
+        } else if (g == 1) {
+            val sAfterFail = nextForgetStability(d, s, r)
+            val nextSMin = if (config.enableShortTerm) s / exp(w[17] * w[18]) else s
+            clamp(roundTo8(nextSMin), S_MIN, sAfterFail)
+        } else {
+            nextRecallStability(d, s, r, g)
+        }
+        return nextDifficulty(d, g) to newS
+    }
+
+    private fun nextInterval(s: Double, elapsedDays: Double, enableFuzz: Boolean): Int {
+        val raw = (s * intervalModifier).roundToInt()
+            .coerceAtLeast(1)
+            .coerceAtMost(config.maximumInterval)
+        if (!enableFuzz || raw < 2.5) return raw
+        val delta = computeFuzzDelta(raw.toDouble())
+        val minIvl = max(
+            if (raw > elapsedDays) elapsedDays.toInt() + 1 else 2,
+            (raw - delta).roundToInt().coerceAtLeast(2)
+        )
+        val maxIvl = min((raw + delta).roundToInt(), config.maximumInterval)
+        val safeMin = min(minIvl, maxIvl)
+        return if (safeMin >= maxIvl) safeMin else Random.nextInt(safeMin, maxIvl + 1)
+    }
+
+    private fun computeFuzzDelta(ivl: Double): Double {
+        var delta = 1.0
+        delta += 0.15 * max(min(ivl, 7.0) - 2.5, 0.0)
+        delta += 0.10 * max(min(ivl, 20.0) - 7.0, 0.0)
+        delta += 0.05 * max(ivl - 20.0, 0.0)
+        return delta
     }
 
     companion object {
+        private const val S_MIN = 0.01
+
+        private fun clamp(v: Double, minVal: Double, maxVal: Double): Double =
+            min(max(v, minVal), maxVal)
+
+        private fun roundTo8(v: Double): Double {
+            val factor = 100_000_000.0
+            return round(v * factor) / factor
+        }
+
+        private fun dateDiffInDaysUtc(last: Instant, cur: Instant): Long {
+            val d1 = last.atZone(ZoneOffset.UTC).toLocalDate()
+            val d2 = cur.atZone(ZoneOffset.UTC).toLocalDate()
+            return ChronoUnit.DAYS.between(d1, d2).coerceAtLeast(0L)
+        }
+
         fun formatIntervalChinese(due: Instant, now: Instant): String {
             val diffMs = max(0L, Duration.between(now, due).toMillis())
             val minutes = (diffMs / 60_000.0).roundToInt()

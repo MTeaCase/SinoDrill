@@ -22,12 +22,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.HighlightOff
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Button
@@ -218,7 +218,7 @@ fun StudyScreen(
                                 border = BorderStroke(1.dp, colors.border)
                             ) {
                                 Icon(
-                                    if (entryId != null) Icons.Outlined.AccountTree else Icons.Outlined.HelpOutline,
+                                    if (entryId != null) Icons.Outlined.AccountTree else Icons.AutoMirrored.Outlined.HelpOutline,
                                     contentDescription = null,
                                     tint = colors.secondary,
                                     modifier = Modifier.size(16.dp)

@@ -80,7 +80,7 @@ class QuizEngineAndPackTest {
                 Sha256Util.sha256Hex(manifestBytes)
             )
             val manifest = json.decodeFromString<PackManifest>(manifestBytes.toString(Charsets.UTF_8))
-            val packDir = manifestFile.parentFile
+            val packDir = manifestFile.parentFile!!
 
             for (shard in manifest.shards) {
                 val shardBytes = packDir.resolve(shard.file).readBytes()
