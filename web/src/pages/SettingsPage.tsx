@@ -1,10 +1,30 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, Download, Upload } from 'lucide-react';
+import {
+  ArrowLeft,
+  Cloud,
+  CloudDownload,
+  CloudUpload,
+  Copy,
+  Download,
+  KeyRound,
+  RefreshCw,
+  Upload,
+} from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { ThemeSwitcherCard } from '@/components/ThemeSwitcherCard';
 import { exportBackup, importBackup, type BackupImportMode } from '@/core/backup';
+import {
+  generateSyncKey,
+  getSyncApiBaseUrl,
+  isValidSyncKey,
+  loadSyncMeta,
+  pullFromCloud,
+  pushToCloud,
+  saveSyncKey,
+  syncWithCloud,
+} from '@/core/cloudSync';
 import { db } from '@/db/schema';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 
@@ -20,8 +40,128 @@ export function SettingsPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [missingPackIds, setMissingPackIds] = useState<string[]>([]);
 
+  // Cloud Sync state
+  const initialSyncMeta = loadSyncMeta();
+  const [syncKey, setSyncKey] = useState<string>(initialSyncMeta.syncKey);
+  const [syncEtag, setSyncEtag] = useState<string | null>(initialSyncMeta.etag);
+  const [syncUpdatedAt, setSyncUpdatedAt] = useState<string | null>(initialSyncMeta.updatedAt);
+  const [syncBackend, setSyncBackend] = useState<string | null>(null);
+  const [syncBusy, setSyncBusy] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const syncApiBaseUrl = getSyncApiBaseUrl();
+  const syncKeyValid = isValidSyncKey(syncKey);
+
   const updateSetting = async (patch: Record<string, unknown>) => {
     await db.settings.update('user', patch);
+  };
+
+  const handleSyncKeyChange = (val: string) => {
+    setSyncKey(val);
+    saveSyncKey(val);
+    const refreshed = loadSyncMeta();
+    setSyncEtag(refreshed.etag);
+    setSyncUpdatedAt(refreshed.updatedAt);
+  };
+
+  const handleGenerateKey = () => {
+    const next = generateSyncKey(32);
+    handleSyncKeyChange(next);
+    setSyncError(null);
+    setSyncStatus('已生成新的 32 位高熵同步口令，请妥善保存并在另一端粘贴使用。');
+  };
+
+  const handleCopyKey = async () => {
+    if (!syncKey.trim()) return;
+    try {
+      await navigator.clipboard.writeText(syncKey.trim());
+      setSyncStatus('已复制 Sync Key 到剪贴板');
+    } catch {
+      setSyncError('无法访问剪贴板，请手动全选复制');
+    }
+  };
+
+  const handleCloudSync = async () => {
+    setSyncBusy(true);
+    setSyncError(null);
+    setSyncStatus(null);
+    try {
+      const res = await syncWithCloud(db, {
+        syncKey,
+        overwriteSettings,
+      });
+      setSyncEtag(res.etag);
+      setSyncUpdatedAt(res.updatedAt);
+      setSyncBackend(res.backend);
+      if (res.summary?.missingPackIds.length) {
+        setMissingPackIds(res.summary.missingPackIds);
+      }
+      const actionLabels: Record<typeof res.action, string> = {
+        up_to_date: '云端与本地已是最新一致状态（304 Not Modified，无需重复上传）',
+        pulled_only: '已从云端拉取并合并最新学习进度',
+        pushed_initial: '云端暂无记录，已将本机进度首次上传至云端',
+        pushed_local_changes: '云端无新变更（304），已将本机新增进度推送至云端',
+        merged_and_pushed: '已完成双向合并并将最新进度回传云端',
+      };
+      setSyncStatus(actionLabels[res.action]);
+    } catch (err) {
+      setSyncError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleCloudPullOnly = async () => {
+    setSyncBusy(true);
+    setSyncError(null);
+    setSyncStatus(null);
+    try {
+      const res = await pullFromCloud(db, {
+        syncKey,
+        overwriteSettings,
+      });
+      if (res.status === 'not_modified') {
+        setSyncEtag(res.etag);
+        setSyncUpdatedAt(res.updatedAt);
+        setSyncBackend(res.backend);
+        setSyncStatus('云端数据未发生变化（304 Not Modified）');
+      } else if (res.status === 'not_found') {
+        setSyncStatus('该同步口令在云端暂无备份记录，请先点击上传或双向同步');
+      } else {
+        setSyncEtag(res.etag);
+        setSyncUpdatedAt(res.updatedAt);
+        setSyncBackend(res.backend);
+        if (res.summary.missingPackIds.length) {
+          setMissingPackIds(res.summary.missingPackIds);
+        }
+        setSyncStatus(
+          `拉取合并成功：义项 ${res.summary.senseStatesCount} 条，语法题 ${res.summary.drillStatesCount} 条，日志 ${res.summary.reviewLogsCount} 条。`
+        );
+      }
+    } catch (err) {
+      setSyncError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleCloudPushOnly = async () => {
+    setSyncBusy(true);
+    setSyncError(null);
+    setSyncStatus(null);
+    try {
+      const res = await pushToCloud(db, { syncKey });
+      setSyncEtag(res.etag);
+      setSyncUpdatedAt(res.updatedAt);
+      setSyncBackend(res.backend);
+      setSyncStatus(
+        `已上传本地进度至云端（${Math.max(1, Math.round(res.sizeBytes / 1024))} KB）`
+      );
+    } catch (err) {
+      setSyncError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSyncBusy(false);
+    }
   };
 
   const handleExport = async () => {
@@ -112,7 +252,9 @@ export function SettingsPage() {
                 max={200}
                 value={settings.dailyNewLimit}
                 onChange={(e) =>
-                  void updateSetting({ dailyNewLimit: Math.max(1, Math.min(200, Number(e.target.value) || 15)) })
+                  void updateSetting({
+                    dailyNewLimit: Math.max(1, Math.min(200, Number(e.target.value) || 15)),
+                  })
                 }
                 className="w-20 px-2.5 py-1.5 text-sm text-right tabular-nums bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded"
               />
@@ -172,13 +314,136 @@ export function SettingsPage() {
           </section>
         )}
 
-        {/* Cross-Platform Backup */}
+        {/* EdgeOne Cloud Sync */}
+        <section
+          className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3.5"
+          style={{ borderRadius: 'var(--sd-radius-lg)' }}
+          aria-label="跨端云同步"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold flex items-center gap-1.5">
+                <Cloud className="w-4 h-4 text-[var(--sd-primary)]" />
+                EdgeOne 云同步（Web ↔ Android 免登录口令）
+              </h2>
+              <p className="text-xs text-[var(--sd-text-muted)] mt-1 break-all">
+                节点：{syncApiBaseUrl}
+              </p>
+            </div>
+            {syncBackend && (
+              <span className="text-[11px] px-2 py-0.5 rounded bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] shrink-0">
+                {syncBackend}
+              </span>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="sync-key-input" className="text-xs font-medium text-[var(--sd-text-secondary)] block">
+              高熵 Sync Key（24–128 位 [A-Za-z0-9_-]，通过 X-Sync-Key 请求头加密哈希验证）
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="sync-key-input"
+                type="text"
+                value={syncKey}
+                onChange={(e) => handleSyncKeyChange(e.target.value)}
+                placeholder="粘贴已有口令或点击右侧生成…"
+                spellCheck={false}
+                autoComplete="off"
+                className="flex-1 min-w-0 px-3 py-2 text-xs font-mono-tabular bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded focus:outline-none focus:border-[var(--sd-primary)]"
+              />
+              <button
+                type="button"
+                onClick={handleGenerateKey}
+                title="生成 32 位高熵 Sync Key"
+                className="px-3 py-2 text-xs font-medium border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] hover:border-[var(--sd-primary)] rounded inline-flex items-center gap-1 shrink-0"
+              >
+                <KeyRound className="w-3.5 h-3.5" />
+                生成
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleCopyKey()}
+                disabled={!syncKey.trim()}
+                title="复制口令"
+                className="px-3 py-2 text-xs font-medium border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] hover:border-[var(--sd-primary)] rounded inline-flex items-center gap-1 shrink-0 disabled:opacity-40"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                复制
+              </button>
+            </div>
+            {syncKey.trim().length > 0 && !syncKeyValid && (
+              <p className="text-[11px] text-[var(--sd-error)]">
+                口令长度需在 24–128 位之间，且仅包含字母、数字、下划线（_）与连字符（-）。
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <button
+              type="button"
+              disabled={syncBusy || !syncKeyValid}
+              onClick={() => void handleCloudSync()}
+              className="w-full min-h-[44px] px-4 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50"
+              style={{ borderRadius: 'var(--sd-radius-md)' }}
+            >
+              <RefreshCw className={`w-4 h-4 ${syncBusy ? 'animate-spin' : ''}`} />
+              立即双向云同步（拉取合并 → 回传）
+            </button>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                disabled={syncBusy || !syncKeyValid}
+                onClick={() => void handleCloudPullOnly()}
+                className="min-h-[40px] px-3 border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] text-xs font-medium inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                <CloudDownload className="w-3.5 h-3.5" />
+                仅拉取并合并
+              </button>
+              <button
+                type="button"
+                disabled={syncBusy || !syncKeyValid}
+                onClick={() => void handleCloudPushOnly()}
+                className="min-h-[40px] px-3 border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] text-xs font-medium inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                <CloudUpload className="w-3.5 h-3.5" />
+                仅上传本地快照
+              </button>
+            </div>
+          </div>
+
+          {(syncUpdatedAt || syncEtag) && (
+            <div className="text-[11px] text-[var(--sd-text-muted)] flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--sd-divider)]">
+              <span>
+                最近同步：{syncUpdatedAt ? new Date(syncUpdatedAt).toLocaleString('zh-CN') : '—'}
+              </span>
+              {syncEtag && <span className="font-mono-tabular">ETag: {syncEtag}</span>}
+            </div>
+          )}
+
+          {syncStatus && (
+            <div className="p-3 text-xs bg-[var(--sd-success-bg)] text-[var(--sd-success)] rounded-lg">
+              {syncStatus}
+            </div>
+          )}
+
+          {syncError && (
+            <div className="p-3 text-xs bg-[var(--sd-error-bg)] text-[var(--sd-error)] rounded-lg">
+              {syncError}
+            </div>
+          )}
+        </section>
+
+        {/* Cross-Platform File Backup */}
         <section
           className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-4"
           style={{ borderRadius: 'var(--sd-radius-lg)' }}
         >
           <div>
-            <h2 className="text-sm font-semibold">Web ↔ Android 跨端进度备份（v1）</h2>
+            <h2 className="text-sm font-semibold">Web ↔ Android 跨端进度备份（JSON 文件）</h2>
             <p className="text-xs text-[var(--sd-text-muted)] mt-1">
               导出 sinodrill-backup-v1.json，可在 Web 端与 Android 端无损互导；尚未安装的教材分册进度也会作为孤立状态安全保留。
             </p>

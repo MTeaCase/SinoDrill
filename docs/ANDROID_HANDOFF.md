@@ -182,3 +182,15 @@ Load `schema/fsrs_config.json` once via Hilt singleton:
 - **Cross-Platform Backup (`sinodrill-backup-v1.json`)**:
   - Export via `ActivityResultContracts.CreateDocument("application/json")` (suggested name `sinodrill-backup-v1-YYYYMMDD.json`, `client_platform = "android"`).
   - Import via `ActivityResultContracts.OpenDocument(arrayOf("application/json"))`, showing a dialog for **Smart Merge (推荐)** vs **Replace All**, preserving orphan states for uninstalled packs per `docs/DATA_CONTRACT.md §7`.
+
+---
+
+## 8. Live Production Endpoints, Cloud Sync & In-App Update
+
+See [DEPLOY_EDGEONE_R2.md](DEPLOY_EDGEONE_R2.md) for full deployment details. Wire these as `BuildConfig` fields in `app/build.gradle.kts`:
+
+| Constant (`BuildConfig`) | Production Value | Notes |
+| :--- | :--- | :--- |
+| `PACK_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org/packs` | Remote registry + incremental TongBian 11-volume pack downloads (`WorkManager` + SHA-256). Large/audio packs may use `https://sinodrill-cdn.mteacase.dpdns.org/packs`. |
+| `SYNC_API_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org` | Cloud sync endpoints: `POST /api/sync/push` and `GET /api/sync/pull` (supports `If-None-Match` -> `304 Not Modified` with Sync Key; merges `sinodrill-backup-v1.json` by `last_review`). |
+| `APP_VERSION_URL` | `https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json` | Lightweight startup/settings update check comparing `latest_version_code` against `BuildConfig.VERSION_CODE`, verifying `apk_sha256` before install intent. |

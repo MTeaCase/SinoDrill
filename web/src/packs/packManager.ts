@@ -42,21 +42,32 @@ function decodeJsonBuffer<T>(buf: ArrayBuffer): T {
   return JSON.parse(text) as T;
 }
 
+export function getDefaultPackBaseUrl(
+  env: { VITE_PACK_BASE_URL?: string; BASE_URL?: string } = import.meta.env
+): string {
+  const configured = env.VITE_PACK_BASE_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, '');
+  }
+  const appBase = env.BASE_URL || '/';
+  const normalizedAppBase = appBase.endsWith('/') ? appBase : `${appBase}/`;
+  return `${normalizedAppBase}packs`;
+}
+
 export function resolvePackUrl(baseUrl: string | undefined, relativeOrAbsolute: string): string {
   if (/^https?:\/\//i.test(relativeOrAbsolute)) {
     return relativeOrAbsolute;
   }
   const cleanRel = relativeOrAbsolute.replace(/^\/+/, '');
-  if (baseUrl) {
-    return `${baseUrl.replace(/\/+$/, '')}/${cleanRel}`;
-  }
-  return `/packs/${cleanRel}`;
+  const effectiveBase = baseUrl ? baseUrl.replace(/\/+$/, '') : getDefaultPackBaseUrl();
+  return `${effectiveBase}/${cleanRel}`;
 }
 
-export async function fetchPackRegistry(): Promise<PackRegistry> {
-  const res = await fetch('/packs/registry.json');
+export async function fetchPackRegistry(baseUrl?: string): Promise<PackRegistry> {
+  const primaryUrl = resolvePackUrl(baseUrl, 'registry.json');
+  const res = await fetch(primaryUrl);
   if (!res.ok) {
-    throw new Error(`无法加载数据包索引 registry.json (${res.status})`);
+    throw new Error(`无法加载数据包索引 registry.json (${res.status}): ${primaryUrl}`);
   }
   return (await res.json()) as PackRegistry;
 }

@@ -1,0 +1,424 @@
+import type { SinoDrillDB } from '@/db/schema';
+import type { BackupV1 } from '@/types/contracts';
+import { exportBackup, importBackup, type ImportBackupSummary } from './backup';
+
+export const DEFAULT_SYNC_API_BASE_URL = 'https://sinodrill-edge.mteacase.dpdns.org';
+export const SYNC_KEY_PATTERN = /^[A-Za-z0-9_-]{24,128}$/;
+
+const SYNC_KEY_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const STORAGE_KEYS = {
+  syncKey: 'sinodrill:syncKey',
+  etag: 'sinodrill:syncEtag',
+  updatedAt: 'sinodrill:syncUpdatedAt',
+  contentHash: 'sinodrill:syncContentHash',
+} as const;
+
+export interface SyncStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+function getDefaultStorage(): SyncStorage | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function getSyncApiBaseUrl(
+  env: { VITE_SYNC_API_BASE_URL?: string } = import.meta.env
+): string {
+  const configured = env.VITE_SYNC_API_BASE_URL?.trim();
+  const base = configured || DEFAULT_SYNC_API_BASE_URL;
+  return base.replace(/\/+$/, '');
+}
+
+export function isValidSyncKey(key: string): boolean {
+  return SYNC_KEY_PATTERN.test(key.trim());
+}
+
+/**
+ * Generates a high-entropy URL-safe Sync Key (32 chars = 192 bits) matching server regex ^[A-Za-z0-9_-]{24,128}$.
+ */
+export function generateSyncKey(length = 32): string {
+  const safeLen = Math.max(24, Math.min(128, length));
+  const bytes = new Uint8Array(safeLen);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => SYNC_KEY_ALPHABET[b & 63]).join('');
+}
+
+export interface StoredSyncMeta {
+  syncKey: string;
+  etag: string | null;
+  updatedAt: string | null;
+  contentHash: string | null;
+}
+
+export function loadSyncMeta(storage: SyncStorage | null = getDefaultStorage()): StoredSyncMeta {
+  if (!storage) {
+    return { syncKey: '', etag: null, updatedAt: null, contentHash: null };
+  }
+  return {
+    syncKey: storage.getItem(STORAGE_KEYS.syncKey) ?? '',
+    etag: storage.getItem(STORAGE_KEYS.etag),
+    updatedAt: storage.getItem(STORAGE_KEYS.updatedAt),
+    contentHash: storage.getItem(STORAGE_KEYS.contentHash),
+  };
+}
+
+export function saveSyncKey(
+  syncKey: string,
+  storage: SyncStorage | null = getDefaultStorage()
+): void {
+  if (!storage) return;
+  const trimmed = syncKey.trim();
+  const prev = storage.getItem(STORAGE_KEYS.syncKey) ?? '';
+  if (prev !== trimmed) {
+    // Switching Sync Key invalidates prior remote ETag & hash cache
+    storage.removeItem(STORAGE_KEYS.etag);
+    storage.removeItem(STORAGE_KEYS.updatedAt);
+    storage.removeItem(STORAGE_KEYS.contentHash);
+  }
+  if (trimmed) {
+    storage.setItem(STORAGE_KEYS.syncKey, trimmed);
+  } else {
+    storage.removeItem(STORAGE_KEYS.syncKey);
+  }
+}
+
+function saveRemoteSyncMeta(
+  meta: { etag?: string | null; updatedAt?: string | null; contentHash?: string | null },
+  storage: SyncStorage | null = getDefaultStorage()
+): void {
+  if (!storage) return;
+  if (meta.etag !== undefined) {
+    if (meta.etag) storage.setItem(STORAGE_KEYS.etag, meta.etag);
+    else storage.removeItem(STORAGE_KEYS.etag);
+  }
+  if (meta.updatedAt !== undefined) {
+    if (meta.updatedAt) storage.setItem(STORAGE_KEYS.updatedAt, meta.updatedAt);
+    else storage.removeItem(STORAGE_KEYS.updatedAt);
+  }
+  if (meta.contentHash !== undefined) {
+    if (meta.contentHash) storage.setItem(STORAGE_KEYS.contentHash, meta.contentHash);
+    else storage.removeItem(STORAGE_KEYS.contentHash);
+  }
+}
+
+async function sha256Text(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function canonicalizeProgress(backup: BackupV1) {
+  const sortBy = <T>(arr: T[], keyFn: (item: T) => string) =>
+    [...arr].sort((a, b) => keyFn(a).localeCompare(keyFn(b)));
+
+  return {
+    sense_states: sortBy(backup.sense_states, (s) => s.sense_id),
+    drill_states: sortBy(backup.drill_states, (d) => d.drill_id),
+    review_logs: sortBy(backup.review_logs, (l) => l.log_id),
+    bookmarks: sortBy(backup.bookmarks, (b) =>
+      typeof b === 'string' ? b : `${b.target_type}:${b.target_id}`
+    ),
+  };
+}
+
+export async function computeBackupProgressHash(backup: BackupV1): Promise<string> {
+  return sha256Text(JSON.stringify(canonicalizeProgress(backup)));
+}
+
+export async function computeBackupStateHash(backup: BackupV1): Promise<string> {
+  return sha256Text(
+    JSON.stringify({
+      settings: backup.settings,
+      ...canonicalizeProgress(backup),
+      installed_packs: [...backup.installed_packs].sort((a, b) =>
+        a.pack_id.localeCompare(b.pack_id)
+      ),
+    })
+  );
+}
+
+async function parseErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = (await res.json()) as { message?: string; error?: string };
+    return body.message || body.error || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export type PullResult =
+  | {
+      status: 'not_modified';
+      etag: string | null;
+      updatedAt: string | null;
+      backend: string | null;
+    }
+  | {
+      status: 'not_found';
+    }
+  | {
+      status: 'merged';
+      etag: string | null;
+      updatedAt: string | null;
+      backend: string | null;
+      remoteBackup: BackupV1;
+      summary: ImportBackupSummary;
+    };
+
+export async function pullFromCloud(
+  database: SinoDrillDB,
+  options: {
+    syncKey: string;
+    apiBaseUrl?: string;
+    etag?: string | null;
+    ignoreEtag?: boolean;
+    overwriteSettings?: boolean;
+    storage?: SyncStorage | null;
+    fetchImpl?: typeof fetch;
+  }
+): Promise<PullResult> {
+  const cleanKey = options.syncKey.trim();
+  if (!isValidSyncKey(cleanKey)) {
+    throw new Error('Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符。');
+  }
+
+  const storage = options.storage === undefined ? getDefaultStorage() : options.storage;
+  const fetcher = options.fetchImpl ?? fetch;
+  const apiBase = (options.apiBaseUrl || getSyncApiBaseUrl()).replace(/\/+$/, '');
+  const storedEtag = options.ignoreEtag
+    ? null
+    : options.etag !== undefined
+      ? options.etag
+      : loadSyncMeta(storage).etag;
+
+  const headers: Record<string, string> = {
+    'X-Sync-Key': cleanKey,
+  };
+  if (storedEtag) {
+    headers['If-None-Match'] = storedEtag;
+  }
+
+  const res = await fetcher(`${apiBase}/api/sync/pull`, {
+    method: 'GET',
+    headers,
+  });
+
+  if (res.status === 304) {
+    const nextEtag = res.headers.get('ETag') ?? storedEtag;
+    const nextUpdated = res.headers.get('X-Sync-Updated-At') ?? loadSyncMeta(storage).updatedAt;
+    const backend = res.headers.get('X-Sync-Backend');
+    saveRemoteSyncMeta({ etag: nextEtag, updatedAt: nextUpdated }, storage);
+    return {
+      status: 'not_modified',
+      etag: nextEtag,
+      updatedAt: nextUpdated,
+      backend,
+    };
+  }
+
+  if (res.status === 404) {
+    return { status: 'not_found' };
+  }
+
+  if (!res.ok) {
+    throw new Error(await parseErrorMessage(res, `云端拉取失败 (${res.status})`));
+  }
+
+  const remoteBackup = (await res.json()) as BackupV1;
+  const summary = await importBackup(database, remoteBackup, {
+    mode: 'smart_merge',
+    overwriteSettings: options.overwriteSettings ?? false,
+  });
+
+  const nextEtag = res.headers.get('ETag');
+  const nextUpdated = res.headers.get('X-Sync-Updated-At') ?? remoteBackup.exported_at;
+  const backend = res.headers.get('X-Sync-Backend');
+  saveRemoteSyncMeta({ etag: nextEtag, updatedAt: nextUpdated }, storage);
+
+  return {
+    status: 'merged',
+    etag: nextEtag,
+    updatedAt: nextUpdated,
+    backend,
+    remoteBackup,
+    summary,
+  };
+}
+
+export interface PushResult {
+  ok: true;
+  updatedAt: string;
+  etag: string | null;
+  sizeBytes: number;
+  backend: string | null;
+}
+
+export async function pushToCloud(
+  database: SinoDrillDB,
+  options: {
+    syncKey: string;
+    apiBaseUrl?: string;
+    storage?: SyncStorage | null;
+    fetchImpl?: typeof fetch;
+  }
+): Promise<PushResult> {
+  const cleanKey = options.syncKey.trim();
+  if (!isValidSyncKey(cleanKey)) {
+    throw new Error('Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符。');
+  }
+
+  const storage = options.storage === undefined ? getDefaultStorage() : options.storage;
+  const fetcher = options.fetchImpl ?? fetch;
+  const apiBase = (options.apiBaseUrl || getSyncApiBaseUrl()).replace(/\/+$/, '');
+
+  const payload = await exportBackup(database);
+  const res = await fetcher(`${apiBase}/api/sync/push`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Sync-Key': cleanKey,
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    throw new Error(await parseErrorMessage(res, `云端推送失败 (${res.status})`));
+  }
+
+  const body = (await res.json()) as {
+    ok: boolean;
+    updated_at: string;
+    etag?: string;
+    size_bytes?: number;
+    backend?: string;
+  };
+  const etag = body.etag ?? res.headers.get('ETag');
+  const updatedAt = body.updated_at || res.headers.get('X-Sync-Updated-At') || payload.exported_at;
+  const backend = body.backend ?? res.headers.get('X-Sync-Backend');
+  const contentHash = await computeBackupStateHash(payload);
+
+  saveRemoteSyncMeta({ etag, updatedAt, contentHash }, storage);
+
+  return {
+    ok: true,
+    updatedAt,
+    etag,
+    sizeBytes: body.size_bytes ?? 0,
+    backend,
+  };
+}
+
+export interface CloudSyncResult {
+  action: 'up_to_date' | 'pulled_only' | 'pushed_initial' | 'pushed_local_changes' | 'merged_and_pushed';
+  etag: string | null;
+  updatedAt: string | null;
+  backend: string | null;
+  summary?: ImportBackupSummary;
+}
+
+/**
+ * Full bi-directional convergence flow:
+ * 1) GET /api/sync/pull (with If-None-Match)
+ * 2) Smart-merge remote into local by last_review / log_id / created_at
+ * 3) Push back only when local contains un-synced changes or remote did not exist
+ */
+export async function syncWithCloud(
+  database: SinoDrillDB,
+  options: {
+    syncKey: string;
+    apiBaseUrl?: string;
+    overwriteSettings?: boolean;
+    storage?: SyncStorage | null;
+    fetchImpl?: typeof fetch;
+  }
+): Promise<CloudSyncResult> {
+  const storage = options.storage === undefined ? getDefaultStorage() : options.storage;
+  const pullRes = await pullFromCloud(database, {
+    syncKey: options.syncKey,
+    apiBaseUrl: options.apiBaseUrl,
+    overwriteSettings: options.overwriteSettings,
+    storage,
+    fetchImpl: options.fetchImpl,
+  });
+
+  if (pullRes.status === 'not_found') {
+    const pushRes = await pushToCloud(database, {
+      syncKey: options.syncKey,
+      apiBaseUrl: options.apiBaseUrl,
+      storage,
+      fetchImpl: options.fetchImpl,
+    });
+    return {
+      action: 'pushed_initial',
+      etag: pushRes.etag,
+      updatedAt: pushRes.updatedAt,
+      backend: pushRes.backend,
+    };
+  }
+
+  if (pullRes.status === 'not_modified') {
+    const localBackup = await exportBackup(database);
+    const localStateHash = await computeBackupStateHash(localBackup);
+    const storedHash = loadSyncMeta(storage).contentHash;
+    if (storedHash && localStateHash === storedHash) {
+      return {
+        action: 'up_to_date',
+        etag: pullRes.etag,
+        updatedAt: pullRes.updatedAt,
+        backend: pullRes.backend,
+      };
+    }
+    const pushRes = await pushToCloud(database, {
+      syncKey: options.syncKey,
+      apiBaseUrl: options.apiBaseUrl,
+      storage,
+      fetchImpl: options.fetchImpl,
+    });
+    return {
+      action: 'pushed_local_changes',
+      etag: pushRes.etag,
+      updatedAt: pushRes.updatedAt,
+      backend: pushRes.backend,
+    };
+  }
+
+  // status === 'merged': check whether merged progress differs from remote progress
+  const mergedLocal = await exportBackup(database);
+  const [mergedProgressHash, remoteProgressHash, mergedStateHash] = await Promise.all([
+    computeBackupProgressHash(mergedLocal),
+    computeBackupProgressHash(pullRes.remoteBackup),
+    computeBackupStateHash(mergedLocal),
+  ]);
+
+  if (mergedProgressHash === remoteProgressHash) {
+    saveRemoteSyncMeta({ contentHash: mergedStateHash }, storage);
+    return {
+      action: 'pulled_only',
+      etag: pullRes.etag,
+      updatedAt: pullRes.updatedAt,
+      backend: pullRes.backend,
+      summary: pullRes.summary,
+    };
+  }
+
+  const pushRes = await pushToCloud(database, {
+    syncKey: options.syncKey,
+    apiBaseUrl: options.apiBaseUrl,
+    storage,
+    fetchImpl: options.fetchImpl,
+  });
+  return {
+    action: 'merged_and_pushed',
+    etag: pushRes.etag,
+    updatedAt: pushRes.updatedAt,
+    backend: pushRes.backend,
+    summary: pullRes.summary,
+  };
+}

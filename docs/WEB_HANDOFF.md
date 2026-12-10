@@ -189,4 +189,16 @@ export function createScheduler(enableFuzz: boolean) {
 - `/lexicon` — Searchable Dictionary (search by simplified char, trad_form, pinyin, gloss) & `/lexicon/:entryId` (Etymology tabs per `trad_form`, Small Seal SVG, SVG `sense_graph`, all senses & examples)
 - `/passages` & `/passages/:passageId` — Downloaded TongBian Textbook Reader (interactive clickable annotations jumping to sense/entry drawers, paragraph translation toggle, TTS)
 - `/packs` — Offline Pack Manager (Core + 11 TongBian Volumes + Audio Packs, sizes, update badges, uninstall)
-- `/settings` — 2×2 Theme Selector (`paper`/`minimal` × `light`/`dark`/`system`), Daily Limits, TTS Rate (`0.5x`–`1.5x`), FSRS Fuzz Toggle, Backup Export/Import
+- `/settings` — 2×2 Theme Selector (`paper`/`minimal` × `light`/`dark`/`system`), Daily Limits, TTS Rate (`0.5x`–`1.5x`), FSRS Fuzz Toggle, Backup Export/Import, Cloud Sync Key
+
+---
+
+## 8. Live Production Endpoints & Cloud Sync Wiring
+
+See [DEPLOY_EDGEONE_R2.md](DEPLOY_EDGEONE_R2.md) for full deployment details.
+
+| Variable | Production Value | Notes |
+| :--- | :--- | :--- |
+| `VITE_PACK_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org/packs` | **Required for GitHub Pages subpath (`/SinoDrill/`)**: `packManager.ts` MUST resolve `registry.json` and shard URLs against `import.meta.env.VITE_PACK_BASE_URL \|\| `${import.meta.env.BASE_URL}packs`` (never hardcode root `/packs/...`). Large/audio packs may use `https://sinodrill-cdn.mteacase.dpdns.org/packs`. |
+| `VITE_SYNC_API_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org` | Cloud sync endpoints: `POST /api/sync/push` and `GET /api/sync/pull` (send `If-None-Match` with stored `ETag` for `304 Not Modified`, pass high-entropy Sync Key per `DEPLOY_EDGEONE_R2.md`). |
+| Live Web URL | `https://mteacase.github.io/SinoDrill/` | Auto-deployed via `.github/workflows/deploy-pages.yml` (`GH_PAGES_BASE=/SinoDrill/`). |

@@ -3,6 +3,7 @@ import { db, ensureDefaultSettings } from '@/db/schema';
 import type { PackRegistry, RegistryPackItem } from '@/types/contracts';
 import {
   fetchPackRegistry,
+  getDefaultPackBaseUrl,
   installOrUpdatePack,
   uninstallPack,
   type InstallProgress,
@@ -44,7 +45,8 @@ export function PackBootstrapProvider({ children }: { children: React.ReactNode 
       const installedCore = await db.installed_packs.get('core-exam-v1');
       const entriesCount = await db.entries.count();
       if (!installedCore || installedCore.version !== coreItem.version || entriesCount === 0) {
-        await installOrUpdatePack(db, coreItem, reg.base_url, (p) => setProgress(p));
+        const packBase = reg.base_url || getDefaultPackBaseUrl();
+        await installOrUpdatePack(db, coreItem, packBase, (p) => setProgress(p));
       }
       setProgress(null);
       setReady(true);
@@ -63,7 +65,8 @@ export function PackBootstrapProvider({ children }: { children: React.ReactNode 
     async (item: RegistryPackItem) => {
       setError(null);
       try {
-        await installOrUpdatePack(db, item, registry?.base_url, (p) => setProgress(p));
+        const packBase = registry?.base_url || getDefaultPackBaseUrl();
+        await installOrUpdatePack(db, item, packBase, (p) => setProgress(p));
       } finally {
         setProgress(null);
       }
