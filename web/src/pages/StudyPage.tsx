@@ -17,6 +17,7 @@ import {
   previewAllRatings,
   type NumericRating,
 } from '@/core/fsrs';
+import { getGrammarTagLabel } from '@/core/labels';
 import { speakClassicalText, stopSpeaking } from '@/core/tts';
 import type { BuiltQuestion, QueuedStudyItem } from '@/core/quizEngine';
 import {
@@ -27,32 +28,6 @@ import {
 } from '@/db/queries';
 import { db } from '@/db/schema';
 import type { ExerciseMode, Wordbook } from '@/types/contracts';
-
-const GRAMMAR_TAG_LABELS: Record<string, string> = {
-  tongjia: '通假字',
-  gujin_yiyi: '古今异义',
-  pianyi_fuci: '偏义复词',
-  cilei_huoyong: '词类活用',
-  ming_zuo_dong: '名作动',
-  ming_zuo_zhuang: '名作状',
-  xing_zuo_dong: '形作动',
-  xing_zuo_ming: '形作名',
-  dong_zuo_ming: '动作名',
-  shidong: '使动用法',
-  yidong: '意动用法',
-  weidong: '为动用法',
-  panduanju: '判断句',
-  beidongju: '被动句',
-  shenglueju: '省略句',
-  daozhuangju: '倒装句',
-  binyu_qianzhi: '宾语前置',
-  dingyu_houzhi: '定语后置',
-  zhuangyu_houzhi: '状语后置',
-  zhuwei_daozhuang: '主谓倒装',
-  guding_jushi: '固定句式',
-  xuci_usage: '虚词用法',
-  special_syntax: '特殊句式',
-};
 
 export function StudyPage() {
   const navigate = useNavigate();
@@ -424,7 +399,7 @@ export function StudyPage() {
                   className="px-2.5 py-1 text-xs bg-[var(--sd-grammar-tag-bg)] text-[var(--sd-grammar-tag-text)]"
                   style={{ borderRadius: 'var(--sd-radius-sm)' }}
                 >
-                  {GRAMMAR_TAG_LABELS[tag] ?? tag}
+                  {getGrammarTagLabel(tag)}
                 </span>
               ))}
               {!question.sentence.source.is_textbook && (
@@ -793,7 +768,7 @@ export function StudyPage() {
                 className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-grammar-tag-bg)] text-[var(--sd-grammar-tag-text)]"
                 style={{ borderRadius: 'var(--sd-radius-sm)' }}
               >
-                {GRAMMAR_TAG_LABELS[question.drill.drill_type] ?? question.drill.drill_type}
+                {getGrammarTagLabel(question.drill.drill_type)}
               </span>
               <span className="text-xs text-[var(--sd-text-muted)]">
                 《{question.drill.source_work}》

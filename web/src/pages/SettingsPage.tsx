@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -8,12 +8,20 @@ import {
   CloudUpload,
   Copy,
   Download,
+  ExternalLink,
   KeyRound,
   RefreshCw,
+  Smartphone,
   Upload,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { ThemeSwitcherCard } from '@/components/ThemeSwitcherCard';
+import {
+  ANDROID_APP_PACKAGE_ID,
+  ANDROID_RELEASE_PAGE_FALLBACK,
+  fetchLatestAndroidRelease,
+  type AndroidVersionManifest,
+} from '@/core/androidRelease';
 import { exportBackup, importBackup, type BackupImportMode } from '@/core/backup';
 import {
   generateSyncKey,
@@ -51,6 +59,28 @@ export function SettingsPage() {
   const [syncError, setSyncError] = useState<string | null>(null);
   const syncApiBaseUrl = getSyncApiBaseUrl();
   const syncKeyValid = isValidSyncKey(syncKey);
+
+  // Android release manifest state (fetched dynamically from app-version.json)
+  const [androidRelease, setAndroidRelease] = useState<AndroidVersionManifest | null>(null);
+  const [androidReleaseLoading, setAndroidReleaseLoading] = useState(false);
+  const [androidReleaseError, setAndroidReleaseError] = useState<string | null>(null);
+
+  const loadAndroidRelease = async () => {
+    setAndroidReleaseLoading(true);
+    setAndroidReleaseError(null);
+    try {
+      const manifest = await fetchLatestAndroidRelease();
+      setAndroidRelease(manifest);
+    } catch (err) {
+      setAndroidReleaseError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setAndroidReleaseLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadAndroidRelease();
+  }, []);
 
   const updateSetting = async (patch: Record<string, unknown>) => {
     await db.settings.update('user', patch);
@@ -542,6 +572,112 @@ export function SettingsPage() {
               >
                 一键下载
               </button>
+            </div>
+          )}
+        </section>
+
+        {/* Android Client Download */}
+        <section
+          id="android-app"
+          className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
+          style={{ borderRadius: 'var(--sd-radius-lg)' }}
+          aria-label="Android 客户端下载"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold flex items-center gap-1.5">
+                <Smartphone className="w-4 h-4 text-[var(--sd-primary)]" />
+                Android 客户端下载（与 Web 云同步互通）
+              </h2>
+              <p className="text-xs text-[var(--sd-text-muted)] mt-1">
+                包名 <code className="font-mono-tabular">{ANDROID_APP_PACKAGE_ID}</code> · 同口令与 Web 双向同步，覆盖安装保留本地记录
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void loadAndroidRelease()}
+              disabled={androidReleaseLoading}
+              aria-label="刷新 Android 最新版本"
+              className="px-2.5 py-1 text-xs border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] rounded inline-flex items-center gap-1 shrink-0 disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3 h-3 ${androidReleaseLoading ? 'animate-spin' : ''}`} />
+              {androidRelease ? `v${androidRelease.latest_version_name}` : '检查版本'}
+            </button>
+          </div>
+
+          {androidRelease ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--sd-text-secondary)]">
+                <span className="px-2 py-0.5 rounded bg-[var(--sd-primary-container)] text-[var(--sd-primary)] font-semibold">
+                  最新版本 v{androidRelease.latest_version_name}（{androidRelease.latest_version_code}）
+                </span>
+                {androidRelease.apk_size_bytes > 0 && (
+                  <span className="tabular-nums text-[var(--sd-text-muted)]">
+                    {(androidRelease.apk_size_bytes / (1024 * 1024)).toFixed(2)} MB
+                  </span>
+                )}
+              </div>
+
+              {androidRelease.changelog && androidRelease.changelog.length > 0 && (
+                <ul className="text-xs text-[var(--sd-text-secondary)] space-y-1 list-disc list-inside bg-[var(--sd-surface-variant)]/50 p-2.5 rounded">
+                  {androidRelease.changelog.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={androidRelease.apk_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-[160px] min-h-[42px] px-4 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                >
+                  <Download className="w-4 h-4" />
+                  下载 APK 主链
+                </a>
+                {androidRelease.fallback_urls?.[0] && (
+                  <a
+                    href={androidRelease.fallback_urls[0]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-w-[160px] min-h-[42px] px-4 border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                    style={{ borderRadius: 'var(--sd-radius-md)' }}
+                  >
+                    <Download className="w-4 h-4" />
+                    CDN 备用直链
+                  </a>
+                )}
+                <a
+                  href={androidRelease.release_page_url ?? ANDROID_RELEASE_PAGE_FALLBACK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[42px] px-3 border border-[var(--sd-border)] text-xs text-[var(--sd-text-secondary)] inline-flex items-center justify-center gap-1"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  发布页
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {androidReleaseError && (
+                <p className="text-xs text-[var(--sd-text-muted)]">
+                  动态版本清单暂未拉取成功（{androidReleaseError}），可直接前往 Gitee 发布页获取最新安装包。
+                </p>
+              )}
+              <a
+                href={ANDROID_RELEASE_PAGE_FALLBACK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[42px] px-4 border border-[var(--sd-primary)] text-[var(--sd-primary)] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                <ExternalLink className="w-4 h-4" />
+                前往 Gitee Releases 下载 Android 安装包
+              </a>
             </div>
           )}
         </section>

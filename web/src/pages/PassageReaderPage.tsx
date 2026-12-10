@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, Bookmark, Eye, EyeOff, GitFork, Volume2, X } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { getGrammarTagLabel, getTextbookFullLabel } from '@/core/labels';
 import { speakClassicalText } from '@/core/tts';
 import { toggleBookmark } from '@/db/queries';
 import { db } from '@/db/schema';
@@ -101,7 +102,7 @@ export function PassageReaderPage() {
         <div className="text-center min-w-0 px-2">
           <h1 className="text-base font-bold font-reading truncate">{passage.title}</h1>
           <p className="text-[11px] text-[var(--sd-text-muted)] truncate">
-            {passage.dynasty} · {passage.author} · {passage.textbook_volume}
+            {passage.dynasty} · {passage.author} · {getTextbookFullLabel(passage.textbook_volume)}
           </p>
         </div>
         <div className="flex items-center gap-1">
@@ -228,7 +229,7 @@ export function PassageReaderPage() {
                     key={tag}
                     className="text-[11px] px-1.5 py-0.5 bg-[var(--sd-grammar-tag-bg)] text-[var(--sd-grammar-tag-text)] rounded"
                   >
-                    {tag}
+                    {getGrammarTagLabel(tag)}
                   </span>
                 ))}
               </div>

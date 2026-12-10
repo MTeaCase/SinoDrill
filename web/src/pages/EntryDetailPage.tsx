@@ -8,6 +8,7 @@ import { SealGlyph } from '@/components/SealGlyph';
 import { SenseGraphSvg } from '@/components/SenseGraphSvg';
 import { isMastered } from '@/core/fsrs';
 import { speakClassicalText } from '@/core/tts';
+import { normalizeDisplayCjk } from '@/core/unicode';
 import { toggleBookmark } from '@/db/queries';
 import { db } from '@/db/schema';
 
@@ -104,6 +105,11 @@ export function EntryDetailPage() {
   const categoryLabel =
     entry.category === 'shici' ? '实词' : entry.category === 'xuci' ? '虚词' : '复音词';
   const primaryPinyin = Array.from(new Set(branchSenses.map((s) => s.pinyin))).join(' / ');
+  const cleanRadical = normalizeDisplayCjk(entry.radical).trim() || '—';
+  const cleanIds = normalizeDisplayCjk(entry.ids_decomposition).trim() || '—';
+  const cleanShuowenRaw = activeBranch.shuowen_raw
+    ? normalizeDisplayCjk(activeBranch.shuowen_raw).trim()
+    : '';
 
   return (
     <AppShell hideBottomNav>
@@ -163,7 +169,7 @@ export function EntryDetailPage() {
                 已掌握 {totalMastered}/{entry.senses.length} 义项
               </span>
               <span className="text-xs text-[var(--sd-text-muted)]">
-                部首：{entry.radical || '—'} · 部件：{entry.ids_decomposition || '—'}
+                部首：{cleanRadical} · 部件：{cleanIds}
               </span>
             </div>
           </div>
@@ -207,9 +213,9 @@ export function EntryDetailPage() {
             <BookOpen className="w-4 h-4" />
             <span>《说文解字》溯源 · {activeBranch.trad_form}</span>
           </div>
-          {activeBranch.shuowen_raw && (
+          {cleanShuowenRaw && (
             <p className="font-reading text-base font-medium text-[var(--sd-text-primary)]">
-              “{activeBranch.shuowen_raw}”
+              “{cleanShuowenRaw}”
             </p>
           )}
           <p className="text-sm text-[var(--sd-text-secondary)] leading-relaxed">

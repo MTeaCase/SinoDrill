@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BookOpen, ChevronRight, Download } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { getTextbookShortLabel } from '@/core/labels';
 import { db } from '@/db/schema';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 
@@ -105,7 +106,7 @@ export function PassagesPage() {
                   <div className="flex items-center gap-2">
                     <span className="font-reading font-semibold text-base truncate">{p.title}</span>
                     <span className="text-[11px] px-1.5 py-0.5 bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] rounded">
-                      {p.textbook_volume}
+                      {getTextbookShortLabel(p.textbook_volume)}
                     </span>
                   </div>
                   <div className="text-xs text-[var(--sd-text-muted)] mt-0.5">
