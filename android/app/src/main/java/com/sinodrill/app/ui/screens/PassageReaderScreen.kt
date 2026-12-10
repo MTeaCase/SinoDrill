@@ -52,15 +52,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sinodrill.app.core.model.PassageAnnotation
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.GrammarTagLabels
+import com.sinodrill.app.ui.viewmodel.PassageReaderUiState
 import com.sinodrill.app.ui.viewmodel.PassageReaderViewModel
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun PassageReaderScreen(
     onBack: () -> Unit,
@@ -68,6 +69,28 @@ fun PassageReaderScreen(
     viewModel: PassageReaderViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    PassageReaderScreenContent(
+        state = state,
+        onBack = onBack,
+        onToggleTranslations = viewModel::toggleTranslations,
+        onToggleBookmark = viewModel::toggleBookmark,
+        onSelectAnnotation = viewModel::selectAnnotation,
+        onSpeakParagraph = viewModel::speakParagraph,
+        onOpenEntryDetail = onOpenEntryDetail
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun PassageReaderScreenContent(
+    state: PassageReaderUiState,
+    onBack: () -> Unit,
+    onToggleTranslations: () -> Unit,
+    onToggleBookmark: () -> Unit,
+    onSelectAnnotation: (PassageAnnotation?) -> Unit,
+    onSpeakParagraph: (text: String, ttsText: String?, audioKey: String?) -> Unit,
+    onOpenEntryDetail: (entryId: String, senseId: String?) -> Unit
+) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
@@ -111,14 +134,14 @@ fun PassageReaderScreen(
                             }
                         }
                         Row {
-                            IconButton(onClick = { viewModel.toggleTranslations() }) {
+                            IconButton(onClick = onToggleTranslations) {
                                 Icon(
                                     imageVector = if (state.showTranslations) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
                                     contentDescription = "切换逐段译文",
                                     tint = colors.textSecondary
                                 )
                             }
-                            IconButton(onClick = { viewModel.toggleBookmark() }) {
+                            IconButton(onClick = onToggleBookmark) {
                                 Icon(
                                     imageVector = if (state.bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                                     contentDescription = "收藏课文",
@@ -211,10 +234,21 @@ fun PassageReaderScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("第 ${para.paraIndex + 1} 段", fontSize = 12.sp, color = colors.textMuted)
+                            Surface(
+                                shape = RoundedCornerShape(radii.xs),
+                                color = colors.surfaceVariant
+                            ) {
+                                Text(
+                                    text = "第 ${para.paraIndex + 1} 段",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
                             Surface(
                                 onClick = {
-                                    viewModel.speakParagraph(
+                                    onSpeakParagraph(
                                         para.text,
                                         para.ttsText,
                                         para.audioKey ?: "${passage.passageId}_p${para.paraIndex}"
@@ -249,7 +283,7 @@ fun PassageReaderScreen(
                                     pushLink(
                                         LinkAnnotation.Clickable(
                                             tag = seg.key,
-                                            linkInteractionListener = { viewModel.selectAnnotation(ann) }
+                                            linkInteractionListener = { onSelectAnnotation(ann) }
                                         )
                                     )
                                     pushStyle(
@@ -293,7 +327,7 @@ fun PassageReaderScreen(
     val selectedAnn = state.selectedAnnotation
     if (selectedAnn != null) {
         ModalBottomSheet(
-            onDismissRequest = { viewModel.selectAnnotation(null) },
+            onDismissRequest = { onSelectAnnotation(null) },
             containerColor = colors.surface
         ) {
             Column(
@@ -346,9 +380,10 @@ fun PassageReaderScreen(
                         onClick = {
                             val eid = selectedAnn.entryId
                             val sid = selectedAnn.senseId
-                            viewModel.selectAnnotation(null)
+                            onSelectAnnotation(null)
                             onOpenEntryDetail(eid, sid)
                         },
+                        modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(radii.md)
                     ) {
                         Icon(Icons.Outlined.AccountTree, contentDescription = null, modifier = Modifier.size(16.dp))

@@ -34,9 +34,9 @@ data class SenseGraphLayoutResult(
  * Deterministic tiered DAG layout (`tier: 0..6`) matching Web's `computeSenseGraphLayout`.
  */
 object SenseGraphLayout {
-    private const val NODE_WIDTH = 132f
-    private const val NODE_HEIGHT = 44f
-    private const val ROW_GAP = 86f
+    private const val NODE_WIDTH = 148f
+    private const val NODE_HEIGHT = 48f
+    private const val ROW_GAP = 96f
     private const val COL_GAP = 24f
     private const val PADDING_X = 24f
     private const val PADDING_Y = 24f

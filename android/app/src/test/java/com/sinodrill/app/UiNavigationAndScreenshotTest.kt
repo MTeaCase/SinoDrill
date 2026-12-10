@@ -1,0 +1,565 @@
+package com.sinodrill.app
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import com.sinodrill.app.core.fsrs.RatingPreview
+import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.EntriesShard
+import com.sinodrill.app.core.model.Entry
+import com.sinodrill.app.core.model.PackRegistry
+import com.sinodrill.app.core.model.Passage
+import com.sinodrill.app.core.model.PassagesShard
+import com.sinodrill.app.core.model.SealGlyphsShard
+import com.sinodrill.app.core.model.Sentence
+import com.sinodrill.app.core.model.SentencesShard
+import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.model.WordbooksShard
+import com.sinodrill.app.core.quiz.BuiltQuestion
+import com.sinodrill.app.core.quiz.QueuedStudyItem
+import com.sinodrill.app.core.quiz.QuizEngine
+import com.sinodrill.app.core.theme.SinoDrillTheme
+import com.sinodrill.app.data.db.BookmarkEntity
+import com.sinodrill.app.data.prefs.UserSettingsState
+import com.sinodrill.app.data.study.WordbookSummary
+import com.sinodrill.app.ui.navigation.SinoDrillMainNavContent
+import com.sinodrill.app.ui.screens.DashboardScreenContent
+import com.sinodrill.app.ui.screens.EntryDetailScreenContent
+import com.sinodrill.app.ui.screens.LexiconScreenContent
+import com.sinodrill.app.ui.screens.PassageReaderScreenContent
+import com.sinodrill.app.ui.screens.PassagesScreenContent
+import com.sinodrill.app.ui.screens.SettingsScreenContent
+import com.sinodrill.app.ui.screens.StatsScreenContent
+import com.sinodrill.app.ui.screens.StudyScreenContent
+import com.sinodrill.app.ui.screens.WordbooksScreenContent
+import com.sinodrill.app.ui.viewmodel.BookmarkDisplayItem
+import com.sinodrill.app.ui.viewmodel.DashboardUiState
+import com.sinodrill.app.ui.viewmodel.DayCount
+import com.sinodrill.app.ui.viewmodel.EntryDetailUiState
+import com.sinodrill.app.ui.viewmodel.LexiconItemSummary
+import com.sinodrill.app.ui.viewmodel.PassageReaderUiState
+import com.sinodrill.app.ui.viewmodel.PassagesUiState
+import com.sinodrill.app.ui.viewmodel.SettingsUiState
+import com.sinodrill.app.ui.viewmodel.StatsUiState
+import com.sinodrill.app.ui.viewmodel.StudyUiState
+import com.sinodrill.app.ui.viewmodel.WordbooksUiState
+import kotlinx.serialization.json.Json
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.io.FileOutputStream
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w390dp-h844dp-xhdpi")
+class UiNavigationAndScreenshotTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+        explicitNulls = false
+    }
+
+    private fun resolvePublicDir(): File {
+        val prop = System.getProperty("sinodrill.publicDir")?.let(::File)
+        if (prop != null && prop.isDirectory) return prop
+        val candidates = listOf(File("../public"), File("public"), File("../../public"))
+        return candidates.firstOrNull { it.isDirectory }
+            ?: error("Unable to locate public directory")
+    }
+
+    private data class SampleFixture(
+        val registry: PackRegistry,
+        val wordbookSummaries: List<WordbookSummary>,
+        val entries: List<Entry>,
+        val sentences: List<Sentence>,
+        val sealMap: Map<String, String>,
+        val passages: List<Passage>
+    )
+
+    private fun loadFixture(): SampleFixture {
+        val pub = resolvePublicDir()
+        val registry = json.decodeFromString<PackRegistry>(
+            pub.resolve("packs/registry.json").readText(Charsets.UTF_8)
+        )
+        val coreDir = pub.resolve("packs/core-exam-v1")
+        val wordbooks = json.decodeFromString<WordbooksShard>(
+            coreDir.resolve("wordbooks.json").readText(Charsets.UTF_8)
+        ).wordbooks
+        val entries = json.decodeFromString<EntriesShard>(
+            coreDir.resolve("entries_01.json").readText(Charsets.UTF_8)
+        ).entries
+        val sentences = json.decodeFromString<SentencesShard>(
+            coreDir.resolve("sentences_01.json").readText(Charsets.UTF_8)
+        ).sentences
+        val seals = json.decodeFromString<SealGlyphsShard>(
+            coreDir.resolve("glyphs_seal.json").readText(Charsets.UTF_8)
+        ).glyphs.mapValues { it.value.pathD }
+
+        val g7aPassages = json.decodeFromString<PassagesShard>(
+            pub.resolve("packs/textbook-g7a-v1/passages_01.json").readText(Charsets.UTF_8)
+        ).passages
+
+        val entryMap = entries.associateBy { it.entryId }
+        val summaries = wordbooks.map { wb ->
+            val targetCount = wb.entryIds.sumOf { id -> entryMap[id]?.senses?.size ?: 0 } + wb.drillIds.size
+            WordbookSummary(
+                wordbook = wb,
+                totalTargets = targetCount.coerceAtLeast(120),
+                masteredCount = (targetCount * 0.4).toInt().coerceAtLeast(48),
+                dueCount = 18
+            )
+        }
+
+        return SampleFixture(
+            registry = registry,
+            wordbookSummaries = summaries,
+            entries = entries,
+            sentences = sentences,
+            sealMap = seals,
+            passages = g7aPassages
+        )
+    }
+
+    private fun capturePng(filename: String) {
+        composeRule.waitForIdle()
+        val bitmap = composeRule.onRoot().captureToImage().asAndroidBitmap()
+        val outDir = File("build/reports/screenshots").apply { mkdirs() }
+        FileOutputStream(File(outDir, filename)).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        }
+    }
+
+    @Test
+    fun bottomNavigation_clicksPassagesAndAllTabs_navigatesAndCapturesScreenshots() {
+        val fx = loadFixture()
+        val tbPacks = fx.registry.packs.filter { it.packType == "textbook" }
+        var passagesState by mutableStateOf(
+            PassagesUiState(
+                stageTab = "all",
+                passages = fx.passages,
+                installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1"),
+                textbookPacks = tbPacks,
+                hasLocalDevTextbooks = true
+            )
+        )
+        var readerState by mutableStateOf(
+            PassageReaderUiState(
+                loading = false,
+                passage = fx.passages.first(),
+                showTranslations = true
+            )
+        )
+        val dashState = DashboardUiState(
+            loading = false,
+            activeSummary = fx.wordbookSummaries.first(),
+            dueCount = 18,
+            newCount = 15,
+            todayDone = 9,
+            totalSessionCount = 24,
+            installedPassagesCount = fx.passages.size,
+            totalReviewLogsCount = 128
+        )
+        val lexiconItems = fx.entries.take(20).map { e ->
+            val firstBranch = e.etymologyBranches.firstOrNull()
+            LexiconItemSummary(
+                entry = e,
+                totalSenses = e.senses.size,
+                masteredSenses = (e.senses.size / 2).coerceAtLeast(1),
+                pinyins = e.senses.map { it.pinyin }.distinct(),
+                previewGlosses = e.senses.map { it.gloss }.take(3),
+                primarySealKey = firstBranch?.sealGlyphKey,
+                primarySealPathD = firstBranch?.sealGlyphKey?.let { fx.sealMap[it] },
+                primaryTradForm = firstBranch?.tradForm ?: e.char
+            )
+        }
+        val wbState = WordbooksUiState(
+            stageFilter = "senior",
+            summaries = fx.wordbookSummaries,
+            activeWordbookId = fx.wordbookSummaries.first().wordbook.wordbookId,
+            themeStyle = ThemeStyle.PAPER,
+            colorMode = ColorMode.LIGHT,
+            textbookPacks = tbPacks,
+            installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1")
+        )
+        val statsState = StatsUiState(
+            masteredSenses = 64,
+            totalSenses = 933,
+            masteredDrills = 18,
+            accuracyPercent = 87,
+            totalReviews = 342,
+            sevenDayCounts = listOf(
+                DayCount("12/4", 12),
+                DayCount("12/5", 18),
+                DayCount("12/6", 9),
+                DayCount("12/7", 24),
+                DayCount("12/8", 16),
+                DayCount("12/9", 28),
+                DayCount("12/10", 21)
+            )
+        )
+
+        composeRule.setContent {
+            SinoDrillTheme(themeStyle = ThemeStyle.PAPER, colorMode = ColorMode.LIGHT) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    SinoDrillMainNavContent(
+                        dashboardSlot = { onStartStudy, onOpenLexicon, onOpenPassages, onOpenWordbooks, onOpenSettings ->
+                            DashboardScreenContent(
+                                state = dashState,
+                                onStartStudy = onStartStudy,
+                                onOpenLexicon = onOpenLexicon,
+                                onOpenPassages = onOpenPassages,
+                                onOpenWordbooks = onOpenWordbooks,
+                                onOpenSettings = onOpenSettings
+                            )
+                        },
+                        lexiconSlot = { onOpenEntry ->
+                            LexiconScreenContent(
+                                items = lexiconItems,
+                                query = "",
+                                category = "all",
+                                onQueryChange = {},
+                                onSelectCategory = {},
+                                onOpenEntry = onOpenEntry
+                            )
+                        },
+                        passagesSlot = { onOpenPassage, onOpenWordbooks ->
+                            PassagesScreenContent(
+                                state = passagesState,
+                                onSelectStageTab = { tab -> passagesState = passagesState.copy(stageTab = tab) },
+                                onOpenPassage = onOpenPassage,
+                                onOpenWordbooks = onOpenWordbooks,
+                                onInstallPack = {},
+                                onInstallAllDevPacks = {}
+                            )
+                        },
+                        passageReaderSlot = { onBack, onOpenEntryDetail ->
+                            PassageReaderScreenContent(
+                                state = readerState,
+                                onBack = onBack,
+                                onToggleTranslations = {
+                                    readerState = readerState.copy(showTranslations = !readerState.showTranslations)
+                                },
+                                onToggleBookmark = {
+                                    readerState = readerState.copy(bookmarked = !readerState.bookmarked)
+                                },
+                                onSelectAnnotation = { ann ->
+                                    readerState = readerState.copy(selectedAnnotation = ann)
+                                },
+                                onSpeakParagraph = { _, _, _ -> },
+                                onOpenEntryDetail = onOpenEntryDetail
+                            )
+                        },
+                        wordbooksSlot = { onStartStudy ->
+                            WordbooksScreenContent(
+                                state = wbState,
+                                onSelectStageFilter = {},
+                                onSelectWordbook = {},
+                                onStartStudy = onStartStudy,
+                                onInstallPack = {},
+                                onUninstallPack = {},
+                                onInstallAllDevPacks = {},
+                                onSelectStyle = {},
+                                onSelectColorMode = {}
+                            )
+                        },
+                        statsSlot = { onOpenSettings, onOpenEntry, onOpenPassage ->
+                            StatsScreenContent(
+                                state = statsState,
+                                onOpenSettings = onOpenSettings,
+                                onOpenEntry = onOpenEntry,
+                                onOpenPassage = onOpenPassage
+                            )
+                        }
+                    )
+                }
+            }
+        }
+
+        // 1. Starts on Dashboard
+        composeRule.onNodeWithText("SinoDrill 文言精练").assertIsDisplayed()
+        capturePng("01_dashboard_paper_light.png")
+
+        // 2. Click "课文" bottom tab -> must navigate cleanly to PassagesScreen!
+        composeRule.onNodeWithTag("nav_tab_课文").performClick()
+        composeRule.onNodeWithText("统编版初高中课文精读").assertIsDisplayed()
+        val firstPassageTitle = fx.passages.first().title
+        composeRule.onNodeWithText(firstPassageTitle).assertIsDisplayed()
+        capturePng("05_passages_list_paper_light.png")
+
+        // 3. Click first passage -> opens PassageReaderScreen
+        composeRule.onNodeWithText(firstPassageTitle).performClick()
+        composeRule.onNodeWithText("第 1 段").assertIsDisplayed()
+        capturePng("06_passage_reader_paper_light.png")
+
+        // 4. Back to Passages, then click remaining tabs: 词书, 字源, 统计, 刷题
+        composeRule.onNodeWithContentDescription("返回").performClick()
+        composeRule.onNodeWithText("统编版初高中课文精读").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("nav_tab_词书").performClick()
+        composeRule.onNodeWithText("词书与教材分册").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("nav_tab_字源").performClick()
+        composeRule.onNodeWithText("说文小篆 · 字源词典").assertIsDisplayed()
+        capturePng("10_lexicon_paper_light.png")
+
+        composeRule.onNodeWithTag("nav_tab_统计").performClick()
+        composeRule.onNodeWithText("学习统计与收藏夹").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("nav_tab_刷题").performClick()
+        composeRule.onNodeWithText("SinoDrill 文言精练").assertIsDisplayed()
+    }
+
+    @Test
+    fun renderAllCoreScreens_acrossThemes_forVisualAudit() {
+        val fx = loadFixture()
+        val targetEntry = fx.entries.firstOrNull { it.char == "兵" } ?: fx.entries.first()
+        val targetSense = targetEntry.senses.first()
+        val entrySentences = fx.sentences.filter { it.entryId == targetEntry.entryId }
+
+        val contextQuestion = QuizEngine.buildContextChoiceQuestion(
+            entry = targetEntry,
+            targetSense = targetSense,
+            entrySentences = entrySentences,
+            recentSentenceIds = emptyList(),
+            allEntries = fx.entries,
+            reps = 0
+        )
+
+        val bingCompareEntry = fx.entries.firstOrNull { it.entryId == targetEntry.entryId && it.senses.size >= 2 }
+            ?: fx.entries.first { it.senses.size >= 2 }
+        val compareQuestion = QuizEngine.buildSameCharCompareQuestion(
+            entry = bingCompareEntry,
+            targetSense = bingCompareEntry.senses.first(),
+            entrySenses = bingCompareEntry.senses,
+            entrySentences = fx.sentences.filter { it.entryId == bingCompareEntry.entryId },
+            reps = 3
+        )
+
+        val previews = mapOf(
+            1 to RatingPreview(1, "重来", "1 分钟"),
+            2 to RatingPreview(2, "困难", "6 分钟"),
+            3 to RatingPreview(3, "良好", "10 分钟"),
+            4 to RatingPreview(4, "简单", "4 天")
+        )
+
+        var currentThemeStyle by mutableStateOf(ThemeStyle.PAPER)
+        var currentColorMode by mutableStateOf(ColorMode.LIGHT)
+        var activeScreen by mutableStateOf("study_context")
+
+        val tbPacks = fx.registry.packs.filter { it.packType == "textbook" }
+        val detailSealMap = targetEntry.etymologyBranches.mapNotNull { b ->
+            val key = b.sealGlyphKey ?: return@mapNotNull null
+            fx.sealMap[key]?.let { key to it }
+        }.toMap()
+
+        composeRule.setContent {
+            SinoDrillTheme(themeStyle = currentThemeStyle, colorMode = currentColorMode) {
+                when (activeScreen) {
+                    "study_context" -> StudyScreenContent(
+                        state = StudyUiState(
+                            loading = false,
+                            wordbook = fx.wordbookSummaries.first().wordbook,
+                            queue = List(12) {
+                                QueuedStudyItem(
+                                    targetType = "sense",
+                                    targetId = targetSense.senseId,
+                                    mode = com.sinodrill.app.core.model.ExerciseMode.CONTEXT_CHOICE,
+                                    dueEpochMs = 0L,
+                                    isDue = true
+                                )
+                            },
+                            cursor = 3,
+                            question = contextQuestion,
+                            showPinyin = true,
+                            ratingPreviews = previews,
+                            elapsedSeconds = 18
+                        ),
+                        onBack = {},
+                        onOpenEntryDetail = { _, _ -> },
+                        onToggleBookmark = {},
+                        onTogglePinyin = {},
+                        onRequestHint = {},
+                        onSpeakSentence = { _, _, _ -> },
+                        onSubmitChoice = { _, _ -> },
+                        onQuickEasyAndAdvance = {},
+                        onOverrideRating = {},
+                        onCommitAndNext = {}
+                    )
+                    "study_compare" -> StudyScreenContent(
+                        state = StudyUiState(
+                            loading = false,
+                            wordbook = fx.wordbookSummaries.first().wordbook,
+                            queue = List(12) {
+                                QueuedStudyItem(
+                                    targetType = "sense",
+                                    targetId = bingCompareEntry.senses.first().senseId,
+                                    mode = com.sinodrill.app.core.model.ExerciseMode.SAME_CHAR_COMPARE,
+                                    dueEpochMs = 0L,
+                                    isDue = true
+                                )
+                            },
+                            cursor = 4,
+                            question = compareQuestion ?: contextQuestion,
+                            showPinyin = true,
+                            selectedChoiceId = "A",
+                            ratingPreviews = previews,
+                            elapsedSeconds = 84
+                        ),
+                        onBack = {},
+                        onOpenEntryDetail = { _, _ -> },
+                        onToggleBookmark = {},
+                        onTogglePinyin = {},
+                        onRequestHint = {},
+                        onSpeakSentence = { _, _, _ -> },
+                        onSubmitChoice = { _, _ -> },
+                        onQuickEasyAndAdvance = {},
+                        onOverrideRating = {},
+                        onCommitAndNext = {}
+                    )
+                    "etymology" -> EntryDetailScreenContent(
+                        state = EntryDetailUiState(
+                            loading = false,
+                            entry = targetEntry,
+                            sentences = entrySentences,
+                            selectedBranchId = targetEntry.etymologyBranches.firstOrNull()?.branchId,
+                            selectedSenseId = targetEntry.senses.firstOrNull()?.senseId,
+                            sealPathsByKey = detailSealMap,
+                            masteredSenseIds = targetEntry.senses.dropLast(1).map { it.senseId }.toSet(),
+                            bookmarked = true
+                        ),
+                        onBack = {},
+                        onToggleBookmark = {},
+                        onSelectBranch = {},
+                        onSelectSense = {},
+                        onSpeak = { _, _, _ -> }
+                    )
+                    "wordbooks" -> WordbooksScreenContent(
+                        state = WordbooksUiState(
+                            stageFilter = "senior",
+                            summaries = fx.wordbookSummaries,
+                            activeWordbookId = fx.wordbookSummaries.first().wordbook.wordbookId,
+                            themeStyle = ThemeStyle.MINIMAL,
+                            colorMode = ColorMode.LIGHT,
+                            textbookPacks = tbPacks,
+                            installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1", "textbook-hs-req1-v1")
+                        ),
+                        onSelectStageFilter = {},
+                        onSelectWordbook = {},
+                        onStartStudy = {},
+                        onInstallPack = {},
+                        onUninstallPack = {},
+                        onInstallAllDevPacks = {},
+                        onSelectStyle = {},
+                        onSelectColorMode = {}
+                    )
+                    "stats" -> StatsScreenContent(
+                        state = StatsUiState(
+                            masteredSenses = 186,
+                            totalSenses = 933,
+                            masteredDrills = 42,
+                            accuracyPercent = 91,
+                            totalReviews = 615,
+                            sevenDayCounts = listOf(
+                                DayCount("12/4", 14),
+                                DayCount("12/5", 22),
+                                DayCount("12/6", 8),
+                                DayCount("12/7", 31),
+                                DayCount("12/8", 19),
+                                DayCount("12/9", 26),
+                                DayCount("12/10", 35)
+                            ),
+                            bookmarks = listOf(
+                                BookmarkDisplayItem(
+                                    BookmarkEntity("entry", targetEntry.entryId, null, "2026-12-10T10:00:00Z"),
+                                    "词条「${targetEntry.char}」"
+                                ),
+                                BookmarkDisplayItem(
+                                    BookmarkEntity("passage", fx.passages.first().passageId, null, "2026-12-09T18:00:00Z"),
+                                    "课文《${fx.passages.first().title}》"
+                                )
+                            )
+                        ),
+                        onOpenSettings = {},
+                        onOpenEntry = {},
+                        onOpenPassage = {}
+                    )
+                    "settings" -> SettingsScreenContent(
+                        settings = UserSettingsState(
+                            themeStyle = ThemeStyle.MINIMAL,
+                            colorMode = ColorMode.LIGHT,
+                            syncKey = "sinodrill-demo-key-2026-abcd"
+                        ),
+                        uiState = SettingsUiState(
+                            updateStatus = "当前已是最新版本"
+                        ),
+                        onBack = {},
+                        onSelectStyle = {},
+                        onSelectColorMode = {},
+                        onDailyNewLimitChange = {},
+                        onDailyReviewLimitChange = {},
+                        onTtsRateChange = {},
+                        onEnableFuzzChange = {},
+                        onAutoPlayTtsChange = {},
+                        onExportBackupClick = {},
+                        onImportBackupClick = {},
+                        onDownloadMissingPacks = {},
+                        onSyncKeyChange = {},
+                        onGenerateSyncKey = {},
+                        onSyncBidirectional = {},
+                        onPullOnly = {},
+                        onPushOnly = {},
+                        onCheckForUpdates = {}
+                    )
+                }
+            }
+        }
+
+        capturePng("02_study_context_paper_light.png")
+
+        currentThemeStyle = ThemeStyle.MINIMAL
+        currentColorMode = ColorMode.DARK
+        activeScreen = "study_compare"
+        capturePng("03_study_compare_minimal_dark.png")
+
+        currentThemeStyle = ThemeStyle.PAPER
+        currentColorMode = ColorMode.LIGHT
+        activeScreen = "etymology"
+        capturePng("04_etymology_paper_light.png")
+
+        currentThemeStyle = ThemeStyle.MINIMAL
+        currentColorMode = ColorMode.LIGHT
+        activeScreen = "wordbooks"
+        capturePng("07_wordbooks_minimal_light.png")
+
+        currentThemeStyle = ThemeStyle.PAPER
+        currentColorMode = ColorMode.DARK
+        activeScreen = "stats"
+        capturePng("08_stats_paper_dark.png")
+
+        currentThemeStyle = ThemeStyle.MINIMAL
+        currentColorMode = ColorMode.LIGHT
+        activeScreen = "settings"
+        capturePng("09_settings_minimal_light.png")
+    }
+}

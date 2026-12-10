@@ -2,13 +2,12 @@ package com.sinodrill.app.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.sinodrill.app.BuildConfig
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.ThemeStyle
-import com.sinodrill.app.data.prefs.UserSettingsState
+import com.sinodrill.app.data.pack.PackDownloadStatus
 import com.sinodrill.app.data.pack.PackDownloadWorker
 import com.sinodrill.app.data.pack.PackRepository
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
@@ -22,13 +21,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
-
-data class PackDownloadStatus(
-    val isRunning: Boolean = false,
-    val completedShards: Int = 0,
-    val totalShards: Int = 0,
-    val error: String? = null
-)
 
 data class WordbooksUiState(
     val stageFilter: String = "senior",
@@ -57,7 +49,20 @@ class WordbooksViewModel @Inject constructor(
         "hs_req1", "hs_req2", "hs_opt1", "hs_opt2", "hs_opt3"
     )
 
-    private val _uiState = MutableStateFlow(WordbooksUiState())
+    private val initialTextbooks = runCatching {
+        packRepository.loadBundledRegistry().packs
+            .filter { it.packType == "textbook" }
+            .sortedBy { volumeOrder.indexOf(it.textbookVolume ?: "") }
+    }.getOrDefault(emptyList())
+
+    private val _uiState = MutableStateFlow(
+        WordbooksUiState(
+            textbookPacks = initialTextbooks,
+            hasLocalDevTextbooks = BuildConfig.DEBUG && initialTextbooks.any {
+                packRepository.hasLocalDevPackAsset(it.packId)
+            }
+        )
+    )
     val uiState: StateFlow<WordbooksUiState> = _uiState.asStateFlow()
 
     init {
@@ -71,31 +76,11 @@ class WordbooksViewModel @Inject constructor(
                 textbookPacks = tb,
                 hasLocalDevTextbooks = hasLocal
             )
+        }
 
-            tb.forEach { pack ->
-                viewModelScope.launch {
-                    PackDownloadWorker.observePackWork(workManager, pack.packId).collectLatest { infos ->
-                        val latest = infos.firstOrNull() ?: return@collectLatest
-                        val status = when (latest.state) {
-                            WorkInfo.State.ENQUEUED, WorkInfo.State.RUNNING -> PackDownloadStatus(
-                                isRunning = true,
-                                completedShards = latest.progress.getInt(PackDownloadWorker.KEY_COMPLETED, 0),
-                                totalShards = latest.progress.getInt(PackDownloadWorker.KEY_TOTAL, 0)
-                            )
-                            WorkInfo.State.FAILED -> PackDownloadStatus(
-                                isRunning = false,
-                                error = latest.outputData.getString(PackDownloadWorker.KEY_ERROR) ?: "下载失败"
-                            )
-                            else -> PackDownloadStatus(isRunning = false)
-                        }
-                        _uiState.value = _uiState.value.copy(
-                            downloadStatuses = _uiState.value.downloadStatuses + (pack.packId to status)
-                        )
-                        if (latest.state == WorkInfo.State.SUCCEEDED) {
-                            refreshSummaries()
-                        }
-                    }
-                }
+        viewModelScope.launch {
+            PackDownloadWorker.observeAllPackStatuses(workManager).collectLatest { statuses ->
+                _uiState.value = _uiState.value.copy(downloadStatuses = statuses)
             }
         }
 
@@ -163,8 +148,10 @@ class WordbooksViewModel @Inject constructor(
         }
     }
 
-    private suspend fun refreshSummaries() {
-        val summaries = studyRepository.getWordbookSummaries()
-        _uiState.value = _uiState.value.copy(summaries = summaries)
+    private fun refreshSummaries() {
+        viewModelScope.launch {
+            val summaries = studyRepository.getWordbookSummaries()
+            _uiState.value = _uiState.value.copy(summaries = summaries)
+        }
     }
 }

@@ -3,6 +3,7 @@ package com.sinodrill.app.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -20,7 +22,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -37,10 +41,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.viewmodel.PassagesUiState
 import com.sinodrill.app.ui.viewmodel.PassagesViewModel
 
 @Composable
@@ -50,6 +56,25 @@ fun PassagesScreen(
     viewModel: PassagesViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    PassagesScreenContent(
+        state = state,
+        onSelectStageTab = viewModel::setStageTab,
+        onOpenPassage = onOpenPassage,
+        onOpenWordbooks = onOpenWordbooks,
+        onInstallPack = viewModel::installTextbookPack,
+        onInstallAllDevPacks = viewModel::installAllDevTextbookPacks
+    )
+}
+
+@Composable
+fun PassagesScreenContent(
+    state: PassagesUiState,
+    onSelectStageTab: (String) -> Unit,
+    onOpenPassage: (passageId: String) -> Unit,
+    onOpenWordbooks: () -> Unit,
+    onInstallPack: (RegistryPackItem) -> Unit,
+    onInstallAllDevPacks: () -> Unit
+) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
@@ -74,18 +99,35 @@ fun PassagesScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "统编版初高中课文精读",
-                    fontFamily = readingFont,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary
-                )
-                Text(
-                    text = "已安装 ${state.passages.size} 篇",
-                    style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
-                    color = colors.textMuted
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Description,
+                        contentDescription = null,
+                        tint = colors.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(
+                        text = "统编版初高中课文精读",
+                        fontFamily = readingFont,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(radii.pill),
+                    color = colors.surfaceVariant
+                ) {
+                    Text(
+                        text = "已装 ${state.passages.size} 篇",
+                        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum"),
+                        color = colors.textSecondary,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                    )
+                }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -96,21 +138,26 @@ fun PassagesScreen(
                 ).forEach { (key, label) ->
                     val active = state.stageTab == key
                     Surface(
-                        onClick = { viewModel.setStageTab(key) },
+                        onClick = { onSelectStageTab(key) },
+                        modifier = Modifier.heightIn(min = 38.dp),
                         shape = RoundedCornerShape(radii.pill),
                         color = if (active) colors.primaryContainer else colors.surface,
                         border = BorderStroke(
                             1.dp,
-                            if (active) colors.primary.copy(alpha = 0.45f) else colors.border
+                            if (active) colors.primary.copy(alpha = 0.5f) else colors.border
                         )
                     ) {
-                        Text(
-                            text = label,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = if (active) colors.primary else colors.textSecondary,
+                        Box(
+                            contentAlignment = Alignment.Center,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                        )
+                        ) {
+                            Text(
+                                text = label,
+                                fontSize = 12.sp,
+                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                                color = if (active) colors.onPrimaryContainer else colors.textSecondary
+                            )
+                        }
                     }
                 }
             }
@@ -118,7 +165,7 @@ fun PassagesScreen(
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             if (state.passages.isEmpty()) {
@@ -129,28 +176,44 @@ fun PassagesScreen(
                         color = colors.surface,
                         border = BorderStroke(1.dp, colors.border)
                     ) {
-                        Column(
-                            modifier = Modifier.padding(20.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        Row(
+                            modifier = Modifier.padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Icon(
-                                Icons.AutoMirrored.Outlined.MenuBook,
-                                contentDescription = null,
-                                tint = colors.textMuted,
-                                modifier = Modifier.size(36.dp)
-                            )
-                            Text("尚未安装对应学段的课文分册包", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                            Text(
-                                "可按需安装下方统编版分册包（全 11 册共 101 篇原文 + 5,590 条课下注释）。",
-                                fontSize = 12.sp,
-                                color = colors.textMuted
-                            )
+                            Surface(
+                                shape = RoundedCornerShape(radii.md),
+                                color = colors.primaryContainer,
+                                modifier = Modifier.size(40.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        Icons.AutoMirrored.Outlined.MenuBook,
+                                        contentDescription = null,
+                                        tint = colors.onPrimaryContainer,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            }
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = "尚未安装该学段课文分册",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.textPrimary
+                                )
+                                Text(
+                                    text = "可在下方按册下载统编版课文包（全 11 册共 101 篇原文 + 5,590 条课下注释）。",
+                                    fontSize = 12.sp,
+                                    color = colors.textMuted
+                                )
+                            }
                         }
                     }
                 }
             } else {
                 items(state.passages, key = { it.passageId }) { p ->
+                    val annotationCount = p.paragraphs.sumOf { it.annotations.size }
                     Surface(
                         onClick = { onOpenPassage(p.passageId) },
                         modifier = Modifier.fillMaxWidth(),
@@ -163,7 +226,7 @@ fun PassagesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -173,7 +236,10 @@ fun PassagesScreen(
                                         fontFamily = readingFont,
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = colors.textPrimary
+                                        color = colors.textPrimary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f, fill = false)
                                     )
                                     Surface(
                                         shape = RoundedCornerShape(radii.xs),
@@ -188,12 +254,11 @@ fun PassagesScreen(
                                     }
                                 }
                                 Text(
-                                    text = "${p.dynasty} · ${p.author}" +
-                                        (p.unitTitle?.let { " · $it" } ?: "") +
-                                        " · ${p.paragraphs.size} 段",
+                                    text = "${p.dynasty} · ${p.author} · ${p.paragraphs.size} 段 · $annotationCount 条注释",
                                     fontSize = 12.sp,
                                     color = colors.textMuted,
-                                    modifier = Modifier.padding(top = 3.dp)
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                             Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted)
@@ -204,26 +269,54 @@ fun PassagesScreen(
 
             if (missingPacks.isNotEmpty()) {
                 item {
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(4.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "待下载统编版分册（${missingPacks.size} 册）",
+                            text = "按需下载统编版分册（${missingPacks.size} 册）",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = colors.textSecondary
                         )
-                        Surface(onClick = onOpenWordbooks, color = colors.background) {
-                            Text("前往分册管理", fontSize = 12.sp, color = colors.primary)
+                        Surface(
+                            onClick = onOpenWordbooks,
+                            color = colors.background,
+                            shape = RoundedCornerShape(radii.xs)
+                        ) {
+                            Text(
+                                text = "分册管理 >",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.primary,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                    if (state.hasLocalDevTextbooks) {
+                        OutlinedButton(
+                            onClick = onInstallAllDevPacks,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp),
+                            shape = RoundedCornerShape(radii.md),
+                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.6f))
+                        ) {
+                            Text("开发模式：一键导入本地全部 11 册课文", fontSize = 12.sp, color = colors.primary)
                         }
                     }
                 }
 
                 items(missingPacks, key = { it.packId }) { pack ->
-                    val kb = (pack.totalSizeBytes / 1024L).coerceAtLeast(1L)
+                    val sizeLabel = if (pack.totalSizeBytes >= 1024 * 1024) {
+                        String.format("%.2f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
+                    } else {
+                        "${(pack.totalSizeBytes / 1024L).coerceAtLeast(1L)} KB"
+                    }
+                    val dl = state.downloadStatuses[pack.packId]
+
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(radii.md),
@@ -235,29 +328,64 @@ fun PassagesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
                                     text = pack.title,
                                     fontSize = 14.sp,
-                                    fontWeight = FontWeight.Medium,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = colors.textPrimary,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = "${pack.countsPreview?.passages ?: 0} 篇 · ${kb} KB",
+                                    text = "${pack.countsPreview?.passages ?: 0} 篇精读 · $sizeLabel",
                                     fontSize = 12.sp,
                                     color = colors.textMuted
                                 )
+                                if (dl?.error != null) {
+                                    Text(
+                                        text = dl.error,
+                                        fontSize = 11.sp,
+                                        color = colors.error
+                                    )
+                                }
                             }
-                            OutlinedButton(
-                                onClick = { viewModel.installTextbookPack(pack) },
-                                shape = RoundedCornerShape(radii.sm),
-                                border = BorderStroke(1.dp, colors.primary)
-                            ) {
-                                Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text("安装", fontSize = 12.sp, color = colors.primary)
+                            if (dl?.isRunning == true) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(18.dp),
+                                        strokeWidth = 2.dp,
+                                        color = colors.primary
+                                    )
+                                    Text(
+                                        text = "${dl.completedShards}/${dl.totalShards.coerceAtLeast(1)}",
+                                        fontSize = 11.sp,
+                                        color = colors.primary
+                                    )
+                                }
+                            } else {
+                                OutlinedButton(
+                                    onClick = { onInstallPack(pack) },
+                                    modifier = Modifier.heightIn(min = 40.dp),
+                                    shape = RoundedCornerShape(radii.sm),
+                                    border = BorderStroke(1.dp, colors.primary)
+                                ) {
+                                    Icon(
+                                        Icons.Outlined.Download,
+                                        contentDescription = null,
+                                        tint = colors.primary,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                    Spacer(Modifier.width(4.dp))
+                                    Text(
+                                        text = if (dl?.error != null) "重试" else "安装",
+                                        fontSize = 12.sp,
+                                        color = colors.primary
+                                    )
+                                }
                             }
                         }
                     }

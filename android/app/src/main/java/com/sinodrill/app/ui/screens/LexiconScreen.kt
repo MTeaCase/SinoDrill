@@ -3,17 +3,21 @@ package com.sinodrill.app.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
@@ -38,6 +42,7 @@ import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.ui.components.SealGlyphCanvas
+import com.sinodrill.app.ui.viewmodel.LexiconItemSummary
 import com.sinodrill.app.ui.viewmodel.LexiconViewModel
 
 @Composable
@@ -48,6 +53,26 @@ fun LexiconScreen(
     val items by viewModel.items.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
     val category by viewModel.category.collectAsStateWithLifecycle()
+
+    LexiconScreenContent(
+        items = items,
+        query = query,
+        category = category,
+        onQueryChange = viewModel::setQuery,
+        onSelectCategory = viewModel::setCategory,
+        onOpenEntry = onOpenEntry
+    )
+}
+
+@Composable
+fun LexiconScreenContent(
+    items: List<LexiconItemSummary>,
+    query: String,
+    category: String,
+    onQueryChange: (String) -> Unit,
+    onSelectCategory: (String) -> Unit,
+    onOpenEntry: (entryId: String) -> Unit
+) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
@@ -71,23 +96,32 @@ fun LexiconScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "说文小篆 · 字源词典",
-                    fontFamily = readingFont,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary
-                )
-                Text(
-                    text = "共 ${items.size} 词条",
-                    style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
-                    color = colors.textMuted
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(Icons.Outlined.AccountTree, contentDescription = null, tint = colors.accentSeal, modifier = Modifier.size(20.dp))
+                    Text(
+                        text = "说文小篆 · 字源词典",
+                        fontFamily = readingFont,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
+                    )
+                }
+                Surface(shape = RoundedCornerShape(radii.pill), color = colors.surfaceVariant) {
+                    Text(
+                        text = "共 ${items.size} 词条",
+                        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum"),
+                        color = colors.textSecondary,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                    )
+                }
             }
 
             OutlinedTextField(
                 value = query,
-                onValueChange = { viewModel.setQuery(it) },
+                onValueChange = onQueryChange,
                 placeholder = {
                     Text(
                         "搜索简/繁体字、拼音或释义（如：兵、說、yuè）",
@@ -120,21 +154,23 @@ fun LexiconScreen(
                 ).forEach { (key, label) ->
                     val active = category == key
                     Surface(
-                        onClick = { viewModel.setCategory(key) },
+                        onClick = { onSelectCategory(key) },
+                        modifier = Modifier.heightIn(min = 36.dp),
                         shape = RoundedCornerShape(radii.pill),
                         color = if (active) colors.primaryContainer else colors.surface,
                         border = BorderStroke(
                             1.dp,
-                            if (active) colors.primary.copy(alpha = 0.45f) else colors.border
+                            if (active) colors.primary.copy(alpha = 0.5f) else colors.border
                         )
                     ) {
-                        Text(
-                            text = label,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = if (active) colors.primary else colors.textSecondary,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                        )
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.dp)) {
+                            Text(
+                                text = label,
+                                fontSize = 12.sp,
+                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                                color = if (active) colors.onPrimaryContainer else colors.textSecondary
+                            )
+                        }
                     }
                 }
             }
@@ -142,7 +178,7 @@ fun LexiconScreen(
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             items(items, key = { it.entry.entryId }) { item ->
@@ -164,7 +200,7 @@ fun LexiconScreen(
                             pathD = item.primarySealPathD,
                             size = 48.dp
                         )
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -202,19 +238,24 @@ fun LexiconScreen(
                                 fontSize = 12.sp,
                                 color = colors.textMuted,
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(top = 2.dp)
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text(
-                                text = "${item.masteredSenses}/${item.totalSenses}",
-                                style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum", fontWeight = FontWeight.Medium),
-                                color = colors.secondary
-                            )
+                            Surface(
+                                shape = RoundedCornerShape(radii.pill),
+                                color = colors.secondaryContainer
+                            ) {
+                                Text(
+                                    text = "${item.masteredSenses}/${item.totalSenses}",
+                                    style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum", fontWeight = FontWeight.SemiBold),
+                                    color = colors.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
                             Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted)
                         }
                     }

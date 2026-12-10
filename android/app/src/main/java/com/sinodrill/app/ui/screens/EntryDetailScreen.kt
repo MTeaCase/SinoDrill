@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,15 +52,35 @@ import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.components.SealGlyphCanvas
 import com.sinodrill.app.ui.components.SenseGraphView
+import com.sinodrill.app.ui.viewmodel.EntryDetailUiState
 import com.sinodrill.app.ui.viewmodel.EntryDetailViewModel
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EntryDetailScreen(
     onBack: () -> Unit,
     viewModel: EntryDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    EntryDetailScreenContent(
+        state = state,
+        onBack = onBack,
+        onToggleBookmark = viewModel::toggleBookmark,
+        onSelectBranch = viewModel::selectBranch,
+        onSelectSense = viewModel::selectSense,
+        onSpeak = viewModel::speak
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun EntryDetailScreenContent(
+    state: EntryDetailUiState,
+    onBack: () -> Unit,
+    onToggleBookmark: () -> Unit,
+    onSelectBranch: (String) -> Unit,
+    onSelectSense: (String) -> Unit,
+    onSpeak: (text: String, ttsText: String, audioKey: String) -> Unit
+) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
@@ -98,11 +117,11 @@ fun EntryDetailScreen(
                         Text(
                             text = "字源图谱",
                             fontFamily = readingFont,
-                            fontSize = 16.sp,
+                            fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
-                            color = colors.primary
+                            color = colors.secondary
                         )
-                        IconButton(onClick = { viewModel.toggleBookmark() }) {
+                        IconButton(onClick = onToggleBookmark) {
                             Icon(
                                 imageVector = if (state.bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                                 contentDescription = "收藏词条",
@@ -144,7 +163,7 @@ fun EntryDetailScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Character Hero Header Card
+            // Character Hero Header Card matching 02_etymology_paper_light.png
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(radii.lg),
@@ -154,48 +173,37 @@ fun EntryDetailScreen(
                 Row(
                     modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     SealGlyphCanvas(
                         glyphKey = activeBranch.sealGlyphKey,
                         tradForm = activeBranch.tradForm,
                         pathD = activeBranch.sealGlyphKey?.let { state.sealPathsByKey[it] },
-                        size = 72.dp
+                        size = 64.dp
+                    )
+                    Text(
+                        text = entry.char,
+                        fontFamily = readingFont,
+                        fontSize = 38.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary,
+                        lineHeight = 42.sp
                     )
                     Column(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.Bottom,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text(
-                                text = entry.char,
-                                fontFamily = readingFont,
-                                fontSize = 38.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary,
-                                lineHeight = 42.sp
-                            )
-                            if (activeBranch.tradForm != entry.char) {
-                                Text(
-                                    text = "（繁：${activeBranch.tradForm}）",
-                                    fontFamily = readingFont,
-                                    fontSize = 15.sp,
-                                    color = colors.textSecondary
-                                )
-                            }
                             Text(
                                 text = "$pinyinsLabel · $categoryLabel",
                                 fontSize = 13.sp,
-                                color = colors.textSecondary
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.textPrimary,
+                                modifier = Modifier.align(Alignment.CenterVertically)
                             )
-                        }
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
                             Surface(
                                 shape = RoundedCornerShape(radii.pill),
                                 color = colors.secondary
@@ -208,17 +216,24 @@ fun EntryDetailScreen(
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                 )
                             }
+                        }
+                        if (activeBranch.tradForm != entry.char) {
                             Text(
-                                text = "部首：${entry.radical.ifBlank { "—" }} · 部件：${entry.idsDecomposition.ifBlank { "—" }}",
+                                text = "正体字形：${activeBranch.tradForm}",
+                                fontFamily = readingFont,
                                 fontSize = 12.sp,
-                                color = colors.textMuted
+                                color = colors.textSecondary
                             )
                         }
+                        Text(
+                            text = "部首：${entry.radical.ifBlank { "—" }} · 部件：${entry.idsDecomposition.ifBlank { "—" }}",
+                            fontSize = 12.sp,
+                            color = colors.textMuted
+                        )
                     }
                 }
             }
 
-            // Merged simplified character branch selector (e.g., 发 -> 發 / 髮)
             if (entry.etymologyBranches.size > 1) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
@@ -230,7 +245,7 @@ fun EntryDetailScreen(
                         entry.etymologyBranches.forEach { branch ->
                             val active = branch.branchId == activeBranch.branchId
                             Surface(
-                                onClick = { viewModel.selectBranch(branch.branchId) },
+                                onClick = { onSelectBranch(branch.branchId) },
                                 modifier = Modifier.heightIn(min = 44.dp),
                                 shape = RoundedCornerShape(radii.md),
                                 color = if (active) colors.primary else colors.surface,
@@ -287,7 +302,7 @@ fun EntryDetailScreen(
                             Text(
                                 text = "《说文解字》溯源 · ${activeBranch.tradForm}",
                                 fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 color = colors.accentSeal
                             )
                         }
@@ -336,7 +351,7 @@ fun EntryDetailScreen(
                         Text(
                             text = "义项引申关系图（tier 0 → $maxTier）",
                             fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Bold,
                             color = colors.textPrimary
                         )
                         Text("点击节点查看例句", fontSize = 11.sp, color = colors.textMuted)
@@ -346,7 +361,7 @@ fun EntryDetailScreen(
                         edges = activeBranch.senseGraph.edges,
                         activeSenseId = activeSense?.senseId,
                         masteredSenseIds = state.masteredSenseIds,
-                        onSelectSense = { sid -> viewModel.selectSense(sid) },
+                        onSelectSense = onSelectSense,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -361,7 +376,7 @@ fun EntryDetailScreen(
                     val active = s.senseId == activeSense?.senseId
                     val mastered = s.senseId in state.masteredSenseIds
                     Surface(
-                        onClick = { viewModel.selectSense(s.senseId) },
+                        onClick = { onSelectSense(s.senseId) },
                         shape = RoundedCornerShape(radii.pill),
                         color = if (active) colors.primaryContainer else colors.surface,
                         border = BorderStroke(
@@ -392,16 +407,16 @@ fun EntryDetailScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                        Surface(
+                            shape = RoundedCornerShape(radii.xs),
+                            color = colors.surfaceVariant
                         ) {
                             Text(
-                                text = "选中义项：${activeSense.gloss}（${activeSense.pinyin} · ${activeSense.pos}）",
-                                fontSize = 13.sp,
+                                text = "统编版例句 · 选中义项：${activeSense.gloss}（${activeSense.pinyin} · ${activeSense.pos}）",
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = colors.primary
+                                color = colors.textSecondary,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
                         }
                         if (activeSense.mnemonicTip.isNotBlank()) {
@@ -416,7 +431,20 @@ fun EntryDetailScreen(
                         } else {
                             senseSentences.take(4).forEachIndexed { idx, sent ->
                                 if (idx > 0) HorizontalDivider(color = colors.divider)
-                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    RubySentence(
+                                        text = sent.text,
+                                        highlightSpan = sent.targetSpan,
+                                        contextPinyin = sent.contextPinyin,
+                                        showPinyin = true,
+                                        fontSize = 20.sp,
+                                        horizontalArrangement = Arrangement.Start
+                                    )
+                                    Text(
+                                        text = sent.translation,
+                                        fontSize = 13.sp,
+                                        color = colors.textSecondary
+                                    )
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -425,44 +453,29 @@ fun EntryDetailScreen(
                                         Text(
                                             text = "《${sent.source.work}》" +
                                                 if (sent.source.isTextbook) " · 统编教材" else " · 课外迁移",
-                                            fontSize = 11.sp,
+                                            fontSize = 12.sp,
                                             color = colors.textMuted
                                         )
                                         Surface(
-                                            onClick = {
-                                                viewModel.speak(sent.text, sent.ttsText, sent.audioKey)
-                                            },
-                                            shape = RoundedCornerShape(radii.pill),
-                                            color = colors.primaryContainer
+                                            onClick = { onSpeak(sent.text, sent.ttsText, sent.audioKey) },
+                                            shape = RoundedCornerShape(radii.sm),
+                                            color = colors.secondary
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                                             ) {
                                                 Icon(
                                                     Icons.AutoMirrored.Outlined.VolumeUp,
                                                     contentDescription = "朗读",
-                                                    tint = colors.onPrimaryContainer,
+                                                    tint = colors.onSecondary,
                                                     modifier = Modifier.size(14.dp)
                                                 )
-                                                Text("朗读", fontSize = 11.sp, color = colors.onPrimaryContainer)
+                                                Text("朗读", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSecondary)
                                             }
                                         }
                                     }
-                                    RubySentence(
-                                        text = sent.text,
-                                        highlightSpan = sent.targetSpan,
-                                        contextPinyin = sent.contextPinyin,
-                                        showPinyin = true,
-                                        fontSize = 19.sp,
-                                        horizontalArrangement = Arrangement.Start
-                                    )
-                                    Text(
-                                        text = sent.translation,
-                                        fontSize = 13.sp,
-                                        color = colors.textSecondary
-                                    )
                                 }
                             }
                         }

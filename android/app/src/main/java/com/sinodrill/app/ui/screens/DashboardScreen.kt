@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -30,7 +31,6 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -58,6 +58,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.viewmodel.DashboardUiState
 import com.sinodrill.app.ui.viewmodel.DashboardViewModel
 
 @Composable
@@ -70,14 +71,34 @@ fun DashboardScreen(
     viewModel: DashboardViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val colors = LocalSinoDrillColors.current
-    val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
 
     LaunchedEffect(Unit) {
         viewModel.refresh()
     }
+
+    DashboardScreenContent(
+        state = state,
+        onStartStudy = onStartStudy,
+        onOpenLexicon = onOpenLexicon,
+        onOpenPassages = onOpenPassages,
+        onOpenWordbooks = onOpenWordbooks,
+        onOpenSettings = onOpenSettings
+    )
+}
+
+@Composable
+fun DashboardScreenContent(
+    state: DashboardUiState,
+    onStartStudy: (mode: String, wordbookId: String?) -> Unit,
+    onOpenLexicon: () -> Unit,
+    onOpenPassages: () -> Unit,
+    onOpenWordbooks: () -> Unit,
+    onOpenSettings: () -> Unit
+) {
+    val colors = LocalSinoDrillColors.current
+    val radii = LocalSinoDrillRadii.current
+    val style = LocalSinoDrillStyle.current
+    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
 
     val active = state.activeSummary
     val pct = if (active != null && active.totalTargets > 0) {
@@ -106,15 +127,16 @@ fun DashboardScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Surface(
-                    modifier = Modifier.size(36.dp),
+                    modifier = Modifier.size(38.dp),
                     shape = RoundedCornerShape(radii.sm),
-                    color = colors.primary
+                    color = colors.accentSeal,
+                    shadowElevation = 1.dp
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = "文",
                             fontFamily = FontFamily.Serif,
-                            fontSize = 18.sp,
+                            fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.onPrimary
                         )
@@ -123,13 +145,14 @@ fun DashboardScreen(
                 Column {
                     Text(
                         text = "SinoDrill 文言精练",
+                        fontFamily = readingFont,
                         fontSize = 18.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = colors.textPrimary
                     )
                     Text(
-                        text = "统编版初高中一体化 · FSRS-6 记忆",
-                        fontSize = 12.sp,
+                        text = "初高中一体化 · FSRS-6 智能复习",
+                        fontSize = 11.sp,
                         color = colors.textMuted
                     )
                 }
@@ -140,22 +163,20 @@ fun DashboardScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(radii.sm),
-                    color = colors.successBg,
-                    border = BorderStroke(1.dp, colors.success.copy(alpha = 0.25f))
+                    shape = RoundedCornerShape(radii.pill),
+                    color = colors.successBg
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
-                        Icon(
-                            Icons.Outlined.WifiOff,
-                            contentDescription = null,
-                            tint = colors.success,
-                            modifier = Modifier.size(14.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .background(colors.success, CircleShape)
                         )
-                        Text("离线可用", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.Medium)
+                        Text("离线可用", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
                     }
                 }
                 Surface(
@@ -191,8 +212,7 @@ fun DashboardScreen(
                     modifier = Modifier
                         .width(4.dp)
                         .fillMaxHeight()
-                        .padding(vertical = 16.dp)
-                        .background(colors.primary, RoundedCornerShape(topEnd = 4.dp, bottomEnd = 4.dp))
+                        .background(colors.primary)
                 )
                 Column(
                     modifier = Modifier
@@ -205,18 +225,22 @@ fun DashboardScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("当前学习词书", fontSize = 12.sp, color = colors.textSecondary)
+                        Text("当前学习词书", fontSize = 12.sp, color = colors.textMuted)
                         Surface(
                             onClick = onOpenWordbooks,
-                            color = colors.surface
+                            shape = RoundedCornerShape(radii.pill),
+                            color = colors.primaryContainer
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("切换词书", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.primary)
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("切换词书", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onPrimaryContainer)
                                 Icon(
                                     Icons.Outlined.ChevronRight,
                                     contentDescription = null,
-                                    tint = colors.primary,
-                                    modifier = Modifier.size(16.dp)
+                                    tint = colors.onPrimaryContainer,
+                                    modifier = Modifier.size(14.dp)
                                 )
                             }
                         }
@@ -226,7 +250,7 @@ fun DashboardScreen(
                         Text(
                             text = active?.wordbook?.title ?: "加载中…",
                             fontFamily = readingFont,
-                            fontSize = 20.sp,
+                            fontSize = 21.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary
                         )
@@ -251,7 +275,7 @@ fun DashboardScreen(
                             )
                             Text(
                                 text = "$pct%",
-                                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
                                 color = colors.secondary
                             )
                         }
@@ -357,7 +381,7 @@ fun DashboardScreen(
                 icon = Icons.Outlined.LocalFireDepartment,
                 iconTint = colors.accentSeal,
                 title = "虚词与特殊句式",
-                subtitle = "18虚词、倒装判断被动、词类活用与古今异义",
+                subtitle = "18 虚词、倒装判断被动、词类活用与古今异义",
                 onClick = { onStartStudy("grammar_drill", active?.wordbook?.wordbookId) }
             )
         }
@@ -369,7 +393,9 @@ fun DashboardScreen(
         ) {
             Surface(
                 onClick = onOpenLexicon,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 64.dp),
                 shape = RoundedCornerShape(radii.md),
                 color = colors.surface,
                 border = BorderStroke(1.dp, colors.border)
@@ -379,9 +405,17 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Icon(Icons.Outlined.AccountTree, contentDescription = null, tint = colors.accentSeal)
+                    Surface(
+                        shape = RoundedCornerShape(radii.sm),
+                        color = colors.primaryContainer,
+                        modifier = Modifier.size(34.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Outlined.AccountTree, contentDescription = null, tint = colors.accentSeal, modifier = Modifier.size(18.dp))
+                        }
+                    }
                     Column {
-                        Text("说文小篆图谱", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                        Text("说文小篆图谱", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                         Text("274 词 · 241 小篆", fontSize = 11.sp, color = colors.textMuted)
                     }
                 }
@@ -389,7 +423,9 @@ fun DashboardScreen(
 
             Surface(
                 onClick = onOpenPassages,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 64.dp),
                 shape = RoundedCornerShape(radii.md),
                 color = colors.surface,
                 border = BorderStroke(1.dp, colors.border)
@@ -399,9 +435,17 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Icon(Icons.Outlined.Description, contentDescription = null, tint = colors.primary)
+                    Surface(
+                        shape = RoundedCornerShape(radii.sm),
+                        color = colors.secondaryContainer,
+                        modifier = Modifier.size(34.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Outlined.Description, contentDescription = null, tint = colors.secondary, modifier = Modifier.size(18.dp))
+                        }
+                    }
                     Column {
-                        Text("统编版课文精读", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                        Text("统编版课文精读", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                         Text("已装 ${state.installedPassagesCount} 篇 · 点字出注", fontSize = 11.sp, color = colors.textMuted)
                     }
                 }
@@ -422,16 +466,17 @@ private fun StatMiniTile(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(radii.md),
-        color = colors.surfaceVariant.copy(alpha = 0.7f)
+        color = colors.surfaceVariant.copy(alpha = 0.65f)
     ) {
         Column(
             modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
                 text = value,
                 style = TextStyle(
-                    fontSize = 18.sp,
+                    fontSize = 19.sp,
                     fontWeight = FontWeight.Bold,
                     fontFeatureSettings = "tnum"
                 ),
@@ -459,13 +504,13 @@ private fun PracticeModeCard(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp),
+            .heightIn(min = 58.dp),
         shape = RoundedCornerShape(radii.md),
         color = colors.surface,
         border = BorderStroke(1.dp, colors.border)
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -478,11 +523,12 @@ private fun PracticeModeCard(
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                Text(subtitle, fontSize = 12.sp, color = colors.textMuted)
+                Text(subtitle, fontSize = 12.sp, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
+            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
         }
     }
 }

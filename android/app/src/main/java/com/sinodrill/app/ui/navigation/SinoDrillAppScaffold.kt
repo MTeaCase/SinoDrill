@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +18,7 @@ import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -39,6 +40,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -170,145 +173,7 @@ fun SinoDrillAppRoot(
             }
         }
         BootstrapState.Ready -> {
-            val navController = rememberNavController()
-            val navBackStackEntry by navController.currentBackStackEntryAsState()
-            val currentDestination = navBackStackEntry?.destination
-
-            val showBottomBar = TOP_TABS.any { tab ->
-                when (tab.route) {
-                    SinoDrillRoute.Dashboard -> currentDestination?.hasRoute<SinoDrillRoute.Dashboard>() == true
-                    SinoDrillRoute.Lexicon -> currentDestination?.hasRoute<SinoDrillRoute.Lexicon>() == true
-                    SinoDrillRoute.Passages -> currentDestination?.hasRoute<SinoDrillRoute.Passages>() == true
-                    SinoDrillRoute.Wordbooks -> currentDestination?.hasRoute<SinoDrillRoute.Wordbooks>() == true
-                    SinoDrillRoute.Stats -> currentDestination?.hasRoute<SinoDrillRoute.Stats>() == true
-                    else -> false
-                }
-            }
-
-            Scaffold(
-                containerColor = colors.background,
-                contentWindowInsets = WindowInsets(0, 0, 0, 0),
-                bottomBar = {
-                    if (showBottomBar) {
-                        NavigationBar(
-                            containerColor = colors.surface,
-                            tonalElevation = 0.dp,
-                            modifier = Modifier.navigationBarsPadding()
-                        ) {
-                            TOP_TABS.forEach { tab ->
-                                val selected = when (tab.route) {
-                                    SinoDrillRoute.Dashboard -> currentDestination?.hasRoute<SinoDrillRoute.Dashboard>() == true
-                                    SinoDrillRoute.Lexicon -> currentDestination?.hasRoute<SinoDrillRoute.Lexicon>() == true
-                                    SinoDrillRoute.Passages -> currentDestination?.hasRoute<SinoDrillRoute.Passages>() == true
-                                    SinoDrillRoute.Wordbooks -> currentDestination?.hasRoute<SinoDrillRoute.Wordbooks>() == true
-                                    SinoDrillRoute.Stats -> currentDestination?.hasRoute<SinoDrillRoute.Stats>() == true
-                                    else -> false
-                                }
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = {
-                                        navController.navigate(tab.route) {
-                                            popUpTo(navController.graph.findStartDestination().id) {
-                                                saveState = true
-                                            }
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
-                                    },
-                                    icon = { Icon(tab.icon, contentDescription = tab.label) },
-                                    label = { Text(tab.label, fontSize = 11.sp) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = colors.primary,
-                                        selectedTextColor = colors.primary,
-                                        indicatorColor = colors.primaryContainer,
-                                        unselectedIconColor = colors.textSecondary,
-                                        unselectedTextColor = colors.textSecondary
-                                    )
-                                )
-                            }
-                        }
-                    }
-                }
-            ) { innerPadding ->
-                NavHost(
-                    navController = navController,
-                    startDestination = SinoDrillRoute.Dashboard,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                ) {
-                    composable<SinoDrillRoute.Dashboard> {
-                        DashboardScreen(
-                            onStartStudy = { mode, wbId ->
-                                navController.navigate(SinoDrillRoute.Study(mode = mode, wordbookId = wbId))
-                            },
-                            onOpenLexicon = { navController.navigate(SinoDrillRoute.Lexicon) },
-                            onOpenPassages = { navController.navigate(SinoDrillRoute.Passages) },
-                            onOpenWordbooks = { navController.navigate(SinoDrillRoute.Wordbooks) },
-                            onOpenSettings = { navController.navigate(SinoDrillRoute.Settings) }
-                        )
-                    }
-                    composable<SinoDrillRoute.Study> {
-                        StudyScreen(
-                            onBack = { navController.popBackStack() },
-                            onOpenEntryDetail = { entryId, senseId ->
-                                navController.navigate(SinoDrillRoute.EntryDetail(entryId, senseId))
-                            }
-                        )
-                    }
-                    composable<SinoDrillRoute.Lexicon> {
-                        LexiconScreen(
-                            onOpenEntry = { entryId ->
-                                navController.navigate(SinoDrillRoute.EntryDetail(entryId, null))
-                            }
-                        )
-                    }
-                    composable<SinoDrillRoute.EntryDetail> {
-                        EntryDetailScreen(
-                            onBack = { navController.popBackStack() }
-                        )
-                    }
-                    composable<SinoDrillRoute.Passages> {
-                        PassagesScreen(
-                            onOpenPassage = { passageId ->
-                                navController.navigate(SinoDrillRoute.PassageReader(passageId))
-                            },
-                            onOpenWordbooks = { navController.navigate(SinoDrillRoute.Wordbooks) }
-                        )
-                    }
-                    composable<SinoDrillRoute.PassageReader> {
-                        PassageReaderScreen(
-                            onBack = { navController.popBackStack() },
-                            onOpenEntryDetail = { entryId, senseId ->
-                                navController.navigate(SinoDrillRoute.EntryDetail(entryId, senseId))
-                            }
-                        )
-                    }
-                    composable<SinoDrillRoute.Wordbooks> {
-                        WordbooksScreen(
-                            onStartStudy = { wbId ->
-                                navController.navigate(SinoDrillRoute.Study(mode = "mixed", wordbookId = wbId))
-                            }
-                        )
-                    }
-                    composable<SinoDrillRoute.Stats> {
-                        StatsScreen(
-                            onOpenSettings = { navController.navigate(SinoDrillRoute.Settings) },
-                            onOpenEntry = { entryId ->
-                                navController.navigate(SinoDrillRoute.EntryDetail(entryId, null))
-                            },
-                            onOpenPassage = { passageId ->
-                                navController.navigate(SinoDrillRoute.PassageReader(passageId))
-                            }
-                        )
-                    }
-                    composable<SinoDrillRoute.Settings> {
-                        SettingsScreen(
-                            onBack = { navController.popBackStack() }
-                        )
-                    }
-                }
-            }
+            SinoDrillMainNavContent()
 
             val updateState = startupUpdateState
             if (updateState != null) {
@@ -334,5 +199,198 @@ fun SinoDrillAppRoot(
                 )
             }
         }
+    }
+}
+
+@Composable
+fun SinoDrillMainNavContent(
+    dashboardSlot: @Composable (
+        onStartStudy: (mode: String, wordbookId: String?) -> Unit,
+        onOpenLexicon: () -> Unit,
+        onOpenPassages: () -> Unit,
+        onOpenWordbooks: () -> Unit,
+        onOpenSettings: () -> Unit
+    ) -> Unit = { onStartStudy, onOpenLexicon, onOpenPassages, onOpenWordbooks, onOpenSettings ->
+        DashboardScreen(onStartStudy, onOpenLexicon, onOpenPassages, onOpenWordbooks, onOpenSettings)
+    },
+    studySlot: @Composable (
+        onBack: () -> Unit,
+        onOpenEntryDetail: (entryId: String, senseId: String?) -> Unit
+    ) -> Unit = { onBack, onOpenEntryDetail ->
+        StudyScreen(onBack, onOpenEntryDetail)
+    },
+    lexiconSlot: @Composable (onOpenEntry: (entryId: String) -> Unit) -> Unit = { onOpenEntry ->
+        LexiconScreen(onOpenEntry)
+    },
+    entryDetailSlot: @Composable (onBack: () -> Unit) -> Unit = { onBack ->
+        EntryDetailScreen(onBack)
+    },
+    passagesSlot: @Composable (
+        onOpenPassage: (passageId: String) -> Unit,
+        onOpenWordbooks: () -> Unit
+    ) -> Unit = { onOpenPassage, onOpenWordbooks ->
+        PassagesScreen(onOpenPassage, onOpenWordbooks)
+    },
+    passageReaderSlot: @Composable (
+        onBack: () -> Unit,
+        onOpenEntryDetail: (entryId: String, senseId: String?) -> Unit
+    ) -> Unit = { onBack, onOpenEntryDetail ->
+        PassageReaderScreen(onBack, onOpenEntryDetail)
+    },
+    wordbooksSlot: @Composable (onStartStudy: (wordbookId: String) -> Unit) -> Unit = { onStartStudy ->
+        WordbooksScreen(onStartStudy)
+    },
+    statsSlot: @Composable (
+        onOpenSettings: () -> Unit,
+        onOpenEntry: (entryId: String) -> Unit,
+        onOpenPassage: (passageId: String) -> Unit
+    ) -> Unit = { onOpenSettings, onOpenEntry, onOpenPassage ->
+        StatsScreen(onOpenSettings, onOpenEntry, onOpenPassage)
+    },
+    settingsSlot: @Composable (onBack: () -> Unit) -> Unit = { onBack ->
+        SettingsScreen(onBack)
+    }
+) {
+    val colors = LocalSinoDrillColors.current
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+
+    val showBottomBar = TOP_TABS.any { tab ->
+        when (tab.route) {
+            SinoDrillRoute.Dashboard -> currentDestination?.hasRoute<SinoDrillRoute.Dashboard>() == true
+            SinoDrillRoute.Lexicon -> currentDestination?.hasRoute<SinoDrillRoute.Lexicon>() == true
+            SinoDrillRoute.Passages -> currentDestination?.hasRoute<SinoDrillRoute.Passages>() == true
+            SinoDrillRoute.Wordbooks -> currentDestination?.hasRoute<SinoDrillRoute.Wordbooks>() == true
+            SinoDrillRoute.Stats -> currentDestination?.hasRoute<SinoDrillRoute.Stats>() == true
+            else -> false
+        }
+    }
+
+    Scaffold(
+        containerColor = colors.background,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        bottomBar = {
+            if (showBottomBar) {
+                Column {
+                    HorizontalDivider(thickness = 1.dp, color = colors.divider)
+                    NavigationBar(
+                        containerColor = colors.surface,
+                        tonalElevation = 0.dp
+                    ) {
+                        TOP_TABS.forEach { tab ->
+                            val selected = when (tab.route) {
+                                SinoDrillRoute.Dashboard -> currentDestination?.hasRoute<SinoDrillRoute.Dashboard>() == true
+                                SinoDrillRoute.Lexicon -> currentDestination?.hasRoute<SinoDrillRoute.Lexicon>() == true
+                                SinoDrillRoute.Passages -> currentDestination?.hasRoute<SinoDrillRoute.Passages>() == true
+                                SinoDrillRoute.Wordbooks -> currentDestination?.hasRoute<SinoDrillRoute.Wordbooks>() == true
+                                SinoDrillRoute.Stats -> currentDestination?.hasRoute<SinoDrillRoute.Stats>() == true
+                                else -> false
+                            }
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = {
+                                    if (!selected) {
+                                        navigateToTopLevel(navController, tab.route)
+                                    }
+                                },
+                                alwaysShowLabel = true,
+                                modifier = Modifier.testTag("nav_tab_${tab.label}"),
+                                icon = { Icon(tab.icon, contentDescription = tab.label) },
+                                label = { Text(tab.label, fontSize = 11.sp, maxLines = 1) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = colors.primary,
+                                    selectedTextColor = colors.primary,
+                                    indicatorColor = colors.primaryContainer,
+                                    unselectedIconColor = colors.textSecondary,
+                                    unselectedTextColor = colors.textSecondary
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = SinoDrillRoute.Dashboard,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            composable<SinoDrillRoute.Dashboard> {
+                dashboardSlot(
+                    { mode, wbId -> navController.navigate(SinoDrillRoute.Study(mode = mode, wordbookId = wbId)) },
+                    { navigateToTopLevel(navController, SinoDrillRoute.Lexicon) },
+                    { navigateToTopLevel(navController, SinoDrillRoute.Passages) },
+                    { navigateToTopLevel(navController, SinoDrillRoute.Wordbooks) },
+                    { navController.navigate(SinoDrillRoute.Settings) }
+                )
+            }
+            composable<SinoDrillRoute.Study> {
+                studySlot(
+                    { navController.popBackStack() },
+                    { entryId, senseId -> navController.navigate(SinoDrillRoute.EntryDetail(entryId, senseId)) }
+                )
+            }
+            composable<SinoDrillRoute.Lexicon> {
+                lexiconSlot { entryId ->
+                    navController.navigate(SinoDrillRoute.EntryDetail(entryId, null))
+                }
+            }
+            composable<SinoDrillRoute.EntryDetail> {
+                entryDetailSlot { navController.popBackStack() }
+            }
+            composable<SinoDrillRoute.Passages> {
+                passagesSlot(
+                    { passageId -> navController.navigate(SinoDrillRoute.PassageReader(passageId)) },
+                    { navigateToTopLevel(navController, SinoDrillRoute.Wordbooks) }
+                )
+            }
+            composable<SinoDrillRoute.PassageReader> {
+                passageReaderSlot(
+                    { navController.popBackStack() },
+                    { entryId, senseId -> navController.navigate(SinoDrillRoute.EntryDetail(entryId, senseId)) }
+                )
+            }
+            composable<SinoDrillRoute.Wordbooks> {
+                wordbooksSlot { wbId ->
+                    navController.navigate(SinoDrillRoute.Study(mode = "mixed", wordbookId = wbId))
+                }
+            }
+            composable<SinoDrillRoute.Stats> {
+                statsSlot(
+                    { navController.navigate(SinoDrillRoute.Settings) },
+                    { entryId -> navController.navigate(SinoDrillRoute.EntryDetail(entryId, null)) },
+                    { passageId -> navController.navigate(SinoDrillRoute.PassageReader(passageId)) }
+                )
+            }
+            composable<SinoDrillRoute.Settings> {
+                settingsSlot { navController.popBackStack() }
+            }
+        }
+    }
+}
+
+private fun navigateToTopLevel(
+    navController: NavHostController,
+    route: SinoDrillRoute
+) {
+    val startDestId = navController.graph.findStartDestination().id
+    val builder: NavOptionsBuilder.() -> Unit = {
+        popUpTo(startDestId) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
+    when (route) {
+        SinoDrillRoute.Dashboard -> navController.navigate(SinoDrillRoute.Dashboard, builder)
+        SinoDrillRoute.Lexicon -> navController.navigate(SinoDrillRoute.Lexicon, builder)
+        SinoDrillRoute.Passages -> navController.navigate(SinoDrillRoute.Passages, builder)
+        SinoDrillRoute.Wordbooks -> navController.navigate(SinoDrillRoute.Wordbooks, builder)
+        SinoDrillRoute.Stats -> navController.navigate(SinoDrillRoute.Stats, builder)
+        else -> Unit
     }
 }

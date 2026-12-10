@@ -1,18 +1,22 @@
 package com.sinodrill.app.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -21,6 +25,9 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 
+/**
+ * Compact inline 2x2 appearance switcher matching `04_wordbooks_minimal_light.png`.
+ */
 @Composable
 fun ThemeSwitcherCard(
     themeStyle: ThemeStyle,
@@ -43,50 +50,53 @@ fun ThemeSwitcherCard(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "2×2 界面主题与护眼模式",
+                text = "外观主题设置",
                 fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = colors.textPrimary
             )
 
             // Style row
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 Text(
-                    text = "视觉风格",
-                    fontSize = 12.sp,
-                    color = colors.textMuted
+                    text = "风格",
+                    fontSize = 13.sp,
+                    color = colors.textSecondary,
+                    modifier = Modifier.width(56.dp)
                 )
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(radii.md))
+                        .background(colors.surfaceVariant)
+                        .padding(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     listOf(
                         ThemeStyle.PAPER to "素雅纸墨",
-                        ThemeStyle.MINIMAL to "现代极简"
+                        ThemeStyle.MINIMAL to "极简"
                     ).forEach { (style, label) ->
                         val active = themeStyle == style
                         Surface(
                             onClick = { onSelectStyle(style) },
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 44.dp),
-                            shape = RoundedCornerShape(radii.md),
-                            color = if (active) colors.primaryContainer else colors.surfaceVariant,
-                            border = BorderStroke(
-                                1.dp,
-                                if (active) colors.primary else colors.border
-                            )
+                                .heightIn(min = 38.dp),
+                            shape = RoundedCornerShape(radii.sm),
+                            color = if (active) colors.surface else colors.surfaceVariant,
+                            border = if (active) BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f)) else null,
+                            shadowElevation = if (active) 1.dp else 0.dp
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Center
-                            ) {
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
                                 Text(
                                     text = label,
-                                    fontSize = 13.sp,
+                                    fontSize = 12.sp,
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                                    color = if (active) colors.onPrimaryContainer else colors.textSecondary
+                                    color = if (active) colors.primary else colors.textSecondary
                                 )
                             }
                         }
@@ -95,15 +105,24 @@ fun ThemeSwitcherCard(
             }
 
             // Color mode row
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 Text(
                     text = "色彩模式",
-                    fontSize = 12.sp,
-                    color = colors.textMuted
+                    fontSize = 13.sp,
+                    color = colors.textSecondary,
+                    modifier = Modifier.width(56.dp)
                 )
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(radii.md))
+                        .background(colors.surfaceVariant)
+                        .padding(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     listOf(
                         ColorMode.LIGHT to "亮色",
@@ -115,24 +134,19 @@ fun ThemeSwitcherCard(
                             onClick = { onSelectColorMode(mode) },
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 44.dp),
-                            shape = RoundedCornerShape(radii.md),
-                            color = if (active) colors.secondaryContainer else colors.surfaceVariant,
-                            border = BorderStroke(
-                                1.dp,
-                                if (active) colors.secondary else colors.border
-                            )
+                                .heightIn(min = 38.dp),
+                            shape = RoundedCornerShape(radii.sm),
+                            color = if (active) colors.surface else colors.surfaceVariant,
+                            border = if (active) BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f)) else null,
+                            shadowElevation = if (active) 1.dp else 0.dp
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Center
-                            ) {
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)) {
                                 Text(
                                     text = label,
-                                    fontSize = 13.sp,
+                                    fontSize = 12.sp,
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                                    color = if (active) colors.onSecondaryContainer else colors.textSecondary
+                                    color = if (active) colors.primary else colors.textSecondary,
+                                    maxLines = 1
                                 )
                             }
                         }

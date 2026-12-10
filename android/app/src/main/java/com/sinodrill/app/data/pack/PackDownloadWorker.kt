@@ -14,8 +14,16 @@ import com.sinodrill.app.core.model.RegistryPackItem
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+
+data class PackDownloadStatus(
+    val isRunning: Boolean = false,
+    val completedShards: Int = 0,
+    val totalShards: Int = 0,
+    val error: String? = null
+)
 
 @HiltWorker
 class PackDownloadWorker @AssistedInject constructor(
@@ -64,6 +72,8 @@ class PackDownloadWorker @AssistedInject constructor(
         const val KEY_TOTAL = "total"
         const val KEY_CURRENT_FILE = "current_file"
         const val KEY_ERROR = "error"
+        private const val TAG_GROUP = "pack_download"
+        private const val TAG_PACK_PREFIX = "pack_id:"
 
         fun uniqueWorkName(packId: String): String = "pack_download_$packId"
 
@@ -79,17 +89,46 @@ class PackDownloadWorker @AssistedInject constructor(
             )
             val request = OneTimeWorkRequestBuilder<PackDownloadWorker>()
                 .setInputData(data)
-                .addTag("pack_download")
+                .addTag(TAG_GROUP)
+                .addTag("$TAG_PACK_PREFIX${item.packId}")
                 .build()
             workManager.enqueueUniqueWork(
                 uniqueWorkName(item.packId),
-                ExistingWorkPolicy.KEEP,
+                ExistingWorkPolicy.REPLACE,
                 request
             )
         }
 
         fun observePackWork(workManager: WorkManager, packId: String): Flow<List<WorkInfo>> {
             return workManager.getWorkInfosForUniqueWorkFlow(uniqueWorkName(packId))
+        }
+
+        fun observeAllPackStatuses(workManager: WorkManager): Flow<Map<String, PackDownloadStatus>> {
+            return workManager.getWorkInfosByTagFlow(TAG_GROUP).map { infos ->
+                val result = LinkedHashMap<String, PackDownloadStatus>()
+                for (info in infos) {
+                    val packId = info.tags
+                        .firstOrNull { it.startsWith(TAG_PACK_PREFIX) }
+                        ?.removePrefix(TAG_PACK_PREFIX)
+                        ?: info.progress.getString(KEY_PACK_ID)
+                        ?: info.outputData.getString(KEY_PACK_ID)
+                        ?: continue
+                    val status = when (info.state) {
+                        WorkInfo.State.ENQUEUED, WorkInfo.State.RUNNING -> PackDownloadStatus(
+                            isRunning = true,
+                            completedShards = info.progress.getInt(KEY_COMPLETED, 0),
+                            totalShards = info.progress.getInt(KEY_TOTAL, 0)
+                        )
+                        WorkInfo.State.FAILED -> PackDownloadStatus(
+                            isRunning = false,
+                            error = info.outputData.getString(KEY_ERROR) ?: "下载失败，请检查网络或稍后重试"
+                        )
+                        else -> PackDownloadStatus(isRunning = false)
+                    }
+                    result[packId] = status
+                }
+                result
+            }
         }
     }
 }

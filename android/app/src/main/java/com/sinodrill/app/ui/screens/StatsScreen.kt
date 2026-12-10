@@ -44,6 +44,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.viewmodel.StatsUiState
 import com.sinodrill.app.ui.viewmodel.StatsViewModel
 
 @Composable
@@ -54,6 +55,21 @@ fun StatsScreen(
     viewModel: StatsViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    StatsScreenContent(
+        state = state,
+        onOpenSettings = onOpenSettings,
+        onOpenEntry = onOpenEntry,
+        onOpenPassage = onOpenPassage
+    )
+}
+
+@Composable
+fun StatsScreenContent(
+    state: StatsUiState,
+    onOpenSettings: () -> Unit,
+    onOpenEntry: (entryId: String) -> Unit,
+    onOpenPassage: (passageId: String) -> Unit
+) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
@@ -152,8 +168,13 @@ fun StatsScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.Bottom
                         ) {
-                            state.sevenDayCounts.forEach { d ->
-                                val frac = (d.count.toFloat() / maxDayCount).coerceIn(if (d.count > 0) 0.12f else 0.04f, 1f)
+                            state.sevenDayCounts.forEachIndexed { idx, d ->
+                                val isToday = idx == state.sevenDayCounts.lastIndex
+                                val frac = if (d.count == 0) {
+                                    0.06f
+                                } else {
+                                    (d.count.toFloat() / maxDayCount).coerceIn(0.14f, 1f)
+                                }
                                 Column(
                                     modifier = Modifier
                                         .weight(1f)
@@ -163,22 +184,33 @@ fun StatsScreen(
                                 ) {
                                     Text(
                                         text = "${d.count}",
-                                        style = TextStyle(fontSize = 10.sp, fontFeatureSettings = "tnum"),
-                                        color = colors.textMuted
+                                        style = TextStyle(
+                                            fontSize = 10.sp,
+                                            fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                                            fontFeatureSettings = "tnum"
+                                        ),
+                                        color = if (isToday) colors.primary else colors.textMuted
                                     )
                                     Spacer(Modifier.height(4.dp))
                                     Box(
                                         modifier = Modifier
                                             .width(24.dp)
                                             .weight(1f)
-                                            .background(colors.surfaceVariant, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)),
+                                            .background(colors.surfaceVariant.copy(alpha = 0.7f), RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp)),
                                         contentAlignment = Alignment.BottomCenter
                                     ) {
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .fillMaxHeight(frac)
-                                                .background(colors.primary, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                                                .background(
+                                                    when {
+                                                        d.count == 0 -> colors.border
+                                                        isToday -> colors.primary
+                                                        else -> colors.secondary
+                                                    },
+                                                    RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp)
+                                                )
                                         )
                                     }
                                     Spacer(Modifier.height(4.dp))

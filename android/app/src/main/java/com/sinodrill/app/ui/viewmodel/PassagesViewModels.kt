@@ -9,6 +9,7 @@ import com.sinodrill.app.core.model.Passage
 import com.sinodrill.app.core.model.PassageAnnotation
 import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.tts.TtsController
+import com.sinodrill.app.data.pack.PackDownloadStatus
 import com.sinodrill.app.data.pack.PackDownloadWorker
 import com.sinodrill.app.data.pack.PackRepository
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
@@ -28,7 +29,9 @@ data class PassagesUiState(
     val stageTab: String = "all",
     val passages: List<Passage> = emptyList(),
     val installedPackIds: Set<String> = emptySet(),
-    val textbookPacks: List<RegistryPackItem> = emptyList()
+    val textbookPacks: List<RegistryPackItem> = emptyList(),
+    val downloadStatuses: Map<String, PackDownloadStatus> = emptyMap(),
+    val hasLocalDevTextbooks: Boolean = false
 )
 
 @HiltViewModel
@@ -39,13 +42,26 @@ class PassagesViewModel @Inject constructor(
     private val json: Json
 ) : ViewModel() {
 
+    private val volumeOrder = listOf(
+        "g7a", "g7b", "g8a", "g8b", "g9a", "g9b",
+        "hs_req1", "hs_req2", "hs_opt1", "hs_opt2", "hs_opt3"
+    )
+
     private val _stageTab = MutableStateFlow("all")
-    private val _registryPacks = MutableStateFlow<List<RegistryPackItem>>(emptyList())
+    private val _registryPacks = MutableStateFlow<List<RegistryPackItem>>(
+        runCatching {
+            packRepository.loadBundledRegistry().packs
+                .filter { it.packType == "textbook" }
+                .sortedBy { volumeOrder.indexOf(it.textbookVolume ?: "") }
+        }.getOrDefault(emptyList())
+    )
 
     init {
         viewModelScope.launch {
             val reg = packRepository.fetchRemoteOrBundledRegistry()
-            _registryPacks.value = reg.packs.filter { it.packType == "textbook" }
+            _registryPacks.value = reg.packs
+                .filter { it.packType == "textbook" }
+                .sortedBy { volumeOrder.indexOf(it.textbookVolume ?: "") }
         }
     }
 
@@ -53,16 +69,28 @@ class PassagesViewModel @Inject constructor(
         studyRepository.observePassages(),
         packRepository.observeInstalledPacks(),
         _stageTab,
-        _registryPacks
-    ) { passages, installed, tab, regPacks ->
+        _registryPacks,
+        PackDownloadWorker.observeAllPackStatuses(workManager)
+    ) { passages, installed, tab, regPacks, statuses ->
         val filtered = if (tab == "all") passages else passages.filter { it.stage == tab }
+        val filteredPacks = if (tab == "all") {
+            regPacks
+        } else {
+            regPacks.filter { pack ->
+                val vol = pack.textbookVolume.orEmpty()
+                if (tab == "junior") vol.startsWith("g") else vol.startsWith("hs_")
+            }
+        }
+        val hasLocal = BuildConfig.DEBUG && regPacks.any { packRepository.hasLocalDevPackAsset(it.packId) }
         PassagesUiState(
             stageTab = tab,
             passages = filtered,
             installedPackIds = installed.map { it.packId }.toHashSet(),
-            textbookPacks = regPacks
+            textbookPacks = filteredPacks,
+            downloadStatuses = statuses,
+            hasLocalDevTextbooks = hasLocal
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PassagesUiState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PassagesUiState(textbookPacks = _registryPacks.value))
 
     fun setStageTab(tab: String) {
         _stageTab.value = tab
@@ -71,6 +99,14 @@ class PassagesViewModel @Inject constructor(
     fun installTextbookPack(item: RegistryPackItem) {
         val useLocalDev = BuildConfig.DEBUG && packRepository.hasLocalDevPackAsset(item.packId)
         PackDownloadWorker.enqueue(workManager, item, useLocalDev, json)
+    }
+
+    fun installAllDevTextbookPacks() {
+        for (pack in _registryPacks.value) {
+            if (pack.packId !in uiState.value.installedPackIds && packRepository.hasLocalDevPackAsset(pack.packId)) {
+                PackDownloadWorker.enqueue(workManager, pack, true, json)
+            }
+        }
     }
 }
 

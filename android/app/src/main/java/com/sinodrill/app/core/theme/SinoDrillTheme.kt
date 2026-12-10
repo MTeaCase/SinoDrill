@@ -183,18 +183,20 @@ fun SinoDrillTheme(
 
     val activity = context as? ComponentActivity
     DisposableEffect(activity, lightStatusIcons, lightNavIcons) {
-        activity?.enableEdgeToEdge(
-            statusBarStyle = if (lightStatusIcons) {
-                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
-            } else {
-                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
-            },
-            navigationBarStyle = if (lightNavIcons) {
-                SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
-            } else {
-                SystemBarStyle.dark(AndroidColor.TRANSPARENT)
-            }
-        )
+        runCatching {
+            activity?.enableEdgeToEdge(
+                statusBarStyle = if (lightStatusIcons) {
+                    SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                } else {
+                    SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                },
+                navigationBarStyle = if (lightNavIcons) {
+                    SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                } else {
+                    SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                }
+            )
+        }
         onDispose {}
     }
 

@@ -57,12 +57,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sinodrill.app.BuildConfig
 import com.sinodrill.app.core.backup.BackupImportMode
 import com.sinodrill.app.core.backup.CloudSyncClient
+import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.data.prefs.UserSettingsState
 import com.sinodrill.app.ui.components.InAppUpdateDialog
 import com.sinodrill.app.ui.components.ThemeSwitcherCard
+import com.sinodrill.app.ui.viewmodel.SettingsUiState
 import com.sinodrill.app.ui.viewmodel.SettingsViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -76,10 +79,6 @@ fun SettingsScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val updateDialogState by viewModel.updateSession.dialogState.collectAsStateWithLifecycle()
-    val colors = LocalSinoDrillColors.current
-    val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -112,304 +111,30 @@ fun SettingsScreen(
         }
     }
 
-    Scaffold(
-        containerColor = colors.background,
-        topBar = {
-            Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
-                Column {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "返回", tint = colors.textPrimary)
-                        }
-                        Text(
-                            text = "设置与跨端数据备份",
-                            fontFamily = readingFont,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.textPrimary
-                        )
-                    }
-                    HorizontalDivider(color = colors.divider)
-                }
-            }
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            ThemeSwitcherCard(
-                themeStyle = settings.themeStyle,
-                colorMode = settings.colorMode,
-                onSelectStyle = { viewModel.setThemeStyle(it) },
-                onSelectColorMode = { viewModel.setColorMode(it) }
-            )
-
-            // Study & TTS Parameters
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(radii.lg),
-                color = colors.surface,
-                border = BorderStroke(1.dp, colors.border)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text("学习配额与朗读参数", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-
-                    Column {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("每日新学上限", fontSize = 13.sp, color = colors.textSecondary)
-                            Text("${settings.dailyNewLimit} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                        }
-                        Slider(
-                            value = settings.dailyNewLimit.toFloat(),
-                            onValueChange = { viewModel.setDailyNewLimit(it.toInt()) },
-                            valueRange = 5f..60f
-                        )
-                    }
-
-                    Column {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("每日复习上限", fontSize = 13.sp, color = colors.textSecondary)
-                            Text("${settings.dailyReviewLimit} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                        }
-                        Slider(
-                            value = settings.dailyReviewLimit.toFloat(),
-                            onValueChange = { viewModel.setDailyReviewLimit(it.toInt()) },
-                            valueRange = 20f..250f
-                        )
-                    }
-
-                    Column {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("朗读语速（默认 0.88x）", fontSize = 13.sp, color = colors.textSecondary)
-                            Text(String.format("%.2fx", settings.ttsRate), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                        }
-                        Slider(
-                            value = settings.ttsRate,
-                            onValueChange = { viewModel.setTtsRate(it) },
-                            valueRange = 0.6f..1.3f
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("复习间隔微调（Fuzz）", fontSize = 13.sp, color = colors.textPrimary)
-                            Text("默认关闭以保持 Web / Android 调度一致", fontSize = 11.sp, color = colors.textMuted)
-                        }
-                        Switch(
-                            checked = settings.enableFuzz,
-                            onCheckedChange = { viewModel.setEnableFuzz(it) }
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("出题自动朗读原句", fontSize = 13.sp, color = colors.textPrimary)
-                            Text("使用 tts_text 破读音修正朗读", fontSize = 11.sp, color = colors.textMuted)
-                        }
-                        Switch(
-                            checked = settings.autoPlayTts,
-                            onCheckedChange = { viewModel.setAutoPlayTts(it) }
-                        )
-                    }
-                }
-            }
-
-            // SAF Cross-Platform Backup (sinodrill-backup-v1.json)
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(radii.lg),
-                color = colors.surface,
-                border = BorderStroke(1.dp, colors.border)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text("跨端 JSON 备份互通（Web ↔ Android）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                    Text(
-                        text = "遵循 sinodrill-backup-v1 契约，保留未安装教材分册的孤儿进度。",
-                        fontSize = 12.sp,
-                        color = colors.textMuted
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Button(
-                            onClick = {
-                                val stamp = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
-                                exportLauncher.launch("sinodrill-backup-v1-$stamp.json")
-                            },
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(radii.md)
-                        ) {
-                            Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("导出备份", fontSize = 13.sp)
-                        }
-                        OutlinedButton(
-                            onClick = { importLauncher.launch(arrayOf("application/json")) },
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(radii.md)
-                        ) {
-                            Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("导入备份", fontSize = 13.sp)
-                        }
-                    }
-
-                    if (uiState.statusMessage != null) {
-                        Text(uiState.statusMessage!!, fontSize = 12.sp, color = colors.success)
-                    }
-                    if (uiState.errorMessage != null) {
-                        Text(uiState.errorMessage!!, fontSize = 12.sp, color = colors.error)
-                    }
-                    if (uiState.missingPackIds.isNotEmpty()) {
-                        Surface(
-                            shape = RoundedCornerShape(radii.md),
-                            color = colors.warningBg
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = "备份中包含本机尚未安装的教材分册：${uiState.missingPackIds.joinToString("、")}（进度已安全保存）",
-                                    fontSize = 12.sp,
-                                    color = colors.warning
-                                )
-                                Button(onClick = { viewModel.downloadMissingPacks() }) {
-                                    Text("一键补齐下载", fontSize = 12.sp)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Cloud Sync (EdgeOne KV/R2)
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(radii.lg),
-                color = colors.surface,
-                border = BorderStroke(1.dp, colors.border)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text("极简跨端云同步", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                    OutlinedTextField(
-                        value = settings.syncKey,
-                        onValueChange = { viewModel.saveSyncKey(it) },
-                        label = { Text("Sync Key（24–128位）", fontSize = 12.sp) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { viewModel.generateSyncKey() }) {
-                            Icon(Icons.Outlined.Key, contentDescription = null, modifier = Modifier.size(15.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text("生成口令", fontSize = 12.sp)
-                        }
-                        val validKey = CloudSyncClient.isValidSyncKey(settings.syncKey)
-                        Button(
-                            onClick = { viewModel.syncBidirectional(false) },
-                            enabled = validKey && !uiState.syncBusy
-                        ) {
-                            Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text("双向同步", fontSize = 12.sp)
-                        }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        val validKey = CloudSyncClient.isValidSyncKey(settings.syncKey)
-                        OutlinedButton(
-                            onClick = { viewModel.pullOnly(false) },
-                            enabled = validKey && !uiState.syncBusy,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Icon(Icons.Outlined.CloudDownload, contentDescription = null, modifier = Modifier.size(15.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text("仅拉取合并", fontSize = 12.sp)
-                        }
-                        OutlinedButton(
-                            onClick = { viewModel.pushOnly() },
-                            enabled = validKey && !uiState.syncBusy,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(15.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text("仅推送", fontSize = 12.sp)
-                        }
-                    }
-                    if (uiState.syncStatus != null) {
-                        Text(uiState.syncStatus!!, fontSize = 12.sp, color = colors.success)
-                    }
-                    if (uiState.syncError != null) {
-                        Text(uiState.syncError!!, fontSize = 12.sp, color = colors.error)
-                    }
-                }
-            }
-
-            // App Version & Update Check
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(radii.lg),
-                color = colors.surface,
-                border = BorderStroke(1.dp, colors.border)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column {
-                            Text("应用版本 v${BuildConfig.VERSION_NAME}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                            Text("Build ${BuildConfig.VERSION_CODE} · ${BuildConfig.APPLICATION_ID}", fontSize = 11.sp, color = colors.textMuted)
-                        }
-                        OutlinedButton(
-                            onClick = { viewModel.checkForUpdates() },
-                            enabled = !uiState.updateChecking
-                        ) {
-                            Icon(Icons.Outlined.SystemUpdate, contentDescription = null, modifier = Modifier.size(15.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(if (uiState.updateChecking) "检查中…" else "检查更新", fontSize = 12.sp)
-                        }
-                    }
-                    if (uiState.updateStatus != null) {
-                        Text(uiState.updateStatus!!, fontSize = 12.sp, color = colors.textSecondary)
-                    }
-                }
-            }
-        }
-    }
+    SettingsScreenContent(
+        settings = settings,
+        uiState = uiState,
+        onBack = onBack,
+        onSelectStyle = viewModel::setThemeStyle,
+        onSelectColorMode = viewModel::setColorMode,
+        onDailyNewLimitChange = viewModel::setDailyNewLimit,
+        onDailyReviewLimitChange = viewModel::setDailyReviewLimit,
+        onTtsRateChange = viewModel::setTtsRate,
+        onEnableFuzzChange = viewModel::setEnableFuzz,
+        onAutoPlayTtsChange = viewModel::setAutoPlayTts,
+        onExportBackupClick = {
+            val stamp = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
+            exportLauncher.launch("sinodrill-backup-v1-$stamp.json")
+        },
+        onImportBackupClick = { importLauncher.launch(arrayOf("application/json")) },
+        onDownloadMissingPacks = viewModel::downloadMissingPacks,
+        onSyncKeyChange = viewModel::saveSyncKey,
+        onGenerateSyncKey = viewModel::generateSyncKey,
+        onSyncBidirectional = { viewModel.syncBidirectional(false) },
+        onPullOnly = { viewModel.pullOnly(false) },
+        onPushOnly = viewModel::pushOnly,
+        onCheckForUpdates = viewModel::checkForUpdates
+    )
 
     val activeUpdateState = updateDialogState
     if (activeUpdateState != null) {
@@ -477,5 +202,329 @@ fun SettingsScreen(
                 }
             }
         )
+    }
+}
+
+@Composable
+fun SettingsScreenContent(
+    settings: UserSettingsState,
+    uiState: SettingsUiState,
+    onBack: () -> Unit,
+    onSelectStyle: (ThemeStyle) -> Unit,
+    onSelectColorMode: (ColorMode) -> Unit,
+    onDailyNewLimitChange: (Int) -> Unit,
+    onDailyReviewLimitChange: (Int) -> Unit,
+    onTtsRateChange: (Float) -> Unit,
+    onEnableFuzzChange: (Boolean) -> Unit,
+    onAutoPlayTtsChange: (Boolean) -> Unit,
+    onExportBackupClick: () -> Unit,
+    onImportBackupClick: () -> Unit,
+    onDownloadMissingPacks: () -> Unit,
+    onSyncKeyChange: (String) -> Unit,
+    onGenerateSyncKey: () -> Unit,
+    onSyncBidirectional: () -> Unit,
+    onPullOnly: () -> Unit,
+    onPushOnly: () -> Unit,
+    onCheckForUpdates: () -> Unit
+) {
+    val colors = LocalSinoDrillColors.current
+    val radii = LocalSinoDrillRadii.current
+    val style = LocalSinoDrillStyle.current
+    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+
+    Scaffold(
+        containerColor = colors.background,
+        topBar = {
+            Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
+                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "返回", tint = colors.textPrimary)
+                        }
+                        Text(
+                            text = "设置与跨端数据备份",
+                            fontFamily = readingFont,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                    }
+                    HorizontalDivider(color = colors.divider)
+                }
+            }
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            ThemeSwitcherCard(
+                themeStyle = settings.themeStyle,
+                colorMode = settings.colorMode,
+                onSelectStyle = onSelectStyle,
+                onSelectColorMode = onSelectColorMode
+            )
+
+            // Study & TTS Parameters
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.lg),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text("学习配额与朗读参数", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+
+                    Column {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("每日新学上限", fontSize = 13.sp, color = colors.textSecondary)
+                            Text("${settings.dailyNewLimit} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                        }
+                        Slider(
+                            value = settings.dailyNewLimit.toFloat(),
+                            onValueChange = { onDailyNewLimitChange(it.toInt()) },
+                            valueRange = 5f..60f
+                        )
+                    }
+
+                    Column {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("每日复习上限", fontSize = 13.sp, color = colors.textSecondary)
+                            Text("${settings.dailyReviewLimit} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                        }
+                        Slider(
+                            value = settings.dailyReviewLimit.toFloat(),
+                            onValueChange = { onDailyReviewLimitChange(it.toInt()) },
+                            valueRange = 20f..250f
+                        )
+                    }
+
+                    Column {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("朗读语速（默认 0.88x）", fontSize = 13.sp, color = colors.textSecondary)
+                            Text(String.format("%.2fx", settings.ttsRate), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                        }
+                        Slider(
+                            value = settings.ttsRate,
+                            onValueChange = onTtsRateChange,
+                            valueRange = 0.6f..1.3f
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("复习间隔微调（Fuzz）", fontSize = 13.sp, color = colors.textPrimary)
+                            Text("默认关闭以保持 Web / Android 调度一致", fontSize = 11.sp, color = colors.textMuted)
+                        }
+                        Switch(
+                            checked = settings.enableFuzz,
+                            onCheckedChange = onEnableFuzzChange
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("出题自动朗读原句", fontSize = 13.sp, color = colors.textPrimary)
+                            Text("使用 tts_text 破读音修正朗读", fontSize = 11.sp, color = colors.textMuted)
+                        }
+                        Switch(
+                            checked = settings.autoPlayTts,
+                            onCheckedChange = onAutoPlayTtsChange
+                        )
+                    }
+                }
+            }
+
+            // SAF Cross-Platform Backup (sinodrill-backup-v1.json)
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.lg),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text("跨端 JSON 备份互通（Web ↔ Android）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                    Text(
+                        text = "遵循 sinodrill-backup-v1 契约，保留未安装教材分册的孤儿进度。",
+                        fontSize = 12.sp,
+                        color = colors.textMuted
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Button(
+                            onClick = onExportBackupClick,
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(radii.md)
+                        ) {
+                            Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("导出备份", fontSize = 13.sp)
+                        }
+                        OutlinedButton(
+                            onClick = onImportBackupClick,
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(radii.md)
+                        ) {
+                            Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("导入备份", fontSize = 13.sp)
+                        }
+                    }
+
+                    if (uiState.statusMessage != null) {
+                        Text(uiState.statusMessage, fontSize = 12.sp, color = colors.success)
+                    }
+                    if (uiState.errorMessage != null) {
+                        Text(uiState.errorMessage, fontSize = 12.sp, color = colors.error)
+                    }
+                    if (uiState.missingPackIds.isNotEmpty()) {
+                        Surface(
+                            shape = RoundedCornerShape(radii.md),
+                            color = colors.warningBg
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "备份中包含本机尚未安装的教材分册：${uiState.missingPackIds.joinToString("、")}（进度已安全保存）",
+                                    fontSize = 12.sp,
+                                    color = colors.warning
+                                )
+                                Button(onClick = onDownloadMissingPacks) {
+                                    Text("一键补齐下载", fontSize = 12.sp)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Cloud Sync (EdgeOne KV/R2)
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.lg),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text("极简跨端云同步", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                    OutlinedTextField(
+                        value = settings.syncKey,
+                        onValueChange = onSyncKeyChange,
+                        label = { Text("Sync Key（24–128位）", fontSize = 12.sp) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = onGenerateSyncKey) {
+                            Icon(Icons.Outlined.Key, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("生成口令", fontSize = 12.sp)
+                        }
+                        val validKey = CloudSyncClient.isValidSyncKey(settings.syncKey)
+                        Button(
+                            onClick = onSyncBidirectional,
+                            enabled = validKey && !uiState.syncBusy
+                        ) {
+                            Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("双向同步", fontSize = 12.sp)
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val validKey = CloudSyncClient.isValidSyncKey(settings.syncKey)
+                        OutlinedButton(
+                            onClick = onPullOnly,
+                            enabled = validKey && !uiState.syncBusy,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Outlined.CloudDownload, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("仅拉取合并", fontSize = 12.sp)
+                        }
+                        OutlinedButton(
+                            onClick = onPushOnly,
+                            enabled = validKey && !uiState.syncBusy,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("仅推送", fontSize = 12.sp)
+                        }
+                    }
+                    if (uiState.syncStatus != null) {
+                        Text(uiState.syncStatus, fontSize = 12.sp, color = colors.success)
+                    }
+                    if (uiState.syncError != null) {
+                        Text(uiState.syncError, fontSize = 12.sp, color = colors.error)
+                    }
+                }
+            }
+
+            // App Version & Update Check
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.lg),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text("应用版本 v${BuildConfig.VERSION_NAME}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                            Text("Build ${BuildConfig.VERSION_CODE} · ${BuildConfig.APPLICATION_ID}", fontSize = 11.sp, color = colors.textMuted)
+                        }
+                        OutlinedButton(
+                            onClick = onCheckForUpdates,
+                            enabled = !uiState.updateChecking
+                        ) {
+                            Icon(Icons.Outlined.SystemUpdate, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(if (uiState.updateChecking) "检查中…" else "检查更新", fontSize = 12.sp)
+                        }
+                    }
+                    if (uiState.updateStatus != null) {
+                        Text(uiState.updateStatus, fontSize = 12.sp, color = colors.textSecondary)
+                    }
+                }
+            }
+        }
     }
 }

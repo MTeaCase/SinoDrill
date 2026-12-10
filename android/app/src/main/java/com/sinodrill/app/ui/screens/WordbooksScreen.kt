@@ -20,13 +20,14 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.WifiOff
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -54,20 +55,48 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.ui.components.ThemeSwitcherCard
+import com.sinodrill.app.ui.viewmodel.WordbooksUiState
 import com.sinodrill.app.ui.viewmodel.WordbooksViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordbooksScreen(
     onStartStudy: (wordbookId: String) -> Unit,
     viewModel: WordbooksViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    WordbooksScreenContent(
+        state = state,
+        onSelectStageFilter = viewModel::setStageFilter,
+        onSelectWordbook = viewModel::selectWordbook,
+        onStartStudy = onStartStudy,
+        onInstallPack = { viewModel.installPack(it) },
+        onUninstallPack = viewModel::uninstallPack,
+        onInstallAllDevPacks = viewModel::installAllDevTextbookPacks,
+        onSelectStyle = viewModel::setThemeStyle,
+        onSelectColorMode = viewModel::setColorMode
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WordbooksScreenContent(
+    state: WordbooksUiState,
+    onSelectStageFilter: (String) -> Unit,
+    onSelectWordbook: (String) -> Unit,
+    onStartStudy: (wordbookId: String) -> Unit,
+    onInstallPack: (RegistryPackItem) -> Unit,
+    onUninstallPack: (String) -> Unit,
+    onInstallAllDevPacks: () -> Unit,
+    onSelectStyle: (ThemeStyle) -> Unit,
+    onSelectColorMode: (ColorMode) -> Unit
+) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
@@ -87,7 +116,7 @@ fun WordbooksScreen(
             .background(colors.background)
             .statusBarsPadding()
     ) {
-        // Header
+        // Header matching 04_wordbooks_minimal_light.png
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -109,23 +138,27 @@ fun WordbooksScreen(
                 )
             }
             Surface(
-                shape = RoundedCornerShape(radii.sm),
+                shape = RoundedCornerShape(radii.pill),
                 color = colors.successBg
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Icon(Icons.Outlined.WifiOff, contentDescription = null, tint = colors.success, modifier = Modifier.size(14.dp))
-                    Text("离线可用", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.Medium)
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .background(colors.success, CircleShape)
+                    )
+                    Text("离线可用", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
@@ -138,7 +171,7 @@ fun WordbooksScreen(
                     tabs.forEachIndexed { idx, (key, label) ->
                         SegmentedButton(
                             selected = state.stageFilter == key,
-                            onClick = { viewModel.setStageFilter(key) },
+                            onClick = { onSelectStageFilter(key) },
                             shape = SegmentedButtonDefaults.itemShape(index = idx, count = tabs.size),
                             colors = SegmentedButtonDefaults.colors(
                                 activeContainerColor = colors.surface,
@@ -147,7 +180,7 @@ fun WordbooksScreen(
                                 inactiveContentColor = colors.textSecondary
                             )
                         ) {
-                            Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -164,7 +197,8 @@ fun WordbooksScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(radii.lg),
                     color = colors.surface,
-                    border = BorderStroke(1.dp, if (isActive) colors.primary else colors.border)
+                    border = BorderStroke(1.dp, if (isActive) colors.primary.copy(alpha = 0.65f) else colors.border),
+                    shadowElevation = if (isActive) 1.dp else 0.dp
                 ) {
                     Row(modifier = Modifier.height(IntrinsicSize.Min)) {
                         if (isActive) {
@@ -172,8 +206,7 @@ fun WordbooksScreen(
                                 modifier = Modifier
                                     .width(4.dp)
                                     .fillMaxHeight()
-                                    .padding(vertical = 14.dp)
-                                    .background(colors.primary, RoundedCornerShape(topEnd = 4.dp, bottomEnd = 4.dp))
+                                    .background(colors.primary)
                             )
                         }
                         Column(
@@ -187,35 +220,37 @@ fun WordbooksScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Surface(shape = RoundedCornerShape(radii.xs), color = colors.surfaceVariant) {
+                                Text(
+                                    text = if (isActive) "当前学习词书" else "可选词书",
+                                    fontSize = 12.sp,
+                                    color = if (isActive) colors.primary else colors.textMuted,
+                                    fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal
+                                )
+                                Surface(shape = RoundedCornerShape(radii.pill), color = colors.primaryContainer) {
                                     Text(
                                         text = when (wb.kind) {
                                             "exam_core" -> "核心考纲 · 已内置"
                                             "grammar_special" -> "语法专项 · 已内置"
-                                            else -> "统编版教材词书"
+                                            else -> "统编版教材"
                                         },
                                         fontSize = 11.sp,
-                                        color = colors.textSecondary,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                        fontWeight = FontWeight.Medium,
+                                        color = colors.onPrimaryContainer,
+                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
                                     )
-                                }
-                                if (isActive) {
-                                    Text("当前学习中", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                                } else {
-                                    Surface(onClick = { viewModel.selectWordbook(wb.wordbookId) }, color = colors.surface) {
-                                        Text("设为当前词书", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                                    }
                                 }
                             }
 
-                            Text(
-                                text = wb.title,
-                                fontFamily = readingFont,
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary
-                            )
-                            Text(wb.description, fontSize = 12.sp, color = colors.textMuted)
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = wb.title,
+                                    fontFamily = readingFont,
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.textPrimary
+                                )
+                                Text(wb.description, fontSize = 12.sp, color = colors.textMuted)
+                            }
 
                             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                 Row(
@@ -229,7 +264,7 @@ fun WordbooksScreen(
                                     )
                                     Text(
                                         text = "$pct%",
-                                        style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                                        style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
                                         color = colors.secondary
                                     )
                                 }
@@ -250,14 +285,31 @@ fun WordbooksScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = "FSRS 今日待复习 ${summary.dueCount} 项",
-                                    style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
-                                    color = colors.textMuted
-                                )
+                                Surface(
+                                    shape = RoundedCornerShape(radii.sm),
+                                    color = colors.surfaceVariant
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    ) {
+                                        Icon(
+                                            Icons.Outlined.Schedule,
+                                            contentDescription = null,
+                                            tint = colors.primary,
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                        Text(
+                                            text = "FSRS 今日待复习 ${summary.dueCount} 项",
+                                            style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
+                                            color = colors.textSecondary
+                                        )
+                                    }
+                                }
                                 Button(
                                     onClick = {
-                                        viewModel.selectWordbook(wb.wordbookId)
+                                        onSelectWordbook(wb.wordbookId)
                                         onStartStudy(wb.wordbookId)
                                     },
                                     shape = RoundedCornerShape(radii.md),
@@ -266,7 +318,7 @@ fun WordbooksScreen(
                                         contentColor = colors.onPrimary
                                     )
                                 ) {
-                                    Text("继续刷题", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                    Text("继续刷题", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                 }
                             }
                         }
@@ -289,14 +341,14 @@ fun WordbooksScreen(
                         color = colors.textPrimary
                     )
                     Text(
-                        text = "共 ${state.textbookPacks.size} 册 · SHA-256 校验",
+                        text = "共 ${state.textbookPacks.size} 册 · 按需离线下载",
                         fontSize = 11.sp,
                         color = colors.textMuted
                     )
                 }
                 if (state.hasLocalDevTextbooks) {
                     OutlinedButton(
-                        onClick = { viewModel.installAllDevTextbookPacks() },
+                        onClick = onInstallAllDevPacks,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 8.dp),
@@ -307,7 +359,7 @@ fun WordbooksScreen(
                 }
                 if (state.errorMessage != null) {
                     Text(
-                        text = state.errorMessage!!,
+                        text = state.errorMessage,
                         fontSize = 12.sp,
                         color = colors.error,
                         modifier = Modifier.padding(top = 4.dp)
@@ -335,11 +387,11 @@ fun WordbooksScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
                                 text = pack.title,
                                 fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium,
+                                fontWeight = FontWeight.SemiBold,
                                 color = colors.textPrimary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -359,18 +411,18 @@ fun WordbooksScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Surface(shape = RoundedCornerShape(radii.sm), color = colors.successBg) {
+                                Surface(shape = RoundedCornerShape(radii.pill), color = colors.successBg) {
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(3.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.success, modifier = Modifier.size(14.dp))
                                         Text("已安装", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                                 IconButton(
-                                    onClick = { viewModel.uninstallPack(pack.packId) },
+                                    onClick = { onUninstallPack(pack.packId) },
                                     modifier = Modifier.size(36.dp)
                                 ) {
                                     Icon(Icons.Outlined.DeleteOutline, contentDescription = "卸载", tint = colors.textMuted, modifier = Modifier.size(18.dp))
@@ -390,7 +442,7 @@ fun WordbooksScreen(
                             }
                         } else {
                             OutlinedButton(
-                                onClick = { viewModel.installPack(pack) },
+                                onClick = { onInstallPack(pack) },
                                 modifier = Modifier.heightIn(min = 40.dp),
                                 shape = RoundedCornerShape(radii.sm),
                                 border = BorderStroke(1.dp, colors.primary)
@@ -408,8 +460,8 @@ fun WordbooksScreen(
                 ThemeSwitcherCard(
                     themeStyle = state.themeStyle,
                     colorMode = state.colorMode,
-                    onSelectStyle = { viewModel.setThemeStyle(it) },
-                    onSelectColorMode = { viewModel.setColorMode(it) }
+                    onSelectStyle = onSelectStyle,
+                    onSelectColorMode = onSelectColorMode
                 )
             }
         }
