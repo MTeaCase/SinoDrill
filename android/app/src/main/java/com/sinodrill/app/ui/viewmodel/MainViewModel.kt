@@ -1,0 +1,71 @@
+package com.sinodrill.app.ui.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.tts.TtsController
+import com.sinodrill.app.data.pack.PackInstallProgress
+import com.sinodrill.app.data.pack.PackRepository
+import com.sinodrill.app.data.prefs.UserPreferencesRepository
+import com.sinodrill.app.data.prefs.UserSettingsState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+sealed interface BootstrapState {
+    data class Loading(val progress: PackInstallProgress? = null) : BootstrapState
+    data object Ready : BootstrapState
+    data class Error(val message: String) : BootstrapState
+}
+
+@HiltViewModel
+class MainViewModel @Inject constructor(
+    private val packRepository: PackRepository,
+    private val preferences: UserPreferencesRepository,
+    val ttsController: TtsController
+) : ViewModel() {
+
+    val settings: StateFlow<UserSettingsState> = preferences.settingsFlow.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        UserSettingsState()
+    )
+
+    private val _bootstrapState = MutableStateFlow<BootstrapState>(BootstrapState.Loading())
+    val bootstrapState: StateFlow<BootstrapState> = _bootstrapState.asStateFlow()
+
+    init {
+        retrySeed()
+    }
+
+    fun retrySeed() {
+        viewModelScope.launch {
+            _bootstrapState.value = BootstrapState.Loading()
+            runCatching {
+                packRepository.ensureCorePackSeeded { progress ->
+                    _bootstrapState.value = BootstrapState.Loading(progress)
+                }
+            }.onSuccess {
+                _bootstrapState.value = BootstrapState.Ready
+            }.onFailure { err ->
+                _bootstrapState.value = BootstrapState.Error(
+                    err.message ?: "核心离线词库初始化失败"
+                )
+            }
+        }
+    }
+
+    fun setThemeStyle(style: ThemeStyle) {
+        viewModelScope.launch { preferences.setThemeStyle(style) }
+    }
+
+    fun setColorMode(mode: ColorMode) {
+        viewModelScope.launch { preferences.setColorMode(mode) }
+    }
+}

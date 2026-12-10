@@ -1,0 +1,290 @@
+package com.sinodrill.app.core.backup
+
+import com.sinodrill.app.BuildConfig
+import com.sinodrill.app.core.model.BackupV1
+import com.sinodrill.app.data.pack.Sha256Util
+import com.sinodrill.app.data.prefs.UserPreferencesRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.security.SecureRandom
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Serializable
+private data class SyncPushResponse(
+    val ok: Boolean = true,
+    val updated_at: String? = null,
+    val etag: String? = null,
+    val size_bytes: Long = 0L,
+    val backend: String? = null
+)
+
+@Serializable
+private data class CanonicalProgressDigest(
+    val sense_states: List<com.sinodrill.app.core.model.BackupSenseState>,
+    val drill_states: List<com.sinodrill.app.core.model.BackupDrillState>,
+    val review_logs: List<com.sinodrill.app.core.model.BackupReviewLog>,
+    val bookmarks: List<com.sinodrill.app.core.model.BackupBookmark>
+)
+
+@Serializable
+private data class CanonicalStateDigest(
+    val settings: com.sinodrill.app.core.model.BackupUserSettings,
+    val sense_states: List<com.sinodrill.app.core.model.BackupSenseState>,
+    val drill_states: List<com.sinodrill.app.core.model.BackupDrillState>,
+    val review_logs: List<com.sinodrill.app.core.model.BackupReviewLog>,
+    val bookmarks: List<com.sinodrill.app.core.model.BackupBookmark>,
+    val installed_packs: List<com.sinodrill.app.core.model.BackupInstalledPack>
+)
+
+sealed interface PullResult {
+    data class NotModified(val etag: String?, val updatedAt: String?, val backend: String?) : PullResult
+    data object NotFound : PullResult
+    data class Merged(
+        val etag: String?,
+        val updatedAt: String?,
+        val backend: String?,
+        val remoteBackup: BackupV1,
+        val summary: ImportBackupSummary
+    ) : PullResult
+}
+
+data class PushResult(
+    val updatedAt: String,
+    val etag: String?,
+    val sizeBytes: Long,
+    val backend: String?
+)
+
+data class CloudSyncResult(
+    val action: Action,
+    val etag: String?,
+    val updatedAt: String?,
+    val backend: String?,
+    val summary: ImportBackupSummary? = null
+) {
+    enum class Action {
+        UP_TO_DATE,
+        PULLED_ONLY,
+        PUSHED_INITIAL,
+        PUSHED_LOCAL_CHANGES,
+        MERGED_AND_PUSHED
+    }
+}
+
+@Singleton
+class CloudSyncClient @Inject constructor(
+    private val okHttpClient: OkHttpClient,
+    private val backupManager: BackupManager,
+    private val preferences: UserPreferencesRepository,
+    private val json: Json
+) {
+    companion object {
+        private val SYNC_KEY_REGEX = Regex("^[A-Za-z0-9_-]{24,128}$")
+        private const val ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
+        fun isValidSyncKey(key: String): Boolean = SYNC_KEY_REGEX.matches(key.trim())
+
+        fun generateSyncKey(length: Int = 32): String {
+            val len = length.coerceIn(24, 128)
+            val rng = SecureRandom()
+            val bytes = ByteArray(len)
+            rng.nextBytes(bytes)
+            return buildString(len) {
+                for (b in bytes) {
+                    append(ALPHABET[b.toInt() and 63])
+                }
+            }
+        }
+    }
+
+    private val baseUrl: String
+        get() = BuildConfig.SYNC_API_BASE_URL.trimEnd('/')
+
+    private fun computeProgressHash(backup: BackupV1): String {
+        val canonical = CanonicalProgressDigest(
+            sense_states = backup.senseStates.sortedBy { it.senseId },
+            drill_states = backup.drillStates.sortedBy { it.drillId },
+            review_logs = backup.reviewLogs.sortedBy { it.logId },
+            bookmarks = backup.bookmarks.sortedBy { "${it.targetType}:${it.targetId}" }
+        )
+        return Sha256Util.sha256Hex(json.encodeToString(canonical))
+    }
+
+    private fun computeStateHash(backup: BackupV1): String {
+        val canonical = CanonicalStateDigest(
+            settings = backup.settings,
+            sense_states = backup.senseStates.sortedBy { it.senseId },
+            drill_states = backup.drillStates.sortedBy { it.drillId },
+            review_logs = backup.reviewLogs.sortedBy { it.logId },
+            bookmarks = backup.bookmarks.sortedBy { "${it.targetType}:${it.targetId}" },
+            installed_packs = backup.installedPacks.sortedBy { it.packId }
+        )
+        return Sha256Util.sha256Hex(json.encodeToString(canonical))
+    }
+
+    suspend fun pull(syncKey: String, overwriteSettings: Boolean = false): PullResult =
+        withContext(Dispatchers.IO) {
+            val cleanKey = syncKey.trim()
+            require(isValidSyncKey(cleanKey)) {
+                "Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符"
+            }
+            val prefs = preferences.getCurrentSettings()
+            val reqBuilder = Request.Builder()
+                .url("$baseUrl/api/sync/pull")
+                .header("X-Sync-Key", cleanKey)
+                .get()
+            if (!prefs.syncEtag.isNullOrBlank()) {
+                reqBuilder.header("If-None-Match", prefs.syncEtag)
+            }
+
+            okHttpClient.newCall(reqBuilder.build()).execute().use { res ->
+                when (res.code) {
+                    304 -> {
+                        val nextEtag = res.header("ETag") ?: prefs.syncEtag
+                        val nextUpdated = res.header("X-Sync-Updated-At") ?: prefs.syncUpdatedAt
+                        val backend = res.header("X-Sync-Backend")
+                        preferences.saveSyncRemoteMeta(
+                            etag = nextEtag,
+                            updatedAt = nextUpdated,
+                            updateEtag = true,
+                            updateUpdatedAt = true
+                        )
+                        PullResult.NotModified(nextEtag, nextUpdated, backend)
+                    }
+                    404 -> PullResult.NotFound
+                    in 200..299 -> {
+                        val bodyStr = res.body?.string() ?: error("空响应体")
+                        val remoteBackup = backupManager.decodeAndValidate(bodyStr)
+                        val summary = backupManager.importBackupObject(
+                            backup = remoteBackup,
+                            mode = BackupImportMode.SMART_MERGE,
+                            overwriteSettings = overwriteSettings,
+                            applyPreferences = true
+                        )
+                        val nextEtag = res.header("ETag")
+                        val nextUpdated = res.header("X-Sync-Updated-At") ?: remoteBackup.exportedAt
+                        val backend = res.header("X-Sync-Backend")
+                        preferences.saveSyncRemoteMeta(
+                            etag = nextEtag,
+                            updatedAt = nextUpdated,
+                            updateEtag = true,
+                            updateUpdatedAt = true
+                        )
+                        PullResult.Merged(nextEtag, nextUpdated, backend, remoteBackup, summary)
+                    }
+                    else -> error("云端拉取失败 (${res.code})")
+                }
+            }
+        }
+
+    suspend fun push(syncKey: String): PushResult = withContext(Dispatchers.IO) {
+        val cleanKey = syncKey.trim()
+        require(isValidSyncKey(cleanKey)) {
+            "Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符"
+        }
+        val payload = backupManager.exportBackup()
+        val bodyJson = backupManager.encodeBackup(payload)
+        val req = Request.Builder()
+            .url("$baseUrl/api/sync/push")
+            .header("X-Sync-Key", cleanKey)
+            .post(bodyJson.toRequestBody("application/json; charset=utf-8".toMediaType()))
+            .build()
+
+        okHttpClient.newCall(req).execute().use { res ->
+            if (!res.isSuccessful) {
+                error("云端推送失败 (${res.code})")
+            }
+            val raw = res.body?.string().orEmpty()
+            val parsed = runCatching { json.decodeFromString<SyncPushResponse>(raw) }.getOrNull()
+            val etag = parsed?.etag ?: res.header("ETag")
+            val updatedAt = parsed?.updated_at ?: res.header("X-Sync-Updated-At") ?: payload.exportedAt
+            val backend = parsed?.backend ?: res.header("X-Sync-Backend")
+            val stateHash = computeStateHash(payload)
+            preferences.saveSyncRemoteMeta(
+                etag = etag,
+                updatedAt = updatedAt,
+                contentHash = stateHash,
+                updateEtag = true,
+                updateUpdatedAt = true,
+                updateContentHash = true
+            )
+            PushResult(
+                updatedAt = updatedAt,
+                etag = etag,
+                sizeBytes = parsed?.size_bytes ?: bodyJson.toByteArray().size.toLong(),
+                backend = backend
+            )
+        }
+    }
+
+    suspend fun sync(syncKey: String, overwriteSettings: Boolean = false): CloudSyncResult {
+        return when (val pullRes = pull(syncKey, overwriteSettings)) {
+            is PullResult.NotFound -> {
+                val pushRes = push(syncKey)
+                CloudSyncResult(
+                    action = CloudSyncResult.Action.PUSHED_INITIAL,
+                    etag = pushRes.etag,
+                    updatedAt = pushRes.updatedAt,
+                    backend = pushRes.backend
+                )
+            }
+            is PullResult.NotModified -> {
+                val localBackup = backupManager.exportBackup()
+                val localHash = computeStateHash(localBackup)
+                val storedHash = preferences.getCurrentSettings().syncContentHash
+                if (storedHash != null && storedHash == localHash) {
+                    CloudSyncResult(
+                        action = CloudSyncResult.Action.UP_TO_DATE,
+                        etag = pullRes.etag,
+                        updatedAt = pullRes.updatedAt,
+                        backend = pullRes.backend
+                    )
+                } else {
+                    val pushRes = push(syncKey)
+                    CloudSyncResult(
+                        action = CloudSyncResult.Action.PUSHED_LOCAL_CHANGES,
+                        etag = pushRes.etag,
+                        updatedAt = pushRes.updatedAt,
+                        backend = pushRes.backend
+                    )
+                }
+            }
+            is PullResult.Merged -> {
+                val mergedLocal = backupManager.exportBackup()
+                val mergedProgressHash = computeProgressHash(mergedLocal)
+                val remoteProgressHash = computeProgressHash(pullRes.remoteBackup)
+                val mergedStateHash = computeStateHash(mergedLocal)
+                if (mergedProgressHash == remoteProgressHash) {
+                    preferences.saveSyncRemoteMeta(
+                        contentHash = mergedStateHash,
+                        updateContentHash = true
+                    )
+                    CloudSyncResult(
+                        action = CloudSyncResult.Action.PULLED_ONLY,
+                        etag = pullRes.etag,
+                        updatedAt = pullRes.updatedAt,
+                        backend = pullRes.backend,
+                        summary = pullRes.summary
+                    )
+                } else {
+                    val pushRes = push(syncKey)
+                    CloudSyncResult(
+                        action = CloudSyncResult.Action.MERGED_AND_PUSHED,
+                        etag = pushRes.etag,
+                        updatedAt = pushRes.updatedAt,
+                        backend = pushRes.backend,
+                        summary = pullRes.summary
+                    )
+                }
+            }
+        }
+    }
+}

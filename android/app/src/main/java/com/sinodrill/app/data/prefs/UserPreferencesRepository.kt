@@ -1,0 +1,176 @@
+package com.sinodrill.app.data.prefs
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.doublePreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.ThemeStyle
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
+
+private val Context.userPrefsDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "sinodrill_settings"
+)
+
+data class UserSettingsState(
+    val themeStyle: ThemeStyle = ThemeStyle.PAPER,
+    val colorMode: ColorMode = ColorMode.SYSTEM,
+    val activeWordbookId: String = "wb_gk_120_shici",
+    val ttsRate: Float = 0.88f,
+    val dailyNewLimit: Int = 15,
+    val dailyReviewLimit: Int = 80,
+    val enableFuzz: Boolean = false,
+    val autoPlayTts: Boolean = false,
+    val syncKey: String = "",
+    val syncEtag: String? = null,
+    val syncUpdatedAt: String? = null,
+    val syncContentHash: String? = null
+)
+
+@Singleton
+class UserPreferencesRepository @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
+    private object Keys {
+        val THEME_STYLE = stringPreferencesKey("theme_style")
+        val COLOR_MODE = stringPreferencesKey("color_mode")
+        val ACTIVE_WORDBOOK_ID = stringPreferencesKey("active_wordbook_id")
+        val TTS_RATE = doublePreferencesKey("tts_rate")
+        val DAILY_NEW_LIMIT = intPreferencesKey("daily_new_limit")
+        val DAILY_REVIEW_LIMIT = intPreferencesKey("daily_review_limit")
+        val ENABLE_FUZZ = booleanPreferencesKey("enable_fuzz")
+        val AUTO_PLAY_TTS = booleanPreferencesKey("auto_play_tts")
+        val SYNC_KEY = stringPreferencesKey("sync_key")
+        val SYNC_ETAG = stringPreferencesKey("sync_etag")
+        val SYNC_UPDATED_AT = stringPreferencesKey("sync_updated_at")
+        val SYNC_CONTENT_HASH = stringPreferencesKey("sync_content_hash")
+    }
+
+    val settingsFlow: Flow<UserSettingsState> = context.userPrefsDataStore.data.map { prefs ->
+        UserSettingsState(
+            themeStyle = if (prefs[Keys.THEME_STYLE] == "minimal") ThemeStyle.MINIMAL else ThemeStyle.PAPER,
+            colorMode = when (prefs[Keys.COLOR_MODE]) {
+                "light" -> ColorMode.LIGHT
+                "dark" -> ColorMode.DARK
+                else -> ColorMode.SYSTEM
+            },
+            activeWordbookId = prefs[Keys.ACTIVE_WORDBOOK_ID] ?: "wb_gk_120_shici",
+            ttsRate = (prefs[Keys.TTS_RATE] ?: 0.88).toFloat().coerceIn(0.5f, 1.5f),
+            dailyNewLimit = (prefs[Keys.DAILY_NEW_LIMIT] ?: 15).coerceIn(1, 200),
+            dailyReviewLimit = (prefs[Keys.DAILY_REVIEW_LIMIT] ?: 80).coerceIn(1, 500),
+            enableFuzz = prefs[Keys.ENABLE_FUZZ] ?: false,
+            autoPlayTts = prefs[Keys.AUTO_PLAY_TTS] ?: false,
+            syncKey = prefs[Keys.SYNC_KEY] ?: "",
+            syncEtag = prefs[Keys.SYNC_ETAG],
+            syncUpdatedAt = prefs[Keys.SYNC_UPDATED_AT],
+            syncContentHash = prefs[Keys.SYNC_CONTENT_HASH]
+        )
+    }
+
+    suspend fun getCurrentSettings(): UserSettingsState = settingsFlow.first()
+
+    suspend fun setThemeStyle(style: ThemeStyle) {
+        context.userPrefsDataStore.edit { it[Keys.THEME_STYLE] = style.wireValue }
+    }
+
+    suspend fun setColorMode(mode: ColorMode) {
+        context.userPrefsDataStore.edit { it[Keys.COLOR_MODE] = mode.wireValue }
+    }
+
+    suspend fun setActiveWordbookId(wordbookId: String) {
+        context.userPrefsDataStore.edit { it[Keys.ACTIVE_WORDBOOK_ID] = wordbookId }
+    }
+
+    suspend fun setTtsRate(rate: Float) {
+        context.userPrefsDataStore.edit { it[Keys.TTS_RATE] = rate.coerceIn(0.5f, 1.5f).toDouble() }
+    }
+
+    suspend fun setDailyNewLimit(limit: Int) {
+        context.userPrefsDataStore.edit { it[Keys.DAILY_NEW_LIMIT] = limit.coerceIn(1, 200) }
+    }
+
+    suspend fun setDailyReviewLimit(limit: Int) {
+        context.userPrefsDataStore.edit { it[Keys.DAILY_REVIEW_LIMIT] = limit.coerceIn(1, 500) }
+    }
+
+    suspend fun setEnableFuzz(enabled: Boolean) {
+        context.userPrefsDataStore.edit { it[Keys.ENABLE_FUZZ] = enabled }
+    }
+
+    suspend fun setAutoPlayTts(enabled: Boolean) {
+        context.userPrefsDataStore.edit { it[Keys.AUTO_PLAY_TTS] = enabled }
+    }
+
+    suspend fun applyBackupSettings(
+        themeStyle: String,
+        colorMode: String,
+        activeWordbookId: String,
+        ttsRate: Double,
+        dailyNewLimit: Int,
+        dailyReviewLimit: Int,
+        enableFuzz: Boolean,
+        autoPlayTts: Boolean
+    ) {
+        context.userPrefsDataStore.edit { prefs ->
+            prefs[Keys.THEME_STYLE] = if (themeStyle == "minimal") "minimal" else "paper"
+            prefs[Keys.COLOR_MODE] = when (colorMode) {
+                "light", "dark", "system" -> colorMode
+                else -> "system"
+            }
+            prefs[Keys.ACTIVE_WORDBOOK_ID] = activeWordbookId
+            prefs[Keys.TTS_RATE] = ttsRate.coerceIn(0.5, 1.5)
+            prefs[Keys.DAILY_NEW_LIMIT] = dailyNewLimit.coerceIn(1, 200)
+            prefs[Keys.DAILY_REVIEW_LIMIT] = dailyReviewLimit.coerceIn(1, 500)
+            prefs[Keys.ENABLE_FUZZ] = enableFuzz
+            prefs[Keys.AUTO_PLAY_TTS] = autoPlayTts
+        }
+    }
+
+    suspend fun saveSyncKey(syncKey: String) {
+        val trimmed = syncKey.trim()
+        context.userPrefsDataStore.edit { prefs ->
+            val prev = prefs[Keys.SYNC_KEY] ?: ""
+            if (prev != trimmed) {
+                prefs.remove(Keys.SYNC_ETAG)
+                prefs.remove(Keys.SYNC_UPDATED_AT)
+                prefs.remove(Keys.SYNC_CONTENT_HASH)
+            }
+            if (trimmed.isNotEmpty()) {
+                prefs[Keys.SYNC_KEY] = trimmed
+            } else {
+                prefs.remove(Keys.SYNC_KEY)
+            }
+        }
+    }
+
+    suspend fun saveSyncRemoteMeta(
+        etag: String? = null,
+        updatedAt: String? = null,
+        contentHash: String? = null,
+        updateEtag: Boolean = false,
+        updateUpdatedAt: Boolean = false,
+        updateContentHash: Boolean = false
+    ) {
+        context.userPrefsDataStore.edit { prefs ->
+            if (updateEtag) {
+                if (etag != null) prefs[Keys.SYNC_ETAG] = etag else prefs.remove(Keys.SYNC_ETAG)
+            }
+            if (updateUpdatedAt) {
+                if (updatedAt != null) prefs[Keys.SYNC_UPDATED_AT] = updatedAt else prefs.remove(Keys.SYNC_UPDATED_AT)
+            }
+            if (updateContentHash) {
+                if (contentHash != null) prefs[Keys.SYNC_CONTENT_HASH] = contentHash else prefs.remove(Keys.SYNC_CONTENT_HASH)
+            }
+        }
+    }
+}
