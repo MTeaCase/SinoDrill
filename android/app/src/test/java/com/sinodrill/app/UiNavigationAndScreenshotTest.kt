@@ -16,10 +16,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import com.sinodrill.app.core.fsrs.FsrsCardSnapshot
 import com.sinodrill.app.core.fsrs.RatingPreview
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.EntriesShard
 import com.sinodrill.app.core.model.Entry
+import com.sinodrill.app.core.model.ExerciseMode
+import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.PackRegistry
 import com.sinodrill.app.core.model.Passage
 import com.sinodrill.app.core.model.PassagesShard
@@ -29,8 +32,10 @@ import com.sinodrill.app.core.model.SentencesShard
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.model.WordbooksShard
 import com.sinodrill.app.core.quiz.BuiltQuestion
+import com.sinodrill.app.core.quiz.QueueBucket
 import com.sinodrill.app.core.quiz.QueuedStudyItem
 import com.sinodrill.app.core.quiz.QuizEngine
+import java.time.Instant
 import com.sinodrill.app.core.theme.SinoDrillTheme
 import com.sinodrill.app.data.db.BookmarkEntity
 import com.sinodrill.app.data.prefs.UserSettingsState
@@ -337,13 +342,16 @@ class UiNavigationAndScreenshotTest {
         val targetSense = targetEntry.senses.first()
         val entrySentences = fx.sentences.filter { it.entryId == targetEntry.entryId }
 
+        val targetSentence = entrySentences.first { it.senseId == targetSense.senseId }
+        val allSenses = fx.entries.flatMap { it.senses }
         val contextQuestion = QuizEngine.buildContextChoiceQuestion(
             entry = targetEntry,
             targetSense = targetSense,
-            entrySentences = entrySentences,
-            recentSentenceIds = emptyList(),
-            allEntries = fx.entries,
-            reps = 0
+            sentence = targetSentence,
+            sameEntrySenses = targetEntry.senses,
+            conflictGroupSenses = emptyList(),
+            wordbookSenses = allSenses,
+            allSenses = allSenses
         )
 
         val bingCompareEntry = fx.entries.firstOrNull { it.entryId == targetEntry.entryId && it.senses.size >= 2 }
@@ -356,11 +364,13 @@ class UiNavigationAndScreenshotTest {
             reps = 3
         )
 
+        val dummyNow = Instant.parse("2026-12-10T12:00:00Z")
+        val dummySnap = FsrsCardSnapshot(FsrsCardState.New, dummyNow, 1.0, 4.0, 0.0, 1.0, 0, 0, 0, null)
         val previews = mapOf(
-            1 to RatingPreview(1, "重来", "1 分钟"),
-            2 to RatingPreview(2, "困难", "6 分钟"),
-            3 to RatingPreview(3, "良好", "10 分钟"),
-            4 to RatingPreview(4, "简单", "4 天")
+            1 to RatingPreview(1, "重来", "1 分钟", dummyNow, dummySnap),
+            2 to RatingPreview(2, "困难", "6 分钟", dummyNow, dummySnap),
+            3 to RatingPreview(3, "良好", "10 分钟", dummyNow, dummySnap),
+            4 to RatingPreview(4, "简单", "4 天", dummyNow, dummySnap)
         )
 
         var currentThemeStyle by mutableStateOf(ThemeStyle.PAPER)
@@ -384,9 +394,9 @@ class UiNavigationAndScreenshotTest {
                                 QueuedStudyItem(
                                     targetType = "sense",
                                     targetId = targetSense.senseId,
-                                    mode = com.sinodrill.app.core.model.ExerciseMode.CONTEXT_CHOICE,
-                                    dueEpochMs = 0L,
-                                    isDue = true
+                                    entryId = targetEntry.entryId,
+                                    bucket = QueueBucket.REVIEW,
+                                    mode = ExerciseMode.CONTEXT_CHOICE
                                 )
                             },
                             cursor = 3,
@@ -414,9 +424,9 @@ class UiNavigationAndScreenshotTest {
                                 QueuedStudyItem(
                                     targetType = "sense",
                                     targetId = bingCompareEntry.senses.first().senseId,
-                                    mode = com.sinodrill.app.core.model.ExerciseMode.SAME_CHAR_COMPARE,
-                                    dueEpochMs = 0L,
-                                    isDue = true
+                                    entryId = bingCompareEntry.entryId,
+                                    bucket = QueueBucket.REVIEW,
+                                    mode = ExerciseMode.SAME_CHAR_COMPARE
                                 )
                             },
                             cursor = 4,
