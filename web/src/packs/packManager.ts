@@ -10,36 +10,34 @@ import type {
   SealGlyph,
   Sense,
   Sentence,
-  ShardDescriptor,
   Wordbook,
 } from '@/types/contracts';
 
-export async function computeSha256Hex(buffer: ArrayBuffer): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', buffer);
-  const bytes = new Uint8Array(digest);
-  return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-async function fetchVerifiedBytes(url: string, expectedSha256?: string): Promise<ArrayBuffer> {
+async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`下载失败 (${response.status}): ${url}`);
   }
-  const buf = await response.arrayBuffer();
-  if (expectedSha256) {
-    const actual = await computeSha256Hex(buf);
-    if (actual.toLowerCase() !== expectedSha256.toLowerCase()) {
-      throw new Error(`SHA-256 校验失败: ${url} (期望 ${expectedSha256.slice(0, 12)}..., 实际 ${actual.slice(0, 12)}...)`);
-    }
-  }
-  return buf;
+  return (await response.json()) as T;
 }
 
-function decodeJsonBuffer<T>(buf: ArrayBuffer): T {
-  const text = new TextDecoder('utf-8').decode(buf);
-  return JSON.parse(text) as T;
+async function mapConcurrent<T, R>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T, index: number) => Promise<R>
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIdx = 0;
+  const runWorker = async () => {
+    while (nextIdx < items.length) {
+      const idx = nextIdx;
+      nextIdx += 1;
+      results[idx] = await worker(items[idx], idx);
+    }
+  };
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, () => runWorker());
+  await Promise.all(workers);
+  return results;
 }
 
 export function getDefaultPackBaseUrl(
@@ -95,8 +93,7 @@ export async function installOrUpdatePack(
     currentFile: 'manifest.json',
   });
 
-  const manifestBuf = await fetchVerifiedBytes(manifestUrl, registryItem.manifest_sha256);
-  const manifest = decodeJsonBuffer<PackManifest>(manifestBuf);
+  const manifest = await fetchJson<PackManifest>(manifestUrl);
 
   // Check dependencies
   if (manifest.dependencies.length > 0) {
@@ -130,24 +127,20 @@ export async function installOrUpdatePack(
   }
 
   const packDirPrefix = registryItem.manifest_url.replace(/\/manifest\.json$/i, '');
-  const downloadedPayloads: Array<{ shard: ShardDescriptor; parsed: unknown }> = [];
-
-  for (let i = 0; i < changedShards.length; i += 1) {
-    const shard = changedShards[i];
+  let completedCount = 0;
+  const downloadedPayloads = await mapConcurrent(changedShards, 6, async (shard) => {
+    const shardUrl = resolvePackUrl(baseUrl, `${packDirPrefix}/${shard.file}`);
+    const parsed = await fetchJson<unknown>(shardUrl);
+    completedCount += 1;
     onProgress?.({
       packId: manifest.pack_id,
       phase: 'downloading',
-      completedShards: i,
+      completedShards: completedCount,
       totalShards: changedShards.length,
       currentFile: shard.file,
     });
-    const shardUrl = resolvePackUrl(baseUrl, `${packDirPrefix}/${shard.file}`);
-    const shardBuf = await fetchVerifiedBytes(shardUrl, shard.sha256);
-    downloadedPayloads.push({
-      shard,
-      parsed: decodeJsonBuffer<unknown>(shardBuf),
-    });
-  }
+    return { shard, parsed };
+  });
 
   onProgress?.({
     packId: manifest.pack_id,

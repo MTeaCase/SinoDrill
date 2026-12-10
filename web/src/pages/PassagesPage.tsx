@@ -125,7 +125,7 @@ export function PassagesPage() {
             <BookOpen className="w-8 h-8 mx-auto text-[var(--sd-text-muted)]" />
             <div className="text-sm font-semibold">尚未安装对应学段的课文分册包</div>
             <p className="text-xs text-[var(--sd-text-muted)]">
-              可按需下载下方统编版分册包（SHA-256 校验后离线存储，不占用初始首屏体积）。
+              可按需下载下方统编版分册包（离线存储于本地，不占用初始首屏体积）。
             </p>
           </section>
         )}

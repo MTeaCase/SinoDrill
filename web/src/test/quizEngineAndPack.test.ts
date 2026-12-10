@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -10,7 +11,6 @@ import {
   updateRecentSentenceIds,
 } from '@/core/quizEngine';
 import { computeSenseGraphLayout } from '@/core/senseGraphLayout';
-import { computeSha256Hex } from '@/packs/packManager';
 import { SinoDrillDB } from '@/db/schema';
 import type {
   Entry,
@@ -41,18 +41,20 @@ describe('Real Pack Verification & Quiz Engine Closed-Loop', () => {
     const coreReg = registry.packs.find((p) => p.pack_id === 'core-exam-v1')!;
     expect(coreReg).toBeDefined();
 
+    const sha256Node = (ab: ArrayBuffer) =>
+      createHash('sha256').update(Buffer.from(ab)).digest('hex');
+
     const { data: coreManifest, raw: coreManifestRaw } = await readPackJson<PackManifest>(
       coreReg.manifest_url
     );
-    const manifestHash = await computeSha256Hex(coreManifestRaw);
-    expect(manifestHash).toBe(coreReg.manifest_sha256);
+    expect(sha256Node(coreManifestRaw)).toBe(coreReg.manifest_sha256);
 
     // Load real shards from core-exam-v1
     const { data: wbShard, raw: wbRaw } = await readPackJson<{ wordbooks: Wordbook[] }>(
       'core-exam-v1/wordbooks.json'
     );
     const wbShardMeta = coreManifest.shards.find((s) => s.file === 'wordbooks.json')!;
-    expect(await computeSha256Hex(wbRaw)).toBe(wbShardMeta.sha256);
+    expect(sha256Node(wbRaw)).toBe(wbShardMeta.sha256);
 
     const { data: entriesShard } = await readPackJson<{ entries: Entry[] }>(
       'core-exam-v1/entries_01.json'
