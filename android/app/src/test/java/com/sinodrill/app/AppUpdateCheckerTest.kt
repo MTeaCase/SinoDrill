@@ -6,16 +6,12 @@ import android.speech.tts.TextToSpeech
 import androidx.test.core.app.ApplicationProvider
 import com.sinodrill.app.core.model.AppVersionManifest
 import com.sinodrill.app.core.tts.TtsController
-import com.sinodrill.app.core.tts.TtsFallbackEvent
 import com.sinodrill.app.core.tts.TtsSelectionResult
 import com.sinodrill.app.data.pack.Sha256Util
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
 import com.sinodrill.app.data.update.AppUpdateChecker
 import com.sinodrill.app.data.update.UpdateCheckResult
-import kotlinx.coroutines.async
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
@@ -204,7 +200,7 @@ class AppUpdateCheckerTest {
     }
 
     @Test
-    fun ttsController_fallsBackCleanlyOnInitError_andQueriesTtsIntent() = runBlocking {
+    fun ttsController_speaksAtConfiguredRate_andRecoversFromInitError() {
         val resolved = context.packageManager.queryIntentServices(
             Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE),
             0
@@ -212,29 +208,32 @@ class AppUpdateCheckerTest {
         assertTrue(resolved.size >= 0)
 
         val controller = TtsController(context)
-        val eventDeferred = async {
-            withTimeout(2_000L) {
-                controller.fallbackEvents.first()
-            }
-        }
-        kotlinx.coroutines.yield()
-
         controller.warmUp()
         org.robolectric.shadows.ShadowLooper.idleMainLooper()
 
-        // Without any ZH language registered in ShadowTextToSpeech, fallback degrades cleanly
-        val afterInit = controller.speak(
+        val result = controller.speak(
             text = "君子学不可以已",
             ttsText = "君子学不可以已",
             audioKey = "missing_audio_key",
             rate = 0.88f
         )
-        assertEquals(TtsSelectionResult.VisualPinyinFallback, afterInit)
-        val event: TtsFallbackEvent = eventDeferred.await()
-        assertTrue(event.message.contains("中文语音引擎"))
+        assertEquals(
+            TtsSelectionResult.SystemTts(spokenText = "君子学不可以已", rate = 0.88f),
+            result
+        )
 
-        // Error callback clears engine cleanly and remains safe to stop()
+        // Error callback clears engine instead of permanently poisoning state; next speak retries cleanly
         controller.onInit(TextToSpeech.ERROR)
+        val retryResult = controller.speak(
+            text = "学而时习之",
+            ttsText = "学而时习之",
+            audioKey = "missing_audio_key",
+            rate = 0.88f
+        )
+        assertEquals(
+            TtsSelectionResult.SystemTts(spokenText = "学而时习之", rate = 0.88f),
+            retryResult
+        )
         controller.stop()
     }
 }
