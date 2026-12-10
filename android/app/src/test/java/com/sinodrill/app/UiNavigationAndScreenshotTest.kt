@@ -1,20 +1,20 @@
 package com.sinodrill.app
 
 import android.graphics.Bitmap
+import android.graphics.Canvas as AndroidCanvas
+import android.view.View
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import com.sinodrill.app.core.fsrs.FsrsCardSnapshot
 import com.sinodrill.app.core.fsrs.RatingPreview
@@ -77,7 +77,7 @@ import java.io.FileOutputStream
 class UiNavigationAndScreenshotTest {
 
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -148,7 +148,21 @@ class UiNavigationAndScreenshotTest {
 
     private fun capturePng(filename: String) {
         composeRule.waitForIdle()
-        val bitmap = composeRule.onRoot().captureToImage().asAndroidBitmap()
+        val targetView = composeRule.activity.findViewById<View>(android.R.id.content)
+            ?: composeRule.activity.window.decorView
+        val w = if (targetView.width > 0) targetView.width else 780
+        val h = if (targetView.height > 0) targetView.height else 1688
+        if (targetView.width != w || targetView.height != h) {
+            targetView.measure(
+                View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
+            )
+            targetView.layout(0, 0, w, h)
+        }
+        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        composeRule.runOnUiThread {
+            targetView.draw(AndroidCanvas(bitmap))
+        }
         val outDir = File("build/reports/screenshots").apply { mkdirs() }
         FileOutputStream(File(outDir, filename)).use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
