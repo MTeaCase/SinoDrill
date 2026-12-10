@@ -9,6 +9,9 @@ import com.sinodrill.app.data.pack.PackInstallProgress
 import com.sinodrill.app.data.pack.PackRepository
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
 import com.sinodrill.app.data.prefs.UserSettingsState
+import com.sinodrill.app.data.update.AppUpdateChecker
+import com.sinodrill.app.data.update.InAppUpdateSession
+import com.sinodrill.app.data.update.UpdateCheckResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,6 +31,7 @@ sealed interface BootstrapState {
 class MainViewModel @Inject constructor(
     private val packRepository: PackRepository,
     private val preferences: UserPreferencesRepository,
+    val appUpdateChecker: AppUpdateChecker,
     val ttsController: TtsController
 ) : ViewModel() {
 
@@ -40,8 +44,11 @@ class MainViewModel @Inject constructor(
     private val _bootstrapState = MutableStateFlow<BootstrapState>(BootstrapState.Loading())
     val bootstrapState: StateFlow<BootstrapState> = _bootstrapState.asStateFlow()
 
+    val updateSession = InAppUpdateSession(appUpdateChecker, viewModelScope)
+
     init {
         retrySeed()
+        silentCheckStartupUpdate()
     }
 
     fun retrySeed() {
@@ -57,6 +64,18 @@ class MainViewModel @Inject constructor(
                 _bootstrapState.value = BootstrapState.Error(
                     err.message ?: "核心离线词库初始化失败"
                 )
+            }
+        }
+    }
+
+    private fun silentCheckStartupUpdate() {
+        viewModelScope.launch {
+            runCatching {
+                appUpdateChecker.checkStartupIfDue()
+            }.onSuccess { res ->
+                if (res is UpdateCheckResult.UpdateAvailable) {
+                    updateSession.show(res)
+                }
             }
         }
     }

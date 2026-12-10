@@ -1,6 +1,5 @@
 package com.sinodrill.app.ui.viewmodel
 
-import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkManager
@@ -20,6 +19,7 @@ import com.sinodrill.app.data.prefs.UserPreferencesRepository
 import com.sinodrill.app.data.prefs.UserSettingsState
 import com.sinodrill.app.data.study.StudyRepository
 import com.sinodrill.app.data.update.AppUpdateChecker
+import com.sinodrill.app.data.update.InAppUpdateSession
 import com.sinodrill.app.data.update.UpdateCheckResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -127,8 +127,8 @@ data class SettingsUiState(
     val syncBusy: Boolean = false,
     val syncStatus: String? = null,
     val syncError: String? = null,
-    val updateStatus: String? = null,
-    val availableUpdate: UpdateCheckResult.UpdateAvailable? = null
+    val updateChecking: Boolean = false,
+    val updateStatus: String? = null
 )
 
 @HiltViewModel
@@ -138,9 +138,11 @@ class SettingsViewModel @Inject constructor(
     private val cloudSyncClient: CloudSyncClient,
     private val packRepository: PackRepository,
     private val workManager: WorkManager,
-    private val appUpdateChecker: AppUpdateChecker,
+    val appUpdateChecker: AppUpdateChecker,
     private val json: Json
 ) : ViewModel() {
+
+    val updateSession = InAppUpdateSession(appUpdateChecker, viewModelScope)
 
     val settings: StateFlow<UserSettingsState> = preferences.settingsFlow.stateIn(
         viewModelScope,
@@ -320,46 +322,30 @@ class SettingsViewModel @Inject constructor(
 
     fun checkForUpdates() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(updateStatus = "正在检查版本更新…")
+            _uiState.value = _uiState.value.copy(updateChecking = true, updateStatus = "正在检查版本更新…")
             runCatching {
-                appUpdateChecker.checkForUpdates()
+                val res = appUpdateChecker.checkForUpdates()
+                appUpdateChecker.recordCheckTimestamp()
+                res
             }.onSuccess { res ->
                 when (res) {
                     is UpdateCheckResult.UpToDate -> _uiState.value = _uiState.value.copy(
-                        updateStatus = "当前已是最新版本",
-                        availableUpdate = null
+                        updateChecking = false,
+                        updateStatus = "当前已是最新版本"
                     )
-                    is UpdateCheckResult.UpdateAvailable -> _uiState.value = _uiState.value.copy(
-                        updateStatus = "发现新版本 v${res.manifest.latestVersionName}",
-                        availableUpdate = res
-                    )
+                    is UpdateCheckResult.UpdateAvailable -> {
+                        _uiState.value = _uiState.value.copy(
+                            updateChecking = false,
+                            updateStatus = "发现新版本 v${res.manifest.latestVersionName}"
+                        )
+                        updateSession.show(res)
+                    }
                 }
             }.onFailure { err ->
                 _uiState.value = _uiState.value.copy(
+                    updateChecking = false,
                     updateStatus = "检查更新失败：${err.message}"
                 )
-            }
-        }
-    }
-
-    fun downloadAndLaunchInstaller(onLaunchIntent: (Intent) -> Unit) {
-        val update = _uiState.value.availableUpdate ?: return
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(updateStatus = "正在下载并校验 APK SHA-256…")
-            runCatching {
-                val apkFile = appUpdateChecker.downloadAndVerifyApk(update.manifest)
-                appUpdateChecker.buildInstallOrPermissionIntent(apkFile)
-            }.onSuccess { intent ->
-                _uiState.value = _uiState.value.copy(updateStatus = "SHA-256 校验通过，正在调起安装…")
-                onLaunchIntent(intent)
-            }.onFailure { err ->
-                val pageUrl = update.manifest.releasePageUrl
-                if (!pageUrl.isNullOrBlank()) {
-                    _uiState.value = _uiState.value.copy(updateStatus = "直链下载失败，已跳转浏览器下载页：${err.message}")
-                    onLaunchIntent(appUpdateChecker.buildBrowserFallbackIntent(pageUrl))
-                } else {
-                    _uiState.value = _uiState.value.copy(updateStatus = "更新失败：${err.message}")
-                }
             }
         }
     }

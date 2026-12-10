@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.sinodrill.app.core.model.ColorMode
@@ -34,7 +35,8 @@ data class UserSettingsState(
     val syncKey: String = "",
     val syncEtag: String? = null,
     val syncUpdatedAt: String? = null,
-    val syncContentHash: String? = null
+    val syncContentHash: String? = null,
+    val lastUpdateCheckEpochMs: Long = 0L
 )
 
 @Singleton
@@ -54,6 +56,7 @@ class UserPreferencesRepository @Inject constructor(
         val SYNC_ETAG = stringPreferencesKey("sync_etag")
         val SYNC_UPDATED_AT = stringPreferencesKey("sync_updated_at")
         val SYNC_CONTENT_HASH = stringPreferencesKey("sync_content_hash")
+        val LAST_UPDATE_CHECK_MS = longPreferencesKey("last_update_check_epoch_ms")
     }
 
     val settingsFlow: Flow<UserSettingsState> = context.userPrefsDataStore.data.map { prefs ->
@@ -73,7 +76,8 @@ class UserPreferencesRepository @Inject constructor(
             syncKey = prefs[Keys.SYNC_KEY] ?: "",
             syncEtag = prefs[Keys.SYNC_ETAG],
             syncUpdatedAt = prefs[Keys.SYNC_UPDATED_AT],
-            syncContentHash = prefs[Keys.SYNC_CONTENT_HASH]
+            syncContentHash = prefs[Keys.SYNC_CONTENT_HASH],
+            lastUpdateCheckEpochMs = prefs[Keys.LAST_UPDATE_CHECK_MS] ?: 0L
         )
     }
 
@@ -171,6 +175,12 @@ class UserPreferencesRepository @Inject constructor(
             if (updateContentHash) {
                 if (contentHash != null) prefs[Keys.SYNC_CONTENT_HASH] = contentHash else prefs.remove(Keys.SYNC_CONTENT_HASH)
             }
+        }
+    }
+
+    suspend fun setLastUpdateCheckEpochMs(epochMs: Long) {
+        context.userPrefsDataStore.edit { prefs ->
+            prefs[Keys.LAST_UPDATE_CHECK_MS] = epochMs
         }
     }
 }

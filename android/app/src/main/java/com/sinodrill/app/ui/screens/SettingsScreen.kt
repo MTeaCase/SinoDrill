@@ -61,6 +61,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.components.InAppUpdateDialog
 import com.sinodrill.app.ui.components.ThemeSwitcherCard
 import com.sinodrill.app.ui.viewmodel.SettingsViewModel
 import kotlinx.coroutines.launch
@@ -74,6 +75,7 @@ fun SettingsScreen(
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val updateDialogState by viewModel.updateSession.dialogState.collectAsStateWithLifecycle()
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
@@ -390,31 +392,47 @@ fun SettingsScreen(
                     ) {
                         Column {
                             Text("应用版本 v${BuildConfig.VERSION_NAME}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                            Text("Build ${BuildConfig.VERSION_CODE}", fontSize = 11.sp, color = colors.textMuted)
+                            Text("Build ${BuildConfig.VERSION_CODE} · ${BuildConfig.APPLICATION_ID}", fontSize = 11.sp, color = colors.textMuted)
                         }
-                        OutlinedButton(onClick = { viewModel.checkForUpdates() }) {
+                        OutlinedButton(
+                            onClick = { viewModel.checkForUpdates() },
+                            enabled = !uiState.updateChecking
+                        ) {
                             Icon(Icons.Outlined.SystemUpdate, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("检查更新", fontSize = 12.sp)
+                            Text(if (uiState.updateChecking) "检查中…" else "检查更新", fontSize = 12.sp)
                         }
                     }
                     if (uiState.updateStatus != null) {
                         Text(uiState.updateStatus!!, fontSize = 12.sp, color = colors.textSecondary)
                     }
-                    if (uiState.availableUpdate != null) {
-                        Button(
-                            onClick = {
-                                viewModel.downloadAndLaunchInstaller { intent ->
-                                    context.startActivity(intent)
-                                }
-                            }
-                        ) {
-                            Text("下载并校验更新包", fontSize = 12.sp)
-                        }
-                    }
                 }
             }
         }
+    }
+
+    val activeUpdateState = updateDialogState
+    if (activeUpdateState != null) {
+        InAppUpdateDialog(
+            state = activeUpdateState,
+            canInstallPackages = { viewModel.appUpdateChecker.canRequestPackageInstalls() },
+            onStartDownloadOrInstall = {
+                viewModel.updateSession.startDownloadOrInstall { intent ->
+                    context.startActivity(intent)
+                }
+            },
+            onResumeAfterPermissionCheck = {
+                viewModel.updateSession.resumeInstallIfPermitted { intent ->
+                    context.startActivity(intent)
+                }
+            },
+            onOpenReleasePage = { url ->
+                viewModel.updateSession.openReleasePage(url) { intent ->
+                    context.startActivity(intent)
+                }
+            },
+            onDismiss = { viewModel.updateSession.dismiss() }
+        )
     }
 
     if (pendingImportJson != null) {

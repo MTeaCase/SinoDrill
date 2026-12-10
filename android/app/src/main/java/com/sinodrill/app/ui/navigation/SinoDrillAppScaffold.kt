@@ -31,10 +31,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -43,6 +45,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
+import com.sinodrill.app.ui.components.InAppUpdateDialog
 import com.sinodrill.app.ui.screens.DashboardScreen
 import com.sinodrill.app.ui.screens.EntryDetailScreen
 import com.sinodrill.app.ui.screens.LexiconScreen
@@ -76,6 +79,8 @@ fun SinoDrillAppRoot(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
+    val context = LocalContext.current
+    val startupUpdateState by mainViewModel.updateSession.dialogState.collectAsStateWithLifecycle()
 
     when (bootstrapState) {
         is BootstrapState.Error -> {
@@ -303,6 +308,30 @@ fun SinoDrillAppRoot(
                         )
                     }
                 }
+            }
+
+            val updateState = startupUpdateState
+            if (updateState != null) {
+                InAppUpdateDialog(
+                    state = updateState,
+                    canInstallPackages = { mainViewModel.appUpdateChecker.canRequestPackageInstalls() },
+                    onStartDownloadOrInstall = {
+                        mainViewModel.updateSession.startDownloadOrInstall { intent ->
+                            context.startActivity(intent)
+                        }
+                    },
+                    onResumeAfterPermissionCheck = {
+                        mainViewModel.updateSession.resumeInstallIfPermitted { intent ->
+                            context.startActivity(intent)
+                        }
+                    },
+                    onOpenReleasePage = { url ->
+                        mainViewModel.updateSession.openReleasePage(url) { intent ->
+                            context.startActivity(intent)
+                        }
+                    },
+                    onDismiss = { mainViewModel.updateSession.dismiss() }
+                )
             }
         }
     }
