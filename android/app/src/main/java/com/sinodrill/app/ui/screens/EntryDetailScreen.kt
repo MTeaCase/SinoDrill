@@ -33,10 +33,14 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,7 +73,8 @@ fun EntryDetailScreen(
         onToggleBookmark = viewModel::toggleBookmark,
         onSelectBranch = viewModel::selectBranch,
         onSelectSense = viewModel::selectSense,
-        onSpeak = viewModel::speak
+        onSpeak = viewModel::speak,
+        onDismissTtsNotice = viewModel::dismissTtsNotice
     )
 }
 
@@ -81,12 +86,21 @@ fun EntryDetailScreenContent(
     onToggleBookmark: () -> Unit,
     onSelectBranch: (String) -> Unit,
     onSelectSense: (String) -> Unit,
-    onSpeak: (text: String, ttsText: String, audioKey: String) -> Unit
+    onSpeak: (text: String, ttsText: String, audioKey: String) -> Unit,
+    onDismissTtsNotice: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(state.ttsNotice) {
+        state.ttsNotice?.let { msg ->
+            snackbarHostState.showSnackbar(msg)
+            onDismissTtsNotice()
+        }
+    }
 
     val entry = state.entry
     val activeBranch = entry?.etymologyBranches?.firstOrNull { it.branchId == state.selectedBranchId }
@@ -100,6 +114,7 @@ fun EntryDetailScreenContent(
 
     Scaffold(
         containerColor = colors.background,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             Surface(
                 color = colors.background,

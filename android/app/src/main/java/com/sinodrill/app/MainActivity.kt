@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(ttsController)
+        ttsController.warmUp()
 
         setContent {
             val settings by mainViewModel.settings.collectAsStateWithLifecycle()

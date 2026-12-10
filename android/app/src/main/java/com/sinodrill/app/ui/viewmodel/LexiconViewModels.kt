@@ -98,7 +98,8 @@ data class EntryDetailUiState(
     val selectedSenseId: String? = null,
     val sealPathsByKey: Map<String, String> = emptyMap(),
     val masteredSenseIds: Set<String> = emptySet(),
-    val bookmarked: Boolean = false
+    val bookmarked: Boolean = false,
+    val ttsNotice: String? = null
 )
 
 @HiltViewModel
@@ -124,6 +125,11 @@ class EntryDetailViewModel @Inject constructor(
                     fsrsEngine.isMastered(FsrsCardState.valueOf(it.state), it.stability)
                 }.map { it.senseId }.toHashSet()
                 _uiState.value = _uiState.value.copy(masteredSenseIds = mastered)
+            }
+        }
+        viewModelScope.launch {
+            ttsController.fallbackEvents.collect { event ->
+                _uiState.value = _uiState.value.copy(ttsNotice = event.message)
             }
         }
     }
@@ -190,6 +196,10 @@ class EntryDetailViewModel @Inject constructor(
             val rate = preferences.getCurrentSettings().ttsRate
             ttsController.speak(text, ttsText, audioKey, rate)
         }
+    }
+
+    fun dismissTtsNotice() {
+        _uiState.value = _uiState.value.copy(ttsNotice = null)
     }
 
     override fun onCleared() {

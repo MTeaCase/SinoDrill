@@ -1,6 +1,8 @@
 package com.sinodrill.app.core.tts
 
 import android.content.Context
+import android.content.Intent
+import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
@@ -24,7 +26,8 @@ data class TtsFallbackEvent(val message: String)
 /**
  * Lifecycle-aware 3-tier TTS engine:
  * 1) Local downloaded audio pack (`filesDir/audio/<audioKey>.opus`) via [MediaPlayer]
- * 2) Android [TextToSpeech] with [Locale.SIMPLIFIED_CHINESE], speaking `tts_text` at 0.88x rate
+ * 2) Android [TextToSpeech] with multi-locale Chinese voice detection + engine fallback,
+ *    speaking `tts_text` at 0.88x rate
  * 3) Silent degradation emitting [TtsFallbackEvent] so UI expands `context_pinyin` ruby annotations
  */
 @Singleton
@@ -35,8 +38,10 @@ class TtsController @Inject constructor(
     private var tts: TextToSpeech? = null
     private var mediaPlayer: MediaPlayer? = null
     private var ttsInitialized = false
+    private var ttsInitializing = false
     private var zhVoiceAvailable = false
     private var pendingSpeak: Triple<String, Float, String>? = null
+    private val triedEngines = mutableSetOf<String>()
 
     private val _isSpeaking = MutableStateFlow(false)
     val isSpeaking: StateFlow<Boolean> = _isSpeaking.asStateFlow()
@@ -44,26 +49,56 @@ class TtsController @Inject constructor(
     private val _fallbackEvents = MutableSharedFlow<TtsFallbackEvent>(extraBufferCapacity = 4)
     val fallbackEvents: SharedFlow<TtsFallbackEvent> = _fallbackEvents.asSharedFlow()
 
-    private fun ensureInitialized() {
-        if (tts == null) {
-            tts = TextToSpeech(context, this)
+    fun warmUp() {
+        runCatching { ensureInitialized() }
+    }
+
+    private fun ensureInitialized(explicitEngine: String? = null) {
+        if (tts != null || ttsInitializing) return
+        ttsInitializing = true
+        ttsInitialized = false
+        tts = if (explicitEngine.isNullOrBlank()) {
+            TextToSpeech(context, this)
+        } else {
+            TextToSpeech(context, this, explicitEngine)
         }
     }
 
     override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            val engine = tts ?: return
-            val availability = engine.isLanguageAvailable(Locale.SIMPLIFIED_CHINESE)
-            zhVoiceAvailable = availability >= TextToSpeech.LANG_AVAILABLE
-            if (zhVoiceAvailable) {
-                engine.language = Locale.SIMPLIFIED_CHINESE
+        ttsInitializing = false
+        val engine = tts
+        if (status == TextToSpeech.SUCCESS && engine != null) {
+            runCatching {
+                engine.setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build()
+                )
             }
+
+            zhVoiceAvailable = configureChineseVoice(engine)
+            if (!zhVoiceAvailable) {
+                val fallbackPkg = findNextAvailableEngine(engine.defaultEngine)
+                if (fallbackPkg != null) {
+                    triedEngines.add(fallbackPkg)
+                    runCatching { engine.shutdown() }
+                    tts = null
+                    ensureInitialized(fallbackPkg)
+                    return
+                }
+            }
+
             engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {
                     _isSpeaking.value = true
                 }
 
                 override fun onDone(utteranceId: String?) {
+                    _isSpeaking.value = false
+                }
+
+                override fun onStop(utteranceId: String?, interrupted: Boolean) {
                     _isSpeaking.value = false
                 }
 
@@ -76,25 +111,83 @@ class TtsController @Inject constructor(
                 }
             })
             ttsInitialized = true
+
             val pending = pendingSpeak
             pendingSpeak = null
             if (pending != null) {
                 if (zhVoiceAvailable) {
-                    engine.setSpeechRate(pending.second)
-                    engine.setPitch(1.0f)
-                    engine.speak(pending.first, TextToSpeech.QUEUE_FLUSH, Bundle(), pending.third)
+                    speakNow(engine, pending.first, pending.second, pending.third)
                 } else {
                     emitFallback()
                 }
             }
         } else {
-            ttsInitialized = true
+            val fallbackPkg = findNextAvailableEngine(engine?.defaultEngine)
+            runCatching { engine?.shutdown() }
+            tts = null
+            ttsInitialized = false
             zhVoiceAvailable = false
+
+            if (fallbackPkg != null) {
+                triedEngines.add(fallbackPkg)
+                ensureInitialized(fallbackPkg)
+                return
+            }
+
             if (pendingSpeak != null) {
                 pendingSpeak = null
                 emitFallback()
             }
         }
+    }
+
+    private fun configureChineseVoice(engine: TextToSpeech): Boolean {
+        val candidateLocales = listOf(
+            Locale.SIMPLIFIED_CHINESE,
+            Locale.CHINESE,
+            Locale.forLanguageTag("zh-Hans-CN"),
+            Locale.forLanguageTag("cmn-Hans-CN"),
+            Locale.forLanguageTag("zh-Hans"),
+            Locale.TRADITIONAL_CHINESE
+        )
+        for (locale in candidateLocales) {
+            val res = runCatching { engine.setLanguage(locale) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
+            if (res >= TextToSpeech.LANG_AVAILABLE) {
+                return true
+            }
+        }
+
+        // Fallback: inspect installed voices directly (covers OEM ROMs where isLanguageAvailable/setLanguage is picky)
+        val zhVoice = runCatching {
+            engine.voices?.firstOrNull { v ->
+                !v.isNetworkConnectionRequired &&
+                    v.locale != null &&
+                    v.locale.language.equals("zh", ignoreCase = true)
+            } ?: engine.voices?.firstOrNull { v ->
+                v.locale != null && v.locale.language.equals("zh", ignoreCase = true)
+            }
+        }.getOrNull()
+
+        if (zhVoice != null) {
+            runCatching {
+                engine.voice = zhVoice
+                engine.language = zhVoice.locale
+            }
+            return true
+        }
+
+        val defaultLocale = runCatching { engine.defaultVoice?.locale }.getOrNull()
+        return defaultLocale?.language?.equals("zh", ignoreCase = true) == true
+    }
+
+    private fun findNextAvailableEngine(currentEngine: String?): String? {
+        if (!currentEngine.isNullOrBlank()) triedEngines.add(currentEngine)
+        val pm = context.packageManager
+        val resolved = runCatching {
+            pm.queryIntentServices(Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0)
+                .mapNotNull { it.serviceInfo?.packageName }
+        }.getOrDefault(emptyList())
+        return resolved.firstOrNull { it !in triedEngines }
     }
 
     fun speak(
@@ -130,10 +223,7 @@ class TtsController @Inject constructor(
                     pendingSpeak = Triple(selection.spokenText, selection.rate, audioKey)
                     selection
                 } else if (engine != null && zhVoiceAvailable) {
-                    engine.setSpeechRate(selection.rate)
-                    engine.setPitch(1.0f)
-                    val params = Bundle()
-                    engine.speak(selection.spokenText, TextToSpeech.QUEUE_FLUSH, params, audioKey)
+                    speakNow(engine, selection.spokenText, selection.rate, audioKey)
                     selection
                 } else {
                     emitFallback()
@@ -144,6 +234,20 @@ class TtsController @Inject constructor(
                 emitFallback()
                 selection
             }
+        }
+    }
+
+    private fun speakNow(engine: TextToSpeech, spokenText: String, rate: Float, utteranceId: String) {
+        val code = runCatching {
+            engine.setSpeechRate(rate)
+            engine.setPitch(1.0f)
+            val params = Bundle().apply {
+                putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
+            }
+            engine.speak(spokenText, TextToSpeech.QUEUE_FLUSH, params, utteranceId)
+        }.getOrDefault(TextToSpeech.ERROR)
+        if (code == TextToSpeech.ERROR) {
+            emitFallback()
         }
     }
 
@@ -187,11 +291,12 @@ class TtsController @Inject constructor(
     private fun emitFallback() {
         _isSpeaking.value = false
         _fallbackEvents.tryEmit(
-            TtsFallbackEvent("当前设备未安装中文语音包，已展开重点注音")
+            TtsFallbackEvent("当前设备暂未检测到可用中文语音引擎，已展开重点注音")
         )
     }
 
     fun stop() {
+        pendingSpeak = null
         runCatching { tts?.stop() }
         runCatching {
             mediaPlayer?.let {
@@ -212,5 +317,7 @@ class TtsController @Inject constructor(
         runCatching { tts?.shutdown() }
         tts = null
         ttsInitialized = false
+        ttsInitializing = false
+        triedEngines.clear()
     }
 }
