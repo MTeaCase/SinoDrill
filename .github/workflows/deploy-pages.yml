@@ -25,6 +25,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -38,10 +42,19 @@ jobs:
           VITE_PACK_BASE_URL: ${{ vars.PACK_BASE_URL }}
           VITE_SYNC_API_BASE_URL: ${{ vars.SYNC_API_BASE_URL }}
           GH_PAGES_BASE: ${{ vars.GH_PAGES_BASE }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           npm ci
           npx tsc -b
-          npx vite build --base="${GH_PAGES_BASE:-/SinoDrill/}"
+          BASE_RAW="${GH_PAGES_BASE:-${PAGES_BASE_PATH}}"
+          case "$BASE_RAW" in
+            "") BASE_NORM="/" ;;
+            */) BASE_NORM="$BASE_RAW" ;;
+            *) BASE_NORM="$BASE_RAW/" ;;
+          esac
+          echo "Building Vite app with base=${BASE_NORM}"
+          npx vite build --base="$BASE_NORM"
+          cp dist/index.html dist/404.html
 
       - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v3

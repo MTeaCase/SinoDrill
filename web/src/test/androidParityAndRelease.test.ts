@@ -83,6 +83,11 @@ describe('Android v1.0.1 Parity: CJK Display Normalization, Labels & Release Man
 
   it('parses root app-version.json and falls back from primary HTML/error response to CDN URL', async () => {
     const realRaw = await fs.readFile(ROOT_APP_VERSION_PATH, 'utf8');
+    const expected = JSON.parse(realRaw) as {
+      latest_version_name: string;
+      latest_version_code: number;
+      apk_url: string;
+    };
 
     const calledUrls: string[] = [];
     const mockFetch: typeof fetch = async (input) => {
@@ -104,9 +109,9 @@ describe('Android v1.0.1 Parity: CJK Display Normalization, Labels & Release Man
     });
 
     expect(calledUrls.length).toBe(2);
-    expect(manifest.latest_version_name).toBe('1.0.1');
-    expect(manifest.latest_version_code).toBe(10001);
-    expect(manifest.apk_url).toContain('sinodrill-v1.0.1.apk');
+    expect(manifest.latest_version_name).toBe(expected.latest_version_name);
+    expect(manifest.latest_version_code).toBe(expected.latest_version_code);
+    expect(manifest.apk_url).toBe(expected.apk_url);
     expect(manifest.release_page_url || ANDROID_RELEASE_PAGE_FALLBACK).toContain('releases');
   });
 });
