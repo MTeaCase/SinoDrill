@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "pack_id": "extra-shuowen-dict-v1",
+  "pack_type": "extra",
+  "title": "《说文解字》全库与统编教材扩展词典",
+  "description": "按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字、段注摘要与反切，以及统编版全 11 册课下注释单字/复音词聚合（共 10075 词条、10624 义项、1037 教材例证），专为毫秒级全库检索与点字即查打造，不污染 FSRS 考纲刷题队列。",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "built_at": "2026-12-11T12:52:28Z",
+  "stage_coverage": [
+    "junior",
+    "senior"
+  ],
+  "counts": {
+    "wordbooks": 0,
+    "entries": 10075,
+    "senses": 10624,
+    "sentences": 1037,
+    "grammar_drills": 0,
+    "passages": 0,
+    "seal_glyphs": 0
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "b94ff9c1593c9f0355a5c2c3847c879edb41696b77e32489a5c2fa28ea4d2c58",
+      "size_bytes": 45,
+      "item_count": 0
+    },
+    {
+      "kind": "entries",
+      "file": "entries_01.json",
+      "sha256": "4fd60d7ee290aff720aab222257661cb6fd69b42c3cf6861b509cc72c58f2f48",
+      "size_bytes": 1255574,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_02.json",
+      "sha256": "e5ab871a8be4e2fe33ff80629bbb33224a033290019ef9065c1fa158f4c03f8c",
+      "size_bytes": 1015714,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_03.json",
+      "sha256": "de0f2aa79d403ac07a4b22e2effe661945858df419b2a5f3f9636b67380c06cd",
+      "size_bytes": 1115554,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_04.json",
+      "sha256": "0c46262e47d0d6a26a3c8323a1e8096f551593f628b63702bfc2477f2eb33907",
+      "size_bytes": 1108799,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_05.json",
+      "sha256": "ffa80a4d05b83afe9449b183d550c930234e870147765082baee5963f456539d",
+      "size_bytes": 1097354,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_06.json",
+      "sha256": "1d135e90aad996cdad5b849726927cb93dcf7b287717810e351c65eea04b3006",
+      "size_bytes": 1134662,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_07.json",
+      "sha256": "b0f15f375375075ce1ab8f731c8250ff49df17a9f5c666aca8eb61f04c6a6af9",
+      "size_bytes": 1112078,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_08.json",
+      "sha256": "1a6bd3786a6a35ebf95a6ca046e8375f4022b33c5fe1f26baeca90202e9a8d0b",
+      "size_bytes": 1118392,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_09.json",
+      "sha256": "09257a04b48498ccf58786b40c468bf88b957ba2eb05dc7c0ba0e6a516f87d8c",
+      "size_bytes": 1092925,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_10.json",
+      "sha256": "2398dadcd20b872dd38bd91c345ce9bd7cd676cd7a9e09937edbecb47d6294f4",
+      "size_bytes": 1092882,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_11.json",
+      "sha256": "025f991fabb630a76b9c28fcf174e7564197fb5421f36690a7bb1774a64dbd9d",
+      "size_bytes": 1115530,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_12.json",
+      "sha256": "baba6985d312b2f5ad34a101d1aa989a7321d852e10693b593a91e3420dcb3dc",
+      "size_bytes": 1079207,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_13.json",
+      "sha256": "73b00b6e44d06ec8ff3ab8f84df9fca8a71ca31267939914f41f66dbb557e8c0",
+      "size_bytes": 646868,
+      "item_count": 475
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_01.json",
+      "sha256": "69f1885a494e5642cfbbf6ec69a77ea604ab3904bfc08e1c71f3789033b33d57",
+      "size_bytes": 288980,
+      "item_count": 500
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_02.json",
+      "sha256": "af49a69c7cb332dcc2d33912b0141673103681691b71ae9e7d883c3da8463e58",
+      "size_bytes": 307288,
+      "item_count": 500
+    },
+    {
+      "kind": "sentences",
+      "file": "sentences_03.json",
+      "sha256": "7c0026674975926de41af29081ed609f8e594135e9d6d0cc8c94115427b0ba98",
+      "size_bytes": 27026,
+      "item_count": 37
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

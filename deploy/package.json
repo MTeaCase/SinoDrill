@@ -8,6 +8,8 @@
     "prepare:edgeone": "node ./scripts/prepare_edgeone_assets.mjs",
     "publish:packs": "node ./scripts/publish_r2.mjs --scope packs",
     "publish:packs:dry": "node ./scripts/publish_r2.mjs --scope packs --dry-run",
+    "publish:gitee": "node ./scripts/publish_gitee.mjs",
+    "release:android": "node ./scripts/publish_gitee.mjs --with-r2 --purge",
     "publish:all": "node ./scripts/publish_r2.mjs --scope all",
     "test:sync": "node ./scripts/test_sync_functions.mjs"
   },

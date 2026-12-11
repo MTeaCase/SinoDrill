@@ -33,8 +33,11 @@ d:\SinoDrill\
 │   ├── r2/cors-policy.json              # Cloudflare R2 Bucket CORS 规则（含 GitHub Pages Origin）
 │   └── scripts/
 │       ├── prepare_edgeone_assets.mjs   # EdgeOne 构建脚本：仅拷贝 public/packs 与 schema 到 .edgeone-dist
+│       ├── release_shared.mjs           # APK 校验、双链 app-version.json 构造与 Gitee v5 API 公共库
 │       ├── publish_r2.mjs               # R2 幂等发布 + SHA-256 校验 + EdgeOne 缓存刷新脚本
-│       ├── publish_r2.ps1               # Windows PowerShell 快捷包装脚本
+│       ├── publish_r2.ps1               # Windows PowerShell R2 发布包装脚本
+│       ├── publish_gitee.mjs            # Gitee Release 附件 + 根目录 app-version.json 自动发版（支持 --with-r2）
+│       ├── publish_gitee.ps1            # Windows PowerShell Gitee/双链一键发版包装脚本
 │       └── test_sync_functions.mjs      # Sync 边缘函数本地单测脚本
 └── docs/DEPLOY_EDGEONE_R2.md            # 本手册
 ```
@@ -52,7 +55,7 @@ d:\SinoDrill\
 | GitHub Pages 前端页面 & `sw.js` | GitHub Pages | GitHub Pages 默认缓存 | 同源 |
 | `/packs/registry.json`、`/app-version.json` | EdgeOne Pages / R2+CDN | `public, max-age=300, stale-while-revalidate=60` | `Allow-Origin: *` (`GET, HEAD, OPTIONS`) |
 | `/packs/<pack_id>/*.json`（`manifest.json` 及分片） | EdgeOne Pages / R2+CDN | `public, max-age=31536000, immutable` | `Allow-Origin: *` (`GET, HEAD, OPTIONS`) |
-| `releases/android/v<ver>/*.apk` | Cloudflare R2 + EdgeOne CDN | `public, max-age=31536000, immutable` | `GET, HEAD` |
+| `releases/android/sinodrill-v<ver>.apk` | Cloudflare R2 + EdgeOne CDN（备链） | `public, max-age=31536000, immutable` | `GET, HEAD` |
 | `audio/<pack_id>/*.opus`, `*.mp3` | Cloudflare R2 + EdgeOne CDN | `public, max-age=31536000, immutable` | `Allow-Origin: *`（允许 GitHub Pages 域名） |
 | `/api/sync/*` | EdgeOne Pages Functions | `no-store, no-cache, max-age=0` | `Allow-Origin` 校验 `SYNC_ALLOWED_ORIGINS`（填 GitHub Pages 域名） |
 
@@ -135,7 +138,7 @@ node deploy/scripts/publish_r2.mjs --scope packs --purge
 # 仅增量同步单册教材包（如七年级上册）+ registry.json
 node deploy/scripts/publish_r2.mjs --scope packs --pack textbook-g7a-v1 --purge
 
-# 发布 Android Release APK + 自动生成 deploy/app-version.json + 上传到 R2
+# 发布 Android Release APK + 自动生成双链 app-version.json（输出到 deploy/ 与仓库根目录）+ 上传 R2 备链
 .\deploy\scripts\publish_r2.ps1 `
   --scope apk `
   --apk .\android\app\build\outputs\apk\release\app-release.apk `
@@ -149,6 +152,62 @@ node deploy/scripts/publish_r2.mjs --scope packs --pack textbook-g7a-v1 --purge
 node deploy/scripts/publish_r2.mjs --scope audio --audio-dir D:\path\to\tts_audio
 ```
 * Android 更新清单契约见 [app-version.schema.json](file:///d:/SinoDrill/deploy/app-version.schema.json) 与 [app-version.example.json](file:///d:/SinoDrill/deploy/app-version.example.json)。
+
+### 6.3 Gitee + EdgeOne 双链发版步骤
+
+按 [ANDROID_HANDOFF.md §8.1](file:///d:/SinoDrill/docs/ANDROID_HANDOFF.md#L198-L206) 约定，国内 Android 更新检查与安装包下载优先走 **Gitee 主链**，失败时自动无缝切换至 **EdgeOne CDN + Cloudflare R2 备链**，全部直链失败再跳系统浏览器打开 **Gitee Releases 页面**：
+
+| 角色 | `app-version.json` 清单地址 | APK 下载直链 |
+| :--- | :--- | :--- |
+| **主链（Gitee）** | `https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json` | `apk_url`：`https://gitee.com/MTeaCase/SinoDrill/releases/download/v<ver>/sinodrill-v<ver>.apk` |
+| **备链（EdgeOne CDN + R2）** | `https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json`（及 `https://sinodrill-edge.mteacase.dpdns.org/app-version.json`） | `fallback_urls[0]`：`https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v<ver>.apk` |
+| **兜底页面（浏览器）** | — | `release_page_url`：`https://gitee.com/MTeaCase/SinoDrill/releases` |
+
+**Android 双链一键发版命令**（等 `android/` 编译出 `app-release.apk` 后，一条命令同时推完 **Gitee 主链 + EdgeOne CDN/R2 备链**）：
+
+```powershell
+# 0. 构建固定签名 Release APK（确保 applicationId = com.mteacase.sinodrill 与 keystore.properties 固定）
+cd android
+.\gradlew.bat assembleRelease
+cd ..
+
+# 1. （推荐）先用 --dry-run 预演校验 APK、计算 SHA-256 与预览 app-version.json（不修改文件与远端）
+.\deploy\scripts\publish_gitee.ps1 `
+  --apk .\android\app\build\outputs\apk\release\app-release.apk `
+  --version-code 10000 `
+  --version-name 1.0.0 `
+  --min-supported-code 10000 `
+  --changelog "首次发布正式版;内置274核心词与11册统编教材增量下载" `
+  --with-r2 --purge --dry-run
+
+# 2. 正式一键双链发版（创建/复用 Gitee v1.0.0 Release -> 上传 APK 拿直链 -> 更新 Gitee 根目录 app-version.json -> 推 R2 备链 + 刷新 EdgeOne CDN）
+.\deploy\scripts\publish_gitee.ps1 `
+  --apk .\android\app\build\outputs\apk\release\app-release.apk `
+  --version-code 10000 `
+  --version-name 1.0.0 `
+  --min-supported-code 10000 `
+  --changelog "首次发布正式版;内置274核心词与11册统编教材增量下载" `
+  --with-r2 --purge
+```
+
+> 也可反向从 R2 入口触发同一套双链流程：`.\deploy\scripts\publish_r2.ps1 --scope apk --apk ... --version-code 10000 --version-name 1.0.0 --publish-gitee --purge`。若仅需分步手动处理，可不带 `--with-r2` 单独运行 `publish_gitee.ps1`，或参考以下步骤：
+
+1. 脚本内部会自动完成：
+   - 校验 APK 的 ZIP 头魔数（`PK\x03\x04`），计算精确的 `apk_sha256` 与 `apk_size_bytes`；
+   - 在本地写入双链 `app-version.json`（`deploy/app-version.json` 供 EdgeOne Pages 构建使用，仓库根目录 `app-version.json` 供 Git 同步）；
+   - 若通过 `deploy/.env.local` 配置了具备 `projects` 权限的 `GITEE_TOKEN`，`publish_gitee.mjs` 会自动调用 Gitee v5 OpenAPI：① 创建或复用对应 `vX.Y.Z` Release → ② 上传 `sinodrill-v<ver>.apk` 附件并回填直链 → ③ 创建或更新 Gitee 仓库根目录 `app-version.json`（同名附件覆盖需追加 `--force`）；
+   - 携带 `--with-r2` 时同步将 `releases/android/sinodrill-v<ver>.apk`（`immutable`）与 `releases/android/app-version.json`（`max-age=300`）幂等上传到 Cloudflare R2，并按 `--purge` 刷新 EdgeOne 缓存。
+2. 如需**纯手动提交 Gitee 主链**（不依赖 `GITEE_TOKEN`）：先跑 `.\deploy\scripts\publish_r2.ps1 --scope apk --apk ... --version-code 10000 --version-name 1.0.0 --purge` 上传 R2 备链，再打开 `https://gitee.com/MTeaCase/SinoDrill/releases` 上传 `sinodrill-v1.0.0.apk`，最后把本地生成的根目录 `app-version.json` 提交并 `git push gitee main`。
+4. **双链线上验活**：
+   ```powershell
+   # 1) 验证 Gitee 主链与 EdgeOne 备链清单的 apk_sha256 / apk_size_bytes 一致
+   curl.exe -s https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json
+   curl.exe -s https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json
+
+   # 2) 验证两条 APK 直链均返回 200/302（且响应头或下载体非 HTML 登录页）
+   curl.exe -I -L https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.0.0/sinodrill-v1.0.0.apk
+   curl.exe -I https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.0.0.apk
+   ```
 
 ---
 
@@ -211,10 +270,10 @@ curl -i "https://edge.sinodrill.example.com/api/sync/pull" \
 
 ## 8. 双端对接配置清单（给 `web/` 与 `android/` 填入）
 
-假定你的 GitHub Pages 前端域名为 `https://<user>.github.io/SinoDrill/`（或自定义主站域名），EdgeOne 资源包与云同步节点域名为 `https://edge.sinodrill.example.com`，R2 + EdgeOne CDN 大文件加速域名为 `https://cdn.sinodrill.example.com`：
+假定当前生产域名配置为：GitHub Pages 前端 `https://mteacase.github.io/SinoDrill/`，EdgeOne 资源包与云同步节点 `https://sinodrill-edge.mteacase.dpdns.org`，R2 + EdgeOne CDN 大文件加速 `https://sinodrill-cdn.mteacase.dpdns.org`，Gitee 仓库 `https://gitee.com/MTeaCase/SinoDrill`：
 
 | 对接常量 | Web 端（GitHub Pages 构建）填入值 | Android 端填入值 | 用途 |
 | :--- | :--- | :--- | :--- |
-| **`PACK_BASE_URL`** | `https://edge.sinodrill.example.com/packs`<br>（或 R2+CDN：`https://cdn.sinodrill.example.com/packs`） | `https://edge.sinodrill.example.com/packs`<br>（或 `https://cdn.sinodrill.example.com/packs`） | 增量拉取 `registry.json` 与 11 册统编教材包 |
-| **`SYNC_API_BASE_URL`** | `https://edge.sinodrill.example.com` | `https://edge.sinodrill.example.com` | 跨域调用 `${SYNC_API_BASE_URL}/api/sync/push` 与 `/pull` |
-| **`APP_VERSION_URL`** | 不需要（PWA 由 GitHub Pages 上的 `sw.js` 更新） | `https://cdn.sinodrill.example.com/releases/android/app-version.json`<br>（或 `https://edge.sinodrill.example.com/app-version.json`） | Android 静态检查 APK 更新与 SHA-256 校验 |
+| **`PACK_BASE_URL`** | `https://sinodrill-edge.mteacase.dpdns.org/packs`<br>（或 R2+CDN：`https://sinodrill-cdn.mteacase.dpdns.org/packs`） | `https://sinodrill-edge.mteacase.dpdns.org/packs`<br>（或 `https://sinodrill-cdn.mteacase.dpdns.org/packs`） | 增量拉取 `registry.json` 与 11 册统编教材包 |
+| **`SYNC_API_BASE_URL`** | `https://sinodrill-edge.mteacase.dpdns.org` | `https://sinodrill-edge.mteacase.dpdns.org` | 跨域调用 `${SYNC_API_BASE_URL}/api/sync/push` 与 `/pull` |
+| **`APP_VERSION_URL`** | 不需要（PWA 由 GitHub Pages 上的 `sw.js` 更新） | 主链：`https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json`<br>备链：`https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json` | Android 静态检查 APK 更新、`fallback_urls` 自动切源与 SHA-256 校验 |

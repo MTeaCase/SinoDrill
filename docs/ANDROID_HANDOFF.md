@@ -193,4 +193,14 @@ See [DEPLOY_EDGEONE_R2.md](DEPLOY_EDGEONE_R2.md) for full deployment details. Wi
 | :--- | :--- | :--- |
 | `PACK_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org/packs` | Remote registry + incremental TongBian 11-volume pack downloads (`WorkManager` + SHA-256). Large/audio packs may use `https://sinodrill-cdn.mteacase.dpdns.org/packs`. |
 | `SYNC_API_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org` | Cloud sync endpoints: `POST /api/sync/push` and `GET /api/sync/pull` (supports `If-None-Match` -> `304 Not Modified` with Sync Key; merges `sinodrill-backup-v1.json` by `last_review`). |
-| `APP_VERSION_URL` | `https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json` | Lightweight startup/settings update check comparing `latest_version_code` against `BuildConfig.VERSION_CODE`, verifying `apk_sha256` before install intent. |
+| `APP_VERSION_URL` | `https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json` | Primary Mainland China version manifest (Gitee Raw); fallback: `https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json`. |
+
+### 8.1 Fixed Package ID, Release Signing & Overwrite Install Contract
+- **Fixed `applicationId`**: `com.mteacase.sinodrill` (NEVER change after v1.0.0; required for in-place overwrite install preserving Room DB & FSRS state).
+- **Fixed Release Signing**: Read `storeFile`, `storePassword`, `keyAlias`, `keyPassword` from gitignored `android/keystore.properties` (never commit `.jks`/`.keystore`/`keystore.properties`).
+- **Update Manifest (`app-version.json`)**:
+  - Fields: `latest_version_code`, `latest_version_name`, `min_supported_code`, `apk_url` (Gitee Release direct link), `fallback_urls[]` (EdgeOne CDN R2 mirror), `release_page_url` (browser fallback), `apk_sha256`, `apk_size_bytes`, `changelog`.
+- **Safe Overwrite Install Flow**:
+  1. Check `latest_version_code > BuildConfig.VERSION_CODE`.
+  2. Download APK to `cacheDir/updates/` trying `apk_url` first, then `fallback_urls[]`; verify ZIP magic bytes (`PK\x03\x04`, rejecting Gitee HTML login pages) AND exact `apk_sha256`.
+  3. Request `Manifest.permission.REQUEST_INSTALL_PACKAGES` (`Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES` on Android 8+) and launch `Intent.ACTION_VIEW` with `FileProvider` URI (`application/vnd.android.package-archive`). If all mirrors fail, open `release_page_url` in system browser.

@@ -22,6 +22,9 @@ build/
 .idea/
 *.iml
 local.properties
+*.jks
+*.keystore
+keystore.properties
 
 # OS metadata
 .DS_Store

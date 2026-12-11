@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://sinodrill.dev/schema/app-version.schema.json",
   "title": "SinoDrill Android Static Update Manifest",
-  "description": "Static app-version.json hosted on EdgeOne Pages or Cloudflare R2+CDN for zero-backend Android APK update checks and SHA-256 integrity verification.",
+  "description": "Static app-version.json hosted on Gitee (primary) and EdgeOne CDN + Cloudflare R2 (fallback) for zero-backend Android APK update checks and SHA-256 integrity verification.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,6 +11,8 @@
     "latest_version_name",
     "min_supported_code",
     "apk_url",
+    "fallback_urls",
+    "release_page_url",
     "apk_sha256",
     "apk_size_bytes",
     "released_at",
@@ -41,7 +43,22 @@
       "type": "string",
       "format": "uri",
       "pattern": "^https://.+\\.apk$",
-      "description": "HTTPS URL pointing to the signed release APK on Cloudflare R2 behind EdgeOne CDN."
+      "description": "Primary HTTPS URL pointing to the signed release APK (e.g. Gitee Release direct download URL)."
+    },
+    "fallback_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://.+\\.apk$"
+      },
+      "description": "Ordered fallback HTTPS APK mirror URLs (e.g. EdgeOne CDN + Cloudflare R2) tried sequentially if apk_url fails."
+    },
+    "release_page_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://.+",
+      "description": "Browser fallback release page URL (e.g. Gitee Releases) opened when direct APK downloads fail."
     },
     "apk_sha256": {
       "type": "string",

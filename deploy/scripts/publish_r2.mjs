@@ -6,15 +6,20 @@
  * any source data under public/, web/, android/, or pipeline/.
  */
 
-import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import {
+  DEPLOY_DIR,
+  REPO_ROOT,
+  hashBuffer,
+  joinObjectKey,
+  loadEnvFiles,
+  logApkSummary,
+  prepareApkRelease,
+  publishGiteeRelease,
+} from './release_shared.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DEPLOY_DIR = path.resolve(__dirname, '..');
-const REPO_ROOT = path.resolve(DEPLOY_DIR, '..');
 const PUBLIC_PACKS_DIR = path.join(REPO_ROOT, 'public', 'packs');
 
 const CACHE_IMMUTABLE = 'public, max-age=31536000, immutable';
@@ -43,11 +48,18 @@ Options:
   --version-name <semver>         Android VERSION_NAME, e.g. 1.0.0 (required with --apk)
   --min-supported-code <int>      Min supported VERSION_CODE (default: same as --version-code)
   --changelog <text>              Semicolon-separated release notes (optional)
+  --force-update-message <text>   Optional force-update banner text in app-version.json
+  --apk-filename <name>           Target APK filename (default: sinodrill-v<version-name>.apk)
+  --gitee-repo <owner/repo>       Gitee repo slug for primary link (default: GITEE_OWNER/GITEE_REPO or MTeaCase/SinoDrill)
+  --gitee-branch <branch>         Gitee target branch for app-version.json (default: GITEE_BRANCH or main)
+  --gitee-tag <tag>               Gitee release tag (default: v<version-name>)
+  --gitee-manifest-out <path>     Local Gitee-root app-version.json path (default: ./app-version.json)
+  --publish-gitee                 Also create Gitee Release, upload APK asset, and update root app-version.json via Gitee API
   --audio-dir <path>              Local audio pack directory (default: deploy/artifacts/audio)
   --prefix <key_prefix>           Optional R2 key prefix (default: none)
   --registry-base-url <https_url> Optional base_url injected into R2 copy of registry.json
-  --dry-run                       Verify files & print plan without calling R2
-  --force                         Overwrite even if remote ETag matches local MD5
+  --dry-run                       Verify files & print plan without writing files or calling R2/Gitee
+  --force                         Overwrite even if remote ETag/asset matches local file
   --purge                         Purge mutable URLs on EdgeOne CDN after upload
   --help                          Show this help message
 `);
@@ -62,6 +74,13 @@ function parseArgs(argv) {
     versionName: null,
     minSupportedCode: null,
     changelog: [],
+    forceUpdateMessage: null,
+    apkFilename: null,
+    giteeRepo: null,
+    giteeBranch: null,
+    giteeTag: null,
+    giteeManifestOut: path.join(REPO_ROOT, 'app-version.json'),
+    publishGitee: false,
     audioDir: path.join(DEPLOY_DIR, 'artifacts', 'audio'),
     prefix: '',
     registryBaseUrl: null,
@@ -106,6 +125,27 @@ function parseArgs(argv) {
           .map((s) => s.trim())
           .filter(Boolean);
         break;
+      case '--force-update-message':
+        opts.forceUpdateMessage = next();
+        break;
+      case '--apk-filename':
+        opts.apkFilename = path.posix.basename(next());
+        break;
+      case '--gitee-repo':
+        opts.giteeRepo = next().replace(/^\/+|\/+$/g, '');
+        break;
+      case '--gitee-branch':
+        opts.giteeBranch = next();
+        break;
+      case '--gitee-tag':
+        opts.giteeTag = next();
+        break;
+      case '--gitee-manifest-out':
+        opts.giteeManifestOut = path.resolve(next());
+        break;
+      case '--publish-gitee':
+        opts.publishGitee = true;
+        break;
       case '--audio-dir':
         opts.audioDir = path.resolve(next());
         break;
@@ -139,42 +179,6 @@ function parseArgs(argv) {
   return opts;
 }
 
-async function loadEnvFiles() {
-  const candidates = [
-    path.join(REPO_ROOT, '.env.local'),
-    path.join(DEPLOY_DIR, '.env.local'),
-  ];
-  for (const filePath of candidates) {
-    let raw;
-    try {
-      raw = await fs.readFile(filePath, 'utf8');
-    } catch {
-      continue;
-    }
-    for (const line of raw.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith('#')) continue;
-      const eqIdx = trimmed.indexOf('=');
-      if (eqIdx <= 0) continue;
-      const key = trimmed.slice(0, eqIdx).trim();
-      let val = trimmed.slice(eqIdx + 1).trim();
-      if (
-        (val.startsWith('"') && val.endsWith('"')) ||
-        (val.startsWith("'") && val.endsWith("'"))
-      ) {
-        val = val.slice(1, -1);
-      }
-      if (!(key in process.env)) {
-        process.env[key] = val;
-      }
-    }
-  }
-}
-
-function hashBuffer(buf, algorithm) {
-  return crypto.createHash(algorithm).update(buf).digest('hex');
-}
-
 async function pathExists(targetPath) {
   try {
     await fs.access(targetPath);
@@ -182,6 +186,45 @@ async function pathExists(targetPath) {
   } catch {
     return false;
   }
+}
+
+function buildApkUploadTasks(apkRelease) {
+  return [
+    {
+      key: apkRelease.apkKey,
+      body: apkRelease.apkBytes,
+      sha256: apkRelease.apkSha256,
+      md5: apkRelease.apkMd5,
+      sourceLabel: path.relative(REPO_ROOT, apkRelease.apkPath),
+    },
+    {
+      key: joinObjectKey(
+        apkRelease.apkKey.includes('/releases/android/')
+          ? apkRelease.apkKey.split('/releases/android/')[0]
+          : '',
+        'releases/android/app-version.json'
+      ),
+      body: apkRelease.versionBytes,
+      sha256: hashBuffer(apkRelease.versionBytes, 'sha256'),
+      md5: hashBuffer(apkRelease.versionBytes, 'md5'),
+      sourceLabel: 'app-version.json (dual-link generated)',
+    },
+  ];
+}
+
+async function collectApkTasks(opts) {
+  if (!opts.apk) {
+    if (opts.scope === 'apk') {
+      throw new Error('--scope apk 需要传入 --apk <apk文件路径>');
+    }
+    return { tasks: [], apkRelease: null };
+  }
+
+  const apkRelease = await prepareApkRelease(opts);
+  return {
+    apkRelease,
+    tasks: buildApkUploadTasks(apkRelease),
+  };
 }
 
 async function walkFiles(dirPath) {
@@ -197,11 +240,6 @@ async function walkFiles(dirPath) {
     }
   }
   return results;
-}
-
-function joinObjectKey(prefix, relativeKey) {
-  const normalized = relativeKey.replace(/\\/g, '/').replace(/^\/+/, '');
-  return prefix ? `${prefix}/${normalized}` : normalized;
 }
 
 function resolveMetadataForKey(objectKey) {
@@ -294,72 +332,6 @@ async function collectPackTasks(opts) {
   });
 
   return tasks;
-}
-
-async function collectApkTasks(opts) {
-  if (!opts.apk) {
-    if (opts.scope === 'apk') {
-      throw new Error('--scope apk 需要传入 --apk <apk文件路径>');
-    }
-    return [];
-  }
-
-  if (!Number.isInteger(opts.versionCode) || opts.versionCode <= 0) {
-    throw new Error('发布 APK 必须指定合法正整数 --version-code');
-  }
-  if (!opts.versionName || !/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(opts.versionName)) {
-    throw new Error('发布 APK 必须指定合法 SemVer --version-name（如 1.0.0）');
-  }
-
-  const apkBytes = await fs.readFile(opts.apk);
-  const apkSha256 = hashBuffer(apkBytes, 'sha256');
-  const apkMd5 = hashBuffer(apkBytes, 'md5');
-  const apkKey = joinObjectKey(
-    opts.prefix,
-    `releases/android/v${opts.versionName}/sinodrill-${opts.versionName}-release.apk`
-  );
-
-  const cdnBase = (process.env.CDN_BASE_URL || 'https://cdn.sinodrill.example.com').replace(/\/+$/, '');
-  const apkUrl = `${cdnBase}/${apkKey}`;
-
-  const appVersion = {
-    schema_version: 1,
-    latest_version_code: opts.versionCode,
-    latest_version_name: opts.versionName,
-    min_supported_code: opts.minSupportedCode || opts.versionCode,
-    apk_url: apkUrl,
-    apk_sha256: apkSha256,
-    apk_size_bytes: apkBytes.length,
-    released_at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
-    changelog:
-      opts.changelog.length > 0
-        ? opts.changelog
-        : [`发布 SinoDrill Android v${opts.versionName} 正式版。`],
-  };
-
-  const versionJsonText = `${JSON.stringify(appVersion, null, 2)}\n`;
-  const versionBytes = Buffer.from(versionJsonText, 'utf8');
-
-  if (!opts.dryRun) {
-    await fs.writeFile(path.join(DEPLOY_DIR, 'app-version.json'), versionBytes);
-  }
-
-  return [
-    {
-      key: apkKey,
-      body: apkBytes,
-      sha256: apkSha256,
-      md5: apkMd5,
-      sourceLabel: path.relative(REPO_ROOT, opts.apk),
-    },
-    {
-      key: joinObjectKey(opts.prefix, 'releases/android/app-version.json'),
-      body: versionBytes,
-      sha256: hashBuffer(versionBytes, 'sha256'),
-      md5: hashBuffer(versionBytes, 'md5'),
-      sourceLabel: 'deploy/app-version.json (generated)',
-    },
-  ];
 }
 
 async function collectAudioTasks(opts) {
@@ -533,44 +505,20 @@ async function purgeEdgeOneUrls(urls) {
   for (const url of urls) console.log(`  - ${url}`);
 }
 
-async function main() {
-  const opts = parseArgs(process.argv.slice(2));
-  if (opts.help) {
-    printUsage();
-    return;
-  }
-
-  await loadEnvFiles();
-
-  const tasks = [];
-  if (opts.scope === 'packs' || opts.scope === 'all') {
-    tasks.push(...(await collectPackTasks(opts)));
-  }
-  if (opts.scope === 'apk' || opts.scope === 'all') {
-    tasks.push(...(await collectApkTasks(opts)));
-  }
-  if (opts.scope === 'audio' || opts.scope === 'all') {
-    tasks.push(...(await collectAudioTasks(opts)));
-  }
-
-  if (tasks.length === 0) {
-    console.log('未发现待上传资产，退出。');
-    return;
-  }
-
+async function uploadTasksToR2(tasks, { dryRun = false, force = false, purge = false } = {}) {
   const totalBytes = tasks.reduce((acc, t) => acc + t.body.length, 0);
   console.log(
     `[SinoDrill R2] 校验通过: ${tasks.length} 个文件，总计 ${(totalBytes / 1024 / 1024).toFixed(2)} MiB`
   );
 
-  if (opts.dryRun) {
+  if (dryRun) {
     for (const task of tasks) {
       const meta = resolveMetadataForKey(task.key);
       console.log(
         `[DRY-RUN] ${task.key} (${task.body.length} B) | ${meta.contentType} | ${meta.cacheControl}`
       );
     }
-    return;
+    return { uploaded: 0, skipped: 0 };
   }
 
   const r2 = await createR2Client();
@@ -580,7 +528,7 @@ async function main() {
 
   for (const task of tasks) {
     const meta = resolveMetadataForKey(task.key);
-    const skip = await shouldSkipUpload(r2, task, meta, opts.force);
+    const skip = await shouldSkipUpload(r2, task, meta, force);
     if (skip) {
       skipped += 1;
       console.log(`[SKIP] ${task.key}`);
@@ -606,9 +554,9 @@ async function main() {
     console.log(`[UPLOAD] ${task.key} (${task.body.length} B)`);
   }
 
-  console.log(`\n[完成] 上传 ${uploaded} 个，跳过未变更 ${skipped} 个。`);
+  console.log(`\n[R2 完成] 上传 ${uploaded} 个，跳过未变更 ${skipped} 个。`);
 
-  if (opts.purge && mutableUploadedKeys.length > 0) {
+  if (purge && mutableUploadedKeys.length > 0) {
     const cdnBase = (process.env.CDN_BASE_URL || '').replace(/\/+$/, '');
     const pagesBase = (process.env.EDGEONE_PURGE_BASE_URL || '').replace(/\/+$/, '');
     const purgeTargets = new Set();
@@ -623,9 +571,75 @@ async function main() {
     }
     await purgeEdgeOneUrls([...purgeTargets]);
   }
+
+  return { uploaded, skipped };
 }
 
-main().catch((err) => {
-  console.error(`\n[ERROR] ${err.message}`);
-  process.exitCode = 1;
-});
+/**
+ * Upload an already-prepared Android APK release + app-version.json to Cloudflare R2 fallback.
+ */
+export async function uploadApkReleaseToR2(apkRelease, options = {}) {
+  const tasks = buildApkUploadTasks(apkRelease);
+  return uploadTasksToR2(tasks, options);
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help) {
+    printUsage();
+    return;
+  }
+
+  await loadEnvFiles();
+
+  const tasks = [];
+  let apkRelease = null;
+  if (opts.scope === 'packs' || opts.scope === 'all') {
+    tasks.push(...(await collectPackTasks(opts)));
+  }
+  if (opts.scope === 'apk' || opts.scope === 'all') {
+    const res = await collectApkTasks(opts);
+    apkRelease = res.apkRelease;
+    tasks.push(...res.tasks);
+  }
+  if (opts.scope === 'audio' || opts.scope === 'all') {
+    tasks.push(...(await collectAudioTasks(opts)));
+  }
+
+  if (tasks.length === 0) {
+    console.log('未发现待上传资产，退出。');
+    return;
+  }
+
+  logApkSummary(apkRelease, opts.dryRun);
+
+  if (opts.publishGitee && apkRelease) {
+    await publishGiteeRelease(apkRelease, { force: opts.force, dryRun: opts.dryRun });
+    if (!opts.dryRun) {
+      const refreshedManifestTask = buildApkUploadTasks(apkRelease)[1];
+      const idx = tasks.findIndex((t) => t.key === refreshedManifestTask.key);
+      if (idx >= 0) {
+        tasks[idx] = refreshedManifestTask;
+      }
+    }
+  } else if (apkRelease && !opts.dryRun) {
+    console.log('\n[下一步 Gitee 主链发版提示]');
+    console.log(`  执行一键 Gitee 发版: .\\deploy\\scripts\\publish_gitee.ps1 --apk "${apkRelease.apkPath}" --version-code ${apkRelease.appVersion.latest_version_code} --version-name ${apkRelease.appVersion.latest_version_name}`);
+    console.log(`  或手动上传 ${apkRelease.apkFilename} 到 Gitee Release (${apkRelease.gitee.tag}) 并提交 ${path.relative(REPO_ROOT, apkRelease.giteeManifestPath)} 到 ${apkRelease.gitee.branch} 分支根目录`);
+  }
+
+  await uploadTasksToR2(tasks, {
+    dryRun: opts.dryRun,
+    force: opts.force,
+    purge: opts.purge,
+  });
+}
+
+const isDirectMain =
+  process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isDirectMain) {
+  main().catch((err) => {
+    console.error(`\n[ERROR] ${err.message}`);
+    process.exitCode = 1;
+  });
+}

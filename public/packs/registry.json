@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "curriculum_standard": "CN-TongBian-2024",
-  "updated_at": "2026-12-09T14:12:21Z",
+  "updated_at": "2026-12-11T12:52:28Z",
   "packs": [
     {
       "pack_id": "core-exam-v1",
@@ -21,7 +21,7 @@
         "xuci_18"
       ],
       "manifest_url": "core-exam-v1/manifest.json",
-      "manifest_sha256": "0276f3742e2160e4d3d14881d5dd42a09015e53a7cf26699279dd1ce8cc5999d",
+      "manifest_sha256": "17297003126972d6c37ee4e2d7f335d0c6ca858da1897b40eb337cc8cd318232",
       "total_size_bytes": 5254863,
       "dependencies": [],
       "counts_preview": {
@@ -46,7 +46,7 @@
         "hs_req1"
       ],
       "manifest_url": "textbook-hs-req1-v1/manifest.json",
-      "manifest_sha256": "9ff5a9249c4fbdd90bff1e7455b4aa112fb8d0fdebaa76a5b8c909fcb98b11bf",
+      "manifest_sha256": "c6eed9b5a34bfaf40332af864366f6a3590121492bd8f8e242f9d3c2ee4c7fc0",
       "total_size_bytes": 320097,
       "dependencies": [
         "core-exam-v1"
@@ -73,7 +73,7 @@
         "hs_req2"
       ],
       "manifest_url": "textbook-hs-req2-v1/manifest.json",
-      "manifest_sha256": "8e9368b72a7b0a3ba89c28e05bc86cc0dcd19113ce952a7603b9b66c8272a80a",
+      "manifest_sha256": "1c69481b131b131881da006ff987636556a4947802508108e8a85d34d9f449a7",
       "total_size_bytes": 688957,
       "dependencies": [
         "core-exam-v1"
@@ -100,7 +100,7 @@
         "hs_opt1"
       ],
       "manifest_url": "textbook-hs-opt1-v1/manifest.json",
-      "manifest_sha256": "54c1abcfacd203d715358ec9adaab3f12d7fe604a0d45460ed79b3219a86abf0",
+      "manifest_sha256": "1481d301500610b53941af4a562b733720b07a24563d5288f124d2c84481405f",
       "total_size_bytes": 290098,
       "dependencies": [
         "core-exam-v1"
@@ -127,7 +127,7 @@
         "hs_opt2"
       ],
       "manifest_url": "textbook-hs-opt2-v1/manifest.json",
-      "manifest_sha256": "113761e4296d656675469c8f124905d708be82f6cf5bdc0396966abc5f085d04",
+      "manifest_sha256": "b8a010e73b69976ed1e6b207b32221d666679f535d27beffc4a3bb62435c2968",
       "total_size_bytes": 389940,
       "dependencies": [
         "core-exam-v1"
@@ -154,7 +154,7 @@
         "hs_opt3"
       ],
       "manifest_url": "textbook-hs-opt3-v1/manifest.json",
-      "manifest_sha256": "fe4a88a854601cf6238256a386d4d9aa81b08b5a757481e7a1d6dcf3eb2a7c6f",
+      "manifest_sha256": "90e5d66bfd21b3018a0fe1fd6e2feef52d2339f1c7cffab179b1626dc3d20323",
       "total_size_bytes": 436857,
       "dependencies": [
         "core-exam-v1"
@@ -181,7 +181,7 @@
         "g7a"
       ],
       "manifest_url": "textbook-g7a-v1/manifest.json",
-      "manifest_sha256": "01235466676ea566614dc7e0819c793c3e3d17dd4de3d684b1bdec5eb9ed3bb4",
+      "manifest_sha256": "22bec27ae48e18bdf8dfb7564e4ff09b6655e0c3a56e9163199149ec1159c1fa",
       "total_size_bytes": 79058,
       "dependencies": [
         "core-exam-v1"
@@ -208,7 +208,7 @@
         "g7b"
       ],
       "manifest_url": "textbook-g7b-v1/manifest.json",
-      "manifest_sha256": "186418b150f3e15f9cca06542e99a2fb546a72ceae44658be1b686a0994eb5a4",
+      "manifest_sha256": "e97699400eaf08dbd98161057582f32a1df96c107b27b74597bef0f29f135b06",
       "total_size_bytes": 82726,
       "dependencies": [
         "core-exam-v1"
@@ -235,7 +235,7 @@
         "g8a"
       ],
       "manifest_url": "textbook-g8a-v1/manifest.json",
-      "manifest_sha256": "eadac2218a115b16ccbe4b4247084e2ad89f8072b5962b6917e6c4c888f1d785",
+      "manifest_sha256": "494ddd35434958ecb1aa906f306ef2a6ac62cee54976e94949bd0793a72225e2",
       "total_size_bytes": 95075,
       "dependencies": [
         "core-exam-v1"
@@ -262,7 +262,7 @@
         "g8b"
       ],
       "manifest_url": "textbook-g8b-v1/manifest.json",
-      "manifest_sha256": "fc5a24a31d7eb67643078966db881977a7999c3afa4308e30c7da57f0a978cfa",
+      "manifest_sha256": "a313dd39d797036b987c72476d6ebaad4d5c9df5b83d005b493e4fe16b01328e",
       "total_size_bytes": 94870,
       "dependencies": [
         "core-exam-v1"
@@ -289,7 +289,7 @@
         "g9a"
       ],
       "manifest_url": "textbook-g9a-v1/manifest.json",
-      "manifest_sha256": "58155e696a1565db0f02b61b48223f4c177ecc2b91df3b1481e280dc1d6fd00e",
+      "manifest_sha256": "c1ad560d274c3791bc32c9d7fca4d0d975602ec246722dcff0a96284b2d12d12",
       "total_size_bytes": 53022,
       "dependencies": [
         "core-exam-v1"
@@ -316,7 +316,7 @@
         "g9b"
       ],
       "manifest_url": "textbook-g9b-v1/manifest.json",
-      "manifest_sha256": "e32777f256b368efb1dd2c982859b6dbc70d60a6c09220d2c90fd1cde1eb5536",
+      "manifest_sha256": "2ca6ca14512b7b17cfefd60d25630d8ee6e3c7bf1bacdfb041e96304c04dcd06",
       "total_size_bytes": 115785,
       "dependencies": [
         "core-exam-v1"
@@ -327,6 +327,32 @@
         "sentences": 0,
         "grammar_drills": 0,
         "passages": 6
+      }
+    },
+    {
+      "pack_id": "extra-shuowen-dict-v1",
+      "pack_type": "extra",
+      "title": "《说文解字》全库与统编教材扩展词典",
+      "description": "按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字、段注摘要与反切，以及统编版全 11 册课下注释单字/复音词聚合（共 10075 词条、10624 义项、1037 教材例证），专为毫秒级全库检索与点字即查打造，不污染 FSRS 考纲刷题队列。",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "bundled": false,
+      "stage_coverage": [
+        "junior",
+        "senior"
+      ],
+      "manifest_url": "extra-shuowen-dict-v1/manifest.json",
+      "manifest_sha256": "7430f40cfd58dea62106d804f7814345d46a91f337c8a9ffe5ef3d9930fcf5df",
+      "total_size_bytes": 14608878,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 10075,
+        "senses": 10624,
+        "sentences": 1037,
+        "grammar_drills": 0,
+        "passages": 0
       }
     }
   ]

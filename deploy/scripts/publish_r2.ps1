@@ -4,7 +4,8 @@
 .EXAMPLE
   .\deploy\scripts\publish_r2.ps1 --scope packs --dry-run
   .\deploy\scripts\publish_r2.ps1 --scope packs --purge
-  .\deploy\scripts\publish_r2.ps1 --scope apk --apk .\android\app\build\outputs\apk\release\app-release.apk --version-code 10000 --version-name 1.0.0 --purge
+  .\deploy\scripts\publish_r2.ps1 --scope apk --apk .\android\app\build\outputs\apk\release\app-release.apk --version-code 10000 --version-name 1.0.0 --min-supported-code 10000 --purge
+  .\deploy\scripts\publish_r2.ps1 --scope apk --apk .\android\app\build\outputs\apk\release\app-release.apk --version-code 10000 --version-name 1.0.0 --publish-gitee --purge
 #>
 [CmdletBinding()]
 param(

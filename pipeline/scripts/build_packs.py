@@ -32,6 +32,7 @@ from pypinyin import Style, pinyin as get_pinyin
 
 from seal_extractor import SealExtractor
 from shuowen_index import ShuowenIndex
+from build_extra_dict import build_extra_shuowen_pack
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PIPELINE_DIR = ROOT / "pipeline"
@@ -2113,6 +2114,14 @@ def build_all() -> Dict[str, Any]:
         })
 
     # ------------------------------------------------------------------
+    # 6.5 Emit Extra Full Shuowen + TongBian Lexicon Pack (extra-shuowen-dict-v1)
+    # ------------------------------------------------------------------
+    extra_res = build_extra_shuowen_pack(
+        core_chars={e["char"] for e in entries},
+        built_at=built_at,
+    )
+
+    # ------------------------------------------------------------------
     # 7. Emit public/packs/registry.json
     # ------------------------------------------------------------------
     registry = {
@@ -2143,6 +2152,7 @@ def build_all() -> Dict[str, Any]:
             },
             *hs_pack_results,
             *junior_pack_results,
+            extra_res["registry_item"],
         ],
     }
     write_json_lf(PACKS_OUT / "registry.json", registry)
@@ -2159,6 +2169,10 @@ def build_all() -> Dict[str, Any]:
         "annotations": total_annotations,
         "core_size_kb": round(core_total_bytes / 1024.0, 1),
         "hs_total_size_kb": round(sum(p["total_size_bytes"] for p in hs_pack_results) / 1024.0, 1),
+        "extra_entries": extra_res["stats"]["extra_entries"],
+        "extra_senses": extra_res["stats"]["extra_senses"],
+        "extra_sentences": extra_res["stats"]["extra_sentences"],
+        "extra_size_mb": extra_res["stats"]["total_size_mb"],
     }
     return summary
 
