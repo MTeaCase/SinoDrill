@@ -162,7 +162,26 @@ class UiNavigationAndScreenshotTest {
         }
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         composeRule.runOnUiThread {
-            targetView.draw(AndroidCanvas(bitmap))
+            val canvas = AndroidCanvas(bitmap)
+            targetView.draw(canvas)
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                val roots = android.view.inspector.WindowInspector.getGlobalWindowViews()
+                if (roots.size > 1) {
+                    val loc = IntArray(2)
+                    val baseLoc = IntArray(2)
+                    targetView.getLocationOnScreen(baseLoc)
+                    for (i in 1 until roots.size) {
+                        val root = roots[i]
+                        if (root.visibility == View.VISIBLE && root.width > 0 && root.height > 0) {
+                            root.getLocationOnScreen(loc)
+                            canvas.save()
+                            canvas.translate((loc[0] - baseLoc[0]).toFloat(), (loc[1] - baseLoc[1]).toFloat())
+                            root.draw(canvas)
+                            canvas.restore()
+                        }
+                    }
+                }
+            }
         }
         val outDir = File("build/reports/screenshots").apply { mkdirs() }
         FileOutputStream(File(outDir, filename)).use { out ->
@@ -691,7 +710,8 @@ class UiNavigationAndScreenshotTest {
 
         activeScreen = "reader_cloze_lookup"
         composeRule.onNodeWithText("全库秒查 · 「业」").assertIsDisplayed()
-        composeRule.onNodeWithText("1. [字源] 大版").assertIsDisplayed()
+        composeRule.onNodeWithText("1. [字源] 以……为职业（意动用法）").assertIsDisplayed()
+        composeRule.onNodeWithText("2. [字源] 大版").assertIsDisplayed()
         capturePng("06b_passage_cloze_lookup_paper_light.png")
 
         currentThemeStyle = ThemeStyle.MINIMAL
