@@ -2,11 +2,17 @@ package com.sinodrill.app
 
 import android.content.Context
 import androidx.room.Room
+import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteOpenHelper
+import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.core.app.ApplicationProvider
+import com.sinodrill.app.core.fsrs.FsrsConfig
+import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.graph.SenseGraphLayout
 import com.sinodrill.app.core.model.EntriesShard
 import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
+import com.sinodrill.app.core.model.FsrsWeights
 import com.sinodrill.app.core.model.GrammarDrillsShard
 import com.sinodrill.app.core.model.PackManifest
 import com.sinodrill.app.core.model.PackRegistry
@@ -17,11 +23,16 @@ import com.sinodrill.app.core.model.SentencesShard
 import com.sinodrill.app.core.model.WordbooksShard
 import com.sinodrill.app.core.quiz.BuiltQuestion
 import com.sinodrill.app.core.quiz.QuizEngine
+import com.sinodrill.app.core.unicode.PinyinNormalizer
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.data.db.PassageEntity
 import com.sinodrill.app.data.db.SenseStateEntity
 import com.sinodrill.app.data.db.SinoDrillDatabase
+import com.sinodrill.app.data.pack.PackRepository
 import com.sinodrill.app.data.pack.Sha256Util
+import com.sinodrill.app.data.prefs.UserPreferencesRepository
+import com.sinodrill.app.data.study.StudyRepository
+import okhttp3.OkHttpClient
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -61,11 +72,14 @@ class QuizEngineAndPackTest {
         val registry = json.decodeFromString<PackRegistry>(
             packsDir.resolve("registry.json").readText(Charsets.UTF_8)
         )
-        assertEquals(12, registry.packs.size)
+        assertEquals(13, registry.packs.size)
 
-        var totalEntries = 0
-        var totalSenses = 0
-        var totalSentences = 0
+        var coreEntries = 0
+        var coreSenses = 0
+        var coreSentences = 0
+        var extraEntries = 0
+        var extraSenses = 0
+        var extraSentences = 0
         var totalDrills = 0
         var totalPassages = 0
         var totalAnnotations = 0
@@ -93,18 +107,34 @@ class QuizEngineAndPackTest {
                 when (shard.kind) {
                     "wordbooks" -> {
                         val wb = json.decodeFromString<WordbooksShard>(raw)
-                        assertTrue(wb.wordbooks.isNotEmpty())
+                        if (regItem.packId == "extra-shuowen-dict-v1") {
+                            assertTrue(wb.wordbooks.isEmpty())
+                        } else {
+                            assertTrue(wb.wordbooks.isNotEmpty())
+                        }
                     }
                     "entries" -> {
                         val shardData = json.decodeFromString<EntriesShard>(raw)
-                        totalEntries += shardData.entries.size
-                        for (e in shardData.entries) {
-                            totalSenses += e.senses.size
+                        if (regItem.packId == "extra-shuowen-dict-v1") {
+                            extraEntries += shardData.entries.size
+                            for (e in shardData.entries) {
+                                assertTrue("Extra dict entry must have empty wordbookIds", e.wordbookIds.isEmpty())
+                                extraSenses += e.senses.size
+                            }
+                        } else {
+                            coreEntries += shardData.entries.size
+                            for (e in shardData.entries) {
+                                coreSenses += e.senses.size
+                            }
                         }
                     }
                     "sentences" -> {
                         val shardData = json.decodeFromString<SentencesShard>(raw)
-                        totalSentences += shardData.sentences.size
+                        if (regItem.packId == "extra-shuowen-dict-v1") {
+                            extraSentences += shardData.sentences.size
+                        } else {
+                            coreSentences += shardData.sentences.size
+                        }
                         for (s in shardData.sentences) {
                             val slice = UnicodeSpan.sliceByCodePoints(s.text, s.targetSpan)
                             assertTrue("Empty target_span in ${s.sentenceId}", slice.slice.isNotEmpty())
@@ -151,9 +181,12 @@ class QuizEngineAndPackTest {
             }
         }
 
-        assertEquals(274, totalEntries)
-        assertEquals(933, totalSenses)
-        assertEquals(2684, totalSentences)
+        assertEquals(274, coreEntries)
+        assertEquals(933, coreSenses)
+        assertEquals(2684, coreSentences)
+        assertEquals(10075, extraEntries)
+        assertEquals(10624, extraSenses)
+        assertEquals(1037, extraSentences)
         assertEquals(109, totalDrills)
         assertEquals(101, totalPassages)
         assertEquals(5590, totalAnnotations)
@@ -280,6 +313,162 @@ class QuizEngineAndPackTest {
             assertEquals(12.5, preserved!!.stability, 1e-4)
         } finally {
             db.close()
+        }
+    }
+
+    @Test
+    fun pinyinNormalizer_andFtsSearch_andMigration1To2_workEndToEnd() = runBlocking {
+        assertEquals("zhong", PinyinNormalizer.normalize("zhōnɡ"))
+        assertEquals("sang", PinyinNormalizer.normalize("sànɡ"))
+        assertEquals("yue", PinyinNormalizer.normalize("yuè"))
+        assertEquals("lv lu", PinyinNormalizer.normalize("lǚ"))
+        assertTrue(PinyinNormalizer.isAsciiPinyinQuery("yue"))
+
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val dbName = "migration_v1_v2_test.db"
+        context.deleteDatabase(dbName)
+
+        // Create authentic v1 SQLite schema + seed user FSRS record
+        val v1Helper = FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration.builder(context)
+                .name(dbName)
+                .callback(object : SupportSQLiteOpenHelper.Callback(1) {
+                    override fun onCreate(db: SupportSQLiteDatabase) {
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `wordbooks` (`wordbookId` TEXT NOT NULL, `packId` TEXT NOT NULL, `title` TEXT NOT NULL, `stage` TEXT NOT NULL, `kind` TEXT NOT NULL, `textbookVolume` TEXT, `description` TEXT NOT NULL, `orderIndex` INTEGER NOT NULL, `entryIdsJson` TEXT NOT NULL, `drillIdsJson` TEXT NOT NULL, PRIMARY KEY(`wordbookId`))")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `entries` (`entryId` TEXT NOT NULL, `packId` TEXT NOT NULL, `char` TEXT NOT NULL, `category` TEXT NOT NULL, `radical` TEXT NOT NULL, `idsDecomposition` TEXT NOT NULL, `stageTagsJson` TEXT NOT NULL, `wordbookIdsJson` TEXT NOT NULL, `etymologyBranchesJson` TEXT NOT NULL, PRIMARY KEY(`entryId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_entries_char` ON `entries` (`char`)")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_entries_packId` ON `entries` (`packId`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `senses` (`senseId` TEXT NOT NULL, `entryId` TEXT NOT NULL, `branchId` TEXT NOT NULL, `packId` TEXT NOT NULL, `tradForm` TEXT NOT NULL, `pinyin` TEXT NOT NULL, `pos` TEXT NOT NULL, `gloss` TEXT NOT NULL, `textbookGlossAlign` TEXT NOT NULL, `mnemonicTip` TEXT NOT NULL, `conflictGroup` TEXT, `verified` INTEGER NOT NULL, `stageTagsJson` TEXT NOT NULL, `grammarTagsJson` TEXT NOT NULL, `extraDistractorsJson` TEXT NOT NULL, PRIMARY KEY(`senseId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_senses_entryId` ON `senses` (`entryId`)")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_senses_conflictGroup` ON `senses` (`conflictGroup`)")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_senses_packId` ON `senses` (`packId`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `sentences` (`sentenceId` TEXT NOT NULL, `entryId` TEXT NOT NULL, `senseId` TEXT NOT NULL, `packId` TEXT NOT NULL, `text` TEXT NOT NULL, `targetStart` INTEGER NOT NULL, `targetEnd` INTEGER NOT NULL, `translation` TEXT NOT NULL, `sourceWork` TEXT NOT NULL, `sourceAuthor` TEXT, `sourceDynasty` TEXT, `textbookVolume` TEXT, `isTextbook` INTEGER NOT NULL, `contextPinyinJson` TEXT NOT NULL, `ttsText` TEXT NOT NULL, `audioKey` TEXT NOT NULL, `verified` INTEGER NOT NULL, `stageTagsJson` TEXT NOT NULL, `grammarTagsJson` TEXT NOT NULL, PRIMARY KEY(`sentenceId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_sentences_senseId` ON `sentences` (`senseId`)")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_sentences_entryId` ON `sentences` (`entryId`)")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_sentences_packId` ON `sentences` (`packId`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `grammar_drills` (`drillId` TEXT NOT NULL, `packId` TEXT NOT NULL, `drillType` TEXT NOT NULL, `subType` TEXT NOT NULL, `promptSentence` TEXT NOT NULL, `highlightStart` INTEGER NOT NULL, `highlightEnd` INTEGER NOT NULL, `sourceWork` TEXT NOT NULL, `question` TEXT NOT NULL, `choicesJson` TEXT NOT NULL, `explanation` TEXT NOT NULL, `ttsText` TEXT NOT NULL, `audioKey` TEXT NOT NULL, `entryId` TEXT, `contextPinyinJson` TEXT NOT NULL, `stageTagsJson` TEXT NOT NULL, `verified` INTEGER NOT NULL, PRIMARY KEY(`drillId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_grammar_drills_drillType` ON `grammar_drills` (`drillType`)")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_grammar_drills_packId` ON `grammar_drills` (`packId`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `passages` (`passageId` TEXT NOT NULL, `packId` TEXT NOT NULL, `textbookVolume` TEXT NOT NULL, `stage` TEXT NOT NULL, `title` TEXT NOT NULL, `author` TEXT NOT NULL, `dynasty` TEXT NOT NULL, `unitTitle` TEXT, `backgroundNote` TEXT, `paragraphsJson` TEXT NOT NULL, PRIMARY KEY(`passageId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_passages_textbookVolume` ON `passages` (`textbookVolume`)")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_passages_packId` ON `passages` (`packId`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `seal_glyphs` (`glyphKey` TEXT NOT NULL, `packId` TEXT NOT NULL, `char` TEXT NOT NULL, `tradForm` TEXT NOT NULL, `pathD` TEXT NOT NULL, `unicodeSeal` TEXT, PRIMARY KEY(`glyphKey`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_seal_glyphs_packId` ON `seal_glyphs` (`packId`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `installed_packs` (`packId` TEXT NOT NULL, `packType` TEXT NOT NULL, `title` TEXT NOT NULL, `version` TEXT NOT NULL, `installedAtIso` TEXT NOT NULL, PRIMARY KEY(`packId`))")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `installed_shards` (`packId` TEXT NOT NULL, `file` TEXT NOT NULL, `kind` TEXT NOT NULL, `sha256` TEXT NOT NULL, `sizeBytes` INTEGER NOT NULL, PRIMARY KEY(`packId`, `file`))")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `sense_states` (`senseId` TEXT NOT NULL, `state` TEXT NOT NULL, `dueEpochMs` INTEGER NOT NULL, `dueIso` TEXT NOT NULL, `stability` REAL NOT NULL, `difficulty` REAL NOT NULL, `elapsedDays` REAL NOT NULL, `scheduledDays` REAL NOT NULL, `learningSteps` INTEGER NOT NULL, `reps` INTEGER NOT NULL, `lapses` INTEGER NOT NULL, `lastReviewIso` TEXT, `recentSentenceIdsJson` TEXT NOT NULL, PRIMARY KEY(`senseId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_sense_states_state_dueEpochMs` ON `sense_states` (`state`, `dueEpochMs`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `drill_states` (`drillId` TEXT NOT NULL, `state` TEXT NOT NULL, `dueEpochMs` INTEGER NOT NULL, `dueIso` TEXT NOT NULL, `stability` REAL NOT NULL, `difficulty` REAL NOT NULL, `elapsedDays` REAL NOT NULL, `scheduledDays` REAL NOT NULL, `learningSteps` INTEGER NOT NULL, `reps` INTEGER NOT NULL, `lapses` INTEGER NOT NULL, `lastReviewIso` TEXT, PRIMARY KEY(`drillId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_drill_states_state_dueEpochMs` ON `drill_states` (`state`, `dueEpochMs`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `review_logs` (`logId` TEXT NOT NULL, `targetType` TEXT NOT NULL, `targetId` TEXT NOT NULL, `exerciseMode` TEXT NOT NULL, `sentenceId` TEXT, `rating` INTEGER NOT NULL, `stateBefore` TEXT NOT NULL, `dueBeforeIso` TEXT NOT NULL, `stabilityBefore` REAL NOT NULL, `difficultyBefore` REAL NOT NULL, `elapsedDays` REAL NOT NULL, `scheduledDays` REAL NOT NULL, `responseMs` INTEGER NOT NULL, `usedHint` INTEGER NOT NULL, `isCorrect` INTEGER NOT NULL, `reviewedAtIso` TEXT NOT NULL, PRIMARY KEY(`logId`))")
+                        db.execSQL("CREATE INDEX IF NOT EXISTS `index_review_logs_reviewedAtIso` ON `review_logs` (`reviewedAtIso`)")
+                        db.execSQL("CREATE TABLE IF NOT EXISTS `bookmarks` (`targetType` TEXT NOT NULL, `targetId` TEXT NOT NULL, `note` TEXT, `createdAtIso` TEXT NOT NULL, PRIMARY KEY(`targetType`, `targetId`))")
+                        db.execSQL("INSERT INTO sense_states VALUES ('s_bing_5175_01', 'Review', 1797724800000, '2026-12-20T00:00:00Z', 9.5, 4.2, 2.0, 9.0, 0, 3, 0, '2026-12-10T00:00:00Z', '[]')")
+                    }
+                    override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+                })
+                .build()
+        )
+        v1Helper.writableDatabase.close()
+        v1Helper.close()
+
+        val db = Room.databaseBuilder(context, SinoDrillDatabase::class.java, dbName)
+            .allowMainThreadQueries()
+            .addMigrations(SinoDrillDatabase.MIGRATION_1_2)
+            .addCallback(SinoDrillDatabase.FTS_CALLBACK)
+            .build()
+
+        try {
+            val preserved = db.userStateDao().getSenseState("s_bing_5175_01")
+            assertNotNull(preserved)
+            assertEquals(9.5, preserved!!.stability, 1e-4)
+
+            val packRepo = PackRepository(context, db, OkHttpClient(), json)
+            val prefs = UserPreferencesRepository(context)
+            val fsrs = FsrsEngine(
+                FsrsConfig(
+                    schemaVersion = 1,
+                    fsrsVersion = "6.0",
+                    requestRetention = 0.9,
+                    maximumIntervalDays = 365,
+                    enableFuzz = false,
+                    learningStepsMinutes = listOf(1, 10),
+                    relearningStepsMinutes = listOf(10),
+                    weights = FsrsWeights(
+                        w = List(21) { 0.5 },
+                        note = "test"
+                    ),
+                    masteredStabilityThresholdDays = 21.0
+                )
+            )
+            val studyRepo = StudyRepository(db, fsrs, prefs, json)
+
+            // Seed subset of real core + extra-shuowen-dict-v1 entries to verify ranking & isolation
+            val pub = resolvePublicDir()
+            val coreEntries = json.decodeFromString<EntriesShard>(pub.resolve("packs/core-exam-v1/entries_01.json").readText())
+            val coreWbs = json.decodeFromString<WordbooksShard>(pub.resolve("packs/core-exam-v1/wordbooks.json").readText())
+            val extraEntries = json.decodeFromString<EntriesShard>(pub.resolve("packs/extra-shuowen-dict-v1/entries_01.json").readText())
+
+            db.contentDao().upsertWordbooks(
+                coreWbs.wordbooks.map { w ->
+                    com.sinodrill.app.data.db.WordbookEntity(
+                        w.wordbookId, "core-exam-v1", w.title, w.stage, w.kind, w.textbookVolume,
+                        w.description, w.order, json.encodeToString(kotlinx.serialization.builtins.ListSerializer(kotlinx.serialization.serializer<String>()), w.entryIds),
+                        json.encodeToString(kotlinx.serialization.builtins.ListSerializer(kotlinx.serialization.serializer<String>()), w.drillIds)
+                    )
+                }
+            )
+            val sampleCore = coreEntries.entries.take(15)
+            val sampleExtra = extraEntries.entries.take(25)
+            db.contentDao().upsertEntries(
+                sampleCore.map { e ->
+                    com.sinodrill.app.data.db.EntryEntity(
+                        e.entryId, "core-exam-v1", e.char, e.category, e.radical, e.idsDecomposition,
+                        "[]", "[]", json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.sinodrill.app.core.model.EtymologyBranch.serializer()), e.etymologyBranches)
+                    )
+                } + sampleExtra.map { e ->
+                    com.sinodrill.app.data.db.EntryEntity(
+                        e.entryId, "extra-shuowen-dict-v1", e.char, e.category, e.radical, e.idsDecomposition,
+                        "[]", "[]", json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.sinodrill.app.core.model.EtymologyBranch.serializer()), e.etymologyBranches)
+                    )
+                }
+            )
+            db.contentDao().upsertSenses(
+                sampleCore.flatMap { e ->
+                    e.senses.map { s ->
+                        com.sinodrill.app.data.db.SenseEntity(
+                            s.senseId, e.entryId, s.branchId, "core-exam-v1", s.tradForm, s.pinyin, s.pos,
+                            s.gloss, s.textbookGlossAlign, s.mnemonicTip, s.conflictGroup, s.verified, "[]", "[]", "[]"
+                        )
+                    }
+                } + sampleExtra.flatMap { e ->
+                    e.senses.map { s ->
+                        com.sinodrill.app.data.db.SenseEntity(
+                            s.senseId, e.entryId, s.branchId, "extra-shuowen-dict-v1", s.tradForm, s.pinyin, s.pos,
+                            s.gloss, s.textbookGlossAlign, s.mnemonicTip, s.conflictGroup, s.verified, "[]", "[]", "[]"
+                        )
+                    }
+                }
+            )
+            packRepo.rebuildLexiconIndexFromDatabase()
+
+            // Verify FTS & tone-stripped pinyin matching ("zhong" -> "zhōnɡ" from extra dict)
+            val zhongHits = studyRepo.searchLexicon("zhong")
+            assertTrue(zhongHits.any { it.char == "中" })
+
+            // Verify extra dict entries never inflate core wordbook sense targets
+            val wbTargetSet = coreWbs.wordbooks.flatMap { it.entryIds }.toHashSet()
+            val expectedCoreTargets = sampleCore.filter { it.entryId in wbTargetSet }.sumOf { it.senses.size }
+            val summaries = studyRepo.getWordbookSummaries()
+            assertTrue(summaries.sumOf { it.totalTargets } <= expectedCoreTargets * summaries.size)
+
+            // Verify candidate CDN URLs prioritize CDN before Edge fallback
+            val candidates = packRepo.candidatePackBaseUrls()
+            assertEquals("https://sinodrill-cdn.mteacase.dpdns.org/packs", candidates.first())
+            assertTrue(candidates.size >= 2)
+        } finally {
+            db.close()
+            context.deleteDatabase(dbName)
         }
     }
 }

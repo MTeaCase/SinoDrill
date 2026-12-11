@@ -43,11 +43,16 @@ android {
         applicationId = "com.mteacase.sinodrill"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10001
-        versionName = "1.0.1"
+        versionCode = 10100
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        buildConfigField(
+            "String",
+            "PACK_CDN_BASE_URL",
+            "\"https://sinodrill-cdn.mteacase.dpdns.org/packs\""
+        )
         buildConfigField(
             "String",
             "PACK_BASE_URL",

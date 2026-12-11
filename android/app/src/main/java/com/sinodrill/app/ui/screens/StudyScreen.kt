@@ -1,5 +1,11 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +37,7 @@ import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.HighlightOff
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -49,14 +56,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -71,6 +83,7 @@ import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.ui.components.GrammarTagLabels
 import com.sinodrill.app.ui.components.RubySentence
+import com.sinodrill.app.ui.components.SealGlyphCanvas
 import com.sinodrill.app.ui.viewmodel.StudyUiState
 import com.sinodrill.app.ui.viewmodel.StudyViewModel
 
@@ -81,9 +94,9 @@ fun StudyScreen(
     viewModel: StudyViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val lifecycleOwner = LocalLifecycleOwner.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
@@ -97,9 +110,11 @@ fun StudyScreen(
     }
 
     LaunchedEffect(state.ttsFallbackNotice) {
-        val msg = state.ttsFallbackNotice ?: return@LaunchedEffect
-        snackbarHostState.showSnackbar(msg)
-        viewModel.dismissTtsNotice()
+        val msg = state.ttsFallbackNotice
+        if (msg != null) {
+            snackbarHostState.showSnackbar(msg)
+            viewModel.dismissTtsNotice()
+        }
     }
 
     StudyScreenContent(
@@ -111,7 +126,7 @@ fun StudyScreen(
         onTogglePinyin = viewModel::togglePinyin,
         onRequestHint = viewModel::requestHint,
         onSpeakSentence = viewModel::speakSentence,
-        onSubmitChoice = { id, correct -> viewModel.submitChoice(id, correct) },
+        onSubmitChoice = viewModel::submitChoice,
         onQuickEasyAndAdvance = viewModel::quickEasyAndAdvance,
         onOverrideRating = viewModel::overrideRating,
         onCommitAndNext = viewModel::commitAndNext
@@ -138,8 +153,14 @@ fun StudyScreenContent(
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val haptics = LocalHapticFeedback.current
     val isCompareMode = state.question is BuiltQuestion.SameCharCompare4Choice ||
         state.question is BuiltQuestion.SameCharCompareBinary
+
+    fun handleChoiceTap(choiceId: String, isCorrect: Boolean) {
+        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onSubmitChoice(choiceId, isCorrect)
+    }
 
     Scaffold(
         containerColor = colors.background,
@@ -160,7 +181,7 @@ fun StudyScreenContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 8.dp),
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -172,18 +193,54 @@ fun StudyScreenContent(
                         )
                     }
 
-                    if (isCompareMode) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
                         Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = "同字异句辨析 · 高考王牌题",
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.textPrimary
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                val modeLabel = when (state.question) {
+                                    is BuiltQuestion.SameCharCompare4Choice -> "同字异句 · 四选一"
+                                    is BuiltQuestion.SameCharCompareBinary -> "同字异句 · 辨析"
+                                    is BuiltQuestion.GrammarDrillQuestion -> "语法专项"
+                                    else -> "语境辨义"
+                                }
+                                Surface(
+                                    shape = RoundedCornerShape(radii.xs),
+                                    color = if (isCompareMode) colors.primaryContainer else colors.secondaryContainer
+                                ) {
+                                    Text(
+                                        text = modeLabel,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = if (isCompareMode) colors.onPrimaryContainer else colors.onSecondaryContainer,
+                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                    )
+                                }
+                                if (state.streakCount >= 2) {
+                                    Surface(
+                                        shape = RoundedCornerShape(radii.pill),
+                                        color = colors.successBg
+                                    ) {
+                                        Text(
+                                            text = "连对 ${state.streakCount}",
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.success,
+                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                }
+                            }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -197,54 +254,38 @@ fun StudyScreenContent(
                                     ),
                                     color = colors.textMuted
                                 )
-                                Surface(
-                                    shape = RoundedCornerShape(radii.pill),
-                                    color = colors.surfaceVariant,
-                                    border = BorderStroke(1.dp, colors.border)
-                                ) {
-                                    Text(
-                                        text = "$current / ${state.queue.size}",
-                                        style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum", fontWeight = FontWeight.Medium),
-                                        color = colors.textPrimary,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                                    )
+                                if (state.queue.isNotEmpty()) {
+                                    Surface(
+                                        shape = RoundedCornerShape(radii.pill),
+                                        color = colors.surfaceVariant
+                                    ) {
+                                        Text(
+                                            text = "$current/${state.queue.size}",
+                                            style = TextStyle(
+                                                fontSize = 11.sp,
+                                                fontFeatureSettings = "tnum",
+                                                fontWeight = FontWeight.SemiBold
+                                            ),
+                                            color = colors.textPrimary,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                        )
+                                    }
                                 }
                             }
                         }
-                    } else {
-                        Column(
+
+                        LinearProgressIndicator(
+                            progress = { progress },
                             modifier = Modifier
-                                .weight(1f)
-                                .padding(horizontal = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            val titleLine = if (state.queue.isNotEmpty()) {
-                                "第 $current / ${state.queue.size} 题 · 用时 %02d:%02d".format(
-                                    state.elapsedSeconds / 60,
-                                    state.elapsedSeconds % 60
-                                )
-                            } else {
-                                "语境辨义 · 精准刷题"
-                            }
-                            Text(
-                                text = titleLine,
-                                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum"),
-                                color = colors.textSecondary
-                            )
-                            LinearProgressIndicator(
-                                progress = { progress },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(4.dp)
-                                    .clip(RoundedCornerShape(999.dp)),
-                                color = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary,
-                                trackColor = colors.surfaceVariant,
-                                strokeCap = StrokeCap.Round,
-                                gapSize = 0.dp,
-                                drawStopIndicator = {}
-                            )
-                        }
+                                .fillMaxWidth()
+                                .height(3.5.dp)
+                                .clip(RoundedCornerShape(999.dp)),
+                            color = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary,
+                            trackColor = colors.surfaceVariant,
+                            strokeCap = StrokeCap.Round,
+                            gapSize = 0.dp,
+                            drawStopIndicator = {}
+                        )
                     }
 
                     IconButton(onClick = onToggleBookmark) {
@@ -254,19 +295,6 @@ fun StudyScreenContent(
                             tint = if (state.bookmarked) colors.accentSeal else colors.textSecondary
                         )
                     }
-                }
-
-                if (isCompareMode) {
-                    LinearProgressIndicator(
-                        progress = { progress },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(2.5.dp),
-                        color = colors.primary,
-                        trackColor = colors.divider,
-                        gapSize = 0.dp,
-                        drawStopIndicator = {}
-                    )
                 }
             }
         },
@@ -282,7 +310,7 @@ fun StudyScreenContent(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                                .padding(horizontal = 16.dp, vertical = 9.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             val entryId = when (q) {
@@ -307,7 +335,7 @@ fun StudyScreenContent(
                                 },
                                 modifier = Modifier
                                     .weight(1f)
-                                    .heightIn(min = 48.dp),
+                                    .heightIn(min = 46.dp),
                                 shape = RoundedCornerShape(radii.md),
                                 border = BorderStroke(1.dp, colors.border)
                             ) {
@@ -319,7 +347,7 @@ fun StudyScreenContent(
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 Text(
-                                    text = if (entryId != null) "查看字源图谱" else "提示一下",
+                                    text = if (entryId != null) "字源图谱" else "提示线索",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.textPrimary
@@ -329,8 +357,8 @@ fun StudyScreenContent(
                             Surface(
                                 onClick = onQuickEasyAndAdvance,
                                 modifier = Modifier
-                                    .weight(0.9f)
-                                    .heightIn(min = 48.dp),
+                                    .weight(0.95f)
+                                    .heightIn(min = 46.dp),
                                 shape = RoundedCornerShape(radii.md),
                                 color = colors.highlightTargetBg,
                                 border = BorderStroke(1.dp, colors.highlightTarget.copy(alpha = 0.35f))
@@ -349,8 +377,8 @@ fun StudyScreenContent(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 10.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                                .padding(horizontal = 16.dp, vertical = 9.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -363,7 +391,7 @@ fun StudyScreenContent(
                                         onClick = { onOverrideRating(rating) },
                                         modifier = Modifier
                                             .weight(1f)
-                                            .heightIn(min = 46.dp),
+                                            .heightIn(min = 42.dp),
                                         shape = RoundedCornerShape(radii.sm),
                                         color = if (selected) colors.primaryContainer else colors.surfaceVariant,
                                         border = BorderStroke(
@@ -372,7 +400,7 @@ fun StudyScreenContent(
                                         )
                                     ) {
                                         Column(
-                                            modifier = Modifier.padding(vertical = 6.dp),
+                                            modifier = Modifier.padding(vertical = 5.dp),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             Text(
@@ -394,7 +422,7 @@ fun StudyScreenContent(
                                 onClick = onCommitAndNext,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .heightIn(min = 48.dp),
+                                    .heightIn(min = 46.dp),
                                 shape = RoundedCornerShape(radii.md),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = colors.primary,
@@ -445,6 +473,15 @@ fun StudyScreenContent(
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary
                         )
+                        if (state.sessionDoneCount > 0) {
+                            val acc = ((state.correctCount * 100.0) / state.sessionDoneCount).toInt()
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = "正确率 $acc% · FSRS 复习曲线已同步更新",
+                                fontSize = 13.sp,
+                                color = colors.textSecondary
+                            )
+                        }
                         Spacer(Modifier.height(16.dp))
                         Button(onClick = onBack) {
                             Text("返回首页")
@@ -453,48 +490,21 @@ fun StudyScreenContent(
                 }
                 else -> {
                     val q = state.question
+                    val scrollState = rememberScrollState()
+                    LaunchedEffect(state.cursor, state.hasSubmitted) {
+                        scrollState.animateScrollTo(0)
+                    }
+
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                            .verticalScroll(scrollState)
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .animateContentSize(),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         when (q) {
                             is BuiltQuestion.ContextChoice -> {
-                                // Metadata Pill Row matching 01_quiz_paper_light.png
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    Surface(
-                                        shape = RoundedCornerShape(radii.xs),
-                                        color = colors.secondaryContainer
-                                    ) {
-                                        Text(
-                                            text = "${state.wordbook?.title?.take(8) ?: "核心考纲"} · 语境辨义",
-                                            fontSize = 11.sp,
-                                            fontWeight = FontWeight.Medium,
-                                            color = colors.onSecondaryContainer,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                        )
-                                    }
-                                    q.sense.grammarTags.take(2).forEach { tag ->
-                                        Surface(
-                                            shape = RoundedCornerShape(radii.xs),
-                                            color = colors.grammarTagBg
-                                        ) {
-                                            Text(
-                                                text = GrammarTagLabels.labelFor(tag),
-                                                fontSize = 11.sp,
-                                                fontWeight = FontWeight.Medium,
-                                                color = colors.grammarTagText,
-                                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                                            )
-                                        }
-                                    }
-                                }
-
                                 // Hero Classical Sentence Card
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
@@ -504,52 +514,168 @@ fun StudyScreenContent(
                                     shadowElevation = 1.dp
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 22.dp),
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            FlowRow(
+                                                modifier = Modifier.weight(1f),
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Surface(
+                                                    shape = RoundedCornerShape(radii.xs),
+                                                    color = colors.secondaryContainer
+                                                ) {
+                                                    Text(
+                                                        text = state.wordbook?.title?.take(8) ?: "核心考纲",
+                                                        fontSize = 10.sp,
+                                                        fontWeight = FontWeight.Medium,
+                                                        color = colors.onSecondaryContainer,
+                                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                                    )
+                                                }
+                                                q.sense.grammarTags.take(2).forEach { tag ->
+                                                    Surface(
+                                                        shape = RoundedCornerShape(radii.xs),
+                                                        color = colors.grammarTagBg
+                                                    ) {
+                                                        Text(
+                                                            text = GrammarTagLabels.labelFor(tag),
+                                                            fontSize = 10.sp,
+                                                            fontWeight = FontWeight.Medium,
+                                                            color = colors.grammarTagText,
+                                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                            if (state.targetSealTradForm != null) {
+                                                Surface(
+                                                    onClick = { onOpenEntryDetail(q.entry.entryId, q.sense.senseId) },
+                                                    shape = RoundedCornerShape(radii.sm),
+                                                    color = colors.surfaceVariant
+                                                ) {
+                                                    Row(
+                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                                    ) {
+                                                        SealGlyphCanvas(
+                                                            glyphKey = state.targetSealKey,
+                                                            tradForm = state.targetSealTradForm,
+                                                            pathD = state.targetSealPathD,
+                                                            size = 24.dp
+                                                        )
+                                                        Text(
+                                                            text = q.entry.char,
+                                                            fontFamily = readingFont,
+                                                            fontSize = 13.sp,
+                                                            fontWeight = FontWeight.Bold,
+                                                            color = colors.textPrimary
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
+
                                         RubySentence(
                                             text = q.sentence.text,
                                             highlightSpan = q.sentence.targetSpan,
                                             contextPinyin = q.sentence.contextPinyin,
                                             showPinyin = state.showPinyin,
-                                            fontSize = 23.sp,
+                                            fontSize = 22.sp,
                                             modifier = Modifier.fillMaxWidth()
                                         )
+
                                         Text(
                                             text = "《${q.sentence.source.work}》" +
                                                 if (q.sentence.source.isTextbook) " · 统编教材" else " · 课外迁移",
                                             fontSize = 12.sp,
-                                            color = colors.textMuted
+                                            color = colors.textMuted,
+                                            modifier = Modifier.align(Alignment.CenterHorizontally)
                                         )
+
+                                        AnimatedVisibility(visible = state.hintVisible && !state.hasSubmitted) {
+                                            val clue = q.sense.mnemonicTip.ifBlank {
+                                                q.entry.etymologyBranches.firstOrNull()?.shuowenPlain.orEmpty()
+                                            }
+                                            if (clue.isNotBlank()) {
+                                                Surface(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    shape = RoundedCornerShape(radii.sm),
+                                                    color = colors.infoBg
+                                                ) {
+                                                    Text(
+                                                        text = "线索提示：$clue",
+                                                        fontSize = 12.sp,
+                                                        color = colors.info,
+                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+
                                         HorizontalDivider(color = colors.divider)
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Surface(
-                                                onClick = onTogglePinyin,
-                                                shape = RoundedCornerShape(radii.sm),
-                                                color = if (state.showPinyin) colors.secondaryContainer else colors.surfaceVariant
-                                            ) {
-                                                Row(
-                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                Surface(
+                                                    onClick = onTogglePinyin,
+                                                    shape = RoundedCornerShape(radii.sm),
+                                                    color = if (state.showPinyin) colors.secondaryContainer else colors.surfaceVariant
                                                 ) {
-                                                    Icon(
-                                                        Icons.Outlined.Translate,
-                                                        contentDescription = null,
-                                                        tint = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary,
-                                                        modifier = Modifier.size(14.dp)
-                                                    )
-                                                    Text(
-                                                        text = if (state.showPinyin) "拼音注音" else "显示注音",
-                                                        fontSize = 12.sp,
-                                                        fontWeight = FontWeight.Medium,
-                                                        color = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary
-                                                    )
+                                                    Row(
+                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                                    ) {
+                                                        Icon(
+                                                            Icons.Outlined.Translate,
+                                                            contentDescription = null,
+                                                            tint = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary,
+                                                            modifier = Modifier.size(14.dp)
+                                                        )
+                                                        Text(
+                                                            text = if (state.showPinyin) "注音开" else "注音关",
+                                                            fontSize = 11.sp,
+                                                            fontWeight = FontWeight.Medium,
+                                                            color = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary
+                                                        )
+                                                    }
+                                                }
+                                                if (!state.hasSubmitted) {
+                                                    Surface(
+                                                        onClick = onRequestHint,
+                                                        shape = RoundedCornerShape(radii.sm),
+                                                        color = if (state.hintVisible) colors.infoBg else colors.surfaceVariant
+                                                    ) {
+                                                        Row(
+                                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                                            verticalAlignment = Alignment.CenterVertically,
+                                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                                        ) {
+                                                            Icon(
+                                                                Icons.Outlined.Lightbulb,
+                                                                contentDescription = null,
+                                                                tint = if (state.hintVisible) colors.info else colors.textSecondary,
+                                                                modifier = Modifier.size(14.dp)
+                                                            )
+                                                            Text(
+                                                                text = "线索",
+                                                                fontSize = 11.sp,
+                                                                fontWeight = FontWeight.Medium,
+                                                                color = if (state.hintVisible) colors.info else colors.textSecondary
+                                                            )
+                                                        }
+                                                    }
                                                 }
                                             }
                                             Surface(
@@ -565,19 +691,19 @@ fun StudyScreenContent(
                                                 border = BorderStroke(1.dp, colors.border)
                                             ) {
                                                 Row(
-                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                                                     verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                                                 ) {
                                                     Icon(
                                                         Icons.AutoMirrored.Outlined.VolumeUp,
                                                         contentDescription = "朗读",
                                                         tint = colors.secondary,
-                                                        modifier = Modifier.size(15.dp)
+                                                        modifier = Modifier.size(14.dp)
                                                     )
                                                     Text(
                                                         text = "0.88x 朗读",
-                                                        fontSize = 12.sp,
+                                                        fontSize = 11.sp,
                                                         fontWeight = FontWeight.Medium,
                                                         color = colors.textPrimary
                                                     )
@@ -589,25 +715,37 @@ fun StudyScreenContent(
 
                                 Text(
                                     text = "请选择加点字「${q.entry.char}」在句中的含义（${q.sense.pos}）",
-                                    fontSize = 14.sp,
+                                    fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.textSecondary
                                 )
 
-                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                // Zero-scroll: collapse unselected wrong choices after submission
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     q.choices.forEach { choice ->
-                                        ChoiceCardRow(
-                                            badge = choice.id,
-                                            text = choice.gloss,
-                                            isSelected = state.selectedChoiceId == choice.id,
-                                            hasSubmitted = state.hasSubmitted,
-                                            isCorrectOption = choice.isCorrect,
-                                            onClick = { onSubmitChoice(choice.id, choice.isCorrect) }
-                                        )
+                                        val isSelected = state.selectedChoiceId == choice.id
+                                        val keepVisible = !state.hasSubmitted || choice.isCorrect || isSelected
+                                        AnimatedVisibility(
+                                            visible = keepVisible,
+                                            enter = fadeIn() + expandVertically(),
+                                            exit = fadeOut() + shrinkVertically()
+                                        ) {
+                                            ChoiceCardRow(
+                                                badge = choice.id,
+                                                text = choice.gloss,
+                                                isSelected = isSelected,
+                                                hasSubmitted = state.hasSubmitted,
+                                                isCorrectOption = choice.isCorrect,
+                                                onClick = { handleChoiceTap(choice.id, choice.isCorrect) }
+                                            )
+                                        }
                                     }
                                 }
 
-                                if (state.hasSubmitted) {
+                                AnimatedVisibility(
+                                    visible = state.hasSubmitted,
+                                    enter = fadeIn() + expandVertically()
+                                ) {
                                     PostAnswerFeedbackCard(
                                         isCorrect = state.isCorrect,
                                         translation = q.sentence.translation,
@@ -625,19 +763,20 @@ fun StudyScreenContent(
                             }
 
                             is BuiltQuestion.SameCharCompare4Choice -> {
-                                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
                                         text = "下列各句中，加点词「${q.entry.char}」的意义和用法与例句相同的一项是",
-                                        fontSize = 15.sp,
+                                        fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.textPrimary
                                     )
                                     Text(
                                         text = "课内教材句 × 课外迁移句 对照辨析",
-                                        fontSize = 12.sp,
+                                        fontSize = 11.sp,
                                         color = colors.textMuted
                                     )
                                 }
+
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = RoundedCornerShape(radii.lg),
@@ -645,7 +784,7 @@ fun StudyScreenContent(
                                     border = BorderStroke(1.2.dp, colors.primary.copy(alpha = 0.55f))
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(16.dp),
+                                        modifier = Modifier.padding(14.dp),
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         Row(
@@ -691,9 +830,10 @@ fun StudyScreenContent(
                                     }
                                 }
 
-                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     q.choices.forEach { choice ->
                                         val selected = state.selectedChoiceId == choice.id
+                                        val keepFull = !state.hasSubmitted || choice.isCorrect || selected
                                         val borderColor = when {
                                             state.hasSubmitted && choice.isCorrect -> colors.success
                                             state.hasSubmitted && selected && !choice.isCorrect -> colors.error
@@ -706,69 +846,87 @@ fun StudyScreenContent(
                                             selected -> colors.primaryContainer.copy(alpha = 0.25f)
                                             else -> colors.surface
                                         }
-                                        Surface(
-                                            onClick = { onSubmitChoice(choice.id, choice.isCorrect) },
-                                            enabled = !state.hasSubmitted,
-                                            modifier = Modifier.fillMaxWidth(),
-                                            shape = RoundedCornerShape(radii.md),
-                                            color = bg,
-                                            border = BorderStroke(1.2.dp, borderColor)
-                                        ) {
-                                            Row(
-                                                modifier = Modifier.padding(14.dp),
-                                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                                verticalAlignment = Alignment.Top
+                                        if (keepFull) {
+                                            Surface(
+                                                onClick = { handleChoiceTap(choice.id, choice.isCorrect) },
+                                                enabled = !state.hasSubmitted,
+                                                modifier = Modifier.fillMaxWidth(),
+                                                shape = RoundedCornerShape(radii.md),
+                                                color = bg,
+                                                border = BorderStroke(1.2.dp, borderColor)
                                             ) {
-                                                CompareLetterBadge(choice.id, selected, state.hasSubmitted, choice.isCorrect)
-                                                Column(
-                                                    modifier = Modifier.weight(1f),
-                                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                                Row(
+                                                    modifier = Modifier.padding(12.dp),
+                                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                                    verticalAlignment = Alignment.Top
                                                 ) {
-                                                    RubySentence(
-                                                        text = choice.sentence.text,
-                                                        highlightSpan = choice.sentence.targetSpan,
-                                                        contextPinyin = choice.sentence.contextPinyin,
-                                                        showPinyin = state.showPinyin,
-                                                        fontSize = 16.sp,
-                                                        horizontalArrangement = Arrangement.Start
-                                                    )
-                                                    Row(
-                                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                                        verticalAlignment = Alignment.CenterVertically
+                                                    CompareLetterBadge(choice.id, selected, state.hasSubmitted, choice.isCorrect)
+                                                    Column(
+                                                        modifier = Modifier.weight(1f),
+                                                        verticalArrangement = Arrangement.spacedBy(5.dp)
                                                     ) {
-                                                        Text(
-                                                            text = "《${choice.sentence.source.work}》",
-                                                            fontSize = 11.sp,
-                                                            color = colors.textMuted
+                                                        RubySentence(
+                                                            text = choice.sentence.text,
+                                                            highlightSpan = choice.sentence.targetSpan,
+                                                            contextPinyin = choice.sentence.contextPinyin,
+                                                            showPinyin = state.showPinyin,
+                                                            fontSize = 16.sp,
+                                                            horizontalArrangement = Arrangement.Start
                                                         )
-                                                        Surface(
-                                                            shape = RoundedCornerShape(radii.xs),
-                                                            color = if (choice.sentence.source.isTextbook) colors.secondaryContainer else colors.surfaceVariant,
-                                                            border = BorderStroke(0.5.dp, colors.border)
+                                                        Row(
+                                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                            verticalAlignment = Alignment.CenterVertically
                                                         ) {
                                                             Text(
-                                                                text = if (choice.sentence.source.isTextbook) "课内" else "课外",
-                                                                fontSize = 10.sp,
-                                                                color = if (choice.sentence.source.isTextbook) colors.onSecondaryContainer else colors.textSecondary,
-                                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
-                                                            )
-                                                        }
-                                                        if (state.hasSubmitted) {
-                                                            Text(
-                                                                text = "→ ${choice.sense.gloss}",
+                                                                text = "《${choice.sentence.source.work}》",
                                                                 fontSize = 11.sp,
-                                                                fontWeight = FontWeight.Medium,
-                                                                color = colors.primary
+                                                                color = colors.textMuted
                                                             )
+                                                            Surface(
+                                                                shape = RoundedCornerShape(radii.xs),
+                                                                color = if (choice.sentence.source.isTextbook) colors.secondaryContainer else colors.surfaceVariant,
+                                                                border = BorderStroke(0.5.dp, colors.border)
+                                                            ) {
+                                                                Text(
+                                                                    text = if (choice.sentence.source.isTextbook) "课内" else "课外",
+                                                                    fontSize = 10.sp,
+                                                                    color = if (choice.sentence.source.isTextbook) colors.onSecondaryContainer else colors.textSecondary,
+                                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                                                )
+                                                            }
+                                                            if (state.hasSubmitted) {
+                                                                Text(
+                                                                    text = "→ ${choice.sense.gloss}",
+                                                                    fontSize = 11.sp,
+                                                                    fontWeight = FontWeight.Medium,
+                                                                    color = colors.primary
+                                                                )
+                                                            }
                                                         }
                                                     }
                                                 }
+                                            }
+                                        } else {
+                                            // Ultra-compact single-line summary for collapsed non-selected distractors
+                                            Surface(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                shape = RoundedCornerShape(radii.sm),
+                                                color = colors.surfaceVariant.copy(alpha = 0.6f)
+                                            ) {
+                                                Text(
+                                                    text = "${choice.id} · 《${choice.sentence.source.work}》 → ${choice.sense.gloss}",
+                                                    fontSize = 11.sp,
+                                                    color = colors.textMuted,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                                )
                                             }
                                         }
                                     }
                                 }
 
-                                if (state.hasSubmitted) {
+                                AnimatedVisibility(visible = state.hasSubmitted) {
                                     PostAnswerFeedbackCard(
                                         isCorrect = state.isCorrect,
                                         translation = q.stemSentence.translation,
@@ -781,16 +939,16 @@ fun StudyScreenContent(
                             }
 
                             is BuiltQuestion.SameCharCompareBinary -> {
-                                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
                                         text = "判断下列两句中加点词「${q.entry.char}」的意义和用法是否相同",
-                                        fontSize = 15.sp,
+                                        fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.textPrimary
                                     )
                                     Text(
                                         text = "课内教材句 × 课外迁移句 对照辨析",
-                                        fontSize = 12.sp,
+                                        fontSize = 11.sp,
                                         color = colors.textMuted
                                     )
                                 }
@@ -802,15 +960,15 @@ fun StudyScreenContent(
                                     border = BorderStroke(1.dp, colors.border)
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                                        modifier = Modifier.padding(14.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
                                         listOf(
                                             Triple("①", q.sentenceA, q.senseA),
                                             Triple("②", q.sentenceB, q.senseB)
                                         ).forEachIndexed { idx, (num, sent, sense) ->
                                             if (idx > 0) HorizontalDivider(color = colors.divider)
-                                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                                 Row(
                                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                                     verticalAlignment = Alignment.CenterVertically
@@ -831,7 +989,7 @@ fun StudyScreenContent(
                                                     verticalAlignment = Alignment.CenterVertically,
                                                     modifier = Modifier.padding(start = 24.dp)
                                                 ) {
-                                                    Text("《${sent.source.work}》", fontSize = 12.sp, color = colors.textMuted)
+                                                    Text("《${sent.source.work}》", fontSize = 11.sp, color = colors.textMuted)
                                                     Surface(
                                                         shape = RoundedCornerShape(radii.xs),
                                                         color = if (sent.source.isTextbook) colors.secondaryContainer else colors.surfaceVariant,
@@ -841,7 +999,7 @@ fun StudyScreenContent(
                                                             text = if (sent.source.isTextbook) "课内" else "课外/拓展",
                                                             fontSize = 10.sp,
                                                             color = if (sent.source.isTextbook) colors.onSecondaryContainer else colors.textSecondary,
-                                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
                                                         )
                                                     }
                                                 }
@@ -872,7 +1030,7 @@ fun StudyScreenContent(
                                             isSelected = state.selectedChoiceId == id,
                                             hasSubmitted = state.hasSubmitted,
                                             isCorrectOption = correct,
-                                            onClick = { onSubmitChoice(id, correct) },
+                                            onClick = { handleChoiceTap(id, correct) },
                                             modifier = Modifier.weight(1f)
                                         )
                                     }
@@ -912,15 +1070,15 @@ fun StudyScreenContent(
                                     border = BorderStroke(1.dp, colors.border)
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(18.dp),
-                                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                                        modifier = Modifier.padding(16.dp),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp)
                                     ) {
                                         RubySentence(
                                             text = q.drill.promptSentence,
                                             highlightSpan = q.drill.highlightSpan,
                                             contextPinyin = q.drill.contextPinyin,
                                             showPinyin = state.showPinyin,
-                                            fontSize = 21.sp,
+                                            fontSize = 20.sp,
                                             modifier = Modifier.fillMaxWidth()
                                         )
                                         HorizontalDivider(color = colors.divider)
@@ -941,7 +1099,7 @@ fun StudyScreenContent(
                                                 border = BorderStroke(1.dp, colors.border)
                                             ) {
                                                 Row(
-                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                                                     verticalAlignment = Alignment.CenterVertically,
                                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                                 ) {
@@ -949,9 +1107,9 @@ fun StudyScreenContent(
                                                         Icons.AutoMirrored.Outlined.VolumeUp,
                                                         contentDescription = "朗读",
                                                         tint = colors.secondary,
-                                                        modifier = Modifier.size(15.dp)
+                                                        modifier = Modifier.size(14.dp)
                                                     )
-                                                    Text("0.88x 朗读", fontSize = 12.sp, color = colors.textPrimary)
+                                                    Text("0.88x 朗读", fontSize = 11.sp, color = colors.textPrimary)
                                                 }
                                             }
                                         }
@@ -966,20 +1124,31 @@ fun StudyScreenContent(
                                     color = colors.textPrimary
                                 )
 
-                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     q.choices.forEach { choice ->
-                                        ChoiceCardRow(
-                                            badge = choice.id,
-                                            text = choice.text,
-                                            isSelected = state.selectedChoiceId == choice.id,
-                                            hasSubmitted = state.hasSubmitted,
-                                            isCorrectOption = choice.isCorrect,
-                                            onClick = { onSubmitChoice(choice.id, choice.isCorrect) }
-                                        )
+                                        val isSelected = state.selectedChoiceId == choice.id
+                                        val keepVisible = !state.hasSubmitted || choice.isCorrect || isSelected
+                                        AnimatedVisibility(
+                                            visible = keepVisible,
+                                            enter = fadeIn() + expandVertically(),
+                                            exit = fadeOut() + shrinkVertically()
+                                        ) {
+                                            ChoiceCardRow(
+                                                badge = choice.id,
+                                                text = choice.text,
+                                                isSelected = isSelected,
+                                                hasSubmitted = state.hasSubmitted,
+                                                isCorrectOption = choice.isCorrect,
+                                                onClick = { handleChoiceTap(choice.id, choice.isCorrect) }
+                                            )
+                                        }
                                     }
                                 }
 
-                                if (state.hasSubmitted) {
+                                AnimatedVisibility(
+                                    visible = state.hasSubmitted,
+                                    enter = fadeIn() + expandVertically()
+                                ) {
                                     PostAnswerFeedbackCard(
                                         isCorrect = state.isCorrect,
                                         translation = null,
@@ -1023,7 +1192,7 @@ private fun ChoiceBadge(
         else -> colors.border
     }
     Surface(
-        modifier = Modifier.size(30.dp),
+        modifier = Modifier.size(28.dp),
         shape = CircleShape,
         color = bg,
         border = BorderStroke(1.dp, border)
@@ -1054,12 +1223,12 @@ private fun CompareLetterBadge(
         else -> colors.textSecondary
     }
     Surface(
-        modifier = Modifier.size(28.dp),
+        modifier = Modifier.size(26.dp),
         shape = RoundedCornerShape(radii.xs),
         color = bg
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Text(badge, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = fg)
+            Text(badge, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = fg)
         }
     }
 }
@@ -1094,15 +1263,15 @@ private fun ChoiceCardRow(
         enabled = !hasSubmitted,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp),
+            .heightIn(min = 50.dp),
         shape = RoundedCornerShape(radii.md),
         color = bg,
         border = BorderStroke(1.dp, borderColor)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 13.dp),
+            modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             ChoiceBadge(badge, isSelected, hasSubmitted, isCorrectOption)
             Text(
@@ -1113,9 +1282,9 @@ private fun ChoiceCardRow(
                 modifier = Modifier.weight(1f)
             )
             if (hasSubmitted && isCorrectOption) {
-                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = colors.success, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = colors.success, modifier = Modifier.size(19.dp))
             } else if (hasSubmitted && isSelected && !isCorrectOption) {
-                Icon(Icons.Outlined.HighlightOff, contentDescription = null, tint = colors.error, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.HighlightOff, contentDescription = null, tint = colors.error, modifier = Modifier.size(19.dp))
             }
         }
     }
@@ -1137,43 +1306,51 @@ private fun PostAnswerFeedbackCard(
         border = BorderStroke(1.dp, if (isCorrect) colors.success else colors.error)
     ) {
         Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(13.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(
-                text = if (isCorrect) "✓ 回答正确" else "✗ 再记一次",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (isCorrect) colors.success else colors.error
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (isCorrect) "✓ 回答正确" else "✗ 再记一次",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isCorrect) colors.success else colors.error
+                )
+                if (onViewEtymology != null) {
+                    Surface(
+                        onClick = onViewEtymology,
+                        shape = RoundedCornerShape(radii.sm),
+                        color = colors.surface
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(Icons.Outlined.AccountTree, contentDescription = null, tint = colors.primary, modifier = Modifier.size(13.dp))
+                            Text("字源详解", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                        }
+                    }
+                }
+            }
             if (!translation.isNullOrBlank()) {
                 Text(
                     text = "译文：$translation",
                     fontSize = 13.sp,
+                    lineHeight = 19.sp,
                     color = colors.textPrimary
                 )
             }
             Text(
                 text = explanation,
                 fontSize = 13.sp,
+                lineHeight = 19.sp,
                 color = colors.textSecondary
             )
-            if (onViewEtymology != null) {
-                Surface(
-                    onClick = onViewEtymology,
-                    shape = RoundedCornerShape(radii.sm),
-                    color = colors.surface
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Icon(Icons.Outlined.AccountTree, contentDescription = null, tint = colors.primary, modifier = Modifier.size(14.dp))
-                        Text("跳转《说文》字源图谱", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                    }
-                }
-            }
         }
     }
 }

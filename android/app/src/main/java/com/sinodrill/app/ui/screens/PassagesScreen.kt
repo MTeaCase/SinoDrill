@@ -2,6 +2,7 @@ package com.sinodrill.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,15 +18,22 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.HistoryEdu
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,6 +67,8 @@ fun PassagesScreen(
     PassagesScreenContent(
         state = state,
         onSelectStageTab = viewModel::setStageTab,
+        onSelectVolumeFilter = viewModel::setVolumeFilter,
+        onSearchQueryChange = viewModel::setSearchQuery,
         onOpenPassage = onOpenPassage,
         onOpenWordbooks = onOpenWordbooks,
         onInstallPack = viewModel::installTextbookPack,
@@ -74,7 +83,9 @@ fun PassagesScreenContent(
     onOpenPassage: (passageId: String) -> Unit,
     onOpenWordbooks: () -> Unit,
     onInstallPack: (RegistryPackItem) -> Unit,
-    onInstallAllDevPacks: () -> Unit
+    onInstallAllDevPacks: () -> Unit,
+    onSelectVolumeFilter: (String) -> Unit = {},
+    onSearchQueryChange: (String) -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
@@ -82,6 +93,24 @@ fun PassagesScreenContent(
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
 
     val missingPacks = state.textbookPacks.filter { it.packId !in state.installedPackIds }
+    val volumeChips = buildList {
+        add("all" to "全部册次")
+        if (state.stageTab != "senior") {
+            add("g7a" to "七上")
+            add("g7b" to "七下")
+            add("g8a" to "八上")
+            add("g8b" to "八下")
+            add("g9a" to "九上")
+            add("g9b" to "九下")
+        }
+        if (state.stageTab != "junior") {
+            add("hs_req1" to "必修上")
+            add("hs_req2" to "必修下")
+            add("hs_opt1" to "选必上")
+            add("hs_opt2" to "选必中")
+            add("hs_opt3" to "选必下")
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -93,7 +122,7 @@ fun PassagesScreenContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -131,16 +160,52 @@ fun PassagesScreenContent(
                 }
             }
 
+            OutlinedTextField(
+                value = state.searchQuery,
+                onValueChange = onSearchQueryChange,
+                placeholder = {
+                    Text(
+                        "搜索篇名、作者或朝代（如：赤壁赋、苏轼）",
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = colors.textMuted
+                    )
+                },
+                leadingIcon = {
+                    Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.textMuted)
+                },
+                trailingIcon = {
+                    if (state.searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { onSearchQueryChange("") }) {
+                            Icon(Icons.Outlined.Close, contentDescription = "清空", tint = colors.textMuted)
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(radii.md),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = colors.surface,
+                    unfocusedContainerColor = colors.surface,
+                    focusedBorderColor = colors.primary,
+                    unfocusedBorderColor = colors.border,
+                    focusedTextColor = colors.textPrimary,
+                    unfocusedTextColor = colors.textPrimary
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            // Stage Tabs
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(
-                    "all" to "全部篇目",
+                    "all" to "全部学段",
                     "junior" to "初中七—九年级",
                     "senior" to "高中必修/选必"
                 ).forEach { (key, label) ->
                     val active = state.stageTab == key
                     Surface(
                         onClick = { onSelectStageTab(key) },
-                        modifier = Modifier.heightIn(min = 38.dp),
+                        modifier = Modifier.heightIn(min = 34.dp),
                         shape = RoundedCornerShape(radii.pill),
                         color = if (active) colors.primaryContainer else colors.surface,
                         border = BorderStroke(
@@ -150,7 +215,7 @@ fun PassagesScreenContent(
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                         ) {
                             Text(
                                 text = label,
@@ -162,15 +227,80 @@ fun PassagesScreenContent(
                     }
                 }
             }
+
+            // Volume Pills Row
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                volumeChips.forEach { (vol, label) ->
+                    val active = state.volumeFilter == vol
+                    Surface(
+                        onClick = { onSelectVolumeFilter(vol) },
+                        shape = RoundedCornerShape(radii.sm),
+                        color = if (active) colors.secondaryContainer else colors.surfaceVariant,
+                        border = if (active) BorderStroke(1.dp, colors.secondary.copy(alpha = 0.45f)) else null
+                    ) {
+                        Text(
+                            text = label,
+                            fontSize = 11.sp,
+                            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                            color = if (active) colors.onSecondaryContainer else colors.textSecondary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+                }
+            }
         }
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            val lastRead = state.lastReadPassage
+            if (lastRead != null && state.searchQuery.isBlank()) {
+                item(key = "continue_reading") {
+                    Surface(
+                        onClick = { onOpenPassage(lastRead.passageId) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(radii.md),
+                        color = colors.primaryContainer.copy(alpha = 0.4f),
+                        border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                Icons.Outlined.HistoryEdu,
+                                contentDescription = null,
+                                tint = colors.primary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("继续上次精读", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                Text(
+                                    text = "《${lastRead.title}》 · ${lastRead.author} · ${TextbookLabels.shortLabel(lastRead.textbookVolume)}",
+                                    fontFamily = readingFont,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.primary)
+                        }
+                    }
+                }
+            }
+
             if (state.passages.isEmpty()) {
-                item {
+                item(key = "empty_passages") {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(radii.lg),
@@ -198,7 +328,11 @@ fun PassagesScreenContent(
                             }
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
-                                    text = "尚未安装该学段课文分册",
+                                    text = if (state.searchQuery.isNotBlank()) {
+                                        "未找到匹配「${state.searchQuery}」的课文"
+                                    } else {
+                                        "尚未安装该学段/册次课文分册"
+                                    },
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colors.textPrimary
@@ -270,8 +404,8 @@ fun PassagesScreenContent(
             }
 
             if (missingPacks.isNotEmpty()) {
-                item {
-                    Spacer(Modifier.height(4.dp))
+                item(key = "missing_header") {
+                    Spacer(Modifier.heightIn(min = 4.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -345,11 +479,7 @@ fun PassagesScreenContent(
                                     color = colors.textMuted
                                 )
                                 if (dl?.error != null) {
-                                    Text(
-                                        text = dl.error,
-                                        fontSize = 11.sp,
-                                        color = colors.error
-                                    )
+                                    Text(text = dl.error, fontSize = 11.sp, color = colors.error)
                                 }
                             }
                             if (dl?.isRunning == true) {
@@ -357,11 +487,7 @@ fun PassagesScreenContent(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(18.dp),
-                                        strokeWidth = 2.dp,
-                                        color = colors.primary
-                                    )
+                                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.primary)
                                     Text(
                                         text = "${dl.completedShards}/${dl.totalShards.coerceAtLeast(1)}",
                                         fontSize = 11.sp,
@@ -371,22 +497,13 @@ fun PassagesScreenContent(
                             } else {
                                 OutlinedButton(
                                     onClick = { onInstallPack(pack) },
-                                    modifier = Modifier.heightIn(min = 40.dp),
+                                    modifier = Modifier.heightIn(min = 38.dp),
                                     shape = RoundedCornerShape(radii.sm),
                                     border = BorderStroke(1.dp, colors.primary)
                                 ) {
-                                    Icon(
-                                        Icons.Outlined.Download,
-                                        contentDescription = null,
-                                        tint = colors.primary,
-                                        modifier = Modifier.size(15.dp)
-                                    )
+                                    Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(14.dp))
                                     Spacer(Modifier.width(4.dp))
-                                    Text(
-                                        text = if (dl?.error != null) "重试" else "安装",
-                                        fontSize = 12.sp,
-                                        color = colors.primary
-                                    )
+                                    Text("下载", fontSize = 12.sp, color = colors.primary)
                                 }
                             }
                         }

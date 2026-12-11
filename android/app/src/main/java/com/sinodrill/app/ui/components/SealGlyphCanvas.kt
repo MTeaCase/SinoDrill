@@ -28,6 +28,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.unicode.UnicodeSpan
 import kotlin.math.min
 
 /**
@@ -104,11 +105,19 @@ fun SealGlyphCanvas(
                 }
             }
             if (parsedPath == null) {
+                val safeTrad = UnicodeSpan.normalizeDisplayCjk(tradForm)
+                val cpCount = safeTrad.codePointCount(0, safeTrad.length).coerceAtLeast(1)
+                val fontScale = when {
+                    cpCount >= 3 -> 0.23f
+                    cpCount == 2 -> 0.30f
+                    else -> 0.44f
+                }
                 Text(
-                    text = tradForm,
+                    text = safeTrad,
                     fontFamily = FontFamily.Serif,
-                    fontSize = (size.value * 0.44f).sp,
+                    fontSize = (size.value * fontScale).sp,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
                     color = stampInk
                 )
             }

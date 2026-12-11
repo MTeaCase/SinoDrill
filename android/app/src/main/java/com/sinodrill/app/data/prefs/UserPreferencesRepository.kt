@@ -36,7 +36,11 @@ data class UserSettingsState(
     val syncEtag: String? = null,
     val syncUpdatedAt: String? = null,
     val syncContentHash: String? = null,
-    val lastUpdateCheckEpochMs: Long = 0L
+    val lastUpdateCheckEpochMs: Long = 0L,
+    val lastPassageId: String? = null,
+    val readerFontSizeSp: Int = 19,
+    val readerMode: String = "parallel",
+    val recentSearches: List<String> = emptyList()
 )
 
 @Singleton
@@ -57,6 +61,10 @@ class UserPreferencesRepository @Inject constructor(
         val SYNC_UPDATED_AT = stringPreferencesKey("sync_updated_at")
         val SYNC_CONTENT_HASH = stringPreferencesKey("sync_content_hash")
         val LAST_UPDATE_CHECK_MS = longPreferencesKey("last_update_check_epoch_ms")
+        val LAST_PASSAGE_ID = stringPreferencesKey("last_passage_id")
+        val READER_FONT_SIZE_SP = intPreferencesKey("reader_font_size_sp")
+        val READER_MODE = stringPreferencesKey("reader_mode")
+        val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
     }
 
     val settingsFlow: Flow<UserSettingsState> = context.userPrefsDataStore.data.map { prefs ->
@@ -77,7 +85,17 @@ class UserPreferencesRepository @Inject constructor(
             syncEtag = prefs[Keys.SYNC_ETAG],
             syncUpdatedAt = prefs[Keys.SYNC_UPDATED_AT],
             syncContentHash = prefs[Keys.SYNC_CONTENT_HASH],
-            lastUpdateCheckEpochMs = prefs[Keys.LAST_UPDATE_CHECK_MS] ?: 0L
+            lastUpdateCheckEpochMs = prefs[Keys.LAST_UPDATE_CHECK_MS] ?: 0L,
+            lastPassageId = prefs[Keys.LAST_PASSAGE_ID],
+            readerFontSizeSp = (prefs[Keys.READER_FONT_SIZE_SP] ?: 19).coerceIn(15, 25),
+            readerMode = when (prefs[Keys.READER_MODE]) {
+                "plain", "cloze", "parallel" -> prefs[Keys.READER_MODE]!!
+                else -> "parallel"
+            },
+            recentSearches = (prefs[Keys.RECENT_SEARCHES] ?: "")
+                .split('\u001F')
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
         )
     }
 
@@ -181,6 +199,47 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setLastUpdateCheckEpochMs(epochMs: Long) {
         context.userPrefsDataStore.edit { prefs ->
             prefs[Keys.LAST_UPDATE_CHECK_MS] = epochMs
+        }
+    }
+
+    suspend fun setLastPassageId(passageId: String) {
+        context.userPrefsDataStore.edit { prefs ->
+            prefs[Keys.LAST_PASSAGE_ID] = passageId
+        }
+    }
+
+    suspend fun setReaderFontSizeSp(sp: Int) {
+        context.userPrefsDataStore.edit { prefs ->
+            prefs[Keys.READER_FONT_SIZE_SP] = sp.coerceIn(15, 25)
+        }
+    }
+
+    suspend fun setReaderMode(mode: String) {
+        val safe = when (mode) {
+            "plain", "cloze", "parallel" -> mode
+            else -> "parallel"
+        }
+        context.userPrefsDataStore.edit { prefs ->
+            prefs[Keys.READER_MODE] = safe
+        }
+    }
+
+    suspend fun recordSearchQuery(query: String) {
+        val clean = query.trim()
+        if (clean.isEmpty()) return
+        context.userPrefsDataStore.edit { prefs ->
+            val current = (prefs[Keys.RECENT_SEARCHES] ?: "")
+                .split('\u001F')
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && it != clean }
+            val next = (listOf(clean) + current).take(8)
+            prefs[Keys.RECENT_SEARCHES] = next.joinToString("\u001F")
+        }
+    }
+
+    suspend fun clearSearchHistory() {
+        context.userPrefsDataStore.edit { prefs ->
+            prefs.remove(Keys.RECENT_SEARCHES)
         }
     }
 }

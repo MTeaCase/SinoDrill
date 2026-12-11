@@ -1,6 +1,7 @@
 package com.sinodrill.app.data.study
 
 import androidx.room.withTransaction
+import androidx.sqlite.db.SimpleSQLiteQuery
 import com.sinodrill.app.core.fsrs.FsrsCardSnapshot
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.fsrs.RatingPreview
@@ -23,10 +24,12 @@ import com.sinodrill.app.core.quiz.QueuedStudyItem
 import com.sinodrill.app.core.quiz.QuizEngine
 import com.sinodrill.app.core.quiz.ReviewLogSummary
 import com.sinodrill.app.core.quiz.StoredCardSummary
+import com.sinodrill.app.core.unicode.PinyinNormalizer
 import com.sinodrill.app.data.db.BookmarkEntity
 import com.sinodrill.app.data.db.DrillStateEntity
 import com.sinodrill.app.data.db.EntryEntity
 import com.sinodrill.app.data.db.GrammarDrillEntity
+import com.sinodrill.app.data.db.LexiconIndexEntity
 import com.sinodrill.app.data.db.PassageEntity
 import com.sinodrill.app.data.db.ReviewLogEntity
 import com.sinodrill.app.data.db.SenseEntity
@@ -46,6 +49,12 @@ import java.time.Instant
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
+
+data class LexiconScopeCounts(
+    val total: Int = 0,
+    val core: Int = 0,
+    val textbook: Int = 0
+)
 
 data class WordbookSummary(
     val wordbook: Wordbook,
@@ -89,7 +98,25 @@ class StudyRepository @Inject constructor(
         list.map { it.toModel() }
     }
 
-    fun observeSensesCount(): Flow<Int> = contentDao.observeSensesCount()
+    fun observeEntriesByPack(packId: String = "core-exam-v1"): Flow<List<Entry>> =
+        contentDao.observeEntriesByPack(packId).map { list ->
+            list.map { it.toModel(emptyList()) }
+        }
+
+    fun observeCoreSensesCount(): Flow<Int> = contentDao.observeSensesCountByPack("core-exam-v1")
+
+    fun observeCoreSenseToEntryMap(): Flow<Map<String, String>> =
+        contentDao.observeSensesByPack("core-exam-v1").map { list ->
+            list.associate { it.senseId to it.entryId }
+        }
+
+    fun observeLexiconScopeCounts(): Flow<LexiconScopeCounts> = combine(
+        contentDao.observeLexiconTotalCount(),
+        contentDao.observeCoreLexiconCount(),
+        contentDao.observeTextbookLexiconCount()
+    ) { total, core, textbook ->
+        LexiconScopeCounts(total = total, core = core, textbook = textbook)
+    }
 
     fun observeSenseStates(): Flow<List<SenseStateEntity>> = stateDao.observeSenseStates()
     fun observeDrillStates(): Flow<List<DrillStateEntity>> = stateDao.observeDrillStates()
@@ -101,7 +128,15 @@ class StudyRepository @Inject constructor(
 
     suspend fun getWordbookSummaries(): List<WordbookSummary> = withContext(Dispatchers.IO) {
         val wordbooks = contentDao.getAllWordbooks().map { it.toModel() }
-        val sensesByEntry = contentDao.getAllSenses().groupBy { it.entryId }.mapValues { (_, list) -> list.map { it.toModel() } }
+        val allEntryIds = wordbooks.flatMap { it.entryIds }.distinct()
+        val sensesByEntry = if (allEntryIds.isNotEmpty()) {
+            allEntryIds.chunked(400)
+                .flatMap { contentDao.getSensesByEntryIds(it) }
+                .groupBy { it.entryId }
+                .mapValues { (_, list) -> list.map { it.toModel() } }
+        } else {
+            emptyMap()
+        }
         val senseStates = stateDao.getAllSenseStates().associateBy { it.senseId }
         val drillStates = stateDao.getAllDrillStates().associateBy { it.drillId }
         val nowMs = Instant.now().toEpochMilli()
@@ -150,8 +185,21 @@ class StudyRepository @Inject constructor(
             ?: error("尚未加载词书数据")
         val wordbook = wbEntity.toModel()
 
-        val allEntries = contentDao.getAllEntries()
-        val allSenses = contentDao.getAllSenses()
+        val coreEntries = contentDao.getEntriesByPack("core-exam-v1")
+        val coreSenses = contentDao.getSensesByPack("core-exam-v1")
+        val missingWbEntryIds = wordbook.entryIds.filterNot { id -> coreEntries.any { it.entryId == id } }
+        val extraWbEntries = if (missingWbEntryIds.isNotEmpty()) {
+            missingWbEntryIds.chunked(400).flatMap { contentDao.getEntriesByIds(it) }
+        } else {
+            emptyList()
+        }
+        val extraWbSenses = if (missingWbEntryIds.isNotEmpty()) {
+            missingWbEntryIds.chunked(400).flatMap { contentDao.getSensesByEntryIds(it) }
+        } else {
+            emptyList()
+        }
+        val allEntries = coreEntries + extraWbEntries
+        val allSenses = coreSenses + extraWbSenses
         val sensesByEntryEntity = allSenses.groupBy { it.entryId }
 
         val entriesById = allEntries.associate { e ->
@@ -161,7 +209,8 @@ class StudyRepository @Inject constructor(
         val sensesByEntryId = entriesById.mapValues { it.value.senses }
 
         val sentencesBySenseId = if (wordbook.entryIds.isNotEmpty()) {
-            contentDao.getSentencesByEntryIds(wordbook.entryIds)
+            wordbook.entryIds.chunked(400)
+                .flatMap { contentDao.getSentencesByEntryIds(it) }
                 .map { it.toModel() }
                 .groupBy { it.senseId }
         } else {
@@ -260,7 +309,7 @@ class StudyRepository @Inject constructor(
         val conflictSenses = targetSense.conflictGroup?.let { cg ->
             contentDao.getSensesByConflictGroup(cg).map { it.toModel() }
         }.orEmpty()
-        val allSenseEntities = contentDao.getAllSenses()
+        val allSenseEntities = contentDao.getSensesByPack("core-exam-v1")
         val allSenses = allSenseEntities.map { it.toModel() }
         val wbEntrySet = wordbook.entryIds.toHashSet()
         val wbSenses = allSenseEntities.filter { it.entryId in wbEntrySet }.map { it.toModel() }
@@ -438,6 +487,164 @@ class StudyRepository @Inject constructor(
 
     suspend fun getPassage(passageId: String): Passage? = withContext(Dispatchers.IO) {
         contentDao.getPassage(passageId)?.toModel()
+    }
+
+    suspend fun getLexiconItemsByIds(entryIds: List<String>): List<LexiconIndexEntity> =
+        withContext(Dispatchers.IO) {
+            if (entryIds.isEmpty()) return@withContext emptyList()
+            val fetched = entryIds.distinct().chunked(400)
+                .flatMap { contentDao.getLexiconByIds(it) }
+                .associateBy { it.entryId }
+            entryIds.mapNotNull { fetched[it] }
+        }
+
+    suspend fun lookupCharEntries(surface: String): List<Pair<Entry, List<Sentence>>> =
+        withContext(Dispatchers.IO) {
+            val clean = surface.trim()
+            if (clean.isEmpty()) return@withContext emptyList()
+            val matches = contentDao.findLexiconByExactChar(clean)
+            matches.take(3).mapNotNull { idx -> getEntryWithDetails(idx.entryId) }
+        }
+
+    suspend fun searchLexicon(
+        query: String,
+        scope: String = "all",
+        category: String = "all",
+        limit: Int = 80
+    ): List<LexiconIndexEntity> = withContext(Dispatchers.IO) {
+        val cleanQ = query.trim()
+        val args = ArrayList<Any>(16)
+        val whereClauses = ArrayList<String>(4)
+
+        when (scope) {
+            "core" -> whereClauses.add("sourceTier = 0")
+            "textbook" -> whereClauses.add("hasTextbookAlign = 1")
+            "shuowen" -> whereClauses.add("sourceTier = 2")
+        }
+        if (category != "all") {
+            whereClauses.add("category = ?")
+            args.add(category)
+        }
+
+        if (cleanQ.isEmpty()) {
+            val whereSql = if (whereClauses.isEmpty()) "" else "WHERE ${whereClauses.joinToString(" AND ")}"
+            val sql = """
+                SELECT * FROM lexicon_index
+                $whereSql
+                ORDER BY sourceTier ASC, senseCount DESC, entryId ASC
+                LIMIT ?
+            """.trimIndent()
+            args.add(limit.coerceIn(1, 200))
+            return@withContext contentDao.rawSearchLexicon(SimpleSQLiteQuery(sql, args.toTypedArray()))
+        }
+
+        val asciiQ = PinyinNormalizer.normalize(cleanQ).split(' ').firstOrNull().orEmpty()
+        val ftsMatchExpr = buildFtsMatchExpression(cleanQ, asciiQ)
+        val likeLiteral = "%$cleanQ%"
+        val tradLiteral = "%/$cleanQ/%"
+
+        val matchBranches = ArrayList<String>(5)
+        matchBranches.add("char = ?")
+        args.add(cleanQ)
+        matchBranches.add("'/' || tradForms || '/' LIKE ?")
+        args.add(tradLiteral)
+        matchBranches.add("previewGloss LIKE ?")
+        args.add(likeLiteral)
+        if (asciiQ.isNotEmpty()) {
+            matchBranches.add("' ' || pinyinNorm || ' ' LIKE ?")
+            args.add("%$asciiQ%")
+        }
+        if (ftsMatchExpr != null) {
+            matchBranches.add("entryId IN (SELECT entryId FROM lexicon_fts WHERE lexicon_fts MATCH ?)")
+            args.add(ftsMatchExpr)
+        }
+        whereClauses.add("(${matchBranches.joinToString(" OR ")})")
+
+        val rankCaseParts = StringBuilder("CASE ")
+        rankCaseParts.append("WHEN char = ? THEN 0 ")
+        args.add(cleanQ)
+        rankCaseParts.append("WHEN primaryTradForm = ? OR '/' || tradForms || '/' LIKE ? THEN 1 ")
+        args.add(cleanQ)
+        args.add(tradLiteral)
+        if (asciiQ.isNotEmpty()) {
+            rankCaseParts.append("WHEN ' ' || pinyinNorm || ' ' LIKE ? THEN 2 ")
+            args.add("% $asciiQ %")
+        }
+        rankCaseParts.append("WHEN char LIKE ? THEN 3 ")
+        args.add("$cleanQ%")
+        if (asciiQ.isNotEmpty()) {
+            rankCaseParts.append("WHEN ' ' || pinyinNorm || ' ' LIKE ? THEN 4 ")
+            args.add("% $asciiQ%")
+        }
+        rankCaseParts.append("WHEN previewGloss LIKE ? THEN 5 ELSE 6 END")
+        args.add(likeLiteral)
+
+        val whereSql = "WHERE ${whereClauses.joinToString(" AND ")}"
+        val sql = """
+            SELECT * FROM lexicon_index
+            $whereSql
+            ORDER BY $rankCaseParts ASC, sourceTier ASC, senseCount DESC, entryId ASC
+            LIMIT ?
+        """.trimIndent()
+        args.add(limit.coerceIn(1, 200))
+
+        runCatching {
+            contentDao.rawSearchLexicon(SimpleSQLiteQuery(sql, args.toTypedArray()))
+        }.getOrElse {
+            // Safe fallback if any special FTS operator triggers SQLite syntax exception
+            val fbArgs = ArrayList<Any>(8)
+            val fbWhere = ArrayList<String>(3)
+            when (scope) {
+                "core" -> fbWhere.add("sourceTier = 0")
+                "textbook" -> fbWhere.add("hasTextbookAlign = 1")
+                "shuowen" -> fbWhere.add("sourceTier = 2")
+            }
+            if (category != "all") {
+                fbWhere.add("category = ?")
+                fbArgs.add(category)
+            }
+            fbWhere.add("(char LIKE ? OR tradForms LIKE ? OR pinyinNorm LIKE ? OR previewGloss LIKE ?)")
+            fbArgs.add("%$cleanQ%")
+            fbArgs.add("%$cleanQ%")
+            fbArgs.add("%${asciiQ.ifEmpty { cleanQ }}%")
+            fbArgs.add("%$cleanQ%")
+            val fbSql = """
+                SELECT * FROM lexicon_index
+                WHERE ${fbWhere.joinToString(" AND ")}
+                ORDER BY CASE WHEN char = ? THEN 0 ELSE 1 END, sourceTier ASC, senseCount DESC
+                LIMIT ?
+            """.trimIndent()
+            fbArgs.add(cleanQ)
+            fbArgs.add(limit.coerceIn(1, 200))
+            contentDao.rawSearchLexicon(SimpleSQLiteQuery(fbSql, fbArgs.toTypedArray()))
+        }
+    }
+
+    private fun buildFtsMatchExpression(cleanQ: String, asciiQ: String): String? {
+        val parts = ArrayList<String>(6)
+        if (PinyinNormalizer.isAsciiPinyinQuery(cleanQ) && asciiQ.isNotEmpty()) {
+            for (tok in PinyinNormalizer.normalize(cleanQ).split(' ')) {
+                val safe = tok.filter { it in 'a'..'z' || it in '0'..'9' }
+                if (safe.isNotEmpty()) parts.add("$safe*")
+            }
+        } else {
+            var idx = 0
+            while (idx < cleanQ.length && parts.size < 6) {
+                val cp = cleanQ.codePointAt(idx)
+                val count = Character.charCount(cp)
+                if (Character.isLetterOrDigit(cp)) {
+                    val tok = String(Character.toChars(cp))
+                    if (Character.isIdeographic(cp)) {
+                        parts.add(tok)
+                    }
+                }
+                idx += count
+            }
+            if (parts.isEmpty() && asciiQ.isNotEmpty()) {
+                parts.add("$asciiQ*")
+            }
+        }
+        return if (parts.isEmpty()) null else parts.distinct().joinToString(" ")
     }
 
     private fun WordbookEntity.toModel(): Wordbook = Wordbook(

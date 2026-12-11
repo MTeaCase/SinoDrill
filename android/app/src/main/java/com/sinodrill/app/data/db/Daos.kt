@@ -4,6 +4,8 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.RawQuery
+import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -26,8 +28,14 @@ interface ContentDao {
     @Query("SELECT * FROM entries ORDER BY entryId ASC")
     fun observeEntries(): Flow<List<EntryEntity>>
 
+    @Query("SELECT * FROM entries WHERE packId = :packId ORDER BY entryId ASC")
+    fun observeEntriesByPack(packId: String): Flow<List<EntryEntity>>
+
     @Query("SELECT * FROM entries")
     suspend fun getAllEntries(): List<EntryEntity>
+
+    @Query("SELECT * FROM entries WHERE packId = :packId")
+    suspend fun getEntriesByPack(packId: String): List<EntryEntity>
 
     @Query("SELECT * FROM entries WHERE entryId = :entryId LIMIT 1")
     suspend fun getEntry(entryId: String): EntryEntity?
@@ -47,8 +55,17 @@ interface ContentDao {
     @Query("SELECT * FROM senses")
     suspend fun getAllSenses(): List<SenseEntity>
 
+    @Query("SELECT * FROM senses WHERE packId = :packId")
+    fun observeSensesByPack(packId: String): Flow<List<SenseEntity>>
+
+    @Query("SELECT * FROM senses WHERE packId = :packId")
+    suspend fun getSensesByPack(packId: String): List<SenseEntity>
+
     @Query("SELECT COUNT(*) FROM senses")
     fun observeSensesCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM senses WHERE packId = :packId")
+    fun observeSensesCountByPack(packId: String): Flow<Int>
 
     @Query("SELECT * FROM senses WHERE senseId = :senseId LIMIT 1")
     suspend fun getSense(senseId: String): SenseEntity?
@@ -145,6 +162,40 @@ interface ContentDao {
 
     @Query("DELETE FROM installed_shards WHERE packId = :packId")
     suspend fun deleteInstalledShardsByPack(packId: String)
+
+    @Query("SELECT COUNT(*) FROM lexicon_index")
+    suspend fun countLexiconIndex(): Int
+
+    @Query("SELECT COUNT(*) FROM lexicon_index")
+    fun observeLexiconTotalCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM lexicon_index WHERE sourceTier = 0")
+    fun observeCoreLexiconCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM lexicon_index WHERE hasTextbookAlign = 1")
+    fun observeTextbookLexiconCount(): Flow<Int>
+
+    @Query("SELECT * FROM lexicon_index WHERE entryId IN (:entryIds)")
+    suspend fun getLexiconByIds(entryIds: List<String>): List<LexiconIndexEntity>
+
+    @Query(
+        """
+        SELECT * FROM lexicon_index
+        WHERE char = :ch OR primaryTradForm = :ch OR tradForms LIKE '%' || :ch || '%'
+        ORDER BY CASE WHEN char = :ch THEN 0 ELSE 1 END, sourceTier ASC, senseCount DESC
+        LIMIT 12
+        """
+    )
+    suspend fun findLexiconByExactChar(ch: String): List<LexiconIndexEntity>
+
+    @RawQuery(observedEntities = [LexiconIndexEntity::class])
+    suspend fun rawSearchLexicon(query: SupportSQLiteQuery): List<LexiconIndexEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertLexiconIndex(items: List<LexiconIndexEntity>)
+
+    @Query("DELETE FROM lexicon_index WHERE packId = :packId")
+    suspend fun deleteLexiconIndexByPack(packId: String)
 }
 
 @Dao

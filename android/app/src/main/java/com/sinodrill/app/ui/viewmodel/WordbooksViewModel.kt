@@ -7,6 +7,7 @@ import com.sinodrill.app.BuildConfig
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.data.db.LexiconIndexEntity
 import com.sinodrill.app.data.pack.PackDownloadStatus
 import com.sinodrill.app.data.pack.PackDownloadWorker
 import com.sinodrill.app.data.pack.PackRepository
@@ -29,10 +30,15 @@ data class WordbooksUiState(
     val themeStyle: ThemeStyle = ThemeStyle.PAPER,
     val colorMode: ColorMode = ColorMode.SYSTEM,
     val textbookPacks: List<RegistryPackItem> = emptyList(),
+    val extraPacks: List<RegistryPackItem> = emptyList(),
     val installedPackIds: Set<String> = emptySet(),
     val downloadStatuses: Map<String, PackDownloadStatus> = emptyMap(),
     val hasLocalDevTextbooks: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val textbooksExpanded: Boolean = true,
+    val previewWordbook: WordbookSummary? = null,
+    val previewEntries: List<LexiconIndexEntity> = emptyList(),
+    val previewLoading: Boolean = false
 )
 
 @HiltViewModel
@@ -49,15 +55,21 @@ class WordbooksViewModel @Inject constructor(
         "hs_req1", "hs_req2", "hs_opt1", "hs_opt2", "hs_opt3"
     )
 
-    private val initialTextbooks = runCatching {
+    private val initialRegistry = runCatching {
         packRepository.loadBundledRegistry().packs
-            .filter { it.packType == "textbook" }
-            .sortedBy { volumeOrder.indexOf(it.textbookVolume ?: "") }
     }.getOrDefault(emptyList())
+
+    private val initialTextbooks = initialRegistry
+        .filter { it.packType == "textbook" }
+        .sortedBy { volumeOrder.indexOf(it.textbookVolume ?: "") }
+
+    private val initialExtras = initialRegistry
+        .filter { it.packType == "extra" }
 
     private val _uiState = MutableStateFlow(
         WordbooksUiState(
             textbookPacks = initialTextbooks,
+            extraPacks = initialExtras,
             hasLocalDevTextbooks = BuildConfig.DEBUG && initialTextbooks.any {
                 packRepository.hasLocalDevPackAsset(it.packId)
             }
@@ -71,9 +83,11 @@ class WordbooksViewModel @Inject constructor(
             val tb = reg.packs
                 .filter { it.packType == "textbook" }
                 .sortedBy { volumeOrder.indexOf(it.textbookVolume ?: "") }
+            val extras = reg.packs.filter { it.packType == "extra" }
             val hasLocal = BuildConfig.DEBUG && tb.any { packRepository.hasLocalDevPackAsset(it.packId) }
             _uiState.value = _uiState.value.copy(
                 textbookPacks = tb,
+                extraPacks = extras,
                 hasLocalDevTextbooks = hasLocal
             )
         }
@@ -112,6 +126,33 @@ class WordbooksViewModel @Inject constructor(
         viewModelScope.launch {
             preferences.setActiveWordbookId(wordbookId)
         }
+    }
+
+    fun toggleTextbooksExpanded() {
+        _uiState.value = _uiState.value.copy(textbooksExpanded = !_uiState.value.textbooksExpanded)
+    }
+
+    fun openWordbookPreview(summary: WordbookSummary) {
+        _uiState.value = _uiState.value.copy(
+            previewWordbook = summary,
+            previewEntries = emptyList(),
+            previewLoading = true
+        )
+        viewModelScope.launch {
+            val entries = studyRepository.getLexiconItemsByIds(summary.wordbook.entryIds)
+            _uiState.value = _uiState.value.copy(
+                previewEntries = entries,
+                previewLoading = false
+            )
+        }
+    }
+
+    fun dismissWordbookPreview() {
+        _uiState.value = _uiState.value.copy(
+            previewWordbook = null,
+            previewEntries = emptyList(),
+            previewLoading = false
+        )
     }
 
     fun setThemeStyle(style: ThemeStyle) {

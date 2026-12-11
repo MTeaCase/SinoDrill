@@ -40,7 +40,13 @@ data class StudyUiState(
     val ratingPreviews: Map<Int, RatingPreview> = emptyMap(),
     val elapsedSeconds: Int = 0,
     val ttsFallbackNotice: String? = null,
-    val bookmarked: Boolean = false
+    val bookmarked: Boolean = false,
+    val streakCount: Int = 0,
+    val correctCount: Int = 0,
+    val hintVisible: Boolean = false,
+    val targetSealKey: String? = null,
+    val targetSealTradForm: String? = null,
+    val targetSealPathD: String? = null
 )
 
 @HiltViewModel
@@ -134,6 +140,15 @@ class StudyViewModel @Inject constructor(
                 null -> null
             }
             val isBm = bmTarget?.let { studyRepository.isBookmarked(it.first, it.second) } ?: false
+            val targetEntry = when (q) {
+                is BuiltQuestion.ContextChoice -> q.entry
+                is BuiltQuestion.SameCharCompare4Choice -> q.entry
+                is BuiltQuestion.SameCharCompareBinary -> q.entry
+                else -> null
+            }
+            val firstBranch = targetEntry?.etymologyBranches?.firstOrNull()
+            val sealKey = firstBranch?.sealGlyphKey
+            val sealPathD = sealKey?.let { studyRepository.getSealGlyphPathD(it) }
 
             _uiState.value = _uiState.value.copy(
                 cursor = index,
@@ -142,12 +157,16 @@ class StudyViewModel @Inject constructor(
                 hasSubmitted = false,
                 isCorrect = false,
                 usedHint = false,
+                hintVisible = false,
                 hesitatedOrChanged = false,
                 chosenRating = 3,
                 ratingPreviews = previews,
                 elapsedSeconds = 0,
                 ttsFallbackNotice = null,
-                bookmarked = isBm
+                bookmarked = isBm,
+                targetSealKey = sealKey,
+                targetSealTradForm = firstBranch?.tradForm ?: targetEntry?.char,
+                targetSealPathD = sealPathD
             )
 
             val settings = preferences.getCurrentSettings()
@@ -193,7 +212,12 @@ class StudyViewModel @Inject constructor(
     }
 
     fun requestHint() {
-        _uiState.value = _uiState.value.copy(usedHint = true, showPinyin = true)
+        val state = _uiState.value
+        _uiState.value = state.copy(
+            usedHint = true,
+            showPinyin = true,
+            hintVisible = !state.hintVisible
+        )
     }
 
     fun submitChoice(choiceId: String, correct: Boolean, markedEasy: Boolean = false) {
@@ -215,7 +239,9 @@ class StudyViewModel @Inject constructor(
             selectedChoiceId = choiceId,
             hasSubmitted = true,
             isCorrect = correct,
-            chosenRating = autoRating
+            chosenRating = autoRating,
+            streakCount = if (correct) state.streakCount + 1 else 0,
+            correctCount = if (correct) state.correctCount + 1 else state.correctCount
         )
     }
 
@@ -242,7 +268,11 @@ class StudyViewModel @Inject constructor(
                 isCorrect = true
             )
             val nextIdx = state.cursor + 1
-            _uiState.value = _uiState.value.copy(sessionDoneCount = state.sessionDoneCount + 1)
+            _uiState.value = _uiState.value.copy(
+                sessionDoneCount = state.sessionDoneCount + 1,
+                streakCount = state.streakCount + 1,
+                correctCount = state.correctCount + 1
+            )
             loadQuestionAt(nextIdx)
         }
     }

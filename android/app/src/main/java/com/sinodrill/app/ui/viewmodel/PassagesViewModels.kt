@@ -5,29 +5,39 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkManager
 import com.sinodrill.app.BuildConfig
+import com.sinodrill.app.core.model.Entry
 import com.sinodrill.app.core.model.Passage
 import com.sinodrill.app.core.model.PassageAnnotation
 import com.sinodrill.app.core.model.RegistryPackItem
+import com.sinodrill.app.core.model.Sentence
 import com.sinodrill.app.core.tts.TtsController
+import com.sinodrill.app.core.tts.TtsSelectionResult
 import com.sinodrill.app.data.pack.PackDownloadStatus
 import com.sinodrill.app.data.pack.PackDownloadWorker
 import com.sinodrill.app.data.pack.PackRepository
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
 import com.sinodrill.app.data.study.StudyRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
 data class PassagesUiState(
     val stageTab: String = "all",
+    val volumeFilter: String = "all",
+    val searchQuery: String = "",
     val passages: List<Passage> = emptyList(),
+    val lastReadPassage: Passage? = null,
     val installedPackIds: Set<String> = emptySet(),
     val textbookPacks: List<RegistryPackItem> = emptyList(),
     val downloadStatuses: Map<String, PackDownloadStatus> = emptyMap(),
@@ -38,6 +48,7 @@ data class PassagesUiState(
 class PassagesViewModel @Inject constructor(
     studyRepository: StudyRepository,
     private val packRepository: PackRepository,
+    private val preferences: UserPreferencesRepository,
     private val workManager: WorkManager,
     private val json: Json
 ) : ViewModel() {
@@ -48,6 +59,8 @@ class PassagesViewModel @Inject constructor(
     )
 
     private val _stageTab = MutableStateFlow("all")
+    private val _volumeFilter = MutableStateFlow("all")
+    private val _searchQuery = MutableStateFlow("")
     private val _registryPacks = MutableStateFlow<List<RegistryPackItem>>(
         runCatching {
             packRepository.loadBundledRegistry().packs
@@ -69,22 +82,64 @@ class PassagesViewModel @Inject constructor(
         studyRepository.observePassages(),
         packRepository.observeInstalledPacks(),
         _stageTab,
+        _volumeFilter,
+        _searchQuery,
         _registryPacks,
-        PackDownloadWorker.observeAllPackStatuses(workManager)
-    ) { passages, installed, tab, regPacks, statuses ->
-        val filtered = if (tab == "all") passages else passages.filter { it.stage == tab }
-        val filteredPacks = if (tab == "all") {
-            regPacks
+        PackDownloadWorker.observeAllPackStatuses(workManager),
+        preferences.settingsFlow
+    ) { arr ->
+        @Suppress("UNCHECKED_CAST")
+        val passages = arr[0] as List<Passage>
+        @Suppress("UNCHECKED_CAST")
+        val installed = arr[1] as List<com.sinodrill.app.data.db.InstalledPackEntity>
+        val tab = arr[2] as String
+        val volFilter = arr[3] as String
+        val query = arr[4] as String
+        @Suppress("UNCHECKED_CAST")
+        val regPacks = arr[5] as List<RegistryPackItem>
+        @Suppress("UNCHECKED_CAST")
+        val statuses = arr[6] as Map<String, PackDownloadStatus>
+        val settings = arr[7] as com.sinodrill.app.data.prefs.UserSettingsState
+
+        val stagePassages = if (tab == "all") passages else passages.filter { it.stage == tab }
+        val volumePassages = if (volFilter == "all") {
+            stagePassages
         } else {
-            regPacks.filter { pack ->
-                val vol = pack.textbookVolume.orEmpty()
-                if (tab == "junior") vol.startsWith("g") else vol.startsWith("hs_")
+            stagePassages.filter { it.textbookVolume == volFilter }
+        }
+        val cleanQ = query.trim()
+        val filteredPassages = if (cleanQ.isEmpty()) {
+            volumePassages
+        } else {
+            volumePassages.filter { p ->
+                p.title.contains(cleanQ, ignoreCase = true) ||
+                    p.author.contains(cleanQ, ignoreCase = true) ||
+                    p.dynasty.contains(cleanQ, ignoreCase = true)
             }
         }
+
+        val filteredPacks = regPacks.filter { pack ->
+            val vol = pack.textbookVolume.orEmpty()
+            val matchesStage = when (tab) {
+                "junior" -> vol.startsWith("g")
+                "senior" -> vol.startsWith("hs_")
+                else -> true
+            }
+            val matchesVol = volFilter == "all" || vol == volFilter
+            matchesStage && matchesVol
+        }
+
         val hasLocal = BuildConfig.DEBUG && regPacks.any { packRepository.hasLocalDevPackAsset(it.packId) }
+        val lastRead = settings.lastPassageId?.let { id ->
+            passages.firstOrNull { it.passageId == id }
+        }
+
         PassagesUiState(
             stageTab = tab,
-            passages = filtered,
+            volumeFilter = volFilter,
+            searchQuery = query,
+            passages = filteredPassages,
+            lastReadPassage = lastRead,
             installedPackIds = installed.map { it.packId }.toHashSet(),
             textbookPacks = filteredPacks,
             downloadStatuses = statuses,
@@ -94,6 +149,15 @@ class PassagesViewModel @Inject constructor(
 
     fun setStageTab(tab: String) {
         _stageTab.value = tab
+        _volumeFilter.value = "all"
+    }
+
+    fun setVolumeFilter(volume: String) {
+        _volumeFilter.value = volume
+    }
+
+    fun setSearchQuery(query: String) {
+        _searchQuery.value = query
     }
 
     fun installTextbookPack(item: RegistryPackItem) {
@@ -110,19 +174,35 @@ class PassagesViewModel @Inject constructor(
     }
 }
 
+data class ReaderLookupSheetState(
+    val title: String,
+    val annotation: PassageAnnotation? = null,
+    val loadingDict: Boolean = false,
+    val dictEntries: List<Pair<Entry, List<Sentence>>> = emptyList(),
+    val bookmarkedEntryIds: Set<String> = emptySet(),
+    val extraDictInstalled: Boolean = true
+)
+
 data class PassageReaderUiState(
     val loading: Boolean = true,
     val passage: Passage? = null,
     val showTranslations: Boolean = true,
+    val readerMode: String = "parallel", // "plain" | "parallel" | "cloze"
+    val fontSizeSp: Int = 19,
+    val revealedClozeKeys: Set<String> = emptySet(),
     val selectedAnnotation: PassageAnnotation? = null,
+    val lookupSheet: ReaderLookupSheetState? = null,
     val bookmarked: Boolean = false,
-    val ttsNotice: String? = null
+    val ttsNotice: String? = null,
+    val activeSpeakingParaIndex: Int? = null,
+    val isReadingAll: Boolean = false
 )
 
 @HiltViewModel
 class PassageReaderViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val studyRepository: StudyRepository,
+    private val packRepository: PackRepository,
     private val preferences: UserPreferencesRepository,
     val ttsController: TtsController
 ) : ViewModel() {
@@ -132,29 +212,152 @@ class PassageReaderViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(PassageReaderUiState())
     val uiState: StateFlow<PassageReaderUiState> = _uiState.asStateFlow()
 
+    private var readAllJob: Job? = null
+    private var extraDictInstalled: Boolean = false
+
     init {
         viewModelScope.launch {
+            val settings = preferences.getCurrentSettings()
             val p = studyRepository.getPassage(passageId)
             val bm = studyRepository.isBookmarked("passage", passageId)
+            if (p != null) {
+                preferences.setLastPassageId(passageId)
+            }
             _uiState.value = _uiState.value.copy(
                 loading = false,
                 passage = p,
-                bookmarked = bm
+                bookmarked = bm,
+                fontSizeSp = settings.readerFontSizeSp,
+                readerMode = settings.readerMode,
+                showTranslations = settings.readerMode == "parallel"
             )
         }
         viewModelScope.launch {
+            packRepository.observeInstalledPacks().collect { packs ->
+                extraDictInstalled = packs.any { it.packId == "extra-shuowen-dict-v1" }
+            }
+        }
+        viewModelScope.launch {
             ttsController.fallbackEvents.collect { evt ->
-                _uiState.value = _uiState.value.copy(ttsNotice = evt.message)
+                _uiState.value = _uiState.value.copy(
+                    ttsNotice = evt.message,
+                    isReadingAll = false,
+                    activeSpeakingParaIndex = null
+                )
             }
         }
     }
 
-    fun toggleTranslations() {
-        _uiState.value = _uiState.value.copy(showTranslations = !_uiState.value.showTranslations)
+    fun setReaderMode(mode: String) {
+        _uiState.value = _uiState.value.copy(
+            readerMode = mode,
+            showTranslations = mode == "parallel"
+        )
+        viewModelScope.launch {
+            preferences.setReaderMode(mode)
+        }
     }
 
-    fun selectAnnotation(ann: PassageAnnotation?) {
-        _uiState.value = _uiState.value.copy(selectedAnnotation = ann)
+    fun toggleTranslations() {
+        val next = !_uiState.value.showTranslations
+        setReaderMode(if (next) "parallel" else "plain")
+    }
+
+    fun adjustFontSize(deltaSp: Int) {
+        val next = (_uiState.value.fontSizeSp + deltaSp).coerceIn(15, 25)
+        _uiState.value = _uiState.value.copy(fontSizeSp = next)
+        viewModelScope.launch {
+            preferences.setReaderFontSizeSp(next)
+        }
+    }
+
+    fun revealClozeKey(key: String) {
+        _uiState.value = _uiState.value.copy(
+            revealedClozeKeys = _uiState.value.revealedClozeKeys + key
+        )
+    }
+
+    fun selectAnnotation(ann: PassageAnnotation?, segmentKey: String? = null) {
+        if (ann == null) {
+            _uiState.value = _uiState.value.copy(selectedAnnotation = null, lookupSheet = null)
+            return
+        }
+        val nextRevealed = if (segmentKey != null) {
+            _uiState.value.revealedClozeKeys + segmentKey
+        } else {
+            _uiState.value.revealedClozeKeys
+        }
+        _uiState.value = _uiState.value.copy(
+            selectedAnnotation = ann,
+            revealedClozeKeys = nextRevealed,
+            lookupSheet = ReaderLookupSheetState(
+                title = ann.surface,
+                annotation = ann,
+                loadingDict = true,
+                extraDictInstalled = extraDictInstalled
+            )
+        )
+        viewModelScope.launch {
+            val entries = if (!ann.entryId.isNullOrBlank()) {
+                listOfNotNull(studyRepository.getEntryWithDetails(ann.entryId))
+            } else {
+                studyRepository.lookupCharEntries(ann.surface.take(1))
+            }
+            val bmIds = entries.map { it.first.entryId }
+                .filter { studyRepository.isBookmarked("entry", it) }
+                .toHashSet()
+            _uiState.value = _uiState.value.copy(
+                lookupSheet = _uiState.value.lookupSheet?.copy(
+                    loadingDict = false,
+                    dictEntries = entries,
+                    bookmarkedEntryIds = bmIds,
+                    extraDictInstalled = extraDictInstalled
+                )
+            )
+        }
+    }
+
+    fun lookupCharacter(ch: String) {
+        val clean = ch.trim()
+        if (clean.isEmpty()) return
+        _uiState.value = _uiState.value.copy(
+            selectedAnnotation = null,
+            lookupSheet = ReaderLookupSheetState(
+                title = clean,
+                annotation = null,
+                loadingDict = true,
+                extraDictInstalled = extraDictInstalled
+            )
+        )
+        viewModelScope.launch {
+            val entries = studyRepository.lookupCharEntries(clean)
+            val bmIds = entries.map { it.first.entryId }
+                .filter { studyRepository.isBookmarked("entry", it) }
+                .toHashSet()
+            _uiState.value = _uiState.value.copy(
+                lookupSheet = _uiState.value.lookupSheet?.copy(
+                    loadingDict = false,
+                    dictEntries = entries,
+                    bookmarkedEntryIds = bmIds,
+                    extraDictInstalled = extraDictInstalled
+                )
+            )
+        }
+    }
+
+    fun dismissLookupSheet() {
+        _uiState.value = _uiState.value.copy(selectedAnnotation = null, lookupSheet = null)
+    }
+
+    fun toggleLookupEntryBookmark(entryId: String) {
+        viewModelScope.launch {
+            val bm = studyRepository.toggleBookmark("entry", entryId)
+            val current = _uiState.value.lookupSheet ?: return@launch
+            val nextSet = if (bm) current.bookmarkedEntryIds + entryId else current.bookmarkedEntryIds - entryId
+            _uiState.value = _uiState.value.copy(
+                lookupSheet = current.copy(bookmarkedEntryIds = nextSet)
+            )
+        }
     }
 
     fun toggleBookmark() {
@@ -164,19 +367,64 @@ class PassageReaderViewModel @Inject constructor(
         }
     }
 
-    fun speakParagraph(text: String, ttsText: String?, audioKey: String?) {
+    fun dismissTtsNotice() {
+        _uiState.value = _uiState.value.copy(ttsNotice = null)
+    }
+
+    fun speakParagraph(text: String, ttsText: String?, audioKey: String?, paraIndex: Int? = null) {
+        readAllJob?.cancel()
+        _uiState.value = _uiState.value.copy(isReadingAll = false, activeSpeakingParaIndex = paraIndex)
         viewModelScope.launch {
             val rate = preferences.getCurrentSettings().ttsRate
-            ttsController.speak(
+            val res = ttsController.speak(
                 text = text,
                 ttsText = ttsText ?: text,
                 audioKey = audioKey ?: passageId,
                 rate = rate
             )
+            if (res is TtsSelectionResult.VisualPinyinFallback) {
+                _uiState.value = _uiState.value.copy(activeSpeakingParaIndex = null)
+            }
+        }
+    }
+
+    fun toggleReadAll() {
+        if (_uiState.value.isReadingAll) {
+            readAllJob?.cancel()
+            ttsController.stop()
+            _uiState.value = _uiState.value.copy(isReadingAll = false, activeSpeakingParaIndex = null)
+            return
+        }
+        val passage = _uiState.value.passage ?: return
+        if (passage.paragraphs.isEmpty()) return
+
+        readAllJob?.cancel()
+        readAllJob = viewModelScope.launch {
+            val rate = preferences.getCurrentSettings().ttsRate
+            _uiState.value = _uiState.value.copy(isReadingAll = true)
+            for (para in passage.paragraphs) {
+                if (!isActive) break
+                _uiState.value = _uiState.value.copy(activeSpeakingParaIndex = para.paraIndex)
+                val res = ttsController.speak(
+                    text = para.text,
+                    ttsText = para.ttsText ?: para.text,
+                    audioKey = para.audioKey ?: "${passage.passageId}_p${para.paraIndex}",
+                    rate = rate
+                )
+                if (res is TtsSelectionResult.VisualPinyinFallback) {
+                    break
+                }
+                // Wait briefly for utterance start callback, then wait until finished
+                delay(220)
+                ttsController.isSpeaking.first { !it }
+                delay(180)
+            }
+            _uiState.value = _uiState.value.copy(isReadingAll = false, activeSpeakingParaIndex = null)
         }
     }
 
     override fun onCleared() {
+        readAllJob?.cancel()
         ttsController.stop()
         super.onCleared()
     }

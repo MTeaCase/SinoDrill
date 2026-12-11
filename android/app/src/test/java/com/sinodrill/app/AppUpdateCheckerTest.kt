@@ -79,8 +79,16 @@ class AppUpdateCheckerTest {
     @Test
     fun buildConfigConstants_matchLockedPackageIdAndEndpoints() {
         assertEquals("com.mteacase.sinodrill", BuildConfig.APPLICATION_ID)
-        assertEquals(10001, BuildConfig.VERSION_CODE)
-        assertEquals("1.0.1", BuildConfig.VERSION_NAME)
+        assertEquals(10100, BuildConfig.VERSION_CODE)
+        assertEquals("1.1.0", BuildConfig.VERSION_NAME)
+        assertEquals(
+            "https://sinodrill-cdn.mteacase.dpdns.org/packs",
+            BuildConfig.PACK_CDN_BASE_URL
+        )
+        assertEquals(
+            "https://sinodrill-edge.mteacase.dpdns.org/packs",
+            BuildConfig.PACK_BASE_URL
+        )
         assertEquals(
             "https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json",
             BuildConfig.APP_VERSION_URL

@@ -1,15 +1,22 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,8 +31,10 @@ import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.FormatSize
+import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,13 +43,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -74,9 +89,18 @@ fun PassageReaderScreen(
         state = state,
         onBack = onBack,
         onToggleTranslations = viewModel::toggleTranslations,
+        onSetReaderMode = viewModel::setReaderMode,
+        onAdjustFontSize = viewModel::adjustFontSize,
         onToggleBookmark = viewModel::toggleBookmark,
-        onSelectAnnotation = viewModel::selectAnnotation,
-        onSpeakParagraph = viewModel::speakParagraph,
+        onSelectAnnotation = { ann -> viewModel.selectAnnotation(ann, null) },
+        onSelectAnnotationWithKey = viewModel::selectAnnotation,
+        onLookupChar = viewModel::lookupCharacter,
+        onDismissLookup = viewModel::dismissLookupSheet,
+        onToggleLookupEntryBookmark = viewModel::toggleLookupEntryBookmark,
+        onSpeakParagraph = { text, tts, key -> viewModel.speakParagraph(text, tts, key, null) },
+        onSpeakParagraphIndexed = viewModel::speakParagraph,
+        onToggleReadAll = viewModel::toggleReadAll,
+        onDismissTtsNotice = viewModel::dismissTtsNotice,
         onOpenEntryDetail = onOpenEntryDetail
     )
 }
@@ -90,23 +114,48 @@ fun PassageReaderScreenContent(
     onToggleBookmark: () -> Unit,
     onSelectAnnotation: (PassageAnnotation?) -> Unit,
     onSpeakParagraph: (text: String, ttsText: String?, audioKey: String?) -> Unit,
-    onOpenEntryDetail: (entryId: String, senseId: String?) -> Unit
+    onOpenEntryDetail: (entryId: String, senseId: String?) -> Unit,
+    onSetReaderMode: (String) -> Unit = { mode ->
+        val wantTrans = mode == "parallel"
+        if (wantTrans != state.showTranslations) onToggleTranslations()
+    },
+    onAdjustFontSize: (Int) -> Unit = {},
+    onSelectAnnotationWithKey: (PassageAnnotation, String) -> Unit = { ann, _ -> onSelectAnnotation(ann) },
+    onLookupChar: (String) -> Unit = {},
+    onDismissLookup: () -> Unit = { onSelectAnnotation(null) },
+    onToggleLookupEntryBookmark: (String) -> Unit = {},
+    onSpeakParagraphIndexed: (text: String, ttsText: String?, audioKey: String?, paraIndex: Int?) -> Unit = { t, tts, k, _ ->
+        onSpeakParagraph(t, tts, k)
+    },
+    onToggleReadAll: () -> Unit = {},
+    onDismissTtsNotice: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
     val passage = state.passage
+    val snackbarHostState = remember { SnackbarHostState() }
+    var showFontBar by remember { mutableStateOf(false) }
+    var backgroundExpanded by remember { mutableStateOf(false) }
+
+    LaunchedEffect(state.ttsNotice) {
+        state.ttsNotice?.let { msg ->
+            snackbarHostState.showSnackbar(msg)
+            onDismissTtsNotice()
+        }
+    }
 
     Scaffold(
         containerColor = colors.background,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             Surface(color = colors.background, modifier = Modifier.statusBarsPadding()) {
-                Column {
+                Column(modifier = Modifier.animateContentSize()) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                            .padding(horizontal = 6.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -128,18 +177,25 @@ fun PassageReaderScreenContent(
                             )
                             if (passage != null) {
                                 Text(
-                                    text = "${passage.dynasty} · ${passage.author} · ${TextbookLabels.fullLabel(passage.textbookVolume)}",
+                                    text = "${passage.dynasty} · ${passage.author} · ${TextbookLabels.shortLabel(passage.textbookVolume)}",
                                     fontSize = 11.sp,
                                     color = colors.textMuted
                                 )
                             }
                         }
-                        Row {
-                            IconButton(onClick = onToggleTranslations) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { showFontBar = !showFontBar }) {
                                 Icon(
-                                    imageVector = if (state.showTranslations) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
-                                    contentDescription = "切换逐段译文",
-                                    tint = colors.textSecondary
+                                    imageVector = Icons.Outlined.FormatSize,
+                                    contentDescription = "调节字号",
+                                    tint = if (showFontBar) colors.primary else colors.textSecondary
+                                )
+                            }
+                            IconButton(onClick = onToggleReadAll) {
+                                Icon(
+                                    imageVector = if (state.isReadingAll) Icons.Outlined.StopCircle else Icons.AutoMirrored.Outlined.VolumeUp,
+                                    contentDescription = if (state.isReadingAll) "停止连读" else "全文连读",
+                                    tint = if (state.isReadingAll) colors.accentSeal else colors.textSecondary
                                 )
                             }
                             IconButton(onClick = onToggleBookmark) {
@@ -148,6 +204,75 @@ fun PassageReaderScreenContent(
                                     contentDescription = "收藏课文",
                                     tint = if (state.bookmarked) colors.accentSeal else colors.textSecondary
                                 )
+                            }
+                        }
+                    }
+
+                    // Three Reading Modes Bar (纯文精读 / 逐段对译 / 挖空自测)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .padding(bottom = 8.dp)
+                            .clip(RoundedCornerShape(radii.md))
+                            .background(colors.surfaceVariant)
+                            .padding(3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        listOf(
+                            "plain" to "纯文精读",
+                            "parallel" to "逐段对译",
+                            "cloze" to "挖空自测"
+                        ).forEach { (modeKey, label) ->
+                            val active = state.readerMode == modeKey
+                            Surface(
+                                onClick = { onSetReaderMode(modeKey) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 32.dp),
+                                shape = RoundedCornerShape(radii.sm),
+                                color = if (active) colors.surface else colors.surfaceVariant,
+                                shadowElevation = if (active) 1.dp else 0.dp
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(
+                                        text = label,
+                                        fontSize = 12.sp,
+                                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (active) colors.primary else colors.textSecondary
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    AnimatedVisibility(visible = showFontBar) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .padding(bottom = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("正文字号：${state.fontSizeSp}sp", fontSize = 12.sp, color = colors.textSecondary)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Surface(
+                                    onClick = { onAdjustFontSize(-2) },
+                                    shape = RoundedCornerShape(radii.sm),
+                                    color = colors.surface,
+                                    border = BorderStroke(1.dp, colors.border)
+                                ) {
+                                    Text("A-", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp))
+                                }
+                                Surface(
+                                    onClick = { onAdjustFontSize(2) },
+                                    shape = RoundedCornerShape(radii.sm),
+                                    color = colors.surface,
+                                    border = BorderStroke(1.dp, colors.border)
+                                ) {
+                                    Text("A+", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary, modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp))
+                                }
                             }
                         }
                     }
@@ -174,148 +299,226 @@ fun PassageReaderScreenContent(
                 .padding(innerPadding)
                 .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(horizontal = 18.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (!passage.backgroundNote.isNullOrBlank()) {
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { backgroundExpanded = !backgroundExpanded },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animateContentSize(),
                     shape = RoundedCornerShape(radii.md),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, colors.border)
-                ) {
-                    Text(
-                        text = passage.backgroundNote,
-                        fontSize = 12.sp,
-                        lineHeight = 19.sp,
-                        color = colors.textSecondary,
-                        modifier = Modifier.padding(12.dp)
-                    )
-                }
-            }
-
-            if (state.ttsNotice != null) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(radii.sm),
-                    color = colors.infoBg
-                ) {
-                    Text(
-                        text = state.ttsNotice!!,
-                        fontSize = 12.sp,
-                        color = colors.info,
-                        modifier = Modifier.padding(10.dp)
-                    )
-                }
-            }
-
-            Text(
-                text = "点击文中带下划线的字词即可查看课下注释与字源。",
-                fontSize = 12.sp,
-                color = colors.textMuted
-            )
-
-            passage.paragraphs.forEach { para ->
-                val segments = remember(para.paraIndex, para.text, para.annotations) {
-                    UnicodeSpan.segmentParagraphAnnotations(para.paraIndex, para.text, para.annotations)
-                }
-
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(radii.lg),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, colors.border)
+                    color = colors.surfaceVariant.copy(alpha = 0.65f)
                 ) {
                     Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(radii.pill),
-                                color = colors.surfaceVariant
+                            Text("题解与写作背景", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                            Icon(
+                                imageVector = if (backgroundExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                                contentDescription = null,
+                                tint = colors.primary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        Text(
+                            text = passage.backgroundNote,
+                            fontSize = 12.sp,
+                            lineHeight = 19.sp,
+                            color = colors.textSecondary,
+                            maxLines = if (backgroundExpanded) Int.MAX_VALUE else 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+
+            Text(
+                text = when (state.readerMode) {
+                    "cloze" -> "自测模式：点击高亮挖空词可校验注释；点击任意正文汉字可直查全库词典。"
+                    else -> "轻触任意正文汉字秒查全库词典，点击带下划线重点词查看教材原注与字源。"
+                },
+                fontSize = 11.sp,
+                color = colors.textMuted
+            )
+
+            val isClozeMode = state.readerMode == "cloze"
+            val textSize = state.fontSizeSp.sp
+            val lineHeightSp = (state.fontSizeSp * 1.85f).sp
+
+            passage.paragraphs.forEachIndexed { listIdx, para ->
+                val segments = remember(para.paraIndex, para.text, para.annotations) {
+                    UnicodeSpan.segmentParagraphAnnotations(para.paraIndex, para.text, para.annotations)
+                }
+                val isParaSpeaking = state.activeSpeakingParaIndex == para.paraIndex
+
+                if (listIdx > 0) {
+                    HorizontalDivider(color = colors.divider.copy(alpha = 0.6f))
+                }
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(
+                            if (isParaSpeaking) {
+                                Modifier
+                                    .clip(RoundedCornerShape(radii.md))
+                                    .background(colors.primaryContainer.copy(alpha = 0.2f))
+                                    .padding(10.dp)
+                            } else {
+                                Modifier.padding(vertical = 2.dp)
+                            }
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "〔第 ${para.paraIndex + 1} 段〕",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isParaSpeaking) colors.primary else colors.textMuted
+                        )
+                        Surface(
+                            onClick = {
+                                onSpeakParagraphIndexed(
+                                    para.text,
+                                    para.ttsText,
+                                    para.audioKey ?: "${passage.passageId}_p${para.paraIndex}",
+                                    para.paraIndex
+                                )
+                            },
+                            shape = RoundedCornerShape(radii.pill),
+                            color = if (isParaSpeaking) colors.primary else colors.surfaceVariant
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
+                                Icon(
+                                    Icons.AutoMirrored.Outlined.VolumeUp,
+                                    contentDescription = "朗读本段",
+                                    tint = if (isParaSpeaking) colors.onPrimary else colors.textSecondary,
+                                    modifier = Modifier.size(13.dp)
+                                )
                                 Text(
-                                    text = "第 ${para.paraIndex + 1} 段",
+                                    text = if (isParaSpeaking) "朗读中" else "本段",
                                     fontSize = 11.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = colors.textSecondary,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    color = if (isParaSpeaking) colors.onPrimary else colors.textSecondary
                                 )
                             }
-                            Surface(
-                                onClick = {
-                                    onSpeakParagraph(
-                                        para.text,
-                                        para.ttsText,
-                                        para.audioKey ?: "${passage.passageId}_p${para.paraIndex}"
-                                    )
-                                },
-                                shape = RoundedCornerShape(radii.pill),
-                                color = colors.primaryContainer
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Icon(
-                                        Icons.AutoMirrored.Outlined.VolumeUp,
-                                        contentDescription = "朗读本段",
-                                        tint = colors.onPrimaryContainer,
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                    Text("朗读本段", fontSize = 11.sp, color = colors.onPrimaryContainer)
-                                }
-                            }
                         }
+                    }
 
-                        val annotatedText = buildAnnotatedString {
-                            for (seg in segments) {
-                                val ann = seg.annotation
-                                if (ann == null) {
-                                    append(seg.text)
+                    val annotatedText = buildAnnotatedString {
+                        for (seg in segments) {
+                            val ann = seg.annotation
+                            if (ann == null) {
+                                // Make EVERY CJK character directly tappable for instant 10k dictionary lookup
+                                var utf16 = 0
+                                while (utf16 < seg.text.length) {
+                                    val cp = seg.text.codePointAt(utf16)
+                                    val count = Character.charCount(cp)
+                                    val ch = seg.text.substring(utf16, utf16 + count)
+                                    if (Character.isIdeographic(cp)) {
+                                        val isLookedUp = state.lookupSheet?.annotation == null &&
+                                            state.lookupSheet?.title == ch
+                                        pushLink(
+                                            LinkAnnotation.Clickable(
+                                                tag = "${seg.key}_c$utf16",
+                                                linkInteractionListener = { onLookupChar(ch) }
+                                            )
+                                        )
+                                        if (isLookedUp) {
+                                            pushStyle(
+                                                SpanStyle(
+                                                    color = colors.highlightTarget,
+                                                    background = colors.highlightTargetBg,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                            )
+                                            append(ch)
+                                            pop()
+                                        } else {
+                                            append(ch)
+                                        }
+                                        pop()
+                                    } else {
+                                        append(ch)
+                                    }
+                                    utf16 += count
+                                }
+                            } else {
+                                val isSelected = state.selectedAnnotation == ann
+                                val isRevealedCloze = seg.key in state.revealedClozeKeys
+                                pushLink(
+                                    LinkAnnotation.Clickable(
+                                        tag = seg.key,
+                                        linkInteractionListener = { onSelectAnnotationWithKey(ann, seg.key) }
+                                    )
+                                )
+                                val spanStyle = if (isClozeMode && !isRevealedCloze) {
+                                    SpanStyle(
+                                        color = colors.primary,
+                                        background = colors.primaryContainer.copy(alpha = 0.7f),
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 } else {
-                                    val isSelected = state.selectedAnnotation == ann
-                                    pushLink(
-                                        LinkAnnotation.Clickable(
-                                            tag = seg.key,
-                                            linkInteractionListener = { onSelectAnnotation(ann) }
-                                        )
+                                    SpanStyle(
+                                        color = if (isSelected) colors.highlightTarget else colors.primary,
+                                        background = if (isSelected) colors.highlightTargetBg else colors.primary.copy(alpha = 0.07f),
+                                        textDecoration = TextDecoration.Underline,
+                                        fontWeight = if (isSelected || isRevealedCloze) FontWeight.Bold else FontWeight.Medium
                                     )
-                                    pushStyle(
-                                        SpanStyle(
-                                            color = if (isSelected) colors.highlightTarget else colors.primary,
-                                            background = if (isSelected) colors.highlightTargetBg else colors.primary.copy(alpha = 0.06f),
-                                            textDecoration = TextDecoration.Underline,
-                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
-                                        )
-                                    )
-                                    append(seg.text)
-                                    pop()
-                                    pop()
                                 }
+                                pushStyle(spanStyle)
+                                if (isClozeMode && !isRevealedCloze) {
+                                    append("【${seg.text}】")
+                                } else {
+                                    append(seg.text)
+                                }
+                                pop()
+                                pop()
                             }
                         }
+                    }
 
-                        Text(
-                            text = annotatedText,
-                            fontFamily = readingFont,
-                            fontSize = 18.sp,
-                            lineHeight = 34.sp,
-                            color = colors.textPrimary
-                        )
+                    Text(
+                        text = annotatedText,
+                        fontFamily = readingFont,
+                        fontSize = textSize,
+                        lineHeight = lineHeightSp,
+                        color = colors.textPrimary
+                    )
 
-                        if (state.showTranslations) {
-                            HorizontalDivider(color = colors.divider)
+                    if (state.showTranslations) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Min)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .width(2.5.dp)
+                                    .fillMaxHeight()
+                                    .background(colors.secondary.copy(alpha = 0.45f))
+                            )
+                            Spacer(Modifier.width(10.dp))
                             Text(
                                 text = para.translation,
-                                fontSize = 14.sp,
-                                lineHeight = 22.sp,
+                                fontSize = (state.fontSizeSp - 4).coerceAtLeast(13).sp,
+                                lineHeight = ((state.fontSizeSp - 4).coerceAtLeast(13) * 1.55f).sp,
                                 color = colors.textSecondary
                             )
                         }
@@ -325,63 +528,197 @@ fun PassageReaderScreenContent(
         }
     }
 
-    val selectedAnn = state.selectedAnnotation
-    if (selectedAnn != null) {
+    // Unified Instant Dictionary & Textbook Annotation BottomSheet
+    val sheet = state.lookupSheet ?: state.selectedAnnotation?.let { ann ->
+        com.sinodrill.app.ui.viewmodel.ReaderLookupSheetState(title = ann.surface, annotation = ann)
+    }
+    if (sheet != null) {
         ModalBottomSheet(
-            onDismissRequest = { onSelectAnnotation(null) },
+            onDismissRequest = onDismissLookup,
             containerColor = colors.surface
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .navigationBarsPadding(),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .navigationBarsPadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+                val ann = sheet.annotation
+                if (ann != null) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = ann.surface,
+                            fontFamily = readingFont,
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.highlightTarget
+                        )
+                        if (!ann.pinyin.isNullOrBlank()) {
+                            Text(
+                                text = "[${ann.pinyin}]",
+                                fontSize = 14.sp,
+                                color = colors.pinyinText,
+                                modifier = Modifier.align(Alignment.CenterVertically)
+                            )
+                        }
+                        Surface(shape = RoundedCornerShape(radii.xs), color = colors.secondaryContainer) {
+                            Text(
+                                text = "教材课下注释",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.onSecondaryContainer,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                            )
+                        }
+                        ann.grammarTags.forEach { tag ->
+                            Surface(
+                                shape = RoundedCornerShape(radii.xs),
+                                color = colors.grammarTagBg
+                            ) {
+                                Text(
+                                    text = GrammarTagLabels.labelFor(tag),
+                                    fontSize = 11.sp,
+                                    color = colors.grammarTagText,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+                    }
                     Text(
-                        text = selectedAnn.surface,
+                        text = ann.gloss,
+                        fontSize = 16.sp,
+                        lineHeight = 23.sp,
+                        color = colors.textPrimary
+                    )
+                } else {
+                    Text(
+                        text = "全库秒查 · 「${sheet.title}」",
                         fontFamily = readingFont,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        color = colors.highlightTarget
+                        color = colors.primary
                     )
-                    if (!selectedAnn.pinyin.isNullOrBlank()) {
-                        Text(
-                            text = "[${selectedAnn.pinyin}]",
-                            fontSize = 13.sp,
-                            color = colors.pinyinText,
-                            modifier = Modifier.align(Alignment.CenterVertically)
-                        )
+                }
+
+                if (sheet.loadingDict) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = colors.primary)
+                        Text("正在检索内置词典与《说文解字》…", fontSize = 12.sp, color = colors.textMuted)
                     }
-                    selectedAnn.grammarTags.forEach { tag ->
+                } else if (sheet.dictEntries.isNotEmpty()) {
+                    HorizontalDivider(color = colors.divider)
+                    sheet.dictEntries.forEach { (entry, _) ->
+                        val branch = entry.etymologyBranches.firstOrNull()
+                        val isBm = entry.entryId in sheet.bookmarkedEntryIds
+                        val cleanSenses = entry.senses
+                            .sortedBy { if (it.textbookGlossAlign.isNotBlank() || it.pos != "字源") 0 else 1 }
+                            .take(4)
+
                         Surface(
-                            shape = RoundedCornerShape(radii.xs),
-                            color = colors.grammarTagBg
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(radii.md),
+                            color = colors.surfaceVariant.copy(alpha = 0.55f),
+                            border = BorderStroke(1.dp, colors.border)
                         ) {
-                            Text(
-                                text = GrammarTagLabels.labelFor(tag),
-                                fontSize = 11.sp,
-                                color = colors.grammarTagText,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
+                            Column(
+                                modifier = Modifier.padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Text(
+                                            text = entry.char,
+                                            fontFamily = readingFont,
+                                            fontSize = 20.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.textPrimary
+                                        )
+                                        if (branch != null && branch.tradForm != entry.char) {
+                                            Text("正体 ${branch.tradForm}", fontSize = 12.sp, color = colors.textSecondary)
+                                        }
+                                        val py = cleanSenses.map { it.pinyin }.filter { it.isNotBlank() }.distinct().joinToString("/")
+                                        if (py.isNotBlank()) {
+                                            Text(py, fontSize = 12.sp, color = colors.pinyinText, fontWeight = FontWeight.Medium)
+                                        }
+                                    }
+                                    IconButton(
+                                        onClick = { onToggleLookupEntryBookmark(entry.entryId) },
+                                        modifier = Modifier.size(32.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = if (isBm) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                            contentDescription = "收藏",
+                                            tint = if (isBm) colors.accentSeal else colors.textSecondary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+                                cleanSenses.forEachIndexed { idx, s ->
+                                    Text(
+                                        text = "${idx + 1}. [${s.pos}] ${s.gloss}",
+                                        fontSize = 13.sp,
+                                        color = colors.textPrimary
+                                    )
+                                }
+                                if (branch != null && branch.shuowenRaw.isNotBlank()) {
+                                    Text(
+                                        text = "《说文》：${UnicodeSpan.normalizeDisplayCjk(branch.shuowenRaw)}",
+                                        fontSize = 12.sp,
+                                        lineHeight = 18.sp,
+                                        color = colors.textMuted,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                Button(
+                                    onClick = {
+                                        val senseId = ann?.senseId ?: cleanSenses.firstOrNull()?.senseId
+                                        onDismissLookup()
+                                        onOpenEntryDetail(entry.entryId, senseId)
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(radii.sm)
+                                ) {
+                                    Icon(Icons.Outlined.AccountTree, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("查看「${entry.char}」完整词典释义与字源", fontSize = 13.sp)
+                                }
+                            }
                         }
                     }
-                }
-                Text(
-                    text = selectedAnn.gloss,
-                    fontSize = 15.sp,
-                    color = colors.textPrimary
-                )
-                if (!selectedAnn.entryId.isNullOrBlank()) {
+                } else if (ann == null) {
+                    Text(
+                        text = if (sheet.extraDictInstalled) {
+                            "当前词典索引暂未收录「${sheet.title}」。"
+                        } else {
+                            "274 核心词库暂未收录「${sheet.title}」。前往「字源」标签页下载《说文》全库扩展词典（10,075 词），即可点击正文任意汉字秒查！"
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp,
+                        color = colors.textSecondary
+                    )
+                } else if (!ann.entryId.isNullOrBlank()) {
                     Button(
                         onClick = {
-                            val eid = selectedAnn.entryId
-                            val sid = selectedAnn.senseId
-                            onSelectAnnotation(null)
+                            val eid = ann.entryId
+                            val sid = ann.senseId
+                            onDismissLookup()
                             onOpenEntryDetail(eid, sid)
                         },
                         modifier = Modifier.fillMaxWidth(),
@@ -389,7 +726,7 @@ fun PassageReaderScreenContent(
                     ) {
                         Icon(Icons.Outlined.AccountTree, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("跳转到「${selectedAnn.surface}」说文字源图谱", fontSize = 13.sp)
+                        Text("跳转到「${ann.surface}」说文字源图谱", fontSize = 13.sp)
                     }
                 }
             }

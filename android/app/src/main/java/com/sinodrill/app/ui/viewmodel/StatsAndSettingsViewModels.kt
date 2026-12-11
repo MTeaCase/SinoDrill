@@ -64,8 +64,8 @@ class StatsViewModel @Inject constructor(
         studyRepository.observeDrillStates(),
         studyRepository.observeReviewLogs(),
         studyRepository.observeBookmarks(),
-        studyRepository.observeEntries(),
-        studyRepository.observeSensesCount()
+        studyRepository.observeEntriesByPack("core-exam-v1"),
+        studyRepository.observeCoreSensesCount()
     ) { arr ->
         @Suppress("UNCHECKED_CAST")
         val senseStates = arr[0] as List<com.sinodrill.app.data.db.SenseStateEntity>

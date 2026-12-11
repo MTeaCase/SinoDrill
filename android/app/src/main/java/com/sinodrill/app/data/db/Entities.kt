@@ -157,6 +157,33 @@ data class InstalledShardEntity(
     val sizeBytes: Long
 )
 
+@Entity(
+    tableName = "lexicon_index",
+    indices = [
+        Index(value = ["char"], name = "index_lexicon_index_char"),
+        Index(value = ["packId"], name = "index_lexicon_index_packId"),
+        Index(value = ["sourceTier", "char"], name = "index_lexicon_index_sourceTier_char"),
+        Index(value = ["category"], name = "index_lexicon_index_category")
+    ]
+)
+data class LexiconIndexEntity(
+    @PrimaryKey val entryId: String,
+    val packId: String,
+    val char: String,
+    val category: String,
+    val sourceTier: Int,
+    val hasTextbookAlign: Boolean,
+    val tradForms: String,
+    val primaryTradForm: String,
+    val primarySealKey: String?,
+    val pinyinsDisplay: String,
+    val pinyinNorm: String,
+    val radical: String,
+    val previewGloss: String,
+    val senseCount: Int,
+    val searchTokens: String
+)
+
 /**
  * User State Entities — CRITICAL: NO @ForeignKey constraints to content tables!
  * Guarantees pack uninstalls and sinodrill-backup-v1.json imports preserve orphan progress.

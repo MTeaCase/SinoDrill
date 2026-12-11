@@ -1,5 +1,7 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -24,16 +27,24 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
+import androidx.compose.material.icons.outlined.BookmarkAdded
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -57,8 +68,8 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.data.study.WordbookSummary
 import com.sinodrill.app.ui.components.TextbookLabels
-import com.sinodrill.app.ui.components.ThemeSwitcherCard
 import com.sinodrill.app.ui.viewmodel.WordbooksUiState
 import com.sinodrill.app.ui.viewmodel.WordbooksViewModel
 
@@ -76,11 +87,15 @@ fun WordbooksScreen(
         onInstallPack = { viewModel.installPack(it) },
         onUninstallPack = viewModel::uninstallPack,
         onInstallAllDevPacks = viewModel::installAllDevTextbookPacks,
+        onToggleTextbooksExpanded = viewModel::toggleTextbooksExpanded,
+        onPreviewWordbook = viewModel::openWordbookPreview,
+        onDismissPreview = viewModel::dismissWordbookPreview,
         onSelectStyle = viewModel::setThemeStyle,
         onSelectColorMode = viewModel::setColorMode
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordbooksScreenContent(
     state: WordbooksUiState,
@@ -90,13 +105,20 @@ fun WordbooksScreenContent(
     onInstallPack: (RegistryPackItem) -> Unit,
     onUninstallPack: (String) -> Unit,
     onInstallAllDevPacks: () -> Unit,
-    onSelectStyle: (ThemeStyle) -> Unit,
-    onSelectColorMode: (ColorMode) -> Unit
+    onToggleTextbooksExpanded: () -> Unit = {},
+    onPreviewWordbook: (WordbookSummary) -> Unit = {},
+    onDismissPreview: () -> Unit = {},
+    @Suppress("UNUSED_PARAMETER") onSelectStyle: (ThemeStyle) -> Unit = {},
+    @Suppress("UNUSED_PARAMETER") onSelectColorMode: (ColorMode) -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val barColor = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary
+
+    val activeSummary = state.summaries.firstOrNull { it.wordbook.wordbookId == state.activeWordbookId }
+        ?: state.summaries.firstOrNull()
 
     val filteredWordbooks = state.summaries.filter { s ->
         when (state.stageFilter) {
@@ -105,6 +127,18 @@ fun WordbooksScreenContent(
             else -> s.wordbook.stage == "senior"
         }
     }
+    val shelfRows = filteredWordbooks.chunked(2)
+
+    val stageTextbookPacks = when (state.stageFilter) {
+        "junior" -> state.textbookPacks.filter { it.textbookVolume?.startsWith("g") == true }
+        "senior" -> state.textbookPacks.filter { it.textbookVolume?.startsWith("hs_") == true }
+        else -> state.textbookPacks
+    }
+    val downloadableSectionPacks = if (state.stageFilter == "grammar_special") {
+        state.extraPacks + stageTextbookPacks
+    } else {
+        stageTextbookPacks + state.extraPacks
+    }
 
     Column(
         modifier = Modifier
@@ -112,7 +146,7 @@ fun WordbooksScreenContent(
             .background(colors.background)
             .statusBarsPadding()
     ) {
-        // Header matching 04_wordbooks_minimal_light.png
+        // Header
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -126,7 +160,7 @@ fun WordbooksScreenContent(
             ) {
                 Icon(Icons.AutoMirrored.Outlined.LibraryBooks, contentDescription = null, tint = colors.primary)
                 Text(
-                    text = "词书与教材分册",
+                    text = "词书书架 · 分册管理",
                     fontFamily = readingFont,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
@@ -147,17 +181,159 @@ fun WordbooksScreenContent(
                             .size(6.dp)
                             .background(colors.success, CircleShape)
                     )
-                    Text("离线可用", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
+                    Text("已装 ${state.installedPackIds.size} 包", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            item {
+            // Pinned Hero Card: Active Wordbook
+            if (activeSummary != null) {
+                item(key = "active_hero") {
+                    val wb = activeSummary.wordbook
+                    val pct = if (activeSummary.totalTargets > 0) {
+                        ((activeSummary.masteredCount * 100f) / activeSummary.totalTargets).toInt()
+                    } else 0
+
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(radii.lg),
+                        color = colors.surface,
+                        border = BorderStroke(1.2.dp, colors.primary.copy(alpha = 0.5f)),
+                        shadowElevation = 2.dp
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(radii.lg))
+                                .height(IntrinsicSize.Min)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .width(5.dp)
+                                    .fillMaxHeight()
+                                    .background(colors.primary)
+                            )
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    ) {
+                                        Icon(Icons.Outlined.BookmarkAdded, contentDescription = null, tint = colors.primary, modifier = Modifier.size(15.dp))
+                                        Text("当前在学", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.primary)
+                                    }
+                                    Surface(shape = RoundedCornerShape(radii.pill), color = colors.primaryContainer) {
+                                        Text(
+                                            text = "FSRS 待复习 ${activeSummary.dueCount} 项",
+                                            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                                            color = colors.onPrimaryContainer,
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                                        )
+                                    }
+                                }
+
+                                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    Text(
+                                        text = wb.title,
+                                        fontFamily = readingFont,
+                                        fontSize = 20.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.textPrimary
+                                    )
+                                    Text(
+                                        text = wb.description,
+                                        fontSize = 12.sp,
+                                        color = colors.textMuted,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+
+                                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(
+                                            text = "已掌握 ${activeSummary.masteredCount} / ${activeSummary.totalTargets} 目标",
+                                            style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
+                                            color = colors.textSecondary
+                                        )
+                                        Text(
+                                            text = "$pct%",
+                                            style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                                            color = barColor
+                                        )
+                                    }
+                                    LinearProgressIndicator(
+                                        progress = { (pct / 100f).coerceIn(0f, 1f) },
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(7.dp)
+                                            .clip(RoundedCornerShape(999.dp)),
+                                        color = barColor,
+                                        trackColor = colors.surfaceVariant,
+                                        strokeCap = StrokeCap.Round,
+                                        gapSize = 0.dp,
+                                        drawStopIndicator = {}
+                                    )
+                                }
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    if (wb.entryIds.isNotEmpty()) {
+                                        OutlinedButton(
+                                            onClick = { onPreviewWordbook(activeSummary) },
+                                            modifier = Modifier
+                                                .weight(0.85f)
+                                                .heightIn(min = 42.dp),
+                                            shape = RoundedCornerShape(radii.md),
+                                            border = BorderStroke(1.dp, colors.border)
+                                        ) {
+                                            Icon(Icons.Outlined.Visibility, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(16.dp))
+                                            Spacer(Modifier.width(5.dp))
+                                            Text("预览词表", fontSize = 12.sp, color = colors.textPrimary)
+                                        }
+                                    }
+                                    Button(
+                                        onClick = { onStartStudy(wb.wordbookId) },
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 42.dp),
+                                        shape = RoundedCornerShape(radii.md),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = colors.primary,
+                                            contentColor = colors.onPrimary
+                                        )
+                                    ) {
+                                        Icon(Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(17.dp))
+                                        Spacer(Modifier.width(4.dp))
+                                        Text("继续刷题", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Stage Tabs
+            item(key = "stage_tabs") {
                 val tabs = listOf(
                     "junior" to "初中中考",
                     "senior" to "高中高考",
@@ -195,174 +371,73 @@ fun WordbooksScreenContent(
                 }
             }
 
-            items(filteredWordbooks, key = { it.wordbook.wordbookId }) { summary ->
-                val wb = summary.wordbook
-                val isActive = state.activeWordbookId == wb.wordbookId
-                val pct = if (summary.totalTargets > 0) {
-                    ((summary.masteredCount * 100f) / summary.totalTargets).toInt()
-                } else 0
-                val barColor = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary
-
-                Surface(
+            // 2-Column Shelf Cards for Wordbooks in Active Stage
+            items(shelfRows, key = { row -> row.joinToString("_") { it.wordbook.wordbookId } }) { row ->
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(radii.lg),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, if (isActive) colors.primary.copy(alpha = 0.55f) else colors.border),
-                    shadowElevation = if (isActive) 1.dp else 0.dp
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(radii.lg))
-                            .height(IntrinsicSize.Min)
-                    ) {
-                        if (isActive) {
-                            Box(
-                                modifier = Modifier
-                                    .width(4.dp)
-                                    .fillMaxHeight()
-                                    .background(colors.primary)
-                            )
-                        }
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = if (isActive) "当前学习词书" else "可选词书",
-                                    fontSize = 12.sp,
-                                    color = if (isActive) colors.primary else colors.textMuted,
-                                    fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal
-                                )
-                                Surface(shape = RoundedCornerShape(radii.pill), color = colors.primaryContainer) {
-                                    Text(
-                                        text = when (wb.kind) {
-                                            "exam_core" -> "核心考纲 · 已内置"
-                                            "grammar_special" -> "语法专项 · 已内置"
-                                            else -> "统编版教材"
-                                        },
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = colors.onPrimaryContainer,
-                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
-                                    )
-                                }
-                            }
-
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    text = wb.title,
-                                    fontFamily = readingFont,
-                                    fontSize = 20.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = colors.textPrimary
-                                )
-                                Text(wb.description, fontSize = 12.sp, color = colors.textMuted)
-                            }
-
-                            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Text(
-                                        text = "已掌握 ${summary.masteredCount} / ${summary.totalTargets}",
-                                        style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
-                                        color = colors.textSecondary
-                                    )
-                                    Text(
-                                        text = "$pct%",
-                                        style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
-                                        color = barColor
-                                    )
-                                }
-                                LinearProgressIndicator(
-                                    progress = { (pct / 100f).coerceIn(0f, 1f) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(8.dp)
-                                        .clip(RoundedCornerShape(999.dp)),
-                                    color = barColor,
-                                    trackColor = colors.surfaceVariant,
-                                    strokeCap = StrokeCap.Round,
-                                    gapSize = 0.dp,
-                                    drawStopIndicator = {}
-                                )
-                            }
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Surface(
-                                    shape = RoundedCornerShape(radii.sm),
-                                    color = colors.surfaceVariant
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-                                    ) {
-                                        Icon(
-                                            Icons.Outlined.Schedule,
-                                            contentDescription = null,
-                                            tint = colors.primary,
-                                            modifier = Modifier.size(14.dp)
-                                        )
-                                        Text(
-                                            text = "FSRS 今日待复习 ${summary.dueCount} 项",
-                                            style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
-                                            color = colors.textSecondary
-                                        )
-                                    }
-                                }
-                                Button(
-                                    onClick = {
-                                        onSelectWordbook(wb.wordbookId)
-                                        onStartStudy(wb.wordbookId)
-                                    },
-                                    shape = RoundedCornerShape(radii.md),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = colors.primary,
-                                        contentColor = colors.onPrimary
-                                    )
-                                ) {
-                                    Text("继续刷题", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                                }
-                            }
-                        }
+                    row.forEach { summary ->
+                        WordbookShelfBookCard(
+                            summary = summary,
+                            isActive = state.activeWordbookId == summary.wordbook.wordbookId,
+                            readingFont = readingFont,
+                            onSelectAsActive = { onSelectWordbook(summary.wordbook.wordbookId) },
+                            onPreview = { onPreviewWordbook(summary) },
+                            onStartStudy = {
+                                onSelectWordbook(summary.wordbook.wordbookId)
+                                onStartStudy(summary.wordbook.wordbookId)
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (row.size == 1) {
+                        Spacer(Modifier.weight(1f))
                     }
                 }
             }
 
-            item {
-                Spacer(Modifier.height(4.dp))
-                Row(
+            // Collapsible Stage-Filtered Textbook & Dictionary Pack Section
+            item(key = "packs_header") {
+                Spacer(Modifier.height(2.dp))
+                Surface(
+                    onClick = onToggleTextbooksExpanded,
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    shape = RoundedCornerShape(radii.md),
+                    color = colors.surfaceVariant
                 ) {
-                    Text(
-                        text = "统编版教材分册扩展包",
-                        fontFamily = readingFont,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.textPrimary
-                    )
-                    Text(
-                        text = "共 ${state.textbookPacks.size} 册 · 按需离线下载",
-                        fontSize = 11.sp,
-                        color = colors.textMuted
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            val sectionTitle = when (state.stageFilter) {
+                                "junior" -> "统编版初中分册 (${stageTextbookPacks.size} 册)"
+                                "senior" -> "统编版高中分册 (${stageTextbookPacks.size} 册)"
+                                else -> "扩展词典与教材分册 (${downloadableSectionPacks.size} 项)"
+                            }
+                            Text(
+                                text = sectionTitle,
+                                fontFamily = readingFont,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textPrimary
+                            )
+                            Text(
+                                text = "按需离线下载（R2 + EdgeOne CDN 优先），卸载保留学习记录",
+                                fontSize = 11.sp,
+                                color = colors.textMuted
+                            )
+                        }
+                        Icon(
+                            imageVector = if (state.textbooksExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                            contentDescription = if (state.textbooksExpanded) "收起" else "展开",
+                            tint = colors.textSecondary
+                        )
+                    }
                 }
-                if (state.hasLocalDevTextbooks) {
+                AnimatedVisibility(visible = state.textbooksExpanded && state.hasLocalDevTextbooks) {
                     OutlinedButton(
                         onClick = onInstallAllDevPacks,
                         modifier = Modifier
@@ -383,102 +458,371 @@ fun WordbooksScreenContent(
                 }
             }
 
-            items(state.textbookPacks, key = { it.packId }) { pack ->
-                val installed = pack.packId in state.installedPackIds
-                val dl = state.downloadStatuses[pack.packId]
-                val sizeLabel = if (pack.totalSizeBytes >= 1024 * 1024) {
-                    String.format("%.2f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
-                } else {
-                    "${(pack.totalSizeBytes / 1024L).coerceAtLeast(1L)} KB"
-                }
+            if (state.textbooksExpanded) {
+                items(downloadableSectionPacks, key = { it.packId }) { pack ->
+                    val installed = pack.packId in state.installedPackIds
+                    val dl = state.downloadStatuses[pack.packId]
+                    val sizeLabel = if (pack.totalSizeBytes >= 1024 * 1024) {
+                        String.format("%.2f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
+                    } else {
+                        "${(pack.totalSizeBytes / 1024L).coerceAtLeast(1L)} KB"
+                    }
 
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(radii.md),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, colors.border)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(radii.md),
+                        color = colors.surface,
+                        border = BorderStroke(1.dp, colors.border)
                     ) {
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(
-                                text = pack.textbookVolume?.let { TextbookLabels.fullLabel(it) } ?: pack.title,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.textPrimary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = "${pack.countsPreview?.passages ?: 0} 篇精读 · $sizeLabel",
-                                fontSize = 12.sp,
-                                color = colors.textMuted
-                            )
-                            if (dl?.error != null) {
-                                Text(dl.error, fontSize = 11.sp, color = colors.error)
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = pack.textbookVolume?.let { TextbookLabels.fullLabel(it) } ?: pack.title,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.textPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                val detailText = if (pack.packType == "extra") {
+                                    "${pack.countsPreview?.entries ?: 0} 词条 · $sizeLabel"
+                                } else {
+                                    "${pack.countsPreview?.passages ?: 0} 篇精读 · $sizeLabel"
+                                }
+                                Text(
+                                    text = detailText,
+                                    fontSize = 12.sp,
+                                    color = colors.textMuted
+                                )
+                                if (dl?.error != null) {
+                                    Text(dl.error, fontSize = 11.sp, color = colors.error)
+                                }
                             }
-                        }
 
-                        if (installed) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Surface(shape = RoundedCornerShape(radii.pill), color = colors.successBg) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            if (installed) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Surface(shape = RoundedCornerShape(radii.pill), color = colors.successBg) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.success, modifier = Modifier.size(13.dp))
+                                            Text("已安装", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
+                                        }
+                                    }
+                                    IconButton(
+                                        onClick = { onUninstallPack(pack.packId) },
+                                        modifier = Modifier.size(34.dp)
                                     ) {
-                                        Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.success, modifier = Modifier.size(14.dp))
-                                        Text("已安装", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
+                                        Icon(Icons.Outlined.DeleteOutline, contentDescription = "卸载", tint = colors.textMuted, modifier = Modifier.size(18.dp))
                                     }
                                 }
-                                IconButton(
-                                    onClick = { onUninstallPack(pack.packId) },
-                                    modifier = Modifier.size(36.dp)
+                            } else if (dl?.isRunning == true) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Icon(Icons.Outlined.DeleteOutline, contentDescription = "卸载", tint = colors.textMuted, modifier = Modifier.size(18.dp))
+                                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.primary)
+                                    Text(
+                                        text = "${dl.completedShards}/${dl.totalShards.coerceAtLeast(1)}",
+                                        fontSize = 11.sp,
+                                        color = colors.primary
+                                    )
                                 }
-                            }
-                        } else if (dl?.isRunning == true) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.primary)
-                                Text(
-                                    text = "${dl.completedShards}/${dl.totalShards.coerceAtLeast(1)}",
-                                    fontSize = 11.sp,
-                                    color = colors.primary
-                                )
-                            }
-                        } else {
-                            OutlinedButton(
-                                onClick = { onInstallPack(pack) },
-                                modifier = Modifier.heightIn(min = 40.dp),
-                                shape = RoundedCornerShape(radii.sm),
-                                border = BorderStroke(1.dp, colors.primary)
-                            ) {
-                                Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(15.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text("下载 $sizeLabel", fontSize = 12.sp, color = colors.primary)
+                            } else {
+                                OutlinedButton(
+                                    onClick = { onInstallPack(pack) },
+                                    modifier = Modifier.heightIn(min = 38.dp),
+                                    shape = RoundedCornerShape(radii.sm),
+                                    border = BorderStroke(1.dp, colors.primary)
+                                ) {
+                                    Icon(Icons.Outlined.Download, contentDescription = null, tint = colors.primary, modifier = Modifier.size(14.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("下载", fontSize = 12.sp, color = colors.primary)
+                                }
                             }
                         }
                     }
                 }
             }
+        }
+    }
 
-            item {
-                ThemeSwitcherCard(
-                    themeStyle = state.themeStyle,
-                    colorMode = state.colorMode,
-                    onSelectStyle = onSelectStyle,
-                    onSelectColorMode = onSelectColorMode
+    // Wordbook Vocabulary Preview Sheet
+    val previewWb = state.previewWordbook
+    if (previewWb != null) {
+        ModalBottomSheet(
+            onDismissRequest = onDismissPreview,
+            containerColor = colors.surface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = "${previewWb.wordbook.title} · 词表预览",
+                            fontFamily = readingFont,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                        Text(
+                            text = "共 ${previewWb.wordbook.entryIds.size} 核心词 · ${previewWb.totalTargets} 考纲义项",
+                            fontSize = 12.sp,
+                            color = colors.textMuted
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            onSelectWordbook(previewWb.wordbook.wordbookId)
+                            onDismissPreview()
+                            onStartStudy(previewWb.wordbook.wordbookId)
+                        },
+                        shape = RoundedCornerShape(radii.sm)
+                    ) {
+                        Text("开始刷题", fontSize = 12.sp)
+                    }
+                }
+                HorizontalDivider(color = colors.divider)
+
+                if (state.previewLoading) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(160.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator(color = colors.primary)
+                    }
+                } else {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 360.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(state.previewEntries, key = { it.entryId }) { row ->
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.sm),
+                                color = colors.surfaceVariant.copy(alpha = 0.6f)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Text(
+                                        text = row.char,
+                                        fontFamily = readingFont,
+                                        fontSize = 19.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = colors.primary
+                                    )
+                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(
+                                            text = row.pinyinsDisplay,
+                                            fontSize = 11.sp,
+                                            color = colors.textSecondary
+                                        )
+                                        Text(
+                                            text = row.previewGloss,
+                                            fontSize = 12.sp,
+                                            color = colors.textPrimary,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    Text(
+                                        text = "${row.senseCount} 义",
+                                        fontSize = 11.sp,
+                                        color = colors.textMuted
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WordbookShelfBookCard(
+    summary: WordbookSummary,
+    isActive: Boolean,
+    readingFont: FontFamily,
+    onSelectAsActive: () -> Unit,
+    onPreview: () -> Unit,
+    onStartStudy: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = LocalSinoDrillColors.current
+    val radii = LocalSinoDrillRadii.current
+    val style = LocalSinoDrillStyle.current
+    val wb = summary.wordbook
+    val pct = if (summary.totalTargets > 0) {
+        ((summary.masteredCount * 100f) / summary.totalTargets).toInt()
+    } else 0
+    val barColor = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary
+
+    Surface(
+        modifier = modifier.animateContentSize(),
+        shape = RoundedCornerShape(radii.md),
+        color = colors.surface,
+        border = BorderStroke(1.dp, if (isActive) colors.primary else colors.border),
+        shadowElevation = if (isActive) 1.dp else 0.dp
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(radii.xs),
+                    color = if (isActive) colors.primaryContainer else colors.surfaceVariant
+                ) {
+                    Text(
+                        text = if (wb.kind == "grammar_special") "语法专项" else "核心词书",
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (isActive) colors.onPrimaryContainer else colors.textSecondary,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
+                }
+                if (wb.entryIds.isNotEmpty()) {
+                    Surface(
+                        onClick = onPreview,
+                        shape = RoundedCornerShape(radii.xs),
+                        color = colors.surfaceVariant
+                    ) {
+                        Text(
+                            text = "词表",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = colors.primary,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+
+            Text(
+                text = wb.title,
+                fontFamily = readingFont,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.textPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.heightIn(min = 40.dp)
+            )
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "${summary.masteredCount}/${summary.totalTargets}",
+                        style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
+                        color = colors.textMuted
+                    )
+                    Text(
+                        text = "$pct%",
+                        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                        color = barColor
+                    )
+                }
+                LinearProgressIndicator(
+                    progress = { (pct / 100f).coerceIn(0f, 1f) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(5.dp)
+                        .clip(RoundedCornerShape(999.dp)),
+                    color = barColor,
+                    trackColor = colors.surfaceVariant,
+                    strokeCap = StrokeCap.Round,
+                    gapSize = 0.dp,
+                    drawStopIndicator = {}
                 )
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Icon(Icons.Outlined.Schedule, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(12.dp))
+                Text(
+                    text = "待复习 ${summary.dueCount} 项",
+                    style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
+                    color = colors.textSecondary
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Surface(
+                    onClick = onSelectAsActive,
+                    enabled = !isActive,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 34.dp),
+                    shape = RoundedCornerShape(radii.sm),
+                    color = if (isActive) colors.successBg else colors.surfaceVariant,
+                    border = if (!isActive) BorderStroke(1.dp, colors.border) else null
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = if (isActive) "在学 ✓" else "设为在学",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isActive) colors.success else colors.textPrimary
+                        )
+                    }
+                }
+                Surface(
+                    onClick = onStartStudy,
+                    modifier = Modifier
+                        .weight(0.85f)
+                        .heightIn(min = 34.dp),
+                    shape = RoundedCornerShape(radii.sm),
+                    color = colors.primary
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = "刷题",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.onPrimary
+                        )
+                    }
+                }
             }
         }
     }

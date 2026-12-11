@@ -177,6 +177,7 @@ class UiNavigationAndScreenshotTest {
             PassagesUiState(
                 stageTab = "all",
                 passages = fx.passages,
+                lastReadPassage = fx.passages.firstOrNull(),
                 installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1"),
                 textbookPacks = tbPacks,
                 hasLocalDevTextbooks = true
@@ -270,6 +271,8 @@ class UiNavigationAndScreenshotTest {
                                 items = lexiconItems,
                                 query = "",
                                 category = "all",
+                                extraDictPack = fx.registry.packs.firstOrNull { it.packId == "extra-shuowen-dict-v1" },
+                                recentSearches = listOf("兵", "zhong", "阿房宫赋"),
                                 onQueryChange = {},
                                 onSelectCategory = {},
                                 onOpenEntry = onOpenEntry
@@ -341,7 +344,7 @@ class UiNavigationAndScreenshotTest {
 
         // 3. Click first passage -> opens PassageReaderScreen
         composeRule.onNodeWithText(firstPassageTitle).performClick()
-        composeRule.onNodeWithText("第 1 段").assertIsDisplayed()
+        composeRule.onNodeWithText("〔第 1 段〕").assertIsDisplayed()
         capturePng("06_passage_reader_paper_light.png")
 
         // 4. Back to Passages, then click remaining tabs: 词书, 字源, 统计, 刷题
@@ -349,7 +352,7 @@ class UiNavigationAndScreenshotTest {
         composeRule.onNodeWithText("统编版初高中课文精读").assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_tab_词书").performClick()
-        composeRule.onNodeWithText("词书与教材分册").assertIsDisplayed()
+        composeRule.onNodeWithText("词书书架 · 分册管理").assertIsDisplayed()
         activeThemeStyle = ThemeStyle.MINIMAL
         activeColorMode = ColorMode.LIGHT
         capturePng("07_wordbooks_minimal_light.png")
@@ -440,7 +443,46 @@ class UiNavigationAndScreenshotTest {
                             question = contextQuestion,
                             showPinyin = true,
                             ratingPreviews = previews,
-                            elapsedSeconds = 18
+                            elapsedSeconds = 18,
+                            streakCount = 3,
+                            targetSealKey = targetEntry.etymologyBranches.firstOrNull()?.sealGlyphKey,
+                            targetSealTradForm = targetEntry.etymologyBranches.firstOrNull()?.tradForm,
+                            targetSealPathD = targetEntry.etymologyBranches.firstOrNull()?.sealGlyphKey?.let { fx.sealMap[it] }
+                        ),
+                        onBack = {},
+                        onOpenEntryDetail = { _, _ -> },
+                        onToggleBookmark = {},
+                        onTogglePinyin = {},
+                        onRequestHint = {},
+                        onSpeakSentence = { _, _, _ -> },
+                        onSubmitChoice = { _, _ -> },
+                        onQuickEasyAndAdvance = {},
+                        onOverrideRating = {},
+                        onCommitAndNext = {}
+                    )
+                    "study_submitted" -> StudyScreenContent(
+                        state = StudyUiState(
+                            loading = false,
+                            wordbook = fx.wordbookSummaries.first().wordbook,
+                            queue = List(12) {
+                                QueuedStudyItem(
+                                    targetType = "sense",
+                                    targetId = targetSense.senseId,
+                                    entryId = targetEntry.entryId,
+                                    bucket = QueueBucket.REVIEW,
+                                    mode = ExerciseMode.CONTEXT_CHOICE
+                                )
+                            },
+                            cursor = 3,
+                            question = contextQuestion,
+                            showPinyin = true,
+                            selectedChoiceId = contextQuestion.choices.first { it.isCorrect }.id,
+                            hasSubmitted = true,
+                            isCorrect = true,
+                            chosenRating = 3,
+                            streakCount = 4,
+                            ratingPreviews = previews,
+                            elapsedSeconds = 7
                         ),
                         onBack = {},
                         onOpenEntryDetail = { _, _ -> },
@@ -583,6 +625,9 @@ class UiNavigationAndScreenshotTest {
         }
 
         capturePng("02_study_context_paper_light.png")
+
+        activeScreen = "study_submitted"
+        capturePng("02b_study_submitted_paper_light.png")
 
         currentThemeStyle = ThemeStyle.MINIMAL
         currentColorMode = ColorMode.DARK

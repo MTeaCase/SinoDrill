@@ -4,19 +4,25 @@ import android.content.Context
 import androidx.room.withTransaction
 import com.sinodrill.app.BuildConfig
 import com.sinodrill.app.core.model.EntriesShard
+import com.sinodrill.app.core.model.Entry
+import com.sinodrill.app.core.model.EtymologyBranch
 import com.sinodrill.app.core.model.GrammarDrillsShard
 import com.sinodrill.app.core.model.PackManifest
 import com.sinodrill.app.core.model.PackRegistry
 import com.sinodrill.app.core.model.PassagesShard
 import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.SealGlyphsShard
+import com.sinodrill.app.core.model.Sense
 import com.sinodrill.app.core.model.SentencesShard
 import com.sinodrill.app.core.model.ShardDescriptor
 import com.sinodrill.app.core.model.WordbooksShard
+import com.sinodrill.app.core.unicode.PinyinNormalizer
+import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.data.db.EntryEntity
 import com.sinodrill.app.data.db.GrammarDrillEntity
 import com.sinodrill.app.data.db.InstalledPackEntity
 import com.sinodrill.app.data.db.InstalledShardEntity
+import com.sinodrill.app.data.db.LexiconIndexEntity
 import com.sinodrill.app.data.db.PassageEntity
 import com.sinodrill.app.data.db.SealGlyphEntity
 import com.sinodrill.app.data.db.SenseEntity
@@ -60,18 +66,30 @@ class PackRepository @Inject constructor(
         return json.decodeFromString(raw)
     }
 
-    suspend fun fetchRemoteOrBundledRegistry(): PackRegistry = withContext(Dispatchers.IO) {
-        val url = "${BuildConfig.PACK_BASE_URL.trimEnd('/')}/registry.json"
-        runCatching {
-            val req = Request.Builder().url(url).get().build()
-            okHttpClient.newCall(req).execute().use { res ->
-                if (!res.isSuccessful) error("HTTP ${res.code}")
-                val body = res.body?.string() ?: error("Empty registry")
-                json.decodeFromString<PackRegistry>(body)
-            }
-        }.getOrElse {
-            loadBundledRegistry()
+    fun candidatePackBaseUrls(overrideBaseUrl: String? = null): List<String> {
+        if (!overrideBaseUrl.isNullOrBlank()) {
+            return listOf(overrideBaseUrl.trimEnd('/'))
         }
+        return listOf(
+            BuildConfig.PACK_CDN_BASE_URL.trimEnd('/'),
+            BuildConfig.PACK_BASE_URL.trimEnd('/')
+        ).distinct()
+    }
+
+    suspend fun fetchRemoteOrBundledRegistry(): PackRegistry = withContext(Dispatchers.IO) {
+        for (base in candidatePackBaseUrls()) {
+            val url = "$base/registry.json"
+            val remote = runCatching {
+                val req = Request.Builder().url(url).get().build()
+                okHttpClient.newCall(req).execute().use { res ->
+                    if (!res.isSuccessful) error("HTTP ${res.code}")
+                    val body = res.body?.string() ?: error("Empty registry")
+                    json.decodeFromString<PackRegistry>(body)
+                }
+            }.getOrNull()
+            if (remote != null) return@withContext remote
+        }
+        loadBundledRegistry()
     }
 
     fun hasLocalDevPackAsset(packId: String): Boolean {
@@ -88,9 +106,42 @@ class PackRepository @Inject constructor(
             ?: error("registry.json 缺少 core-exam-v1")
         val existing = contentDao.getInstalledPack("core-exam-v1")
         if (existing != null && existing.version == coreItem.version) {
+            if (contentDao.countLexiconIndex() == 0) {
+                rebuildLexiconIndexFromDatabase()
+            }
             return@withContext
         }
         installPackFromAssets(coreItem, verifySha256 = true, onProgress = onProgress)
+    }
+
+    suspend fun rebuildLexiconIndexFromDatabase() = withContext(Dispatchers.IO) {
+        database.withTransaction {
+            val entries = contentDao.getAllEntries()
+            if (entries.isEmpty()) return@withTransaction
+            val sensesByEntry = contentDao.getAllSenses().groupBy { it.entryId }
+            val db = database.openHelper.writableDatabase
+            db.execSQL("DELETE FROM lexicon_fts")
+            val indexRows = ArrayList<LexiconIndexEntity>(entries.size)
+            for (e in entries) {
+                val branches = json.decodeFromString<List<EtymologyBranch>>(e.etymologyBranchesJson)
+                val senses = sensesByEntry[e.entryId].orEmpty()
+                indexRows.add(
+                    buildLexiconIndexEntity(
+                        entryId = e.entryId,
+                        packId = e.packId,
+                        char = e.char,
+                        category = e.category,
+                        radical = e.radical,
+                        branches = branches,
+                        senses = senses
+                    )
+                )
+            }
+            indexRows.chunked(400).forEach { chunk ->
+                contentDao.upsertLexiconIndex(chunk)
+            }
+            insertFtsRows(indexRows)
+        }
     }
 
     suspend fun installPackFromAssets(
@@ -126,105 +177,131 @@ class PackRepository @Inject constructor(
                     installedAtIso = Instant.now().toString()
                 )
             )
+            if (contentDao.countLexiconIndex() == 0) {
+                rebuildLexiconIndexFromDatabase()
+            }
             return@withContext
         }
 
         val packDirPrefix = "packs/${registryItem.manifestUrl.removeSuffix("/manifest.json").trimStart('/')}"
-        val loadedPayloads = changedShards.mapIndexed { idx, shard ->
-            val shardAssetPath = "$packDirPrefix/${shard.file}"
-            val rawBytes = context.assets.open(shardAssetPath).use { input ->
-                Sha256Util.readAndVerify(input, if (verifySha256) shard.sha256 else null)
-            }
-            onProgress(
-                PackInstallProgress(
-                    packId = packId,
-                    phase = "importing",
-                    completedShards = idx + 1,
-                    totalShards = changedShards.size,
-                    currentFile = shard.file
-                )
-            )
-            shard to rawBytes.toString(Charsets.UTF_8)
-        }
-
-        commitPackShards(manifest, changedShards.size == manifest.shards.size, loadedPayloads)
-    }
-
-    suspend fun installPackFromRemote(
-        registryItem: RegistryPackItem,
-        baseUrl: String = BuildConfig.PACK_BASE_URL,
-        onProgress: (PackInstallProgress) -> Unit = {}
-    ) = withContext(Dispatchers.IO) {
-        val packId = registryItem.packId
         val stagingDir = File(context.cacheDir, "pack_staging/$packId")
         if (stagingDir.exists()) stagingDir.deleteRecursively()
         stagingDir.mkdirs()
 
         try {
-            val cleanBase = baseUrl.trimEnd('/')
-            val manifestUrl = resolveUrl(cleanBase, registryItem.manifestUrl)
-            onProgress(PackInstallProgress(packId, "manifest", 0, 1, "manifest.json"))
-
-            val manifestBytes = downloadAndVerifyBytes(manifestUrl, registryItem.manifestSha256)
-            val manifest = json.decodeFromString<PackManifest>(manifestBytes.toString(Charsets.UTF_8))
-            checkDependencies(manifest)
-
-            val existingHashes = contentDao.getInstalledShards(packId).associate { it.file to it.sha256 }
-            val changedShards = manifest.shards.filter {
-                !existingHashes[it.file].equals(it.sha256, ignoreCase = true)
-            }
-
-            if (changedShards.isEmpty()) {
-                contentDao.upsertInstalledPack(
-                    InstalledPackEntity(
-                        packId = packId,
-                        packType = manifest.packType,
-                        title = manifest.title,
-                        version = manifest.version,
-                        installedAtIso = Instant.now().toString()
-                    )
-                )
-                return@withContext
-            }
-
-            val packRelDir = registryItem.manifestUrl.removeSuffix("/manifest.json").trimStart('/')
-            val payloads = ArrayList<Pair<ShardDescriptor, String>>(changedShards.size)
-
-            changedShards.forEachIndexed { idx, shard ->
-                val shardUrl = resolveUrl(cleanBase, "$packRelDir/${shard.file}")
-                val shardBytes = downloadAndVerifyBytes(shardUrl, shard.sha256)
+            val stagedPayloads = changedShards.mapIndexed { idx, shard ->
+                val shardAssetPath = "$packDirPrefix/${shard.file}"
+                val rawBytes = context.assets.open(shardAssetPath).use { input ->
+                    Sha256Util.readAndVerify(input, if (verifySha256) shard.sha256 else null)
+                }
                 val stagedFile = File(stagingDir, shard.file.replace("/", "_"))
-                stagedFile.writeBytes(shardBytes)
-                payloads.add(shard to stagedFile.readText(Charsets.UTF_8))
+                stagedFile.writeBytes(rawBytes)
                 onProgress(
                     PackInstallProgress(
                         packId = packId,
-                        phase = "downloading",
+                        phase = "importing",
                         completedShards = idx + 1,
                         totalShards = changedShards.size,
                         currentFile = shard.file
                     )
                 )
+                shard to stagedFile
             }
 
-            onProgress(
-                PackInstallProgress(
-                    packId = packId,
-                    phase = "committing",
-                    completedShards = changedShards.size,
-                    totalShards = changedShards.size
-                )
-            )
-            commitPackShards(manifest, changedShards.size == manifest.shards.size, payloads)
+            commitPackShards(manifest, changedShards.size == manifest.shards.size, stagedPayloads)
         } finally {
             stagingDir.deleteRecursively()
         }
+    }
+
+    suspend fun installPackFromRemote(
+        registryItem: RegistryPackItem,
+        baseUrl: String? = null,
+        onProgress: (PackInstallProgress) -> Unit = {}
+    ) = withContext(Dispatchers.IO) {
+        val packId = registryItem.packId
+        val bases = candidatePackBaseUrls(baseUrl)
+        var lastError: Throwable? = null
+
+        for (candidateBase in bases) {
+            val stagingDir = File(context.cacheDir, "pack_staging/$packId")
+            if (stagingDir.exists()) stagingDir.deleteRecursively()
+            stagingDir.mkdirs()
+
+            try {
+                val manifestUrl = resolveUrl(candidateBase, registryItem.manifestUrl)
+                onProgress(PackInstallProgress(packId, "manifest", 0, 1, "manifest.json"))
+
+                val manifestBytes = downloadAndVerifyBytes(manifestUrl, registryItem.manifestSha256)
+                val manifest = json.decodeFromString<PackManifest>(manifestBytes.toString(Charsets.UTF_8))
+                checkDependencies(manifest)
+
+                val existingHashes = contentDao.getInstalledShards(packId).associate { it.file to it.sha256 }
+                val changedShards = manifest.shards.filter {
+                    !existingHashes[it.file].equals(it.sha256, ignoreCase = true)
+                }
+
+                if (changedShards.isEmpty()) {
+                    contentDao.upsertInstalledPack(
+                        InstalledPackEntity(
+                            packId = packId,
+                            packType = manifest.packType,
+                            title = manifest.title,
+                            version = manifest.version,
+                            installedAtIso = Instant.now().toString()
+                        )
+                    )
+                    return@withContext
+                }
+
+                val packRelDir = registryItem.manifestUrl.removeSuffix("/manifest.json").trimStart('/')
+                val payloads = ArrayList<Pair<ShardDescriptor, File>>(changedShards.size)
+
+                changedShards.forEachIndexed { idx, shard ->
+                    val shardUrl = resolveUrl(candidateBase, "$packRelDir/${shard.file}")
+                    val stagedFile = File(stagingDir, shard.file.replace("/", "_"))
+                    downloadAndVerifyToFile(shardUrl, shard.sha256, stagedFile)
+                    payloads.add(shard to stagedFile)
+                    onProgress(
+                        PackInstallProgress(
+                            packId = packId,
+                            phase = "downloading",
+                            completedShards = idx + 1,
+                            totalShards = changedShards.size,
+                            currentFile = shard.file
+                        )
+                    )
+                }
+
+                onProgress(
+                    PackInstallProgress(
+                        packId = packId,
+                        phase = "committing",
+                        completedShards = changedShards.size,
+                        totalShards = changedShards.size
+                    )
+                )
+                commitPackShards(manifest, changedShards.size == manifest.shards.size, payloads)
+                return@withContext
+            } catch (t: Throwable) {
+                lastError = t
+            } finally {
+                stagingDir.deleteRecursively()
+            }
+        }
+        throw (lastError ?: IllegalStateException("数据包下载失败: $packId"))
     }
 
     suspend fun uninstallPack(packId: String) = withContext(Dispatchers.IO) {
         require(packId != "core-exam-v1") { "核心离线包 core-exam-v1 不可卸载" }
         database.withTransaction {
             // Only remove pack-owned content tables; NEVER delete user FSRS states/logs/bookmarks!
+            val db = database.openHelper.writableDatabase
+            db.execSQL(
+                "DELETE FROM lexicon_fts WHERE entryId IN (SELECT entryId FROM lexicon_index WHERE packId = ?)",
+                arrayOf(packId)
+            )
+            contentDao.deleteLexiconIndexByPack(packId)
             contentDao.deleteWordbooksByPack(packId)
             contentDao.deleteEntriesByPack(packId)
             contentDao.deleteSensesByPack(packId)
@@ -254,6 +331,11 @@ class PackRepository @Inject constructor(
         }
     }
 
+    private fun downloadAndVerifyToFile(url: String, expectedSha256: String, target: File) {
+        val bytes = downloadAndVerifyBytes(url, expectedSha256)
+        target.writeBytes(bytes)
+    }
+
     private fun resolveUrl(base: String, relOrAbs: String): String {
         return if (relOrAbs.startsWith("http://", ignoreCase = true) ||
             relOrAbs.startsWith("https://", ignoreCase = true)
@@ -267,14 +349,20 @@ class PackRepository @Inject constructor(
     private suspend fun commitPackShards(
         manifest: PackManifest,
         isFullReplace: Boolean,
-        payloads: List<Pair<ShardDescriptor, String>>
+        payloads: List<Pair<ShardDescriptor, File>>
     ) {
         val packId = manifest.packId
         val changedKinds = payloads.map { it.first.kind }.toHashSet()
 
         database.withTransaction {
+            val db = database.openHelper.writableDatabase
             if ("wordbooks" in changedKinds) contentDao.deleteWordbooksByPack(packId)
             if ("entries" in changedKinds && isFullReplace) {
+                db.execSQL(
+                    "DELETE FROM lexicon_fts WHERE entryId IN (SELECT entryId FROM lexicon_index WHERE packId = ?)",
+                    arrayOf(packId)
+                )
+                contentDao.deleteLexiconIndexByPack(packId)
                 contentDao.deleteEntriesByPack(packId)
                 contentDao.deleteSensesByPack(packId)
             }
@@ -285,31 +373,35 @@ class PackRepository @Inject constructor(
             if ("passages" in changedKinds) contentDao.deletePassagesByPack(packId)
             if ("glyphs_seal" in changedKinds) contentDao.deleteSealGlyphsByPack(packId)
 
-            for ((shard, rawJson) in payloads) {
+            for ((shard, shardFile) in payloads) {
+                val rawJson = shardFile.readText(Charsets.UTF_8)
                 when (shard.kind) {
                     "wordbooks" -> {
                         val parsed = json.decodeFromString<WordbooksShard>(rawJson)
-                        contentDao.upsertWordbooks(
-                            parsed.wordbooks.map { w ->
-                                WordbookEntity(
-                                    wordbookId = w.wordbookId,
-                                    packId = packId,
-                                    title = w.title,
-                                    stage = w.stage,
-                                    kind = w.kind,
-                                    textbookVolume = w.textbookVolume,
-                                    description = w.description,
-                                    orderIndex = w.order,
-                                    entryIdsJson = json.encodeToString(w.entryIds),
-                                    drillIdsJson = json.encodeToString(w.drillIds)
-                                )
-                            }
-                        )
+                        if (parsed.wordbooks.isNotEmpty()) {
+                            contentDao.upsertWordbooks(
+                                parsed.wordbooks.map { w ->
+                                    WordbookEntity(
+                                        wordbookId = w.wordbookId,
+                                        packId = packId,
+                                        title = w.title,
+                                        stage = w.stage,
+                                        kind = w.kind,
+                                        textbookVolume = w.textbookVolume,
+                                        description = w.description,
+                                        orderIndex = w.order,
+                                        entryIdsJson = json.encodeToString(w.entryIds),
+                                        drillIdsJson = json.encodeToString(w.drillIds)
+                                    )
+                                }
+                            )
+                        }
                     }
                     "entries" -> {
                         val parsed = json.decodeFromString<EntriesShard>(rawJson)
                         val entryEntities = ArrayList<EntryEntity>(parsed.entries.size)
-                        val senseEntities = ArrayList<SenseEntity>()
+                        val senseEntities = ArrayList<SenseEntity>(parsed.entries.size * 2)
+                        val lexiconRows = ArrayList<LexiconIndexEntity>(parsed.entries.size)
                         for (e in parsed.entries) {
                             entryEntities.add(
                                 EntryEntity(
@@ -324,118 +416,132 @@ class PackRepository @Inject constructor(
                                     etymologyBranchesJson = json.encodeToString(e.etymologyBranches)
                                 )
                             )
+                            val mappedSenses = ArrayList<SenseEntity>(e.senses.size)
                             for (s in e.senses) {
-                                senseEntities.add(
-                                    SenseEntity(
-                                        senseId = s.senseId,
-                                        entryId = e.entryId,
-                                        branchId = s.branchId,
-                                        packId = packId,
-                                        tradForm = s.tradForm,
-                                        pinyin = s.pinyin,
-                                        pos = s.pos,
-                                        gloss = s.gloss,
-                                        textbookGlossAlign = s.textbookGlossAlign,
-                                        mnemonicTip = s.mnemonicTip,
-                                        conflictGroup = s.conflictGroup,
-                                        verified = s.verified,
-                                        stageTagsJson = json.encodeToString(s.stageTags),
-                                        grammarTagsJson = json.encodeToString(s.grammarTags),
-                                        extraDistractorsJson = json.encodeToString(s.extraDistractors)
-                                    )
+                                val se = SenseEntity(
+                                    senseId = s.senseId,
+                                    entryId = e.entryId,
+                                    branchId = s.branchId,
+                                    packId = packId,
+                                    tradForm = s.tradForm,
+                                    pinyin = s.pinyin,
+                                    pos = s.pos,
+                                    gloss = s.gloss,
+                                    textbookGlossAlign = s.textbookGlossAlign,
+                                    mnemonicTip = s.mnemonicTip,
+                                    conflictGroup = s.conflictGroup,
+                                    verified = s.verified,
+                                    stageTagsJson = json.encodeToString(s.stageTags),
+                                    grammarTagsJson = json.encodeToString(s.grammarTags),
+                                    extraDistractorsJson = json.encodeToString(s.extraDistractors)
                                 )
+                                senseEntities.add(se)
+                                mappedSenses.add(se)
+                            }
+                            lexiconRows.add(
+                                buildLexiconIndexEntity(
+                                    entryId = e.entryId,
+                                    packId = packId,
+                                    char = e.char,
+                                    category = e.category,
+                                    radical = e.radical,
+                                    branches = e.etymologyBranches,
+                                    senses = mappedSenses
+                                )
+                            )
+                        }
+                        entryEntities.chunked(400).forEach { contentDao.upsertEntries(it) }
+                        senseEntities.chunked(400).forEach { contentDao.upsertSenses(it) }
+                        if (!isFullReplace) {
+                            val delStmt = db.compileStatement("DELETE FROM lexicon_fts WHERE entryId = ?")
+                            for (row in lexiconRows) {
+                                delStmt.clearBindings()
+                                delStmt.bindString(1, row.entryId)
+                                delStmt.executeUpdateDelete()
                             }
                         }
-                        contentDao.upsertEntries(entryEntities)
-                        contentDao.upsertSenses(senseEntities)
+                        lexiconRows.chunked(400).forEach { contentDao.upsertLexiconIndex(it) }
+                        insertFtsRows(lexiconRows)
                     }
                     "sentences" -> {
                         val parsed = json.decodeFromString<SentencesShard>(rawJson)
-                        contentDao.upsertSentences(
-                            parsed.sentences.map { s ->
-                                SentenceEntity(
-                                    sentenceId = s.sentenceId,
-                                    entryId = s.entryId,
-                                    senseId = s.senseId,
-                                    packId = packId,
-                                    text = s.text,
-                                    targetStart = s.targetSpan.getOrElse(0) { 0 },
-                                    targetEnd = s.targetSpan.getOrElse(1) { 1 },
-                                    translation = s.translation,
-                                    sourceWork = s.source.work,
-                                    sourceAuthor = s.source.author,
-                                    sourceDynasty = s.source.dynasty,
-                                    textbookVolume = s.source.textbookVolume,
-                                    isTextbook = s.source.isTextbook,
-                                    contextPinyinJson = json.encodeToString(s.contextPinyin),
-                                    ttsText = s.ttsText,
-                                    audioKey = s.audioKey,
-                                    verified = s.verified,
-                                    stageTagsJson = json.encodeToString(s.stageTags),
-                                    grammarTagsJson = json.encodeToString(s.grammarTags)
-                                )
-                            }
-                        )
+                        parsed.sentences.map { s ->
+                            SentenceEntity(
+                                sentenceId = s.sentenceId,
+                                entryId = s.entryId,
+                                senseId = s.senseId,
+                                packId = packId,
+                                text = s.text,
+                                targetStart = s.targetSpan.getOrElse(0) { 0 },
+                                targetEnd = s.targetSpan.getOrElse(1) { 1 },
+                                translation = s.translation,
+                                sourceWork = s.source.work,
+                                sourceAuthor = s.source.author,
+                                sourceDynasty = s.source.dynasty,
+                                textbookVolume = s.source.textbookVolume,
+                                isTextbook = s.source.isTextbook,
+                                contextPinyinJson = json.encodeToString(s.contextPinyin),
+                                ttsText = s.ttsText,
+                                audioKey = s.audioKey,
+                                verified = s.verified,
+                                stageTagsJson = json.encodeToString(s.stageTags),
+                                grammarTagsJson = json.encodeToString(s.grammarTags)
+                            )
+                        }.chunked(400).forEach { contentDao.upsertSentences(it) }
                     }
                     "grammar_drills" -> {
                         val parsed = json.decodeFromString<GrammarDrillsShard>(rawJson)
-                        contentDao.upsertGrammarDrills(
-                            parsed.drills.map { d ->
-                                GrammarDrillEntity(
-                                    drillId = d.drillId,
-                                    packId = packId,
-                                    drillType = d.drillType,
-                                    subType = d.subType,
-                                    promptSentence = d.promptSentence,
-                                    highlightStart = d.highlightSpan.getOrElse(0) { 0 },
-                                    highlightEnd = d.highlightSpan.getOrElse(1) { 1 },
-                                    sourceWork = d.sourceWork,
-                                    question = d.question,
-                                    choicesJson = json.encodeToString(d.choices),
-                                    explanation = d.explanation,
-                                    ttsText = d.ttsText,
-                                    audioKey = d.audioKey,
-                                    entryId = d.entryId,
-                                    contextPinyinJson = json.encodeToString(d.contextPinyin),
-                                    stageTagsJson = json.encodeToString(d.stageTags),
-                                    verified = d.verified
-                                )
-                            }
-                        )
+                        parsed.drills.map { d ->
+                            GrammarDrillEntity(
+                                drillId = d.drillId,
+                                packId = packId,
+                                drillType = d.drillType,
+                                subType = d.subType,
+                                promptSentence = d.promptSentence,
+                                highlightStart = d.highlightSpan.getOrElse(0) { 0 },
+                                highlightEnd = d.highlightSpan.getOrElse(1) { 1 },
+                                sourceWork = d.sourceWork,
+                                question = d.question,
+                                choicesJson = json.encodeToString(d.choices),
+                                explanation = d.explanation,
+                                ttsText = d.ttsText,
+                                audioKey = d.audioKey,
+                                entryId = d.entryId,
+                                contextPinyinJson = json.encodeToString(d.contextPinyin),
+                                stageTagsJson = json.encodeToString(d.stageTags),
+                                verified = d.verified
+                            )
+                        }.chunked(400).forEach { contentDao.upsertGrammarDrills(it) }
                     }
                     "passages" -> {
                         val parsed = json.decodeFromString<PassagesShard>(rawJson)
-                        contentDao.upsertPassages(
-                            parsed.passages.map { p ->
-                                PassageEntity(
-                                    passageId = p.passageId,
-                                    packId = packId,
-                                    textbookVolume = p.textbookVolume,
-                                    stage = p.stage,
-                                    title = p.title,
-                                    author = p.author,
-                                    dynasty = p.dynasty,
-                                    unitTitle = p.unitTitle,
-                                    backgroundNote = p.backgroundNote,
-                                    paragraphsJson = json.encodeToString(p.paragraphs)
-                                )
-                            }
-                        )
+                        parsed.passages.map { p ->
+                            PassageEntity(
+                                passageId = p.passageId,
+                                packId = packId,
+                                textbookVolume = p.textbookVolume,
+                                stage = p.stage,
+                                title = p.title,
+                                author = p.author,
+                                dynasty = p.dynasty,
+                                unitTitle = p.unitTitle,
+                                backgroundNote = p.backgroundNote,
+                                paragraphsJson = json.encodeToString(p.paragraphs)
+                            )
+                        }.chunked(200).forEach { contentDao.upsertPassages(it) }
                     }
                     "glyphs_seal" -> {
                         val parsed = json.decodeFromString<SealGlyphsShard>(rawJson)
-                        contentDao.upsertSealGlyphs(
-                            parsed.glyphs.entries.map { (key, g) ->
-                                SealGlyphEntity(
-                                    glyphKey = key,
-                                    packId = packId,
-                                    char = g.char,
-                                    tradForm = g.tradForm,
-                                    pathD = g.pathD,
-                                    unicodeSeal = g.unicodeSeal
-                                )
-                            }
-                        )
+                        parsed.glyphs.entries.map { (key, g) ->
+                            SealGlyphEntity(
+                                glyphKey = key,
+                                packId = packId,
+                                char = g.char,
+                                tradForm = g.tradForm,
+                                pathD = g.pathD,
+                                unicodeSeal = g.unicodeSeal
+                            )
+                        }.chunked(400).forEach { contentDao.upsertSealGlyphs(it) }
                     }
                 }
             }
@@ -462,5 +568,93 @@ class PackRepository @Inject constructor(
                 )
             )
         }
+    }
+
+    private fun insertFtsRows(rows: List<LexiconIndexEntity>) {
+        if (rows.isEmpty()) return
+        val db = database.openHelper.writableDatabase
+        val stmt = db.compileStatement("INSERT INTO lexicon_fts(entryId, searchText) VALUES (?, ?)")
+        for (row in rows) {
+            stmt.clearBindings()
+            stmt.bindString(1, row.entryId)
+            stmt.bindString(2, row.searchTokens)
+            stmt.executeInsert()
+        }
+    }
+
+    private fun buildLexiconIndexEntity(
+        entryId: String,
+        packId: String,
+        char: String,
+        category: String,
+        radical: String,
+        branches: List<EtymologyBranch>,
+        senses: List<SenseEntity>
+    ): LexiconIndexEntity {
+        val isCore = packId == "core-exam-v1"
+        val hasTextbookAlign = isCore || senses.any {
+            it.textbookGlossAlign.isNotBlank() || it.mnemonicTip.contains("统编版教材")
+        }
+        val sourceTier = when {
+            isCore -> 0
+            hasTextbookAlign -> 1
+            else -> 2
+        }
+        val tradList = branches.map { it.tradForm }.distinct()
+        val firstBranch = branches.firstOrNull()
+        val pinyins = senses.map { it.pinyin }.filter { it.isNotBlank() }.distinct()
+        val pinyinNormTokens = pinyins
+            .map { PinyinNormalizer.normalize(it) }
+            .filter { it.isNotBlank() }
+            .distinct()
+        val textbookSenses = senses.filter { it.textbookGlossAlign.isNotBlank() || it.pos != "字源" }
+        val orderedSenses = (textbookSenses + senses).distinctBy { it.senseId }
+        val previewGloss = orderedSenses
+            .map { it.gloss.trim() }
+            .filter { it.isNotBlank() }
+            .distinct()
+            .take(3)
+            .joinToString("；")
+        val normalizedRadical = UnicodeSpan.normalizeDisplayCjk(radical).trim()
+
+        val glossAndNotes = ArrayList<String>(8)
+        orderedSenses.take(6).forEach { s ->
+            glossAndNotes.add(s.gloss)
+            if (s.textbookGlossAlign.isNotBlank()) glossAndNotes.add(s.textbookGlossAlign)
+        }
+        branches.take(2).forEach { b ->
+            if (b.shuowenRaw.isNotBlank()) glossAndNotes.add(b.shuowenRaw.take(48))
+        }
+        val sourceWorks = senses.mapNotNull { s ->
+            val tip = s.mnemonicTip
+            if (tip.contains("《")) tip else null
+        }
+
+        val searchText = PinyinNormalizer.buildFtsSearchText(
+            headword = char,
+            tradForms = tradList,
+            pinyins = pinyins,
+            radical = normalizedRadical,
+            glossParts = glossAndNotes,
+            sourceWorks = sourceWorks
+        )
+
+        return LexiconIndexEntity(
+            entryId = entryId,
+            packId = packId,
+            char = char,
+            category = category,
+            sourceTier = sourceTier,
+            hasTextbookAlign = hasTextbookAlign,
+            tradForms = tradList.joinToString("/"),
+            primaryTradForm = firstBranch?.tradForm ?: char,
+            primarySealKey = firstBranch?.sealGlyphKey,
+            pinyinsDisplay = pinyins.joinToString(" · "),
+            pinyinNorm = pinyinNormTokens.joinToString(" "),
+            radical = normalizedRadical,
+            previewGloss = previewGloss,
+            senseCount = senses.size,
+            searchTokens = searchText
+        )
     }
 }
