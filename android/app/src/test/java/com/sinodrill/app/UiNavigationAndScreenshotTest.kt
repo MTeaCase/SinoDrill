@@ -57,6 +57,7 @@ import com.sinodrill.app.ui.viewmodel.EntryDetailUiState
 import com.sinodrill.app.ui.viewmodel.LexiconItemSummary
 import com.sinodrill.app.ui.viewmodel.PassageReaderUiState
 import com.sinodrill.app.ui.viewmodel.PassagesUiState
+import com.sinodrill.app.ui.viewmodel.ReaderLookupSheetState
 import com.sinodrill.app.ui.viewmodel.SettingsUiState
 import com.sinodrill.app.ui.viewmodel.StatsUiState
 import com.sinodrill.app.ui.viewmodel.StudyUiState
@@ -422,6 +423,9 @@ class UiNavigationAndScreenshotTest {
             val key = b.sealGlyphKey ?: return@mapNotNull null
             fx.sealMap[key]?.let { key to it }
         }.toMap()
+        val extraShuowenEntry = json.decodeFromString<EntriesShard>(
+            resolvePublicDir().resolve("packs/extra-shuowen-dict-v1/entries_01.json").readText(Charsets.UTF_8)
+        ).entries.first { it.char == "业" }
 
         composeRule.setContent {
             SinoDrillTheme(themeStyle = currentThemeStyle, colorMode = currentColorMode) {
@@ -482,7 +486,10 @@ class UiNavigationAndScreenshotTest {
                             chosenRating = 3,
                             streakCount = 4,
                             ratingPreviews = previews,
-                            elapsedSeconds = 7
+                            elapsedSeconds = 7,
+                            targetSealKey = targetEntry.etymologyBranches.firstOrNull()?.sealGlyphKey,
+                            targetSealTradForm = targetEntry.etymologyBranches.firstOrNull()?.tradForm,
+                            targetSealPathD = targetEntry.etymologyBranches.firstOrNull()?.sealGlyphKey?.let { fx.sealMap[it] }
                         ),
                         onBack = {},
                         onOpenEntryDetail = { _, _ -> },
@@ -542,6 +549,46 @@ class UiNavigationAndScreenshotTest {
                         onSelectBranch = {},
                         onSelectSense = {},
                         onSpeak = { _, _, _ -> }
+                    )
+                    "etymology_extra" -> EntryDetailScreenContent(
+                        state = EntryDetailUiState(
+                            loading = false,
+                            entry = extraShuowenEntry,
+                            sentences = emptyList(),
+                            selectedBranchId = extraShuowenEntry.etymologyBranches.firstOrNull()?.branchId,
+                            selectedSenseId = extraShuowenEntry.senses.lastOrNull()?.senseId,
+                            sealPathsByKey = emptyMap(),
+                            masteredSenseIds = emptySet(),
+                            bookmarked = false
+                        ),
+                        onBack = {},
+                        onToggleBookmark = {},
+                        onSelectBranch = {},
+                        onSelectSense = {},
+                        onSpeak = { _, _, _ -> }
+                    )
+                    "reader_cloze_lookup" -> PassageReaderScreenContent(
+                        state = PassageReaderUiState(
+                            loading = false,
+                            passage = fx.passages.first(),
+                            showTranslations = false,
+                            readerMode = "cloze",
+                            fontSizeSp = 19,
+                            lookupSheet = ReaderLookupSheetState(
+                                title = extraShuowenEntry.char,
+                                annotation = null,
+                                loadingDict = false,
+                                dictEntries = listOf(extraShuowenEntry to emptyList()),
+                                bookmarkedEntryIds = emptySet(),
+                                extraDictInstalled = true
+                            )
+                        ),
+                        onBack = {},
+                        onToggleTranslations = {},
+                        onToggleBookmark = {},
+                        onSelectAnnotation = {},
+                        onSpeakParagraph = { _, _, _ -> },
+                        onOpenEntryDetail = { _, _ -> }
                     )
                     "wordbooks" -> WordbooksScreenContent(
                         state = WordbooksUiState(
@@ -638,6 +685,12 @@ class UiNavigationAndScreenshotTest {
         currentColorMode = ColorMode.LIGHT
         activeScreen = "etymology"
         capturePng("04_etymology_paper_light.png")
+
+        activeScreen = "etymology_extra"
+        capturePng("04b_etymology_shuowen_duan.png")
+
+        activeScreen = "reader_cloze_lookup"
+        capturePng("06b_passage_cloze_lookup_paper_light.png")
 
         currentThemeStyle = ThemeStyle.MINIMAL
         currentColorMode = ColorMode.LIGHT

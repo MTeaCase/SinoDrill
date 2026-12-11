@@ -445,10 +445,20 @@ class QuizEngineAndPackTest {
             assertTrue(zhongHits.any { it.char == "中" })
 
             // Verify extra dict entries never inflate core wordbook sense targets
-            val wbTargetSet = coreWbs.wordbooks.flatMap { it.entryIds }.toHashSet()
-            val expectedCoreTargets = sampleCore.filter { it.entryId in wbTargetSet }.sumOf { it.senses.size }
             val summaries = studyRepo.getWordbookSummaries()
-            assertTrue(summaries.sumOf { it.totalTargets } <= expectedCoreTargets * summaries.size)
+            val sampleCoreById = sampleCore.associateBy { it.entryId }
+            val extraEntryIds = sampleExtra.map { it.entryId }.toHashSet()
+            assertTrue(coreWbs.wordbooks.flatMap { it.entryIds }.none { it in extraEntryIds })
+            for (summary in summaries) {
+                val expectedTargets = summary.wordbook.entryIds.sumOf { eid ->
+                    sampleCoreById[eid]?.senses?.size ?: 0
+                } + summary.wordbook.drillIds.size
+                assertEquals(
+                    "Wordbook ${summary.wordbook.wordbookId} polluted by extra pack",
+                    expectedTargets,
+                    summary.totalTargets
+                )
+            }
 
             // Verify candidate CDN URLs prioritize CDN before Edge fallback
             val candidates = packRepo.candidatePackBaseUrls()

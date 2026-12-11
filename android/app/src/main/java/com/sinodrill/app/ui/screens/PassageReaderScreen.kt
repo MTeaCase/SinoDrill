@@ -56,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -342,8 +343,8 @@ fun PassageReaderScreenContent(
 
             Text(
                 text = when (state.readerMode) {
-                    "cloze" -> "自测模式：点击高亮挖空词可校验注释；点击任意正文汉字可直查全库词典。"
-                    else -> "轻触任意正文汉字秒查全库词典，点击带下划线重点词查看教材原注与字源。"
+                    "cloze" -> "自测模式：点高亮挖空词核对注释，点任意汉字查全库词典"
+                    else -> "轻触任意正文汉字查全库词典，点下划线词看教材原注"
                 },
                 fontSize = 11.sp,
                 color = colors.textMuted
@@ -477,7 +478,7 @@ fun PassageReaderScreenContent(
                                 } else {
                                     SpanStyle(
                                         color = if (isSelected) colors.highlightTarget else colors.primary,
-                                        background = if (isSelected) colors.highlightTargetBg else colors.primary.copy(alpha = 0.07f),
+                                        background = if (isSelected) colors.highlightTargetBg else Color.Unspecified,
                                         textDecoration = TextDecoration.Underline,
                                         fontWeight = if (isSelected || isRevealedCloze) FontWeight.Bold else FontWeight.Medium
                                     )

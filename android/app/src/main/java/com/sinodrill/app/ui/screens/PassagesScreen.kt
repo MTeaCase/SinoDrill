@@ -94,7 +94,7 @@ fun PassagesScreenContent(
 
     val missingPacks = state.textbookPacks.filter { it.packId !in state.installedPackIds }
     val volumeChips = buildList {
-        add("all" to "全部册次")
+        add("all" to "全部")
         if (state.stageTab != "senior") {
             add("g7a" to "七上")
             add("g7b" to "七下")
@@ -165,7 +165,7 @@ fun PassagesScreenContent(
                 onValueChange = onSearchQueryChange,
                 placeholder = {
                     Text(
-                        "搜索篇名、作者或朝代（如：赤壁赋、苏轼）",
+                        "搜索篇名、作者或朝代（如：苏轼）",
                         fontSize = 13.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

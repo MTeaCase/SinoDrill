@@ -360,15 +360,15 @@ fun StudyScreenContent(
                                     .weight(0.95f)
                                     .heightIn(min = 46.dp),
                                 shape = RoundedCornerShape(radii.md),
-                                color = colors.highlightTargetBg,
-                                border = BorderStroke(1.dp, colors.highlightTarget.copy(alpha = 0.35f))
+                                color = colors.surfaceVariant,
+                                border = BorderStroke(1.dp, colors.accentSeal.copy(alpha = 0.45f))
                             ) {
                                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
                                     Text(
                                         text = "太简单 · 斩",
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = colors.highlightTarget
+                                        color = colors.accentSeal
                                     )
                                 }
                             }
@@ -858,7 +858,7 @@ fun StudyScreenContent(
                                                 Row(
                                                     modifier = Modifier.padding(12.dp),
                                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                                    verticalAlignment = Alignment.Top
+                                                    verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     CompareLetterBadge(choice.id, selected, state.hasSubmitted, choice.isCorrect)
                                                     Column(

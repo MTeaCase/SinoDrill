@@ -268,7 +268,7 @@ fun WordbooksScreenContent(
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Text(
-                                            text = "已掌握 ${activeSummary.masteredCount} / ${activeSummary.totalTargets} 目标",
+                                            text = "已掌握 ${activeSummary.masteredCount} / ${activeSummary.totalTargets} 义项",
                                             style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
                                             color = colors.textSecondary
                                         )
@@ -730,16 +730,27 @@ private fun WordbookShelfBookCard(
                 }
             }
 
-            Text(
-                text = wb.title,
-                fontFamily = readingFont,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.heightIn(min = 40.dp)
-            )
+            val cleanTitle = wb.title.substringBefore("（").trim()
+            val countSubtitle = wb.title.substringAfter("（", "").removeSuffix("）").trim()
+            Column(modifier = Modifier.heightIn(min = 42.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = cleanTitle,
+                    fontFamily = readingFont,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (countSubtitle.isNotEmpty()) {
+                    Text(
+                        text = countSubtitle,
+                        fontSize = 11.sp,
+                        color = colors.textMuted,
+                        maxLines = 1
+                    )
+                }
+            }
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(

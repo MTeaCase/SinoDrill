@@ -217,10 +217,10 @@ fun LexiconScreenContent(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 val scopeTabs = listOf(
-                    "all" to "全部 (${counts.total.coerceAtLeast(items.size)})",
-                    "core" to "考纲核心 (${counts.core})",
-                    "textbook" to "教材义项 (${counts.textbook})",
-                    "shuowen" to "说文单字"
+                    "all" to "全部(${counts.total.coerceAtLeast(items.size)})",
+                    "core" to "考纲(${counts.core})",
+                    "textbook" to "教材(${counts.textbook})",
+                    "shuowen" to "说文全库"
                 )
                 scopeTabs.forEach { (key, label) ->
                     val active = scope == key
@@ -234,7 +234,7 @@ fun LexiconScreenContent(
                             if (active) colors.primary.copy(alpha = 0.55f) else colors.border
                         )
                     ) {
-                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)) {
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)) {
                             Text(
                                 text = label,
                                 style = TextStyle(
@@ -528,9 +528,9 @@ private fun ExtraDictionaryBannerCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = if (installed) {
-                        "已启用《说文》全库扩展词典（共 $totalLexiconCount 词条）"
+                        "已启用《说文》全库（共 $totalLexiconCount 词条）"
                     } else {
-                        "扩展《说文解字》全库词典（+10,075 词 · $sizeMb）"
+                        "《说文》全库词典（+10,075 词 · $sizeMb）"
                     },
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
