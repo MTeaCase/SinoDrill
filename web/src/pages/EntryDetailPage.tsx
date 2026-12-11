@@ -1,16 +1,63 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, Bookmark, BookOpen, Volume2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Bookmark,
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  Volume2,
+} from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { RubySentence } from '@/components/RubySentence';
 import { SealGlyph } from '@/components/SealGlyph';
 import { SenseGraphSvg } from '@/components/SenseGraphSvg';
 import { isMastered } from '@/core/fsrs';
+import { getGrammarTagLabel } from '@/core/labels';
 import { speakClassicalText } from '@/core/tts';
 import { normalizeDisplayCjk } from '@/core/unicode';
 import { toggleBookmark } from '@/db/queries';
 import { db } from '@/db/schema';
+
+interface ParsedShuowenPlain {
+  fanqie: string | null;
+  summaryText: string;
+  duanNote: string | null;
+}
+
+export function parseShuowenPlain(plain: string): ParsedShuowenPlain {
+  const clean = plain.trim();
+  if (!clean) return { fanqie: null, summaryText: '', duanNote: null };
+
+  const duanMarker = '段注摘要：';
+  const duanIdx = clean.indexOf(duanMarker);
+  const duanNote =
+    duanIdx >= 0 ? clean.slice(duanIdx + duanMarker.length).trim() || null : null;
+
+  const beforeDuan =
+    duanIdx >= 0 ? clean.slice(0, duanIdx).trim().replace(/；+$/, '') : clean;
+  const segments = beforeDuan
+    .split('；')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  let fanqie: string | null = null;
+  const remaining: string[] = [];
+  for (const seg of segments) {
+    if (seg.startsWith('反切：')) {
+      fanqie = seg.slice('反切：'.length).trim() || null;
+    } else {
+      remaining.push(seg);
+    }
+  }
+
+  return {
+    fanqie,
+    summaryText: remaining.join(' · '),
+    duanNote,
+  };
+}
 
 export function EntryDetailPage() {
   const { entryId } = useParams<{ entryId: string }>();
@@ -35,7 +82,14 @@ export function EntryDetailPage() {
 
   const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
   const [selectedSenseId, setSelectedSenseId] = useState<string | null>(initialSenseParam);
+  const [duanExpanded, setDuanExpanded] = useState(false);
+  const [showAllSentences, setShowAllSentences] = useState(false);
   const [ttsFallback, setTtsFallback] = useState(false);
+
+  useEffect(() => {
+    setShowAllSentences(false);
+    setDuanExpanded(false);
+  }, [entryId]);
 
   useEffect(() => {
     if (!entry) return;
@@ -50,7 +104,9 @@ export function EntryDetailPage() {
     const firstBranch = entry.etymology_branches[0];
     if (firstBranch) {
       setSelectedBranchId((prev) =>
-        prev && entry.etymology_branches.some((b) => b.branch_id === prev) ? prev : firstBranch.branch_id
+        prev && entry.etymology_branches.some((b) => b.branch_id === prev)
+          ? prev
+          : firstBranch.branch_id
       );
     }
   }, [entry, initialSenseParam]);
@@ -93,6 +149,11 @@ export function EntryDetailPage() {
     return sentences.filter((s) => s.sense_id === activeSense.sense_id);
   }, [activeSense, sentences]);
 
+  const parsedPlain = useMemo(
+    () => parseShuowenPlain(activeBranch?.shuowen_plain ?? ''),
+    [activeBranch?.shuowen_plain]
+  );
+
   if (!entry || !activeBranch) {
     return (
       <AppShell hideBottomNav>
@@ -102,14 +163,20 @@ export function EntryDetailPage() {
   }
 
   const totalMastered = entry.senses.filter((s) => masteredSenseIds.has(s.sense_id)).length;
+  const isCoreEntry = entry.wordbook_ids.length > 0;
   const categoryLabel =
     entry.category === 'shici' ? '实词' : entry.category === 'xuci' ? '虚词' : '复音词';
-  const primaryPinyin = Array.from(new Set(branchSenses.map((s) => s.pinyin))).join(' / ');
+  const primaryPinyin = Array.from(
+    new Set(branchSenses.map((s) => s.pinyin).filter(Boolean))
+  ).join(' / ');
   const cleanRadical = normalizeDisplayCjk(entry.radical).trim() || '—';
   const cleanIds = normalizeDisplayCjk(entry.ids_decomposition).trim() || '—';
   const cleanShuowenRaw = activeBranch.shuowen_raw
     ? normalizeDisplayCjk(activeBranch.shuowen_raw).trim()
     : '';
+  const visibleSentences = showAllSentences
+    ? activeSenseSentences
+    : activeSenseSentences.slice(0, 6);
 
   return (
     <AppShell hideBottomNav>
@@ -123,7 +190,9 @@ export function EntryDetailPage() {
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-base font-bold font-reading text-[var(--sd-primary)]">字源图谱</h1>
+        <h1 className="text-base font-bold font-reading text-[var(--sd-primary)]">
+          字源图谱 · 词典全解
+        </h1>
         <button
           type="button"
           onClick={() => void toggleBookmark('entry', entry.entry_id)}
@@ -157,17 +226,28 @@ export function EntryDetailPage() {
                   （繁：{activeBranch.trad_form}）
                 </span>
               )}
-              <span className="text-sm font-semibold">{primaryPinyin}</span>
+              <span className="text-sm font-semibold text-[var(--sd-pinyin-text)]">
+                {primaryPinyin}
+              </span>
               <span className="text-xs text-[var(--sd-text-muted)]">· {categoryLabel}</span>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
-              <span
-                className="px-2 py-0.5 text-xs font-medium bg-[var(--sd-secondary)] text-[var(--sd-on-secondary)]"
-                style={{ borderRadius: 'var(--sd-radius-pill)' }}
-              >
-                已掌握 {totalMastered}/{entry.senses.length} 义项
-              </span>
+              {isCoreEntry ? (
+                <span
+                  className="px-2 py-0.5 text-xs font-medium bg-[var(--sd-secondary)] text-[var(--sd-on-secondary)] tabular-nums"
+                  style={{ borderRadius: 'var(--sd-radius-pill)' }}
+                >
+                  已掌握 {totalMastered}/{entry.senses.length} 义项
+                </span>
+              ) : (
+                <span
+                  className="px-2 py-0.5 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)]"
+                  style={{ borderRadius: 'var(--sd-radius-pill)' }}
+                >
+                  扩展词典（非考纲刷题词）
+                </span>
+              )}
               <span className="text-xs text-[var(--sd-text-muted)]">
                 部首：{cleanRadical} · 部件：{cleanIds}
               </span>
@@ -175,7 +255,7 @@ export function EntryDetailPage() {
           </div>
         </section>
 
-        {/* Etymology trad_form Branch Selector (for merged simplified characters like 发 -> 發 / 髮) */}
+        {/* Etymology trad_form Branch Selector */}
         {entry.etymology_branches.length > 1 && (
           <section className="space-y-1.5">
             <div className="text-xs text-[var(--sd-text-muted)]">
@@ -204,46 +284,17 @@ export function EntryDetailPage() {
           </section>
         )}
 
-        {/* 《说文解字》溯源 */}
+        {/* Tier 1: 词性义项速览 */}
         <section
-          className="bg-[var(--sd-surface)] border border-[var(--sd-border)] border-l-4 border-l-[var(--sd-accent-seal)] p-4 space-y-1.5"
+          className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
           style={{ borderRadius: 'var(--sd-radius-lg)' }}
-        >
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--sd-accent-seal)]">
-            <BookOpen className="w-4 h-4" />
-            <span>《说文解字》溯源 · {activeBranch.trad_form}</span>
-          </div>
-          {cleanShuowenRaw && (
-            <p className="font-reading text-base font-medium text-[var(--sd-text-primary)]">
-              “{cleanShuowenRaw}”
-            </p>
-          )}
-          <p className="text-sm text-[var(--sd-text-secondary)] leading-relaxed">
-            {activeBranch.shuowen_plain}
-          </p>
-          <p className="text-xs text-[var(--sd-text-muted)]">{activeBranch.extension_summary}</p>
-        </section>
-
-        {/* Interactive 本义 → 引申义 DAG Graph */}
-        <section
-          className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 paper-dot-grid space-y-2"
-          style={{ borderRadius: 'var(--sd-radius-lg)' }}
+          aria-label="词性义项速览"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold">义项引申关系图（tier 0 → {Math.max(...activeBranch.sense_graph.nodes.map((n) => n.tier), 0)}）</h2>
-            <span className="text-xs text-[var(--sd-text-muted)]">点击节点查看例句</span>
+            <h2 className="text-sm font-bold">词性义项速览</h2>
+            <span className="text-[11px] text-[var(--sd-text-muted)]">点击切换例证与注解</span>
           </div>
-          <SenseGraphSvg
-            nodes={activeBranch.sense_graph.nodes}
-            edges={activeBranch.sense_graph.edges}
-            activeSenseId={activeSense?.sense_id}
-            masteredSenseIds={masteredSenseIds}
-            onSelectSense={(sid) => setSelectedSenseId(sid)}
-          />
-        </section>
 
-        {/* Sense Tabs + Anchored Examples */}
-        <section className="space-y-3">
           <div className="flex flex-wrap gap-2">
             {branchSenses.map((s, idx) => {
               const active = s.sense_id === activeSense?.sense_id;
@@ -252,16 +303,19 @@ export function EntryDetailPage() {
                 <button
                   key={s.sense_id}
                   type="button"
-                  onClick={() => setSelectedSenseId(s.sense_id)}
+                  onClick={() => {
+                    setSelectedSenseId(s.sense_id);
+                    setShowAllSentences(false);
+                  }}
                   className={`px-3 py-1.5 text-xs font-medium border flex items-center gap-1.5 transition-all ${
                     active
-                      ? 'bg-[var(--sd-primary)] text-[var(--sd-on-primary)] border-[var(--sd-primary)]'
-                      : 'bg-[var(--sd-surface)] text-[var(--sd-text-primary)] border-[var(--sd-border)]'
+                      ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)] font-semibold'
+                      : 'bg-[var(--sd-surface-variant)]/60 text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
                   }`}
-                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                  style={{ borderRadius: 'var(--sd-radius-pill)' }}
                 >
                   <span>
-                    {idx + 1}. [{s.pos}] {s.gloss}
+                    {idx + 1}. {s.pos} · {s.gloss}
                   </span>
                   {mastered && (
                     <span className="w-2 h-2 rounded-full bg-[var(--sd-success)] inline-block" />
@@ -272,40 +326,72 @@ export function EntryDetailPage() {
           </div>
 
           {activeSense && (
-            <div
-              className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
-              style={{ borderRadius: 'var(--sd-radius-lg)' }}
-            >
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="space-y-0.5">
-                  <div className="text-sm font-bold text-[var(--sd-primary)]">
-                    [{activeSense.pos}] {activeSense.pinyin} · {activeSense.gloss}
-                  </div>
-                  {activeSense.textbook_gloss_align && (
-                    <div className="text-xs text-[var(--sd-text-muted)]">
-                      统编教材注：{activeSense.textbook_gloss_align}
-                    </div>
-                  )}
-                </div>
-                <span className="text-xs px-2 py-0.5 bg-[var(--sd-surface-variant)] rounded">
-                  {masteredSenseIds.has(activeSense.sense_id) ? '已掌握' : '学习中'}
+            <div className="pt-2.5 border-t border-[var(--sd-divider)] space-y-2">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-xs px-2 py-0.5 rounded bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] font-semibold">
+                  {activeSense.pinyin} · {activeSense.pos}
                 </span>
+                {activeSense.grammar_tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] px-2 py-0.5 rounded bg-[var(--sd-grammar-tag-bg)] text-[var(--sd-grammar-tag-text)]"
+                  >
+                    {getGrammarTagLabel(tag)}
+                  </span>
+                ))}
+                {isCoreEntry && (
+                  <span className="text-[11px] px-2 py-0.5 rounded bg-[var(--sd-surface-variant)] text-[var(--sd-text-muted)] ml-auto">
+                    {masteredSenseIds.has(activeSense.sense_id) ? '已掌握' : '学习中'}
+                  </span>
+                )}
               </div>
+
+              <div className="text-base font-bold font-reading text-[var(--sd-text-primary)]">
+                {activeSense.gloss}
+              </div>
+
+              {activeSense.textbook_gloss_align && (
+                <div className="text-xs text-[var(--sd-info)] bg-[var(--sd-info-bg)] px-2.5 py-1.5 rounded">
+                  教材原注：{activeSense.textbook_gloss_align}
+                </div>
+              )}
 
               {activeSense.mnemonic_tip && (
                 <p className="text-xs text-[var(--sd-text-secondary)] bg-[var(--sd-surface-variant)]/60 p-2.5 rounded">
-                  记忆点拨：{activeSense.mnemonic_tip}
+                  记忆与出处：{activeSense.mnemonic_tip}
                 </p>
               )}
+            </div>
+          )}
+        </section>
 
-              {ttsFallback && (
-                <div className="text-xs text-[var(--sd-info)] bg-[var(--sd-info-bg)] px-2.5 py-1.5 rounded">
-                  当前设备未安装中文语音包，已展示重点注音。
-                </div>
-              )}
+        {/* Tier 2: 教材与课外例证 */}
+        {activeSense && (
+          <section
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
+            style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            aria-label="教材与课外例证"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold">教材与课外例证</h2>
+              <span className="text-xs text-[var(--sd-text-muted)] tabular-nums">
+                {activeSenseSentences.length} 条例句
+              </span>
+            </div>
 
-              <div className="space-y-2.5 pt-1">
-                {activeSenseSentences.map((sent) => (
+            {ttsFallback && (
+              <div className="text-xs text-[var(--sd-info)] bg-[var(--sd-info-bg)] px-2.5 py-1.5 rounded">
+                当前设备未安装中文语音包，已展示重点注音。
+              </div>
+            )}
+
+            {activeSenseSentences.length === 0 ? (
+              <p className="text-xs text-[var(--sd-text-muted)]">
+                该义项暂未收录独立例句，可参考上方词性释义或下方《说文解字》原注。
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {visibleSentences.map((sent) => (
                   <div
                     key={sent.sentence_id}
                     className="p-3 bg-[var(--sd-background)] border border-[var(--sd-divider)] rounded-lg space-y-1.5"
@@ -318,10 +404,15 @@ export function EntryDetailPage() {
                         showPinyin
                       />
                     </p>
-                    <p className="text-xs text-[var(--sd-text-secondary)]">{sent.translation}</p>
+                    {sent.translation && (
+                      <p className="text-xs text-[var(--sd-text-secondary)]">
+                        {sent.translation}
+                      </p>
+                    )}
                     <div className="flex items-center justify-between text-xs text-[var(--sd-text-muted)] pt-1">
                       <span>
-                        《{sent.source.work}》 · {sent.source.is_textbook ? '课内教材' : '课外拓展'}
+                        《{sent.source.work}》 ·{' '}
+                        {sent.source.is_textbook ? '统编教材' : '课外拓展'}
                       </span>
                       <button
                         type="button"
@@ -343,10 +434,116 @@ export function EntryDetailPage() {
                     </div>
                   </div>
                 ))}
+
+                {activeSenseSentences.length > 6 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllSentences((v) => !v)}
+                    className="w-full py-2 text-xs font-medium text-[var(--sd-primary)] border border-[var(--sd-border)] rounded hover:border-[var(--sd-primary)]"
+                  >
+                    {showAllSentences
+                      ? '收起部分例证'
+                      : `展开全部 ${activeSenseSentences.length} 条例证`}
+                  </button>
+                )}
               </div>
+            )}
+          </section>
+        )}
+
+        {/* Tier 3: 《说文解字》原文与段注（可折叠） */}
+        {(cleanShuowenRaw || activeBranch.shuowen_plain) && (
+          <section
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] border-l-4 border-l-[var(--sd-accent-seal)] p-4 space-y-2.5"
+            style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            aria-label="说文原文与段注"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--sd-accent-seal)]">
+                <BookOpen className="w-4 h-4" />
+                <span>《说文解字》溯源 · {activeBranch.trad_form}</span>
+              </div>
+              {parsedPlain.fanqie && (
+                <span className="text-[11px] px-2 py-0.5 rounded bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)]">
+                  反切：{parsedPlain.fanqie}
+                </span>
+              )}
             </div>
-          )}
-        </section>
+
+            {cleanShuowenRaw && (
+              <p className="font-reading text-base font-medium leading-relaxed text-[var(--sd-text-primary)]">
+                {cleanShuowenRaw.endsWith('”') || cleanShuowenRaw.endsWith('」')
+                  ? cleanShuowenRaw
+                  : `“${cleanShuowenRaw}”`}
+              </p>
+            )}
+
+            {parsedPlain.summaryText && (
+              <p className="text-xs text-[var(--sd-text-secondary)] leading-relaxed">
+                {normalizeDisplayCjk(parsedPlain.summaryText)}
+              </p>
+            )}
+
+            {parsedPlain.duanNote && (
+              <div className="bg-[var(--sd-surface-variant)]/75 rounded-lg p-2.5 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => setDuanExpanded((v) => !v)}
+                  aria-expanded={duanExpanded}
+                  className="w-full flex items-center justify-between text-xs font-semibold text-[var(--sd-primary)]"
+                >
+                  <span>段玉裁《说文解字注》摘要</span>
+                  {duanExpanded ? (
+                    <ChevronUp className="w-4 h-4" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4" />
+                  )}
+                </button>
+                <p
+                  className={`text-xs text-[var(--sd-text-secondary)] leading-relaxed ${
+                    duanExpanded ? '' : 'line-clamp-2'
+                  }`}
+                >
+                  {normalizeDisplayCjk(parsedPlain.duanNote)}
+                </p>
+              </div>
+            )}
+
+            {activeBranch.extension_summary && (
+              <p
+                className={`text-xs text-[var(--sd-text-muted)] leading-relaxed ${
+                  duanExpanded ? '' : 'line-clamp-2'
+                }`}
+              >
+                {normalizeDisplayCjk(activeBranch.extension_summary)}
+              </p>
+            )}
+          </section>
+        )}
+
+        {/* Tier 4: Interactive 本义 → 引申义 DAG Graph */}
+        {activeBranch.sense_graph.nodes.length > 0 && (
+          <section
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 paper-dot-grid space-y-2"
+            style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            aria-label="语义演化图谱"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold">
+                语义演化 DAG（tier 0 →{' '}
+                {Math.max(...activeBranch.sense_graph.nodes.map((n) => n.tier), 0)}）
+              </h2>
+              <span className="text-xs text-[var(--sd-text-muted)]">点击节点联动上方义项</span>
+            </div>
+            <SenseGraphSvg
+              nodes={activeBranch.sense_graph.nodes}
+              edges={activeBranch.sense_graph.edges}
+              activeSenseId={activeSense?.sense_id}
+              masteredSenseIds={masteredSenseIds}
+              onSelectSense={(sid) => setSelectedSenseId(sid)}
+            />
+          </section>
+        )}
       </main>
     </AppShell>
   );

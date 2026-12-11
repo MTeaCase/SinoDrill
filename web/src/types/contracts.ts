@@ -290,6 +290,25 @@ export interface SealGlyph {
   unicode_seal?: string | null;
 }
 
+export interface LexiconIndexRecord {
+  entry_id: string;
+  pack_id: string;
+  char: string;
+  category: 'shici' | 'xuci' | 'compound';
+  radical: string;
+  trad_forms: string[];
+  primary_trad_form: string;
+  seal_glyph_key: string | null;
+  pinyin_display: string;
+  pinyin_norm_tokens: string[];
+  preview_glosses: string[];
+  total_senses: number;
+  source_tier: 0 | 1 | 2; // 0 = core exam, 1 = textbook aligned, 2 = shuowen full dict
+  has_textbook_align: 0 | 1;
+  source_works: string[];
+  search_blob: string;
+}
+
 export interface InstalledPack {
   pack_id: string;
   version: string;

@@ -55,6 +55,7 @@ export function StudyPage() {
   const [ttsFallbackNotice, setTtsFallbackNotice] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
+  const [streakCount, setStreakCount] = useState(0);
 
   // Elapsed timer paused when document hidden
   const activeElapsedMsRef = useRef(0);
@@ -193,6 +194,7 @@ export function StudyPage() {
     setSelectedChoice(choiceId);
     setIsCorrect(correct);
     setHasSubmitted(true);
+    setStreakCount((prev) => (correct ? prev + 1 : 0));
     const autoRating = mapResponseToRating({
       correct,
       usedHint,
@@ -205,6 +207,7 @@ export function StudyPage() {
 
   const handleQuickEasy = async () => {
     if (!currentItem || !question) return;
+    setStreakCount((prev) => prev + 1);
     const elapsedMs = getElapsedMs();
     const sentenceId =
       question.mode === 'context_choice'
@@ -342,7 +345,15 @@ export function StudyPage() {
         <div className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
           <div className="flex items-center gap-2 text-xs text-[var(--sd-text-secondary)]">
             <span className="truncate font-medium">{wordbook?.title}</span>
-            <span className="tabular-nums font-semibold">
+            {streakCount >= 2 && (
+              <span
+                className="px-1.5 py-0.5 text-[10px] font-bold bg-[var(--sd-success-bg)] text-[var(--sd-success)] shrink-0"
+                style={{ borderRadius: 'var(--sd-radius-pill)' }}
+              >
+                连对 {streakCount}
+              </span>
+            )}
+            <span className="tabular-nums font-semibold shrink-0">
               {cursor + 1} / {queue.length}
             </span>
           </div>
@@ -372,7 +383,11 @@ export function StudyPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-4 pt-2 pb-28 max-w-[640px] w-full mx-auto flex flex-col gap-4">
+      <main
+        className={`flex-1 px-4 pt-2 max-w-[640px] w-full mx-auto flex flex-col gap-3 ${
+          hasSubmitted ? 'pb-40' : 'pb-24'
+        }`}
+      >
         {/* TTS Visual Fallback Notice */}
         {ttsFallbackNotice && (
           <div
@@ -492,9 +507,12 @@ export function StudyPage() {
               请选择加点词「<span className="text-[var(--sd-highlight-target)]">{question.entry.char}</span>」在句中的含义
             </h2>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-2">
               {question.choices.map((c) => {
                 const picked = selectedChoice === c.id;
+                if (hasSubmitted && !c.isCorrect && !picked) {
+                  return null;
+                }
                 let cardStyle =
                   'bg-[var(--sd-surface)] border-[var(--sd-border)] hover:border-[var(--sd-primary)]';
                 if (hasSubmitted) {
@@ -518,7 +536,7 @@ export function StudyPage() {
                       }
                       finalizeSelection(c.id, c.isCorrect);
                     }}
-                    className={`w-full min-h-[54px] px-4 py-3 border flex items-center gap-3 text-left transition-all ${cardStyle}`}
+                    className={`w-full min-h-[50px] px-4 py-2.5 border flex items-center gap-3 text-left transition-all ${cardStyle}`}
                     style={{ borderRadius: 'var(--sd-radius-md)' }}
                   >
                     <span className="w-7 h-7 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] text-xs font-semibold flex items-center justify-center shrink-0">
@@ -538,19 +556,39 @@ export function StudyPage() {
 
             {hasSubmitted && (
               <section
-                className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-2"
+                className={`border p-3.5 space-y-1.5 ${
+                  isCorrect
+                    ? 'bg-[var(--sd-success-bg)]/55 border-[var(--sd-success)]'
+                    : 'bg-[var(--sd-error-bg)]/55 border-[var(--sd-error)]'
+                }`}
                 style={{ borderRadius: 'var(--sd-radius-md)' }}
+                aria-label="作答解析"
               >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[var(--sd-primary)]">
-                    [{question.sense.pos}] {question.sense.pinyin} · 释义：{question.sense.gloss}
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-xs font-bold ${
+                      isCorrect ? 'text-[var(--sd-success)]' : 'text-[var(--sd-error)]'
+                    }`}
+                  >
+                    {isCorrect ? '✓ 回答正确' : '✗ 再记一次'}
                   </span>
-                  <span className="text-[var(--sd-text-muted)]">繁体：{question.sense.trad_form}</span>
+                  <Link
+                    to={`/lexicon/${question.entry.entry_id}?sense=${question.sense.sense_id}`}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-[var(--sd-surface)] border border-[var(--sd-border)] text-[var(--sd-primary)] rounded"
+                  >
+                    <GitFork className="w-3.5 h-3.5" />
+                    字源详情
+                  </Link>
                 </div>
-                <p className="text-sm text-[var(--sd-text-primary)]">{question.sentence.translation}</p>
+                <p className="text-sm text-[var(--sd-text-primary)] leading-relaxed">
+                  译文：{question.sentence.translation}
+                </p>
+                <p className="text-xs text-[var(--sd-text-secondary)]">
+                  {question.entry.char}（{question.sense.pinyin} · {question.sense.pos} · 繁：{question.sense.trad_form}）：{question.sense.gloss}
+                </p>
                 {question.sense.mnemonic_tip && (
-                  <p className="text-xs text-[var(--sd-text-secondary)] bg-[var(--sd-surface-variant)]/60 p-2.5 rounded">
-                    记忆点拨：{question.sense.mnemonic_tip}
+                  <p className="text-xs text-[var(--sd-text-secondary)] bg-[var(--sd-surface)]/80 px-2.5 py-1.5 rounded">
+                    记忆线索：{question.sense.mnemonic_tip}
                   </p>
                 )}
               </section>
@@ -610,9 +648,22 @@ export function StudyPage() {
               </div>
             </section>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-2">
               {question.choices.map((c) => {
                 const picked = selectedChoice === c.id;
+                const keepFull = !hasSubmitted || c.isCorrect || picked;
+                if (!keepFull) {
+                  return (
+                    <div
+                      key={c.id}
+                      className="px-3 py-1.5 text-[11px] text-[var(--sd-text-muted)] bg-[var(--sd-surface-variant)]/60 truncate"
+                      style={{ borderRadius: 'var(--sd-radius-sm)' }}
+                    >
+                      {c.id} · 《{c.sentence.source.work}》 → {c.sense.gloss}
+                    </div>
+                  );
+                }
+
                 let cardStyle = 'bg-[var(--sd-surface)] border-[var(--sd-border)] hover:border-[var(--sd-primary)]';
                 if (hasSubmitted) {
                   if (c.isCorrect) cardStyle = 'bg-[var(--sd-success-bg)] border-[var(--sd-success)]';
@@ -627,7 +678,7 @@ export function StudyPage() {
                     type="button"
                     disabled={hasSubmitted}
                     onClick={() => finalizeSelection(c.id, c.isCorrect)}
-                    className={`w-full min-h-[54px] p-3.5 border text-left transition-all ${cardStyle}`}
+                    className={`w-full min-h-[50px] p-3 border text-left transition-all ${cardStyle}`}
                     style={{ borderRadius: 'var(--sd-radius-md)' }}
                   >
                     <div className="flex items-start gap-3">
@@ -643,7 +694,7 @@ export function StudyPage() {
                             showPinyin={showPinyin}
                           />
                         </p>
-                        <div className="flex items-center gap-2 text-xs text-[var(--sd-text-muted)]">
+                        <div className="flex items-center gap-2 text-xs text-[var(--sd-text-muted)] flex-wrap">
                           <span>《{c.sentence.source.work}》</span>
                           <span className="px-1.5 py-0.5 rounded bg-[var(--sd-surface-variant)]">
                             {c.sentence.source.is_textbook ? '课内' : '课外'}
@@ -660,6 +711,41 @@ export function StudyPage() {
                 );
               })}
             </div>
+
+            {hasSubmitted && (
+              <section
+                className={`border p-3.5 space-y-1.5 ${
+                  isCorrect
+                    ? 'bg-[var(--sd-success-bg)]/55 border-[var(--sd-success)]'
+                    : 'bg-[var(--sd-error-bg)]/55 border-[var(--sd-error)]'
+                }`}
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+                aria-label="作答解析"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-xs font-bold ${
+                      isCorrect ? 'text-[var(--sd-success)]' : 'text-[var(--sd-error)]'
+                    }`}
+                  >
+                    {isCorrect ? '✓ 回答正确' : '✗ 再记一次'}
+                  </span>
+                  <Link
+                    to={`/lexicon/${question.entry.entry_id}?sense=${question.targetSense.sense_id}`}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-[var(--sd-surface)] border border-[var(--sd-border)] text-[var(--sd-primary)] rounded"
+                  >
+                    <GitFork className="w-3.5 h-3.5" />
+                    字源详情
+                  </Link>
+                </div>
+                <p className="text-sm text-[var(--sd-text-primary)]">
+                  例句译文：{question.stemSentence.translation}
+                </p>
+                <p className="text-xs text-[var(--sd-text-secondary)]">
+                  目标义项：[{question.targetSense.pos}] {question.targetSense.gloss}
+                </p>
+              </section>
+            )}
           </>
         )}
 
@@ -817,9 +903,12 @@ export function StudyPage() {
               {question.drill.question}
             </h2>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-2">
               {question.choices.map((c) => {
                 const picked = selectedChoice === c.id;
+                if (hasSubmitted && !c.isCorrect && !picked) {
+                  return null;
+                }
                 let style = 'bg-[var(--sd-surface)] border-[var(--sd-border)] hover:border-[var(--sd-primary)]';
                 if (hasSubmitted) {
                   if (c.isCorrect) style = 'bg-[var(--sd-success-bg)] border-[var(--sd-success)]';
@@ -831,13 +920,19 @@ export function StudyPage() {
                     type="button"
                     disabled={hasSubmitted}
                     onClick={() => finalizeSelection(c.id, c.isCorrect)}
-                    className={`w-full min-h-[54px] px-4 py-3 border flex items-center gap-3 text-left transition-all ${style}`}
+                    className={`w-full min-h-[50px] px-4 py-2.5 border flex items-center gap-3 text-left transition-all ${style}`}
                     style={{ borderRadius: 'var(--sd-radius-md)' }}
                   >
                     <span className="w-7 h-7 rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] text-xs font-semibold flex items-center justify-center shrink-0">
                       {c.id}
                     </span>
                     <span className="text-[15px] font-medium flex-1">{c.text}</span>
+                    {hasSubmitted && c.isCorrect && (
+                      <CheckCircle2 className="w-5 h-5 text-[var(--sd-success)] shrink-0" />
+                    )}
+                    {hasSubmitted && picked && !c.isCorrect && (
+                      <XCircle className="w-5 h-5 text-[var(--sd-error)] shrink-0" />
+                    )}
                   </button>
                 );
               })}
@@ -845,103 +940,118 @@ export function StudyPage() {
 
             {hasSubmitted && (
               <section
-                className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-2"
+                className={`border p-3.5 space-y-1.5 ${
+                  isCorrect
+                    ? 'bg-[var(--sd-success-bg)]/55 border-[var(--sd-success)]'
+                    : 'bg-[var(--sd-error-bg)]/55 border-[var(--sd-error)]'
+                }`}
                 style={{ borderRadius: 'var(--sd-radius-md)' }}
+                aria-label="作答解析"
               >
-                <div className="text-xs font-semibold text-[var(--sd-primary)]">语法解析</div>
-                <p className="text-sm leading-relaxed">{question.drill.explanation}</p>
-                {question.drill.entry_id && (
-                  <Link
-                    to={`/lexicon/${question.drill.entry_id}`}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--sd-primary)] hover:underline"
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-xs font-bold ${
+                      isCorrect ? 'text-[var(--sd-success)]' : 'text-[var(--sd-error)]'
+                    }`}
                   >
-                    <GitFork className="w-3.5 h-3.5" />
-                    查看关联词条字源图谱
-                  </Link>
-                )}
+                    {isCorrect ? '✓ 回答正确' : '✗ 再记一次'} · 语法解析
+                  </span>
+                  {question.drill.entry_id && (
+                    <Link
+                      to={`/lexicon/${question.drill.entry_id}`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-[var(--sd-surface)] border border-[var(--sd-border)] text-[var(--sd-primary)] rounded"
+                    >
+                      <GitFork className="w-3.5 h-3.5" />
+                      字源详情
+                    </Link>
+                  )}
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--sd-text-primary)]">
+                  {question.drill.explanation}
+                </p>
               </section>
             )}
           </>
         )}
-
-        {/* FSRS-6 Rating Bar after answering */}
-        {hasSubmitted && (
-          <section
-            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 space-y-2.5"
-            style={{ borderRadius: 'var(--sd-radius-lg)' }}
-          >
-            <div className="flex items-center justify-between text-xs text-[var(--sd-text-muted)]">
-              <span>FSRS-6 智能评分（可手动微调）</span>
-              <span>下次复习间隔预览</span>
-            </div>
-            <div className="grid grid-cols-4 gap-2">
-              {([1, 2, 3, 4] as NumericRating[]).map((r) => {
-                const p = ratingPreviews[r];
-                const active = chosenRating === r;
-                return (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setChosenRating(r)}
-                    className={`min-h-[48px] py-2 px-1 border text-center transition-all ${
-                      active
-                        ? 'bg-[var(--sd-primary)] text-[var(--sd-on-primary)] border-[var(--sd-primary)]'
-                        : 'bg-[var(--sd-surface-variant)]/60 text-[var(--sd-text-primary)] border-[var(--sd-border)]'
-                    }`}
-                    style={{ borderRadius: 'var(--sd-radius-md)' }}
-                  >
-                    <div className="text-xs font-semibold">{p.label}</div>
-                    <div
-                      className={`text-[11px] tabular-nums mt-0.5 ${
-                        active ? 'opacity-90' : 'text-[var(--sd-text-muted)]'
-                      }`}
-                    >
-                      {p.intervalLabel}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        )}
       </main>
 
-      {/* Bottom Action Bar */}
+      {/* Zero-Scroll Sticky Bottom Bar: pre-answer actions OR 4 FSRS ratings + Next */}
       <footer className="fixed bottom-0 left-0 right-0 z-30 bg-[var(--sd-surface)]/95 backdrop-blur-sm border-t border-[var(--sd-border)]">
-        <div className="max-w-[640px] mx-auto px-4 py-3 flex items-center gap-3">
-          {question.mode !== 'grammar_drill' ? (
-            <Link
-              to={`/lexicon/${question.entry.entry_id}`}
-              className="flex-1 min-h-[48px] px-3 border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-primary)] text-sm font-medium inline-flex items-center justify-center gap-1.5"
-              style={{ borderRadius: 'var(--sd-radius-md)' }}
-            >
-              <GitFork className="w-4 h-4" />
-              查看字源图谱
-            </Link>
-          ) : (
-            <div className="flex-1 text-xs text-[var(--sd-text-muted)]">
-              专项题 · 《{question.drill.source_work}》
-            </div>
-          )}
-
+        <div className="max-w-[640px] mx-auto px-4 py-2.5">
           {!hasSubmitted ? (
-            <button
-              type="button"
-              onClick={() => void handleQuickEasy()}
-              className="min-h-[48px] px-4 border border-[var(--sd-accent-seal)]/40 bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] text-sm font-semibold hover:opacity-90"
-              style={{ borderRadius: 'var(--sd-radius-md)' }}
-            >
-              太简单 · 斩
-            </button>
+            <div className="flex items-center gap-3">
+              {question.mode !== 'grammar_drill' ? (
+                <Link
+                  to={`/lexicon/${question.entry.entry_id}${
+                    question.mode === 'context_choice'
+                      ? `?sense=${question.sense.sense_id}`
+                      : `?sense=${question.targetSense.sense_id}`
+                  }`}
+                  className="flex-1 min-h-[46px] px-3 border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-primary)] text-sm font-medium inline-flex items-center justify-center gap-1.5"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                >
+                  <GitFork className="w-4 h-4" />
+                  查看字源图谱
+                </Link>
+              ) : question.drill.entry_id ? (
+                <Link
+                  to={`/lexicon/${question.drill.entry_id}`}
+                  className="flex-1 min-h-[46px] px-3 border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-primary)] text-sm font-medium inline-flex items-center justify-center gap-1.5"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                >
+                  <GitFork className="w-4 h-4" />
+                  查看关联字源
+                </Link>
+              ) : (
+                <div className="flex-1 text-xs text-[var(--sd-text-muted)] truncate">
+                  专项题 · 《{question.drill.source_work}》
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => void handleQuickEasy()}
+                className="min-h-[46px] px-4 border border-[var(--sd-accent-seal)]/40 bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] text-sm font-semibold hover:opacity-90"
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                太简单 · 斩
+              </button>
+            </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => void handleAdvanceNext()}
-              className="flex-1 min-h-[48px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold hover:opacity-95"
-              style={{ borderRadius: 'var(--sd-radius-md)' }}
-            >
-              下一题
-            </button>
+            <div className="space-y-2">
+              <div className="grid grid-cols-4 gap-1.5">
+                {([1, 2, 3, 4] as NumericRating[]).map((r) => {
+                  const p = ratingPreviews[r];
+                  const active = chosenRating === r;
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setChosenRating(r)}
+                      className={`min-h-[42px] py-1 px-1 border text-center transition-all ${
+                        active
+                          ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)] font-bold'
+                          : 'bg-[var(--sd-surface-variant)]/60 text-[var(--sd-text-primary)] border-[var(--sd-border)]'
+                      }`}
+                      style={{ borderRadius: 'var(--sd-radius-sm)' }}
+                    >
+                      <div className="text-xs leading-tight">{p.label}</div>
+                      <div className="text-[10px] tabular-nums text-[var(--sd-text-muted)]">
+                        {p.intervalLabel}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleAdvanceNext()}
+                className="w-full min-h-[46px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold hover:opacity-95"
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                下一题
+              </button>
+            </div>
           )}
         </div>
       </footer>

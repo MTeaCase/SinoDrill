@@ -153,10 +153,12 @@ export function buildDailySessionQueue(input: QueueBuilderInput): QueueStats {
   const nowMs = input.now.getTime();
 
   // 1. Collect senses in wordbook.entry_ids order
+  // Strict FSRS isolation: entries with empty wordbook_ids (e.g. extra-shuowen-dict-v1)
+  // never enter the FSRS study queue even if referenced elsewhere.
   for (const entryId of input.wordbook.entry_ids) {
     const entry = input.entriesById.get(entryId);
     const senses = input.sensesByEntryId.get(entryId) ?? [];
-    if (!entry) continue;
+    if (!entry || entry.wordbook_ids.length === 0) continue;
 
     // Count usable sentences across all senses of this entry for compare eligibility
     let totalEntrySentences = 0;

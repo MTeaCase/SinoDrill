@@ -1,8 +1,16 @@
+import {
+  buildSearchBlob,
+  computeLexiconSourceTier,
+  extractSourceWorksFromEntry,
+  tokenizePinyin,
+} from '@/core/pinyin';
+import { normalizeDisplayCjk } from '@/core/unicode';
 import type { SinoDrillDB } from '@/db/schema';
 import type {
   Entry,
   GrammarDrill,
   InstalledShard,
+  LexiconIndexRecord,
   PackManifest,
   PackRegistry,
   Passage,
@@ -12,6 +20,10 @@ import type {
   Sentence,
   Wordbook,
 } from '@/types/contracts';
+
+export const EXTRA_DICT_PACK_ID = 'extra-shuowen-dict-v1';
+export const DEFAULT_PACK_CDN_BASE_URL = 'https://sinodrill-cdn.mteacase.dpdns.org/packs';
+const LARGE_PACK_BYTES_THRESHOLD = 8 * 1024 * 1024;
 
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
@@ -52,6 +64,41 @@ export function getDefaultPackBaseUrl(
   return `${normalizedAppBase}packs`;
 }
 
+/**
+ * Selects ordered candidate base URLs for a pack item.
+ * Large packs (e.g. extra-shuowen-dict-v1 at 13.93 MB) prioritize direct R2 CDN or VITE_PACK_BASE_URL,
+ * automatically falling back to app-relative `${BASE_URL}packs`.
+ */
+export function getPackBaseUrlsForItem(
+  item: Pick<RegistryPackItem, 'pack_id' | 'pack_type' | 'total_size_bytes'>,
+  explicitBaseUrl?: string,
+  env: { VITE_PACK_BASE_URL?: string; BASE_URL?: string } = import.meta.env
+): string[] {
+  if (explicitBaseUrl && explicitBaseUrl.trim()) {
+    return [explicitBaseUrl.trim().replace(/\/+$/, '')];
+  }
+  const configured = env.VITE_PACK_BASE_URL?.trim().replace(/\/+$/, '');
+  const appBase = env.BASE_URL || '/';
+  const normalizedAppBase = appBase.endsWith('/') ? appBase : `${appBase}/`;
+  const relativeBase = `${normalizedAppBase}packs`;
+  const isLargePack =
+    item.pack_type === 'extra' ||
+    item.pack_id === EXTRA_DICT_PACK_ID ||
+    item.total_size_bytes >= LARGE_PACK_BYTES_THRESHOLD;
+
+  const list: string[] = [];
+  if (isLargePack) {
+    list.push(DEFAULT_PACK_CDN_BASE_URL);
+    if (configured) list.push(configured);
+    list.push(relativeBase);
+  } else {
+    if (configured) list.push(configured);
+    list.push(relativeBase);
+    list.push(DEFAULT_PACK_CDN_BASE_URL);
+  }
+  return Array.from(new Set(list));
+}
+
 export function resolvePackUrl(baseUrl: string | undefined, relativeOrAbsolute: string): string {
   if (/^https?:\/\//i.test(relativeOrAbsolute)) {
     return relativeOrAbsolute;
@@ -70,6 +117,106 @@ export async function fetchPackRegistry(baseUrl?: string): Promise<PackRegistry>
   return (await res.json()) as PackRegistry;
 }
 
+export function buildLexiconIndexRecord(
+  entry: Omit<Entry, 'pack_id'> & { pack_id?: string },
+  packId: string,
+  sentenceWorks: string[] = []
+): LexiconIndexRecord {
+  const tradForms = Array.from(
+    new Set(
+      entry.etymology_branches
+        .map((b) => b.trad_form.trim())
+        .filter((t) => Boolean(t))
+    )
+  );
+  const pinyins = Array.from(
+    new Set(
+      entry.senses
+        .map((s) => s.pinyin.trim())
+        .filter((p) => Boolean(p))
+    )
+  );
+  const pinyinTokens = tokenizePinyin(pinyins);
+  const { sourceTier, hasTextbookAlign } = computeLexiconSourceTier(
+    packId,
+    entry.wordbook_ids,
+    entry.senses
+  );
+
+  // Order senses for concise preview: textbook/non-Shuowen senses first
+  const sortedSenses = [...entry.senses].sort((a, b) => {
+    const aAligned = a.textbook_gloss_align?.trim() || a.pos !== '字源' ? 0 : 1;
+    const bAligned = b.textbook_gloss_align?.trim() || b.pos !== '字源' ? 0 : 1;
+    return aAligned - bAligned;
+  });
+
+  const previewGlosses = Array.from(
+    new Set(
+      sortedSenses
+        .map((s) => s.gloss.trim())
+        .filter((g) => Boolean(g))
+    )
+  ).slice(0, 3);
+
+  const sourceWorks = extractSourceWorksFromEntry(entry, sentenceWorks);
+  const cleanRadical = normalizeDisplayCjk(entry.radical || '').trim();
+  const primaryBranch = entry.etymology_branches[0];
+
+  return {
+    entry_id: entry.entry_id,
+    pack_id: packId,
+    char: entry.char,
+    category: entry.category,
+    radical: cleanRadical,
+    trad_forms: tradForms,
+    primary_trad_form: primaryBranch?.trad_form || entry.char,
+    seal_glyph_key: primaryBranch?.seal_glyph_key ?? null,
+    pinyin_display: pinyins.join(' · '),
+    pinyin_norm_tokens: pinyinTokens,
+    preview_glosses: previewGlosses,
+    total_senses: entry.senses.length,
+    source_tier: sourceTier,
+    has_textbook_align: hasTextbookAlign,
+    source_works: sourceWorks,
+    search_blob: buildSearchBlob({
+      char: entry.char,
+      tradForms,
+      radical: cleanRadical,
+      pinyinTokens,
+      glossParts: entry.senses.map((s) => s.textbook_gloss_align || s.gloss),
+      sourceWorks,
+    }),
+  };
+}
+
+export async function rebuildLexiconIndex(database: SinoDrillDB): Promise<number> {
+  const [entries, sentences] = await Promise.all([
+    database.entries.toArray(),
+    database.sentences.toArray(),
+  ]);
+  const worksByEntryId = new Map<string, Set<string>>();
+  for (const sent of sentences) {
+    if (!sent.source?.work) continue;
+    let set = worksByEntryId.get(sent.entry_id);
+    if (!set) {
+      set = new Set<string>();
+      worksByEntryId.set(sent.entry_id, set);
+    }
+    set.add(sent.source.work);
+  }
+  const rows = entries.map((e) =>
+    buildLexiconIndexRecord(e, e.pack_id, Array.from(worksByEntryId.get(e.entry_id) ?? []))
+  );
+  await database.transaction('rw', [database.lexicon_index], async () => {
+    await database.lexicon_index.clear();
+    const CHUNK = 1000;
+    for (let i = 0; i < rows.length; i += CHUNK) {
+      await database.lexicon_index.bulkPut(rows.slice(i, i + CHUNK));
+    }
+  });
+  return rows.length;
+}
+
 export interface InstallProgress {
   packId: string;
   phase: 'manifest' | 'downloading' | 'committing';
@@ -84,7 +231,11 @@ export async function installOrUpdatePack(
   baseUrl?: string,
   onProgress?: (p: InstallProgress) => void
 ): Promise<PackManifest> {
-  const manifestUrl = resolvePackUrl(baseUrl, registryItem.manifest_url);
+  const candidateBases = getPackBaseUrlsForItem(registryItem, baseUrl);
+  let activeBase = candidateBases[0];
+  let manifest: PackManifest | null = null;
+  let manifestError: Error | null = null;
+
   onProgress?.({
     packId: registryItem.pack_id,
     phase: 'manifest',
@@ -93,7 +244,20 @@ export async function installOrUpdatePack(
     currentFile: 'manifest.json',
   });
 
-  const manifest = await fetchJson<PackManifest>(manifestUrl);
+  for (const candidate of candidateBases) {
+    try {
+      const manifestUrl = resolvePackUrl(candidate, registryItem.manifest_url);
+      manifest = await fetchJson<PackManifest>(manifestUrl);
+      activeBase = candidate;
+      break;
+    } catch (err) {
+      manifestError = err instanceof Error ? err : new Error(String(err));
+    }
+  }
+
+  if (!manifest) {
+    throw manifestError ?? new Error(`无法加载包清单 ${registryItem.pack_id}`);
+  }
 
   // Check dependencies
   if (manifest.dependencies.length > 0) {
@@ -127,13 +291,30 @@ export async function installOrUpdatePack(
   }
 
   const packDirPrefix = registryItem.manifest_url.replace(/\/manifest\.json$/i, '');
+  const orderedBases = [
+    activeBase,
+    ...candidateBases.filter((b) => b !== activeBase),
+  ];
+
   let completedCount = 0;
   const downloadedPayloads = await mapConcurrent(changedShards, 6, async (shard) => {
-    const shardUrl = resolvePackUrl(baseUrl, `${packDirPrefix}/${shard.file}`);
-    const parsed = await fetchJson<unknown>(shardUrl);
+    let parsed: unknown;
+    let lastErr: Error | null = null;
+    for (const baseCandidate of orderedBases) {
+      try {
+        const shardUrl = resolvePackUrl(baseCandidate, `${packDirPrefix}/${shard.file}`);
+        parsed = await fetchJson<unknown>(shardUrl);
+        lastErr = null;
+        break;
+      } catch (err) {
+        lastErr = err instanceof Error ? err : new Error(String(err));
+      }
+    }
+    if (lastErr) throw lastErr;
+
     completedCount += 1;
     onProgress?.({
-      packId: manifest.pack_id,
+      packId: manifest!.pack_id,
       phase: 'downloading',
       completedShards: completedCount,
       totalShards: changedShards.length,
@@ -149,6 +330,23 @@ export async function installOrUpdatePack(
     totalShards: changedShards.length,
   });
 
+  // Collect sentence source works upfront so lexicon_index includes textbook work tags
+  const sentenceWorksByEntry = new Map<string, Set<string>>();
+  for (const { shard, parsed } of downloadedPayloads) {
+    if (shard.kind === 'sentences') {
+      const data = parsed as { sentences: Array<Omit<Sentence, 'pack_id'>> };
+      for (const s of data.sentences) {
+        if (!s.source?.work) continue;
+        let set = sentenceWorksByEntry.get(s.entry_id);
+        if (!set) {
+          set = new Set<string>();
+          sentenceWorksByEntry.set(s.entry_id, set);
+        }
+        set.add(s.source.work);
+      }
+    }
+  }
+
   // Commit atomically in one rw transaction; never touch user state tables
   await database.transaction(
     'rw',
@@ -160,22 +358,33 @@ export async function installOrUpdatePack(
       database.grammar_drills,
       database.passages,
       database.seal_glyphs,
+      database.lexicon_index,
       database.installed_packs,
       database.installed_shards,
     ],
     async () => {
-      const packId = manifest.pack_id;
+      const packId = manifest!.pack_id;
 
       // Clear previous shards' content if this is a full/updated import for changed kinds
       const kindsChanged = new Set(downloadedPayloads.map((p) => p.shard.kind));
       if (kindsChanged.has('wordbooks')) {
         await database.wordbooks.where('pack_id').equals(packId).delete();
       }
-      if (kindsChanged.has('entries') && changedShards.length === manifest.shards.length) {
+      if (kindsChanged.has('entries') && changedShards.length === manifest!.shards.length) {
         await database.entries.where('pack_id').equals(packId).delete();
         await database.senses.where('pack_id').equals(packId).delete();
+        await database.lexicon_index.where('pack_id').equals(packId).delete();
+      } else if (kindsChanged.has('entries')) {
+        // Partial shard update fallback cleanup
+        const existingIndexCount = await database.lexicon_index
+          .where('pack_id')
+          .equals(packId)
+          .count();
+        if (existingIndexCount === 0) {
+          await database.lexicon_index.where('pack_id').equals(packId).delete();
+        }
       }
-      if (kindsChanged.has('sentences') && changedShards.length === manifest.shards.length) {
+      if (kindsChanged.has('sentences') && changedShards.length === manifest!.shards.length) {
         await database.sentences.where('pack_id').equals(packId).delete();
       }
       if (kindsChanged.has('grammar_drills')) {
@@ -191,13 +400,16 @@ export async function installOrUpdatePack(
       for (const { shard, parsed } of downloadedPayloads) {
         if (shard.kind === 'wordbooks') {
           const data = parsed as { wordbooks: Array<Omit<Wordbook, 'pack_id'>> };
-          await database.wordbooks.bulkPut(
-            data.wordbooks.map((w) => ({ ...w, pack_id: packId }))
-          );
+          if (data.wordbooks.length > 0) {
+            await database.wordbooks.bulkPut(
+              data.wordbooks.map((w) => ({ ...w, pack_id: packId }))
+            );
+          }
         } else if (shard.kind === 'entries') {
           const data = parsed as { entries: Array<Omit<Entry, 'pack_id'>> };
           const entriesToPut: Entry[] = [];
           const sensesToPut: Sense[] = [];
+          const indexToPut: LexiconIndexRecord[] = [];
           for (const e of data.entries) {
             entriesToPut.push({ ...e, pack_id: packId });
             for (const s of e.senses) {
@@ -207,9 +419,12 @@ export async function installOrUpdatePack(
                 pack_id: packId,
               });
             }
+            const works = Array.from(sentenceWorksByEntry.get(e.entry_id) ?? []);
+            indexToPut.push(buildLexiconIndexRecord(e, packId, works));
           }
           await database.entries.bulkPut(entriesToPut);
           await database.senses.bulkPut(sensesToPut);
+          await database.lexicon_index.bulkPut(indexToPut);
         } else if (shard.kind === 'sentences') {
           const data = parsed as { sentences: Array<Omit<Sentence, 'pack_id'>> };
           await database.sentences.bulkPut(
@@ -241,7 +456,7 @@ export async function installOrUpdatePack(
         }
       }
 
-      const shardRecords: InstalledShard[] = manifest.shards.map((s) => ({
+      const shardRecords: InstalledShard[] = manifest!.shards.map((s) => ({
         pack_id: packId,
         file: s.file,
         sha256: s.sha256,
@@ -250,7 +465,7 @@ export async function installOrUpdatePack(
       await database.installed_shards.bulkPut(shardRecords);
       await database.installed_packs.put({
         pack_id: packId,
-        version: manifest.version,
+        version: manifest!.version,
         installed_at: new Date().toISOString(),
       });
     }
@@ -274,6 +489,7 @@ export async function uninstallPack(database: SinoDrillDB, packId: string): Prom
       database.grammar_drills,
       database.passages,
       database.seal_glyphs,
+      database.lexicon_index,
       database.installed_packs,
       database.installed_shards,
     ],
@@ -286,6 +502,7 @@ export async function uninstallPack(database: SinoDrillDB, packId: string): Prom
         database.grammar_drills.where('pack_id').equals(packId).delete(),
         database.passages.where('pack_id').equals(packId).delete(),
         database.seal_glyphs.where('pack_id').equals(packId).delete(),
+        database.lexicon_index.where('pack_id').equals(packId).delete(),
         database.installed_shards.where('pack_id').equals(packId).delete(),
         database.installed_packs.delete(packId),
       ]);

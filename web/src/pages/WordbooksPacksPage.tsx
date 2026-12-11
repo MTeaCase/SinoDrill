@@ -1,12 +1,45 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, Download, Library, Trash2, WifiOff } from 'lucide-react';
+import {
+  BookmarkCheck,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Download,
+  Eye,
+  Library,
+  Play,
+  Trash2,
+  WifiOff,
+  X,
+} from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { ThemeSwitcherCard } from '@/components/ThemeSwitcherCard';
-import { getWordbookSummaries } from '@/db/queries';
+import { getTextbookFullLabel } from '@/core/labels';
+import {
+  getWordbookPreviewEntries,
+  getWordbookSummaries,
+  type WordbookSummary,
+} from '@/db/queries';
 import { db } from '@/db/schema';
+import { EXTRA_DICT_PACK_ID } from '@/packs/packManager';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
+import type { LexiconIndexRecord, RegistryPackItem } from '@/types/contracts';
+
+const VOLUME_ORDER = [
+  'g7a',
+  'g7b',
+  'g8a',
+  'g8b',
+  'g9a',
+  'g9b',
+  'hs_req1',
+  'hs_req2',
+  'hs_opt1',
+  'hs_opt2',
+  'hs_opt3',
+];
 
 export function WordbooksPacksPage() {
   const navigate = useNavigate();
@@ -14,6 +47,15 @@ export function WordbooksPacksPage() {
   const [stageFilter, setStageFilter] = useState<'junior' | 'senior' | 'grammar_special'>('senior');
   const [busyPackId, setBusyPackId] = useState<string | null>(null);
   const [packError, setPackError] = useState<string | null>(null);
+  const [packsExpanded, setPacksExpanded] = useState(true);
+
+  // Wordbook preview modal state
+  const [previewSummary, setPreviewSummary] = useState<WordbookSummary | null>(null);
+  const [previewEntries, setPreviewEntries] = useState<LexiconIndexRecord[]>([]);
+  const [previewLoading, setPreviewLoading] = useState(false);
+
+  // Extra dict uninstall confirmation
+  const [confirmUninstallPackId, setConfirmUninstallPackId] = useState<string | null>(null);
 
   const settings = useLiveQuery(() => db.settings.get('user'), []);
   const summaries = useLiveQuery(() => getWordbookSummaries(), []);
@@ -24,6 +66,14 @@ export function WordbooksPacksPage() {
     [installedPacks]
   );
 
+  const activeSummary = useMemo(() => {
+    if (!summaries?.length) return undefined;
+    return (
+      summaries.find((s) => s.wordbook.wordbook_id === settings?.activeWordbookId) ??
+      summaries[0]
+    );
+  }, [summaries, settings?.activeWordbookId]);
+
   const filteredWordbooks = useMemo(() => {
     return (summaries ?? []).filter((s) => {
       if (stageFilter === 'grammar_special') return s.wordbook.kind === 'grammar_special';
@@ -32,30 +82,39 @@ export function WordbooksPacksPage() {
     });
   }, [summaries, stageFilter]);
 
-  const textbookPacks = useMemo(() => {
-    const order = [
-      'g7a',
-      'g7b',
-      'g8a',
-      'g8b',
-      'g9a',
-      'g9b',
-      'hs_req1',
-      'hs_req2',
-      'hs_opt1',
-      'hs_opt2',
-      'hs_opt3',
-    ];
-    return (registry?.packs ?? [])
-      .filter((p) => p.pack_type === 'textbook')
+  const groupedPacks = useMemo(() => {
+    const all = registry?.packs ?? [];
+    const juniorTextbooks = all
+      .filter((p) => p.pack_type === 'textbook' && p.textbook_volume?.startsWith('g'))
       .sort(
         (a, b) =>
-          order.indexOf(a.textbook_volume ?? '') - order.indexOf(b.textbook_volume ?? '')
+          VOLUME_ORDER.indexOf(a.textbook_volume ?? '') -
+          VOLUME_ORDER.indexOf(b.textbook_volume ?? '')
       );
+    const seniorTextbooks = all
+      .filter((p) => p.pack_type === 'textbook' && p.textbook_volume?.startsWith('hs_'))
+      .sort(
+        (a, b) =>
+          VOLUME_ORDER.indexOf(a.textbook_volume ?? '') -
+          VOLUME_ORDER.indexOf(b.textbook_volume ?? '')
+      );
+    const extraDicts = all.filter((p) => p.pack_type === 'extra');
+    return { juniorTextbooks, seniorTextbooks, extraDicts };
   }, [registry]);
 
   const handleSelectWordbook = async (wordbookId: string) => {
     await db.settings.update('user', { activeWordbookId: wordbookId });
+  };
+
+  const handleOpenPreview = async (summary: WordbookSummary) => {
+    setPreviewSummary(summary);
+    setPreviewLoading(true);
+    try {
+      const rows = await getWordbookPreviewEntries(summary.wordbook.entry_ids);
+      setPreviewEntries(rows);
+    } finally {
+      setPreviewLoading(false);
+    }
   };
 
   const handleInstall = async (packId: string) => {
@@ -73,6 +132,7 @@ export function WordbooksPacksPage() {
   };
 
   const handleUninstall = async (packId: string) => {
+    setConfirmUninstallPackId(null);
     setBusyPackId(packId);
     setPackError(null);
     try {
@@ -89,23 +149,173 @@ export function WordbooksPacksPage() {
     return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   };
 
+  const renderPackRow = (pack: RegistryPackItem) => {
+    const installed = installedMap.get(pack.pack_id);
+    const isBusy = busyPackId === pack.pack_id;
+    const isExtra = pack.pack_type === 'extra' || pack.pack_id === EXTRA_DICT_PACK_ID;
+
+    const titleText =
+      pack.textbook_volume ? getTextbookFullLabel(pack.textbook_volume) : pack.title;
+    const subtitleText = isExtra
+      ? `${pack.counts_preview?.entries ?? 0} 词条 · ${formatSize(pack.total_size_bytes)} · 不进入刷题队列`
+      : `${pack.counts_preview?.passages ?? 0} 篇课文 · ${formatSize(pack.total_size_bytes)}`;
+
+    return (
+      <div
+        key={pack.pack_id}
+        className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 flex items-center justify-between gap-3"
+        style={{ borderRadius: 'var(--sd-radius-md)' }}
+      >
+        <div className="min-w-0">
+          <div className="text-sm font-semibold truncate">{titleText}</div>
+          <div className="text-xs text-[var(--sd-text-muted)] truncate mt-0.5 tabular-nums">
+            {subtitleText}
+          </div>
+        </div>
+
+        {installed ? (
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[var(--sd-success-bg)] text-[var(--sd-success)]"
+              style={{ borderRadius: 'var(--sd-radius-sm)' }}
+            >
+              <Check className="w-3.5 h-3.5" />
+              已安装
+            </span>
+            <button
+              type="button"
+              disabled={Boolean(busyPackId)}
+              onClick={() => {
+                if (isExtra) {
+                  setConfirmUninstallPackId(pack.pack_id);
+                } else {
+                  void handleUninstall(pack.pack_id);
+                }
+              }}
+              title="卸载内容（保留个人学习进度）"
+              aria-label={`卸载 ${titleText}`}
+              className="w-9 h-9 flex items-center justify-center border border-[var(--sd-border)] text-[var(--sd-text-muted)] hover:text-[var(--sd-error)] hover:border-[var(--sd-error)]"
+              style={{ borderRadius: 'var(--sd-radius-sm)' }}
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={Boolean(busyPackId)}
+            onClick={() => void handleInstall(pack.pack_id)}
+            className="shrink-0 min-h-[38px] px-3 border border-[var(--sd-primary)] text-[var(--sd-primary)] text-xs font-semibold inline-flex items-center gap-1 hover:bg-[var(--sd-primary-container)] disabled:opacity-50 tabular-nums"
+            style={{ borderRadius: 'var(--sd-radius-sm)' }}
+          >
+            <Download className="w-3.5 h-3.5" />
+            {isBusy && progress && progress.packId === pack.pack_id
+              ? progress.phase === 'committing'
+                ? '写入中…'
+                : `${progress.completedShards}/${progress.totalShards}`
+              : `下载 ${formatSize(pack.total_size_bytes)}`}
+          </button>
+        )}
+      </div>
+    );
+  };
+
   return (
     <AppShell>
       <header className="sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm px-4 h-14 flex items-center justify-between border-b border-[var(--sd-divider)]">
         <div className="flex items-center gap-2">
           <Library className="w-5 h-5 text-[var(--sd-primary)]" />
-          <h1 className="text-lg font-bold font-reading">词书与教材分册</h1>
+          <h1 className="text-lg font-bold font-reading">词书书架 · 分册管理</h1>
         </div>
         <span
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[var(--sd-success-bg)] text-[var(--sd-success)]"
-          style={{ borderRadius: 'var(--sd-radius-sm)' }}
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[var(--sd-success-bg)] text-[var(--sd-success)] tabular-nums"
+          style={{ borderRadius: 'var(--sd-radius-pill)' }}
         >
           <WifiOff className="w-3.5 h-3.5" />
-          离线包就绪
+          已装 {installedPacks?.length ?? 0} 包
         </span>
       </header>
 
       <main className="px-4 py-4 space-y-5">
+        {/* Pinned Active Wordbook Hero Card */}
+        {activeSummary && (
+          <section
+            className="relative bg-[var(--sd-surface)] border border-[var(--sd-primary)]/50 p-4 overflow-hidden"
+            style={{ borderRadius: 'var(--sd-radius-lg)', boxShadow: 'var(--sd-shadow-md)' }}
+            aria-label="当前在学词书"
+          >
+            <div className="absolute left-0 top-3 bottom-3 w-1 bg-[var(--sd-primary)] rounded-r-full" />
+            <div className="pl-2 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--sd-primary)]">
+                  <BookmarkCheck className="w-4 h-4" />
+                  当前在学
+                </span>
+                <span
+                  className="px-2.5 py-0.5 text-xs font-semibold bg-[var(--sd-primary-container)] text-[var(--sd-primary)] tabular-nums"
+                  style={{ borderRadius: 'var(--sd-radius-pill)' }}
+                >
+                  FSRS 待复习 {activeSummary.dueCount} 项
+                </span>
+              </div>
+
+              <div>
+                <h2 className="text-lg font-bold font-reading">{activeSummary.wordbook.title}</h2>
+                <p className="text-xs text-[var(--sd-text-muted)] mt-0.5 line-clamp-2">
+                  {activeSummary.wordbook.description}
+                </p>
+              </div>
+
+              {(() => {
+                const pct =
+                  activeSummary.totalTargets > 0
+                    ? Math.round((activeSummary.masteredCount / activeSummary.totalTargets) * 100)
+                    : 0;
+                return (
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-[var(--sd-text-secondary)]">
+                        已掌握 <strong className="tabular-nums">{activeSummary.masteredCount}</strong> /{' '}
+                        <span className="tabular-nums">{activeSummary.totalTargets}</span> 义项
+                      </span>
+                      <span className="tabular-nums font-semibold text-[var(--sd-secondary)]">{pct}%</span>
+                    </div>
+                    <div className="w-full h-2 bg-[var(--sd-surface-variant)] rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-[var(--sd-secondary)] rounded-full transition-all"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+
+              <div className="flex gap-2.5 pt-0.5">
+                {activeSummary.wordbook.entry_ids.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => void handleOpenPreview(activeSummary)}
+                    className="px-3.5 min-h-[42px] border border-[var(--sd-border)] bg-[var(--sd-surface-variant)]/55 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-[var(--sd-primary)]"
+                    style={{ borderRadius: 'var(--sd-radius-md)' }}
+                  >
+                    <Eye className="w-4 h-4" />
+                    预览词表
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => navigate(`/study?wordbook=${activeSummary.wordbook.wordbook_id}`)}
+                  className="flex-1 min-h-[42px] px-4 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-95"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                >
+                  <Play className="w-4 h-4" />
+                  继续刷题
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Stage Segmented Control */}
         <section aria-label="词书分类">
           <div
@@ -140,68 +350,64 @@ export function WordbooksPacksPage() {
           </div>
         </section>
 
-        {/* Wordbooks List */}
-        <section className="space-y-3">
-          {filteredWordbooks.map(({ wordbook, totalTargets, masteredCount, dueCount }) => {
+        {/* Bookshelf 2-Column Wordbook Cards */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="词书列表">
+          {filteredWordbooks.map((summary) => {
+            const { wordbook, totalTargets, masteredCount, dueCount } = summary;
             const isActive = settings?.activeWordbookId === wordbook.wordbook_id;
             const pct = totalTargets > 0 ? Math.round((masteredCount / totalTargets) * 100) : 0;
 
             return (
               <div
                 key={wordbook.wordbook_id}
-                className={`relative bg-[var(--sd-surface)] border p-4 overflow-hidden transition-all ${
+                className={`bg-[var(--sd-surface)] border p-3.5 flex flex-col justify-between gap-3 transition-all ${
                   isActive ? 'border-[var(--sd-primary)]' : 'border-[var(--sd-border)]'
                 }`}
-                style={{ borderRadius: 'var(--sd-radius-lg)', boxShadow: 'var(--sd-shadow-sm)' }}
+                style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
               >
-                {isActive && (
-                  <div className="absolute left-0 top-4 bottom-4 w-1 bg-[var(--sd-primary)] rounded-r-full" />
-                )}
-                <div className={isActive ? 'pl-2 space-y-3' : 'space-y-3'}>
+                <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs px-2 py-0.5 bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] rounded">
-                      {wordbook.kind === 'exam_core'
-                        ? '核心考纲 · 已内置'
-                        : wordbook.kind === 'grammar_special'
-                          ? '语法专项 · 已内置'
-                          : '统编版教材词书'}
+                    <span
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
+                        isActive
+                          ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)]'
+                          : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)]'
+                      }`}
+                    >
+                      {wordbook.kind === 'grammar_special' ? '语法专项' : '核心词书'}
                     </span>
-                    {isActive ? (
-                      <span className="text-xs font-semibold text-[var(--sd-primary)]">
-                        当前学习中
-                      </span>
-                    ) : (
+                    {wordbook.entry_ids.length > 0 && (
                       <button
                         type="button"
-                        onClick={() => void handleSelectWordbook(wordbook.wordbook_id)}
-                        className="text-xs font-semibold text-[var(--sd-primary)] hover:underline"
+                        onClick={() => void handleOpenPreview(summary)}
+                        className="text-[11px] font-medium px-2 py-0.5 bg-[var(--sd-surface-variant)] text-[var(--sd-primary)] rounded hover:opacity-85"
                       >
-                        设为当前词书
+                        预览词表
                       </button>
                     )}
                   </div>
 
                   <div>
-                    <h2 className="text-lg font-bold font-reading">{wordbook.title}</h2>
-                    <p className="text-xs text-[var(--sd-text-muted)] mt-0.5">
+                    <h3 className="text-base font-bold font-reading leading-snug">
+                      {wordbook.title}
+                    </h3>
+                    <p className="text-xs text-[var(--sd-text-muted)] line-clamp-2 mt-0.5">
                       {wordbook.description}
                     </p>
                   </div>
+                </div>
 
-                  <div className="space-y-1.5">
+                <div className="space-y-2.5">
+                  <div className="space-y-1">
                     <div className="flex justify-between text-xs">
-                      <span className="text-[var(--sd-text-secondary)]">
-                        已掌握{' '}
-                        <strong className="tabular-nums text-[var(--sd-text-primary)]">
-                          {masteredCount}
-                        </strong>{' '}
-                        / <span className="tabular-nums">{totalTargets}</span>
+                      <span className="text-[var(--sd-text-muted)] tabular-nums">
+                        {masteredCount} / {totalTargets} · 待复习 {dueCount}
                       </span>
                       <span className="tabular-nums font-semibold text-[var(--sd-secondary)]">
                         {pct}%
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-[var(--sd-surface-variant)] rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[var(--sd-surface-variant)] rounded-full overflow-hidden">
                       <div
                         className="h-full bg-[var(--sd-secondary)] rounded-full transition-all"
                         style={{ width: `${pct}%` }}
@@ -209,18 +415,26 @@ export function WordbooksPacksPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="text-xs text-[var(--sd-text-muted)] tabular-nums">
-                      FSRS 今日待复习 {dueCount} 项
-                    </span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      disabled={isActive}
+                      onClick={() => void handleSelectWordbook(wordbook.wordbook_id)}
+                      className={`flex-1 min-h-[36px] px-2 text-xs font-semibold border rounded ${
+                        isActive
+                          ? 'bg-[var(--sd-success-bg)] text-[var(--sd-success)] border-transparent'
+                          : 'bg-[var(--sd-surface-variant)]/60 text-[var(--sd-text-primary)] border-[var(--sd-border)] hover:border-[var(--sd-primary)]'
+                      }`}
+                    >
+                      {isActive ? '当前在学 ✓' : '设为当前'}
+                    </button>
                     <button
                       type="button"
                       onClick={async () => {
                         await handleSelectWordbook(wordbook.wordbook_id);
                         navigate(`/study?wordbook=${wordbook.wordbook_id}`);
                       }}
-                      className="min-h-[40px] px-4 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold hover:opacity-95"
-                      style={{ borderRadius: 'var(--sd-radius-md)' }}
+                      className="min-h-[36px] px-3.5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold rounded hover:opacity-95"
                     >
                       开始刷题
                     </button>
@@ -231,14 +445,22 @@ export function WordbooksPacksPage() {
           })}
         </section>
 
-        {/* 11 TongBian Textbook Packs */}
-        <section className="space-y-3">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-base font-bold font-reading">统编版教材分册扩展包</h2>
-            <span className="text-xs text-[var(--sd-text-muted)] tabular-nums">
-              共 {textbookPacks.length} 册 · 按需离线下载
-            </span>
-          </div>
+        {/* Grouped Resource Packs Management (Junior 6 / Senior 5 / Extra Dict) */}
+        <section className="space-y-3" aria-label="扩展包与教材分册管理">
+          <button
+            type="button"
+            onClick={() => setPacksExpanded((v) => !v)}
+            className="w-full bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] px-3.5 py-2.5 flex items-center justify-between text-left"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <div>
+              <div className="text-sm font-bold font-reading">扩展词典与统编教材分册</div>
+              <div className="text-[11px] text-[var(--sd-text-muted)]">
+                初中 {groupedPacks.juniorTextbooks.length} 册 · 高中 {groupedPacks.seniorTextbooks.length} 册 · 扩展词典 {groupedPacks.extraDicts.length} 项（卸载保留个人记录）
+              </div>
+            </div>
+            {packsExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </button>
 
           {packError && (
             <div className="p-3 text-xs bg-[var(--sd-error-bg)] text-[var(--sd-error)] rounded-lg">
@@ -246,68 +468,146 @@ export function WordbooksPacksPage() {
             </div>
           )}
 
-          <div className="space-y-2.5">
-            {textbookPacks.map((pack) => {
-              const installed = installedMap.get(pack.pack_id);
-              const isBusy = busyPackId === pack.pack_id;
-
-              return (
-                <div
-                  key={pack.pack_id}
-                  className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 flex items-center justify-between gap-3"
-                  style={{ borderRadius: 'var(--sd-radius-md)' }}
-                >
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold truncate">{pack.title}</div>
-                    <div className="text-xs text-[var(--sd-text-muted)] truncate mt-0.5">
-                      {pack.counts_preview?.passages ?? 0} 篇课文 ·{' '}
-                      <span className="tabular-nums">{formatSize(pack.total_size_bytes)}</span>
-                    </div>
-                  </div>
-
-                  {installed ? (
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[var(--sd-success-bg)] text-[var(--sd-success)]"
-                        style={{ borderRadius: 'var(--sd-radius-sm)' }}
-                      >
-                        <Check className="w-3.5 h-3.5" />
-                        已安装
-                      </span>
-                      <button
-                        type="button"
-                        disabled={Boolean(busyPackId)}
-                        onClick={() => void handleUninstall(pack.pack_id)}
-                        title="卸载分册内容（保留个人学习进度）"
-                        aria-label={`卸载 ${pack.title}`}
-                        className="w-9 h-9 flex items-center justify-center border border-[var(--sd-border)] text-[var(--sd-text-muted)] hover:text-[var(--sd-error)] hover:border-[var(--sd-error)]"
-                        style={{ borderRadius: 'var(--sd-radius-sm)' }}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={Boolean(busyPackId)}
-                      onClick={() => void handleInstall(pack.pack_id)}
-                      className="shrink-0 min-h-[38px] px-3 border border-[var(--sd-primary)] text-[var(--sd-primary)] text-xs font-semibold inline-flex items-center gap-1 hover:bg-[var(--sd-primary-container)] disabled:opacity-50 tabular-nums"
-                      style={{ borderRadius: 'var(--sd-radius-sm)' }}
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      {isBusy && progress
-                        ? `${progress.completedShards}/${progress.totalShards}`
-                        : `下载 ${formatSize(pack.total_size_bytes)}`}
-                    </button>
-                  )}
+          {packsExpanded && (
+            <div className="space-y-4">
+              {groupedPacks.extraDicts.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-semibold text-[var(--sd-text-secondary)] px-0.5">
+                    扩展词典（全库秒查 · 不入刷题队列）
+                  </h3>
+                  <div className="space-y-2">{groupedPacks.extraDicts.map(renderPackRow)}</div>
                 </div>
-              );
-            })}
-          </div>
+              )}
+
+              {groupedPacks.juniorTextbooks.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-semibold text-[var(--sd-text-secondary)] px-0.5">
+                    初中统编版精读分册（{groupedPacks.juniorTextbooks.length} 册）
+                  </h3>
+                  <div className="space-y-2">{groupedPacks.juniorTextbooks.map(renderPackRow)}</div>
+                </div>
+              )}
+
+              {groupedPacks.seniorTextbooks.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-semibold text-[var(--sd-text-secondary)] px-0.5">
+                    高中统编版精读分册（{groupedPacks.seniorTextbooks.length} 册）
+                  </h3>
+                  <div className="space-y-2">{groupedPacks.seniorTextbooks.map(renderPackRow)}</div>
+                </div>
+              )}
+            </div>
+          )}
         </section>
 
         <ThemeSwitcherCard />
       </main>
+
+      {/* Wordbook Vocabulary Preview Modal */}
+      {previewSummary && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4">
+          <div
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] w-full max-w-lg max-h-[82vh] flex flex-col"
+            style={{ borderRadius: 'var(--sd-radius-lg)' }}
+          >
+            <div className="p-4 border-b border-[var(--sd-divider)] flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="text-base font-bold font-reading truncate">
+                  {previewSummary.wordbook.title} · 词表预览
+                </h2>
+                <p className="text-xs text-[var(--sd-text-muted)] tabular-nums">
+                  共 {previewSummary.wordbook.entry_ids.length} 核心词 · {previewSummary.totalTargets} 考纲义项
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const wbId = previewSummary.wordbook.wordbook_id;
+                    setPreviewSummary(null);
+                    await handleSelectWordbook(wbId);
+                    navigate(`/study?wordbook=${wbId}`);
+                  }}
+                  className="px-3 py-1.5 text-xs font-semibold bg-[var(--sd-primary)] text-[var(--sd-on-primary)] rounded"
+                >
+                  开始刷题
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewSummary(null)}
+                  aria-label="关闭词表预览"
+                  className="p-1.5 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-3 space-y-2">
+              {previewLoading ? (
+                <div className="py-10 text-center text-xs text-[var(--sd-text-muted)]">
+                  正在读取词表…
+                </div>
+              ) : (
+                previewEntries.map((row) => (
+                  <Link
+                    key={row.entry_id}
+                    to={`/lexicon/${row.entry_id}`}
+                    onClick={() => setPreviewSummary(null)}
+                    className="flex items-center gap-3 p-2.5 bg-[var(--sd-surface-variant)]/50 border border-[var(--sd-divider)] rounded hover:border-[var(--sd-primary)]"
+                  >
+                    <span className="text-lg font-bold font-reading text-[var(--sd-primary)] w-7 text-center shrink-0">
+                      {row.char}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs text-[var(--sd-pinyin-text)] font-medium truncate">
+                        {row.pinyin_display}
+                      </div>
+                      <div className="text-xs text-[var(--sd-text-secondary)] truncate">
+                        {row.preview_glosses.join('；')}
+                      </div>
+                    </div>
+                    <span className="text-[11px] text-[var(--sd-text-muted)] tabular-nums shrink-0">
+                      {row.total_senses} 义
+                    </span>
+                  </Link>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Uninstall Confirmation Modal for Extra Pack */}
+      {confirmUninstallPackId && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] max-w-sm w-full p-5 space-y-3"
+            style={{ borderRadius: 'var(--sd-radius-lg)' }}
+          >
+            <h2 className="text-base font-bold">卸载扩展词典包？</h2>
+            <p className="text-xs text-[var(--sd-text-secondary)] leading-relaxed">
+              卸载后将释放本地存储空间，核心 274 考纲词库、您的 FSRS 学习进度与收藏记录均完整保留，随时可重新下载。
+            </p>
+            <div className="flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setConfirmUninstallPackId(null)}
+                className="px-3.5 py-2 text-xs border border-[var(--sd-border)] rounded"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleUninstall(confirmUninstallPackId)}
+                className="px-3.5 py-2 text-xs bg-[var(--sd-error)] text-white rounded font-semibold"
+              >
+                确认卸载
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </AppShell>
   );
 }
