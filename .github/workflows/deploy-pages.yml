@@ -41,18 +41,16 @@ jobs:
         env:
           VITE_PACK_BASE_URL: ${{ vars.PACK_BASE_URL }}
           VITE_SYNC_API_BASE_URL: ${{ vars.SYNC_API_BASE_URL }}
-          GH_PAGES_BASE: ${{ vars.GH_PAGES_BASE }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           npm ci
           npx tsc -b
-          BASE_RAW="${GH_PAGES_BASE:-${PAGES_BASE_PATH}}"
-          case "$BASE_RAW" in
+          case "$PAGES_BASE_PATH" in
             "") BASE_NORM="/" ;;
-            */) BASE_NORM="$BASE_RAW" ;;
-            *) BASE_NORM="$BASE_RAW/" ;;
+            */) BASE_NORM="$PAGES_BASE_PATH" ;;
+            *) BASE_NORM="$PAGES_BASE_PATH/" ;;
           esac
-          echo "Building Vite app with base=${BASE_NORM}"
+          echo "Building Vite app with base=${BASE_NORM} (pages.outputs.base_path=${PAGES_BASE_PATH})"
           npx vite build --base="$BASE_NORM"
           cp dist/index.html dist/404.html
 
