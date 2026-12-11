@@ -6,13 +6,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.core.app.ApplicationProvider
-import com.sinodrill.app.core.fsrs.FsrsConfig
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.graph.SenseGraphLayout
 import com.sinodrill.app.core.model.EntriesShard
 import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
-import com.sinodrill.app.core.model.FsrsWeights
+import com.sinodrill.app.core.model.FsrsConfig
 import com.sinodrill.app.core.model.GrammarDrillsShard
 import com.sinodrill.app.core.model.PackManifest
 import com.sinodrill.app.core.model.PackRegistry
@@ -383,28 +382,17 @@ class QuizEngineAndPackTest {
             assertNotNull(preserved)
             assertEquals(9.5, preserved!!.stability, 1e-4)
 
+            val pub = resolvePublicDir()
             val packRepo = PackRepository(context, db, OkHttpClient(), json)
             val prefs = UserPreferencesRepository(context)
             val fsrs = FsrsEngine(
-                FsrsConfig(
-                    schemaVersion = 1,
-                    fsrsVersion = "6.0",
-                    requestRetention = 0.9,
-                    maximumIntervalDays = 365,
-                    enableFuzz = false,
-                    learningStepsMinutes = listOf(1, 10),
-                    relearningStepsMinutes = listOf(10),
-                    weights = FsrsWeights(
-                        w = List(21) { 0.5 },
-                        note = "test"
-                    ),
-                    masteredStabilityThresholdDays = 21.0
+                json.decodeFromString<FsrsConfig>(
+                    pub.resolve("schema/fsrs_config.json").readText(Charsets.UTF_8)
                 )
             )
             val studyRepo = StudyRepository(db, fsrs, prefs, json)
 
             // Seed subset of real core + extra-shuowen-dict-v1 entries to verify ranking & isolation
-            val pub = resolvePublicDir()
             val coreEntries = json.decodeFromString<EntriesShard>(pub.resolve("packs/core-exam-v1/entries_01.json").readText())
             val coreWbs = json.decodeFromString<WordbooksShard>(pub.resolve("packs/core-exam-v1/wordbooks.json").readText())
             val extraEntries = json.decodeFromString<EntriesShard>(pub.resolve("packs/extra-shuowen-dict-v1/entries_01.json").readText())
