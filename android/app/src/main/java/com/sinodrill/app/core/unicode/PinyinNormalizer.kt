@@ -39,9 +39,9 @@ object PinyinNormalizer {
             }
         }
         val nfd = Normalizer.normalize(sb.toString(), Normalizer.Form.NFD)
-        val stripped = DIACRITIC_REGEX.matcher(nfd).replaceAll("")
-        val clean = NON_ALNUM_REGEX.matcher(stripped).replaceAll(" ")
-        val primary = MULTI_SPACE_REGEX.matcher(clean).replaceAll(" ").trim()
+        val stripped = DIACRITIC_REGEX.replace(nfd, "")
+        val clean = NON_ALNUM_REGEX.replace(stripped, " ")
+        val primary = MULTI_SPACE_REGEX.replace(clean, " ").trim()
         if (primary.isEmpty()) return ""
         return if ('v' in primary) {
             "$primary ${primary.replace('v', 'u')}".trim()
