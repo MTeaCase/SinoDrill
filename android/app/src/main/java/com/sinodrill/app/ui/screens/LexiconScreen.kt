@@ -530,7 +530,7 @@ private fun ExtraDictionaryBannerCard(
                     text = if (installed) {
                         "已启用《说文》全库（共 $totalLexiconCount 词条）"
                     } else {
-                        "《说文》全库词典（+10,075 词 · $sizeMb）"
+                        "《说文》全库（+10,075 词条）"
                     },
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -540,7 +540,7 @@ private fun ExtraDictionaryBannerCard(
                     text = if (installed) {
                         "含 9,833 说文反切/段注与 11 册教材注释聚合，不干扰考纲刷题"
                     } else {
-                        "按需从 CDN 下载，支持万字秒查与课文点字即查，不污染刷题队列"
+                        "按需下载 ($sizeMb)，支持万字秒查与点字即查，不污染刷题队列"
                     },
                     fontSize = 11.sp,
                     color = colors.textSecondary

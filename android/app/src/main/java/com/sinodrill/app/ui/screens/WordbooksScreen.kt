@@ -732,14 +732,15 @@ private fun WordbookShelfBookCard(
 
             val cleanTitle = wb.title.substringBefore("（").trim()
             val countSubtitle = wb.title.substringAfter("（", "").removeSuffix("）").trim()
-            Column(modifier = Modifier.heightIn(min = 42.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(modifier = Modifier.heightIn(min = 56.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = cleanTitle,
                     fontFamily = readingFont,
-                    fontSize = 15.sp,
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp,
                     fontWeight = FontWeight.Bold,
                     color = colors.textPrimary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (countSubtitle.isNotEmpty()) {

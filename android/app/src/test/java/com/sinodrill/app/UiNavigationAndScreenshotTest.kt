@@ -690,6 +690,8 @@ class UiNavigationAndScreenshotTest {
         capturePng("04b_etymology_shuowen_duan.png")
 
         activeScreen = "reader_cloze_lookup"
+        composeRule.onNodeWithText("全库秒查 · 「业」").assertIsDisplayed()
+        composeRule.onNodeWithText("1. [字源] 大版").assertIsDisplayed()
         capturePng("06b_passage_cloze_lookup_paper_light.png")
 
         currentThemeStyle = ThemeStyle.MINIMAL

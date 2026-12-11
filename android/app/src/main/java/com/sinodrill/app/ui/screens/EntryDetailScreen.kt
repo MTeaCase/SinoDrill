@@ -594,8 +594,9 @@ fun EntryDetailScreenContent(
                                 }
                             }
                             if (activeBranch.shuowenRaw.isNotBlank()) {
+                                val rawQuote = UnicodeSpan.normalizeDisplayCjk(activeBranch.shuowenRaw).trim()
                                 Text(
-                                    text = "“${UnicodeSpan.normalizeDisplayCjk(activeBranch.shuowenRaw).trim()}”",
+                                    text = if (rawQuote.endsWith("”") || rawQuote.endsWith("」")) rawQuote else "“$rawQuote”",
                                     fontFamily = readingFont,
                                     fontSize = 16.sp,
                                     lineHeight = 23.sp,

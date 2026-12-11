@@ -472,7 +472,7 @@ fun PassageReaderScreenContent(
                                 val spanStyle = if (isClozeMode && !isRevealedCloze) {
                                     SpanStyle(
                                         color = colors.primary,
-                                        background = colors.primaryContainer.copy(alpha = 0.7f),
+                                        textDecoration = TextDecoration.Underline,
                                         fontWeight = FontWeight.Bold
                                     )
                                 } else {
@@ -485,7 +485,8 @@ fun PassageReaderScreenContent(
                                 }
                                 pushStyle(spanStyle)
                                 if (isClozeMode && !isRevealedCloze) {
-                                    append("【${seg.text}】")
+                                    val blankCount = seg.text.codePointCount(0, seg.text.length).coerceIn(1, 4)
+                                    append("＿".repeat(blankCount))
                                 } else {
                                     append(seg.text)
                                 }
