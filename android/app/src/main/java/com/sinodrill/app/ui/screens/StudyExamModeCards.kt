@@ -387,19 +387,7 @@ fun PunctuationDrillContent(
         }
     }
 
-    if (!state.hasSubmitted) {
-        Button(
-            onClick = onSubmit,
-            enabled = state.punctSelectedBreaks.isNotEmpty(),
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp),
-            shape = RoundedCornerShape(radii.md),
-            colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
-        ) {
-            Text("提交断句 (${state.punctSelectedBreaks.size} 处)", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        }
-    } else {
+    if (state.hasSubmitted) {
         val grade = state.punctGrade
         val explanation = buildString {
             if (q.drill.clueSpans.isNotEmpty()) {
@@ -786,41 +774,6 @@ fun DictationDrillContent(
                         }
                     }
                 }
-            }
-
-            Button(
-                onClick = onSubmit,
-                enabled = state.dictBlankAnswers.size >= blanks.size,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-                shape = RoundedCornerShape(radii.md),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
-            ) {
-                Text(
-                    text = if (state.dictBlankAnswers.size >= blanks.size) {
-                        "提交默写判卷"
-                    } else {
-                        "请先填满全部 ${blanks.size} 空 (${state.dictBlankAnswers.size}/${blanks.size})"
-                    },
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-        } else {
-            Button(
-                onClick = {
-                    focusManager.clearFocus()
-                    onSubmit()
-                },
-                enabled = state.dictBlindInput.isNotBlank(),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-                shape = RoundedCornerShape(radii.md),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
-            ) {
-                Text("提交全句 Diff 判卷", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     } else {

@@ -222,8 +222,8 @@ class QuizEngineAndPackTest {
         assertEquals(274, coreEntries)
         assertEquals(933, coreSenses)
         assertEquals(2684, coreSentences)
-        assertEquals(10075, extraEntries)
-        assertEquals(10624, extraSenses)
+        assertEquals(10506, extraEntries)
+        assertEquals(11839, extraSenses)
         assertEquals(1037, extraSentences)
         assertEquals(109, totalDrills)
         assertEquals(250, totalPunctDrills)
@@ -414,7 +414,7 @@ class QuizEngineAndPackTest {
 
         val db = Room.databaseBuilder(context, SinoDrillDatabase::class.java, dbName)
             .allowMainThreadQueries()
-            .addMigrations(SinoDrillDatabase.MIGRATION_1_2)
+            .addMigrations(SinoDrillDatabase.MIGRATION_1_2, SinoDrillDatabase.MIGRATION_2_3)
             .addCallback(SinoDrillDatabase.FTS_CALLBACK)
             .build()
 

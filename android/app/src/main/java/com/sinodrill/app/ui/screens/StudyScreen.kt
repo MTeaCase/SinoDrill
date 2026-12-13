@@ -67,6 +67,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -382,82 +383,156 @@ fun StudyScreenContent(
         },
         bottomBar = {
             val q = state.question
-            val isExamInteractive = q is BuiltQuestion.PunctuationDrillQuestion ||
-                q is BuiltQuestion.DictationDrillQuestion
-            if (q != null && (!isExamInteractive || state.hasSubmitted)) {
+            val focusManager = LocalFocusManager.current
+            if (q != null) {
                 Surface(
                     color = colors.surface,
                     border = BorderStroke(1.dp, colors.divider),
                     modifier = Modifier.navigationBarsPadding()
                 ) {
                     if (!state.hasSubmitted) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 9.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            val entryId = when (q) {
-                                is BuiltQuestion.ContextChoice -> q.entry.entryId
-                                is BuiltQuestion.SameCharCompare4Choice -> q.entry.entryId
-                                is BuiltQuestion.SameCharCompareBinary -> q.entry.entryId
-                                is BuiltQuestion.GrammarDrillQuestion -> q.drill.entryId
-                                is BuiltQuestion.PunctuationDrillQuestion,
-                                is BuiltQuestion.DictationDrillQuestion -> null
-                            }
-                            val senseId = when (q) {
-                                is BuiltQuestion.ContextChoice -> q.sense.senseId
-                                is BuiltQuestion.SameCharCompare4Choice -> q.targetSense.senseId
-                                is BuiltQuestion.SameCharCompareBinary -> q.targetSense.senseId
-                                is BuiltQuestion.GrammarDrillQuestion,
-                                is BuiltQuestion.PunctuationDrillQuestion,
-                                is BuiltQuestion.DictationDrillQuestion -> null
-                            }
-                            OutlinedButton(
-                                onClick = {
-                                    if (entryId != null) {
-                                        onOpenEntryDetail(entryId, senseId)
-                                    } else {
-                                        onRequestHint()
+                        when (q) {
+                            is BuiltQuestion.PunctuationDrillQuestion -> {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 9.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    OutlinedButton(
+                                        onClick = onRequestHint,
+                                        modifier = Modifier.heightIn(min = 46.dp),
+                                        shape = RoundedCornerShape(radii.md),
+                                        border = BorderStroke(1.dp, colors.border)
+                                    ) {
+                                        Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = colors.info, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(4.dp))
+                                        Text("思路提示", fontSize = 13.sp, color = colors.textPrimary)
                                     }
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 46.dp),
-                                shape = RoundedCornerShape(radii.md),
-                                border = BorderStroke(1.dp, colors.border)
-                            ) {
-                                Icon(
-                                    if (entryId != null) Icons.Outlined.AccountTree else Icons.AutoMirrored.Outlined.HelpOutline,
-                                    contentDescription = null,
-                                    tint = colors.secondary,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = if (entryId != null) "字源图谱" else "提示线索",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = colors.textPrimary
-                                )
+                                    Button(
+                                        onClick = onSubmitPunctuation,
+                                        enabled = state.punctSelectedBreaks.isNotEmpty(),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 46.dp),
+                                        shape = RoundedCornerShape(radii.md),
+                                        colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
+                                    ) {
+                                        Text("提交断句 (${state.punctSelectedBreaks.size} 处)", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
                             }
+                            is BuiltQuestion.DictationDrillQuestion -> {
+                                val blanksCount = q.drill.errorProneBlanks.size
+                                val canSubmit = if (state.dictSubMode == "tiles") {
+                                    state.dictBlankAnswers.size >= blanksCount
+                                } else {
+                                    state.dictBlindInput.isNotBlank()
+                                }
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 9.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    OutlinedButton(
+                                        onClick = onRequestHint,
+                                        modifier = Modifier.heightIn(min = 46.dp),
+                                        shape = RoundedCornerShape(radii.md),
+                                        border = BorderStroke(1.dp, colors.border)
+                                    ) {
+                                        Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = colors.info, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(4.dp))
+                                        Text(if (state.dictSubMode == "tiles") "易错提示" else "首字提示", fontSize = 13.sp, color = colors.textPrimary)
+                                    }
+                                    Button(
+                                        onClick = {
+                                            focusManager.clearFocus()
+                                            onSubmitDictation()
+                                        },
+                                        enabled = canSubmit,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 46.dp),
+                                        shape = RoundedCornerShape(radii.md),
+                                        colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
+                                    ) {
+                                        val ctaLabel = when {
+                                            state.dictSubMode != "tiles" -> "提交全句 Diff 判卷"
+                                            canSubmit -> "提交默写判卷"
+                                            else -> "请填满 $blanksCount 空 (${state.dictBlankAnswers.size}/$blanksCount)"
+                                        }
+                                        Text(ctaLabel, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
+                            }
+                            else -> {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 9.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    val entryId = when (q) {
+                                        is BuiltQuestion.ContextChoice -> q.entry.entryId
+                                        is BuiltQuestion.SameCharCompare4Choice -> q.entry.entryId
+                                        is BuiltQuestion.SameCharCompareBinary -> q.entry.entryId
+                                        is BuiltQuestion.GrammarDrillQuestion -> q.drill.entryId
+                                        else -> null
+                                    }
+                                    val senseId = when (q) {
+                                        is BuiltQuestion.ContextChoice -> q.sense.senseId
+                                        is BuiltQuestion.SameCharCompare4Choice -> q.targetSense.senseId
+                                        is BuiltQuestion.SameCharCompareBinary -> q.targetSense.senseId
+                                        else -> null
+                                    }
+                                    OutlinedButton(
+                                        onClick = {
+                                            if (entryId != null) {
+                                                onOpenEntryDetail(entryId, senseId)
+                                            } else {
+                                                onRequestHint()
+                                            }
+                                        },
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 46.dp),
+                                        shape = RoundedCornerShape(radii.md),
+                                        border = BorderStroke(1.dp, colors.border)
+                                    ) {
+                                        Icon(
+                                            if (entryId != null) Icons.Outlined.AccountTree else Icons.AutoMirrored.Outlined.HelpOutline,
+                                            contentDescription = null,
+                                            tint = colors.secondary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            text = if (entryId != null) "字源图谱" else "提示线索",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = colors.textPrimary
+                                        )
+                                    }
 
-                            Surface(
-                                onClick = onQuickEasyAndAdvance,
-                                modifier = Modifier
-                                    .weight(0.95f)
-                                    .heightIn(min = 46.dp),
-                                shape = RoundedCornerShape(radii.md),
-                                color = colors.surfaceVariant,
-                                border = BorderStroke(1.dp, colors.accentSeal.copy(alpha = 0.45f))
-                            ) {
-                                Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
-                                    Text(
-                                        text = "太简单 · 斩",
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = colors.accentSeal
-                                    )
+                                    Surface(
+                                        onClick = onQuickEasyAndAdvance,
+                                        modifier = Modifier
+                                            .weight(0.95f)
+                                            .heightIn(min = 46.dp),
+                                        shape = RoundedCornerShape(radii.md),
+                                        color = colors.surfaceVariant,
+                                        border = BorderStroke(1.dp, colors.accentSeal.copy(alpha = 0.45f))
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
+                                            Text(
+                                                text = "太简单 · 斩",
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = colors.accentSeal
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }

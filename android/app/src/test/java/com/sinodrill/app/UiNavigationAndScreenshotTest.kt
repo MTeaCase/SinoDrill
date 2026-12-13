@@ -852,8 +852,8 @@ class UiNavigationAndScreenshotTest {
 
         activeScreen = "reader_cloze_lookup"
         composeRule.onNodeWithText("全库秒查 · 「业」").assertIsDisplayed()
-        composeRule.onNodeWithText("1. [字源] 以……为职业（意动用法）").assertIsDisplayed()
-        composeRule.onNodeWithText("2. [字源] 大版").assertIsDisplayed()
+        composeRule.onNodeWithText("职业，行业，生计", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("以……为职业（意动用法）", substring = true).assertIsDisplayed()
         capturePng("06b_passage_cloze_lookup_paper_light.png")
 
         currentThemeStyle = ThemeStyle.MINIMAL
