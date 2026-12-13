@@ -147,6 +147,14 @@ android {
                     "sinodrill.publicDir",
                     sharedPublicDir.absolutePath
                 )
+                it.systemProperty(
+                    "robolectric.dependency.repo.id",
+                    "gcs"
+                )
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2"
+                )
             }
         }
     }
