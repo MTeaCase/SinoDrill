@@ -36,7 +36,21 @@ export type TextbookVolume =
   | 'hs_opt3';
 
 export type FsrsStateString = 'New' | 'Learning' | 'Review' | 'Relearning';
-export type ExerciseMode = 'context_choice' | 'same_char_compare' | 'grammar_drill';
+export type ExerciseMode =
+  | 'context_choice'
+  | 'same_char_compare'
+  | 'grammar_drill'
+  | 'punctuation_drill'
+  | 'dictation_drill';
+
+export type ExamType = 'zhongkao' | 'gaokao' | 'custom';
+
+export interface ExamGoal {
+  enabled: boolean;
+  examType: ExamType;
+  label: string;
+  targetDate: string;
+}
 
 export interface RegistryPackItem {
   pack_id: string;
@@ -58,6 +72,8 @@ export interface RegistryPackItem {
     sentences?: number;
     grammar_drills?: number;
     passages?: number;
+    punctuation_drills?: number;
+    dictation_drills?: number;
     audio_clips?: number;
   };
 }
@@ -78,6 +94,8 @@ export interface ShardDescriptor {
     | 'grammar_drills'
     | 'passages'
     | 'glyphs_seal'
+    | 'punctuation_drills'
+    | 'dictation_drills'
     | 'audio_index'
     | 'audio_bundle';
   file: string;
@@ -106,6 +124,8 @@ export interface PackManifest {
     grammar_drills: number;
     passages: number;
     seal_glyphs: number;
+    punctuation_drills?: number;
+    dictation_drills?: number;
     audio_clips?: number;
   };
   shards: ShardDescriptor[];
@@ -249,6 +269,55 @@ export interface GrammarDrill {
   verified?: boolean;
 }
 
+export interface ClueSpan {
+  span: [number, number];
+  label: string;
+  explanation: string;
+}
+
+export interface PunctuationDrill {
+  drill_id: string;
+  pack_id: string;
+  raw_text: string;
+  punctuated_text: string;
+  break_indices: number[];
+  acceptable_extra_breaks?: number[];
+  candidate_slots?: number[];
+  clue_spans: ClueSpan[];
+  translation: string;
+  source: SentenceSource;
+  stage_tags: StageTag[];
+  difficulty: 1 | 2 | 3;
+  context_pinyin: ContextPinyinItem[];
+  tts_text: string;
+  audio_key: string;
+  verified: boolean;
+}
+
+export interface ErrorProneBlank {
+  span: [number, number];
+  char: string;
+  distractors: string[];
+  tip: string;
+}
+
+export interface DictationDrill {
+  drill_id: string;
+  pack_id: string;
+  genre: 'prose' | 'poetry';
+  scenario_prompt: string;
+  quote_text: string;
+  error_prone_blanks: ErrorProneBlank[];
+  translation: string;
+  source: SentenceSource;
+  stage_tags: StageTag[];
+  difficulty: 1 | 2 | 3;
+  context_pinyin: ContextPinyinItem[];
+  tts_text: string;
+  audio_key: string;
+  verified: boolean;
+}
+
 export interface PassageAnnotation {
   span: [number, number];
   surface: string;
@@ -386,6 +455,7 @@ export interface UserSettings {
   dailyReviewLimit: number;
   enableFuzz: boolean;
   autoPlayTts: boolean;
+  examGoal?: ExamGoal | null;
 }
 
 export interface BackupSettingsPayload {
@@ -397,6 +467,7 @@ export interface BackupSettingsPayload {
   dailyReviewLimit: number;
   enableFuzz?: boolean;
   autoPlayTts?: boolean;
+  examGoal?: ExamGoal | null;
 }
 
 export interface BackupV1 {

@@ -1,8 +1,10 @@
 import type {
+  DictationDrill,
   DrillFsrsState,
   Entry,
   ExerciseMode,
   GrammarDrill,
+  PunctuationDrill,
   ReviewLogRecord,
   Sense,
   SenseFsrsState,
@@ -67,11 +69,23 @@ export interface GrammarDrillQuestion {
   }>;
 }
 
+export interface PunctuationDrillQuestion {
+  mode: 'punctuation_drill';
+  drill: PunctuationDrill;
+}
+
+export interface DictationDrillQuestion {
+  mode: 'dictation_drill';
+  drill: DictationDrill;
+}
+
 export type BuiltQuestion =
   | ContextChoiceQuestion
   | SameCharCompare4ChoiceQuestion
   | SameCharCompareBinaryQuestion
-  | GrammarDrillQuestion;
+  | GrammarDrillQuestion
+  | PunctuationDrillQuestion
+  | DictationDrillQuestion;
 
 /** Deterministic FNV-1a 32-bit hash for reproducible mode selection and sorting */
 export function deterministicHash(input: string): number {
@@ -133,6 +147,9 @@ export function buildDailySessionQueue(input: QueueBuilderInput): QueueStats {
   const todayReviewIds = new Set<string>();
 
   for (const log of input.reviewLogs) {
+    if (log.exercise_mode === 'punctuation_drill' || log.exercise_mode === 'dictation_drill') {
+      continue;
+    }
     const t = new Date(log.reviewed_at).getTime();
     if (t < dayStartMs) continue;
     const key = `${log.target_type}:${log.target_id}`;
@@ -626,4 +643,84 @@ export function updateRecentSentenceIds(
   chosenSentenceId: string
 ): string[] {
   return [chosenSentenceId, ...previous.filter((id) => id !== chosenSentenceId)].slice(0, 10);
+}
+
+/**
+ * Independent FSRS-6 daily queue builder for v1.2 Punctuation & Dictation drills (`drill_states`).
+ */
+export function buildExamDrillSessionQueue(params: {
+  mode: 'punctuation_drill' | 'dictation_drill';
+  drillIds: string[];
+  drillStatesById: Map<string, DrillFsrsState>;
+  reviewLogs: ReviewLogRecord[];
+  dailyNewLimit: number;
+  dailyReviewLimit: number;
+  now: Date;
+}): QueueStats {
+  const dayStartMs = getStudyDayStart(params.now).getTime();
+  const todayNewIds = new Set<string>();
+  const todayReviewIds = new Set<string>();
+
+  for (const log of params.reviewLogs) {
+    if (log.exercise_mode !== params.mode) continue;
+    const t = new Date(log.reviewed_at).getTime();
+    if (t < dayStartMs) continue;
+    if (log.state_before === 'New') todayNewIds.add(log.target_id);
+    else if (log.state_before === 'Review') todayReviewIds.add(log.target_id);
+  }
+
+  const remainingNewBudget = Math.max(0, params.dailyNewLimit - todayNewIds.size);
+  const remainingReviewBudget = Math.max(0, params.dailyReviewLimit - todayReviewIds.size);
+
+  const bucketA: QueuedStudyItem[] = [];
+  const bucketBDue: Array<{ item: QueuedStudyItem; dueMs: number }> = [];
+  const bucketC: QueuedStudyItem[] = [];
+  const nowMs = params.now.getTime();
+
+  for (const drillId of params.drillIds) {
+    const st = params.drillStatesById.get(drillId);
+    if (!st || st.state === 'New') {
+      bucketC.push({
+        targetType: 'drill',
+        targetId: drillId,
+        bucket: 'new',
+        mode: params.mode,
+      });
+    } else if (st.state === 'Learning' || st.state === 'Relearning') {
+      if (new Date(st.due).getTime() <= nowMs) {
+        bucketA.push({
+          targetType: 'drill',
+          targetId: drillId,
+          bucket: 'learning',
+          mode: params.mode,
+        });
+      }
+    } else if (st.state === 'Review') {
+      const dueMs = new Date(st.due).getTime();
+      if (dueMs <= nowMs) {
+        bucketBDue.push({
+          item: {
+            targetType: 'drill',
+            targetId: drillId,
+            bucket: 'review',
+            mode: params.mode,
+          },
+          dueMs,
+        });
+      }
+    }
+  }
+
+  bucketBDue.sort((a, b) => a.dueMs - b.dueMs);
+  const bucketB = bucketBDue.slice(0, remainingReviewBudget).map((x) => x.item);
+  const bucketCTrimmed = bucketC.slice(0, remainingNewBudget);
+
+  return {
+    dueLearning: bucketA.length,
+    dueReview: bucketBDue.length,
+    newRemaining: bucketCTrimmed.length,
+    todayNewDone: todayNewIds.size,
+    todayReviewDone: todayReviewIds.size,
+    queue: [...bucketA, ...bucketB, ...bucketCTrimmed],
+  };
 }

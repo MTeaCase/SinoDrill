@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, ChevronRight, Download, History, Search, X } from 'lucide-react';
+import { Bookmark, BookOpen, ChevronRight, Download, History, Search, X } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { getTextbookFullLabel, getTextbookShortLabel } from '@/core/labels';
 import { getLastPassageId } from '@/core/readerPrefs';
@@ -22,6 +22,7 @@ export function PassagesPage() {
 
   const passages = useLiveQuery(() => db.passages.toArray(), []);
   const installedPacks = useLiveQuery(() => db.installed_packs.toArray(), []);
+  const bookmarksCount = useLiveQuery(() => db.bookmarks.count(), []);
 
   const installedSet = useMemo(
     () => new Set((installedPacks ?? []).map((p) => p.pack_id)),
@@ -93,11 +94,20 @@ export function PassagesPage() {
   return (
     <AppShell>
       <header className="sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm px-4 pt-4 pb-3 space-y-2.5 border-b border-[var(--sd-divider)]">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h1 className="text-lg font-bold font-reading">统编版初高中课文精读</h1>
-          <span className="text-xs text-[var(--sd-text-muted)] tabular-nums">
-            已安装 {passages?.length ?? 0} 篇（11 册 101 篇）
-          </span>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/bookmarks"
+              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1"
+            >
+              <Bookmark className="w-3 h-3" />
+              收藏夹（{bookmarksCount ?? 0}）
+            </Link>
+            <span className="text-xs text-[var(--sd-text-muted)] tabular-nums hidden sm:inline">
+              已安装 {passages?.length ?? 0} 篇
+            </span>
+          </div>
         </div>
 
         {/* Passage Search */}

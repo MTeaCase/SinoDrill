@@ -202,3 +202,40 @@ See [DEPLOY_EDGEONE_R2.md](DEPLOY_EDGEONE_R2.md) for full deployment details.
 | `VITE_PACK_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org/packs` | **Required for GitHub Pages subpath (`/SinoDrill/`)**: `packManager.ts` MUST resolve `registry.json` and shard URLs against `import.meta.env.VITE_PACK_BASE_URL \|\| `${import.meta.env.BASE_URL}packs`` (never hardcode root `/packs/...`). Large/audio packs may use `https://sinodrill-cdn.mteacase.dpdns.org/packs`. |
 | `VITE_SYNC_API_BASE_URL` | `https://sinodrill-edge.mteacase.dpdns.org` | Cloud sync endpoints: `POST /api/sync/push` and `GET /api/sync/pull` (send `If-None-Match` with stored `ETag` for `304 Not Modified`, pass high-entropy Sync Key per `DEPLOY_EDGEONE_R2.md`). |
 | Live Web URL | `https://mteacase.github.io/SinoDrill/` | Auto-deployed via `.github/workflows/deploy-pages.yml` (`GH_PAGES_BASE=/SinoDrill/`). |
+
+---
+
+## 9. v1.2 Feature & Storage Additions
+
+### 9.1 Dexie Additive Schema Upgrade (v2)
+Add two pack-owned content tables in `web/src/db/schema.ts` without modifying user tables:
+```ts
+this.version(2).stores({
+  punctuation_drills: 'drill_id, pack_id, difficulty, *stage_tags',
+  dictation_drills: 'drill_id, pack_id, genre, difficulty, *stage_tags',
+});
+```
+Update `packManager.ts` to handle `kind: "punctuation_drills"` and `kind: "dictation_drills"` shards identically to `grammar_drills` (SHA-256 verification before JSON parse + atomic Dexie transaction; uninstall deletes rows by `pack_id` without touching `drill_states`).
+
+### 9.2 Study Top Mode Switcher (`刷词 / 断句 / 默写`) & Pre-Bundled `extra-exam-v1`
+- Add a top segmented mode switcher on `/study`: **`刷词`** (existing Vocabulary + Same-Char + Grammar), **`断句`** (`punctuation_drill`, toggling `自由插 /` vs `新高考 A–H 涂卡`), and **`默写`** (`dictation_drill`, toggling `易错字挖空点选` vs `全句键盘盲写 Diff`, filterable by `全部 / 文言文 / 古诗词`).
+- `extra-exam-v1` (`bundled: true`) is pre-bundled with Web static assets and auto-imported into Dexie during bootstrap alongside `core-exam-v1` (with SHA-256 verification and automatic OTA update check against `VITE_PACK_BASE_URL/registry.json`). If a user opens `断句`/`默写` before `extra-exam-v1` is built in dev mode, degrade cleanly with a lightweight empty/refresh card.
+
+### 9.3 Unified Mistake Notebook, Error Diagnosis & Passage Bookmarks
+- **Stats / Mistake Notebook (`/stats` or `/mistakes`)**:
+  - Implement the deterministic active-mistake rule from `docs/QUIZ_ENGINE_SPEC.md §6.3` across all 5 `exercise_mode` values.
+  - Display **Error Diagnosis** charts/cards (mistake distribution by mode, weak `grammar_tags`, and frequently missed `error_prone_blanks`), active vs. resolved filter tabs, and a 1-tap **"一键重练错题"** CTA launching `/study?mode=mistakes`.
+- **Passage Bookmark Manager**:
+  - In `/passages/:passageId`, add a 1-tap **"收藏生词"** button inside the clickable annotation drawer (writes to Dexie `bookmarks` with `target_type: "sense" | "entry"` and optional `note` storing `《passage.title》`).
+  - Surface a **生词收藏夹** view (accessible from `/lexicon` and `/passages`) supporting removal, dictionary jump, and 1-tap targeted review.
+
+### 9.4 Dashboard Exam Countdown Badge
+- Persist optional `settings.examGoal` (`enabled`, `examType: "zhongkao" | "gaokao" | "custom"`, `label`, `targetDate: "YYYY-MM-DD"`) in Dexie `settings` and `sinodrill-backup-v1.json`.
+- Configure in `/settings` (with quick presets for 中考 / 高考 / 自定义) and display a compact **Exam Countdown Badge** on `/` (Dashboard) computed strictly in `UTC+08:00` (`Asia/Shanghai`), clamping `< 0` days to `0` with `"已开考/已结束"`.
+
+### 9.5 Vitest Cross-Platform Parity Assertions
+- Extend the Vitest suite (e.g., `web/src/engine/__tests__/parity.test.ts`) to import `../public/schema/parity_test_vectors.json` and assert 100% pass rate on all `v1_2_vectors`:
+  - `punctuation_grading_cases` (including half-open prefix `/` slicing and CJK Ext B surrogate-pair code-point indexing),
+  - `dictation_grading_cases.blank_tile_cases` and `blind_write_diff_cases` (`normalizeForDictation`, char-level diff, `missed_error_prone_blanks`, rating),
+  - `mistake_notebook_cases`,
+  - `exam_countdown_cases`.

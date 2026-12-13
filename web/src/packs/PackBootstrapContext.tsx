@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { db, ensureDefaultSettings } from '@/db/schema';
 import type { PackRegistry, RegistryPackItem } from '@/types/contracts';
 import {
+  EXTRA_EXAM_PACK_ID,
   fetchPackRegistry,
   installOrUpdatePack,
   rebuildLexiconIndex,
@@ -52,6 +53,29 @@ export function PackBootstrapProvider({ children }: { children: React.ReactNode 
           await rebuildLexiconIndex(db);
         }
       }
+
+      // v1.2 Pre-bundled extra-exam-v1 (punctuation_drills + dictation_drills) with graceful dev degradation
+      const extraExamItem = reg.packs.find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
+      if (extraExamItem) {
+        try {
+          const [installedExam, punctCount, dictCount] = await Promise.all([
+            db.installed_packs.get(EXTRA_EXAM_PACK_ID),
+            db.punctuation_drills.count(),
+            db.dictation_drills.count(),
+          ]);
+          if (
+            !installedExam ||
+            installedExam.version !== extraExamItem.version ||
+            punctCount === 0 ||
+            dictCount === 0
+          ) {
+            await installOrUpdatePack(db, extraExamItem, reg.base_url, (p) => setProgress(p));
+          }
+        } catch (examErr) {
+          console.warn('[SinoDrill] extra-exam-v1 bundled bootstrap skipped:', examErr);
+        }
+      }
+
       setProgress(null);
       setReady(true);
     } catch (err) {

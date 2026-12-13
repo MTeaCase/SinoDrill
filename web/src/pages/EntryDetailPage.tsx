@@ -36,9 +36,9 @@ export function parseShuowenPlain(plain: string): ParsedShuowenPlain {
     duanIdx >= 0 ? clean.slice(duanIdx + duanMarker.length).trim() || null : null;
 
   const beforeDuan =
-    duanIdx >= 0 ? clean.slice(0, duanIdx).trim().replace(/；+$/, '') : clean;
+    duanIdx >= 0 ? clean.slice(0, duanIdx).trim().replace(/[；｜|]+$/, '') : clean;
   const segments = beforeDuan
-    .split('；')
+    .split(/[；｜|]/)
     .map((s) => s.trim())
     .filter(Boolean);
 

@@ -3,19 +3,19 @@
   "pack_id": "extra-shuowen-dict-v1",
   "pack_type": "extra",
   "title": "《说文解字》全库与统编教材扩展词典",
-  "description": "按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字、段注摘要与反切，以及统编版全 11 册课下注释单字/复音词聚合（共 10075 词条、10624 义项、1037 教材例证），专为毫秒级全库检索与点字即查打造，不污染 FSRS 考纲刷题队列。",
-  "version": "1.0.0",
+  "description": "按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字（规范简体展示 + 原文反切段注），以及统编版全 11 册课下注释单字/复音词聚合（共 10506 词条、11839 义项、1037 教材例证），专为毫秒级全库检索与点字即查打造，不污染 FSRS 考纲刷题队列。",
+  "version": "1.1.0",
   "min_app_version": "1.0.0",
   "curriculum_standard": "CN-TongBian-2024",
-  "built_at": "2026-12-11T12:52:28Z",
+  "built_at": "2026-12-11T23:27:24Z",
   "stage_coverage": [
     "junior",
     "senior"
   ],
   "counts": {
     "wordbooks": 0,
-    "entries": 10075,
-    "senses": 10624,
+    "entries": 10506,
+    "senses": 11839,
     "sentences": 1037,
     "grammar_drills": 0,
     "passages": 0,
@@ -32,93 +32,100 @@
     {
       "kind": "entries",
       "file": "entries_01.json",
-      "sha256": "4fd60d7ee290aff720aab222257661cb6fd69b42c3cf6861b509cc72c58f2f48",
-      "size_bytes": 1255574,
+      "sha256": "ee75ed771c8271d805756c19d947a51d1669ac526533c27ac5d7663ac7cb9349",
+      "size_bytes": 1352848,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_02.json",
-      "sha256": "e5ab871a8be4e2fe33ff80629bbb33224a033290019ef9065c1fa158f4c03f8c",
-      "size_bytes": 1015714,
+      "sha256": "04e42f398dbfc41e2314053aad09e8c8d61bb424719a061d16c6588990b1a31b",
+      "size_bytes": 1015781,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_03.json",
-      "sha256": "de0f2aa79d403ac07a4b22e2effe661945858df419b2a5f3f9636b67380c06cd",
-      "size_bytes": 1115554,
+      "sha256": "d88d8cc8b126e41d3a0211f79398ab361902bd7a7663b94d738c6d790cae5993",
+      "size_bytes": 1123109,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_04.json",
-      "sha256": "0c46262e47d0d6a26a3c8323a1e8096f551593f628b63702bfc2477f2eb33907",
-      "size_bytes": 1108799,
+      "sha256": "e12b792e5d30d7f11b483171562f4912bc34d213f7b43a191a4927a549ae1049",
+      "size_bytes": 1125177,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_05.json",
-      "sha256": "ffa80a4d05b83afe9449b183d550c930234e870147765082baee5963f456539d",
-      "size_bytes": 1097354,
+      "sha256": "5b293a4879fa44af31ea0bc028b30ec3a6d99933326e479a69495b41484318d8",
+      "size_bytes": 1112546,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_06.json",
-      "sha256": "1d135e90aad996cdad5b849726927cb93dcf7b287717810e351c65eea04b3006",
-      "size_bytes": 1134662,
+      "sha256": "7502195af142391d6cd24d1bd9c3b2ea62bd122ad018d792c74577d57c4ea80b",
+      "size_bytes": 1141501,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_07.json",
-      "sha256": "b0f15f375375075ce1ab8f731c8250ff49df17a9f5c666aca8eb61f04c6a6af9",
-      "size_bytes": 1112078,
+      "sha256": "30b0672b00c0138af6d66275a89198161c2ad46cd9c7c79f2804390cf682859c",
+      "size_bytes": 1113455,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_08.json",
-      "sha256": "1a6bd3786a6a35ebf95a6ca046e8375f4022b33c5fe1f26baeca90202e9a8d0b",
-      "size_bytes": 1118392,
+      "sha256": "d6420bf6ec8cf8fb08e09b5943c1b441c2cfab0388f22da25f0d3d8d31dc44b0",
+      "size_bytes": 1123601,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_09.json",
-      "sha256": "09257a04b48498ccf58786b40c468bf88b957ba2eb05dc7c0ba0e6a516f87d8c",
-      "size_bytes": 1092925,
+      "sha256": "9b37e4125f3f911cd5fcda9b14ea8b7c2e4bfe445532c3c64c91d26add86ad84",
+      "size_bytes": 1103133,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_10.json",
-      "sha256": "2398dadcd20b872dd38bd91c345ce9bd7cd676cd7a9e09937edbecb47d6294f4",
-      "size_bytes": 1092882,
+      "sha256": "b8619b4e628479b520fc6ac647d703e9c39c1e973a515a75b1690700c77e7c22",
+      "size_bytes": 1103391,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_11.json",
-      "sha256": "025f991fabb630a76b9c28fcf174e7564197fb5421f36690a7bb1774a64dbd9d",
-      "size_bytes": 1115530,
+      "sha256": "14eabe1d8087e7618b7f329821c0283db55469b84505ed26dee74f1527ecffbe",
+      "size_bytes": 1113950,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_12.json",
-      "sha256": "baba6985d312b2f5ad34a101d1aa989a7321d852e10693b593a91e3420dcb3dc",
-      "size_bytes": 1079207,
+      "sha256": "4ad1bf49f8eb7172c5857eafe06bbd1a1b54f1a950100b6ba7b8eb33a9cb0051",
+      "size_bytes": 1079553,
       "item_count": 800
     },
     {
       "kind": "entries",
       "file": "entries_13.json",
-      "sha256": "73b00b6e44d06ec8ff3ab8f84df9fca8a71ca31267939914f41f66dbb557e8c0",
-      "size_bytes": 646868,
-      "item_count": 475
+      "sha256": "6c96a37c71b454f6672e5c444d9db6f803d139b4b296d1f74650be6381eac591",
+      "size_bytes": 986912,
+      "item_count": 800
+    },
+    {
+      "kind": "entries",
+      "file": "entries_14.json",
+      "sha256": "3f48a3ee6feea9a2ff41d19f55c4c20b54a437ba57cbee03070cf002bd096774",
+      "size_bytes": 96888,
+      "item_count": 106
     },
     {
       "kind": "sentences",

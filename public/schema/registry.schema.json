@@ -177,7 +177,9 @@
             "sentences": { "type": "integer", "minimum": 0 },
             "grammar_drills": { "type": "integer", "minimum": 0 },
             "passages": { "type": "integer", "minimum": 0 },
-            "audio_clips": { "type": "integer", "minimum": 0 }
+            "audio_clips": { "type": "integer", "minimum": 0 },
+            "punctuation_drills": { "type": "integer", "minimum": 0 },
+            "dictation_drills": { "type": "integer", "minimum": 0 }
           }
         }
       },

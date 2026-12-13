@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type {
   BookmarkRecord,
+  DictationDrill,
   DrillFsrsState,
   Entry,
   GrammarDrill,
@@ -8,6 +9,7 @@ import type {
   InstalledShard,
   LexiconIndexRecord,
   Passage,
+  PunctuationDrill,
   ReviewLogRecord,
   SealGlyph,
   Sense,
@@ -38,6 +40,8 @@ export class SinoDrillDB extends Dexie {
   grammar_drills!: Table<GrammarDrill, string>;
   passages!: Table<Passage, string>;
   seal_glyphs!: Table<SealGlyph, string>;
+  punctuation_drills!: Table<PunctuationDrill, string>;
+  dictation_drills!: Table<DictationDrill, string>;
   lexicon_index!: Table<LexiconIndexRecord, string>;
   installed_packs!: Table<InstalledPack, string>;
   installed_shards!: Table<InstalledShard, [string, string]>;
@@ -77,6 +81,28 @@ export class SinoDrillDB extends Dexie {
       grammar_drills: 'drill_id, pack_id, drill_type, sub_type, entry_id, *stage_tags',
       passages: 'passage_id, pack_id, textbook_volume, stage',
       seal_glyphs: 'glyph_key, pack_id, char, trad_form',
+      lexicon_index:
+        'entry_id, pack_id, char, category, source_tier, has_textbook_align, *trad_forms, *pinyin_norm_tokens',
+      installed_packs: 'pack_id',
+      installed_shards: '[pack_id+file], pack_id, sha256',
+
+      sense_states: 'sense_id, state, due, [state+due]',
+      drill_states: 'drill_id, state, due, [state+due]',
+      review_logs: 'log_id, target_id, target_type, reviewed_at',
+      bookmarks: '[target_type+target_id], target_type, created_at',
+      settings: 'id',
+    });
+
+    this.version(3).stores({
+      wordbooks: 'wordbook_id, pack_id, stage, kind, textbook_volume, order',
+      entries: 'entry_id, pack_id, char, category, *stage_tags, *wordbook_ids',
+      senses: 'sense_id, entry_id, branch_id, pack_id, pos, conflict_group, *stage_tags',
+      sentences: 'sentence_id, sense_id, entry_id, pack_id, [sense_id+verified], *stage_tags',
+      grammar_drills: 'drill_id, pack_id, drill_type, sub_type, entry_id, *stage_tags',
+      passages: 'passage_id, pack_id, textbook_volume, stage',
+      seal_glyphs: 'glyph_key, pack_id, char, trad_form',
+      punctuation_drills: 'drill_id, pack_id, difficulty, *stage_tags',
+      dictation_drills: 'drill_id, pack_id, genre, difficulty, *stage_tags',
       lexicon_index:
         'entry_id, pack_id, char, category, source_tier, has_textbook_align, *trad_forms, *pinyin_norm_tokens',
       installed_packs: 'pack_id',

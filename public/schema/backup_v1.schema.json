@@ -118,6 +118,41 @@
         "autoPlayTts": {
           "type": "boolean",
           "default": false
+        },
+        "examGoal": {
+          "oneOf": [
+            { "$ref": "#/$defs/ExamGoal" },
+            { "type": "null" }
+          ],
+          "description": "Optional v1.2 countdown target (Zhongkao / Gaokao / custom exam date). Optional so pre-v1.2 backups remain 100% valid."
+        }
+      }
+    },
+    "ExamGoal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "examType",
+        "label",
+        "targetDate"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["zhongkao", "gaokao", "custom"]
+        },
+        "label": {
+          "type": "string"
+        },
+        "targetDate": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Target exam calendar date in YYYY-MM-DD (interpreted in UTC+08:00 Mainland China time)."
         }
       }
     },
@@ -223,7 +258,13 @@
         "target_id": { "type": "string", "minLength": 1 },
         "exercise_mode": {
           "type": "string",
-          "enum": ["context_choice", "same_char_compare", "grammar_drill"]
+          "enum": [
+            "context_choice",
+            "same_char_compare",
+            "grammar_drill",
+            "punctuation_drill",
+            "dictation_drill"
+          ]
         },
         "sentence_id": {
           "type": ["string", "null"],

@@ -119,7 +119,7 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
     schema_version: 1,
     exported_at: new Date().toISOString(),
     client_platform: 'web',
-    client_version: '1.0.0',
+    client_version: '1.2.0',
     fsrs_config_version: FSRS_CONFIG_VERSION,
     settings: {
       themeStyle: settings.themeStyle,
@@ -130,6 +130,7 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
       dailyReviewLimit: settings.dailyReviewLimit,
       enableFuzz: settings.enableFuzz,
       autoPlayTts: settings.autoPlayTts,
+      ...(settings.examGoal !== undefined ? { examGoal: settings.examGoal } : {}),
     },
     sense_states,
     drill_states,
@@ -262,6 +263,11 @@ export async function importBackup(
           dailyReviewLimit: backup.settings.dailyReviewLimit,
           enableFuzz: backup.settings.enableFuzz ?? currentSettings.enableFuzz,
           autoPlayTts: backup.settings.autoPlayTts ?? currentSettings.autoPlayTts,
+          ...(backup.settings.examGoal !== undefined
+            ? { examGoal: backup.settings.examGoal }
+            : currentSettings.examGoal !== undefined
+              ? { examGoal: currentSettings.examGoal }
+              : {}),
         };
         await database.settings.put(nextSettings);
       } else {

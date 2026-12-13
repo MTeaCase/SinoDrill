@@ -204,3 +204,46 @@ See [DEPLOY_EDGEONE_R2.md](DEPLOY_EDGEONE_R2.md) for full deployment details. Wi
   1. Check `latest_version_code > BuildConfig.VERSION_CODE`.
   2. Download APK to `cacheDir/updates/` trying `apk_url` first, then `fallback_urls[]`; verify ZIP magic bytes (`PK\x03\x04`, rejecting Gitee HTML login pages) AND exact `apk_sha256`.
   3. Request `Manifest.permission.REQUEST_INSTALL_PACKAGES` (`Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES` on Android 8+) and launch `Intent.ACTION_VIEW` with `FileProvider` URI (`application/vnd.android.package-archive`). If all mirrors fail, open `release_page_url` in system browser.
+
+---
+
+## 9. v1.2 Feature, Room Migration & Glance Widget Additions
+
+### 9.1 Non-Destructive Room Migration (`punctuation_drills` & `dictation_drills`)
+Bump `SinoDrillDatabase` version with an explicit `Migration` (NEVER use `fallbackToDestructiveMigration` so existing FSRS states are preserved) adding two content tables with **no foreign keys** from `drill_states`:
+
+| Table | Primary Key | Key Columns & Indexes |
+| :--- | :--- | :--- |
+| `punctuation_drills` | `drillId` | `packId`, `rawText`, `punctuatedText`, `breakIndicesJson`, `acceptableExtraBreaksJson`, `candidateSlotsJson`, `clueSpansJson`, `translation`, `sourceWork`, `sourceAuthor`, `sourceDynasty`, `textbookVolume`, `isTextbook`, `stageTagsJson`, `difficulty`, `contextPinyinJson`, `ttsText`, `audioKey`, `verified` (`@Index("packId")`, `@Index("difficulty")`) |
+| `dictation_drills` | `drillId` | `packId`, `genre`, `scenarioPrompt`, `quoteText`, `errorProneBlanksJson`, `translation`, `sourceWork`, `sourceAuthor`, `sourceDynasty`, `textbookVolume`, `isTextbook`, `stageTagsJson`, `difficulty`, `contextPinyinJson`, `ttsText`, `audioKey`, `verified` (`@Index("packId")`, `@Index("genre")`) |
+
+Extend `PackDownloadWorker` to ingest `kind == "punctuation_drills"` and `kind == "dictation_drills"` shards with the same `DigestInputStream` SHA-256 verification and `database.withTransaction` upsert flow.
+
+### 9.2 Study Mode Switcher (`刷词 / 断句 / 默写`) & Pre-Bundled `extra-exam-v1`
+- Extend the Gradle asset sync task to bundle `../public/packs/extra-exam-v1/` into APK `assets/packs/` alongside `core-exam-v1/` (skip gracefully if the directory is not yet generated during early dev). On first launch or v1.2 app upgrade, auto-import `extra-exam-v1` into Room inside a single transaction (updating `installed_packs`/`installed_shards`), while still allowing `PackDownloadWorker` to pull future OTA updates from `PACK_BASE_URL`.
+- Add a top segmented mode switcher (`SingleChoiceSegmentedButtonRow`) in the Study screen for **`刷词`**, **`断句`** (`自由插 /` + `新高考 A–H 涂卡`), and **`默写`** (`易错字挖空点选` + `全句键盘盲写 Diff`, filterable by `prose` / `poetry`), immediately usable offline out of the box.
+
+### 9.3 Unified Mistake Notebook, Passage Bookmarks & Exam Countdown
+- **Unified Mistake Notebook + Error Diagnosis (Stats)**:
+  - Apply the exact active-mistake filter (`docs/QUIZ_ENGINE_SPEC.md §6.3`) across all 5 `exercise_mode` types, show mode/tag weakness breakdown, and offer 1-tap **"一键重练错题"**.
+- **Passage Bookmarks**:
+  - Add a 1-tap **"收藏生词"** toggle in the Passage Reader annotation bottom sheet writing to Room `bookmarks` (`targetType = "sense" | "entry"`, optional `note` = source passage title), plus a **生词收藏夹** screen/tab with targeted drill launch.
+- **Exam Countdown**:
+  - Persist optional `examGoal` (`enabled`, `examType`, `label`, `targetDate`) in Preferences DataStore and `sinodrill-backup-v1.json`.
+  - Compute countdown strictly in `ZoneId.of("Asia/Shanghai")` (`UTC+08:00`), clamping `< 0` days to `0` with `"已开考/已结束"`, and display a badge on the Dashboard screen.
+
+### 9.4 Jetpack Glance Home Screen Widget (`每日一字 + 今日待复习角标`)
+Add `androidx.glance:glance-appwidget` and `androidx.glance:glance-material3` to ship a lightweight, offline-first home screen widget (`SinoDrillDailyWidget : GlanceAppWidget` + `SinoDrillDailyWidgetReceiver : GlanceAppWidgetReceiver`):
+- **Content**:
+  - **每日一字**: Deterministic daily classical headword selected by `Asia/Shanghai` date hash from installed `entries` (`char`, `pinyin`, primary `gloss`, and short textbook quote).
+  - **今日待复习角标**: Live count of due cards (`sense_states` + `drill_states` where `dueEpochMs <= now` and `state != "New"`), rendered as a themed pill badge (styled cleanly for both Light and Dark system palettes matching `tokens.json`).
+- **Refresh & Deep Links**:
+  - Call `SinoDrillDailyWidget().updateAll(context)` whenever a review session commits or a pack installs, plus schedule a lightweight periodic `WorkManager` refresh (`ExistingPeriodicWorkPolicy.KEEP`, e.g., every 6 hours / post-midnight CST rollover).
+  - Tapping the daily character opens `/lexicon/{entryId}`; tapping the due badge or CTA opens `/study`.
+
+### 9.5 JUnit Cross-Platform Parity Assertions
+- Extend Android JUnit unit tests (loading `../public/schema/parity_test_vectors.json` directly or via synced test resources) to assert 100% pass rate on all `v1_2_vectors`:
+  - `punctuation_grading_cases` (verifying `Character.offsetByCodePoints` for CJK Ext B surrogate pairs),
+  - `dictation_grading_cases.blank_tile_cases` and `blind_write_diff_cases` (`normalizeForDictation`, char-level diff, `missed_error_prone_blanks`, rating),
+  - `mistake_notebook_cases`,
+  - `exam_countdown_cases` (`ZoneId.of("Asia/Shanghai")`).

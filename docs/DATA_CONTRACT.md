@@ -122,3 +122,54 @@ Clients MUST offer two import modes:
    - `settings`: Prompt user whether to overwrite local settings (default: keep local device theme/TTS rate, optionally adopt `activeWordbookId` if installed).
 3. **Orphan Preservation**: If the backup contains `sense_states` for a textbook pack not yet downloaded on the target device, **store them anyway** without failing foreign-key constraints. Once the user downloads that textbook pack, their progress activates immediately.
 4. **Missing Pack Prompt**: Compare `backup.installed_packs` with locally installed packs; if textbook packs are missing locally, show a non-blocking banner offering one-tap download from the Pack Manager.
+
+---
+
+## 8. v1.2 Additive Contract (`extra-exam-v1`, Punctuation & Dictation)
+
+All v1.2 additions are **strictly backwards-compatible** with `schema_version: 1`. Existing v1.0/v1.1 packs and backups remain 100% valid without migration.
+
+### 8.1 Bundled Exam Drills Pack (`extra-exam-v1`)
+- **Pack ID**: `extra-exam-v1` (`pack_type: "extra"`, `bundled: true`, ~500–600 KB; pre-bundled inside both Web PWA and Android APK alongside `core-exam-v1` for instant offline availability, while still supporting OTA incremental updates from EdgeOne/R2 CDN via `registry.json`).
+- **Dependencies**: `["core-exam-v1"]`.
+- **New Shard Kinds** (added to `manifest.schema.json` `ShardDescriptor.kind` enum, with optional `punctuation_drills` and `dictation_drills` integer counters in `manifest.counts` and `registry.counts_preview`):
+
+| Runtime File Path | JSON Schema | Purpose |
+| :--- | :--- | :--- |
+| `public/packs/extra-exam-v1/punctuation_drills.json` | `public/schema/punctuation_drills.schema.json` | Classical punctuation drills (`d_punct_*`) for 自由插 `/` & 新高考 A–H 涂卡 |
+| `public/packs/extra-exam-v1/dictation_drills.json` | `public/schema/dictation_drills.schema.json` | Contextual dictation drills (`d_dict_*`) for 必背文言文 (`prose`) & 必背古诗词 (`poetry`) |
+
+- **Stable Drill Identifiers**:
+  - Punctuation drills: `^d_punct_[a-z0-9_]+$` (matches `backup_v1` `DrillFsrsState.drill_id: ^d_[a-z0-9_]+$` natively).
+  - Dictation drills: `^d_dict_[a-z0-9_]+$` (matches `backup_v1` `DrillFsrsState.drill_id: ^d_[a-z0-9_]+$` natively).
+
+### 8.2 Exact `break_indices` Convention (`punctuation_drills.json`)
+- `raw_text` contains pure unpunctuated simplified classical Chinese (no punctuation marks or whitespace).
+- All indices (`break_indices[]`, `acceptable_extra_breaks[]`, `candidate_slots[]`, `clue_spans[].span`, `context_pinyin[].index`) use **0-based Unicode code-point positions** (`Array.from(raw_text)` on Web; `Character.offsetByCodePoints` on Android).
+- **Half-Open Prefix Rule**: A break index `k` (`1 <= k <= codePointLength(raw_text) - 1`) places a `/` boundary **immediately after the `k`-character prefix** `raw_text[:k]` — equivalently, **between `raw_text[k - 1]` and `raw_text[k]`**:
+  ```text
+  rendered = raw_text[:k] + "/" + raw_text[k:]
+  ```
+  - Example: `raw_text = "子曰学而时习之不亦说乎"`, `break_indices = [2, 7]` → `"子曰/学而时习之/不亦说乎"`.
+- `break_indices` MUST be strictly ascending and unique.
+- `acceptable_extra_breaks` (optional, default `[]`) lists valid secondary pause boundaries (disjoint from `break_indices`) that incur zero penalty if selected by the learner.
+- `candidate_slots` (optional, default `[]`) lists strictly ascending candidate slot positions (typically 6–8 items mapped to `A`–`H` for 新高考涂卡 mode); when non-empty, `candidate_slots` MUST be a superset of `break_indices`.
+
+### 8.3 `dictation_drills.json` Invariants
+- `genre` is `"prose"` (必背文言文) or `"poetry"` (必背古诗词).
+- `error_prone_blanks[]` contains 1–6 high-frequency exam trap spans (`[start, end)` half-open Unicode code-point indices into `quote_text`), each with exact `char`, 2–4 unique `distractors` (none equal to `char`), and an orthographic/etymological `tip`.
+- `context_pinyin[].index` indexes into `quote_text` (0-based code-point index).
+
+### 8.4 `backup_v1` Additive Fields
+- `ReviewLog.exercise_mode` adds `"punctuation_drill"` and `"dictation_drill"`.
+- `UserSettings.examGoal` is an optional object (or `null`):
+  ```json
+  {
+    "enabled": true,
+    "examType": "gaokao",
+    "label": "2027 高考",
+    "targetDate": "2027-06-07"
+  }
+  ```
+  `targetDate` is formatted as `YYYY-MM-DD` and evaluated against the Asia/Shanghai (`UTC+08:00`) calendar date. Pre-v1.2 backups omitting `examGoal` remain 100% schema-valid.
+- **Passage Vocabulary Bookmarks**: Reuses existing `backup_v1.schema.json` `bookmarks[]` (`target_type: "entry" | "sense" | "sentence" | "drill" | "passage"`), requiring zero breaking schema changes; optional `note` stores source passage context if desired.

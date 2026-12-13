@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  Bookmark,
   CheckCircle2,
   ChevronRight,
   CloudDownload,
@@ -75,6 +76,7 @@ export function LexiconPage() {
   const senseStates = useLiveQuery(() => db.sense_states.toArray(), []);
   const senses = useLiveQuery(() => db.senses.where('pack_id').equals('core-exam-v1').toArray(), []);
   const lexiconTotalCount = useLiveQuery(() => db.lexicon_index.count(), []);
+  const bookmarksCount = useLiveQuery(() => db.bookmarks.count(), []);
 
   const isExtraInstalled = useMemo(
     () => (installedPacks ?? []).some((p) => p.pack_id === EXTRA_DICT_PACK_ID),
@@ -187,14 +189,23 @@ export function LexiconPage() {
           <h1 className="text-lg font-bold font-reading">
             {isExtraInstalled ? '说文全库 · 字源词典' : '说文小篆 · 字源词典'}
           </h1>
-          <span
-            className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] tabular-nums"
-            style={{ borderRadius: 'var(--sd-radius-pill)' }}
-          >
-            {debouncedQuery.trim()
-              ? `命中 ${totalMatched} 条`
-              : `共 ${counts.total || lexiconTotalCount || 0} 词条`}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <Link
+              to="/bookmarks"
+              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1"
+            >
+              <Bookmark className="w-3 h-3" />
+              生词收藏夹（{bookmarksCount ?? 0}）
+            </Link>
+            <span
+              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] tabular-nums"
+              style={{ borderRadius: 'var(--sd-radius-pill)' }}
+            >
+              {debouncedQuery.trim()
+                ? `命中 ${totalMatched} 条`
+                : `共 ${counts.total || lexiconTotalCount || 0} 词条`}
+            </span>
+          </div>
         </div>
 
         {/* Fast Search Input */}

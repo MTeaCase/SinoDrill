@@ -113,6 +113,7 @@ export function PassageReaderPage() {
   const [lookupSheet, setLookupSheet] = useState<LookupSheetState | null>(null);
   const [expandDictInAnnotation, setExpandDictInAnnotation] = useState(false);
   const [bookmarkedEntryIds, setBookmarkedEntryIds] = useState<Set<string>>(() => new Set());
+  const [bookmarkedSenseIds, setBookmarkedSenseIds] = useState<Set<string>>(() => new Set());
   const [ttsNotice, setTtsNotice] = useState(false);
 
   useEffect(() => {
@@ -138,13 +139,22 @@ export function PassageReaderPage() {
     setFontSizePx((prev) => setSavedReaderFontSize(prev + delta));
   };
 
-  const loadBookmarkedMap = async (entries: Array<{ entry: Entry }>) => {
-    const bmSet = new Set<string>();
+  const loadBookmarkedMap = async (
+    entries: Array<{ entry: Entry }>,
+    senseId?: string | null
+  ) => {
+    const bmEntrySet = new Set<string>();
+    const bmSenseSet = new Set<string>();
     for (const item of entries) {
       const bm = await db.bookmarks.get(['entry', item.entry.entry_id]);
-      if (bm) bmSet.add(item.entry.entry_id);
+      if (bm) bmEntrySet.add(item.entry.entry_id);
     }
-    setBookmarkedEntryIds(bmSet);
+    if (senseId) {
+      const sBm = await db.bookmarks.get(['sense', senseId]);
+      if (sBm) bmSenseSet.add(senseId);
+    }
+    setBookmarkedEntryIds(bmEntrySet);
+    setBookmarkedSenseIds(bmSenseSet);
   };
 
   const handleSelectAnnotation = async (ann: PassageAnnotation, segmentKey: string) => {
@@ -176,7 +186,7 @@ export function PassageReaderPage() {
         matched = await lookupCharEntries(firstChar);
       }
     }
-    await loadBookmarkedMap(matched);
+    await loadBookmarkedMap(matched, ann.sense_id);
     setLookupSheet((cur) =>
       cur && cur.title === ann.surface && cur.annotation === ann
         ? { ...cur, loadingDict: false, dictEntries: matched }
@@ -195,7 +205,7 @@ export function PassageReaderPage() {
       dictEntries: [],
     });
     const matched = await lookupCharEntries(clean);
-    await loadBookmarkedMap(matched);
+    await loadBookmarkedMap(matched, null);
     setLookupSheet((cur) =>
       cur && cur.title === clean && cur.annotation === null
         ? { ...cur, loadingDict: false, dictEntries: matched }
@@ -204,11 +214,23 @@ export function PassageReaderPage() {
   };
 
   const handleToggleEntryBookmark = async (entryId: string) => {
-    const active = await toggleBookmark('entry', entryId);
+    const note = passage ? `《${passage.title}》` : undefined;
+    const active = await toggleBookmark('entry', entryId, note);
     setBookmarkedEntryIds((prev) => {
       const next = new Set(prev);
       if (active) next.add(entryId);
       else next.delete(entryId);
+      return next;
+    });
+  };
+
+  const handleToggleSenseBookmark = async (senseId: string) => {
+    const note = passage ? `《${passage.title}》` : undefined;
+    const active = await toggleBookmark('sense', senseId, note);
+    setBookmarkedSenseIds((prev) => {
+      const next = new Set(prev);
+      if (active) next.add(senseId);
+      else next.delete(senseId);
       return next;
     });
   };
@@ -519,14 +541,56 @@ export function PassageReaderPage() {
                   </span>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => setLookupSheet(null)}
-                aria-label="关闭注释浮层"
-                className="p-1 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {(() => {
+                  const annSenseId = lookupSheet.annotation?.sense_id;
+                  const fallbackEntryId =
+                    lookupSheet.annotation?.entry_id ?? lookupSheet.dictEntries[0]?.entry.entry_id;
+                  if (annSenseId) {
+                    const isSaved = bookmarkedSenseIds.has(annSenseId);
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => void handleToggleSenseBookmark(annSenseId)}
+                        className={`px-2.5 py-1 text-xs font-semibold rounded-lg border inline-flex items-center gap-1 ${
+                          isSaved
+                            ? 'bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] border-[var(--sd-accent-seal)]/40'
+                            : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                        }`}
+                      >
+                        <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
+                        {isSaved ? '已收藏生词' : '收藏生词'}
+                      </button>
+                    );
+                  }
+                  if (fallbackEntryId) {
+                    const isSaved = bookmarkedEntryIds.has(fallbackEntryId);
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => void handleToggleEntryBookmark(fallbackEntryId)}
+                        className={`px-2.5 py-1 text-xs font-semibold rounded-lg border inline-flex items-center gap-1 ${
+                          isSaved
+                            ? 'bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] border-[var(--sd-accent-seal)]/40'
+                            : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                        }`}
+                      >
+                        <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
+                        {isSaved ? '已收藏生词' : '收藏生词'}
+                      </button>
+                    );
+                  }
+                  return null;
+                })()}
+                <button
+                  type="button"
+                  onClick={() => setLookupSheet(null)}
+                  aria-label="关闭注释浮层"
+                  className="p-1 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             {lookupSheet.annotation && (

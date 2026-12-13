@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "pack_id": "extra-exam-v1",
+  "pack_type": "extra",
+  "title": "中高考文言断句与必背名句默写专项包",
+  "description": "按需下载中高考专项包：收录 250 道文言断句真题风格训练（支持自由插 / 与新高考 A–H 涂卡双模式）与 300 道初高中必背古诗文名句情景默写（覆盖易错字辨析与大陆普通话审音）。",
+  "version": "1.2.0",
+  "min_app_version": "1.2.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "built_at": "2026-12-13T00:30:56Z",
+  "stage_coverage": [
+    "junior",
+    "senior",
+    "zhongkao_core",
+    "senior_core"
+  ],
+  "counts": {
+    "wordbooks": 0,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 0,
+    "seal_glyphs": 0,
+    "punctuation_drills": 250,
+    "dictation_drills": 300
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "b94ff9c1593c9f0355a5c2c3847c879edb41696b77e32489a5c2fa28ea4d2c58",
+      "size_bytes": 45,
+      "item_count": 0
+    },
+    {
+      "kind": "punctuation_drills",
+      "file": "punctuation_drills.json",
+      "sha256": "5ebf3ed06a80604829234e1bab202b984ea75ec5861fc16cd13b277b2e2d9d2f",
+      "size_bytes": 337729,
+      "item_count": 250
+    },
+    {
+      "kind": "dictation_drills",
+      "file": "dictation_drills.json",
+      "sha256": "f9bfe5478565128b5b2358540ca51170bbe58d8d761c8d8db61d04d6dafaa1e6",
+      "size_bytes": 365055,
+      "item_count": 300
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

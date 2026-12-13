@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
+  CalendarClock,
   Cloud,
   CloudDownload,
   CloudUpload,
@@ -33,8 +34,10 @@ import {
   saveSyncKey,
   syncWithCloud,
 } from '@/core/cloudSync';
+import { computeExamCountdown } from '@/core/mistakesAndCountdown';
 import { db } from '@/db/schema';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
+import type { ExamGoal, ExamType } from '@/types/contracts';
 
 export function SettingsPage() {
   const navigate = useNavigate();
@@ -84,6 +87,28 @@ export function SettingsPage() {
 
   const updateSetting = async (patch: Record<string, unknown>) => {
     await db.settings.update('user', patch);
+  };
+
+  const applyExamPreset = async (examType: ExamType) => {
+    const todayCst = computeExamCountdown('2099-01-01').todayCst;
+    const year = Number(todayCst.slice(0, 4));
+    const md = examType === 'zhongkao' ? '06-15' : '06-07';
+    const candidateThisYear = `${year}-${md}`;
+    const targetDate = candidateThisYear >= todayCst ? candidateThisYear : `${year + 1}-${md}`;
+    const targetYear = targetDate.slice(0, 4);
+    const label =
+      examType === 'zhongkao'
+        ? `${targetYear} 中考`
+        : examType === 'gaokao'
+          ? `${targetYear} 高考`
+          : settings?.examGoal?.label || `${targetYear} 考试目标`;
+    const nextGoal: ExamGoal = {
+      enabled: true,
+      examType,
+      label,
+      targetDate: examType === 'custom' && settings?.examGoal?.targetDate ? settings.examGoal.targetDate : targetDate,
+    };
+    await updateSetting({ examGoal: nextGoal });
   };
 
   const handleSyncKeyChange = (val: string) => {
@@ -341,6 +366,136 @@ export function SettingsPage() {
                 className="w-5 h-5 accent-[var(--sd-primary)]"
               />
             </label>
+          </section>
+        )}
+
+        {/* Exam Countdown Config (v1.2) */}
+        {settings && (
+          <section
+            id="exam-goal"
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3.5"
+            style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            aria-label="中高考倒计时配置"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold flex items-center gap-1.5">
+                  <CalendarClock className="w-4 h-4 text-[var(--sd-primary)]" />
+                  中高考倒计时徽章（Dashboard 展示）
+                </h2>
+                <p className="text-xs text-[var(--sd-text-muted)] mt-1">
+                  严格按北京时间（UTC+08:00）计算，支持导出/云同步跨端互通。
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={Boolean(settings.examGoal?.enabled)}
+                aria-label="启用中高考倒计时"
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    if (settings.examGoal?.targetDate) {
+                      void updateSetting({
+                        examGoal: { ...settings.examGoal, enabled: true },
+                      });
+                    } else {
+                      void applyExamPreset('gaokao');
+                    }
+                  } else if (settings.examGoal) {
+                    void updateSetting({
+                      examGoal: { ...settings.examGoal, enabled: false },
+                    });
+                  }
+                }}
+                className="w-5 h-5 accent-[var(--sd-primary)] shrink-0 mt-0.5"
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { type: 'gaokao', label: '高考预设 (6/7)' },
+                  { type: 'zhongkao', label: '中考预设 (6/15)' },
+                  { type: 'custom', label: '自定义日期' },
+                ] as const
+              ).map((preset) => {
+                const active = settings.examGoal?.enabled && settings.examGoal.examType === preset.type;
+                return (
+                  <button
+                    key={preset.type}
+                    type="button"
+                    onClick={() => void applyExamPreset(preset.type)}
+                    className={`py-2 px-2 text-xs border rounded-lg font-medium transition-all ${
+                      active
+                        ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)] font-semibold'
+                        : 'bg-[var(--sd-surface-variant)]/60 text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {settings.examGoal?.enabled && (
+              <div className="space-y-3 pt-1 border-t border-[var(--sd-divider)]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label
+                      htmlFor="exam-goal-label"
+                      className="text-xs text-[var(--sd-text-secondary)] block mb-1"
+                    >
+                      目标名称
+                    </label>
+                    <input
+                      id="exam-goal-label"
+                      type="text"
+                      value={settings.examGoal.label}
+                      onChange={(e) =>
+                        void updateSetting({
+                          examGoal: { ...settings.examGoal!, label: e.target.value },
+                        })
+                      }
+                      placeholder="如：2027 高考"
+                      className="w-full px-3 py-2 text-xs bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="exam-goal-date"
+                      className="text-xs text-[var(--sd-text-secondary)] block mb-1"
+                    >
+                      目标日期（YYYY-MM-DD）
+                    </label>
+                    <input
+                      id="exam-goal-date"
+                      type="date"
+                      value={settings.examGoal.targetDate}
+                      onChange={(e) =>
+                        e.target.value &&
+                        void updateSetting({
+                          examGoal: { ...settings.examGoal!, targetDate: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 text-xs font-mono-tabular bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded"
+                    />
+                  </div>
+                </div>
+
+                {settings.examGoal.targetDate && (() => {
+                  const res = computeExamCountdown(settings.examGoal.targetDate);
+                  return (
+                    <div className="px-3 py-2 text-xs bg-[var(--sd-primary-container)]/60 text-[var(--sd-primary)] rounded-lg flex items-center justify-between">
+                      <span>预览（北京时间 {res.todayCst}）</span>
+                      <strong className="tabular-nums">
+                        {res.status === 'upcoming'
+                          ? `距 ${settings.examGoal.label} 还有 ${res.daysRemaining} 天`
+                          : `${settings.examGoal.label} · ${res.statusLabel}`}
+                      </strong>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
           </section>
         )}
 

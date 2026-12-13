@@ -4,17 +4,21 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
   BookMarked,
+  CalendarClock,
   ChevronRight,
   Flame,
   GitFork,
   Layers,
+  PenLine,
+  Scissors,
   Settings,
   Sparkles,
   WifiOff,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { computeExamCountdown } from '@/core/mistakesAndCountdown';
 import { db } from '@/db/schema';
-import { getWordbookSummaries, loadSessionQueue } from '@/db/queries';
+import { getWordbookSummaries, loadMistakeNotebookData, loadSessionQueue } from '@/db/queries';
 
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -31,6 +35,18 @@ export function DashboardPage() {
 
   const installedPassagesCount = useLiveQuery(() => db.passages.count(), []);
   const totalReviewLogs = useLiveQuery(() => db.review_logs.count(), []);
+  const punctCount = useLiveQuery(() => db.punctuation_drills.count(), []);
+  const dictCount = useLiveQuery(() => db.dictation_drills.count(), []);
+  const mistakeSummary = useLiveQuery(() => loadMistakeNotebookData(), []);
+
+  const examCountdown = useMemo(() => {
+    const goal = settings?.examGoal;
+    if (!goal?.enabled || !goal.targetDate) return null;
+    return {
+      goal,
+      countdown: computeExamCountdown(goal.targetDate),
+    };
+  }, [settings?.examGoal]);
 
   const activeSummary = useMemo(() => {
     if (!summaries?.length) return undefined;
@@ -84,6 +100,30 @@ export function DashboardPage() {
       </header>
 
       <main className="px-4 pt-2 space-y-4">
+        {/* Compact Exam Countdown Badge (UTC+8) */}
+        {examCountdown && (
+          <Link
+            to="/settings#exam-goal"
+            className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[var(--sd-primary-container)]/75 border border-[var(--sd-primary)]/25 text-xs hover:border-[var(--sd-primary)] transition-all"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <CalendarClock className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
+              <span className="font-semibold text-[var(--sd-primary)] truncate">
+                {examCountdown.goal.label || '考试目标'}
+              </span>
+              <span className="text-[var(--sd-text-muted)] hidden sm:inline">
+                ({examCountdown.goal.targetDate} UTC+8)
+              </span>
+            </div>
+            <span className="font-bold tabular-nums text-[var(--sd-accent-seal)] shrink-0">
+              {examCountdown.countdown.status === 'upcoming'
+                ? `倒计时 ${examCountdown.countdown.daysRemaining} 天`
+                : examCountdown.countdown.statusLabel}
+            </span>
+          </Link>
+        )}
+
         {/* Active Wordbook Hero Card */}
         <section
           className="relative bg-[var(--sd-surface)] border border-[var(--sd-border)] p-5 overflow-hidden"
@@ -240,6 +280,57 @@ export function DashboardPage() {
             </button>
           </div>
         </section>
+
+        {/* v1.2 Exam Drills Quick Launch (Punctuation & Dictation) */}
+        <section className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => navigate('/study?mode=punctuation_drill')}
+            className="text-left bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 hover:border-[var(--sd-primary)] transition-all"
+            style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
+          >
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-[var(--sd-primary)]">题型四</span>
+              <Scissors className="w-4 h-4 text-[var(--sd-primary)]" />
+            </div>
+            <div className="font-semibold text-sm">文言断句专项</div>
+            <div className="text-xs text-[var(--sd-text-muted)] mt-0.5 tabular-nums">
+              自由插 / &amp; A–H 涂卡（{punctCount ?? 0} 题）
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/study?mode=dictation_drill')}
+            className="text-left bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 hover:border-[var(--sd-primary)] transition-all"
+            style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
+          >
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-[var(--sd-secondary)]">题型五</span>
+              <PenLine className="w-4 h-4 text-[var(--sd-secondary)]" />
+            </div>
+            <div className="font-semibold text-sm">名句情景默写</div>
+            <div className="text-xs text-[var(--sd-text-muted)] mt-0.5 tabular-nums">
+              易错挖空 &amp; 全句盲写（{dictCount ?? 0} 题）
+            </div>
+          </button>
+        </section>
+
+        {(mistakeSummary?.diagnosis.activeCount ?? 0) > 0 && (
+          <Link
+            to="/stats"
+            className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--sd-error-bg)]/55 border border-[var(--sd-error)]/30 text-xs"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <span className="font-medium text-[var(--sd-error)]">
+              统一错题本中有 {mistakeSummary?.diagnosis.activeCount} 道待消除错题
+            </span>
+            <span className="font-semibold text-[var(--sd-primary)] inline-flex items-center gap-0.5">
+              错因诊断与重练
+              <ChevronRight className="w-3.5 h-3.5" />
+            </span>
+          </Link>
+        )}
 
         {/* Quick Links: Etymology & Textbook Reader */}
         <section className="grid grid-cols-2 gap-2.5">

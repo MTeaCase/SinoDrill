@@ -42,9 +42,13 @@ KIND_TO_SCHEMA = {
     "entries": "entries.schema.json",
     "sentences": "sentences.schema.json",
     "grammar_drills": "grammar_drills.schema.json",
+    "punctuation_drills": "punctuation_drills.schema.json",
+    "dictation_drills": "dictation_drills.schema.json",
     "passages": "passages.schema.json",
     "glyphs_seal": "glyphs_seal.schema.json",
 }
+
+PUNCT_STRIP_RE = re.compile(r"[，。！？、；：“”‘’（）《》〈〉【】—…·,.!?;:\"'()\[\]<>/\\\s]+")
 
 ALLOWED_SVG_CMDS = {"M", "L", "Q", "C", "Z"}
 
@@ -169,6 +173,8 @@ def validate_all() -> List[str]:
         pack_entries: List[Dict[str, Any]] = []
         pack_sentences: List[Dict[str, Any]] = []
         pack_drills: List[Dict[str, Any]] = []
+        pack_punct_drills: List[Dict[str, Any]] = []
+        pack_dict_drills: List[Dict[str, Any]] = []
         pack_passages: List[Dict[str, Any]] = []
         pack_glyphs: Dict[str, Dict[str, Any]] = {}
 
@@ -197,6 +203,10 @@ def validate_all() -> List[str]:
                     pack_sentences.extend(data.get("sentences", []))
                 elif kind == "grammar_drills":
                     pack_drills.extend(data.get("drills", []))
+                elif kind == "punctuation_drills":
+                    pack_punct_drills.extend(data.get("drills", []))
+                elif kind == "dictation_drills":
+                    pack_dict_drills.extend(data.get("drills", []))
                 elif kind == "passages":
                     pack_passages.extend(data.get("passages", []))
                 elif kind == "glyphs_seal":
@@ -219,6 +229,13 @@ def validate_all() -> List[str]:
         for ck, cv in actual_counts.items():
             if counts.get(ck) != cv:
                 err(f"[Invariant 1] {pid}: manifest.counts.{ck}={counts.get(ck)} != actual {cv}")
+        for opt_ck, opt_cv in (
+            ("punctuation_drills", len(pack_punct_drills)),
+            ("dictation_drills", len(pack_dict_drills)),
+        ):
+            if opt_ck in counts or opt_cv > 0:
+                if counts.get(opt_ck, 0) != opt_cv:
+                    err(f"[Invariant 1] {pid}: manifest.counts.{opt_ck}={counts.get(opt_ck)} != actual {opt_cv}")
 
         # Validate glyphs_seal path_d commands (M/L/Q/C/Z only)
         for gkey, gobj in pack_glyphs.items():
@@ -350,6 +367,81 @@ def validate_all() -> List[str]:
                 err(f"[Invariant 7] {did}: empty tts_text")
             if not ctx_py and tts != stem:
                 err(f"[Invariant 7] {did}: context_pinyin empty but tts_text != prompt_sentence")
+
+        # Validate punctuation_drills (v1.2)
+        for pd in pack_punct_drills:
+            did = pd["drill_id"]
+            if did in core_drills_by_id:
+                err(f"[Invariant 3] Duplicate drill_id: {did}")
+            core_drills_by_id[did] = pd
+            raw = pd["raw_text"]
+            punc = pd["punctuated_text"]
+            stripped_punc = PUNCT_STRIP_RE.sub("", punc)
+            if stripped_punc != raw:
+                err(f"[Invariant 2] {did}: raw_text ({raw!r}) != stripped punctuated_text ({stripped_punc!r})")
+            breaks = pd.get("break_indices", [])
+            if breaks != sorted(set(breaks)):
+                err(f"[Invariant 2] {did}: break_indices must be strictly ascending & unique: {breaks}")
+            for bk in breaks:
+                if not (1 <= bk <= len(raw) - 1):
+                    err(f"[Invariant 2] {did}: break index {bk} out of bounds for len={len(raw)}")
+            extra_breaks = pd.get("acceptable_extra_breaks", [])
+            for eb in extra_breaks:
+                if not (1 <= eb <= len(raw) - 1):
+                    err(f"[Invariant 2] {did}: acceptable_extra_break {eb} out of bounds")
+                if eb in breaks:
+                    err(f"[Invariant 2] {did}: acceptable_extra_break {eb} overlaps break_indices")
+            cslots = pd.get("candidate_slots", [])
+            if cslots:
+                if cslots != sorted(set(cslots)):
+                    err(f"[Invariant 2] {did}: candidate_slots must be strictly ascending & unique")
+                for cs in cslots:
+                    if not (1 <= cs <= len(raw) - 1):
+                        err(f"[Invariant 2] {did}: candidate_slot {cs} out of bounds")
+                if not set(breaks).issubset(set(cslots)):
+                    err(f"[Invariant 2] {did}: candidate_slots {cslots} is not a superset of break_indices {breaks}")
+            for clue in pd.get("clue_spans", []):
+                st, en = clue["span"]
+                if not (0 <= st < en <= len(raw)):
+                    err(f"[Invariant 2] {did}: clue_span {[st, en]} out of bounds for raw_text len={len(raw)}")
+            for item in pd.get("context_pinyin", []):
+                idx = item["index"]
+                if idx < 0 or idx >= len(raw) or raw[idx] != item["char"]:
+                    err(f"[Invariant 2] {did}: context_pinyin mismatch at {idx}")
+                check_forbidden_pinyin(raw, item["pinyin"], f"punctuation_drill {did}")
+            if not pd.get("tts_text", "").strip():
+                err(f"[Invariant 7] {did}: empty tts_text")
+
+        # Validate dictation_drills (v1.2)
+        for dd in pack_dict_drills:
+            did = dd["drill_id"]
+            if did in core_drills_by_id:
+                err(f"[Invariant 3] Duplicate drill_id: {did}")
+            core_drills_by_id[did] = dd
+            qtxt = dd["quote_text"]
+            prev_end = -1
+            for blk in dd.get("error_prone_blanks", []):
+                st, en = blk["span"]
+                if not (0 <= st < en <= len(qtxt)):
+                    err(f"[Invariant 2] {did}: blank span {[st, en]} out of bounds for quote_text len={len(qtxt)}")
+                elif qtxt[st:en] != blk["char"]:
+                    err(f"[Invariant 2] {did}: quote_text[{st}:{en}]={qtxt[st:en]!r} != blank.char={blk['char']!r}")
+                if st < prev_end:
+                    err(f"[Invariant 2] {did}: error_prone_blanks must be sorted and non-overlapping")
+                prev_end = en
+                if blk["char"] in blk.get("distractors", []):
+                    err(f"[Invariant 7] {did}: blank distractor contains target char {blk['char']!r}")
+            ctx_py = dd.get("context_pinyin", [])
+            for item in ctx_py:
+                idx = item["index"]
+                if idx < 0 or idx >= len(qtxt) or qtxt[idx] != item["char"]:
+                    err(f"[Invariant 2] {did}: context_pinyin mismatch at {idx}")
+                check_forbidden_pinyin(qtxt, item["pinyin"], f"dictation_drill {did}")
+            tts = dd.get("tts_text", "")
+            if not tts:
+                err(f"[Invariant 7] {did}: empty tts_text")
+            if not ctx_py and tts != qtxt:
+                err(f"[Invariant 7] {did}: context_pinyin empty but tts_text ({tts!r}) != quote_text ({qtxt!r})")
 
         # Validate passages & annotations
         for p in pack_passages:

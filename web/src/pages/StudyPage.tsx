@@ -7,10 +7,19 @@ import {
   CheckCircle2,
   GitFork,
   HelpCircle,
+  RefreshCw,
   Volume2,
   XCircle,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import {
+  DictationDrillCard,
+  type DictationSubMode,
+} from '@/components/DictationDrillCard';
+import {
+  PunctuationDrillCard,
+  type PunctuationSubMode,
+} from '@/components/PunctuationDrillCard';
 import { RubySentence } from '@/components/RubySentence';
 import {
   mapResponseToRating,
@@ -23,18 +32,29 @@ import type { BuiltQuestion, QueuedStudyItem } from '@/core/quizEngine';
 import {
   buildQuestionForQueuedItem,
   commitReview,
+  loadBookmarkReviewQueue,
+  loadExamDrillQueue,
+  loadMistakeRetestQueue,
   loadSessionQueue,
   toggleBookmark,
+  type MistakeFilterCategory,
 } from '@/db/queries';
 import { db } from '@/db/schema';
+import { EXTRA_EXAM_PACK_ID } from '@/packs/packManager';
+import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type { ExerciseMode, Wordbook } from '@/types/contracts';
+
+type StudyRouteMode = 'mixed' | ExerciseMode | 'mistakes' | 'bookmarks';
 
 export function StudyPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const modeParam = (searchParams.get('mode') as 'mixed' | ExerciseMode | null) ?? 'mixed';
+  const modeParam = (searchParams.get('mode') as StudyRouteMode | null) ?? 'mixed';
+  const mistakeFilter =
+    (searchParams.get('filter') as MistakeFilterCategory | null) ?? 'all';
   const wbParam = searchParams.get('wordbook') ?? undefined;
 
+  const { registry, installPack, refreshRegistry } = usePackBootstrap();
   const settings = useLiveQuery(() => db.settings.get('user'), []);
 
   const [wordbook, setWordbook] = useState<Wordbook | null>(null);
@@ -43,6 +63,14 @@ export function StudyPage() {
   const [question, setQuestion] = useState<BuiltQuestion | null>(null);
   const [loading, setLoading] = useState(true);
   const [sessionDoneCount, setSessionDoneCount] = useState(0);
+
+  // v1.2 sub-mode & genre preferences
+  const [punctSubMode, setPunctSubMode] = useState<PunctuationSubMode>('free');
+  const [dictationSubMode, setDictationSubMode] = useState<DictationSubMode>('blank_tiles');
+  const [dictationGenre, setDictationGenre] = useState<'all' | 'prose' | 'poetry'>('all');
+  const [examTotalAvailable, setExamTotalAvailable] = useState<number | null>(null);
+  const [reloadingExamPack, setReloadingExamPack] = useState(false);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   // Per-question state
   const [showPinyin, setShowPinyin] = useState(true);
@@ -67,25 +95,67 @@ export function StudyPage() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    loadSessionQueue({ wordbookId: wbParam, modeFilter: modeParam })
-      .then(({ wordbook: wb, stats }) => {
+    setExamTotalAvailable(null);
+
+    const load = async () => {
+      if (modeParam === 'punctuation_drill' || modeParam === 'dictation_drill') {
+        const res = await loadExamDrillQueue({
+          mode: modeParam,
+          genre: modeParam === 'dictation_drill' ? dictationGenre : undefined,
+        });
         if (cancelled) return;
-        setWordbook(wb);
-        setQueue(stats.queue);
+        setWordbook(null);
+        setExamTotalAvailable(res.totalAvailable);
+        setQueue(res.stats.queue);
         setCursor(0);
         setLoading(false);
-      })
-      .catch(() => {
-        if (!cancelled) setLoading(false);
+        return;
+      }
+
+      if (modeParam === 'mistakes') {
+        const mistakeQ = await loadMistakeRetestQueue({ filter: mistakeFilter });
+        const fallbackWb = await db.wordbooks.orderBy('order').first();
+        if (cancelled) return;
+        setWordbook(fallbackWb ?? null);
+        setQueue(mistakeQ);
+        setCursor(0);
+        setLoading(false);
+        return;
+      }
+
+      if (modeParam === 'bookmarks') {
+        const bmQ = await loadBookmarkReviewQueue();
+        const fallbackWb = await db.wordbooks.orderBy('order').first();
+        if (cancelled) return;
+        setWordbook(fallbackWb ?? null);
+        setQueue(bmQ);
+        setCursor(0);
+        setLoading(false);
+        return;
+      }
+
+      const { wordbook: wb, stats } = await loadSessionQueue({
+        wordbookId: wbParam,
+        modeFilter: modeParam,
       });
+      if (cancelled) return;
+      setWordbook(wb);
+      setQueue(stats.queue);
+      setCursor(0);
+      setLoading(false);
+    };
+
+    load().catch(() => {
+      if (!cancelled) setLoading(false);
+    });
     return () => {
       cancelled = true;
       stopSpeaking();
     };
-  }, [modeParam, wbParam]);
+  }, [modeParam, mistakeFilter, wbParam, dictationGenre, reloadNonce]);
 
   useEffect(() => {
-    if (!currentItem || !wordbook) {
+    if (!currentItem) {
       setQuestion(null);
       return;
     }
@@ -105,7 +175,9 @@ export function StudyPage() {
       setQuestion(q);
       if (q) {
         const bmTarget =
-          q.mode === 'grammar_drill'
+          q.mode === 'grammar_drill' ||
+          q.mode === 'punctuation_drill' ||
+          q.mode === 'dictation_drill'
             ? (['drill', q.drill.drill_id] as const)
             : (['entry', q.entry.entry_id] as const);
         const existingBm = await db.bookmarks.get([bmTarget[0], bmTarget[1]]);
@@ -264,12 +336,118 @@ export function StudyPage() {
   const handleToggleBookmark = async () => {
     if (!question) return;
     const [type, id] =
-      question.mode === 'grammar_drill'
+      question.mode === 'grammar_drill' ||
+      question.mode === 'punctuation_drill' ||
+      question.mode === 'dictation_drill'
         ? (['drill', question.drill.drill_id] as const)
         : (['entry', question.entry.entry_id] as const);
     const next = await toggleBookmark(type, id);
     setBookmarked(next);
   };
+
+  const handleInstallExamPackFallback = async () => {
+    setReloadingExamPack(true);
+    try {
+      await refreshRegistry();
+      const target = (registry?.packs ?? []).find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
+      if (target) {
+        await installPack(target);
+      }
+      setReloadNonce((n) => n + 1);
+    } finally {
+      setReloadingExamPack(false);
+    }
+  };
+
+  const activeTopTab: 'vocab' | 'punctuation' | 'dictation' =
+    modeParam === 'punctuation_drill'
+      ? 'punctuation'
+      : modeParam === 'dictation_drill'
+        ? 'dictation'
+        : 'vocab';
+
+  const switchTopStudyTab = (tab: 'vocab' | 'punctuation' | 'dictation') => {
+    if (tab === 'vocab') {
+      navigate(wbParam ? `/study?wordbook=${wbParam}` : '/study');
+    } else if (tab === 'punctuation') {
+      navigate('/study?mode=punctuation_drill');
+    } else {
+      navigate('/study?mode=dictation_drill');
+    }
+  };
+
+  const renderTopModeBar = () => (
+    <div className="px-4 pb-2 flex items-center justify-between gap-2 flex-wrap border-b border-[var(--sd-divider)]">
+      <div
+        className="inline-flex bg-[var(--sd-surface-variant)] p-0.5 rounded-lg border border-[var(--sd-border)]"
+        role="tablist"
+        aria-label="学习模式切换"
+      >
+        {(
+          [
+            { key: 'vocab', label: '刷词' },
+            { key: 'punctuation', label: '断句' },
+            { key: 'dictation', label: '默写' },
+          ] as const
+        ).map((tab) => {
+          const active = activeTopTab === tab.key && modeParam !== 'mistakes' && modeParam !== 'bookmarks';
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => switchTopStudyTab(tab.key)}
+              className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-all ${
+                active
+                  ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] shadow-sm'
+                  : 'text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {modeParam === 'mistakes' && (
+        <span className="px-2.5 py-1 text-xs font-semibold bg-[var(--sd-error-bg)] text-[var(--sd-error)] rounded-full">
+          错题重练队列
+        </span>
+      )}
+
+      {modeParam === 'bookmarks' && (
+        <span className="px-2.5 py-1 text-xs font-semibold bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full">
+          生词收藏专练
+        </span>
+      )}
+
+      {modeParam === 'dictation_drill' && (
+        <div className="flex items-center gap-1">
+          {(
+            [
+              { key: 'all', label: '全部' },
+              { key: 'prose', label: '文言文' },
+              { key: 'poetry', label: '古诗词' },
+            ] as const
+          ).map((g) => (
+            <button
+              key={g.key}
+              type="button"
+              onClick={() => setDictationGenre(g.key)}
+              className={`px-2.5 py-1 text-xs rounded-full border ${
+                dictationGenre === g.key
+                  ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/40 font-semibold'
+                  : 'bg-[var(--sd-surface)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+              }`}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 
   const formatTimer = (sec: number) => {
     const m = Math.floor(sec / 60)
@@ -290,25 +468,62 @@ export function StudyPage() {
   }
 
   if (!currentItem || !question) {
+    const isExamEmptyWithoutPack =
+      (modeParam === 'punctuation_drill' || modeParam === 'dictation_drill') &&
+      examTotalAvailable === 0;
     return (
       <AppShell hideBottomNav>
+        <header className="px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            aria-label="返回"
+            className="w-10 h-10 flex items-center justify-center text-[var(--sd-text-secondary)] hover:bg-[var(--sd-surface-variant)]"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <span className="text-sm font-semibold">学习中心</span>
+          <div className="w-10" />
+        </header>
+        {renderTopModeBar()}
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
           <div
             className="w-16 h-16 flex items-center justify-center bg-[var(--sd-success-bg)] text-[var(--sd-success)] rounded-full"
           >
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-bold font-reading">本轮学习完成！</h2>
+          <h2 className="text-xl font-bold font-reading">
+            {isExamEmptyWithoutPack ? '专项题库尚未同步到本地' : '本轮学习完成！'}
+          </h2>
           <p className="text-sm text-[var(--sd-text-secondary)] max-w-sm">
-            {sessionDoneCount > 0
-              ? `本次共完成 ${sessionDoneCount} 题，FSRS-6 记忆调度已同步保存至本地数据库。`
-              : '当前词书下暂无到期的待学/待复习项目。'}
+            {isExamEmptyWithoutPack
+              ? '未能检测到 extra-exam-v1（文言断句与名句默写包），可点击下方重试加载或前往词包页确认安装。'
+              : sessionDoneCount > 0
+                ? `本次共完成 ${sessionDoneCount} 题，FSRS-6 记忆调度已同步保存至本地数据库。`
+                : modeParam === 'mistakes'
+                  ? '太棒了！当前筛选范围内已没有未消除的活跃错题。'
+                  : modeParam === 'bookmarks'
+                    ? '当前收藏夹内暂无可出题复习的词条/义项，可先在课文精读或词典中收藏生词。'
+                    : '当前词书/题库下暂无到期的待学或待复习项目。'}
           </p>
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            {isExamEmptyWithoutPack && (
+              <button
+                type="button"
+                disabled={reloadingExamPack}
+                onClick={() => void handleInstallExamPackFallback()}
+                className="min-h-[48px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold inline-flex items-center gap-1.5"
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                <RefreshCw className={`w-4 h-4 ${reloadingExamPack ? 'animate-spin' : ''}`} />
+                刷新并导入专项包
+              </button>
+            )}
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="min-h-[48px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold"
+              className="min-h-[48px] px-5 border border-[var(--sd-border)] bg-[var(--sd-surface)] text-sm font-semibold"
               style={{ borderRadius: 'var(--sd-radius-md)' }}
             >
               返回今日看板
@@ -318,7 +533,7 @@ export function StudyPage() {
               className="min-h-[48px] px-5 border border-[var(--sd-border)] bg-[var(--sd-surface)] text-sm font-medium inline-flex items-center"
               style={{ borderRadius: 'var(--sd-radius-md)' }}
             >
-              切换词书
+              词书与资源包
             </Link>
           </div>
         </div>
@@ -344,7 +559,17 @@ export function StudyPage() {
 
         <div className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
           <div className="flex items-center gap-2 text-xs text-[var(--sd-text-secondary)]">
-            <span className="truncate font-medium">{wordbook?.title}</span>
+            <span className="truncate font-medium">
+              {modeParam === 'punctuation_drill'
+                ? '文言断句专项'
+                : modeParam === 'dictation_drill'
+                  ? '名句情景默写'
+                  : modeParam === 'mistakes'
+                    ? '错题重练'
+                    : modeParam === 'bookmarks'
+                      ? '收藏专练'
+                      : wordbook?.title ?? '今日学习'}
+            </span>
             {streakCount >= 2 && (
               <span
                 className="px-1.5 py-0.5 text-[10px] font-bold bg-[var(--sd-success-bg)] text-[var(--sd-success)] shrink-0"
@@ -382,6 +607,8 @@ export function StudyPage() {
           </button>
         </div>
       </header>
+
+      {renderTopModeBar()}
 
       <main
         className={`flex-1 px-4 pt-2 max-w-[640px] w-full mx-auto flex flex-col gap-3 ${
@@ -973,6 +1200,52 @@ export function StudyPage() {
             )}
           </>
         )}
+
+        {/* MODE 4: Classical Punctuation */}
+        {question.mode === 'punctuation_drill' && (
+          <PunctuationDrillCard
+            drill={question.drill}
+            subMode={punctSubMode}
+            onSubModeChange={setPunctSubMode}
+            showPinyin={showPinyin}
+            onTogglePinyin={() => setShowPinyin((v) => !v)}
+            isSpeaking={isSpeaking}
+            onPlayTts={handlePlayTts}
+            hasSubmitted={hasSubmitted}
+            getElapsedMs={getElapsedMs}
+            onHintUsed={() => setUsedHint(true)}
+            onSubmitGrade={(res) => {
+              setUsedHint(res.usedHint);
+              setIsCorrect(res.isCorrect);
+              setChosenRating(res.rating);
+              setHasSubmitted(true);
+              setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+            }}
+          />
+        )}
+
+        {/* MODE 5: Dual-Mode Contextual Dictation */}
+        {question.mode === 'dictation_drill' && (
+          <DictationDrillCard
+            drill={question.drill}
+            subMode={dictationSubMode}
+            onSubModeChange={setDictationSubMode}
+            showPinyin={showPinyin}
+            onTogglePinyin={() => setShowPinyin((v) => !v)}
+            isSpeaking={isSpeaking}
+            onPlayTts={handlePlayTts}
+            hasSubmitted={hasSubmitted}
+            getElapsedMs={getElapsedMs}
+            onHintUsed={() => setUsedHint(true)}
+            onSubmitGrade={(res) => {
+              setUsedHint(res.usedHint);
+              setIsCorrect(res.isCorrect);
+              setChosenRating(res.rating);
+              setHasSubmitted(true);
+              setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+            }}
+          />
+        )}
       </main>
 
       {/* Zero-Scroll Sticky Bottom Bar: pre-answer actions OR 4 FSRS ratings + Next */}
@@ -980,7 +1253,7 @@ export function StudyPage() {
         <div className="max-w-[640px] mx-auto px-4 py-2.5">
           {!hasSubmitted ? (
             <div className="flex items-center gap-3">
-              {question.mode !== 'grammar_drill' ? (
+              {question.mode === 'context_choice' || question.mode === 'same_char_compare' ? (
                 <Link
                   to={`/lexicon/${question.entry.entry_id}${
                     question.mode === 'context_choice'
@@ -993,7 +1266,7 @@ export function StudyPage() {
                   <GitFork className="w-4 h-4" />
                   查看字源图谱
                 </Link>
-              ) : question.drill.entry_id ? (
+              ) : question.mode === 'grammar_drill' && question.drill.entry_id ? (
                 <Link
                   to={`/lexicon/${question.drill.entry_id}`}
                   className="flex-1 min-h-[46px] px-3 border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-primary)] text-sm font-medium inline-flex items-center justify-center gap-1.5"
@@ -1002,6 +1275,14 @@ export function StudyPage() {
                   <GitFork className="w-4 h-4" />
                   查看关联字源
                 </Link>
+              ) : question.mode === 'punctuation_drill' ? (
+                <div className="flex-1 text-xs text-[var(--sd-text-muted)] truncate">
+                  文言断句 · 《{question.drill.source.work}》
+                </div>
+              ) : question.mode === 'dictation_drill' ? (
+                <div className="flex-1 text-xs text-[var(--sd-text-muted)] truncate">
+                  名句默写 · 《{question.drill.source.work}》
+                </div>
               ) : (
                 <div className="flex-1 text-xs text-[var(--sd-text-muted)] truncate">
                   专项题 · 《{question.drill.source_work}》

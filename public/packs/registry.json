@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "curriculum_standard": "CN-TongBian-2024",
-  "updated_at": "2026-12-11T12:52:28Z",
+  "updated_at": "2026-12-13T00:30:56Z",
   "packs": [
     {
       "pack_id": "core-exam-v1",
@@ -333,8 +333,8 @@
       "pack_id": "extra-shuowen-dict-v1",
       "pack_type": "extra",
       "title": "《说文解字》全库与统编教材扩展词典",
-      "description": "按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字、段注摘要与反切，以及统编版全 11 册课下注释单字/复音词聚合（共 10075 词条、10624 义项、1037 教材例证），专为毫秒级全库检索与点字即查打造，不污染 FSRS 考纲刷题队列。",
-      "version": "1.0.0",
+      "description": "按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字（规范简体展示 + 原文反切段注），以及统编版全 11 册课下注释单字/复音词聚合（共 10506 词条、11839 义项、1037 教材例证），专为毫秒级全库检索与点字即查打造，不污染 FSRS 考纲刷题队列。",
+      "version": "1.1.0",
       "min_app_version": "1.0.0",
       "bundled": false,
       "stage_coverage": [
@@ -342,17 +342,47 @@
         "senior"
       ],
       "manifest_url": "extra-shuowen-dict-v1/manifest.json",
-      "manifest_sha256": "7430f40cfd58dea62106d804f7814345d46a91f337c8a9ffe5ef3d9930fcf5df",
-      "total_size_bytes": 14608878,
+      "manifest_sha256": "25ab20700e1ca9bb4651acfa13a70ce08072ee843265bd599dadba9642d85f25",
+      "total_size_bytes": 15215184,
       "dependencies": [
         "core-exam-v1"
       ],
       "counts_preview": {
-        "entries": 10075,
-        "senses": 10624,
+        "entries": 10506,
+        "senses": 11839,
         "sentences": 1037,
         "grammar_drills": 0,
         "passages": 0
+      }
+    },
+    {
+      "pack_id": "extra-exam-v1",
+      "pack_type": "extra",
+      "title": "中高考文言断句与必背名句默写专项包",
+      "description": "按需下载中高考专项包：收录 250 道文言断句真题风格训练（支持自由插 / 与新高考 A–H 涂卡双模式）与 300 道初高中必背古诗文名句情景默写（覆盖易错字辨析与大陆普通话审音）。",
+      "version": "1.2.0",
+      "min_app_version": "1.2.0",
+      "bundled": true,
+      "stage_coverage": [
+        "junior",
+        "senior",
+        "zhongkao_core",
+        "senior_core"
+      ],
+      "manifest_url": "extra-exam-v1/manifest.json",
+      "manifest_sha256": "d6c65e63f26cfdf40c5ccb3b60b7ca44e0b20122ec6cfefb89b634ad027ac0aa",
+      "total_size_bytes": 702829,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 0,
+        "punctuation_drills": 250,
+        "dictation_drills": 300
       }
     }
   ]

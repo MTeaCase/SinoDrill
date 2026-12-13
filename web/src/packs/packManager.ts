@@ -7,6 +7,7 @@ import {
 import { normalizeDisplayCjk } from '@/core/unicode';
 import type { SinoDrillDB } from '@/db/schema';
 import type {
+  DictationDrill,
   Entry,
   GrammarDrill,
   InstalledShard,
@@ -14,6 +15,7 @@ import type {
   PackManifest,
   PackRegistry,
   Passage,
+  PunctuationDrill,
   RegistryPackItem,
   SealGlyph,
   Sense,
@@ -22,6 +24,7 @@ import type {
 } from '@/types/contracts';
 
 export const EXTRA_DICT_PACK_ID = 'extra-shuowen-dict-v1';
+export const EXTRA_EXAM_PACK_ID = 'extra-exam-v1';
 export const DEFAULT_PACK_CDN_BASE_URL = 'https://sinodrill-cdn.mteacase.dpdns.org/packs';
 const LARGE_PACK_BYTES_THRESHOLD = 8 * 1024 * 1024;
 
@@ -70,7 +73,7 @@ export function getDefaultPackBaseUrl(
  * automatically falling back to app-relative `${BASE_URL}packs`.
  */
 export function getPackBaseUrlsForItem(
-  item: Pick<RegistryPackItem, 'pack_id' | 'pack_type' | 'total_size_bytes'>,
+  item: Pick<RegistryPackItem, 'pack_id' | 'pack_type' | 'total_size_bytes' | 'bundled'>,
   explicitBaseUrl?: string,
   env: { VITE_PACK_BASE_URL?: string; BASE_URL?: string } = import.meta.env
 ): string[] {
@@ -82,9 +85,8 @@ export function getPackBaseUrlsForItem(
   const normalizedAppBase = appBase.endsWith('/') ? appBase : `${appBase}/`;
   const relativeBase = `${normalizedAppBase}packs`;
   const isLargePack =
-    item.pack_type === 'extra' ||
-    item.pack_id === EXTRA_DICT_PACK_ID ||
-    item.total_size_bytes >= LARGE_PACK_BYTES_THRESHOLD;
+    !item.bundled &&
+    (item.pack_id === EXTRA_DICT_PACK_ID || item.total_size_bytes >= LARGE_PACK_BYTES_THRESHOLD);
 
   const list: string[] = [];
   if (isLargePack) {
@@ -358,6 +360,8 @@ export async function installOrUpdatePack(
       database.grammar_drills,
       database.passages,
       database.seal_glyphs,
+      database.punctuation_drills,
+      database.dictation_drills,
       database.lexicon_index,
       database.installed_packs,
       database.installed_shards,
@@ -395,6 +399,12 @@ export async function installOrUpdatePack(
       }
       if (kindsChanged.has('glyphs_seal')) {
         await database.seal_glyphs.where('pack_id').equals(packId).delete();
+      }
+      if (kindsChanged.has('punctuation_drills')) {
+        await database.punctuation_drills.where('pack_id').equals(packId).delete();
+      }
+      if (kindsChanged.has('dictation_drills')) {
+        await database.dictation_drills.where('pack_id').equals(packId).delete();
       }
 
       for (const { shard, parsed } of downloadedPayloads) {
@@ -453,6 +463,16 @@ export async function installOrUpdatePack(
             unicode_seal: g.unicode_seal,
           }));
           await database.seal_glyphs.bulkPut(rows);
+        } else if (shard.kind === 'punctuation_drills') {
+          const data = parsed as { drills: Array<Omit<PunctuationDrill, 'pack_id'>> };
+          await database.punctuation_drills.bulkPut(
+            data.drills.map((d) => ({ ...d, pack_id: packId }))
+          );
+        } else if (shard.kind === 'dictation_drills') {
+          const data = parsed as { drills: Array<Omit<DictationDrill, 'pack_id'>> };
+          await database.dictation_drills.bulkPut(
+            data.drills.map((d) => ({ ...d, pack_id: packId }))
+          );
         }
       }
 
@@ -489,6 +509,8 @@ export async function uninstallPack(database: SinoDrillDB, packId: string): Prom
       database.grammar_drills,
       database.passages,
       database.seal_glyphs,
+      database.punctuation_drills,
+      database.dictation_drills,
       database.lexicon_index,
       database.installed_packs,
       database.installed_shards,
@@ -502,6 +524,8 @@ export async function uninstallPack(database: SinoDrillDB, packId: string): Prom
         database.grammar_drills.where('pack_id').equals(packId).delete(),
         database.passages.where('pack_id').equals(packId).delete(),
         database.seal_glyphs.where('pack_id').equals(packId).delete(),
+        database.punctuation_drills.where('pack_id').equals(packId).delete(),
+        database.dictation_drills.where('pack_id').equals(packId).delete(),
         database.lexicon_index.where('pack_id').equals(packId).delete(),
         database.installed_shards.where('pack_id').equals(packId).delete(),
         database.installed_packs.delete(packId),

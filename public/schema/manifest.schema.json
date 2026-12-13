@@ -121,7 +121,9 @@
         "grammar_drills": { "type": "integer", "minimum": 0 },
         "passages": { "type": "integer", "minimum": 0 },
         "seal_glyphs": { "type": "integer", "minimum": 0 },
-        "audio_clips": { "type": "integer", "minimum": 0 }
+        "audio_clips": { "type": "integer", "minimum": 0 },
+        "punctuation_drills": { "type": "integer", "minimum": 0 },
+        "dictation_drills": { "type": "integer", "minimum": 0 }
       }
     },
     "shards": {
@@ -163,7 +165,9 @@
             "passages",
             "glyphs_seal",
             "audio_index",
-            "audio_bundle"
+            "audio_bundle",
+            "punctuation_drills",
+            "dictation_drills"
           ]
         },
         "file": {

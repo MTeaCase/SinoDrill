@@ -87,8 +87,15 @@ def resolve_tone_pinyin(char: str, raw_full: str = "", raw_ascii: str = "") -> s
     return clean_ascii_slug(char)
 
 
+def to_simp(text: str) -> str:
+    """Convert traditional display text to Mainland simplified Chinese."""
+    if not text:
+        return ""
+    return CC_T2S.convert(text)
+
+
 def extract_shuowen_core_gloss(explanation: str) -> str:
-    """Extract concise student-readable gloss from Shuowen explanation."""
+    """Extract concise student-readable simplified gloss from Shuowen explanation."""
     exp = (explanation or "").strip()
     if not exp:
         return "古汉语字源义项"
@@ -100,6 +107,7 @@ def extract_shuowen_core_gloss(explanation: str) -> str:
         first = first[:-1].strip(" ，,")
     if not first:
         first = re.split(r"[。；;]", exp)[0].strip()
+    first = to_simp(first)
     if len(first) > 28:
         first = first[:27] + "…"
     return first or "古汉语字源义项"
@@ -131,7 +139,7 @@ def summarize_duan_notes(duan_notes: List[Dict[str, Any]], max_chars: int = 120)
             if rem >= 15:
                 chunks.append(note[: rem - 1].rstrip("，,；;、") + "…")
             break
-        chunks.append(note)
+        chunks.append(to_simp(note))
         total += len(note) + 1
     return " ".join(chunks).strip()
 
@@ -422,7 +430,7 @@ def build_extra_shuowen_pack(
                     plain_parts.append(f"构形部件：{'、'.join(rec['components'])}")
                 if duan_sum:
                     plain_parts.append(f"段注摘要：{duan_sum}")
-                sw_plain = "；".join(plain_parts) if plain_parts else f"《说文》本义：{expl}"
+                sw_plain = to_simp("；".join(plain_parts) if plain_parts else f"《说文》本义：{expl}")
 
                 root_gloss = extract_shuowen_core_gloss(expl)
                 sense_seq += 1
@@ -440,7 +448,7 @@ def build_extra_shuowen_pack(
                     "textbook_gloss_align": "",
                     "stage_tags": sort_stage_tags(stage_set),
                     "grammar_tags": [],
-                    "mnemonic_tip": f"《说文》：{expl[:60]}" if expl else "",
+                    "mnemonic_tip": to_simp(f"《说文》：{expl[:60]}") if expl else "",
                     "extra_distractors": [],
                     "conflict_group": None,
                     "verified": True,
@@ -457,7 +465,7 @@ def build_extra_shuowen_pack(
                     }
                 ]
                 edges: List[Dict[str, Any]] = []
-                ext_sum = f"本义为「{root_gloss}」（{sw_raw[:45]}）。"
+                ext_sum = to_simp(f"本义为「{root_gloss}」（{sw_raw[:45]}）。")
                 if duan_sum:
                     ext_sum += f"段注：{duan_sum[:55]}"
 
@@ -655,6 +663,179 @@ def build_extra_shuowen_pack(
             "senses": senses,
         })
 
+    # 3.5 Merge AGY (4 Hydrogen) enriched plain-Chinese glosses for 2,570 passage chars
+    enriched_ed_dir = PIPELINE_DIR / "work" / "enriched_extra_dict"
+    enriched_ed_count = 0
+    if enriched_ed_dir.exists():
+        entries_by_char: Dict[str, int] = {e["char"]: idx for idx, e in enumerate(entries_out)}
+        for bpath in sorted(enriched_ed_dir.glob("ed_batch_*.json")):
+            bdata = json.loads(bpath.read_text(encoding="utf-8"))
+            for item in bdata.get("entries", []):
+                ch = (item.get("char") or "").strip()
+                if not ch or ch in core_chars or len(ch) > 4:
+                    continue
+                plain_senses = item.get("plain_senses") or []
+                if not plain_senses:
+                    continue
+                enriched_ed_count += 1
+                plain_etym = to_simp((item.get("shuowen_plain") or "").strip())
+                ext_summary = to_simp((item.get("extension_summary") or "").strip())
+
+                if ch in entries_by_char:
+                    ent = entries_out[entries_by_char[ch]]
+                    eid = ent["entry_id"]
+                    eid_body = eid[2:]
+                    br0 = ent["etymology_branches"][0]
+                    if plain_etym:
+                        # Prepend concise plain-Chinese etymology before original fanqie/duan summary
+                        if not br0["shuowen_plain"].startswith(plain_etym):
+                            br0["shuowen_plain"] = f"{plain_etym}｜{br0['shuowen_plain']}" if br0["shuowen_plain"] else plain_etym
+                    if ext_summary:
+                        br0["extension_summary"] = ext_summary
+
+                    # Keep existing textbook-aligned senses (they may be referenced by sentences_out!),
+                    # and upgrade/append plain-Chinese senses cleanly.
+                    existing_glosses = {s["gloss"] for s in ent["senses"]}
+                    next_seq = len(ent["senses"])
+                    # Upgrade root Shuowen sense gloss to plain Chinese if it has no textbook alignment
+                    if ent["senses"] and not ent["senses"][0].get("textbook_gloss_align"):
+                        first_ps = plain_senses[0]
+                        new_g = to_simp((first_ps.get("gloss") or "").strip())
+                        if new_g:
+                            ent["senses"][0]["gloss"] = new_g
+                            if first_ps.get("pinyin"):
+                                ent["senses"][0]["pinyin"] = first_ps["pinyin"].strip()
+                            if first_ps.get("pos"):
+                                ent["senses"][0]["pos"] = first_ps["pos"].strip()
+                            if first_ps.get("mnemonic_tip"):
+                                ent["senses"][0]["mnemonic_tip"] = to_simp(first_ps["mnemonic_tip"].strip())
+                            if br0["sense_graph"]["nodes"]:
+                                br0["sense_graph"]["nodes"][0]["label"] = new_g[:12]
+                            existing_glosses.add(new_g)
+                            plain_senses = plain_senses[1:]
+
+                    for ps_idx, ps in enumerate(plain_senses):
+                        g_txt = to_simp((ps.get("gloss") or "").strip())
+                        if not g_txt or g_txt in existing_glosses:
+                            continue
+                        existing_glosses.add(g_txt)
+                        next_seq += 1
+                        sid = f"s_{eid_body}_{next_seq:02d}"
+                        ent["senses"].append({
+                            "sense_id": sid,
+                            "branch_id": br0["branch_id"],
+                            "trad_form": br0["trad_form"],
+                            "pinyin": (ps.get("pinyin") or ent["senses"][0]["pinyin"]).strip(),
+                            "pos": (ps.get("pos") or "实词").strip(),
+                            "gloss": g_txt,
+                            "textbook_gloss_align": "",
+                            "stage_tags": ent["stage_tags"],
+                            "grammar_tags": sanitize_grammar_tags(ps.get("grammar_tags") or []),
+                            "mnemonic_tip": to_simp((ps.get("mnemonic_tip") or "").strip()),
+                            "extra_distractors": [],
+                            "conflict_group": None,
+                            "verified": True,
+                        })
+                        sg = br0["sense_graph"]
+                        if sg["nodes"]:
+                            nid = f"n_ed_{next_seq}"
+                            sg["nodes"].append({
+                                "id": nid,
+                                "label": g_txt[:12],
+                                "sense_id": sid,
+                                "node_type": "extended",
+                                "tier": 1,
+                            })
+                            sg["edges"].append({
+                                "from": sg["nodes"][0]["id"],
+                                "to": nid,
+                                "relation": "extension",
+                                "label": "引申",
+                            })
+                else:
+                    # Add missing passage character (431 post-Han / non-Shuowen chars)
+                    eid = make_entry_id(ch, fallback_pinyin=(plain_senses[0].get("pinyin") or ""))
+                    if eid in used_entry_ids:
+                        continue
+                    used_entry_ids.add(eid)
+                    eid_body = eid[2:]
+                    trad = (item.get("trad_form") or CC_S2T.convert(ch)).strip()[:4] or ch
+                    bid = f"b_{eid_body}_1"
+                    new_senses: List[Dict[str, Any]] = []
+                    sg_nodes: List[Dict[str, Any]] = []
+                    sg_edges: List[Dict[str, Any]] = []
+                    seen_g: Set[str] = set()
+                    for idx_ps, ps in enumerate(plain_senses):
+                        g_txt = to_simp((ps.get("gloss") or "").strip())
+                        if not g_txt or g_txt in seen_g:
+                            continue
+                        seen_g.add(g_txt)
+                        sid = f"s_{eid_body}_{len(new_senses) + 1:02d}"
+                        py_val = (ps.get("pinyin") or resolve_tone_pinyin(ch)).strip()
+                        new_senses.append({
+                            "sense_id": sid,
+                            "branch_id": bid,
+                            "trad_form": trad,
+                            "pinyin": py_val,
+                            "pos": (ps.get("pos") or "实词").strip(),
+                            "gloss": g_txt,
+                            "textbook_gloss_align": "",
+                            "stage_tags": ["junior", "senior"],
+                            "grammar_tags": sanitize_grammar_tags(ps.get("grammar_tags") or []),
+                            "mnemonic_tip": to_simp((ps.get("mnemonic_tip") or "").strip()),
+                            "extra_distractors": [],
+                            "conflict_group": None,
+                            "verified": True,
+                        })
+                        if idx_ps == 0:
+                            sg_nodes.append({
+                                "id": "n_root",
+                                "label": g_txt[:12],
+                                "sense_id": sid,
+                                "node_type": "root",
+                                "tier": 0,
+                            })
+                        else:
+                            nid = f"n_ed_{idx_ps + 1}"
+                            sg_nodes.append({
+                                "id": nid,
+                                "label": g_txt[:12],
+                                "sense_id": sid,
+                                "node_type": "extended",
+                                "tier": 1,
+                            })
+                            sg_edges.append({
+                                "from": "n_root",
+                                "to": nid,
+                                "relation": "extension",
+                                "label": "引申",
+                            })
+                    if not new_senses:
+                        continue
+                    new_ent = {
+                        "entry_id": eid,
+                        "char": ch,
+                        "category": "shici",
+                        "stage_tags": ["junior", "senior"],
+                        "wordbook_ids": [],
+                        "radical": (item.get("radical") or ch).strip(),
+                        "ids_decomposition": "",
+                        "etymology_branches": [
+                            {
+                                "branch_id": bid,
+                                "trad_form": trad,
+                                "seal_glyph_key": None,
+                                "shuowen_raw": "",
+                                "shuowen_plain": plain_etym or f"统编版课文实有常用字，核心义项：{new_senses[0]['gloss']}。",
+                                "extension_summary": ext_summary or f"古诗文常用义：{new_senses[0]['gloss']}。",
+                                "sense_graph": {"nodes": sg_nodes, "edges": sg_edges},
+                            }
+                        ],
+                        "senses": new_senses,
+                    }
+                    entries_by_char[ch] = len(entries_out)
+                    entries_out.append(new_ent)
+
     # 4. Write sharded pack files under public/packs/extra-shuowen-dict-v1/
     pack_id = "extra-shuowen-dict-v1"
     pack_dir = PACKS_OUT / pack_id
@@ -698,17 +879,18 @@ def build_extra_shuowen_pack(
 
     total_senses = sum(len(e["senses"]) for e in entries_out)
     compound_count = sum(1 for e in entries_out if e["category"] == "compound")
+    pack_version = "1.1.0" if enriched_ed_count > 0 else "1.0.0"
     manifest = {
         "schema_version": 1,
         "pack_id": pack_id,
         "pack_type": "extra",
         "title": "《说文解字》全库与统编教材扩展词典",
         "description": (
-            f"按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字、段注摘要与反切，"
+            f"按需下载扩展词典：收录 Apache-2.0 全量《说文解字》非核心单字（规范简体展示 + 原文反切段注），"
             f"以及统编版全 11 册课下注释单字/复音词聚合（共 {len(entries_out)} 词条、{total_senses} 义项、{len(sentences_out)} 教材例证），"
             f"专为毫秒级全库检索与点字即查打造，不污染 FSRS 考纲刷题队列。"
         ),
-        "version": "1.0.0",
+        "version": pack_version,
         "min_app_version": "1.0.0",
         "curriculum_standard": "CN-TongBian-2024",
         "built_at": built_at,
@@ -732,7 +914,7 @@ def build_extra_shuowen_pack(
         "pack_type": "extra",
         "title": manifest["title"],
         "description": manifest["description"],
-        "version": "1.0.0",
+        "version": pack_version,
         "min_app_version": "1.0.0",
         "bundled": False,
         "stage_coverage": ["junior", "senior"],
@@ -758,6 +940,8 @@ def build_extra_shuowen_pack(
             "extra_senses": total_senses,
             "extra_sentences": len(sentences_out),
             "duan_notes_summarized": duan_summary_count,
+            "enriched_passage_chars": enriched_ed_count,
+            "pack_version": pack_version,
             "entry_shards": len([s for s in shards if s["kind"] == "entries"]),
             "sentence_shards": len([s for s in shards if s["kind"] == "sentences"]),
             "total_size_mb": round(total_bytes / (1024 * 1024), 2),

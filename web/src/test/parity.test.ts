@@ -12,6 +12,15 @@ import {
 } from '@/core/fsrs';
 import { selectTtsStrategy } from '@/core/tts';
 import { exportBackup, importBackup } from '@/core/backup';
+import {
+  computeBlindWriteDiff,
+  gradeBlankTileDictation,
+  gradePunctuationDrill,
+} from '@/core/examDrills';
+import {
+  computeExamCountdown,
+  evaluateMistakeStatus,
+} from '@/core/mistakesAndCountdown';
 import { SinoDrillDB } from '@/db/schema';
 import type { ColorMode, FsrsStateString, ThemeStyle } from '@/types/contracts';
 import { Rating } from 'ts-fsrs';
@@ -132,6 +141,91 @@ describe('Cross-Platform Parity Vectors (parity_test_vectors.json)', () => {
       expect((exported.bookmarks[0] as { target_id: string }).target_id).toBe('e_bing_5175');
     } finally {
       await db.delete();
+    }
+  });
+
+  it('passes all 30 v1_2_vectors cross-platform golden cases (punctuation, dictation, mistakes, countdown)', () => {
+    const v12 = parityVectors.v1_2_vectors;
+    const totalCases =
+      v12.punctuation_grading_cases.length +
+      v12.dictation_grading_cases.blank_tile_cases.length +
+      v12.dictation_grading_cases.blind_write_diff_cases.length +
+      v12.mistake_notebook_cases.length +
+      v12.exam_countdown_cases.length;
+    expect(totalCases).toBe(30);
+
+    // 1. Punctuation grading cases (8)
+    for (const c of v12.punctuation_grading_cases) {
+      const res = gradePunctuationDrill({
+        rawText: c.raw_text,
+        breakIndices: c.break_indices,
+        acceptableExtraBreaks: c.acceptable_extra_breaks,
+        userBreaks: c.user_breaks,
+        usedHint: c.used_hint,
+        elapsedMs: c.elapsed_ms,
+      });
+      expect(res.slashedText, `case ${c.id} slashedText`).toBe(c.expected_slashed_text);
+      expect(res.missedBreaks, `case ${c.id} missedBreaks`).toEqual(c.expected_missed_breaks);
+      expect(res.wrongBreaks, `case ${c.id} wrongBreaks`).toEqual(c.expected_wrong_breaks);
+      expect(res.acceptedExtraBreaks, `case ${c.id} acceptedExtraBreaks`).toEqual(
+        c.expected_accepted_extra_breaks
+      );
+      expect(res.isCorrect, `case ${c.id} isCorrect`).toBe(c.expected_is_correct);
+      expect(res.rating, `case ${c.id} rating`).toBe(c.expected_rating);
+    }
+
+    // 2. Dictation blank tile cases (6)
+    for (const c of v12.dictation_grading_cases.blank_tile_cases) {
+      const res = gradeBlankTileDictation({
+        totalBlanks: c.total_blanks,
+        wrongBlankCount: c.wrong_blank_count,
+        usedHint: c.used_hint,
+        elapsedMs: c.elapsed_ms,
+      });
+      expect(res.isCorrect, `case ${c.id} isCorrect`).toBe(c.expected_is_correct);
+      expect(res.rating, `case ${c.id} rating`).toBe(c.expected_rating);
+    }
+
+    // 3. Dictation blind write diff cases (5)
+    for (const c of v12.dictation_grading_cases.blind_write_diff_cases) {
+      const res = computeBlindWriteDiff({
+        quoteText: c.quote_text,
+        errorProneBlanks: c.error_prone_blanks.map((b) => ({
+          span: b.span as [number, number],
+          char: b.char,
+        })),
+        userInput: c.user_input,
+        usedHint: c.used_hint,
+        elapsedMs: c.elapsed_ms,
+      });
+      expect(res.normalizedQuote, `case ${c.id} normQuote`).toBe(c.expected_normalized_quote);
+      expect(res.normalizedInput, `case ${c.id} normInput`).toBe(c.expected_normalized_input);
+      expect(res.editDistance, `case ${c.id} editDistance`).toBe(c.expected_edit_distance);
+      expect(res.missedErrorProneBlanks, `case ${c.id} missedBlanks`).toEqual(
+        c.expected_missed_error_prone_blanks
+      );
+      expect(res.nonEqualOps, `case ${c.id} diffOps`).toEqual(c.expected_diff_non_equal_ops);
+      expect(res.isCorrect, `case ${c.id} isCorrect`).toBe(c.expected_is_correct);
+      expect(res.rating, `case ${c.id} rating`).toBe(c.expected_rating);
+    }
+
+    // 4. Mistake notebook active/resolved filter cases (7)
+    for (const c of v12.mistake_notebook_cases) {
+      const res = evaluateMistakeStatus(c.lapses, c.review_logs);
+      expect(res.active, `case ${c.id} active`).toBe(c.expected_active_mistake);
+      expect(res.status, `case ${c.id} status`).toBe(c.expected_status);
+    }
+
+    // 5. Exam countdown UTC+8 calendar day cases (4)
+    for (const c of v12.exam_countdown_cases) {
+      const res = computeExamCountdown(c.targetDate, c.nowUtcIso);
+      expect(res.todayCst, `case ${c.id} todayCst`).toBe(c.expectedTodayCst);
+      expect(res.rawDays, `case ${c.id} rawDays`).toBe(c.expectedRawDays);
+      expect(res.daysRemaining, `case ${c.id} daysRemaining`).toBe(c.expectedDaysRemaining);
+      expect(res.status, `case ${c.id} status`).toBe(c.expectedStatus);
+      if ('expectedStatusLabel' in c && c.expectedStatusLabel) {
+        expect(res.statusLabel, `case ${c.id} statusLabel`).toBe(c.expectedStatusLabel);
+      }
     }
   });
 });

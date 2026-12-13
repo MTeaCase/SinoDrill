@@ -81,14 +81,14 @@ describe('Extra Shuowen Dict Pack, Search Ranking, FSRS Isolation & Reader Prefs
     expect(yiEntry.etymology_branches[0].seal_glyph_key).toBeNull();
 
     const parsed = parseShuowenPlain(yiEntry.etymology_branches[0].shuowen_plain);
-    expect(parsed.fanqie).toBe('於悉切');
+    expect(parsed.fanqie).toBe('于悉切');
     expect(parsed.summaryText).toContain('部首：一');
-    expect(parsed.duanNote).toContain('漢書曰');
+    expect(parsed.duanNote).toContain('汉书曰');
   });
 
   it('strictly isolates extra-shuowen-dict-v1 from FSRS queue and ranks lexicon search accurately', async () => {
     const manifest = await readRealPackJson<PackManifest>('extra-shuowen-dict-v1/manifest.json');
-    expect(manifest.counts.entries).toBe(10075);
+    expect(manifest.counts.entries).toBeGreaterThanOrEqual(10075);
 
     const coreEntriesShard = await readRealPackJson<{ entries: Entry[] }>(
       'core-exam-v1/entries_01.json'

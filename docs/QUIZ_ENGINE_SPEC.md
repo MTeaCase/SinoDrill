@@ -136,3 +136,108 @@ Every sentence card, grammar drill, and passage paragraph exposes a speaker butt
 3. **Tier 3 — Visual Pinyin Fallback**:
    - Triggered if Tier 1 is absent AND Tier 2 has no `zh-CN` voice, is muted/unsupported, or errors.
    - Automatically expand all `context_pinyin` ruby annotations on the active sentence and show a gentle non-blocking notice (`当前设备未安装中文语音包，已展开重点注音`).
+
+---
+
+## 6. v1.2 Exam Exercise Modes, Mistake Notebook & Bookmarks
+
+All v1.2 rules below are locked by cross-platform golden vectors in `public/schema/parity_test_vectors.json` (`v1_2_vectors`). Both Web (Vitest) and Android (JUnit) MUST pass 100% of `v1_2_vectors`.
+
+### 6.1 Mode 4: Classical Punctuation (`punctuation_drill` / 文言断句)
+
+Loaded from `extra-exam-v1/punctuation_drills.json` (`drill_id: d_punct_*`), scheduled via `drill_states` (`FSRS-6`).
+
+#### Two Interaction Sub-Modes
+1. **Free-Slash Mode (`自由插 /`, default)**: Render `raw_text` as tappable character cells with interactive inter-character slots `1 .. codePointLength(raw_text) - 1`. Tapping the gap between `chars[k - 1]` and `chars[k]` toggles index `k` in `user_breaks`.
+2. **Gaokao Slot Mode (`新高考 A–H 涂卡`)**: Available whenever `candidate_slots.length > 0`. Display labeled badges (`A, B, C, ...`) at each slot in `candidate_slots`, prompting the learner to select `break_indices.length` breaks (typically 3). Selected slot letters map directly back to their underlying `candidate_slots` integer indices before grading.
+
+#### Hint & Grading Rules
+- **Hint**: Tapping "思路提示" sets `used_hint = true` and highlights `clue_spans[]` (`label` + `explanation`, e.g., `曰`, `者`, `也`, `夫`, `盖`, parallel clauses) inline on `raw_text`.
+- **Set-Based Grading** (`required = Set(break_indices)`, `acceptable = Set(acceptable_extra_breaks)`, `selected = Set(user_breaks)`):
+  - `missed_breaks = [k in break_indices | k not in selected]`
+  - `accepted_extra_breaks = [k in selected | k in acceptable && k not in required]` (zero penalty)
+  - `wrong_breaks = [k in selected | k not in required && k not in acceptable]`
+  - `error_count = missed_breaks.length + wrong_breaks.length`
+  - `is_correct = (error_count == 0)`
+- **FSRS-6 Auto-Rating Mapping**:
+
+| Condition | `is_correct` | Auto Rating |
+| :--- | :--- | :--- |
+| `error_count == 0 && !used_hint && elapsed_ms <= 8000` | `true` | `Easy (4)` |
+| `error_count == 0 && !used_hint && elapsed_ms > 8000` | `true` | `Good (3)` |
+| `error_count == 0 && used_hint` | `true` | `Hard (2)` |
+| `error_count == 1 && required.size >= 3 && !used_hint` | `false` | `Hard (2)` |
+| Otherwise (`error_count >= 2`, or `error_count == 1 && (required.size < 3 || used_hint)`) | `false` | `Again (1)` |
+
+- **Post-Answer Card**: Render canonical `punctuated_text`, diff-colored `/` markers (green = matched, amber = accepted extra, red = wrong, dashed outline = missed), all `clue_spans[]`, `translation`, `source`, and TTS (`tts_text`).
+
+---
+
+### 6.2 Mode 5: Dual-Mode Contextual Dictation (`dictation_drill` / 名篇名句默写)
+
+Loaded from `extra-exam-v1/dictation_drills.json` (`drill_id: d_dict_*`, `genre: "prose" | "poetry"`), scheduled via `drill_states` (`FSRS-6`). Always display `scenario_prompt` and `source` (`《work》`).
+
+#### Sub-Mode 5A: Error-Prone Blank Tile Selection (`易错字挖空点选`, mobile-friendly default)
+- Render `quote_text` with every `error_prone_blanks[]` span replaced by a numbered blank slot.
+- For the active blank, present shuffled option tiles `[blank.char, ...blank.distractors]`.
+- **Hint**: Tapping "提示" sets `used_hint = true` and reveals the active blank's `tip` (or pinyin from `context_pinyin`).
+- **Grading & FSRS-6 Mapping** (`total_blanks = error_prone_blanks.length`, `wrong_blank_count` = blanks whose final submitted char != `blank.char`):
+  - `is_correct = (wrong_blank_count == 0)`
+
+| Condition | `is_correct` | Auto Rating |
+| :--- | :--- | :--- |
+| `wrong_blank_count == 0 && !used_hint && elapsed_ms <= 6000` | `true` | `Easy (4)` |
+| `wrong_blank_count == 0 && !used_hint && elapsed_ms > 6000` | `true` | `Good (3)` |
+| `wrong_blank_count == 0 && used_hint` | `true` | `Hard (2)` |
+| `wrong_blank_count == 1 && total_blanks >= 3 && !used_hint` | `false` | `Hard (2)` |
+| Otherwise | `false` | `Again (1)` |
+
+#### Sub-Mode 5B: Full-Sentence Keyboard Blind Write Diff (`全句键盘盲写 Diff`)
+- Hide `quote_text`; show `scenario_prompt` and a text input field.
+- **Hint**: Tapping "首字/易错字提示" sets `used_hint = true` and reveals the first character of each clause (or `error_prone_blanks[].tip`).
+- **Normalization (`normalizeForDictation`)**:
+  - Strip all whitespace (`\s`, `\u3000`) and all Chinese/ASCII punctuation (`，。！？、；：“”‘’（）《》〈〉【】—…·,.!?;:"'()[]<>-_/\~～`).
+  - Maintain a mapping `orig_index[k]` from each normalized Unicode code point back to its 0-based code-point index in `quote_text`.
+- **Character-Level Diff**:
+  - Compute exact LCS / Levenshtein alignment on Unicode code points between `E = Array.from(normalizeForDictation(quote_text))` and `A = Array.from(normalizeForDictation(user_input))`.
+  - Collapse adjacent 1-to-1 `delete(e)` + `insert(a)` into `substitute { expected: e, actual: a, quote_index }`; emit remaining `delete { expected: e, quote_index }` and `insert { actual: a }`.
+  - `edit_distance = count(substitute) + count(delete) + count(insert)`.
+  - For each `blank` in `error_prone_blanks`, if any normalized code point inside `blank.span` (`[start, end)`) is not aligned as `equal`, include `blank.char` in `missed_error_prone_blanks[]`.
+- **Grading & FSRS-6 Mapping**:
+  - `is_correct = (edit_distance == 0)`
+
+| Condition | `is_correct` | Auto Rating |
+| :--- | :--- | :--- |
+| `edit_distance == 0 && !used_hint && elapsed_ms <= 15000` | `true` | `Easy (4)` |
+| `edit_distance == 0 && !used_hint && elapsed_ms > 15000` | `true` | `Good (3)` |
+| `edit_distance == 0 && used_hint` | `true` | `Hard (2)` |
+| `edit_distance == 1 && missed_error_prone_blanks.length == 0 && !used_hint` | `false` | `Hard (2)` |
+| Otherwise (`edit_distance >= 2`, or `missed_error_prone_blanks.length >= 1`, or `used_hint && edit_distance >= 1`) | `false` | `Again (1)` |
+
+- **Post-Answer Card**: Render visual char-by-char diff, explicitly flag any `missed_error_prone_blanks` with their `tip`, show `translation`, `context_pinyin`, and TTS (`tts_text`).
+
+---
+
+### 6.3 Unified Mistake Notebook & Retest Queue
+
+Covers all 5 `exercise_mode` types (`context_choice`, `same_char_compare`, `grammar_drill`, `punctuation_drill`, `dictation_drill`) across `sense_states` and `drill_states`.
+
+#### Deterministic Active-Mistake Filter
+Given a target's FSRS state (`lapses`) and its chronological `review_logs` (`reviewed_at ASC`, tie-break `log_id ASC`), let `latest` be the most recent log (or `null`):
+1. If `latest == null`: `active = (lapses > 0)` (status `"active"` if true, else `"none"`).
+2. If `latest.is_correct == false`: `active = true`, `status = "active"`.
+3. If `latest.is_correct == true && latest.rating >= 3` (`Good` or `Easy`): `active = false`; `status = "resolved"` if `(lapses > 0 || any(log.is_correct == false))`, else `"none"`.
+4. If `latest.is_correct == true && latest.rating <= 2` (`Again` or `Hard`, e.g., answered with hint): `active = true` (`status = "active"`) if there is an unresolved prior mistake (`lapses > 0` with no subsequent `is_correct && rating >= 3`, OR an earlier `is_correct == false` after the last `is_correct && rating >= 3`); else `active = false`, `status = "none"`.
+
+- **Retest Queue ("一键重练错题")**: Builds a focused study queue from all `active` items (filterable by mode: 实词 / 虚词语法 / 断句 / 默写, sorted by `lapses DESC, latest.reviewed_at DESC`). Completing an item with `Good (3)` or `Easy (4)` commits a normal FSRS-6 review and automatically transitions it from `active` to `resolved`.
+
+---
+
+### 6.4 Passage Vocabulary Bookmarks & Exam Countdown
+
+- **Passage Vocabulary Bookmarks**: Inside the TongBian Passage Reader, tapping any clickable annotation opens its sense/entry drawer with a 1-tap **"收藏生词"** toggle persisted to `bookmarks` (`target_type: "sense"` or `"entry"`, optional `note` recording `《passage.title》`). Bookmarked senses/entries can be browsed, filtered, or launched into a dedicated drill session.
+- **Exam Countdown (UTC+8)**: Given `settings.examGoal.targetDate` (`YYYY-MM-DD`) and current UTC timestamp `nowUtcIso`:
+  1. Convert `nowUtcIso` to `Asia/Shanghai` (`UTC+08:00`) local calendar date `todayCst` (`YYYY-MM-DD`).
+  2. Compute `rawDays = calendarDays(targetDate) - calendarDays(todayCst)`.
+  3. Clamp `daysRemaining = max(0, rawDays)`.
+  4. Resolve status: `rawDays > 0` → `"upcoming"`; `rawDays == 0` → `"today"`; `rawDays < 0` → `"passed"` (display label `"已开考/已结束"`).

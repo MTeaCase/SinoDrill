@@ -111,5 +111,422 @@
       { "pack_id": "core-exam-v1", "version": "1.0.0", "installed_at": "2026-12-09T13:00:00Z" },
       { "pack_id": "textbook-g7a-v1", "version": "1.0.0", "installed_at": "2026-12-09T13:05:00Z" }
     ]
+  },
+  "v1_2_vectors": {
+    "description": "v1.2 跨端黄金测试向量：覆盖文言断句、名篇名句双模式默写（易错字挖空点选 + 全句盲写 Diff）、统一错题本活跃过滤规则与 UTC+8 中高考倒计时。",
+    "punctuation_grading_cases": [
+      {
+        "id": "punct_exact_fast_easy",
+        "raw_text": "子曰学而时习之不亦说乎",
+        "break_indices": [2, 7],
+        "acceptable_extra_breaks": [],
+        "user_breaks": [2, 7],
+        "used_hint": false,
+        "elapsed_ms": 5500,
+        "expected_slashed_text": "子曰/学而时习之/不亦说乎",
+        "expected_missed_breaks": [],
+        "expected_wrong_breaks": [],
+        "expected_accepted_extra_breaks": [],
+        "expected_is_correct": true,
+        "expected_rating": 4,
+        "note": "验证半开前缀约定 raw_text[:k] + '/' + raw_text[k:]：index 2 落在 '曰'(1) 与 '学'(2) 之间，index 7 落在 '之'(6) 与 '不'(7) 之间。"
+      },
+      {
+        "id": "punct_exact_normal_good",
+        "raw_text": "公曰衣食所安弗敢专也必以分人",
+        "break_indices": [2, 6, 10],
+        "acceptable_extra_breaks": [],
+        "user_breaks": [2, 6, 10],
+        "used_hint": false,
+        "elapsed_ms": 13200,
+        "expected_slashed_text": "公曰/衣食所安/弗敢专也/必以分人",
+        "expected_missed_breaks": [],
+        "expected_wrong_breaks": [],
+        "expected_accepted_extra_breaks": [],
+        "expected_is_correct": true,
+        "expected_rating": 3
+      },
+      {
+        "id": "punct_acceptable_extra_no_penalty",
+        "raw_text": "夫战勇气也一鼓作气再而衰三而竭",
+        "break_indices": [5, 9, 12],
+        "acceptable_extra_breaks": [2],
+        "candidate_slots": [2, 5, 7, 9, 11, 12, 14],
+        "user_breaks": [2, 5, 9, 12],
+        "used_hint": false,
+        "elapsed_ms": 10800,
+        "expected_slashed_text": "夫战勇气也/一鼓作气/再而衰/三而竭",
+        "expected_missed_breaks": [],
+        "expected_wrong_breaks": [],
+        "expected_accepted_extra_breaks": [2],
+        "expected_is_correct": true,
+        "expected_rating": 3,
+        "note": "acceptable_extra_breaks 中的次要可断处（如 '夫战/勇气也'）不扣分也不降级评分。"
+      },
+      {
+        "id": "punct_one_missed_on_three_breaks_hard",
+        "raw_text": "夫战勇气也一鼓作气再而衰三而竭",
+        "break_indices": [5, 9, 12],
+        "acceptable_extra_breaks": [2],
+        "user_breaks": [5, 12],
+        "used_hint": false,
+        "elapsed_ms": 11000,
+        "expected_slashed_text": "夫战勇气也/一鼓作气/再而衰/三而竭",
+        "expected_missed_breaks": [9],
+        "expected_wrong_breaks": [],
+        "expected_accepted_extra_breaks": [],
+        "expected_is_correct": false,
+        "expected_rating": 2,
+        "note": "≥3 处必断且无提示时仅漏/错 1 处 → is_correct=false 且自动建议 Hard(2)。"
+      },
+      {
+        "id": "punct_one_wrong_on_two_breaks_again",
+        "raw_text": "子曰学而时习之不亦说乎",
+        "break_indices": [2, 7],
+        "acceptable_extra_breaks": [],
+        "user_breaks": [2, 4, 7],
+        "used_hint": false,
+        "elapsed_ms": 9200,
+        "expected_slashed_text": "子曰/学而时习之/不亦说乎",
+        "expected_missed_breaks": [],
+        "expected_wrong_breaks": [4],
+        "expected_accepted_extra_breaks": [],
+        "expected_is_correct": false,
+        "expected_rating": 1,
+        "note": "必断处不足 3 处时出现 1 处错断 → Again(1)。"
+      },
+      {
+        "id": "punct_two_errors_again",
+        "raw_text": "公曰衣食所安弗敢专也必以分人",
+        "break_indices": [2, 6, 10],
+        "acceptable_extra_breaks": [],
+        "user_breaks": [2, 8, 10],
+        "used_hint": false,
+        "elapsed_ms": 12000,
+        "expected_slashed_text": "公曰/衣食所安/弗敢专也/必以分人",
+        "expected_missed_breaks": [6],
+        "expected_wrong_breaks": [8],
+        "expected_accepted_extra_breaks": [],
+        "expected_is_correct": false,
+        "expected_rating": 1,
+        "note": "漏断 1 处 + 错断 1 处共 2 处错误 → Again(1)。"
+      },
+      {
+        "id": "punct_exact_with_hint_hard",
+        "raw_text": "子曰学而时习之不亦说乎",
+        "break_indices": [2, 7],
+        "acceptable_extra_breaks": [],
+        "user_breaks": [2, 7],
+        "used_hint": true,
+        "elapsed_ms": 7000,
+        "expected_slashed_text": "子曰/学而时习之/不亦说乎",
+        "expected_missed_breaks": [],
+        "expected_wrong_breaks": [],
+        "expected_accepted_extra_breaks": [],
+        "expected_is_correct": true,
+        "expected_rating": 2
+      },
+      {
+        "id": "punct_surrogate_pair_codepoint_index",
+        "raw_text": "𠀀曰学而不思则罔",
+        "break_indices": [2],
+        "acceptable_extra_breaks": [],
+        "user_breaks": [2],
+        "used_hint": false,
+        "elapsed_ms": 4800,
+        "expected_slashed_text": "𠀀曰/学而不思则罔",
+        "expected_missed_breaks": [],
+        "expected_wrong_breaks": [],
+        "expected_accepted_extra_breaks": [],
+        "expected_is_correct": true,
+        "expected_rating": 4,
+        "note": "U+20000 按 Unicode 码位计为 index 0，break_index=2 必须在 '曰' 后切分。"
+      }
+    ],
+    "dictation_grading_cases": {
+      "blank_tile_cases": [
+        {
+          "id": "blank_all_correct_fast_easy",
+          "total_blanks": 2,
+          "wrong_blank_count": 0,
+          "used_hint": false,
+          "elapsed_ms": 4200,
+          "expected_is_correct": true,
+          "expected_rating": 4
+        },
+        {
+          "id": "blank_all_correct_normal_good",
+          "total_blanks": 3,
+          "wrong_blank_count": 0,
+          "used_hint": false,
+          "elapsed_ms": 9500,
+          "expected_is_correct": true,
+          "expected_rating": 3
+        },
+        {
+          "id": "blank_all_correct_with_hint_hard",
+          "total_blanks": 2,
+          "wrong_blank_count": 0,
+          "used_hint": true,
+          "elapsed_ms": 5000,
+          "expected_is_correct": true,
+          "expected_rating": 2
+        },
+        {
+          "id": "blank_one_wrong_of_three_hard",
+          "total_blanks": 3,
+          "wrong_blank_count": 1,
+          "used_hint": false,
+          "elapsed_ms": 8800,
+          "expected_is_correct": false,
+          "expected_rating": 2
+        },
+        {
+          "id": "blank_one_wrong_of_two_again",
+          "total_blanks": 2,
+          "wrong_blank_count": 1,
+          "used_hint": false,
+          "elapsed_ms": 7400,
+          "expected_is_correct": false,
+          "expected_rating": 1
+        },
+        {
+          "id": "blank_two_wrong_again",
+          "total_blanks": 4,
+          "wrong_blank_count": 2,
+          "used_hint": false,
+          "elapsed_ms": 11000,
+          "expected_is_correct": false,
+          "expected_rating": 1
+        }
+      ],
+      "blind_write_diff_cases": [
+        {
+          "id": "blind_ignore_punct_whitespace_easy",
+          "quote_text": "君子生非异也，善假于物也。",
+          "error_prone_blanks": [
+            { "span": [2, 3], "char": "生" },
+            { "span": [8, 9], "char": "假" }
+          ],
+          "user_input": "君子生非异也, 善假于物也",
+          "used_hint": false,
+          "elapsed_ms": 11000,
+          "expected_normalized_quote": "君子生非异也善假于物也",
+          "expected_normalized_input": "君子生非异也善假于物也",
+          "expected_edit_distance": 0,
+          "expected_missed_error_prone_blanks": [],
+          "expected_diff_non_equal_ops": [],
+          "expected_is_correct": true,
+          "expected_rating": 4,
+          "note": "normalizeForDictation 忽略中英文标点与空白字符，精确匹配且 <=15000ms → Easy(4)。"
+        },
+        {
+          "id": "blind_exact_normal_good",
+          "quote_text": "君子生非异也，善假于物也。",
+          "error_prone_blanks": [
+            { "span": [2, 3], "char": "生" },
+            { "span": [8, 9], "char": "假" }
+          ],
+          "user_input": "君子生非异也，善假于物也。",
+          "used_hint": false,
+          "elapsed_ms": 18500,
+          "expected_normalized_quote": "君子生非异也善假于物也",
+          "expected_normalized_input": "君子生非异也善假于物也",
+          "expected_edit_distance": 0,
+          "expected_missed_error_prone_blanks": [],
+          "expected_diff_non_equal_ops": [],
+          "expected_is_correct": true,
+          "expected_rating": 3
+        },
+        {
+          "id": "blind_missed_error_prone_blank_again",
+          "quote_text": "君子生非异也，善假于物也。",
+          "error_prone_blanks": [
+            { "span": [2, 3], "char": "生" },
+            { "span": [8, 9], "char": "假" }
+          ],
+          "user_input": "君子性非异也，善假于物也。",
+          "used_hint": false,
+          "elapsed_ms": 12000,
+          "expected_normalized_quote": "君子生非异也善假于物也",
+          "expected_normalized_input": "君子性非异也善假于物也",
+          "expected_edit_distance": 1,
+          "expected_missed_error_prone_blanks": ["生"],
+          "expected_diff_non_equal_ops": [
+            { "op": "substitute", "expected": "生", "actual": "性", "quote_index": 2 }
+          ],
+          "expected_is_correct": false,
+          "expected_rating": 1,
+          "note": "错写易错字 '生'→'性'（命中 error_prone_blanks），按中高考默写零容忍直接判 Again(1)。"
+        },
+        {
+          "id": "blind_single_non_blank_typo_hard",
+          "quote_text": "君子生非异也，善假于物也。",
+          "error_prone_blanks": [
+            { "span": [2, 3], "char": "生" },
+            { "span": [8, 9], "char": "假" }
+          ],
+          "user_input": "君子生非异也，善假于物矣。",
+          "used_hint": false,
+          "elapsed_ms": 12000,
+          "expected_normalized_quote": "君子生非异也善假于物也",
+          "expected_normalized_input": "君子生非异也善假于物矣",
+          "expected_edit_distance": 1,
+          "expected_missed_error_prone_blanks": [],
+          "expected_diff_non_equal_ops": [
+            { "op": "substitute", "expected": "也", "actual": "矣", "quote_index": 11 }
+          ],
+          "expected_is_correct": false,
+          "expected_rating": 2,
+          "note": "仅 1 处非易错字笔误且未用提示 → is_correct=false, rating=Hard(2)。"
+        },
+        {
+          "id": "blind_delete_and_insert_again",
+          "quote_text": "君子生非异也，善假于物也。",
+          "error_prone_blanks": [
+            { "span": [2, 3], "char": "生" },
+            { "span": [8, 9], "char": "假" }
+          ],
+          "user_input": "君子生非异，善假于万物也。",
+          "used_hint": false,
+          "elapsed_ms": 14000,
+          "expected_normalized_quote": "君子生非异也善假于物也",
+          "expected_normalized_input": "君子生非异善假于万物也",
+          "expected_edit_distance": 2,
+          "expected_missed_error_prone_blanks": [],
+          "expected_diff_non_equal_ops": [
+            { "op": "delete", "expected": "也", "quote_index": 5 },
+            { "op": "insert", "actual": "万" }
+          ],
+          "expected_is_correct": false,
+          "expected_rating": 1
+        }
+      ]
+    },
+    "mistake_notebook_cases": [
+      {
+        "id": "never_wrong_clean",
+        "target_type": "sense",
+        "target_id": "s_bing_5175_01",
+        "lapses": 0,
+        "review_logs": [
+          { "is_correct": true, "rating": 3, "reviewed_at": "2026-12-10T08:00:00Z" }
+        ],
+        "expected_active_mistake": false,
+        "expected_status": "none"
+      },
+      {
+        "id": "new_card_wrong_zero_lapses_active",
+        "target_type": "drill",
+        "target_id": "d_punct_lunyu_001",
+        "lapses": 0,
+        "review_logs": [
+          { "is_correct": false, "rating": 1, "reviewed_at": "2026-12-10T08:05:00Z" }
+        ],
+        "expected_active_mistake": true,
+        "expected_status": "active"
+      },
+      {
+        "id": "lapsed_review_card_active",
+        "target_type": "sense",
+        "target_id": "s_bing_5175_02",
+        "lapses": 1,
+        "review_logs": [
+          { "is_correct": true, "rating": 3, "reviewed_at": "2026-12-08T08:00:00Z" },
+          { "is_correct": false, "rating": 1, "reviewed_at": "2026-12-10T08:00:00Z" }
+        ],
+        "expected_active_mistake": true,
+        "expected_status": "active"
+      },
+      {
+        "id": "hard_review_does_not_clear_active",
+        "target_type": "drill",
+        "target_id": "d_dict_quanxue_001",
+        "lapses": 1,
+        "review_logs": [
+          { "is_correct": false, "rating": 1, "reviewed_at": "2026-12-10T08:00:00Z" },
+          { "is_correct": true, "rating": 2, "reviewed_at": "2026-12-11T08:00:00Z" }
+        ],
+        "expected_active_mistake": true,
+        "expected_status": "active",
+        "note": "仅评 Hard(2)（例如借助提示答对）不能移出活跃错题本，需下一次 Good(3)/Easy(4) 方可消除。"
+      },
+      {
+        "id": "good_review_clears_active_to_resolved",
+        "target_type": "drill",
+        "target_id": "d_dict_quanxue_001",
+        "lapses": 1,
+        "review_logs": [
+          { "is_correct": false, "rating": 1, "reviewed_at": "2026-12-10T08:00:00Z" },
+          { "is_correct": true, "rating": 3, "reviewed_at": "2026-12-12T08:00:00Z" }
+        ],
+        "expected_active_mistake": false,
+        "expected_status": "resolved"
+      },
+      {
+        "id": "relapse_after_easy_reenters_active",
+        "target_type": "sense",
+        "target_id": "s_bing_5175_03",
+        "lapses": 2,
+        "review_logs": [
+          { "is_correct": false, "rating": 1, "reviewed_at": "2026-12-08T08:00:00Z" },
+          { "is_correct": true, "rating": 4, "reviewed_at": "2026-12-09T08:00:00Z" },
+          { "is_correct": false, "rating": 1, "reviewed_at": "2026-12-12T08:00:00Z" }
+        ],
+        "expected_active_mistake": true,
+        "expected_status": "active"
+      },
+      {
+        "id": "imported_lapses_without_logs_active",
+        "target_type": "sense",
+        "target_id": "s_zhi_4e4b_01",
+        "lapses": 2,
+        "review_logs": [],
+        "expected_active_mistake": true,
+        "expected_status": "active",
+        "note": "当外部导入仅保留 FSRS 状态（lapses > 0）而无对应 review_logs 时，默认视为活跃错题。"
+      }
+    ],
+    "exam_countdown_cases": [
+      {
+        "id": "gaokao_100_days_ahead",
+        "targetDate": "2027-06-07",
+        "nowUtcIso": "2027-02-27T04:00:00Z",
+        "expectedTodayCst": "2027-02-27",
+        "expectedRawDays": 100,
+        "expectedDaysRemaining": 100,
+        "expectedStatus": "upcoming"
+      },
+      {
+        "id": "utc_plus_8_one_second_before_exam_day",
+        "targetDate": "2027-06-07",
+        "nowUtcIso": "2027-06-06T15:59:59Z",
+        "expectedTodayCst": "2027-06-06",
+        "expectedRawDays": 1,
+        "expectedDaysRemaining": 1,
+        "expectedStatus": "upcoming",
+        "note": "UTC 15:59:59 = 北京时间 23:59:59，仍为 6 月 6 日。"
+      },
+      {
+        "id": "utc_plus_8_exact_exam_day_midnight",
+        "targetDate": "2027-06-07",
+        "nowUtcIso": "2027-06-06T16:00:00Z",
+        "expectedTodayCst": "2027-06-07",
+        "expectedRawDays": 0,
+        "expectedDaysRemaining": 0,
+        "expectedStatus": "today",
+        "note": "UTC 16:00:00 = 北京时间次日 00:00:00，进入开考日。"
+      },
+      {
+        "id": "exam_passed_clamped_zero",
+        "targetDate": "2027-06-07",
+        "nowUtcIso": "2027-06-08T01:00:00Z",
+        "expectedTodayCst": "2027-06-08",
+        "expectedRawDays": -1,
+        "expectedDaysRemaining": 0,
+        "expectedStatus": "passed",
+        "expectedStatusLabel": "已开考/已结束"
+      }
+    ]
   }
 }

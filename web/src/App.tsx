@@ -10,6 +10,7 @@ import { PassageReaderPage } from '@/pages/PassageReaderPage';
 import { WordbooksPacksPage } from '@/pages/WordbooksPacksPage';
 import { StatsPage } from '@/pages/StatsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { BookmarksPage } from '@/pages/BookmarksPage';
 
 function AppRoutes() {
   const { ready, seeding, error, progress } = usePackBootstrap();
@@ -58,6 +59,7 @@ function AppRoutes() {
       <Route path="/passages/:passageId" element={<PassageReaderPage />} />
       <Route path="/packs" element={<WordbooksPacksPage />} />
       <Route path="/stats" element={<StatsPage />} />
+      <Route path="/bookmarks" element={<BookmarksPage />} />
       <Route path="/settings" element={<SettingsPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
