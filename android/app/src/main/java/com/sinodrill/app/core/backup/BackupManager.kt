@@ -44,7 +44,8 @@ class BackupManager private constructor(
     private val context: Context?,
     private val database: SinoDrillDatabase,
     private val preferences: UserPreferencesRepository,
-    private val json: Json
+    private val json: Json,
+    @Suppress("UNUSED_PARAMETER") marker: Int
 ) {
     @Inject
     constructor(
@@ -52,13 +53,13 @@ class BackupManager private constructor(
         database: SinoDrillDatabase,
         preferences: UserPreferencesRepository,
         json: Json
-    ) : this(context as Context?, database, preferences, json)
+    ) : this(context as Context?, database, preferences, json, 0)
 
     constructor(
         database: SinoDrillDatabase,
         preferences: UserPreferencesRepository,
         json: Json
-    ) : this(null, database, preferences, json)
+    ) : this(null, database, preferences, json, 0)
     companion object {
         const val CANONICAL_FSRS_CONFIG_VERSION = "fsrs-6-v1"
         val ACCEPTED_FSRS_VERSIONS = setOf(CANONICAL_FSRS_CONFIG_VERSION, "fsrs-6-default-v1")

@@ -117,7 +117,8 @@ class StudyRepository private constructor(
     private val database: SinoDrillDatabase,
     private val fsrsEngine: FsrsEngine,
     private val preferences: UserPreferencesRepository,
-    private val json: Json
+    private val json: Json,
+    @Suppress("UNUSED_PARAMETER") marker: Int
 ) {
     @Inject
     constructor(
@@ -126,14 +127,14 @@ class StudyRepository private constructor(
         fsrsEngine: FsrsEngine,
         preferences: UserPreferencesRepository,
         json: Json
-    ) : this(context as Context?, database, fsrsEngine, preferences, json)
+    ) : this(context as Context?, database, fsrsEngine, preferences, json, 0)
 
     constructor(
         database: SinoDrillDatabase,
         fsrsEngine: FsrsEngine,
         preferences: UserPreferencesRepository,
         json: Json
-    ) : this(null, database, fsrsEngine, preferences, json)
+    ) : this(null, database, fsrsEngine, preferences, json, 0)
     private val contentDao = database.contentDao()
     private val stateDao = database.userStateDao()
 
