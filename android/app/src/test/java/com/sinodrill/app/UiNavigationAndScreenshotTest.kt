@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.sinodrill.app.core.fsrs.FsrsCardSnapshot
 import com.sinodrill.app.core.fsrs.RatingPreview
 import com.sinodrill.app.core.model.ColorMode
@@ -872,7 +873,7 @@ class UiNavigationAndScreenshotTest {
         capturePng("12_study_dictation_tiles_paper_light.png")
 
         activeScreen = "study_dict_blind_diff"
-        composeRule.onNodeWithText("易错字需巩固").assertIsDisplayed()
+        composeRule.onNodeWithText("易错字需巩固", substring = true).performScrollTo().assertIsDisplayed()
         capturePng("13_study_dictation_blind_diff_paper_light.png")
     }
 }
