@@ -9,7 +9,9 @@ sealed interface SinoDrillRoute {
     @Serializable
     data class Study(
         val mode: String = "mixed",
-        val wordbookId: String? = null
+        val wordbookId: String? = null,
+        val queueSource: String = "daily", // "daily" | "mistakes" | "bookmarks"
+        val mistakeModeFilter: String? = null
     ) : SinoDrillRoute
 
     @Serializable

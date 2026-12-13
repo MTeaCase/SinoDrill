@@ -1,24 +1,36 @@
 package com.sinodrill.app.data.study
 
+import android.content.Context
 import androidx.room.withTransaction
 import androidx.sqlite.db.SimpleSQLiteQuery
 import com.sinodrill.app.core.fsrs.FsrsCardSnapshot
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.fsrs.RatingPreview
+import com.sinodrill.app.core.model.ClueSpan
 import com.sinodrill.app.core.model.ContextPinyinItem
+import com.sinodrill.app.core.model.DictationDrill
 import com.sinodrill.app.core.model.DrillChoice
 import com.sinodrill.app.core.model.Entry
+import com.sinodrill.app.core.model.ErrorProneBlank
 import com.sinodrill.app.core.model.EtymologyBranch
+import com.sinodrill.app.core.model.ExamGoal
 import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.GrammarDrill
 import com.sinodrill.app.core.model.Passage
 import com.sinodrill.app.core.model.PassageParagraph
+import com.sinodrill.app.core.model.PunctuationDrill
 import com.sinodrill.app.core.model.Sense
 import com.sinodrill.app.core.model.Sentence
 import com.sinodrill.app.core.model.SentenceSource
+import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.Wordbook
 import com.sinodrill.app.core.quiz.BuiltQuestion
+import com.sinodrill.app.core.quiz.ExamCountdown
+import com.sinodrill.app.core.quiz.MistakeLogInput
+import com.sinodrill.app.core.quiz.MistakeNotebookEngine
+import com.sinodrill.app.core.quiz.QueueBucket
 import com.sinodrill.app.core.quiz.QueueStats
 import com.sinodrill.app.core.quiz.QueuedStudyItem
 import com.sinodrill.app.core.quiz.QuizEngine
@@ -26,11 +38,13 @@ import com.sinodrill.app.core.quiz.ReviewLogSummary
 import com.sinodrill.app.core.quiz.StoredCardSummary
 import com.sinodrill.app.core.unicode.PinyinNormalizer
 import com.sinodrill.app.data.db.BookmarkEntity
+import com.sinodrill.app.data.db.DictationDrillEntity
 import com.sinodrill.app.data.db.DrillStateEntity
 import com.sinodrill.app.data.db.EntryEntity
 import com.sinodrill.app.data.db.GrammarDrillEntity
 import com.sinodrill.app.data.db.LexiconIndexEntity
 import com.sinodrill.app.data.db.PassageEntity
+import com.sinodrill.app.data.db.PunctuationDrillEntity
 import com.sinodrill.app.data.db.ReviewLogEntity
 import com.sinodrill.app.data.db.SenseEntity
 import com.sinodrill.app.data.db.SenseStateEntity
@@ -38,6 +52,8 @@ import com.sinodrill.app.data.db.SentenceEntity
 import com.sinodrill.app.data.db.SinoDrillDatabase
 import com.sinodrill.app.data.db.WordbookEntity
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
+import com.sinodrill.app.widget.WidgetRefreshHelper
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -46,9 +62,36 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.time.Instant
+import java.time.LocalDate
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
+
+data class ActiveMistakeRecord(
+    val targetType: String,
+    val targetId: String,
+    val entryId: String?,
+    val exerciseMode: ExerciseMode,
+    val lapses: Int,
+    val mistakeCount: Int,
+    val latestReviewedAtIso: String?,
+    val status: String
+)
+
+data class DailyWidgetSnapshot(
+    val entryId: String,
+    val char: String,
+    val pinyin: String,
+    val gloss: String,
+    val quoteText: String?,
+    val quoteWork: String?,
+    val dueCount: Int,
+    val examLabel: String?,
+    val examDaysRemaining: Int?,
+    val examStatusLabel: String?,
+    val themeStyle: ThemeStyle,
+    val colorMode: ColorMode
+)
 
 data class LexiconScopeCounts(
     val total: Int = 0,
@@ -69,12 +112,28 @@ data class SessionLoadResult(
 )
 
 @Singleton
-class StudyRepository @Inject constructor(
+class StudyRepository private constructor(
+    private val context: Context?,
     private val database: SinoDrillDatabase,
     private val fsrsEngine: FsrsEngine,
     private val preferences: UserPreferencesRepository,
     private val json: Json
 ) {
+    @Inject
+    constructor(
+        @ApplicationContext context: Context,
+        database: SinoDrillDatabase,
+        fsrsEngine: FsrsEngine,
+        preferences: UserPreferencesRepository,
+        json: Json
+    ) : this(context as Context?, database, fsrsEngine, preferences, json)
+
+    constructor(
+        database: SinoDrillDatabase,
+        fsrsEngine: FsrsEngine,
+        preferences: UserPreferencesRepository,
+        json: Json
+    ) : this(null, database, fsrsEngine, preferences, json)
     private val contentDao = database.contentDao()
     private val stateDao = database.userStateDao()
 
@@ -122,6 +181,15 @@ class StudyRepository @Inject constructor(
     fun observeDrillStates(): Flow<List<DrillStateEntity>> = stateDao.observeDrillStates()
     fun observeReviewLogs(): Flow<List<ReviewLogEntity>> = stateDao.observeReviewLogs()
     fun observeBookmarks(): Flow<List<BookmarkEntity>> = stateDao.observeBookmarks()
+    fun observePunctuationDrillsCount(): Flow<Int> = contentDao.observePunctuationDrillsCount()
+    fun observeDictationDrillsCount(): Flow<Int> = contentDao.observeDictationDrillsCount()
+
+    fun observePunctuationDrills(): Flow<List<PunctuationDrill>> =
+        contentDao.observePunctuationDrills().map { list -> list.map { it.toModel() } }
+
+    fun observeDictationDrills(): Flow<List<DictationDrill>> =
+        contentDao.observeDictationDrills().map { list -> list.map { it.toModel() } }
+
     fun observePassages(): Flow<List<Passage>> = contentDao.observePassages().map { list ->
         list.map { it.toModel() }
     }
@@ -266,10 +334,287 @@ class StudyRepository @Inject constructor(
         SessionLoadResult(wordbook = wordbook, stats = stats)
     }
 
+    suspend fun loadExamDrillQueue(
+        mode: ExerciseMode,
+        genreFilter: String = "all"
+    ): QueueStats = withContext(Dispatchers.IO) {
+        val settings = preferences.getCurrentSettings()
+        val drillIds = when (mode) {
+            ExerciseMode.PUNCTUATION_DRILL -> contentDao.getAllPunctuationDrills().map { it.drillId }
+            ExerciseMode.DICTATION_DRILL -> {
+                if (genreFilter == "prose" || genreFilter == "poetry") {
+                    contentDao.getDictationDrillsByGenre(genreFilter).map { it.drillId }
+                } else {
+                    contentDao.getAllDictationDrills().map { it.drillId }
+                }
+            }
+            else -> emptyList()
+        }
+        val drillStates = stateDao.getAllDrillStates().associate { d ->
+            d.drillId to StoredCardSummary(
+                state = FsrsCardState.valueOf(d.state),
+                dueEpochMs = d.dueEpochMs,
+                reps = d.reps
+            )
+        }
+        val reviewLogs = stateDao.getAllReviewLogs().mapNotNull { l ->
+            val ts = runCatching { Instant.parse(l.reviewedAtIso).toEpochMilli() }.getOrNull() ?: return@mapNotNull null
+            ReviewLogSummary(
+                targetType = l.targetType,
+                targetId = l.targetId,
+                stateBefore = FsrsCardState.valueOf(l.stateBefore),
+                reviewedAtEpochMs = ts,
+                exerciseMode = l.exerciseMode
+            )
+        }
+        QuizEngine.buildStandaloneDrillQueue(
+            drillIds = drillIds,
+            mode = mode,
+            drillStatesById = drillStates,
+            reviewLogs = reviewLogs,
+            dailyNewLimit = settings.dailyNewLimit,
+            dailyReviewLimit = settings.dailyReviewLimit,
+            now = Instant.now()
+        )
+    }
+
+    suspend fun loadMistakeRetestQueue(modeFilter: String? = null): List<QueuedStudyItem> =
+        withContext(Dispatchers.IO) {
+            val active = getMistakeNotebookRecords().filter { it.status == "active" }
+            val filtered = when (modeFilter) {
+                "vocab" -> active.filter {
+                    it.exerciseMode == ExerciseMode.CONTEXT_CHOICE ||
+                        it.exerciseMode == ExerciseMode.SAME_CHAR_COMPARE
+                }
+                "grammar" -> active.filter { it.exerciseMode == ExerciseMode.GRAMMAR_DRILL }
+                "punctuation" -> active.filter { it.exerciseMode == ExerciseMode.PUNCTUATION_DRILL }
+                "dictation" -> active.filter { it.exerciseMode == ExerciseMode.DICTATION_DRILL }
+                null, "all" -> active
+                else -> active.filter { it.exerciseMode.wireValue == modeFilter }
+            }
+            val senseEntryMap = contentDao.getAllSenses().associate { it.senseId to it.entryId }
+            val grammarEntryMap = contentDao.getAllGrammarDrills().associate { it.drillId to it.entryId }
+            val punctSet = contentDao.getAllPunctuationDrills().map { it.drillId }.toHashSet()
+            val dictSet = contentDao.getAllDictationDrills().map { it.drillId }.toHashSet()
+
+            filtered.mapNotNull { item ->
+                if (item.targetType == "sense") {
+                    val entryId = senseEntryMap[item.targetId] ?: return@mapNotNull null
+                    QueuedStudyItem(
+                        targetType = "sense",
+                        targetId = item.targetId,
+                        entryId = entryId,
+                        bucket = QueueBucket.REVIEW,
+                        mode = item.exerciseMode
+                    )
+                } else {
+                    val resolvedMode = when {
+                        item.targetId in punctSet -> ExerciseMode.PUNCTUATION_DRILL
+                        item.targetId in dictSet -> ExerciseMode.DICTATION_DRILL
+                        item.targetId in grammarEntryMap -> ExerciseMode.GRAMMAR_DRILL
+                        else -> return@mapNotNull null
+                    }
+                    QueuedStudyItem(
+                        targetType = "drill",
+                        targetId = item.targetId,
+                        entryId = grammarEntryMap[item.targetId],
+                        bucket = QueueBucket.REVIEW,
+                        mode = resolvedMode
+                    )
+                }
+            }
+        }
+
+    suspend fun loadBookmarkDrillQueue(): List<QueuedStudyItem> = withContext(Dispatchers.IO) {
+        val bms = stateDao.getAllBookmarks().filter { it.targetType == "sense" || it.targetType == "entry" }
+        if (bms.isEmpty()) return@withContext emptyList()
+        val seenSenseIds = HashSet<String>()
+        val result = ArrayList<QueuedStudyItem>()
+        for (bm in bms) {
+            when (bm.targetType) {
+                "sense" -> {
+                    val s = contentDao.getSense(bm.targetId) ?: continue
+                    val hasSent = contentDao.getSentencesBySense(s.senseId).isNotEmpty()
+                    if (hasSent && seenSenseIds.add(s.senseId)) {
+                        result.add(
+                            QueuedStudyItem(
+                                targetType = "sense",
+                                targetId = s.senseId,
+                                entryId = s.entryId,
+                                bucket = QueueBucket.REVIEW,
+                                mode = ExerciseMode.CONTEXT_CHOICE
+                            )
+                        )
+                    }
+                }
+                "entry" -> {
+                    val senses = contentDao.getSensesByEntry(bm.targetId)
+                    for (s in senses) {
+                        val hasSent = contentDao.getSentencesBySense(s.senseId).isNotEmpty()
+                        if (hasSent && seenSenseIds.add(s.senseId)) {
+                            result.add(
+                                QueuedStudyItem(
+                                    targetType = "sense",
+                                    targetId = s.senseId,
+                                    entryId = s.entryId,
+                                    bucket = QueueBucket.REVIEW,
+                                    mode = ExerciseMode.CONTEXT_CHOICE
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        result
+    }
+
+    suspend fun getMistakeNotebookRecords(): List<ActiveMistakeRecord> = withContext(Dispatchers.IO) {
+        val senseStates = stateDao.getAllSenseStates().associateBy { it.senseId }
+        val drillStates = stateDao.getAllDrillStates().associateBy { it.drillId }
+        val logs = stateDao.getAllReviewLogs()
+        val logsByKey = logs.groupBy { "${it.targetType}:${it.targetId}" }
+        val allKeys = (
+            senseStates.keys.map { "sense:$it" } +
+                drillStates.keys.map { "drill:$it" } +
+                logsByKey.keys
+            ).distinct()
+
+        val result = ArrayList<ActiveMistakeRecord>()
+        for (key in allKeys) {
+            val parts = key.split(':', limit = 2)
+            if (parts.size != 2) continue
+            val targetType = parts[0]
+            val targetId = parts[1]
+            val lapses = if (targetType == "sense") {
+                senseStates[targetId]?.lapses ?: 0
+            } else {
+                drillStates[targetId]?.lapses ?: 0
+            }
+            val rawLogs = logsByKey[key].orEmpty()
+            val eval = MistakeNotebookEngine.evaluate(
+                lapses = lapses,
+                reviewLogs = rawLogs.map {
+                    MistakeLogInput(
+                        logId = it.logId,
+                        isCorrect = it.isCorrect,
+                        rating = it.rating,
+                        reviewedAtIso = it.reviewedAtIso,
+                        exerciseMode = it.exerciseMode
+                    )
+                }
+            )
+            if (eval.status == "none") continue
+
+            val modeWire = eval.latestExerciseMode ?: when {
+                targetType == "sense" -> "context_choice"
+                targetId.startsWith("d_punct_") -> "punctuation_drill"
+                targetId.startsWith("d_dict_") -> "dictation_drill"
+                else -> "grammar_drill"
+            }
+            val resolvedMode = ExerciseMode.entries.firstOrNull { it.wireValue == modeWire }
+                ?: if (targetType == "sense") ExerciseMode.CONTEXT_CHOICE else ExerciseMode.GRAMMAR_DRILL
+
+            result.add(
+                ActiveMistakeRecord(
+                    targetType = targetType,
+                    targetId = targetId,
+                    entryId = null,
+                    exerciseMode = resolvedMode,
+                    lapses = lapses,
+                    mistakeCount = eval.mistakeCount,
+                    latestReviewedAtIso = eval.latestReviewedAtIso,
+                    status = eval.status
+                )
+            )
+        }
+        result.sortedWith(
+            compareByDescending<ActiveMistakeRecord> { it.lapses }
+                .thenByDescending { it.latestReviewedAtIso ?: "" }
+        )
+    }
+
+    suspend fun getAllGrammarDrillsMap(): Map<String, GrammarDrill> = withContext(Dispatchers.IO) {
+        contentDao.getAllGrammarDrills().associate { it.drillId to it.toModel() }
+    }
+
+    suspend fun getAllPunctuationDrillsMap(): Map<String, PunctuationDrill> = withContext(Dispatchers.IO) {
+        contentDao.getAllPunctuationDrills().associate { it.drillId to it.toModel() }
+    }
+
+    suspend fun getAllDictationDrillsMap(): Map<String, DictationDrill> = withContext(Dispatchers.IO) {
+        contentDao.getAllDictationDrills().associate { it.drillId to it.toModel() }
+    }
+
+    suspend fun getAllSensesMap(): Map<String, Sense> = withContext(Dispatchers.IO) {
+        contentDao.getSensesByPack("core-exam-v1").associate { it.senseId to it.toModel() }
+    }
+
+    suspend fun getEntriesWithDetailsMapCache(): Map<String, EntryEntity> = withContext(Dispatchers.IO) {
+        contentDao.getEntriesByPack("core-exam-v1").associateBy { it.entryId }
+    }
+
+    suspend fun getPassagesMapCache(): Map<String, Passage> = withContext(Dispatchers.IO) {
+        val list = mutableListOf<Passage>()
+        contentDao.observePassages().let {
+            // Read snapshot safely via contentDao queries
+            contentDao.getAllPassagesSnapshot().forEach { list.add(it.toModel()) }
+        }
+        list.associateBy { it.passageId }
+    }
+
+    suspend fun getDailyWidgetSnapshot(now: Instant = Instant.now()): DailyWidgetSnapshot? =
+        withContext(Dispatchers.IO) {
+            val entries = contentDao.getEntriesByPack("core-exam-v1").sortedBy { it.entryId }
+            if (entries.isEmpty()) return@withContext null
+            val todayCst = LocalDate.now(ExamCountdown.SHANGHAI_ZONE).toString()
+            val idx = (QuizEngine.deterministicHash("daily:$todayCst") % entries.size.toUInt()).toInt()
+            val chosen = entries[idx]
+            val senses = contentDao.getSensesByEntry(chosen.entryId).map { it.toModel() }
+            val primarySense = senses.firstOrNull()
+            val sentences = contentDao.getSentencesByEntry(chosen.entryId).map { it.toModel() }
+            val preferredSent = sentences.firstOrNull { it.source.isTextbook } ?: sentences.firstOrNull()
+
+            val nowMs = now.toEpochMilli()
+            val senseDue = stateDao.getAllSenseStates().count {
+                it.state != FsrsCardState.New.name && it.dueEpochMs <= nowMs
+            }
+            val drillDue = stateDao.getAllDrillStates().count {
+                it.state != FsrsCardState.New.name && it.dueEpochMs <= nowMs
+            }
+
+            val settings = preferences.getCurrentSettings()
+            val goal = settings.examGoal?.takeIf { it.enabled && ExamCountdown.isValidIsoDate(it.targetDate) }
+            val countdown = goal?.let { ExamCountdown.compute(it.targetDate, now) }
+
+            DailyWidgetSnapshot(
+                entryId = chosen.entryId,
+                char = chosen.char,
+                pinyin = primarySense?.pinyin.orEmpty(),
+                gloss = primarySense?.gloss.orEmpty(),
+                quoteText = preferredSent?.text,
+                quoteWork = preferredSent?.source?.work,
+                dueCount = senseDue + drillDue,
+                examLabel = goal?.label,
+                examDaysRemaining = countdown?.daysRemaining,
+                examStatusLabel = countdown?.statusLabel,
+                themeStyle = settings.themeStyle,
+                colorMode = settings.colorMode
+            )
+        }
+
     suspend fun buildQuestionForItem(
         item: QueuedStudyItem,
-        wordbook: Wordbook
+        wordbook: Wordbook?
     ): BuiltQuestion? = withContext(Dispatchers.IO) {
+        if (item.mode == ExerciseMode.PUNCTUATION_DRILL) {
+            val drill = contentDao.getPunctuationDrill(item.targetId)?.toModel() ?: return@withContext null
+            return@withContext BuiltQuestion.PunctuationDrillQuestion(drill)
+        }
+        if (item.mode == ExerciseMode.DICTATION_DRILL) {
+            val drill = contentDao.getDictationDrill(item.targetId)?.toModel() ?: return@withContext null
+            return@withContext BuiltQuestion.DictationDrillQuestion(drill)
+        }
         if (item.targetType == "drill" || item.mode == ExerciseMode.GRAMMAR_DRILL) {
             val drill = contentDao.getGrammarDrill(item.targetId)?.toModel() ?: return@withContext null
             return@withContext QuizEngine.buildGrammarDrillQuestion(drill)
@@ -311,7 +656,7 @@ class StudyRepository @Inject constructor(
         }.orEmpty()
         val allSenseEntities = contentDao.getSensesByPack("core-exam-v1")
         val allSenses = allSenseEntities.map { it.toModel() }
-        val wbEntrySet = wordbook.entryIds.toHashSet()
+        val wbEntrySet = wordbook?.entryIds?.toHashSet().orEmpty()
         val wbSenses = allSenseEntities.filter { it.entryId in wbEntrySet }.map { it.toModel() }
 
         QuizEngine.buildContextChoiceQuestion(
@@ -448,12 +793,17 @@ class StudyRepository @Inject constructor(
                 )
             }
         }
+        WidgetRefreshHelper.refreshAsync(context)
     }
 
     suspend fun isBookmarked(targetType: String, targetId: String): Boolean =
         withContext(Dispatchers.IO) { stateDao.getBookmark(targetType, targetId) != null }
 
-    suspend fun toggleBookmark(targetType: String, targetId: String): Boolean =
+    suspend fun toggleBookmark(
+        targetType: String,
+        targetId: String,
+        note: String? = null
+    ): Boolean =
         withContext(Dispatchers.IO) {
             val existing = stateDao.getBookmark(targetType, targetId)
             if (existing != null) {
@@ -464,7 +814,7 @@ class StudyRepository @Inject constructor(
                     BookmarkEntity(
                         targetType = targetType,
                         targetId = targetId,
-                        note = null,
+                        note = note?.takeIf { it.isNotBlank() },
                         createdAtIso = Instant.now().toString()
                     )
                 )
@@ -724,6 +1074,52 @@ class StudyRepository @Inject constructor(
         audioKey = audioKey,
         entryId = entryId,
         contextPinyin = json.decodeFromString<List<ContextPinyinItem>>(contextPinyinJson),
+        verified = verified
+    )
+
+    private fun PunctuationDrillEntity.toModel(): PunctuationDrill = PunctuationDrill(
+        drillId = drillId,
+        rawText = rawText,
+        punctuatedText = punctuatedText,
+        breakIndices = json.decodeFromString(breakIndicesJson),
+        acceptableExtraBreaks = json.decodeFromString(acceptableExtraBreaksJson),
+        candidateSlots = json.decodeFromString(candidateSlotsJson),
+        clueSpans = json.decodeFromString<List<ClueSpan>>(clueSpansJson),
+        translation = translation,
+        source = SentenceSource(
+            work = sourceWork,
+            author = sourceAuthor,
+            dynasty = sourceDynasty,
+            textbookVolume = textbookVolume,
+            isTextbook = isTextbook
+        ),
+        stageTags = json.decodeFromString(stageTagsJson),
+        difficulty = difficulty,
+        contextPinyin = json.decodeFromString<List<ContextPinyinItem>>(contextPinyinJson),
+        ttsText = ttsText,
+        audioKey = audioKey,
+        verified = verified
+    )
+
+    private fun DictationDrillEntity.toModel(): DictationDrill = DictationDrill(
+        drillId = drillId,
+        genre = genre,
+        scenarioPrompt = scenarioPrompt,
+        quoteText = quoteText,
+        errorProneBlanks = json.decodeFromString<List<ErrorProneBlank>>(errorProneBlanksJson),
+        translation = translation,
+        source = SentenceSource(
+            work = sourceWork,
+            author = sourceAuthor,
+            dynasty = sourceDynasty,
+            textbookVolume = textbookVolume,
+            isTextbook = isTextbook
+        ),
+        stageTags = json.decodeFromString(stageTagsJson),
+        difficulty = difficulty,
+        contextPinyin = json.decodeFromString<List<ContextPinyinItem>>(contextPinyinJson),
+        ttsText = ttsText,
+        audioKey = audioKey,
         verified = verified
     )
 

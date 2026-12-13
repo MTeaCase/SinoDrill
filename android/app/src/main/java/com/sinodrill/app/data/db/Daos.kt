@@ -115,8 +115,56 @@ interface ContentDao {
     @Query("DELETE FROM grammar_drills WHERE packId = :packId")
     suspend fun deleteGrammarDrillsByPack(packId: String)
 
+    @Query("SELECT * FROM punctuation_drills ORDER BY difficulty ASC, drillId ASC")
+    suspend fun getAllPunctuationDrills(): List<PunctuationDrillEntity>
+
+    @Query("SELECT * FROM punctuation_drills ORDER BY difficulty ASC, drillId ASC")
+    fun observePunctuationDrills(): Flow<List<PunctuationDrillEntity>>
+
+    @Query("SELECT COUNT(*) FROM punctuation_drills")
+    fun observePunctuationDrillsCount(): Flow<Int>
+
+    @Query("SELECT * FROM punctuation_drills WHERE drillId = :drillId LIMIT 1")
+    suspend fun getPunctuationDrill(drillId: String): PunctuationDrillEntity?
+
+    @Query("SELECT * FROM punctuation_drills WHERE drillId IN (:drillIds)")
+    suspend fun getPunctuationDrillsByIds(drillIds: List<String>): List<PunctuationDrillEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPunctuationDrills(items: List<PunctuationDrillEntity>)
+
+    @Query("DELETE FROM punctuation_drills WHERE packId = :packId")
+    suspend fun deletePunctuationDrillsByPack(packId: String)
+
+    @Query("SELECT * FROM dictation_drills ORDER BY difficulty ASC, drillId ASC")
+    suspend fun getAllDictationDrills(): List<DictationDrillEntity>
+
+    @Query("SELECT * FROM dictation_drills ORDER BY difficulty ASC, drillId ASC")
+    fun observeDictationDrills(): Flow<List<DictationDrillEntity>>
+
+    @Query("SELECT * FROM dictation_drills WHERE genre = :genre ORDER BY difficulty ASC, drillId ASC")
+    suspend fun getDictationDrillsByGenre(genre: String): List<DictationDrillEntity>
+
+    @Query("SELECT COUNT(*) FROM dictation_drills")
+    fun observeDictationDrillsCount(): Flow<Int>
+
+    @Query("SELECT * FROM dictation_drills WHERE drillId = :drillId LIMIT 1")
+    suspend fun getDictationDrill(drillId: String): DictationDrillEntity?
+
+    @Query("SELECT * FROM dictation_drills WHERE drillId IN (:drillIds)")
+    suspend fun getDictationDrillsByIds(drillIds: List<String>): List<DictationDrillEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDictationDrills(items: List<DictationDrillEntity>)
+
+    @Query("DELETE FROM dictation_drills WHERE packId = :packId")
+    suspend fun deleteDictationDrillsByPack(packId: String)
+
     @Query("SELECT * FROM passages ORDER BY textbookVolume ASC, passageId ASC")
     fun observePassages(): Flow<List<PassageEntity>>
+
+    @Query("SELECT * FROM passages ORDER BY textbookVolume ASC, passageId ASC")
+    suspend fun getAllPassagesSnapshot(): List<PassageEntity>
 
     @Query("SELECT * FROM passages WHERE passageId = :passageId LIMIT 1")
     suspend fun getPassage(passageId: String): PassageEntity?

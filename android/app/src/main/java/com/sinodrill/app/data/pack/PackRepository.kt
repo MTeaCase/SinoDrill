@@ -3,6 +3,7 @@ package com.sinodrill.app.data.pack
 import android.content.Context
 import androidx.room.withTransaction
 import com.sinodrill.app.BuildConfig
+import com.sinodrill.app.core.model.DictationDrillsShard
 import com.sinodrill.app.core.model.EntriesShard
 import com.sinodrill.app.core.model.Entry
 import com.sinodrill.app.core.model.EtymologyBranch
@@ -10,6 +11,7 @@ import com.sinodrill.app.core.model.GrammarDrillsShard
 import com.sinodrill.app.core.model.PackManifest
 import com.sinodrill.app.core.model.PackRegistry
 import com.sinodrill.app.core.model.PassagesShard
+import com.sinodrill.app.core.model.PunctuationDrillsShard
 import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.SealGlyphsShard
 import com.sinodrill.app.core.model.Sense
@@ -18,17 +20,20 @@ import com.sinodrill.app.core.model.ShardDescriptor
 import com.sinodrill.app.core.model.WordbooksShard
 import com.sinodrill.app.core.unicode.PinyinNormalizer
 import com.sinodrill.app.core.unicode.UnicodeSpan
+import com.sinodrill.app.data.db.DictationDrillEntity
 import com.sinodrill.app.data.db.EntryEntity
 import com.sinodrill.app.data.db.GrammarDrillEntity
 import com.sinodrill.app.data.db.InstalledPackEntity
 import com.sinodrill.app.data.db.InstalledShardEntity
 import com.sinodrill.app.data.db.LexiconIndexEntity
 import com.sinodrill.app.data.db.PassageEntity
+import com.sinodrill.app.data.db.PunctuationDrillEntity
 import com.sinodrill.app.data.db.SealGlyphEntity
 import com.sinodrill.app.data.db.SenseEntity
 import com.sinodrill.app.data.db.SentenceEntity
 import com.sinodrill.app.data.db.SinoDrillDatabase
 import com.sinodrill.app.data.db.WordbookEntity
+import com.sinodrill.app.widget.WidgetRefreshHelper
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -109,9 +114,22 @@ class PackRepository @Inject constructor(
             if (contentDao.countLexiconIndex() == 0) {
                 rebuildLexiconIndexFromDatabase()
             }
-            return@withContext
+        } else {
+            installPackFromAssets(coreItem, verifySha256 = true, onProgress = onProgress)
         }
-        installPackFromAssets(coreItem, verifySha256 = true, onProgress = onProgress)
+
+        // v1.2+: auto-import any additional bundled packs (e.g. extra-exam-v1) if bundled in APK assets
+        for (bundledItem in registry.packs) {
+            if (!bundledItem.bundled || bundledItem.packId == "core-exam-v1") continue
+            if (!hasLocalDevPackAsset(bundledItem.packId)) continue
+            val existingExtra = contentDao.getInstalledPack(bundledItem.packId)
+            val needsPunctBackfill = bundledItem.packId == "extra-exam-v1" &&
+                contentDao.getAllPunctuationDrills().isEmpty()
+            if (existingExtra == null || existingExtra.version != bundledItem.version || needsPunctBackfill) {
+                installPackFromAssets(bundledItem, verifySha256 = true, onProgress = onProgress)
+            }
+        }
+        WidgetRefreshHelper.refreshAsync(context)
     }
 
     suspend fun rebuildLexiconIndexFromDatabase() = withContext(Dispatchers.IO) {
@@ -307,11 +325,14 @@ class PackRepository @Inject constructor(
             contentDao.deleteSensesByPack(packId)
             contentDao.deleteSentencesByPack(packId)
             contentDao.deleteGrammarDrillsByPack(packId)
+            contentDao.deletePunctuationDrillsByPack(packId)
+            contentDao.deleteDictationDrillsByPack(packId)
             contentDao.deletePassagesByPack(packId)
             contentDao.deleteSealGlyphsByPack(packId)
             contentDao.deleteInstalledShardsByPack(packId)
             contentDao.deleteInstalledPack(packId)
         }
+        WidgetRefreshHelper.refreshAsync(context)
     }
 
     private suspend fun checkDependencies(manifest: PackManifest) {
@@ -370,6 +391,8 @@ class PackRepository @Inject constructor(
                 contentDao.deleteSentencesByPack(packId)
             }
             if ("grammar_drills" in changedKinds) contentDao.deleteGrammarDrillsByPack(packId)
+            if ("punctuation_drills" in changedKinds) contentDao.deletePunctuationDrillsByPack(packId)
+            if ("dictation_drills" in changedKinds) contentDao.deleteDictationDrillsByPack(packId)
             if ("passages" in changedKinds) contentDao.deletePassagesByPack(packId)
             if ("glyphs_seal" in changedKinds) contentDao.deleteSealGlyphsByPack(packId)
 
@@ -513,6 +536,58 @@ class PackRepository @Inject constructor(
                             )
                         }.chunked(400).forEach { contentDao.upsertGrammarDrills(it) }
                     }
+                    "punctuation_drills" -> {
+                        val parsed = json.decodeFromString<PunctuationDrillsShard>(rawJson)
+                        parsed.drills.map { d ->
+                            PunctuationDrillEntity(
+                                drillId = d.drillId,
+                                packId = packId,
+                                rawText = d.rawText,
+                                punctuatedText = d.punctuatedText,
+                                breakIndicesJson = json.encodeToString(d.breakIndices),
+                                acceptableExtraBreaksJson = json.encodeToString(d.acceptableExtraBreaks),
+                                candidateSlotsJson = json.encodeToString(d.candidateSlots),
+                                clueSpansJson = json.encodeToString(d.clueSpans),
+                                translation = d.translation,
+                                sourceWork = d.source.work,
+                                sourceAuthor = d.source.author,
+                                sourceDynasty = d.source.dynasty,
+                                textbookVolume = d.source.textbookVolume,
+                                isTextbook = d.source.isTextbook,
+                                stageTagsJson = json.encodeToString(d.stageTags),
+                                difficulty = d.difficulty,
+                                contextPinyinJson = json.encodeToString(d.contextPinyin),
+                                ttsText = d.ttsText,
+                                audioKey = d.audioKey,
+                                verified = d.verified
+                            )
+                        }.chunked(400).forEach { contentDao.upsertPunctuationDrills(it) }
+                    }
+                    "dictation_drills" -> {
+                        val parsed = json.decodeFromString<DictationDrillsShard>(rawJson)
+                        parsed.drills.map { d ->
+                            DictationDrillEntity(
+                                drillId = d.drillId,
+                                packId = packId,
+                                genre = d.genre,
+                                scenarioPrompt = d.scenarioPrompt,
+                                quoteText = d.quoteText,
+                                errorProneBlanksJson = json.encodeToString(d.errorProneBlanks),
+                                translation = d.translation,
+                                sourceWork = d.source.work,
+                                sourceAuthor = d.source.author,
+                                sourceDynasty = d.source.dynasty,
+                                textbookVolume = d.source.textbookVolume,
+                                isTextbook = d.source.isTextbook,
+                                stageTagsJson = json.encodeToString(d.stageTags),
+                                difficulty = d.difficulty,
+                                contextPinyinJson = json.encodeToString(d.contextPinyin),
+                                ttsText = d.ttsText,
+                                audioKey = d.audioKey,
+                                verified = d.verified
+                            )
+                        }.chunked(400).forEach { contentDao.upsertDictationDrills(it) }
+                    }
                     "passages" -> {
                         val parsed = json.decodeFromString<PassagesShard>(rawJson)
                         parsed.passages.map { p ->
@@ -568,6 +643,7 @@ class PackRepository @Inject constructor(
                 )
             )
         }
+        WidgetRefreshHelper.refreshAsync(context)
     }
 
     private fun insertFtsRows(rows: List<LexiconIndexEntity>) {

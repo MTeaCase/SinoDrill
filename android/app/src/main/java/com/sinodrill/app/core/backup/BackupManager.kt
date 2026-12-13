@@ -1,7 +1,10 @@
 package com.sinodrill.app.core.backup
 
+import android.content.Context
 import androidx.room.withTransaction
 import com.sinodrill.app.BuildConfig
+import com.sinodrill.app.widget.WidgetRefreshHelper
+import dagger.hilt.android.qualifiers.ApplicationContext
 import com.sinodrill.app.core.model.BackupBookmark
 import com.sinodrill.app.core.model.BackupDrillState
 import com.sinodrill.app.core.model.BackupInstalledPack
@@ -37,11 +40,25 @@ data class ImportBackupSummary(
 )
 
 @Singleton
-class BackupManager @Inject constructor(
+class BackupManager private constructor(
+    private val context: Context?,
     private val database: SinoDrillDatabase,
     private val preferences: UserPreferencesRepository,
     private val json: Json
 ) {
+    @Inject
+    constructor(
+        @ApplicationContext context: Context,
+        database: SinoDrillDatabase,
+        preferences: UserPreferencesRepository,
+        json: Json
+    ) : this(context as Context?, database, preferences, json)
+
+    constructor(
+        database: SinoDrillDatabase,
+        preferences: UserPreferencesRepository,
+        json: Json
+    ) : this(null, database, preferences, json)
     companion object {
         const val CANONICAL_FSRS_CONFIG_VERSION = "fsrs-6-v1"
         val ACCEPTED_FSRS_VERSIONS = setOf(CANONICAL_FSRS_CONFIG_VERSION, "fsrs-6-default-v1")
@@ -153,7 +170,8 @@ class BackupManager @Inject constructor(
                 dailyNewLimit = settings.dailyNewLimit,
                 dailyReviewLimit = settings.dailyReviewLimit,
                 enableFuzz = settings.enableFuzz,
-                autoPlayTts = settings.autoPlayTts
+                autoPlayTts = settings.autoPlayTts,
+                examGoal = settings.examGoal
             ),
             senseStates = senseStates,
             drillStates = drillStates,
@@ -326,7 +344,8 @@ class BackupManager @Inject constructor(
                 dailyNewLimit = backup.settings.dailyNewLimit,
                 dailyReviewLimit = backup.settings.dailyReviewLimit,
                 enableFuzz = backup.settings.enableFuzz,
-                autoPlayTts = backup.settings.autoPlayTts
+                autoPlayTts = backup.settings.autoPlayTts,
+                examGoal = backup.settings.examGoal
             )
         }
 
@@ -334,6 +353,8 @@ class BackupManager @Inject constructor(
         val missingPackIds = backup.installedPacks
             .map { it.packId }
             .filter { it !in localPackIds }
+
+        WidgetRefreshHelper.refreshAsync(context)
 
         return ImportBackupSummary(
             senseStatesCount = stateDao.getAllSenseStates().size,

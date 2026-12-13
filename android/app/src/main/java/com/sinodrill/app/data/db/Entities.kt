@@ -107,6 +107,58 @@ data class GrammarDrillEntity(
 )
 
 @Entity(
+    tableName = "punctuation_drills",
+    indices = [Index("packId"), Index("difficulty")]
+)
+data class PunctuationDrillEntity(
+    @PrimaryKey val drillId: String,
+    val packId: String,
+    val rawText: String,
+    val punctuatedText: String,
+    val breakIndicesJson: String,
+    val acceptableExtraBreaksJson: String,
+    val candidateSlotsJson: String,
+    val clueSpansJson: String,
+    val translation: String,
+    val sourceWork: String,
+    val sourceAuthor: String?,
+    val sourceDynasty: String?,
+    val textbookVolume: String?,
+    val isTextbook: Boolean,
+    val stageTagsJson: String,
+    val difficulty: Int,
+    val contextPinyinJson: String,
+    val ttsText: String,
+    val audioKey: String,
+    val verified: Boolean
+)
+
+@Entity(
+    tableName = "dictation_drills",
+    indices = [Index("packId"), Index("genre")]
+)
+data class DictationDrillEntity(
+    @PrimaryKey val drillId: String,
+    val packId: String,
+    val genre: String,
+    val scenarioPrompt: String,
+    val quoteText: String,
+    val errorProneBlanksJson: String,
+    val translation: String,
+    val sourceWork: String,
+    val sourceAuthor: String?,
+    val sourceDynasty: String?,
+    val textbookVolume: String?,
+    val isTextbook: Boolean,
+    val stageTagsJson: String,
+    val difficulty: Int,
+    val contextPinyinJson: String,
+    val ttsText: String,
+    val audioKey: String,
+    val verified: Boolean
+)
+
+@Entity(
     tableName = "passages",
     indices = [Index("textbookVolume"), Index("packId")]
 )

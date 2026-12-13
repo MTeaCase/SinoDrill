@@ -1,5 +1,6 @@
 package com.sinodrill.app.ui.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkManager
@@ -10,8 +11,11 @@ import com.sinodrill.app.core.backup.CloudSyncResult
 import com.sinodrill.app.core.backup.PullResult
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.ExamGoal
+import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.quiz.ExamCountdown
 import com.sinodrill.app.data.db.BookmarkEntity
 import com.sinodrill.app.data.pack.PackDownloadWorker
 import com.sinodrill.app.data.pack.PackRepository
@@ -21,7 +25,10 @@ import com.sinodrill.app.data.study.StudyRepository
 import com.sinodrill.app.data.update.AppUpdateChecker
 import com.sinodrill.app.data.update.InAppUpdateSession
 import com.sinodrill.app.data.update.UpdateCheckResult
+import com.sinodrill.app.ui.components.GrammarTagLabels
+import com.sinodrill.app.widget.WidgetRefreshHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -33,14 +40,41 @@ import kotlinx.serialization.json.Json
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 
 data class DayCount(val label: String, val count: Int)
 
 data class BookmarkDisplayItem(
     val entity: BookmarkEntity,
-    val title: String
+    val title: String,
+    val subtitle: String? = null,
+    val entryIdForNav: String? = null
+)
+
+data class MistakeDisplayItem(
+    val targetType: String,
+    val targetId: String,
+    val exerciseMode: ExerciseMode,
+    val modeLabel: String,
+    val title: String,
+    val subtitle: String,
+    val status: String, // "active" | "resolved"
+    val lapses: Int,
+    val mistakeCount: Int,
+    val entryIdForNav: String? = null
+)
+
+data class ModeDiagnosticItem(
+    val modeKey: String, // "vocab" | "grammar" | "punctuation" | "dictation"
+    val label: String,
+    val totalCount: Int,
+    val accuracyPercent: Int,
+    val activeMistakeCount: Int
+)
+
+data class WeakTagDiagnostic(
+    val label: String,
+    val errorCount: Int
 )
 
 data class StatsUiState(
@@ -50,22 +84,212 @@ data class StatsUiState(
     val accuracyPercent: Int = 0,
     val totalReviews: Int = 0,
     val sevenDayCounts: List<DayCount> = emptyList(),
-    val bookmarks: List<BookmarkDisplayItem> = emptyList()
+    val mistakes: List<MistakeDisplayItem> = emptyList(),
+    val activeMistakeCount: Int = 0,
+    val modeDiagnostics: List<ModeDiagnosticItem> = emptyList(),
+    val weakTags: List<WeakTagDiagnostic> = emptyList(),
+    val bookmarks: List<BookmarkDisplayItem> = emptyList(),
+    val vocabBookmarkCount: Int = 0
 )
 
 @HiltViewModel
 class StatsViewModel @Inject constructor(
-    studyRepository: StudyRepository,
+    private val studyRepository: StudyRepository,
     fsrsEngine: FsrsEngine
 ) : ViewModel() {
+
+    private val _extraStats = MutableStateFlow(
+        Triple(
+            emptyList<MistakeDisplayItem>(),
+            emptyList<ModeDiagnosticItem>(),
+            emptyList<WeakTagDiagnostic>()
+        )
+    )
+    private val _resolvedBookmarks = MutableStateFlow<List<BookmarkDisplayItem>>(emptyList())
+
+    init {
+        viewModelScope.launch {
+            combine(
+                studyRepository.observeSenseStates(),
+                studyRepository.observeDrillStates(),
+                studyRepository.observeReviewLogs(),
+                studyRepository.observeBookmarks()
+            ) { _, _, logs, bookmarks ->
+                logs to bookmarks
+            }.collect { (logs, bookmarks) ->
+                val records = studyRepository.getMistakeNotebookRecords()
+                val coreEntries = studyRepository.getEntriesWithDetailsMapCache()
+                val senseMap = studyRepository.getAllSensesMap()
+                val grammarMap = studyRepository.getAllGrammarDrillsMap()
+                val punctMap = studyRepository.getAllPunctuationDrillsMap()
+                val dictMap = studyRepository.getAllDictationDrillsMap()
+                val passagesMap = studyRepository.getPassagesMapCache()
+
+                val mistakeItems = records.map { r ->
+                    val modeLabel = when (r.exerciseMode) {
+                        ExerciseMode.CONTEXT_CHOICE -> "语境辨义"
+                        ExerciseMode.SAME_CHAR_COMPARE -> "同字对比"
+                        ExerciseMode.GRAMMAR_DRILL -> "虚词语法"
+                        ExerciseMode.PUNCTUATION_DRILL -> "文言断句"
+                        ExerciseMode.DICTATION_DRILL -> "名句默写"
+                    }
+                    var title = r.targetId
+                    var subtitle = "失误 ${r.mistakeCount} 次 · 遗忘 ${r.lapses} 次"
+                    var navEntryId: String? = null
+                    if (r.targetType == "sense") {
+                        val s = senseMap[r.targetId]
+                        if (s != null) {
+                            val ch = coreEntries[s.entryId]?.char ?: ""
+                            navEntryId = s.entryId
+                            title = if (ch.isNotEmpty()) "「$ch」 ${s.pinyin}" else r.targetId
+                            subtitle = "${s.gloss} · 失误 ${r.mistakeCount} 次"
+                        }
+                    } else {
+                        when {
+                            r.targetId in punctMap -> {
+                                val p = punctMap[r.targetId]!!
+                                title = "《${p.source.work}》断句"
+                                subtitle = "${p.rawText.take(16)}… · 失误 ${r.mistakeCount} 次"
+                            }
+                            r.targetId in dictMap -> {
+                                val d = dictMap[r.targetId]!!
+                                title = "《${d.source.work}》默写"
+                                subtitle = "${d.quoteText.take(16)}… · 失误 ${r.mistakeCount} 次"
+                            }
+                            r.targetId in grammarMap -> {
+                                val g = grammarMap[r.targetId]!!
+                                navEntryId = g.entryId
+                                title = "《${g.sourceWork}》${GrammarTagLabels.labelFor(g.drillType)}"
+                                subtitle = "${g.question.take(18)} · 失误 ${r.mistakeCount} 次"
+                            }
+                        }
+                    }
+                    MistakeDisplayItem(
+                        targetType = r.targetType,
+                        targetId = r.targetId,
+                        exerciseMode = r.exerciseMode,
+                        modeLabel = modeLabel,
+                        title = title,
+                        subtitle = subtitle,
+                        status = r.status,
+                        lapses = r.lapses,
+                        mistakeCount = r.mistakeCount,
+                        entryIdForNav = navEntryId
+                    )
+                }
+
+                val groups = listOf(
+                    "vocab" to "实词辨义",
+                    "grammar" to "虚词语法",
+                    "punctuation" to "文言断句",
+                    "dictation" to "名句默写"
+                )
+                val diagnostics = groups.map { (key, label) ->
+                    val matchModes = when (key) {
+                        "vocab" -> setOf("context_choice", "same_char_compare")
+                        "grammar" -> setOf("grammar_drill")
+                        "punctuation" -> setOf("punctuation_drill")
+                        else -> setOf("dictation_drill")
+                    }
+                    val modeLogs = logs.filter { it.exerciseMode in matchModes }
+                    val modeCorrect = modeLogs.count { it.isCorrect }
+                    val acc = if (modeLogs.isNotEmpty()) ((modeCorrect * 100.0) / modeLogs.size).toInt() else 0
+                    val activeCnt = records.count { it.status == "active" && it.exerciseMode.wireValue in matchModes }
+                    ModeDiagnosticItem(
+                        modeKey = key,
+                        label = label,
+                        totalCount = modeLogs.size,
+                        accuracyPercent = acc,
+                        activeMistakeCount = activeCnt
+                    )
+                }
+
+                val tagCounts = LinkedHashMap<String, Int>()
+                for (log in logs) {
+                    if (log.isCorrect) continue
+                    when (log.exerciseMode) {
+                        "grammar_drill" -> {
+                            val g = grammarMap[log.targetId]
+                            val label = if (g != null) GrammarTagLabels.labelFor(g.drillType) else "虚词语法"
+                            tagCounts[label] = (tagCounts[label] ?: 0) + 1
+                        }
+                        "punctuation_drill" -> {
+                            val p = punctMap[log.targetId]
+                            val label = if (p != null && p.clueSpans.isNotEmpty()) "断句·${p.clueSpans.first().label}" else "文言断句"
+                            tagCounts[label] = (tagCounts[label] ?: 0) + 1
+                        }
+                        "dictation_drill" -> {
+                            val d = dictMap[log.targetId]
+                            val label = if (d?.genre == "poetry") "古诗词易错字" else "文言文易错字"
+                            tagCounts[label] = (tagCounts[label] ?: 0) + 1
+                        }
+                        else -> {
+                            val s = senseMap[log.targetId]
+                            val firstTag = s?.grammarTags?.firstOrNull()
+                            val label = if (firstTag != null) GrammarTagLabels.labelFor(firstTag) else "实词一词多义"
+                            tagCounts[label] = (tagCounts[label] ?: 0) + 1
+                        }
+                    }
+                }
+                val weakTags = tagCounts.entries
+                    .sortedByDescending { it.value }
+                    .take(5)
+                    .map { WeakTagDiagnostic(it.key, it.value) }
+
+                _extraStats.value = Triple(mistakeItems, diagnostics, weakTags)
+
+                val bmItems = bookmarks.map { bm ->
+                    when (bm.targetType) {
+                        "entry" -> {
+                            val e = coreEntries[bm.targetId]
+                            BookmarkDisplayItem(
+                                entity = bm,
+                                title = e?.let { "词条「${it.char}」" } ?: bm.targetId,
+                                subtitle = bm.note?.let { "源自 $it" },
+                                entryIdForNav = bm.targetId
+                            )
+                        }
+                        "sense" -> {
+                            val s = senseMap[bm.targetId]
+                            val ch = s?.let { coreEntries[it.entryId]?.char }.orEmpty()
+                            BookmarkDisplayItem(
+                                entity = bm,
+                                title = if (s != null) "「$ch」 ${s.pinyin} · ${s.gloss}" else bm.targetId,
+                                subtitle = bm.note?.let { "源自 $it" },
+                                entryIdForNav = s?.entryId
+                            )
+                        }
+                        "passage" -> {
+                            val p = passagesMap[bm.targetId]
+                            BookmarkDisplayItem(
+                                entity = bm,
+                                title = p?.let { "课文《${it.title}》" } ?: bm.targetId,
+                                subtitle = p?.let { "${it.dynasty} · ${it.author}" }
+                            )
+                        }
+                        else -> {
+                            val title = when {
+                                bm.targetId in punctMap -> "《${punctMap[bm.targetId]!!.source.work}》断句"
+                                bm.targetId in dictMap -> "《${dictMap[bm.targetId]!!.source.work}》默写"
+                                bm.targetId in grammarMap -> "《${grammarMap[bm.targetId]!!.sourceWork}》语法题"
+                                else -> "${bm.targetType}: ${bm.targetId}"
+                            }
+                            BookmarkDisplayItem(entity = bm, title = title, subtitle = bm.note)
+                        }
+                    }
+                }
+                _resolvedBookmarks.value = bmItems
+            }
+        }
+    }
 
     val uiState: StateFlow<StatsUiState> = combine(
         studyRepository.observeSenseStates(),
         studyRepository.observeDrillStates(),
         studyRepository.observeReviewLogs(),
-        studyRepository.observeBookmarks(),
-        studyRepository.observeEntriesByPack("core-exam-v1"),
-        studyRepository.observeCoreSensesCount()
+        studyRepository.observeCoreSensesCount(),
+        _extraStats,
+        _resolvedBookmarks
     ) { arr ->
         @Suppress("UNCHECKED_CAST")
         val senseStates = arr[0] as List<com.sinodrill.app.data.db.SenseStateEntity>
@@ -73,13 +297,12 @@ class StatsViewModel @Inject constructor(
         val drillStates = arr[1] as List<com.sinodrill.app.data.db.DrillStateEntity>
         @Suppress("UNCHECKED_CAST")
         val logs = arr[2] as List<com.sinodrill.app.data.db.ReviewLogEntity>
+        val totalSenses = arr[3] as Int
         @Suppress("UNCHECKED_CAST")
-        val bookmarks = arr[3] as List<BookmarkEntity>
+        val extra = arr[4] as Triple<List<MistakeDisplayItem>, List<ModeDiagnosticItem>, List<WeakTagDiagnostic>>
         @Suppress("UNCHECKED_CAST")
-        val entries = arr[4] as List<com.sinodrill.app.core.model.Entry>
-        val totalSenses = arr[5] as Int
+        val bmItems = arr[5] as List<BookmarkDisplayItem>
 
-        val entryMap = entries.associateBy { it.entryId }
         val masteredSenses = senseStates.count {
             fsrsEngine.isMastered(FsrsCardState.valueOf(it.state), it.stability)
         }
@@ -101,14 +324,8 @@ class StatsViewModel @Inject constructor(
             DayCount(d.format(fmt), cnt)
         }
 
-        val bmItems = bookmarks.map { bm ->
-            val title = if (bm.targetType == "entry") {
-                entryMap[bm.targetId]?.let { "词条「${it.char}」" } ?: bm.targetId
-            } else {
-                "${bm.targetType}: ${bm.targetId}"
-            }
-            BookmarkDisplayItem(bm, title)
-        }
+        val activeMistakes = extra.first.count { it.status == "active" }
+        val vocabBookmarks = bmItems.count { it.entity.targetType == "sense" || it.entity.targetType == "entry" }
 
         StatsUiState(
             masteredSenses = masteredSenses,
@@ -117,7 +334,12 @@ class StatsViewModel @Inject constructor(
             accuracyPercent = accuracy,
             totalReviews = logs.size,
             sevenDayCounts = days,
-            bookmarks = bmItems
+            mistakes = extra.first,
+            activeMistakeCount = activeMistakes,
+            modeDiagnostics = extra.second,
+            weakTags = extra.third,
+            bookmarks = bmItems,
+            vocabBookmarkCount = vocabBookmarks
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), StatsUiState())
 }
@@ -135,6 +357,7 @@ data class SettingsUiState(
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val preferences: UserPreferencesRepository,
     private val backupManager: BackupManager,
     private val cloudSyncClient: CloudSyncClient,
@@ -156,11 +379,46 @@ class SettingsViewModel @Inject constructor(
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
     fun setThemeStyle(style: ThemeStyle) {
-        viewModelScope.launch { preferences.setThemeStyle(style) }
+        viewModelScope.launch {
+            preferences.setThemeStyle(style)
+            WidgetRefreshHelper.refreshAsync(context)
+        }
     }
 
     fun setColorMode(mode: ColorMode) {
-        viewModelScope.launch { preferences.setColorMode(mode) }
+        viewModelScope.launch {
+            preferences.setColorMode(mode)
+            WidgetRefreshHelper.refreshAsync(context)
+        }
+    }
+
+    fun saveExamGoal(
+        enabled: Boolean,
+        examType: String,
+        label: String,
+        targetDate: String
+    ) {
+        val cleanDate = targetDate.trim()
+        if (enabled && !ExamCountdown.isValidIsoDate(cleanDate)) {
+            _uiState.value = _uiState.value.copy(errorMessage = "目标日期格式需为 YYYY-MM-DD（如 2027-06-07）")
+            return
+        }
+        viewModelScope.launch {
+            val safeDate = if (ExamCountdown.isValidIsoDate(cleanDate)) cleanDate else "2027-06-07"
+            preferences.setExamGoal(
+                ExamGoal(
+                    enabled = enabled,
+                    examType = examType,
+                    label = label.trim().ifEmpty { "2027 高考" },
+                    targetDate = safeDate
+                )
+            )
+            _uiState.value = _uiState.value.copy(
+                errorMessage = null,
+                statusMessage = if (enabled) "已保存倒计时目标：$label ($safeDate)" else "已关闭考试倒计时"
+            )
+            WidgetRefreshHelper.refreshAsync(context)
+        }
     }
 
     fun setDailyNewLimit(limit: Int) {

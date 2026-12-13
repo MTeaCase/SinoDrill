@@ -177,6 +177,7 @@ class PassagesViewModel @Inject constructor(
 data class ReaderLookupSheetState(
     val title: String,
     val annotation: PassageAnnotation? = null,
+    val annotationBookmarked: Boolean = false,
     val loadingDict: Boolean = false,
     val dictEntries: List<Pair<Entry, List<Sentence>>> = emptyList(),
     val bookmarkedEntryIds: Set<String> = emptySet(),
@@ -297,6 +298,11 @@ class PassageReaderViewModel @Inject constructor(
                 extraDictInstalled = extraDictInstalled
             )
         )
+        val annBmTarget = when {
+            !ann.senseId.isNullOrBlank() -> "sense" to ann.senseId
+            !ann.entryId.isNullOrBlank() -> "entry" to ann.entryId
+            else -> null
+        }
         viewModelScope.launch {
             val entries = if (!ann.entryId.isNullOrBlank()) {
                 listOfNotNull(studyRepository.getEntryWithDetails(ann.entryId))
@@ -306,8 +312,10 @@ class PassageReaderViewModel @Inject constructor(
             val bmIds = entries.map { it.first.entryId }
                 .filter { studyRepository.isBookmarked("entry", it) }
                 .toHashSet()
+            val annBm = annBmTarget?.let { studyRepository.isBookmarked(it.first, it.second) } ?: false
             _uiState.value = _uiState.value.copy(
                 lookupSheet = _uiState.value.lookupSheet?.copy(
+                    annotationBookmarked = annBm,
                     loadingDict = false,
                     dictEntries = entries,
                     bookmarkedEntryIds = bmIds,
@@ -349,9 +357,39 @@ class PassageReaderViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(selectedAnnotation = null, lookupSheet = null)
     }
 
-    fun toggleLookupEntryBookmark(entryId: String) {
+    fun toggleAnnotationBookmark() {
+        val current = _uiState.value.lookupSheet ?: return
+        val ann = current.annotation ?: return
+        val (targetType, targetId) = when {
+            !ann.senseId.isNullOrBlank() -> "sense" to ann.senseId
+            !ann.entryId.isNullOrBlank() -> "entry" to ann.entryId
+            else -> {
+                val firstEntry = current.dictEntries.firstOrNull()?.first ?: return
+                "entry" to firstEntry.entryId
+            }
+        }
+        val passageNote = _uiState.value.passage?.let { "《${it.title}》" }
         viewModelScope.launch {
-            val bm = studyRepository.toggleBookmark("entry", entryId)
+            val bm = studyRepository.toggleBookmark(targetType, targetId, passageNote)
+            val sheetNow = _uiState.value.lookupSheet ?: return@launch
+            val nextEntries = if (targetType == "entry") {
+                if (bm) sheetNow.bookmarkedEntryIds + targetId else sheetNow.bookmarkedEntryIds - targetId
+            } else {
+                sheetNow.bookmarkedEntryIds
+            }
+            _uiState.value = _uiState.value.copy(
+                lookupSheet = sheetNow.copy(
+                    annotationBookmarked = bm,
+                    bookmarkedEntryIds = nextEntries
+                )
+            )
+        }
+    }
+
+    fun toggleLookupEntryBookmark(entryId: String) {
+        val passageNote = _uiState.value.passage?.let { "《${it.title}》" }
+        viewModelScope.launch {
+            val bm = studyRepository.toggleBookmark("entry", entryId, passageNote)
             val current = _uiState.value.lookupSheet ?: return@launch
             val nextSet = if (bm) current.bookmarkedEntryIds + entryId else current.bookmarkedEntryIds - entryId
             _uiState.value = _uiState.value.copy(

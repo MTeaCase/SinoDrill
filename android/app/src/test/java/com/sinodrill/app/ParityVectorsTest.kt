@@ -9,8 +9,16 @@ import com.sinodrill.app.core.fsrs.FsrsConfigLoader
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.fsrs.RatingMappingInput
 import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.ErrorProneBlank
+import com.sinodrill.app.core.model.ExamGoal
 import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.quiz.DictationDiffOp
+import com.sinodrill.app.core.quiz.DictationEngine
+import com.sinodrill.app.core.quiz.ExamCountdown
+import com.sinodrill.app.core.quiz.MistakeLogInput
+import com.sinodrill.app.core.quiz.MistakeNotebookEngine
+import com.sinodrill.app.core.quiz.PunctuationEngine
 import com.sinodrill.app.core.theme.ThemeResolver
 import com.sinodrill.app.core.theme.TokensLoader
 import com.sinodrill.app.core.tts.TtsSelector
@@ -84,6 +92,110 @@ private data class FsrsMasteryCase(
 )
 
 @Serializable
+private data class PunctuationGradingCase(
+    val id: String,
+    val raw_text: String,
+    val break_indices: List<Int>,
+    val acceptable_extra_breaks: List<Int> = emptyList(),
+    val candidate_slots: List<Int> = emptyList(),
+    val user_breaks: List<Int>,
+    val used_hint: Boolean,
+    val elapsed_ms: Long,
+    val expected_slashed_text: String,
+    val expected_missed_breaks: List<Int>,
+    val expected_wrong_breaks: List<Int>,
+    val expected_accepted_extra_breaks: List<Int>,
+    val expected_is_correct: Boolean,
+    val expected_rating: Int
+)
+
+@Serializable
+private data class BlankTileCase(
+    val id: String,
+    val total_blanks: Int,
+    val wrong_blank_count: Int,
+    val used_hint: Boolean,
+    val elapsed_ms: Long,
+    val expected_is_correct: Boolean,
+    val expected_rating: Int
+)
+
+@Serializable
+private data class BlindWriteBlankInput(
+    val span: List<Int>,
+    val char: String
+)
+
+@Serializable
+private data class ExpectedDiffOp(
+    val op: String,
+    val expected: String? = null,
+    val actual: String? = null,
+    val quote_index: Int? = null
+)
+
+@Serializable
+private data class BlindWriteDiffCase(
+    val id: String,
+    val quote_text: String,
+    val error_prone_blanks: List<BlindWriteBlankInput>,
+    val user_input: String,
+    val used_hint: Boolean,
+    val elapsed_ms: Long,
+    val expected_normalized_quote: String,
+    val expected_normalized_input: String,
+    val expected_edit_distance: Int,
+    val expected_missed_error_prone_blanks: List<String>,
+    val expected_diff_non_equal_ops: List<ExpectedDiffOp>,
+    val expected_is_correct: Boolean,
+    val expected_rating: Int
+)
+
+@Serializable
+private data class DictationGradingCases(
+    val blank_tile_cases: List<BlankTileCase>,
+    val blind_write_diff_cases: List<BlindWriteDiffCase>
+)
+
+@Serializable
+private data class MistakeLogFixture(
+    val is_correct: Boolean,
+    val rating: Int,
+    val reviewed_at: String
+)
+
+@Serializable
+private data class MistakeNotebookCase(
+    val id: String,
+    val target_type: String,
+    val target_id: String,
+    val lapses: Int,
+    val review_logs: List<MistakeLogFixture>,
+    val expected_active_mistake: Boolean,
+    val expected_status: String
+)
+
+@Serializable
+private data class ExamCountdownCase(
+    val id: String,
+    val targetDate: String,
+    val nowUtcIso: String,
+    val expectedTodayCst: String,
+    val expectedRawDays: Int,
+    val expectedDaysRemaining: Int,
+    val expectedStatus: String,
+    val expectedStatusLabel: String? = null
+)
+
+@Serializable
+private data class V12VectorsDocument(
+    val punctuation_grading_cases: List<PunctuationGradingCase>,
+    val dictation_grading_cases: DictationGradingCases,
+    val mistake_notebook_cases: List<MistakeNotebookCase>,
+    val exam_countdown_cases: List<ExamCountdownCase>
+)
+
+@Serializable
 private data class ParityTestVectorsDocument(
     val schema_version: Int,
     val unicode_span_cases: List<UnicodeSpanCase>,
@@ -91,7 +203,8 @@ private data class ParityTestVectorsDocument(
     val rating_mapping_cases: List<RatingMappingCase>,
     val tts_selection_cases: List<TtsSelectionCase>,
     val fsrs_mastery_cases: List<FsrsMasteryCase>,
-    val backup_roundtrip_fixture: JsonObject
+    val backup_roundtrip_fixture: JsonObject,
+    val v1_2_vectors: V12VectorsDocument
 )
 
 @RunWith(RobolectricTestRunner::class)
@@ -338,8 +451,132 @@ class ParityVectorsTest {
             assertNotNull(afterMerge)
             assertTrue(afterMerge!!.recentSentenceIdsJson.contains("sent_bing_5175_01_002"))
             assertTrue(afterMerge.recentSentenceIdsJson.contains("sent_bing_5175_01_001"))
+
+            // Verify v1.2 ExamGoal roundtrip compatibility
+            val withGoal = manager.exportBackup(
+                settingsOverride = UserSettingsState(
+                    examGoal = ExamGoal(
+                        enabled = true,
+                        examType = "gaokao",
+                        label = "2027 高考",
+                        targetDate = "2027-06-07"
+                    )
+                )
+            )
+            val reDecoded = manager.decodeAndValidate(manager.encodeBackup(withGoal))
+            assertEquals("2027-06-07", reDecoded.settings.examGoal?.targetDate)
+            assertEquals(true, reDecoded.settings.examGoal?.enabled)
         } finally {
             db.close()
+        }
+    }
+
+    @Test
+    fun v1_2_vectors_all30CasesPassAcrossGradingMistakesAndCountdown() {
+        val v12 = loadVectors().v1_2_vectors
+        val totalCases = v12.punctuation_grading_cases.size +
+            v12.dictation_grading_cases.blank_tile_cases.size +
+            v12.dictation_grading_cases.blind_write_diff_cases.size +
+            v12.mistake_notebook_cases.size +
+            v12.exam_countdown_cases.size
+        assertEquals("Expected exact 30 v1_2_vectors cases", 30, totalCases)
+
+        // 1. Punctuation grading cases (8)
+        for (c in v12.punctuation_grading_cases) {
+            val res = PunctuationEngine.grade(
+                rawText = c.raw_text,
+                breakIndices = c.break_indices,
+                acceptableExtraBreaks = c.acceptable_extra_breaks,
+                userBreaks = c.user_breaks,
+                usedHint = c.used_hint,
+                elapsedMs = c.elapsed_ms
+            )
+            assertEquals("${c.id} slashedText", c.expected_slashed_text, res.slashedText)
+            assertEquals("${c.id} missedBreaks", c.expected_missed_breaks, res.missedBreaks)
+            assertEquals("${c.id} wrongBreaks", c.expected_wrong_breaks, res.wrongBreaks)
+            assertEquals("${c.id} acceptedExtraBreaks", c.expected_accepted_extra_breaks, res.acceptedExtraBreaks)
+            assertEquals("${c.id} isCorrect", c.expected_is_correct, res.isCorrect)
+            assertEquals("${c.id} rating", c.expected_rating, res.recommendedRating)
+        }
+
+        // 2. Dictation blank tile cases (6)
+        for (c in v12.dictation_grading_cases.blank_tile_cases) {
+            val res = DictationEngine.gradeBlankTiles(
+                totalBlanks = c.total_blanks,
+                wrongBlankCount = c.wrong_blank_count,
+                usedHint = c.used_hint,
+                elapsedMs = c.elapsed_ms
+            )
+            assertEquals("${c.id} isCorrect", c.expected_is_correct, res.isCorrect)
+            assertEquals("${c.id} rating", c.expected_rating, res.recommendedRating)
+        }
+
+        // 3. Dictation blind write diff cases (5)
+        for (c in v12.dictation_grading_cases.blind_write_diff_cases) {
+            val blanks = c.error_prone_blanks.map {
+                ErrorProneBlank(span = it.span, char = it.char, distractors = listOf("a", "b"), tip = "t")
+            }
+            val res = DictationEngine.gradeBlindWrite(
+                quoteText = c.quote_text,
+                errorProneBlanks = blanks,
+                userInput = c.user_input,
+                usedHint = c.used_hint,
+                elapsedMs = c.elapsed_ms
+            )
+            assertEquals("${c.id} normalizedQuote", c.expected_normalized_quote, res.normalizedQuote)
+            assertEquals("${c.id} normalizedInput", c.expected_normalized_input, res.normalizedInput)
+            assertEquals("${c.id} editDistance", c.expected_edit_distance, res.editDistance)
+            assertEquals("${c.id} missedBlanks", c.expected_missed_error_prone_blanks, res.missedErrorProneBlanks)
+            assertEquals("${c.id} nonEqualOps size", c.expected_diff_non_equal_ops.size, res.nonEqualOps.size)
+            c.expected_diff_non_equal_ops.zip(res.nonEqualOps).forEachIndexed { idx, (exp, act) ->
+                assertEquals("${c.id} op[$idx]", exp.op, act.op)
+                when (act) {
+                    is DictationDiffOp.Substitute -> {
+                        assertEquals(exp.expected, act.expected)
+                        assertEquals(exp.actual, act.actual)
+                        assertEquals(exp.quote_index, act.quoteIndex)
+                    }
+                    is DictationDiffOp.Delete -> {
+                        assertEquals(exp.expected, act.expected)
+                        assertEquals(exp.quote_index, act.quoteIndex)
+                    }
+                    is DictationDiffOp.Insert -> {
+                        assertEquals(exp.actual, act.actual)
+                    }
+                    is DictationDiffOp.Equal -> Unit
+                }
+            }
+            assertEquals("${c.id} isCorrect", c.expected_is_correct, res.isCorrect)
+            assertEquals("${c.id} rating", c.expected_rating, res.recommendedRating)
+        }
+
+        // 4. Mistake notebook filter cases (7)
+        for (c in v12.mistake_notebook_cases) {
+            val eval = MistakeNotebookEngine.evaluate(
+                lapses = c.lapses,
+                reviewLogs = c.review_logs.mapIndexed { idx, l ->
+                    MistakeLogInput(
+                        logId = "log_$idx",
+                        isCorrect = l.is_correct,
+                        rating = l.rating,
+                        reviewedAtIso = l.reviewed_at
+                    )
+                }
+            )
+            assertEquals("${c.id} activeMistake", c.expected_active_mistake, eval.activeMistake)
+            assertEquals("${c.id} status", c.expected_status, eval.status)
+        }
+
+        // 5. Exam countdown UTC+8 cases (4)
+        for (c in v12.exam_countdown_cases) {
+            val res = ExamCountdown.compute(c.targetDate, Instant.parse(c.nowUtcIso))
+            assertEquals("${c.id} todayCst", c.expectedTodayCst, res.todayCst)
+            assertEquals("${c.id} rawDays", c.expectedRawDays, res.rawDays)
+            assertEquals("${c.id} daysRemaining", c.expectedDaysRemaining, res.daysRemaining)
+            assertEquals("${c.id} status", c.expectedStatus, res.status)
+            if (c.expectedStatusLabel != null) {
+                assertEquals("${c.id} statusLabel", c.expectedStatusLabel, res.statusLabel)
+            }
         }
     }
 }

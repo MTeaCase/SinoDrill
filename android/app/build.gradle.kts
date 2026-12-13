@@ -25,6 +25,10 @@ val syncSharedAssets by tasks.registering(Sync::class) {
     from(sharedPublicDir.resolve("schema/fsrs_config.json")) { into("schema") }
     from(sharedPublicDir.resolve("packs/registry.json")) { into("packs") }
     from(sharedPublicDir.resolve("packs/core-exam-v1")) { into("packs/core-exam-v1") }
+    val extraExamDir = sharedPublicDir.resolve("packs/extra-exam-v1")
+    if (extraExamDir.exists()) {
+        from(extraExamDir) { into("packs/extra-exam-v1") }
+    }
 }
 
 val syncDevTextbookAssets by tasks.registering(Sync::class) {
@@ -43,8 +47,8 @@ android {
         applicationId = "com.mteacase.sinodrill"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10100
-        versionName = "1.1.0"
+        versionCode = 10200
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -196,6 +200,8 @@ dependencies {
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.glance.material3)
 
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)

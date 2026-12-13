@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import com.sinodrill.app.core.fsrs.FsrsCardSnapshot
 import com.sinodrill.app.core.fsrs.RatingPreview
 import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.DictationDrillsShard
 import com.sinodrill.app.core.model.EntriesShard
 import com.sinodrill.app.core.model.Entry
 import com.sinodrill.app.core.model.ExerciseMode
@@ -26,12 +27,15 @@ import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.PackRegistry
 import com.sinodrill.app.core.model.Passage
 import com.sinodrill.app.core.model.PassagesShard
+import com.sinodrill.app.core.model.PunctuationDrillsShard
 import com.sinodrill.app.core.model.SealGlyphsShard
 import com.sinodrill.app.core.model.Sentence
 import com.sinodrill.app.core.model.SentencesShard
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.model.WordbooksShard
 import com.sinodrill.app.core.quiz.BuiltQuestion
+import com.sinodrill.app.core.quiz.DictationEngine
+import com.sinodrill.app.core.quiz.ExamCountdown
 import com.sinodrill.app.core.quiz.QueueBucket
 import com.sinodrill.app.core.quiz.QueuedStudyItem
 import com.sinodrill.app.core.quiz.QuizEngine
@@ -55,6 +59,8 @@ import com.sinodrill.app.ui.viewmodel.DashboardUiState
 import com.sinodrill.app.ui.viewmodel.DayCount
 import com.sinodrill.app.ui.viewmodel.EntryDetailUiState
 import com.sinodrill.app.ui.viewmodel.LexiconItemSummary
+import com.sinodrill.app.ui.viewmodel.MistakeDisplayItem
+import com.sinodrill.app.ui.viewmodel.ModeDiagnosticItem
 import com.sinodrill.app.ui.viewmodel.PassageReaderUiState
 import com.sinodrill.app.ui.viewmodel.PassagesUiState
 import com.sinodrill.app.ui.viewmodel.ReaderLookupSheetState
@@ -218,7 +224,12 @@ class UiNavigationAndScreenshotTest {
             todayDone = 9,
             totalSessionCount = 24,
             installedPassagesCount = fx.passages.size,
-            totalReviewLogsCount = 128
+            totalReviewLogsCount = 128,
+            activeMistakeCount = 4,
+            punctDrillsCount = 250,
+            dictationDrillsCount = 300,
+            examLabel = "2027 高考",
+            examCountdown = ExamCountdown.compute("2027-06-07", Instant.parse("2027-02-27T04:00:00Z"))
         )
         val lexiconItems = fx.entries.take(20).map { e ->
             val firstBranch = e.etymologyBranches.firstOrNull()
@@ -257,16 +268,51 @@ class UiNavigationAndScreenshotTest {
                 DayCount("12/9", 26),
                 DayCount("12/10", 35)
             ),
+            activeMistakeCount = 2,
+            mistakes = listOf(
+                MistakeDisplayItem(
+                    targetType = "sense",
+                    targetId = fx.entries.first().senses.first().senseId,
+                    exerciseMode = ExerciseMode.CONTEXT_CHOICE,
+                    modeLabel = "语境辨义",
+                    title = "「${fx.entries.first().char}」",
+                    subtitle = "${fx.entries.first().senses.first().gloss} · 失误 2 次",
+                    status = "active",
+                    lapses = 1,
+                    mistakeCount = 2,
+                    entryIdForNav = fx.entries.first().entryId
+                ),
+                MistakeDisplayItem(
+                    targetType = "drill",
+                    targetId = "d_punct_lunyushierzhang_001",
+                    exerciseMode = ExerciseMode.PUNCTUATION_DRILL,
+                    modeLabel = "文言断句",
+                    title = "《〈论语〉十二章》断句",
+                    subtitle = "曾子曰吾日三省吾身… · 失误 1 次",
+                    status = "active",
+                    lapses = 1,
+                    mistakeCount = 1
+                )
+            ),
+            modeDiagnostics = listOf(
+                ModeDiagnosticItem("vocab", "实词辨义", 48, 92, 1),
+                ModeDiagnosticItem("grammar", "虚词语法", 14, 86, 0),
+                ModeDiagnosticItem("punctuation", "文言断句", 10, 80, 1),
+                ModeDiagnosticItem("dictation", "名句默写", 8, 88, 0)
+            ),
             bookmarks = listOf(
                 BookmarkDisplayItem(
-                    BookmarkEntity("entry", fx.entries.first().entryId, null, "2026-12-10T10:00:00Z"),
-                    "词条「${fx.entries.first().char}」"
+                    BookmarkEntity("entry", fx.entries.first().entryId, "《出师表》", "2026-12-10T10:00:00Z"),
+                    "词条「${fx.entries.first().char}」",
+                    "源自 《出师表》",
+                    fx.entries.first().entryId
                 ),
                 BookmarkDisplayItem(
                     BookmarkEntity("passage", fx.passages.first().passageId, null, "2026-12-09T18:00:00Z"),
                     "课文《${fx.passages.first().title}》"
                 )
-            )
+            ),
+            vocabBookmarkCount = 1
         )
 
         var activeThemeStyle by mutableStateOf(ThemeStyle.PAPER)
@@ -338,12 +384,14 @@ class UiNavigationAndScreenshotTest {
                                 onSelectColorMode = {}
                             )
                         },
-                        statsSlot = { onOpenSettings, onOpenEntry, onOpenPassage ->
+                        statsSlot = { onOpenSettings, onOpenEntry, onOpenPassage, onStartRetest, onStartBookmarkDrill ->
                             StatsScreenContent(
                                 state = statsState,
                                 onOpenSettings = onOpenSettings,
                                 onOpenEntry = onOpenEntry,
-                                onOpenPassage = onOpenPassage
+                                onOpenPassage = onOpenPassage,
+                                onStartRetest = onStartRetest,
+                                onStartBookmarkDrill = onStartBookmarkDrill
                             )
                         }
                     )
@@ -384,7 +432,7 @@ class UiNavigationAndScreenshotTest {
         capturePng("10_lexicon_paper_light.png")
 
         composeRule.onNodeWithTag("nav_tab_统计").performClick()
-        composeRule.onNodeWithText("学习统计与收藏夹").assertIsDisplayed()
+        composeRule.onNodeWithText("统计 · 错题本与收藏").assertIsDisplayed()
         activeThemeStyle = ThemeStyle.PAPER
         activeColorMode = ColorMode.DARK
         capturePng("08_stats_paper_dark.png")
@@ -445,6 +493,19 @@ class UiNavigationAndScreenshotTest {
         val extraShuowenEntry = json.decodeFromString<EntriesShard>(
             resolvePublicDir().resolve("packs/extra-shuowen-dict-v1/entries_01.json").readText(Charsets.UTF_8)
         ).entries.first { it.char == "业" }
+        val punctDrill = json.decodeFromString<PunctuationDrillsShard>(
+            resolvePublicDir().resolve("packs/extra-exam-v1/punctuation_drills.json").readText(Charsets.UTF_8)
+        ).drills.first()
+        val dictDrill = json.decodeFromString<DictationDrillsShard>(
+            resolvePublicDir().resolve("packs/extra-exam-v1/dictation_drills.json").readText(Charsets.UTF_8)
+        ).drills.first { it.errorProneBlanks.size >= 2 }
+        val dictBlindGrade = DictationEngine.gradeBlindWrite(
+            quoteText = dictDrill.quoteText,
+            errorProneBlanks = dictDrill.errorProneBlanks,
+            userInput = dictDrill.quoteText.replace(dictDrill.errorProneBlanks.first().char, "悦"),
+            usedHint = false,
+            elapsedMs = 9500L
+        )
 
         composeRule.setContent {
             SinoDrillTheme(themeStyle = currentThemeStyle, colorMode = currentColorMode) {
@@ -686,6 +747,87 @@ class UiNavigationAndScreenshotTest {
                         onPushOnly = {},
                         onCheckForUpdates = {}
                     )
+                    "study_punct_slots" -> StudyScreenContent(
+                        state = StudyUiState(
+                            loading = false,
+                            studyCategory = "punctuation",
+                            queueSource = "daily",
+                            queue = listOf(
+                                QueuedStudyItem("drill", punctDrill.drillId, null, QueueBucket.NEW, ExerciseMode.PUNCTUATION_DRILL)
+                            ),
+                            cursor = 0,
+                            question = BuiltQuestion.PunctuationDrillQuestion(punctDrill),
+                            punctSubMode = "slots",
+                            punctSelectedBreaks = punctDrill.breakIndices.take(2).toSet(),
+                            hintVisible = true,
+                            ratingPreviews = previews
+                        ),
+                        onBack = {},
+                        onOpenEntryDetail = { _, _ -> },
+                        onToggleBookmark = {},
+                        onTogglePinyin = {},
+                        onRequestHint = {},
+                        onSpeakSentence = { _, _, _ -> },
+                        onSubmitChoice = { _, _ -> },
+                        onQuickEasyAndAdvance = {},
+                        onOverrideRating = {},
+                        onCommitAndNext = {}
+                    )
+                    "study_dict_tiles" -> StudyScreenContent(
+                        state = StudyUiState(
+                            loading = false,
+                            studyCategory = "dictation",
+                            queueSource = "daily",
+                            queue = listOf(
+                                QueuedStudyItem("drill", dictDrill.drillId, null, QueueBucket.NEW, ExerciseMode.DICTATION_DRILL)
+                            ),
+                            cursor = 0,
+                            question = BuiltQuestion.DictationDrillQuestion(dictDrill),
+                            dictSubMode = "tiles",
+                            dictActiveBlankIndex = 1,
+                            dictBlankAnswers = mapOf(0 to dictDrill.errorProneBlanks.first().char),
+                            dictBlankOptions = dictDrill.errorProneBlanks.map { listOf(it.char) + it.distractors },
+                            ratingPreviews = previews
+                        ),
+                        onBack = {},
+                        onOpenEntryDetail = { _, _ -> },
+                        onToggleBookmark = {},
+                        onTogglePinyin = {},
+                        onRequestHint = {},
+                        onSpeakSentence = { _, _, _ -> },
+                        onSubmitChoice = { _, _ -> },
+                        onQuickEasyAndAdvance = {},
+                        onOverrideRating = {},
+                        onCommitAndNext = {}
+                    )
+                    "study_dict_blind_diff" -> StudyScreenContent(
+                        state = StudyUiState(
+                            loading = false,
+                            studyCategory = "dictation",
+                            queueSource = "daily",
+                            queue = listOf(
+                                QueuedStudyItem("drill", dictDrill.drillId, null, QueueBucket.NEW, ExerciseMode.DICTATION_DRILL)
+                            ),
+                            cursor = 0,
+                            question = BuiltQuestion.DictationDrillQuestion(dictDrill),
+                            dictSubMode = "blind",
+                            hasSubmitted = true,
+                            isCorrect = dictBlindGrade.isCorrect,
+                            chosenRating = dictBlindGrade.recommendedRating,
+                            dictBlindGrade = dictBlindGrade,
+                            ratingPreviews = previews
+                        ),
+                        onBack = {},
+                        onOpenEntryDetail = { _, _ -> },
+                        onToggleBookmark = {},
+                        onTogglePinyin = {},
+                        onRequestHint = {},
+                        onSpeakSentence = { _, _, _ -> },
+                        onSubmitChoice = { _, _ -> },
+                        onQuickEasyAndAdvance = {},
+                        onOverrideRating = {},
+                        onCommitAndNext = {}
+                    )
                 }
             }
         }
@@ -718,5 +860,19 @@ class UiNavigationAndScreenshotTest {
         currentColorMode = ColorMode.LIGHT
         activeScreen = "settings"
         capturePng("09_settings_minimal_light.png")
+
+        currentThemeStyle = ThemeStyle.PAPER
+        currentColorMode = ColorMode.LIGHT
+        activeScreen = "study_punct_slots"
+        composeRule.onNodeWithText("提交断句 (2 处)").assertIsDisplayed()
+        capturePng("11_study_punctuation_slots_paper_light.png")
+
+        activeScreen = "study_dict_tiles"
+        composeRule.onNodeWithText("挖空点选").assertIsDisplayed()
+        capturePng("12_study_dictation_tiles_paper_light.png")
+
+        activeScreen = "study_dict_blind_diff"
+        composeRule.onNodeWithText("易错字需巩固").assertIsDisplayed()
+        capturePng("13_study_dictation_blind_diff_paper_light.png")
     }
 }

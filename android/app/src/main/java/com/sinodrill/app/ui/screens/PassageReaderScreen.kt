@@ -97,6 +97,7 @@ fun PassageReaderScreen(
         onSelectAnnotationWithKey = viewModel::selectAnnotation,
         onLookupChar = viewModel::lookupCharacter,
         onDismissLookup = viewModel::dismissLookupSheet,
+        onToggleAnnotationBookmark = viewModel::toggleAnnotationBookmark,
         onToggleLookupEntryBookmark = viewModel::toggleLookupEntryBookmark,
         onSpeakParagraph = { text, tts, key -> viewModel.speakParagraph(text, tts, key, null) },
         onSpeakParagraphIndexed = viewModel::speakParagraph,
@@ -124,6 +125,7 @@ fun PassageReaderScreenContent(
     onSelectAnnotationWithKey: (PassageAnnotation, String) -> Unit = { ann, _ -> onSelectAnnotation(ann) },
     onLookupChar: (String) -> Unit = {},
     onDismissLookup: () -> Unit = { onSelectAnnotation(null) },
+    onToggleAnnotationBookmark: () -> Unit = {},
     onToggleLookupEntryBookmark: (String) -> Unit = {},
     onSpeakParagraphIndexed: (text: String, ttsText: String?, audioKey: String?, paraIndex: Int?) -> Unit = { t, tts, k, _ ->
         onSpeakParagraph(t, tts, k)
@@ -550,45 +552,82 @@ fun PassageReaderScreenContent(
             ) {
                 val ann = sheet.annotation
                 if (ann != null) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = ann.surface,
-                            fontFamily = readingFont,
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.highlightTarget
-                        )
-                        if (!ann.pinyin.isNullOrBlank()) {
+                        FlowRow(
+                            modifier = Modifier.weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
                             Text(
-                                text = "[${ann.pinyin}]",
-                                fontSize = 14.sp,
-                                color = colors.pinyinText,
-                                modifier = Modifier.align(Alignment.CenterVertically)
+                                text = ann.surface,
+                                fontFamily = readingFont,
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.highlightTarget
                             )
-                        }
-                        Surface(shape = RoundedCornerShape(radii.xs), color = colors.secondaryContainer) {
-                            Text(
-                                text = "教材课下注释",
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = colors.onSecondaryContainer,
-                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                            )
-                        }
-                        ann.grammarTags.forEach { tag ->
-                            Surface(
-                                shape = RoundedCornerShape(radii.xs),
-                                color = colors.grammarTagBg
-                            ) {
+                            if (!ann.pinyin.isNullOrBlank()) {
                                 Text(
-                                    text = GrammarTagLabels.labelFor(tag),
-                                    fontSize = 11.sp,
-                                    color = colors.grammarTagText,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                    text = "[${ann.pinyin}]",
+                                    fontSize = 14.sp,
+                                    color = colors.pinyinText,
+                                    modifier = Modifier.align(Alignment.CenterVertically)
                                 )
+                            }
+                            Surface(shape = RoundedCornerShape(radii.xs), color = colors.secondaryContainer) {
+                                Text(
+                                    text = "教材课下注释",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                                )
+                            }
+                            ann.grammarTags.forEach { tag ->
+                                Surface(
+                                    shape = RoundedCornerShape(radii.xs),
+                                    color = colors.grammarTagBg
+                                ) {
+                                    Text(
+                                        text = GrammarTagLabels.labelFor(tag),
+                                        fontSize = 11.sp,
+                                        color = colors.grammarTagText,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                    )
+                                }
+                            }
+                        }
+                        if (!ann.senseId.isNullOrBlank() || !ann.entryId.isNullOrBlank() || sheet.dictEntries.isNotEmpty()) {
+                            Surface(
+                                onClick = onToggleAnnotationBookmark,
+                                shape = RoundedCornerShape(radii.pill),
+                                color = if (sheet.annotationBookmarked) colors.primaryContainer else colors.surfaceVariant,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (sheet.annotationBookmarked) colors.primary else colors.border
+                                )
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (sheet.annotationBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                        contentDescription = "收藏生词",
+                                        tint = if (sheet.annotationBookmarked) colors.accentSeal else colors.textSecondary,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Text(
+                                        text = if (sheet.annotationBookmarked) "已收生词" else "收藏生词",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = if (sheet.annotationBookmarked) colors.onPrimaryContainer else colors.textPrimary
+                                    )
+                                }
                             }
                         }
                     }

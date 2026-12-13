@@ -28,6 +28,8 @@ import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,6 +62,7 @@ import com.sinodrill.app.core.backup.BackupImportMode
 import com.sinodrill.app.core.backup.CloudSyncClient
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.quiz.ExamCountdown
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
@@ -134,7 +137,8 @@ fun SettingsScreen(
         onSyncBidirectional = { viewModel.syncBidirectional(false) },
         onPullOnly = { viewModel.pullOnly(false) },
         onPushOnly = viewModel::pushOnly,
-        onCheckForUpdates = viewModel::checkForUpdates
+        onCheckForUpdates = viewModel::checkForUpdates,
+        onSaveExamGoal = viewModel::saveExamGoal
     )
 
     val activeUpdateState = updateDialogState
@@ -226,7 +230,8 @@ fun SettingsScreenContent(
     onSyncBidirectional: () -> Unit,
     onPullOnly: () -> Unit,
     onPushOnly: () -> Unit,
-    onCheckForUpdates: () -> Unit
+    onCheckForUpdates: () -> Unit,
+    onSaveExamGoal: (enabled: Boolean, examType: String, label: String, targetDate: String) -> Unit = { _, _, _, _ -> }
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
@@ -275,6 +280,117 @@ fun SettingsScreenContent(
                 onSelectStyle = onSelectStyle,
                 onSelectColorMode = onSelectColorMode
             )
+
+            // Exam Countdown Card (UTC+8)
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.lg),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border)
+            ) {
+                var goalEnabled by remember(settings.examGoal?.enabled) {
+                    mutableStateOf(settings.examGoal?.enabled ?: false)
+                }
+                var goalType by remember(settings.examGoal?.examType) {
+                    mutableStateOf(settings.examGoal?.examType ?: "gaokao")
+                }
+                var goalLabel by remember(settings.examGoal?.label) {
+                    mutableStateOf(settings.examGoal?.label ?: "2027 高考")
+                }
+                var goalDate by remember(settings.examGoal?.targetDate) {
+                    mutableStateOf(settings.examGoal?.targetDate ?: "2027-06-07")
+                }
+
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("中高考目标倒计时", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                            Text("按北京时间 (UTC+8) 计算并在首页与小组件显示", fontSize = 11.sp, color = colors.textMuted)
+                        }
+                        Switch(
+                            checked = goalEnabled,
+                            onCheckedChange = { checked ->
+                                goalEnabled = checked
+                                onSaveExamGoal(checked, goalType, goalLabel, goalDate)
+                            }
+                        )
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            Triple("gaokao", "2027 高考", "2027-06-07"),
+                            Triple("zhongkao", "2027 中考", "2027-06-20"),
+                            Triple("custom", "自定义", goalDate)
+                        ).forEach { (typeKey, defaultLabel, defaultDate) ->
+                            FilterChip(
+                                selected = goalType == typeKey,
+                                onClick = {
+                                    goalType = typeKey
+                                    if (typeKey != "custom") {
+                                        goalLabel = defaultLabel
+                                        goalDate = defaultDate
+                                    }
+                                },
+                                label = { Text(if (typeKey == "custom") "自定义" else defaultLabel, fontSize = 11.sp) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = colors.primaryContainer,
+                                    selectedLabelColor = colors.onPrimaryContainer
+                                )
+                            )
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = goalLabel,
+                            onValueChange = { goalLabel = it },
+                            label = { Text("考试名称", fontSize = 11.sp) },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f)
+                        )
+                        OutlinedTextField(
+                            value = goalDate,
+                            onValueChange = { goalDate = it },
+                            label = { Text("YYYY-MM-DD", fontSize = 11.sp) },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        val preview = if (ExamCountdown.isValidIsoDate(goalDate)) {
+                            ExamCountdown.compute(goalDate).statusLabel
+                        } else {
+                            "日期格式无效"
+                        }
+                        Text(
+                            text = if (goalEnabled) "当前预览：$preview" else "开启后将在首页与桌面小组件显示",
+                            fontSize = 12.sp,
+                            color = colors.secondary
+                        )
+                        OutlinedButton(
+                            onClick = { onSaveExamGoal(goalEnabled, goalType, goalLabel, goalDate) },
+                            shape = RoundedCornerShape(radii.sm)
+                        ) {
+                            Text("保存目标", fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
 
             // Study & TTS Parameters
             Surface(

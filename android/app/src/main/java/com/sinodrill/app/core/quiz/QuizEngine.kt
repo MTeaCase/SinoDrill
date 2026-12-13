@@ -1,9 +1,11 @@
 package com.sinodrill.app.core.quiz
 
+import com.sinodrill.app.core.model.DictationDrill
 import com.sinodrill.app.core.model.Entry
 import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.GrammarDrill
+import com.sinodrill.app.core.model.PunctuationDrill
 import com.sinodrill.app.core.model.Sense
 import com.sinodrill.app.core.model.Sentence
 import com.sinodrill.app.core.model.Wordbook
@@ -37,7 +39,8 @@ data class ReviewLogSummary(
     val targetType: String,
     val targetId: String,
     val stateBefore: FsrsCardState,
-    val reviewedAtEpochMs: Long
+    val reviewedAtEpochMs: Long,
+    val exerciseMode: String? = null
 )
 
 data class QueueStats(
@@ -107,6 +110,18 @@ sealed interface BuiltQuestion {
             val text: String,
             val isCorrect: Boolean
         )
+    }
+
+    data class PunctuationDrillQuestion(
+        val drill: PunctuationDrill
+    ) : BuiltQuestion {
+        override val mode: ExerciseMode = ExerciseMode.PUNCTUATION_DRILL
+    }
+
+    data class DictationDrillQuestion(
+        val drill: DictationDrill
+    ) : BuiltQuestion {
+        override val mode: ExerciseMode = ExerciseMode.DICTATION_DRILL
     }
 }
 
@@ -602,5 +617,98 @@ object QuizEngine {
 
     fun updateRecentSentenceIds(previous: List<String>, chosenSentenceId: String): List<String> {
         return (listOf(chosenSentenceId) + previous.filter { it != chosenSentenceId }).take(10)
+    }
+
+    /**
+     * Independent FSRS-6 daily queue builder for v1.2 Punctuation & Dictation drills.
+     * Reuses `drill_states` and enforces per-mode daily rollover quotas at 04:00 local time.
+     */
+    fun buildStandaloneDrillQueue(
+        drillIds: List<String>,
+        mode: ExerciseMode,
+        drillStatesById: Map<String, StoredCardSummary>,
+        reviewLogs: List<ReviewLogSummary>,
+        dailyNewLimit: Int,
+        dailyReviewLimit: Int,
+        now: Instant = Instant.now(),
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ): QueueStats {
+        val dayStartMs = getStudyDayStart(now, zoneId).toEpochMilli()
+        val todayNewIds = HashSet<String>()
+        val todayReviewIds = HashSet<String>()
+        val expectedModeWire = mode.wireValue
+
+        for (log in reviewLogs) {
+            if (log.reviewedAtEpochMs < dayStartMs) continue
+            if (log.exerciseMode != null && log.exerciseMode != expectedModeWire) continue
+            when (log.stateBefore) {
+                FsrsCardState.New -> todayNewIds.add(log.targetId)
+                FsrsCardState.Review -> todayReviewIds.add(log.targetId)
+                else -> Unit
+            }
+        }
+
+        val remainingNewBudget = (dailyNewLimit - todayNewIds.size).coerceAtLeast(0)
+        val remainingReviewBudget = (dailyReviewLimit - todayReviewIds.size).coerceAtLeast(0)
+
+        val bucketA = mutableListOf<QueuedStudyItem>()
+        val bucketBDue = mutableListOf<Pair<QueuedStudyItem, Long>>()
+        val bucketC = mutableListOf<QueuedStudyItem>()
+        val nowMs = now.toEpochMilli()
+
+        for (drillId in drillIds) {
+            val st = drillStatesById[drillId]
+            val state = st?.state ?: FsrsCardState.New
+            when {
+                st == null || state == FsrsCardState.New -> {
+                    bucketC.add(
+                        QueuedStudyItem(
+                            targetType = "drill",
+                            targetId = drillId,
+                            entryId = null,
+                            bucket = QueueBucket.NEW,
+                            mode = mode
+                        )
+                    )
+                }
+                state == FsrsCardState.Learning || state == FsrsCardState.Relearning -> {
+                    if (st.dueEpochMs <= nowMs) {
+                        bucketA.add(
+                            QueuedStudyItem(
+                                targetType = "drill",
+                                targetId = drillId,
+                                entryId = null,
+                                bucket = QueueBucket.LEARNING,
+                                mode = mode
+                            )
+                        )
+                    }
+                }
+                state == FsrsCardState.Review -> {
+                    if (st.dueEpochMs <= nowMs) {
+                        bucketBDue.add(
+                            QueuedStudyItem(
+                                targetType = "drill",
+                                targetId = drillId,
+                                entryId = null,
+                                bucket = QueueBucket.REVIEW,
+                                mode = mode
+                            ) to st.dueEpochMs
+                        )
+                    }
+                }
+            }
+        }
+
+        val bucketB = bucketBDue.sortedBy { it.second }.take(remainingReviewBudget).map { it.first }
+        val newSlice = bucketC.take(remainingNewBudget)
+        return QueueStats(
+            dueLearning = bucketA.size,
+            dueReview = bucketB.size,
+            newRemaining = newSlice.size,
+            todayNewDone = todayNewIds.size,
+            todayReviewDone = todayReviewIds.size,
+            queue = bucketA + bucketB + newSlice
+        )
     }
 }

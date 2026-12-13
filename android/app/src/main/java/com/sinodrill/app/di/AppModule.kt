@@ -46,7 +46,7 @@ object AppModule {
             SinoDrillDatabase::class.java,
             "sinodrill.db"
         )
-            .addMigrations(SinoDrillDatabase.MIGRATION_1_2)
+            .addMigrations(SinoDrillDatabase.MIGRATION_1_2, SinoDrillDatabase.MIGRATION_2_3)
             .addCallback(SinoDrillDatabase.FTS_CALLBACK)
             .build()
     }

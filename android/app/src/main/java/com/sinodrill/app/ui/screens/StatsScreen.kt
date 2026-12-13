@@ -2,6 +2,7 @@ package com.sinodrill.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,23 +19,38 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.TrendingUp
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +70,8 @@ fun StatsScreen(
     onOpenSettings: () -> Unit,
     onOpenEntry: (entryId: String) -> Unit,
     onOpenPassage: (passageId: String) -> Unit,
+    onStartRetest: (modeFilter: String) -> Unit = {},
+    onStartBookmarkDrill: () -> Unit = {},
     viewModel: StatsViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -61,7 +79,9 @@ fun StatsScreen(
         state = state,
         onOpenSettings = onOpenSettings,
         onOpenEntry = onOpenEntry,
-        onOpenPassage = onOpenPassage
+        onOpenPassage = onOpenPassage,
+        onStartRetest = onStartRetest,
+        onStartBookmarkDrill = onStartBookmarkDrill
     )
 }
 
@@ -70,13 +90,31 @@ fun StatsScreenContent(
     state: StatsUiState,
     onOpenSettings: () -> Unit,
     onOpenEntry: (entryId: String) -> Unit,
-    onOpenPassage: (passageId: String) -> Unit
+    onOpenPassage: (passageId: String) -> Unit,
+    onStartRetest: (modeFilter: String) -> Unit = {},
+    onStartBookmarkDrill: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
     val maxDayCount = (state.sevenDayCounts.maxOfOrNull { it.count } ?: 1).coerceAtLeast(1)
+
+    var selectedTab by remember { mutableStateOf("mistakes") } // "mistakes" | "diagnosis" | "bookmarks"
+    var mistakeModeFilter by remember { mutableStateOf("all") } // "all" | "vocab" | "grammar" | "punctuation" | "dictation"
+
+    val filteredMistakes = remember(state.mistakes, mistakeModeFilter) {
+        state.mistakes.filter { m ->
+            when (mistakeModeFilter) {
+                "vocab" -> m.exerciseMode.wireValue in setOf("context_choice", "same_char_compare")
+                "grammar" -> m.exerciseMode.wireValue == "grammar_drill"
+                "punctuation" -> m.exerciseMode.wireValue == "punctuation_drill"
+                "dictation" -> m.exerciseMode.wireValue == "dictation_drill"
+                else -> true
+            }
+        }
+    }
+    val filteredActiveCount = filteredMistakes.count { it.status == "active" }
 
     Column(
         modifier = Modifier
@@ -92,7 +130,7 @@ fun StatsScreenContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "学习统计与收藏夹",
+                text = "统计 · 错题本与收藏",
                 fontFamily = readingFont,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -229,72 +267,283 @@ fun StatsScreenContent(
             }
 
             item {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Icon(Icons.Outlined.Bookmark, contentDescription = null, tint = colors.accentSeal, modifier = Modifier.size(18.dp))
-                    Text(
-                        text = "疑难收藏夹（${state.bookmarks.size}）",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.textPrimary
-                    )
+                val tabs = listOf(
+                    "mistakes" to "错题本(${state.activeMistakeCount})",
+                    "diagnosis" to "错因诊断",
+                    "bookmarks" to "生词收藏(${state.bookmarks.size})"
+                )
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    tabs.forEachIndexed { idx, (key, label) ->
+                        val selected = selectedTab == key
+                        SegmentedButton(
+                            selected = selected,
+                            onClick = { selectedTab = key },
+                            shape = SegmentedButtonDefaults.itemShape(index = idx, count = tabs.size),
+                            colors = SegmentedButtonDefaults.colors(
+                                activeContainerColor = colors.primaryContainer,
+                                activeContentColor = colors.onPrimaryContainer,
+                                inactiveContainerColor = colors.surface,
+                                inactiveContentColor = colors.textSecondary,
+                                activeBorderColor = colors.primary.copy(alpha = 0.45f),
+                                inactiveBorderColor = colors.border
+                            )
+                        ) {
+                            Text(label, fontSize = 11.sp, maxLines = 1)
+                        }
+                    }
                 }
             }
 
-            if (state.bookmarks.isEmpty()) {
-                item {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(radii.md),
-                        color = colors.surface,
-                        border = BorderStroke(1.dp, colors.border)
-                    ) {
-                        Text(
-                            text = "暂无收藏记录，刷题或阅读课文时点击右上角书签即可加入疑难本。",
-                            fontSize = 12.sp,
-                            color = colors.textMuted,
-                            modifier = Modifier.padding(16.dp)
-                        )
-                    }
-                }
-            } else {
-                items(state.bookmarks, key = { "${it.entity.targetType}:${it.entity.targetId}" }) { bm ->
-                    val clickable = bm.entity.targetType == "entry" || bm.entity.targetType == "passage"
-                    Surface(
-                        onClick = {
-                            when (bm.entity.targetType) {
-                                "entry" -> onOpenEntry(bm.entity.targetId)
-                                "passage" -> onOpenPassage(bm.entity.targetId)
-                            }
-                        },
-                        enabled = clickable,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(radii.md),
-                        color = colors.surface,
-                        border = BorderStroke(1.dp, colors.border)
-                    ) {
+            when (selectedTab) {
+                "mistakes" -> {
+                    item {
                         Row(
-                            modifier = Modifier.padding(14.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Column {
-                                Text(bm.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
-                                Text(
-                                    text = "收藏时间 ${bm.entity.createdAtIso.take(10)}",
-                                    fontSize = 11.sp,
-                                    color = colors.textMuted
+                            listOf(
+                                "all" to "全部",
+                                "vocab" to "实词",
+                                "grammar" to "虚词语法",
+                                "punctuation" to "断句",
+                                "dictation" to "默写"
+                            ).forEach { (key, label) ->
+                                FilterChip(
+                                    selected = mistakeModeFilter == key,
+                                    onClick = { mistakeModeFilter = key },
+                                    label = { Text(label, fontSize = 11.sp) },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = colors.secondaryContainer,
+                                        selectedLabelColor = colors.onSecondaryContainer
+                                    )
                                 )
                             }
-                            if (clickable) {
+                        }
+                    }
+
+                    if (filteredActiveCount > 0) {
+                        item {
+                            Button(
+                                onClick = { onStartRetest(mistakeModeFilter) },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
+                            ) {
+                                Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("一键重练活跃错题（$filteredActiveCount 题）", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
+
+                    if (filteredMistakes.isEmpty()) {
+                        item {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                color = colors.surface,
+                                border = BorderStroke(1.dp, colors.border)
+                            ) {
                                 Row(
+                                    modifier = Modifier.padding(16.dp),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Text("查看", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                                    Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = colors.success, modifier = Modifier.size(18.dp))
+                                    Text(
+                                        text = "该题型暂无错题记录，答错的题目会自动进入这里待重练清零。",
+                                        fontSize = 12.sp,
+                                        color = colors.textMuted
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        items(filteredMistakes, key = { "${it.targetType}:${it.targetId}" }) { m ->
+                            val isActive = m.status == "active"
+                            Surface(
+                                onClick = { m.entryIdForNav?.let(onOpenEntry) },
+                                enabled = m.entryIdForNav != null,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                color = colors.surface,
+                                border = BorderStroke(1.dp, if (isActive) colors.error.copy(alpha = 0.4f) else colors.border)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(13.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Surface(
+                                                shape = RoundedCornerShape(radii.xs),
+                                                color = if (isActive) colors.errorBg else colors.successBg
+                                            ) {
+                                                Text(
+                                                    text = if (isActive) "活跃" else "已消",
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = if (isActive) colors.error else colors.success,
+                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                )
+                                            }
+                                            Surface(shape = RoundedCornerShape(radii.xs), color = colors.surfaceVariant) {
+                                                Text(
+                                                    text = m.modeLabel,
+                                                    fontSize = 10.sp,
+                                                    color = colors.textSecondary,
+                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                )
+                                            }
+                                            Text(m.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                                        }
+                                        Text(m.subtitle, fontSize = 12.sp, color = colors.textMuted)
+                                    }
+                                    if (m.entryIdForNav != null) {
+                                        Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(16.dp))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                "diagnosis" -> {
+                    item {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(radii.lg),
+                            color = colors.surface,
+                            border = BorderStroke(1.dp, colors.border)
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Text("各专项正确率诊断", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                                state.modeDiagnostics.forEach { d ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                            Text(d.label, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+                                            Text(
+                                                text = if (d.totalCount > 0) "${d.accuracyPercent}% · 活跃错题 ${d.activeMistakeCount}" else "暂无答题",
+                                                fontSize = 12.sp,
+                                                color = if (d.activeMistakeCount > 0) colors.primary else colors.textMuted
+                                            )
+                                        }
+                                        LinearProgressIndicator(
+                                            progress = { (d.accuracyPercent / 100f).coerceIn(0f, 1f) },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(7.dp)
+                                                .clip(RoundedCornerShape(999.dp)),
+                                            color = if (d.accuracyPercent >= 80) colors.success else colors.primary,
+                                            trackColor = colors.surfaceVariant,
+                                            strokeCap = StrokeCap.Round,
+                                            gapSize = 0.dp,
+                                            drawStopIndicator = {}
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (state.weakTags.isNotEmpty()) {
+                        item {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.lg),
+                                color = colors.surface,
+                                border = BorderStroke(1.dp, colors.border)
+                            ) {
+                                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Icon(Icons.Outlined.ErrorOutline, contentDescription = null, tint = colors.accentSeal, modifier = Modifier.size(16.dp))
+                                        Text("高频薄弱知识点", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                                    }
+                                    state.weakTags.forEach { tag ->
+                                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                            Text("• ${tag.label}", fontSize = 13.sp, color = colors.textPrimary)
+                                            Text("累计失误 ${tag.errorCount} 次", fontSize = 12.sp, color = colors.error)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                else -> {
+                    if (state.vocabBookmarkCount > 0) {
+                        item {
+                            Button(
+                                onClick = onStartBookmarkDrill,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                colors = ButtonDefaults.buttonColors(containerColor = colors.secondary, contentColor = colors.onSecondary)
+                            ) {
+                                Icon(Icons.Outlined.Bookmark, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("专项重练收藏生词（${state.vocabBookmarkCount} 词）", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
+
+                    if (state.bookmarks.isEmpty()) {
+                        item {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                color = colors.surface,
+                                border = BorderStroke(1.dp, colors.border)
+                            ) {
+                                Text(
+                                    text = "暂无收藏记录，刷题或精读课文点查时点击「收藏生词」即可收录到此。",
+                                    fontSize = 12.sp,
+                                    color = colors.textMuted,
+                                    modifier = Modifier.padding(16.dp)
+                                )
+                            }
+                        }
+                    } else {
+                        items(state.bookmarks, key = { "${it.entity.targetType}:${it.entity.targetId}" }) { bm ->
+                            val navEntry = bm.entryIdForNav
+                            val isPassage = bm.entity.targetType == "passage"
+                            val clickable = navEntry != null || isPassage
+                            Surface(
+                                onClick = {
+                                    if (navEntry != null) onOpenEntry(navEntry)
+                                    else if (isPassage) onOpenPassage(bm.entity.targetId)
+                                },
+                                enabled = clickable,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                color = colors.surface,
+                                border = BorderStroke(1.dp, colors.border)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(14.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(bm.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+                                        val subText = listOfNotNull(
+                                            bm.subtitle,
+                                            "收藏于 ${bm.entity.createdAtIso.take(10)}"
+                                        ).joinToString(" · ")
+                                        Text(subText, fontSize = 11.sp, color = colors.textMuted)
+                                    }
+                                    if (clickable) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                        ) {
+                                            Text("查看", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                                            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                                        }
+                                    }
                                 }
                             }
                         }

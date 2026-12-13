@@ -27,6 +27,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,7 +79,9 @@ private val TOP_TABS = listOf(
 @Composable
 fun SinoDrillAppRoot(
     bootstrapState: BootstrapState,
-    mainViewModel: MainViewModel
+    mainViewModel: MainViewModel,
+    pendingWidgetNav: PendingWidgetNav? = null,
+    onConsumeWidgetNav: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
@@ -173,7 +176,10 @@ fun SinoDrillAppRoot(
             }
         }
         BootstrapState.Ready -> {
-            SinoDrillMainNavContent()
+            SinoDrillMainNavContent(
+                pendingWidgetNav = pendingWidgetNav,
+                onConsumeWidgetNav = onConsumeWidgetNav
+            )
 
             val updateState = startupUpdateState
             if (updateState != null) {
@@ -202,8 +208,15 @@ fun SinoDrillAppRoot(
     }
 }
 
+sealed interface PendingWidgetNav {
+    data class Entry(val entryId: String) : PendingWidgetNav
+    data class Study(val mode: String = "mixed") : PendingWidgetNav
+}
+
 @Composable
 fun SinoDrillMainNavContent(
+    pendingWidgetNav: PendingWidgetNav? = null,
+    onConsumeWidgetNav: () -> Unit = {},
     dashboardSlot: @Composable (
         onStartStudy: (mode: String, wordbookId: String?) -> Unit,
         onOpenLexicon: () -> Unit,
@@ -243,9 +256,11 @@ fun SinoDrillMainNavContent(
     statsSlot: @Composable (
         onOpenSettings: () -> Unit,
         onOpenEntry: (entryId: String) -> Unit,
-        onOpenPassage: (passageId: String) -> Unit
-    ) -> Unit = { onOpenSettings, onOpenEntry, onOpenPassage ->
-        StatsScreen(onOpenSettings, onOpenEntry, onOpenPassage)
+        onOpenPassage: (passageId: String) -> Unit,
+        onStartRetest: (modeFilter: String) -> Unit,
+        onStartBookmarkDrill: () -> Unit
+    ) -> Unit = { onOpenSettings, onOpenEntry, onOpenPassage, onStartRetest, onStartBookmarkDrill ->
+        StatsScreen(onOpenSettings, onOpenEntry, onOpenPassage, onStartRetest, onStartBookmarkDrill)
     },
     settingsSlot: @Composable (onBack: () -> Unit) -> Unit = { onBack ->
         SettingsScreen(onBack)
@@ -255,6 +270,20 @@ fun SinoDrillMainNavContent(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+
+    LaunchedEffect(pendingWidgetNav) {
+        when (val nav = pendingWidgetNav) {
+            is PendingWidgetNav.Entry -> {
+                navController.navigate(SinoDrillRoute.EntryDetail(nav.entryId, null))
+                onConsumeWidgetNav()
+            }
+            is PendingWidgetNav.Study -> {
+                navController.navigate(SinoDrillRoute.Study(mode = nav.mode))
+                onConsumeWidgetNav()
+            }
+            null -> Unit
+        }
+    }
 
     val showBottomBar = TOP_TABS.any { tab ->
         when (tab.route) {
@@ -321,7 +350,13 @@ fun SinoDrillMainNavContent(
         ) {
             composable<SinoDrillRoute.Dashboard> {
                 dashboardSlot(
-                    { mode, wbId -> navController.navigate(SinoDrillRoute.Study(mode = mode, wordbookId = wbId)) },
+                    { mode, wbId ->
+                        if (mode == "mistakes") {
+                            navController.navigate(SinoDrillRoute.Study(mode = "mixed", wordbookId = wbId, queueSource = "mistakes"))
+                        } else {
+                            navController.navigate(SinoDrillRoute.Study(mode = mode, wordbookId = wbId))
+                        }
+                    },
                     { navigateToTopLevel(navController, SinoDrillRoute.Lexicon) },
                     { navigateToTopLevel(navController, SinoDrillRoute.Passages) },
                     { navigateToTopLevel(navController, SinoDrillRoute.Wordbooks) },
@@ -363,7 +398,24 @@ fun SinoDrillMainNavContent(
                 statsSlot(
                     { navController.navigate(SinoDrillRoute.Settings) },
                     { entryId -> navController.navigate(SinoDrillRoute.EntryDetail(entryId, null)) },
-                    { passageId -> navController.navigate(SinoDrillRoute.PassageReader(passageId)) }
+                    { passageId -> navController.navigate(SinoDrillRoute.PassageReader(passageId)) },
+                    { modeFilter ->
+                        navController.navigate(
+                            SinoDrillRoute.Study(
+                                mode = "mixed",
+                                queueSource = "mistakes",
+                                mistakeModeFilter = modeFilter
+                            )
+                        )
+                    },
+                    {
+                        navController.navigate(
+                            SinoDrillRoute.Study(
+                                mode = "mixed",
+                                queueSource = "bookmarks"
+                            )
+                        )
+                    }
                 )
             }
             composable<SinoDrillRoute.Settings> {

@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.ExamGoal
 import com.sinodrill.app.core.model.ThemeStyle
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -40,7 +41,8 @@ data class UserSettingsState(
     val lastPassageId: String? = null,
     val readerFontSizeSp: Int = 19,
     val readerMode: String = "parallel",
-    val recentSearches: List<String> = emptyList()
+    val recentSearches: List<String> = emptyList(),
+    val examGoal: ExamGoal? = null
 )
 
 @Singleton
@@ -65,6 +67,10 @@ class UserPreferencesRepository @Inject constructor(
         val READER_FONT_SIZE_SP = intPreferencesKey("reader_font_size_sp")
         val READER_MODE = stringPreferencesKey("reader_mode")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
+        val EXAM_GOAL_ENABLED = booleanPreferencesKey("exam_goal_enabled")
+        val EXAM_GOAL_TYPE = stringPreferencesKey("exam_goal_type")
+        val EXAM_GOAL_LABEL = stringPreferencesKey("exam_goal_label")
+        val EXAM_GOAL_TARGET_DATE = stringPreferencesKey("exam_goal_target_date")
     }
 
     val settingsFlow: Flow<UserSettingsState> = context.userPrefsDataStore.data.map { prefs ->
@@ -95,7 +101,15 @@ class UserPreferencesRepository @Inject constructor(
             recentSearches = (prefs[Keys.RECENT_SEARCHES] ?: "")
                 .split('\u001F')
                 .map { it.trim() }
-                .filter { it.isNotEmpty() }
+                .filter { it.isNotEmpty() },
+            examGoal = prefs[Keys.EXAM_GOAL_TARGET_DATE]?.takeIf { it.isNotBlank() }?.let { date ->
+                ExamGoal(
+                    enabled = prefs[Keys.EXAM_GOAL_ENABLED] ?: false,
+                    examType = prefs[Keys.EXAM_GOAL_TYPE] ?: "gaokao",
+                    label = prefs[Keys.EXAM_GOAL_LABEL] ?: "2027 高考",
+                    targetDate = date
+                )
+            }
         )
     }
 
@@ -141,7 +155,8 @@ class UserPreferencesRepository @Inject constructor(
         dailyNewLimit: Int,
         dailyReviewLimit: Int,
         enableFuzz: Boolean,
-        autoPlayTts: Boolean
+        autoPlayTts: Boolean,
+        examGoal: ExamGoal? = null
     ) {
         context.userPrefsDataStore.edit { prefs ->
             prefs[Keys.THEME_STYLE] = if (themeStyle == "minimal") "minimal" else "paper"
@@ -155,6 +170,35 @@ class UserPreferencesRepository @Inject constructor(
             prefs[Keys.DAILY_REVIEW_LIMIT] = dailyReviewLimit.coerceIn(1, 500)
             prefs[Keys.ENABLE_FUZZ] = enableFuzz
             prefs[Keys.AUTO_PLAY_TTS] = autoPlayTts
+            if (examGoal != null && examGoal.targetDate.isNotBlank()) {
+                prefs[Keys.EXAM_GOAL_ENABLED] = examGoal.enabled
+                prefs[Keys.EXAM_GOAL_TYPE] = examGoal.examType
+                prefs[Keys.EXAM_GOAL_LABEL] = examGoal.label
+                prefs[Keys.EXAM_GOAL_TARGET_DATE] = examGoal.targetDate
+            } else if (examGoal == null) {
+                prefs.remove(Keys.EXAM_GOAL_ENABLED)
+                prefs.remove(Keys.EXAM_GOAL_TYPE)
+                prefs.remove(Keys.EXAM_GOAL_LABEL)
+                prefs.remove(Keys.EXAM_GOAL_TARGET_DATE)
+            }
+        }
+    }
+
+    suspend fun setExamGoal(goal: ExamGoal?) {
+        context.userPrefsDataStore.edit { prefs ->
+            if (goal == null || goal.targetDate.isBlank()) {
+                prefs[Keys.EXAM_GOAL_ENABLED] = false
+                if (goal == null) {
+                    prefs.remove(Keys.EXAM_GOAL_TYPE)
+                    prefs.remove(Keys.EXAM_GOAL_LABEL)
+                    prefs.remove(Keys.EXAM_GOAL_TARGET_DATE)
+                }
+            } else {
+                prefs[Keys.EXAM_GOAL_ENABLED] = goal.enabled
+                prefs[Keys.EXAM_GOAL_TYPE] = goal.examType
+                prefs[Keys.EXAM_GOAL_LABEL] = goal.label
+                prefs[Keys.EXAM_GOAL_TARGET_DATE] = goal.targetDate
+            }
         }
     }
 

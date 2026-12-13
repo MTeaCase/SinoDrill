@@ -297,6 +297,35 @@ fun DashboardScreenContent(
                         )
                     }
 
+                    if (state.examLabel != null && state.examCountdown != null) {
+                        val cd = state.examCountdown
+                        Surface(
+                            onClick = onOpenSettings,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(radii.md),
+                            color = colors.primaryContainer.copy(alpha = 0.65f),
+                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.28f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "目标冲刺 · ${state.examLabel}",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.onPrimaryContainer
+                                )
+                                Text(
+                                    text = cd.statusLabel,
+                                    style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                                    color = colors.primary
+                                )
+                            }
+                        }
+                    }
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -390,6 +419,89 @@ fun DashboardScreenContent(
                 subtitle = "18 虚词、倒装判断被动、词类活用与古今异义",
                 onClick = { onStartStudy("grammar_drill", active?.wordbook?.wordbookId) }
             )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Surface(
+                    onClick = { onStartStudy("punctuation_drill", null) },
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(radii.md),
+                    color = colors.surface,
+                    border = BorderStroke(1.dp, colors.border)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                            Surface(shape = RoundedCornerShape(radii.xs), color = colors.secondaryContainer) {
+                                Text("新高考", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onSecondaryContainer, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                            }
+                            Text(
+                                text = "${state.punctDrillsCount.takeIf { it > 0 } ?: 250} 题",
+                                fontSize = 10.sp,
+                                color = colors.textMuted
+                            )
+                        }
+                        Text("文言断句", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                        Text("自由插 / · 涂卡 A–H", fontSize = 11.sp, color = colors.textMuted)
+                    }
+                }
+                Surface(
+                    onClick = { onStartStudy("dictation_drill", null) },
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(radii.md),
+                    color = colors.surface,
+                    border = BorderStroke(1.dp, colors.border)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                            Surface(shape = RoundedCornerShape(radii.xs), color = colors.primaryContainer) {
+                                Text("名篇名句", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                            }
+                            Text(
+                                text = "${state.dictationDrillsCount.takeIf { it > 0 } ?: 300} 题",
+                                fontSize = 10.sp,
+                                color = colors.textMuted
+                            )
+                        }
+                        Text("情景默写", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                        Text("挖空点选 · 盲写 Diff", fontSize = 11.sp, color = colors.textMuted)
+                    }
+                }
+            }
+
+            if (state.activeMistakeCount > 0) {
+                Surface(
+                    onClick = { onStartStudy("mistakes", null) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(radii.md),
+                    color = colors.errorBg.copy(alpha = 0.7f),
+                    border = BorderStroke(1.dp, colors.error.copy(alpha = 0.5f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "当前有 ${state.activeMistakeCount} 条待清零活跃错题",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.error
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("一键重练", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.error)
+                            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.error, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
         }
 
         // Quick Links

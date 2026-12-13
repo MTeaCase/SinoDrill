@@ -66,13 +66,21 @@ enum class ExerciseMode {
     SAME_CHAR_COMPARE,
 
     @SerialName("grammar_drill")
-    GRAMMAR_DRILL;
+    GRAMMAR_DRILL,
+
+    @SerialName("punctuation_drill")
+    PUNCTUATION_DRILL,
+
+    @SerialName("dictation_drill")
+    DICTATION_DRILL;
 
     val wireValue: String
         get() = when (this) {
             CONTEXT_CHOICE -> "context_choice"
             SAME_CHAR_COMPARE -> "same_char_compare"
             GRAMMAR_DRILL -> "grammar_drill"
+            PUNCTUATION_DRILL -> "punctuation_drill"
+            DICTATION_DRILL -> "dictation_drill"
         }
 }
 
@@ -83,6 +91,8 @@ data class CountsPreview(
     val sentences: Int = 0,
     @SerialName("grammar_drills") val grammarDrills: Int = 0,
     val passages: Int = 0,
+    @SerialName("punctuation_drills") val punctuationDrills: Int = 0,
+    @SerialName("dictation_drills") val dictationDrills: Int = 0,
     @SerialName("audio_clips") val audioClips: Int = 0
 )
 
@@ -131,6 +141,8 @@ data class PackCounts(
     @SerialName("grammar_drills") val grammarDrills: Int = 0,
     val passages: Int = 0,
     @SerialName("seal_glyphs") val sealGlyphs: Int = 0,
+    @SerialName("punctuation_drills") val punctuationDrills: Int = 0,
+    @SerialName("dictation_drills") val dictationDrills: Int = 0,
     @SerialName("audio_clips") val audioClips: Int = 0
 )
 
@@ -316,6 +328,71 @@ data class GrammarDrillsShard(
 )
 
 @Serializable
+data class ClueSpan(
+    val span: List<Int>,
+    val label: String,
+    val explanation: String
+)
+
+@Serializable
+data class PunctuationDrill(
+    @SerialName("drill_id") val drillId: String,
+    @SerialName("raw_text") val rawText: String,
+    @SerialName("punctuated_text") val punctuatedText: String,
+    @SerialName("break_indices") val breakIndices: List<Int>,
+    @SerialName("acceptable_extra_breaks") val acceptableExtraBreaks: List<Int> = emptyList(),
+    @SerialName("candidate_slots") val candidateSlots: List<Int> = emptyList(),
+    @SerialName("clue_spans") val clueSpans: List<ClueSpan> = emptyList(),
+    val translation: String,
+    val source: SentenceSource,
+    @SerialName("stage_tags") val stageTags: List<String> = emptyList(),
+    val difficulty: Int = 2,
+    @SerialName("context_pinyin") val contextPinyin: List<ContextPinyinItem> = emptyList(),
+    @SerialName("tts_text") val ttsText: String,
+    @SerialName("audio_key") val audioKey: String,
+    val verified: Boolean = false
+)
+
+@Serializable
+data class PunctuationDrillsShard(
+    @SerialName("schema_version") val schemaVersion: Int,
+    @SerialName("shard_id") val shardId: String? = null,
+    val drills: List<PunctuationDrill>
+)
+
+@Serializable
+data class ErrorProneBlank(
+    val span: List<Int>,
+    val char: String,
+    val distractors: List<String>,
+    val tip: String
+)
+
+@Serializable
+data class DictationDrill(
+    @SerialName("drill_id") val drillId: String,
+    val genre: String,
+    @SerialName("scenario_prompt") val scenarioPrompt: String,
+    @SerialName("quote_text") val quoteText: String,
+    @SerialName("error_prone_blanks") val errorProneBlanks: List<ErrorProneBlank>,
+    val translation: String,
+    val source: SentenceSource,
+    @SerialName("stage_tags") val stageTags: List<String> = emptyList(),
+    val difficulty: Int = 2,
+    @SerialName("context_pinyin") val contextPinyin: List<ContextPinyinItem> = emptyList(),
+    @SerialName("tts_text") val ttsText: String,
+    @SerialName("audio_key") val audioKey: String,
+    val verified: Boolean = false
+)
+
+@Serializable
+data class DictationDrillsShard(
+    @SerialName("schema_version") val schemaVersion: Int,
+    @SerialName("shard_id") val shardId: String? = null,
+    val drills: List<DictationDrill>
+)
+
+@Serializable
 data class PassageAnnotation(
     val span: List<Int>,
     val surface: String,
@@ -406,6 +483,14 @@ data class FsrsConfig(
 )
 
 @Serializable
+data class ExamGoal(
+    val enabled: Boolean,
+    val examType: String,
+    val label: String,
+    val targetDate: String
+)
+
+@Serializable
 data class BackupUserSettings(
     val themeStyle: String,
     val colorMode: String,
@@ -414,7 +499,8 @@ data class BackupUserSettings(
     val dailyNewLimit: Int = 15,
     val dailyReviewLimit: Int = 80,
     val enableFuzz: Boolean = false,
-    val autoPlayTts: Boolean = false
+    val autoPlayTts: Boolean = false,
+    val examGoal: ExamGoal? = null
 )
 
 @Serializable

@@ -48,6 +48,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -129,7 +132,17 @@ fun StudyScreen(
         onSubmitChoice = viewModel::submitChoice,
         onQuickEasyAndAdvance = viewModel::quickEasyAndAdvance,
         onOverrideRating = viewModel::overrideRating,
-        onCommitAndNext = viewModel::commitAndNext
+        onCommitAndNext = viewModel::commitAndNext,
+        onSwitchStudyCategory = viewModel::switchStudyCategory,
+        onSelectPunctSubMode = viewModel::setPunctuationSubMode,
+        onTogglePunctBreak = viewModel::togglePunctuationBreak,
+        onSubmitPunctuation = viewModel::submitPunctuation,
+        onSelectDictGenreFilter = viewModel::setDictationGenreFilter,
+        onSelectDictSubMode = viewModel::setDictationSubMode,
+        onSelectDictBlankIndex = viewModel::selectDictationBlankIndex,
+        onPickDictBlankOption = viewModel::pickDictationBlankOption,
+        onUpdateDictBlindInput = viewModel::updateDictationBlindInput,
+        onSubmitDictation = viewModel::submitDictation
     )
 }
 
@@ -147,7 +160,17 @@ fun StudyScreenContent(
     onSubmitChoice: (choiceId: String, isCorrect: Boolean) -> Unit,
     onQuickEasyAndAdvance: () -> Unit,
     onOverrideRating: (Int) -> Unit,
-    onCommitAndNext: () -> Unit
+    onCommitAndNext: () -> Unit,
+    onSwitchStudyCategory: (String) -> Unit = {},
+    onSelectPunctSubMode: (String) -> Unit = {},
+    onTogglePunctBreak: (Int) -> Unit = {},
+    onSubmitPunctuation: () -> Unit = {},
+    onSelectDictGenreFilter: (String) -> Unit = {},
+    onSelectDictSubMode: (String) -> Unit = {},
+    onSelectDictBlankIndex: (Int) -> Unit = {},
+    onPickDictBlankOption: (String) -> Unit = {},
+    onUpdateDictBlindInput: (String) -> Unit = {},
+    onSubmitDictation: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
@@ -212,6 +235,8 @@ fun StudyScreenContent(
                                     is BuiltQuestion.SameCharCompare4Choice -> "同字异句 · 四选一"
                                     is BuiltQuestion.SameCharCompareBinary -> "同字异句 · 辨析"
                                     is BuiltQuestion.GrammarDrillQuestion -> "语法专项"
+                                    is BuiltQuestion.PunctuationDrillQuestion -> "文言断句"
+                                    is BuiltQuestion.DictationDrillQuestion -> "名句默写"
                                     else -> "语境辨义"
                                 }
                                 Surface(
@@ -225,6 +250,33 @@ fun StudyScreenContent(
                                         color = if (isCompareMode) colors.onPrimaryContainer else colors.onSecondaryContainer,
                                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                                     )
+                                }
+                                if (state.queueSource == "mistakes") {
+                                    Surface(
+                                        shape = RoundedCornerShape(radii.xs),
+                                        color = colors.errorBg
+                                    ) {
+                                        Text(
+                                            text = "错题重练",
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.error,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                } else if (state.queueSource == "bookmarks") {
+                                    Surface(
+                                        shape = RoundedCornerShape(radii.xs),
+                                        color = colors.primaryContainer
+                                    ) {
+                                        Text(
+                                            text = "生词专练",
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.onPrimaryContainer,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                        )
+                                    }
                                 }
                                 if (state.streakCount >= 2) {
                                     Surface(
@@ -296,11 +348,43 @@ fun StudyScreenContent(
                         )
                     }
                 }
+
+                // Study Mode Switcher (刷词 / 断句 / 默写) without adding bottom nav tabs
+                if (state.queueSource == "daily") {
+                    val cats = listOf("vocab" to "刷词", "punctuation" to "断句", "dictation" to "默写")
+                    SingleChoiceSegmentedButtonRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .padding(bottom = 6.dp)
+                    ) {
+                        cats.forEachIndexed { idx, (key, label) ->
+                            val selected = state.studyCategory == key
+                            SegmentedButton(
+                                selected = selected,
+                                onClick = { onSwitchStudyCategory(key) },
+                                shape = SegmentedButtonDefaults.itemShape(index = idx, count = cats.size),
+                                colors = SegmentedButtonDefaults.colors(
+                                    activeContainerColor = colors.primaryContainer,
+                                    activeContentColor = colors.onPrimaryContainer,
+                                    inactiveContainerColor = colors.surface,
+                                    inactiveContentColor = colors.textSecondary,
+                                    activeBorderColor = colors.primary.copy(alpha = 0.45f),
+                                    inactiveBorderColor = colors.border
+                                )
+                            ) {
+                                Text(label, fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+                            }
+                        }
+                    }
+                }
             }
         },
         bottomBar = {
             val q = state.question
-            if (q != null) {
+            val isExamInteractive = q is BuiltQuestion.PunctuationDrillQuestion ||
+                q is BuiltQuestion.DictationDrillQuestion
+            if (q != null && (!isExamInteractive || state.hasSubmitted)) {
                 Surface(
                     color = colors.surface,
                     border = BorderStroke(1.dp, colors.divider),
@@ -318,12 +402,16 @@ fun StudyScreenContent(
                                 is BuiltQuestion.SameCharCompare4Choice -> q.entry.entryId
                                 is BuiltQuestion.SameCharCompareBinary -> q.entry.entryId
                                 is BuiltQuestion.GrammarDrillQuestion -> q.drill.entryId
+                                is BuiltQuestion.PunctuationDrillQuestion,
+                                is BuiltQuestion.DictationDrillQuestion -> null
                             }
                             val senseId = when (q) {
                                 is BuiltQuestion.ContextChoice -> q.sense.senseId
                                 is BuiltQuestion.SameCharCompare4Choice -> q.targetSense.senseId
                                 is BuiltQuestion.SameCharCompareBinary -> q.targetSense.senseId
-                                is BuiltQuestion.GrammarDrillQuestion -> null
+                                is BuiltQuestion.GrammarDrillQuestion,
+                                is BuiltQuestion.PunctuationDrillQuestion,
+                                is BuiltQuestion.DictationDrillQuestion -> null
                             }
                             OutlinedButton(
                                 onClick = {
@@ -1158,6 +1246,34 @@ fun StudyScreenContent(
                                         }
                                     )
                                 }
+                            }
+
+                            is BuiltQuestion.PunctuationDrillQuestion -> {
+                                PunctuationDrillContent(
+                                    q = q,
+                                    state = state,
+                                    onSelectSubMode = onSelectPunctSubMode,
+                                    onToggleBreak = onTogglePunctBreak,
+                                    onSubmit = onSubmitPunctuation,
+                                    onRequestHint = onRequestHint,
+                                    onTogglePinyin = onTogglePinyin,
+                                    onSpeakSentence = onSpeakSentence
+                                )
+                            }
+
+                            is BuiltQuestion.DictationDrillQuestion -> {
+                                DictationDrillContent(
+                                    q = q,
+                                    state = state,
+                                    onSelectGenreFilter = onSelectDictGenreFilter,
+                                    onSelectSubMode = onSelectDictSubMode,
+                                    onSelectBlankIndex = onSelectDictBlankIndex,
+                                    onPickBlankOption = onPickDictBlankOption,
+                                    onUpdateBlindInput = onUpdateDictBlindInput,
+                                    onSubmit = onSubmitDictation,
+                                    onRequestHint = onRequestHint,
+                                    onSpeakSentence = onSpeakSentence
+                                )
                             }
                         }
                     }
