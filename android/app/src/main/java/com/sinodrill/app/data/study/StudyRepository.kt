@@ -546,8 +546,8 @@ class StudyRepository private constructor(
         contentDao.getAllDictationDrills().associate { it.drillId to it.toModel() }
     }
 
-    suspend fun getAllSensesMap(): Map<String, Sense> = withContext(Dispatchers.IO) {
-        contentDao.getSensesByPack("core-exam-v1").associate { it.senseId to it.toModel() }
+    suspend fun getAllSensesMap(): Map<String, Pair<String, Sense>> = withContext(Dispatchers.IO) {
+        contentDao.getSensesByPack("core-exam-v1").associate { it.senseId to (it.entryId to it.toModel()) }
     }
 
     suspend fun getEntriesWithDetailsMapCache(): Map<String, EntryEntity> = withContext(Dispatchers.IO) {

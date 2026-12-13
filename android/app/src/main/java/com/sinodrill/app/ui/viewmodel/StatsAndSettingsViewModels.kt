@@ -137,10 +137,11 @@ class StatsViewModel @Inject constructor(
                     var subtitle = "失误 ${r.mistakeCount} 次 · 遗忘 ${r.lapses} 次"
                     var navEntryId: String? = null
                     if (r.targetType == "sense") {
-                        val s = senseMap[r.targetId]
-                        if (s != null) {
-                            val ch = coreEntries[s.entryId]?.char ?: ""
-                            navEntryId = s.entryId
+                        val pair = senseMap[r.targetId]
+                        if (pair != null) {
+                            val (entryId, s) = pair
+                            val ch = coreEntries[entryId]?.char ?: ""
+                            navEntryId = entryId
                             title = if (ch.isNotEmpty()) "「$ch」 ${s.pinyin}" else r.targetId
                             subtitle = "${s.gloss} · 失误 ${r.mistakeCount} 次"
                         }
@@ -224,8 +225,8 @@ class StatsViewModel @Inject constructor(
                             tagCounts[label] = (tagCounts[label] ?: 0) + 1
                         }
                         else -> {
-                            val s = senseMap[log.targetId]
-                            val firstTag = s?.grammarTags?.firstOrNull()
+                            val pair = senseMap[log.targetId]
+                            val firstTag = pair?.second?.grammarTags?.firstOrNull()
                             val label = if (firstTag != null) GrammarTagLabels.labelFor(firstTag) else "实词一词多义"
                             tagCounts[label] = (tagCounts[label] ?: 0) + 1
                         }
@@ -250,13 +251,15 @@ class StatsViewModel @Inject constructor(
                             )
                         }
                         "sense" -> {
-                            val s = senseMap[bm.targetId]
-                            val ch = s?.let { coreEntries[it.entryId]?.char }.orEmpty()
+                            val pair = senseMap[bm.targetId]
+                            val entryId = pair?.first
+                            val s = pair?.second
+                            val ch = entryId?.let { coreEntries[it]?.char }.orEmpty()
                             BookmarkDisplayItem(
                                 entity = bm,
                                 title = if (s != null) "「$ch」 ${s.pinyin} · ${s.gloss}" else bm.targetId,
                                 subtitle = bm.note?.let { "源自 $it" },
-                                entryIdForNav = s?.entryId
+                                entryIdForNav = entryId
                             )
                         }
                         "passage" -> {
