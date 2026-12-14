@@ -35,17 +35,21 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -65,9 +70,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.unicode.PinyinNormalizer
 import com.sinodrill.app.data.study.WordbookSummary
 import com.sinodrill.app.ui.components.TextbookLabels
 import com.sinodrill.app.ui.viewmodel.WordbooksUiState
@@ -89,6 +96,8 @@ fun WordbooksScreen(
         onInstallAllDevPacks = viewModel::installAllDevTextbookPacks,
         onToggleTextbooksExpanded = viewModel::toggleTextbooksExpanded,
         onPreviewWordbook = viewModel::openWordbookPreview,
+        onPreviewSearchChange = viewModel::setPreviewSearchQuery,
+        onPreviewMasteryFilterChange = viewModel::setPreviewMasteryFilter,
         onDismissPreview = viewModel::dismissWordbookPreview,
         onSelectStyle = viewModel::setThemeStyle,
         onSelectColorMode = viewModel::setColorMode
@@ -107,6 +116,8 @@ fun WordbooksScreenContent(
     onInstallAllDevPacks: () -> Unit,
     onToggleTextbooksExpanded: () -> Unit = {},
     onPreviewWordbook: (WordbookSummary) -> Unit = {},
+    onPreviewSearchChange: (String) -> Unit = {},
+    onPreviewMasteryFilterChange: (String) -> Unit = {},
     onDismissPreview: () -> Unit = {},
     @Suppress("UNUSED_PARAMETER") onSelectStyle: (ThemeStyle) -> Unit = {},
     @Suppress("UNUSED_PARAMETER") onSelectColorMode: (ColorMode) -> Unit = {}
@@ -187,7 +198,9 @@ fun WordbooksScreenContent(
         }
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("wordbooks_list"),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -355,7 +368,8 @@ fun WordbooksScreenContent(
                                 .weight(1f)
                                 .heightIn(min = 38.dp),
                             shape = RoundedCornerShape(radii.sm),
-                            color = if (active) colors.surface else colors.surfaceVariant,
+                            color = if (active) colors.surfaceElevated else colors.surfaceVariant,
+                            border = if (active) BorderStroke(1.dp, colors.border) else null,
                             shadowElevation = if (active) 1.dp else 0.dp
                         ) {
                             Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
@@ -462,11 +476,7 @@ fun WordbooksScreenContent(
                 items(downloadableSectionPacks, key = { it.packId }) { pack ->
                     val installed = pack.packId in state.installedPackIds
                     val dl = state.downloadStatuses[pack.packId]
-                    val sizeLabel = if (pack.totalSizeBytes >= 1024 * 1024) {
-                        String.format("%.2f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
-                    } else {
-                        "${(pack.totalSizeBytes / 1024L).coerceAtLeast(1L)} KB"
-                    }
+                    val sizeLabel = UxParityHelpers.formatPackSizeLabel(pack.totalSizeBytes)
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
@@ -488,11 +498,11 @@ fun WordbooksScreenContent(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                val detailText = if (pack.packType == "extra") {
-                                    "${pack.countsPreview?.entries ?: 0} 词条 · $sizeLabel"
-                                } else {
-                                    "${pack.countsPreview?.passages ?: 0} 篇精读 · $sizeLabel"
-                                }
+                                val countsLabel = UxParityHelpers.formatPackCountsSubtitle(pack.countsPreview)
+                                val detailText = listOfNotNull(
+                                    countsLabel.takeIf { it.isNotBlank() },
+                                    sizeLabel
+                                ).joinToString(" · ")
                                 Text(
                                     text = detailText,
                                     fontSize = 12.sp,
@@ -613,49 +623,122 @@ fun WordbooksScreenContent(
                         CircularProgressIndicator(color = colors.primary)
                     }
                 } else {
+                    OutlinedTextField(
+                        value = state.previewSearchQuery,
+                        onValueChange = onPreviewSearchChange,
+                        placeholder = { Text("搜索汉字、拼音（如 ai）或释义", fontSize = 12.sp, color = colors.textMuted) },
+                        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp)) },
+                        singleLine = true,
+                        shape = RoundedCornerShape(radii.md),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(
+                            "all" to "全部",
+                            "mastered" to "已掌握",
+                            "learning" to "学习中",
+                            "new" to "未学"
+                        ).forEach { (key, label) ->
+                            FilterChip(
+                                selected = state.previewMasteryFilter == key,
+                                onClick = { onPreviewMasteryFilterChange(key) },
+                                label = { Text(label, fontSize = 11.sp) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = colors.primaryContainer,
+                                    selectedLabelColor = colors.onPrimaryContainer
+                                )
+                            )
+                        }
+                    }
+
+                    val q = state.previewSearchQuery.trim()
+                    val asciiQ = if (PinyinNormalizer.isAsciiPinyinQuery(q)) PinyinNormalizer.normalize(q).split(' ').firstOrNull().orEmpty() else ""
+                    val filteredPreview = state.previewEntries.filter { row ->
+                        val status = state.previewMasteryStatusByEntryId[row.entryId] ?: "new"
+                        val matchesStatus = state.previewMasteryFilter == "all" || status == state.previewMasteryFilter
+                        val matchesQuery = q.isEmpty() ||
+                            row.char.contains(q) ||
+                            row.tradForms.contains(q) ||
+                            row.previewGloss.contains(q, ignoreCase = true) ||
+                            row.pinyinsDisplay.contains(q, ignoreCase = true) ||
+                            (asciiQ.isNotEmpty() && row.pinyinNorm.contains(asciiQ, ignoreCase = true))
+                        matchesStatus && matchesQuery
+                    }
+
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(max = 360.dp),
+                            .heightIn(max = 320.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        items(state.previewEntries, key = { it.entryId }) { row ->
-                            Surface(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(radii.sm),
-                                color = colors.surfaceVariant.copy(alpha = 0.6f)
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        if (filteredPreview.isEmpty()) {
+                            item {
+                                Text(
+                                    text = "没有符合筛选条件的词条",
+                                    fontSize = 12.sp,
+                                    color = colors.textMuted,
+                                    modifier = Modifier.padding(vertical = 16.dp)
+                                )
+                            }
+                        } else {
+                            items(filteredPreview, key = { it.entryId }) { row ->
+                                val status = state.previewMasteryStatusByEntryId[row.entryId] ?: "new"
+                                val (statusText, statusBg, statusFg) = when (status) {
+                                    "mastered" -> Triple("已掌握", colors.successBg, colors.success)
+                                    "learning" -> Triple("学习中", colors.primaryContainer, colors.onPrimaryContainer)
+                                    else -> Triple("未学", colors.surface, colors.textMuted)
+                                }
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(radii.sm),
+                                    color = colors.surfaceVariant.copy(alpha = 0.6f)
                                 ) {
-                                    Text(
-                                        text = row.char,
-                                        fontFamily = readingFont,
-                                        fontSize = 19.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = colors.primary
-                                    )
-                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
                                         Text(
-                                            text = row.pinyinsDisplay,
-                                            fontSize = 11.sp,
-                                            color = colors.textSecondary
+                                            text = row.char,
+                                            fontFamily = readingFont,
+                                            fontSize = 19.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = colors.primary
                                         )
-                                        Text(
-                                            text = row.previewGloss,
-                                            fontSize = 12.sp,
-                                            color = colors.textPrimary,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
+                                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            Text(
+                                                text = row.pinyinsDisplay,
+                                                fontSize = 11.sp,
+                                                color = colors.textSecondary
+                                            )
+                                            Text(
+                                                text = row.previewGloss,
+                                                fontSize = 12.sp,
+                                                color = colors.textPrimary,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                        Column(
+                                            horizontalAlignment = Alignment.End,
+                                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                                        ) {
+                                            Surface(shape = RoundedCornerShape(radii.xs), color = statusBg) {
+                                                Text(
+                                                    text = statusText,
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = statusFg,
+                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                                )
+                                            }
+                                            Text(
+                                                text = "${row.senseCount} 义",
+                                                fontSize = 10.sp,
+                                                color = colors.textMuted
+                                            )
+                                        }
                                     }
-                                    Text(
-                                        text = "${row.senseCount} 义",
-                                        fontSize = 11.sp,
-                                        color = colors.textMuted
-                                    )
                                 }
                             }
                         }

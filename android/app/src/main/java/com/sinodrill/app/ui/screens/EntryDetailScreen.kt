@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
@@ -169,13 +171,30 @@ fun EntryDetailScreenContent(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding),
+                    .padding(innerPadding)
+                    .padding(24.dp),
                 contentAlignment = Alignment.Center
             ) {
                 if (state.loading) {
                     CircularProgressIndicator(color = colors.primary)
                 } else {
-                    Text("未找到该词条内容", fontSize = 14.sp, color = colors.textMuted)
+                    Surface(
+                        shape = RoundedCornerShape(radii.lg),
+                        color = colors.surface,
+                        border = BorderStroke(1.dp, colors.border)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text("未找到该词条内容", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                            Text("该词条可能属于尚未下载的《说文》扩展词典分册。", fontSize = 12.sp, color = colors.textMuted)
+                            Button(onClick = onBack, shape = RoundedCornerShape(radii.md)) {
+                                Text("返回", fontSize = 13.sp)
+                            }
+                        }
+                    }
                 }
             }
             return@Scaffold
@@ -268,7 +287,7 @@ fun EntryDetailScreenContent(
                             )
                         }
                         val cleanRadical = UnicodeSpan.normalizeDisplayCjk(entry.radical).ifBlank { "—" }
-                        val cleanIds = UnicodeSpan.normalizeDisplayCjk(entry.idsDecomposition).ifBlank { "—" }
+                        val cleanIds = UnicodeSpan.formatIdsStructure(entry.idsDecomposition).ifBlank { "—" }
                         Text(
                             text = "部首：$cleanRadical · 构形：$cleanIds",
                             fontSize = 12.sp,
@@ -485,8 +504,9 @@ fun EntryDetailScreenContent(
                                         horizontalArrangement = Arrangement.Start
                                     )
                                     if (sent.translation.isNotBlank()) {
+                                        val formattedTrans = UxParityHelpers.formatTranslationDisplay(sent.translation)
                                         Text(
-                                            text = sent.translation,
+                                            text = "${formattedTrans.label}：${formattedTrans.displayText}",
                                             fontSize = 13.sp,
                                             lineHeight = 19.sp,
                                             color = colors.textSecondary
@@ -683,7 +703,7 @@ fun EntryDetailScreenContent(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "义项引申关系图",
+                                text = "本义 → 引申义演进图谱",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.textPrimary

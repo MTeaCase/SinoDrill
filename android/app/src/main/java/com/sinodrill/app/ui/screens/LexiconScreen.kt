@@ -65,6 +65,8 @@ import com.sinodrill.app.data.study.LexiconScopeCounts
 import com.sinodrill.app.ui.components.SealGlyphCanvas
 import com.sinodrill.app.ui.viewmodel.LexiconItemSummary
 import com.sinodrill.app.ui.viewmodel.LexiconViewModel
+import java.text.NumberFormat
+import java.util.Locale
 
 @Composable
 fun LexiconScreen(
@@ -363,8 +365,11 @@ fun LexiconScreenContent(
                                 color = colors.textPrimary
                             )
                             if (!isExtraDictInstalled && extraDictPack != null) {
+                                val dynamicTotal = extraDictPack.countsPreview?.entries?.takeIf { it > 0 }?.let {
+                                    "${NumberFormat.getIntegerInstance(Locale.US).format(it)} 词条"
+                                } ?: "万余词条"
                                 Text(
-                                    text = "下载「《说文解字》全库扩展词典」后可扩充至 10,349 词条全库查词。",
+                                    text = "下载「《说文解字》全库扩展词典」后可扩充至 $dynamicTotal 全库查词。",
                                     fontSize = 12.sp,
                                     color = colors.textMuted
                                 )
@@ -525,12 +530,15 @@ private fun ExtraDictionaryBannerCard(
                 tint = if (installed) colors.success else colors.primary,
                 modifier = Modifier.size(20.dp)
             )
+            val dynamicEntries = pack.countsPreview?.entries?.takeIf { it > 0 }?.let {
+                "${NumberFormat.getIntegerInstance(Locale.US).format(it)} 词条"
+            } ?: "万余词条"
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = if (installed) {
-                        "已启用《说文》全库（共 $totalLexiconCount 词条）"
+                        "已启用《说文》全库（共 ${NumberFormat.getIntegerInstance(Locale.US).format(totalLexiconCount)} 词条）"
                     } else {
-                        "《说文》全库（+10,075 词条）"
+                        "《说文》全库（+$dynamicEntries）"
                     },
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -538,7 +546,7 @@ private fun ExtraDictionaryBannerCard(
                 )
                 Text(
                     text = if (installed) {
-                        "含 9,833 说文反切/段注与 11 册教材注释聚合，不干扰考纲刷题"
+                        "含万余说文反切/段注与 11 册教材注释聚合，不干扰考纲刷题"
                     } else {
                         "按需下载 ($sizeMb)，支持万字秒查与点字即查，不污染刷题队列"
                     },

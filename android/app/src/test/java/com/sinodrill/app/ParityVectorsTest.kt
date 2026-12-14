@@ -9,16 +9,27 @@ import com.sinodrill.app.core.fsrs.FsrsConfigLoader
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.fsrs.RatingMappingInput
 import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.CountsPreview
+import com.sinodrill.app.core.model.Entry
 import com.sinodrill.app.core.model.ErrorProneBlank
+import com.sinodrill.app.core.model.EtymologyBranch
 import com.sinodrill.app.core.model.ExamGoal
+import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
+import com.sinodrill.app.core.model.GrammarDrill
+import com.sinodrill.app.core.model.DrillChoice
+import com.sinodrill.app.core.model.Sense
+import com.sinodrill.app.core.model.SenseGraph
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.model.Wordbook
 import com.sinodrill.app.core.quiz.DictationDiffOp
 import com.sinodrill.app.core.quiz.DictationEngine
 import com.sinodrill.app.core.quiz.ExamCountdown
 import com.sinodrill.app.core.quiz.MistakeLogInput
 import com.sinodrill.app.core.quiz.MistakeNotebookEngine
 import com.sinodrill.app.core.quiz.PunctuationEngine
+import com.sinodrill.app.core.quiz.QuizEngine
+import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.ThemeResolver
 import com.sinodrill.app.core.theme.TokensLoader
 import com.sinodrill.app.core.tts.TtsSelector
@@ -196,6 +207,89 @@ private data class V12VectorsDocument(
 )
 
 @Serializable
+private data class ModeFilterBeforeQuotaCase(
+    val id: String,
+    val wordbook_sense_count: Int? = null,
+    val wordbook_drill_count: Int? = null,
+    val daily_new_limit: Int? = null,
+    val mode_filter: String,
+    val expected_queue_length: Int? = null,
+    val expected_target_type: String? = null,
+    val active_wordbook_drill_count: Int? = null,
+    val fallback_grammar_wordbook_id: String? = null,
+    val fallback_grammar_wordbook_drill_count: Int? = null,
+    val expected_resolved_wordbook_id: String? = null,
+    val expected_fallback_triggered: Boolean? = null
+)
+
+@Serializable
+private data class Shanghai7DayBucketingCase(
+    val id: String,
+    val nowUtcIso: String,
+    val reviewTimestampsUtc: List<String>,
+    val expectedTodayCst: String,
+    val expectedCountsByCstDate: Map<String, Int>
+)
+
+@Serializable
+private data class CoreDenominatorEntryFixture(
+    val entry_id: String,
+    val wordbook_ids: List<String>,
+    val sense_count: Int
+)
+
+@Serializable
+private data class CoreDenominatorIsolationCase(
+    val id: String,
+    val entries: List<CoreDenominatorEntryFixture>,
+    val expected_core_sense_denominator: Int
+)
+
+@Serializable
+private data class PackSubtitleCase(
+    val id: String,
+    val counts_preview: CountsPreview,
+    val expected_counts_label: String
+)
+
+@Serializable
+private data class IdsFormattingCase(
+    val ids: String,
+    val expected: String
+)
+
+@Serializable
+private data class AnnotationTranslationCase(
+    val translation: String,
+    val expected_is_annotation_note: Boolean,
+    val expected_label: String,
+    val expected_display_text: String
+)
+
+@Serializable
+private data class AntiSpoilerHintCase(
+    val id: String,
+    val quote_text: String? = null,
+    val error_prone_blanks: List<String>? = null,
+    val expected_first_char_slots: String? = null,
+    val expected_must_not_contain_non_initial_blanks: List<String>? = null,
+    val total_clues: Int? = null,
+    val revealed_count: Int? = null,
+    val expected_used_hint_penalty: Boolean? = null
+)
+
+@Serializable
+private data class V121UxVectorsDocument(
+    val mode_filter_before_quota_cases: List<ModeFilterBeforeQuotaCase>,
+    val shanghai_7day_bucketing_cases: List<Shanghai7DayBucketingCase>,
+    val core_denominator_isolation_cases: List<CoreDenominatorIsolationCase>,
+    val pack_subtitle_cases: List<PackSubtitleCase>,
+    val ids_formatting_cases: List<IdsFormattingCase>,
+    val annotation_translation_detection_cases: List<AnnotationTranslationCase>,
+    val anti_spoiler_hint_cases: List<AntiSpoilerHintCase>
+)
+
+@Serializable
 private data class ParityTestVectorsDocument(
     val schema_version: Int,
     val unicode_span_cases: List<UnicodeSpanCase>,
@@ -204,7 +298,8 @@ private data class ParityTestVectorsDocument(
     val tts_selection_cases: List<TtsSelectionCase>,
     val fsrs_mastery_cases: List<FsrsMasteryCase>,
     val backup_roundtrip_fixture: JsonObject,
-    val v1_2_vectors: V12VectorsDocument
+    val v1_2_vectors: V12VectorsDocument,
+    val v1_2_1_ux_vectors: V121UxVectorsDocument
 )
 
 @RunWith(RobolectricTestRunner::class)
@@ -576,6 +671,153 @@ class ParityVectorsTest {
             assertEquals("${c.id} status", c.expectedStatus, res.status)
             if (c.expectedStatusLabel != null) {
                 assertEquals("${c.id} statusLabel", c.expectedStatusLabel, res.statusLabel)
+            }
+        }
+    }
+
+    @Test
+    fun v1_2_1_ux_vectors_all7GroupsPassParity() {
+        val ux = loadVectors().v1_2_1_ux_vectors
+        assertEquals(2, ux.mode_filter_before_quota_cases.size)
+        assertEquals(1, ux.shanghai_7day_bucketing_cases.size)
+        assertEquals(1, ux.core_denominator_isolation_cases.size)
+        assertEquals(4, ux.pack_subtitle_cases.size)
+        assertEquals(5, ux.ids_formatting_cases.size)
+        assertEquals(2, ux.annotation_translation_detection_cases.size)
+        assertEquals(3, ux.anti_spoiler_hint_cases.size)
+
+        // 1. modeFilter-before-quota & empty-grammar wordbook fallback
+        for (c in ux.mode_filter_before_quota_cases) {
+            if (c.id == "grammar_drill_not_starved_by_senses") {
+                val entryIds = (0 until c.wordbook_sense_count!!).map { "e_dummy_$it" }
+                val drillIds = (0 until c.wordbook_drill_count!!).map { "d_gram_$it" }
+                val wb = Wordbook(
+                    wordbookId = "wb_mixed_test",
+                    title = "Mixed",
+                    stage = "senior",
+                    kind = "shici_mix",
+                    description = "",
+                    entryIds = entryIds,
+                    drillIds = drillIds,
+                    order = 1
+                )
+                val dummyBranch = EtymologyBranch("b1", "爱", null, "", "", "", SenseGraph(emptyList(), emptyList()))
+                val entriesById = entryIds.associateWith { eid ->
+                    val sense = Sense("s_$eid", "b1", "爱", "ai", "v.", "g", "", emptyList(), emptyList(), "", emptyList(), null, true)
+                    Entry(eid, "爱", "shici", emptyList(), listOf(wb.wordbookId), "爫", "", listOf(dummyBranch), listOf(sense))
+                }
+                val sensesByEntryId = entriesById.mapValues { it.value.senses }
+                val dummySource = com.sinodrill.app.core.model.SentenceSource("Test", null, null, null, true)
+                val sentencesBySenseId = entryIds.associate { eid ->
+                    "s_$eid" to listOf(
+                        com.sinodrill.app.core.model.Sentence(
+                            "sent_$eid", eid, "s_$eid", "爱民如子", listOf(0, 1), "love", dummySource, emptyList(), emptyList(), emptyList(), "爱民如子", "k", true
+                        )
+                    )
+                }
+                val drillsById = drillIds.associateWith { did ->
+                    GrammarDrill(
+                        did, "xuci_usage", "以", emptyList(), "以勇气闻名", listOf(0, 1), "左传", "问",
+                        listOf(DrillChoice("A", "凭", true), DrillChoice("B", "用", false), DrillChoice("C", "因为", false), DrillChoice("D", "按照", false)),
+                        "解析", "以勇气闻名", "k", null, emptyList(), true
+                    )
+                }
+                val modeFilter = ExerciseMode.entries.first { it.wireValue == c.mode_filter }
+                val stats = QuizEngine.buildDailySessionQueue(
+                    wordbook = wb,
+                    entriesById = entriesById,
+                    sensesByEntryId = sensesByEntryId,
+                    sentencesBySenseId = sentencesBySenseId,
+                    drillsById = drillsById,
+                    senseStatesById = emptyMap(),
+                    drillStatesById = emptyMap(),
+                    reviewLogs = emptyList(),
+                    dailyNewLimit = c.daily_new_limit!!,
+                    dailyReviewLimit = 80,
+                    now = Instant.parse("2026-12-14T08:00:00Z"),
+                    modeFilter = modeFilter
+                )
+                assertEquals(c.expected_queue_length!!, stats.queue.size)
+                assertTrue(stats.queue.all { it.targetType == c.expected_target_type })
+            } else {
+                val activeWb = Wordbook(
+                    wordbookId = "wb_shici_only",
+                    title = "Shici",
+                    stage = "senior",
+                    kind = "shici_special",
+                    description = "",
+                    entryIds = listOf("e_ai_7231"),
+                    drillIds = emptyList(),
+                    order = 1
+                )
+                val fallbackWb = Wordbook(
+                    wordbookId = c.fallback_grammar_wordbook_id!!,
+                    title = "Grammar",
+                    stage = "senior",
+                    kind = "grammar_special",
+                    description = "",
+                    entryIds = emptyList(),
+                    drillIds = (0 until c.fallback_grammar_wordbook_drill_count!!).map { "d_$it" },
+                    order = 2
+                )
+                val resolved = UxParityHelpers.resolveGrammarWordbookFallback(activeWb, listOf(activeWb, fallbackWb))
+                assertEquals(c.expected_fallback_triggered, resolved.fallbackTriggered)
+                assertEquals(c.expected_resolved_wordbook_id, resolved.wordbook?.wordbookId)
+            }
+        }
+
+        // 2. Asia/Shanghai (UTC+8) 7-day bucketing
+        for (c in ux.shanghai_7day_bucketing_cases) {
+            val activity = UxParityHelpers.computeShanghai7DayActivity(c.reviewTimestampsUtc, c.nowUtcIso)
+            assertEquals("${c.id} todayCst", c.expectedTodayCst, activity.todayCst)
+            for ((date, expectedCnt) in c.expectedCountsByCstDate) {
+                assertEquals("${c.id} date $date", expectedCnt, activity.countsByDate[date])
+            }
+        }
+
+        // 3. Core curriculum denominator isolation
+        for (c in ux.core_denominator_isolation_cases) {
+            val fakeEntries = c.entries.map { fixture ->
+                val senses = (0 until fixture.sense_count).map { idx ->
+                    Sense("${fixture.entry_id}_s$idx", "b", "字", "zi", "v.", "g", "", emptyList(), emptyList(), "", emptyList(), null, true)
+                }
+                Entry(fixture.entry_id, "字", "shici", emptyList(), fixture.wordbook_ids, "", "", emptyList(), senses)
+            }
+            assertEquals(c.expected_core_sense_denominator, UxParityHelpers.computeCoreCurriculumSenseCount(fakeEntries))
+        }
+
+        // 4. Dynamic pack subtitle formatter
+        for (c in ux.pack_subtitle_cases) {
+            assertEquals(c.id, c.expected_counts_label, UxParityHelpers.formatPackCountsSubtitle(c.counts_preview))
+        }
+
+        // 5. IDS structural formatting
+        for (c in ux.ids_formatting_cases) {
+            assertEquals("ids ${c.ids}", c.expected, UnicodeSpan.formatIdsStructure(c.ids))
+        }
+
+        // 6. Annotation-style translation detection
+        for (c in ux.annotation_translation_detection_cases) {
+            val formatted = UxParityHelpers.formatTranslationDisplay(c.translation)
+            assertEquals(c.expected_is_annotation_note, formatted.isAnnotationNote)
+            assertEquals(c.expected_label, formatted.label)
+            assertEquals(c.expected_display_text, formatted.displayText)
+        }
+
+        // 7. Anti-spoiler hint rules
+        for (c in ux.anti_spoiler_hint_cases) {
+            if (c.id == "blind_dictation_clue_never_leaks_blanks") {
+                val clue = DictationEngine.buildFirstCharClue(c.quote_text!!)
+                assertEquals(c.expected_first_char_slots, clue)
+                for (forbidden in c.expected_must_not_contain_non_initial_blanks!!) {
+                    assertFalse("Clue leaked non-initial blank $forbidden", clue.contains(forbidden))
+                }
+            } else {
+                assertEquals(
+                    c.id,
+                    c.expected_used_hint_penalty,
+                    PunctuationEngine.shouldPenalizeHint(c.total_clues!!, c.revealed_count!!)
+                )
             }
         }
     }

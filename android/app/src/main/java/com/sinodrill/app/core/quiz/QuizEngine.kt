@@ -9,6 +9,7 @@ import com.sinodrill.app.core.model.PunctuationDrill
 import com.sinodrill.app.core.model.Sense
 import com.sinodrill.app.core.model.Sentence
 import com.sinodrill.app.core.model.Wordbook
+import com.sinodrill.app.core.unicode.UnicodeSpan
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -141,9 +142,9 @@ object QuizEngine {
     }
 
     /**
-     * Local 04:00 AM rollover boundary for daily new/review budget accounting.
+     * Local 04:00 AM rollover boundary in Asia/Shanghai (UTC+8) for daily new/review budget accounting.
      */
-    fun getStudyDayStart(now: Instant, zoneId: ZoneId = ZoneId.systemDefault()): Instant {
+    fun getStudyDayStart(now: Instant, zoneId: ZoneId = UxParityHelpers.SHANGHAI_ZONE): Instant {
         val zoned = ZonedDateTime.ofInstant(now, zoneId)
         val fourAm = zoned.withHour(4).withMinute(0).withSecond(0).withNano(0)
         val boundary = if (zoned.isBefore(fourAm)) fourAm.minusDays(1) else fourAm
@@ -162,7 +163,7 @@ object QuizEngine {
         dailyNewLimit: Int,
         dailyReviewLimit: Int,
         now: Instant = Instant.now(),
-        zoneId: ZoneId = ZoneId.systemDefault(),
+        zoneId: ZoneId = UxParityHelpers.SHANGHAI_ZONE,
         modeFilter: ExerciseMode? = null
     ): QueueStats {
         val dayStartMs = getStudyDayStart(now, zoneId).toEpochMilli()
@@ -620,6 +621,77 @@ object QuizEngine {
     }
 
     /**
+     * Mode 1 anti-spoiler etymology hint (`QUIZ_ENGINE_SPEC §7.3`):
+     * Never exposes `sense.mnemonic_tip` before submission; builds cue from radical, IDS
+     * structure, source work, and masked `shuowen_raw` excerpt.
+     */
+    fun buildContextChoiceNonSpoilerHint(question: BuiltQuestion.ContextChoice): String {
+        val entry = question.entry
+        val sense = question.sense
+        val sentence = question.sentence
+        val branch = entry.etymologyBranches.firstOrNull { it.branchId == sense.branchId }
+            ?: entry.etymologyBranches.firstOrNull()
+
+        val cues = ArrayList<String>(4)
+        val rad = UnicodeSpan.normalizeDisplayCjk(entry.radical).trim()
+        val ids = UnicodeSpan.formatIdsStructure(entry.idsDecomposition).trim()
+        when {
+            rad.isNotEmpty() && ids.isNotEmpty() -> cues.add("部首「$rad」· $ids")
+            rad.isNotEmpty() -> cues.add("部首「$rad」")
+            ids.isNotEmpty() -> cues.add(ids)
+        }
+        if (branch != null && branch.tradForm.isNotBlank() && branch.tradForm != entry.char) {
+            cues.add("繁体「${UnicodeSpan.normalizeDisplayCjk(branch.tradForm)}」")
+        }
+        if (sentence.source.work.isNotBlank()) {
+            cues.add("出处：《${sentence.source.work}》")
+        }
+
+        var shuowenExcerpt = branch?.shuowenRaw?.let { UnicodeSpan.normalizeDisplayCjk(it).trim() }.orEmpty()
+        if (shuowenExcerpt.isNotEmpty()) {
+            val maskTokens = LinkedHashSet<String>()
+            val splitRegex = Regex("[；;，,、（）()\\s]+")
+            fun collectTokens(raw: String) {
+                val trimmed = raw.trim()
+                if (trimmed.isEmpty()) return
+                if (trimmed.length >= 2) maskTokens.add(trimmed)
+                for (seg in trimmed.split(splitRegex)) {
+                    val s = seg.trim()
+                    if (s.length >= 2) maskTokens.add(s)
+                }
+                if (trimmed.codePointCount(0, trimmed.length) == 1) {
+                    maskTokens.add(trimmed)
+                }
+            }
+            collectTokens(sense.gloss)
+            for (c in question.choices) collectTokens(c.gloss)
+
+            val skipSingleChars = setOf("之", "也", "者", "从", "曰", "意", "象")
+            val sortedTokens = maskTokens.sortedByDescending { it.length }
+            for (token in sortedTokens) {
+                if (token in skipSingleChars) continue
+                if (shuowenExcerpt.contains(token)) {
+                    val cpLen = token.codePointCount(0, token.length)
+                    shuowenExcerpt = shuowenExcerpt.replace(token, "□".repeat(cpLen))
+                }
+            }
+
+            val meaningful = shuowenExcerpt.replace(Regex("[□\\s，。；：、“”「」]"), "")
+            if (meaningful.length >= 2) {
+                val totalCp = shuowenExcerpt.codePointCount(0, shuowenExcerpt.length)
+                val sliced = UnicodeSpan.sliceByCodePoints(shuowenExcerpt, 0, minOf(32, totalCp)).slice
+                cues.add("《说文》：「$sliced${if (totalCp > 32) "…" else ""}」")
+            }
+        }
+
+        return if (cues.isNotEmpty()) {
+            cues.joinToString(" ｜ ")
+        } else {
+            "提示：请结合《${sentence.source.work}》语境作答"
+        }
+    }
+
+    /**
      * Independent FSRS-6 daily queue builder for v1.2 Punctuation & Dictation drills.
      * Reuses `drill_states` and enforces per-mode daily rollover quotas at 04:00 local time.
      */
@@ -631,7 +703,7 @@ object QuizEngine {
         dailyNewLimit: Int,
         dailyReviewLimit: Int,
         now: Instant = Instant.now(),
-        zoneId: ZoneId = ZoneId.systemDefault()
+        zoneId: ZoneId = UxParityHelpers.SHANGHAI_ZONE
     ): QueueStats {
         val dayStartMs = getStudyDayStart(now, zoneId).toEpochMilli()
         val todayNewIds = HashSet<String>()

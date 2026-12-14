@@ -78,6 +78,8 @@ import com.sinodrill.app.ui.components.GrammarTagLabels
 import com.sinodrill.app.ui.components.TextbookLabels
 import com.sinodrill.app.ui.viewmodel.PassageReaderUiState
 import com.sinodrill.app.ui.viewmodel.PassageReaderViewModel
+import java.text.NumberFormat
+import java.util.Locale
 
 @Composable
 fun PassageReaderScreen(
@@ -234,7 +236,8 @@ fun PassageReaderScreenContent(
                                     .weight(1f)
                                     .heightIn(min = 32.dp),
                                 shape = RoundedCornerShape(radii.sm),
-                                color = if (active) colors.surface else colors.surfaceVariant,
+                                color = if (active) colors.surfaceElevated else colors.surfaceVariant,
+                                border = if (active) BorderStroke(1.dp, colors.border) else null,
                                 shadowElevation = if (active) 1.dp else 0.dp
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
@@ -288,10 +291,31 @@ fun PassageReaderScreenContent(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding),
+                    .padding(innerPadding)
+                    .padding(24.dp),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = colors.primary)
+                if (state.loading) {
+                    CircularProgressIndicator(color = colors.primary)
+                } else {
+                    Surface(
+                        shape = RoundedCornerShape(radii.lg),
+                        color = colors.surface,
+                        border = BorderStroke(1.dp, colors.border)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text("未找到该课文内容", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                            Text("请先在「课文」或「词书」页面安装对应的统编版教材分册。", fontSize = 12.sp, color = colors.textMuted)
+                            Button(onClick = onBack, shape = RoundedCornerShape(radii.md)) {
+                                Text("返回课文列表", fontSize = 13.sp)
+                            }
+                        }
+                    }
+                }
             }
             return@Scaffold
         }
@@ -744,11 +768,14 @@ fun PassageReaderScreenContent(
                         }
                     }
                 } else if (ann == null) {
+                    val countDesc = sheet.extraDictEntriesCount?.takeIf { it > 0 }?.let {
+                        "${NumberFormat.getIntegerInstance(Locale.US).format(it)} 词"
+                    } ?: "万余词条"
                     Text(
                         text = if (sheet.extraDictInstalled) {
                             "当前词典索引暂未收录「${sheet.title}」。"
                         } else {
-                            "274 核心词库暂未收录「${sheet.title}」。前往「字源」标签页下载《说文》全库扩展词典（10,075 词），即可点击正文任意汉字秒查！"
+                            "核心考纲词库暂未收录「${sheet.title}」。前往「字源」标签页下载《说文》全库扩展词典（$countDesc），即可点击正文任意汉字秒查！"
                         },
                         fontSize = 13.sp,
                         lineHeight = 19.sp,

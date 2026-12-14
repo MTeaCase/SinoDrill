@@ -38,6 +38,9 @@ data class WordbooksUiState(
     val textbooksExpanded: Boolean = true,
     val previewWordbook: WordbookSummary? = null,
     val previewEntries: List<LexiconIndexEntity> = emptyList(),
+    val previewSearchQuery: String = "",
+    val previewMasteryFilter: String = "all", // "all" | "mastered" | "learning" | "new"
+    val previewMasteryStatusByEntryId: Map<String, String> = emptyMap(),
     val previewLoading: Boolean = false
 )
 
@@ -54,6 +57,7 @@ class WordbooksViewModel @Inject constructor(
         "g7a", "g7b", "g8a", "g8b", "g9a", "g9b",
         "hs_req1", "hs_req2", "hs_opt1", "hs_opt2", "hs_opt3"
     )
+    private var stageFilterInitialized = false
 
     private val initialRegistry = runCatching {
         packRepository.loadBundledRegistry().packs
@@ -114,11 +118,27 @@ class WordbooksViewModel @Inject constructor(
                     themeStyle = settings.themeStyle,
                     colorMode = settings.colorMode
                 )
+                syncDefaultStageFilterIfNeeded()
             }
         }
     }
 
+    private fun syncDefaultStageFilterIfNeeded() {
+        if (stageFilterInitialized) return
+        val activeWb = _uiState.value.summaries.firstOrNull {
+            it.wordbook.wordbookId == _uiState.value.activeWordbookId
+        }?.wordbook ?: return
+        val targetStage = when {
+            activeWb.kind == "grammar_special" -> "grammar_special"
+            activeWb.stage == "junior" -> "junior"
+            else -> "senior"
+        }
+        stageFilterInitialized = true
+        _uiState.value = _uiState.value.copy(stageFilter = targetStage)
+    }
+
     fun setStageFilter(filter: String) {
+        stageFilterInitialized = true
         _uiState.value = _uiState.value.copy(stageFilter = filter)
     }
 
@@ -136,21 +156,48 @@ class WordbooksViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(
             previewWordbook = summary,
             previewEntries = emptyList(),
+            previewSearchQuery = "",
+            previewMasteryFilter = "all",
+            previewMasteryStatusByEntryId = emptyMap(),
             previewLoading = true
         )
         viewModelScope.launch {
             val entries = studyRepository.getLexiconItemsByIds(summary.wordbook.entryIds)
+            val senseStates = studyRepository.getAllSenseStatesMap()
+            val statusByEntry = HashMap<String, String>(entries.size)
+            for (row in entries) {
+                val senses = studyRepository.getEntryWithDetails(row.entryId)?.first?.senses.orEmpty()
+                val masteredCount = senses.count { senseStates[it.senseId]?.let { st -> st == "mastered" } == true }
+                val startedCount = senses.count { senseStates[it.senseId] != null }
+                statusByEntry[row.entryId] = when {
+                    senses.isNotEmpty() && masteredCount >= senses.size -> "mastered"
+                    startedCount > 0 -> "learning"
+                    else -> "new"
+                }
+            }
             _uiState.value = _uiState.value.copy(
                 previewEntries = entries,
+                previewMasteryStatusByEntryId = statusByEntry,
                 previewLoading = false
             )
         }
+    }
+
+    fun setPreviewSearchQuery(query: String) {
+        _uiState.value = _uiState.value.copy(previewSearchQuery = query)
+    }
+
+    fun setPreviewMasteryFilter(filter: String) {
+        _uiState.value = _uiState.value.copy(previewMasteryFilter = filter)
     }
 
     fun dismissWordbookPreview() {
         _uiState.value = _uiState.value.copy(
             previewWordbook = null,
             previewEntries = emptyList(),
+            previewSearchQuery = "",
+            previewMasteryFilter = "all",
+            previewMasteryStatusByEntryId = emptyMap(),
             previewLoading = false
         )
     }
@@ -193,6 +240,7 @@ class WordbooksViewModel @Inject constructor(
         viewModelScope.launch {
             val summaries = studyRepository.getWordbookSummaries()
             _uiState.value = _uiState.value.copy(summaries = summaries)
+            syncDefaultStageFilterIfNeeded()
         }
     }
 }

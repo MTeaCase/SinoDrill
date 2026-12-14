@@ -11,12 +11,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import com.sinodrill.app.core.fsrs.FsrsCardSnapshot
 import com.sinodrill.app.core.fsrs.RatingPreview
 import com.sinodrill.app.core.model.ColorMode
@@ -252,7 +254,8 @@ class UiNavigationAndScreenshotTest {
             themeStyle = ThemeStyle.MINIMAL,
             colorMode = ColorMode.LIGHT,
             textbookPacks = tbPacks,
-            installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1", "textbook-hs-req1-v1")
+            extraPacks = fx.registry.packs.filter { it.packType == "extra" },
+            installedPackIds = setOf("core-exam-v1", "textbook-g7a-v1", "textbook-hs-req1-v1", "extra-exam-v1")
         )
         val statsState = StatsUiState(
             masteredSenses = 186,
@@ -313,7 +316,9 @@ class UiNavigationAndScreenshotTest {
                     "课文《${fx.passages.first().title}》"
                 )
             ),
-            vocabBookmarkCount = 1
+            vocabBookmarkCount = 1,
+            playableVocabBookmarkCount = 1,
+            referenceOnlyBookmarkCount = 0
         )
 
         var activeThemeStyle by mutableStateOf(ThemeStyle.PAPER)
@@ -425,6 +430,11 @@ class UiNavigationAndScreenshotTest {
         activeThemeStyle = ThemeStyle.MINIMAL
         activeColorMode = ColorMode.LIGHT
         capturePng("07_wordbooks_minimal_light.png")
+        composeRule.onNodeWithTag("wordbooks_list").performScrollToNode(
+            hasText("250 道断句 · 300 道默写", substring = true)
+        )
+        composeRule.onNodeWithText("250 道断句 · 300 道默写", substring = true).assertIsDisplayed()
+        capturePng("07b_wordbooks_packs_minimal_light.png")
 
         activeThemeStyle = ThemeStyle.PAPER
         activeColorMode = ColorMode.LIGHT
@@ -760,6 +770,7 @@ class UiNavigationAndScreenshotTest {
                             question = BuiltQuestion.PunctuationDrillQuestion(punctDrill),
                             punctSubMode = "slots",
                             punctSelectedBreaks = punctDrill.breakIndices.take(2).toSet(),
+                            punctRevealedClueCount = 1,
                             hintVisible = true,
                             ratingPreviews = previews
                         ),
@@ -836,6 +847,7 @@ class UiNavigationAndScreenshotTest {
         capturePng("02_study_context_paper_light.png")
 
         activeScreen = "study_submitted"
+        composeRule.onNodeWithText("下一题").assertIsDisplayed()
         capturePng("02b_study_submitted_paper_light.png")
 
         currentThemeStyle = ThemeStyle.MINIMAL
@@ -861,6 +873,12 @@ class UiNavigationAndScreenshotTest {
         currentColorMode = ColorMode.LIGHT
         activeScreen = "settings"
         capturePng("09_settings_minimal_light.png")
+
+        currentThemeStyle = ThemeStyle.MINIMAL
+        currentColorMode = ColorMode.DARK
+        activeScreen = "settings"
+        composeRule.onNodeWithText("跨端同步口令（24–128位）").assertIsDisplayed()
+        capturePng("09b_settings_minimal_dark.png")
 
         currentThemeStyle = ThemeStyle.PAPER
         currentColorMode = ColorMode.LIGHT

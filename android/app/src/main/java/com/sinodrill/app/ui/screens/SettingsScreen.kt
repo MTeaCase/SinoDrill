@@ -458,7 +458,7 @@ fun SettingsScreenContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("复习间隔随机微调", fontSize = 13.sp, color = colors.textPrimary)
+                            Text("复习时间随机微调", fontSize = 13.sp, color = colors.textPrimary)
                             Text("默认关闭，确保与网页端复习日程完全一致", fontSize = 11.sp, color = colors.textMuted)
                         }
                         Switch(
@@ -497,7 +497,7 @@ fun SettingsScreenContent(
                 ) {
                     Text("跨端 JSON 备份互通（Web ↔ Android）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                     Text(
-                        text = "遵循 sinodrill-backup-v1 契约，保留未安装教材分册的孤儿进度。",
+                        text = "导出跨端通用备份档案，自动保留未安装教材分册的学习记录。",
                         fontSize = 12.sp,
                         color = colors.textMuted
                     )
@@ -569,7 +569,7 @@ fun SettingsScreenContent(
                     OutlinedTextField(
                         value = settings.syncKey,
                         onValueChange = onSyncKeyChange,
-                        label = { Text("Sync Key（24–128位）", fontSize = 12.sp) },
+                        label = { Text("跨端同步口令（24–128位）", fontSize = 12.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )

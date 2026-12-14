@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,13 +19,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -35,7 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
@@ -48,6 +47,7 @@ import com.sinodrill.app.core.quiz.BuiltQuestion
 import com.sinodrill.app.core.quiz.DictationDiffOp
 import com.sinodrill.app.core.quiz.DictationEngine
 import com.sinodrill.app.core.quiz.PunctuationEngine
+import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
@@ -76,10 +76,15 @@ fun PunctuationDrillContent(
         breakPos to ('A' + idx).toString()
     }.toMap()
     val pinyinByIndex = q.drill.contextPinyin.associateBy { it.index }
+    val hasPinyin = q.drill.contextPinyin.isNotEmpty()
+    val visibleClues = if (state.hasSubmitted) {
+        q.drill.clueSpans
+    } else {
+        q.drill.clueSpans.take(state.punctRevealedClueCount)
+    }
 
     fun inClueSpan(cpIdx: Int): Boolean {
-        if (!state.hintVisible && !state.hasSubmitted) return false
-        return q.drill.clueSpans.any { cs ->
+        return visibleClues.any { cs ->
             val s = cs.span.getOrElse(0) { 0 }
             val e = cs.span.getOrElse(1) { s }
             cpIdx in s until e
@@ -154,16 +159,32 @@ fun PunctuationDrillContent(
                     chars.forEachIndexed { idx, ch ->
                         val isClue = inClueSpan(idx)
                         val py = if (state.showPinyin) pinyinByIndex[idx]?.pinyin else null
+                        val breakPos = idx + 1
 
-                        // Character cell
+                        // Character cell: right-half tap in free mode toggles trailing slash (QUIZ_ENGINE_SPEC §7.4)
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
+                                .then(
+                                    if (effectiveSubMode == "free") {
+                                        Modifier.pointerInput(idx, chars.size) {
+                                            detectTapGestures { offset ->
+                                                val toggleAfter = offset.x >= size.width * 0.45f || idx == 0
+                                                val targetBreak = if (toggleAfter) breakPos else idx
+                                                if (targetBreak in 1 until chars.size) {
+                                                    onToggleBreak(targetBreak)
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        Modifier
+                                    }
+                                )
                                 .background(
                                     if (isClue) colors.infoBg else colors.surface,
                                     RoundedCornerShape(4.dp)
                                 )
-                                .padding(horizontal = 2.dp, vertical = 1.dp)
+                                .padding(horizontal = 3.dp, vertical = 2.dp)
                         ) {
                             if (py != null) {
                                 Text(
@@ -183,30 +204,34 @@ fun PunctuationDrillContent(
                         }
 
                         // Inter-character break boundary k = idx + 1 (half-open prefix after chars[idx])
-                        val breakPos = idx + 1
                         if (breakPos < chars.size) {
                             val selected = breakPos in state.punctSelectedBreaks
                             val slotLetter = slotLetterMap[breakPos]
                             if (effectiveSubMode == "free") {
-                                Surface(
-                                    onClick = { onToggleBreak(breakPos) },
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = if (selected) colors.primaryContainer else colors.surfaceVariant.copy(alpha = 0.45f),
-                                    border = if (selected) BorderStroke(1.2.dp, colors.primary) else null,
+                                Box(
+                                    contentAlignment = Alignment.Center,
                                     modifier = Modifier
-                                        .heightIn(min = 34.dp)
+                                        .widthIn(min = if (selected) 36.dp else 22.dp)
+                                        .heightIn(min = 38.dp)
                                         .padding(top = if (state.showPinyin && pinyinByIndex.isNotEmpty()) 8.dp else 0.dp)
+                                        .clickable { onToggleBreak(breakPos) }
                                 ) {
-                                    Box(
-                                        contentAlignment = Alignment.Center,
-                                        modifier = Modifier.padding(horizontal = if (selected) 7.dp else 4.dp)
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = if (selected) colors.primaryContainer else colors.surfaceVariant.copy(alpha = 0.45f),
+                                        border = if (selected) BorderStroke(1.2.dp, colors.primary) else null
                                     ) {
-                                        Text(
-                                            text = if (selected) "/" else "·",
-                                            fontSize = 18.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (selected) colors.primary else colors.textMuted
-                                        )
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier = Modifier.padding(horizontal = if (selected) 8.dp else 5.dp, vertical = 4.dp)
+                                        ) {
+                                            Text(
+                                                text = if (selected) "/" else "·",
+                                                fontSize = 18.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (selected) colors.primary else colors.textMuted
+                                            )
+                                        }
                                     }
                                 }
                             } else if (slotLetter != null) {
@@ -307,24 +332,42 @@ fun PunctuationDrillContent(
                 )
             }
 
-            AnimatedVisibility(visible = state.hintVisible && !state.hasSubmitted) {
-                if (q.drill.clueSpans.isNotEmpty()) {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(radii.sm),
-                        color = colors.infoBg
+            AnimatedVisibility(visible = state.hintVisible && !state.hasSubmitted && visibleClues.isNotEmpty()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(radii.sm),
+                    color = colors.infoBg
+                ) {
+                    Column(
+                        modifier = Modifier.padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Column(
-                            modifier = Modifier.padding(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            q.drill.clueSpans.forEach { cs ->
+                            Text(
+                                text = "断句线索（${visibleClues.size}/${q.drill.clueSpans.size}）",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.info
+                            )
+                            if (state.punctRevealedClueCount == 1 && q.drill.clueSpans.size >= 2) {
                                 Text(
-                                    text = "• [${cs.label}] ${cs.explanation}",
-                                    fontSize = 12.sp,
-                                    color = colors.info
+                                    text = "首次提示不扣分",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.success
                                 )
                             }
+                        }
+                        visibleClues.forEach { cs ->
+                            Text(
+                                text = "• [${cs.label}] ${cs.explanation}",
+                                fontSize = 12.sp,
+                                color = colors.info
+                            )
                         }
                     }
                 }
@@ -337,58 +380,55 @@ fun PunctuationDrillContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Surface(
-                        onClick = onTogglePinyin,
-                        shape = RoundedCornerShape(radii.sm),
-                        color = if (state.showPinyin) colors.secondaryContainer else colors.surfaceVariant
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(Icons.Outlined.Translate, contentDescription = null, modifier = Modifier.size(14.dp), tint = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary)
-                            Text(if (state.showPinyin) "注音开" else "注音关", fontSize = 11.sp, color = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary)
+                    PinyinToggleChip(
+                        hasPinyin = hasPinyin,
+                        showPinyin = state.showPinyin,
+                        onToggle = onTogglePinyin
+                    )
+                    if (!state.hasSubmitted && q.drill.clueSpans.isNotEmpty()) {
+                        val revealed = state.punctRevealedClueCount
+                        val totalClues = q.drill.clueSpans.size
+                        val hintLabel = when {
+                            revealed <= 0 -> "思路提示"
+                            revealed < totalClues -> "再看提示 ($revealed/$totalClues)"
+                            else -> "已全部提示 ($revealed/$totalClues)"
                         }
-                    }
-                    if (!state.hasSubmitted) {
                         Surface(
                             onClick = onRequestHint,
+                            enabled = revealed < totalClues,
                             shape = RoundedCornerShape(radii.sm),
-                            color = if (state.hintVisible) colors.infoBg else colors.surfaceVariant
+                            color = if (revealed > 0) colors.infoBg else colors.surfaceVariant
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(14.dp), tint = if (state.hintVisible) colors.info else colors.textSecondary)
-                                Text("思路提示", fontSize = 11.sp, color = if (state.hintVisible) colors.info else colors.textSecondary)
+                                Icon(
+                                    Icons.Outlined.Lightbulb,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(14.dp),
+                                    tint = if (revealed > 0) colors.info else colors.textSecondary
+                                )
+                                Text(
+                                    text = hintLabel,
+                                    fontSize = 11.sp,
+                                    color = if (revealed > 0) colors.info else colors.textSecondary
+                                )
                             }
                         }
                     }
                 }
-                Surface(
-                    onClick = { onSpeakSentence(q.drill.punctuatedText, q.drill.ttsText, q.drill.audioKey) },
-                    shape = RoundedCornerShape(radii.sm),
-                    color = colors.surfaceVariant,
-                    border = BorderStroke(1.dp, colors.border)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = null, modifier = Modifier.size(14.dp), tint = colors.secondary)
-                        Text("0.88x 朗读", fontSize = 11.sp, color = colors.textPrimary)
-                    }
-                }
+                SpeakSentenceChip(
+                    onClick = { onSpeakSentence(q.drill.punctuatedText, q.drill.ttsText, q.drill.audioKey) }
+                )
             }
         }
     }
 
     if (state.hasSubmitted) {
         val grade = state.punctGrade
+        val formattedTrans = UxParityHelpers.formatTranslationDisplay(q.drill.translation)
         val explanation = buildString {
             if (q.drill.clueSpans.isNotEmpty()) {
                 append(q.drill.clueSpans.joinToString("\n") { "• [${it.label}] ${it.explanation}" })
@@ -412,7 +452,12 @@ fun PunctuationDrillContent(
                     fontWeight = FontWeight.Bold,
                     color = if (state.isCorrect) colors.success else colors.error
                 )
-                Text(text = "译文：${q.drill.translation}", fontSize = 13.sp, lineHeight = 19.sp, color = colors.textPrimary)
+                Text(
+                    text = "${formattedTrans.label}：${formattedTrans.displayText}",
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                    color = colors.textPrimary
+                )
                 Text(text = explanation, fontSize = 12.sp, lineHeight = 18.sp, color = colors.textSecondary)
             }
         }
@@ -452,14 +497,16 @@ fun DictationDrillContent(
     onUpdateBlindInput: (String) -> Unit,
     onSubmit: () -> Unit,
     onRequestHint: () -> Unit,
+    onTogglePinyin: () -> Unit = {},
     onSpeakSentence: (String, String, String) -> Unit
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
-    val focusManager = LocalFocusManager.current
     val blanks = q.drill.errorProneBlanks
+    val hasPinyin = q.drill.contextPinyin.isNotEmpty()
+    val pinyinByIndex = q.drill.contextPinyin.associateBy { it.index }
 
     // Genre Filter (only when not locked in special mistake queue) + SubMode Toggle
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -554,54 +601,68 @@ fun DictationDrillContent(
                             val isActive = !state.hasSubmitted && state.dictActiveBlankIndex == bIdx
                             val isBlankRight = state.hasSubmitted && chosen == blank.char
                             val isBlankWrong = state.hasSubmitted && chosen != blank.char
+                            val py = if (state.showPinyin) pinyinByIndex[cpIdx]?.pinyin else null
 
-                            Surface(
-                                onClick = { if (!state.hasSubmitted) onSelectBlankIndex(bIdx) },
-                                shape = RoundedCornerShape(8.dp),
-                                color = when {
-                                    isBlankRight -> colors.successBg
-                                    isBlankWrong -> colors.errorBg
-                                    isActive -> colors.primaryContainer
-                                    chosen != null -> colors.secondaryContainer
-                                    else -> colors.surfaceVariant
-                                },
-                                border = BorderStroke(
-                                    width = if (isActive) 2.dp else 1.dp,
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                if (py != null) {
+                                    Text(text = py, fontSize = 9.sp, color = colors.pinyinText, lineHeight = 11.sp)
+                                }
+                                Surface(
+                                    onClick = { if (!state.hasSubmitted) onSelectBlankIndex(bIdx) },
+                                    shape = RoundedCornerShape(8.dp),
                                     color = when {
-                                        isBlankRight -> colors.success
-                                        isBlankWrong -> colors.error
-                                        isActive -> colors.primary
-                                        else -> colors.border
-                                    }
-                                )
-                            ) {
-                                Text(
-                                    text = if (state.hasSubmitted) {
-                                        if (isBlankWrong) "${chosen ?: "□"}→${blank.char}" else blank.char
-                                    } else {
-                                        chosen ?: "(${bIdx + 1})"
+                                        isBlankRight -> colors.successBg
+                                        isBlankWrong -> colors.errorBg
+                                        isActive -> colors.primaryContainer
+                                        chosen != null -> colors.secondaryContainer
+                                        else -> colors.surfaceVariant
                                     },
-                                    fontFamily = readingFont,
-                                    fontSize = 19.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = when {
-                                        isBlankRight -> colors.success
-                                        isBlankWrong -> colors.error
-                                        isActive -> colors.onPrimaryContainer
-                                        else -> colors.textPrimary
-                                    },
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                )
+                                    border = BorderStroke(
+                                        width = if (isActive) 2.dp else 1.dp,
+                                        color = when {
+                                            isBlankRight -> colors.success
+                                            isBlankWrong -> colors.error
+                                            isActive -> colors.primary
+                                            else -> colors.border
+                                        }
+                                    )
+                                ) {
+                                    Text(
+                                        text = if (state.hasSubmitted) {
+                                            if (isBlankWrong) "${chosen ?: "□"}→${blank.char}" else blank.char
+                                        } else {
+                                            chosen ?: "(${bIdx + 1})"
+                                        },
+                                        fontFamily = readingFont,
+                                        fontSize = 19.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = when {
+                                            isBlankRight -> colors.success
+                                            isBlankWrong -> colors.error
+                                            isActive -> colors.onPrimaryContainer
+                                            else -> colors.textPrimary
+                                        },
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
                             }
                             cpIdx = spanEnd
                         } else {
-                            Text(
-                                text = chars[cpIdx],
-                                fontFamily = readingFont,
-                                fontSize = 21.sp,
-                                color = colors.textPrimary,
-                                modifier = Modifier.align(Alignment.CenterVertically)
-                            )
+                            val py = if (state.showPinyin) pinyinByIndex[cpIdx]?.pinyin else null
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.align(Alignment.Bottom)
+                            ) {
+                                if (py != null) {
+                                    Text(text = py, fontSize = 9.sp, color = colors.pinyinText, lineHeight = 11.sp)
+                                }
+                                Text(
+                                    text = chars[cpIdx],
+                                    fontFamily = readingFont,
+                                    fontSize = 21.sp,
+                                    color = colors.textPrimary
+                                )
+                            }
                             cpIdx += 1
                         }
                     }
@@ -674,7 +735,10 @@ fun DictationDrillContent(
                 ) {
                     val hintText = if (state.dictSubMode == "tiles") {
                         val b = blanks.getOrNull(state.dictActiveBlankIndex)
-                        if (b != null) "第 ${state.dictActiveBlankIndex + 1} 空辨析线索：${b.tip}" else ""
+                        if (b != null) {
+                            val maskedTip = if (b.char.isNotEmpty()) b.tip.replace(b.char, "□") else b.tip
+                            "第 ${state.dictActiveBlankIndex + 1} 空辨析线索：$maskedTip"
+                        } else ""
                     } else {
                         "句首结构提示：${DictationEngine.buildFirstCharClue(q.drill.quoteText)}"
                     }
@@ -693,44 +757,37 @@ fun DictationDrillContent(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (!state.hasSubmitted) {
-                    Surface(
-                        onClick = onRequestHint,
-                        shape = RoundedCornerShape(radii.sm),
-                        color = if (state.hintVisible) colors.infoBg else colors.surfaceVariant
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    PinyinToggleChip(
+                        hasPinyin = hasPinyin,
+                        showPinyin = state.showPinyin,
+                        onToggle = onTogglePinyin
+                    )
+                    if (!state.hasSubmitted) {
+                        Surface(
+                            onClick = onRequestHint,
+                            shape = RoundedCornerShape(radii.sm),
+                            color = if (state.hintVisible) colors.infoBg else colors.surfaceVariant
                         ) {
-                            Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(14.dp), tint = if (state.hintVisible) colors.info else colors.textSecondary)
-                            Text(
-                                text = if (state.dictSubMode == "tiles") "易错提示" else "首字提示",
-                                fontSize = 11.sp,
-                                color = if (state.hintVisible) colors.info else colors.textSecondary
-                            )
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(Icons.Outlined.Lightbulb, contentDescription = null, modifier = Modifier.size(14.dp), tint = if (state.hintVisible) colors.info else colors.textSecondary)
+                                Text(
+                                    text = if (state.dictSubMode == "tiles") "易错提示" else "句首提示",
+                                    fontSize = 11.sp,
+                                    color = if (state.hintVisible) colors.info else colors.textSecondary
+                                )
+                            }
                         }
                     }
-                } else {
-                    Spacer(Modifier.width(1.dp))
                 }
 
-                Surface(
-                    onClick = { onSpeakSentence(q.drill.quoteText, q.drill.ttsText, q.drill.audioKey) },
-                    shape = RoundedCornerShape(radii.sm),
-                    color = colors.surfaceVariant,
-                    border = BorderStroke(1.dp, colors.border)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = null, modifier = Modifier.size(14.dp), tint = colors.secondary)
-                        Text("0.88x 朗读", fontSize = 11.sp, color = colors.textPrimary)
-                    }
-                }
+                SpeakSentenceChip(
+                    onClick = { onSpeakSentence(q.drill.quoteText, q.drill.ttsText, q.drill.audioKey) }
+                )
             }
         }
     }
@@ -779,6 +836,7 @@ fun DictationDrillContent(
     } else {
         // Post-Answer Card showing missed error-prone blank tips + translation
         val missedChars = state.dictBlindGrade?.missedErrorProneBlanks?.toSet().orEmpty()
+        val formattedTrans = UxParityHelpers.formatTranslationDisplay(q.drill.translation)
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(radii.lg),
@@ -792,7 +850,12 @@ fun DictationDrillContent(
                     fontWeight = FontWeight.Bold,
                     color = if (state.isCorrect) colors.success else colors.error
                 )
-                Text(text = "译文：${q.drill.translation}", fontSize = 13.sp, lineHeight = 19.sp, color = colors.textPrimary)
+                Text(
+                    text = "${formattedTrans.label}：${formattedTrans.displayText}",
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                    color = colors.textPrimary
+                )
                 blanks.forEach { blank ->
                     val isMissed = blank.char in missedChars
                     Text(

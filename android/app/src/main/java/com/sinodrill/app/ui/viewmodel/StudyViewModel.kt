@@ -56,6 +56,9 @@ data class StudyUiState(
     val targetSealKey: String? = null,
     val targetSealTradForm: String? = null,
     val targetSealPathD: String? = null,
+    // v1.2.1 fallback & progressive hint state
+    val grammarFallbackNotice: String? = null,
+    val punctRevealedClueCount: Int = 0,
     // v1.2 Punctuation state
     val punctSubMode: String = "free", // "free" | "slots"
     val punctSelectedBreaks: Set<Int> = emptySet(),
@@ -139,6 +142,7 @@ class StudyViewModel @Inject constructor(
         }
         _uiState.value = _uiState.value.copy(
             studyCategory = category,
+            grammarFallbackNotice = null,
             sessionDoneCount = 0,
             correctCount = 0,
             streakCount = 0
@@ -177,31 +181,61 @@ class StudyViewModel @Inject constructor(
                         when (currentCat) {
                             "punctuation" -> {
                                 val stats = studyRepository.loadExamDrillQueue(ExerciseMode.PUNCTUATION_DRILL)
-                                null to stats.queue
+                                Triple(null, stats.queue, null)
                             }
                             "dictation" -> {
                                 val stats = studyRepository.loadExamDrillQueue(
                                     ExerciseMode.DICTATION_DRILL,
                                     genreFilter = currentGenre
                                 )
-                                null to stats.queue
+                                Triple(null, stats.queue, null)
                             }
                             else -> {
                                 val res = studyRepository.loadSessionQueue(
                                     wordbookId = wordbookArg?.takeIf { it.isNotBlank() },
                                     modeFilter = activeVocabFilter
                                 )
-                                res.wordbook to res.stats.queue
+                                val notice = if (res.autoSwitchedToGrammarWordbook) {
+                                    "已自动切换至虚词与语法专项库（${res.wordbook.title.substringBefore("（")}）"
+                                } else {
+                                    null
+                                }
+                                Triple(res.wordbook, res.stats.queue, notice)
                             }
                         }
                     }
                 }
-            }.onSuccess { (wb, items) ->
+            }.onSuccess { result ->
+                val wb: Wordbook?
+                val items: List<QueuedStudyItem>
+                val notice: String?
+                when (result) {
+                    is Triple<*, *, *> -> {
+                        @Suppress("UNCHECKED_CAST")
+                        wb = result.first as Wordbook?
+                        @Suppress("UNCHECKED_CAST")
+                        items = result.second as List<QueuedStudyItem>
+                        notice = result.third as String?
+                    }
+                    is Pair<*, *> -> {
+                        @Suppress("UNCHECKED_CAST")
+                        wb = result.first as Wordbook?
+                        @Suppress("UNCHECKED_CAST")
+                        items = result.second as List<QueuedStudyItem>
+                        notice = null
+                    }
+                    else -> {
+                        wb = null
+                        items = emptyList()
+                        notice = null
+                    }
+                }
                 _uiState.value = _uiState.value.copy(
                     loading = false,
                     wordbook = wb,
                     queue = items,
-                    cursor = 0
+                    cursor = 0,
+                    grammarFallbackNotice = notice
                 )
                 loadQuestionAt(0)
             }.onFailure {
@@ -260,6 +294,7 @@ class StudyViewModel @Inject constructor(
                 isCorrect = false,
                 usedHint = false,
                 hintVisible = false,
+                punctRevealedClueCount = 0,
                 hesitatedOrChanged = false,
                 chosenRating = 3,
                 ratingPreviews = previews,
@@ -328,10 +363,26 @@ class StudyViewModel @Inject constructor(
 
     fun requestHint() {
         val state = _uiState.value
+        if (state.hasSubmitted) return
+        val q = state.question
+        if (q is BuiltQuestion.PunctuationDrillQuestion) {
+            val totalClues = q.drill.clueSpans.size
+            if (totalClues == 0) {
+                _uiState.value = state.copy(hintVisible = !state.hintVisible)
+                return
+            }
+            val nextCount = (state.punctRevealedClueCount + 1).coerceAtMost(totalClues)
+            val penalized = PunctuationEngine.shouldPenalizeHint(totalClues, nextCount)
+            _uiState.value = state.copy(
+                punctRevealedClueCount = nextCount,
+                hintVisible = true,
+                usedHint = state.usedHint || penalized
+            )
+            return
+        }
         _uiState.value = state.copy(
             usedHint = true,
-            showPinyin = true,
-            hintVisible = !state.hintVisible
+            hintVisible = true
         )
     }
 
@@ -501,8 +552,10 @@ class StudyViewModel @Inject constructor(
 
     fun quickEasyAndAdvance() {
         val state = _uiState.value
+        if (state.queueSource == "mistakes") return
         val item = state.queue.getOrNull(state.cursor) ?: return
         val q = state.question ?: return
+        if (q is BuiltQuestion.PunctuationDrillQuestion || q is BuiltQuestion.DictationDrillQuestion) return
         val elapsedMs = currentElapsedMs()
 
         viewModelScope.launch {

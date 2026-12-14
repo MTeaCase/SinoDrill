@@ -475,7 +475,8 @@ fun StatsScreenContent(
                 }
 
                 else -> {
-                    if (state.vocabBookmarkCount > 0) {
+                    val playableCount = state.playableVocabBookmarkCount
+                    if (playableCount > 0) {
                         item {
                             Button(
                                 onClick = onStartBookmarkDrill,
@@ -485,7 +486,24 @@ fun StatsScreenContent(
                             ) {
                                 Icon(Icons.Outlined.Bookmark, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("专项重练收藏生词（${state.vocabBookmarkCount} 词）", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Text("专项重练收藏生词（$playableCount 词）", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
+                    if (state.referenceOnlyBookmarkCount > 0) {
+                        item {
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                color = colors.surfaceVariant.copy(alpha = 0.7f),
+                                border = BorderStroke(1.dp, colors.border)
+                            ) {
+                                Text(
+                                    text = "其中 ${state.referenceOnlyBookmarkCount} 项为无例句或扩展词典收藏，仅查阅 · 不入刷题队列。",
+                                    fontSize = 11.sp,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                )
                             }
                         }
                     }
@@ -527,8 +545,23 @@ fun StatsScreenContent(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Text(bm.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Text(bm.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
+                                            if (bm.isReferenceOnly) {
+                                                Surface(shape = RoundedCornerShape(radii.xs), color = colors.surfaceVariant) {
+                                                    Text(
+                                                        text = "仅查阅 · 不入刷题队列",
+                                                        fontSize = 9.sp,
+                                                        color = colors.textMuted,
+                                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
                                         val subText = listOfNotNull(
                                             bm.subtitle,
                                             "收藏于 ${bm.entity.createdAtIso.take(10)}"

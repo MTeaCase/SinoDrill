@@ -64,6 +64,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -82,6 +83,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.BuiltQuestion
+import com.sinodrill.app.core.quiz.QuizEngine
+import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
@@ -379,6 +382,24 @@ fun StudyScreenContent(
                         }
                     }
                 }
+                if (state.grammarFallbackNotice != null) {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .padding(bottom = 6.dp),
+                        shape = RoundedCornerShape(radii.sm),
+                        color = colors.infoBg
+                    ) {
+                        Text(
+                            text = state.grammarFallbackNotice,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = colors.info,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+                }
             }
         },
         bottomBar = {
@@ -393,28 +414,17 @@ fun StudyScreenContent(
                     if (!state.hasSubmitted) {
                         when (q) {
                             is BuiltQuestion.PunctuationDrillQuestion -> {
-                                Row(
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 9.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        .padding(horizontal = 16.dp, vertical = 8.dp)
                                 ) {
-                                    OutlinedButton(
-                                        onClick = onRequestHint,
-                                        modifier = Modifier.heightIn(min = 46.dp),
-                                        shape = RoundedCornerShape(radii.md),
-                                        border = BorderStroke(1.dp, colors.border)
-                                    ) {
-                                        Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = colors.info, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(4.dp))
-                                        Text("思路提示", fontSize = 13.sp, color = colors.textPrimary)
-                                    }
                                     Button(
                                         onClick = onSubmitPunctuation,
                                         enabled = state.punctSelectedBreaks.isNotEmpty(),
                                         modifier = Modifier
-                                            .weight(1f)
-                                            .heightIn(min = 46.dp),
+                                            .fillMaxWidth()
+                                            .heightIn(min = 44.dp),
                                         shape = RoundedCornerShape(radii.md),
                                         colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
                                     ) {
@@ -429,22 +439,11 @@ fun StudyScreenContent(
                                 } else {
                                     state.dictBlindInput.isNotBlank()
                                 }
-                                Row(
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 9.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                        .padding(horizontal = 16.dp, vertical = 8.dp)
                                 ) {
-                                    OutlinedButton(
-                                        onClick = onRequestHint,
-                                        modifier = Modifier.heightIn(min = 46.dp),
-                                        shape = RoundedCornerShape(radii.md),
-                                        border = BorderStroke(1.dp, colors.border)
-                                    ) {
-                                        Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = colors.info, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(4.dp))
-                                        Text(if (state.dictSubMode == "tiles") "易错提示" else "首字提示", fontSize = 13.sp, color = colors.textPrimary)
-                                    }
                                     Button(
                                         onClick = {
                                             focusManager.clearFocus()
@@ -452,8 +451,8 @@ fun StudyScreenContent(
                                         },
                                         enabled = canSubmit,
                                         modifier = Modifier
-                                            .weight(1f)
-                                            .heightIn(min = 46.dp),
+                                            .fillMaxWidth()
+                                            .heightIn(min = 44.dp),
                                         shape = RoundedCornerShape(radii.md),
                                         colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
                                     ) {
@@ -470,7 +469,7 @@ fun StudyScreenContent(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 9.dp),
+                                        .padding(horizontal = 16.dp, vertical = 8.dp),
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     val entryId = when (q) {
@@ -496,7 +495,7 @@ fun StudyScreenContent(
                                         },
                                         modifier = Modifier
                                             .weight(1f)
-                                            .heightIn(min = 46.dp),
+                                            .heightIn(min = 44.dp),
                                         shape = RoundedCornerShape(radii.md),
                                         border = BorderStroke(1.dp, colors.border)
                                     ) {
@@ -508,29 +507,31 @@ fun StudyScreenContent(
                                         )
                                         Spacer(Modifier.width(6.dp))
                                         Text(
-                                            text = if (entryId != null) "字源图谱" else "提示线索",
+                                            text = if (entryId != null) "字源图谱" else "字源线索",
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.Medium,
                                             color = colors.textPrimary
                                         )
                                     }
 
-                                    Surface(
-                                        onClick = onQuickEasyAndAdvance,
-                                        modifier = Modifier
-                                            .weight(0.95f)
-                                            .heightIn(min = 46.dp),
-                                        shape = RoundedCornerShape(radii.md),
-                                        color = colors.surfaceVariant,
-                                        border = BorderStroke(1.dp, colors.accentSeal.copy(alpha = 0.45f))
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
-                                            Text(
-                                                text = "太简单 · 斩",
-                                                fontSize = 13.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = colors.accentSeal
-                                            )
+                                    if (state.queueSource != "mistakes") {
+                                        Surface(
+                                            onClick = onQuickEasyAndAdvance,
+                                            modifier = Modifier
+                                                .weight(0.95f)
+                                                .heightIn(min = 44.dp),
+                                            shape = RoundedCornerShape(radii.md),
+                                            color = colors.surfaceVariant,
+                                            border = BorderStroke(1.dp, colors.accentSeal.copy(alpha = 0.45f))
+                                        ) {
+                                            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
+                                                Text(
+                                                    text = "太简单 · 斩",
+                                                    fontSize = 13.sp,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = colors.accentSeal
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -540,8 +541,8 @@ fun StudyScreenContent(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 9.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                                .padding(horizontal = 16.dp, vertical = 7.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -554,7 +555,7 @@ fun StudyScreenContent(
                                         onClick = { onOverrideRating(rating) },
                                         modifier = Modifier
                                             .weight(1f)
-                                            .heightIn(min = 42.dp),
+                                            .heightIn(min = 36.dp),
                                         shape = RoundedCornerShape(radii.sm),
                                         color = if (selected) colors.primaryContainer else colors.surfaceVariant,
                                         border = BorderStroke(
@@ -563,19 +564,19 @@ fun StudyScreenContent(
                                         )
                                     ) {
                                         Column(
-                                            modifier = Modifier.padding(vertical = 5.dp),
+                                            modifier = Modifier.padding(vertical = 3.dp),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             Text(
                                                 text = preview?.label ?: rating.toString(),
-                                                fontSize = 12.sp,
+                                                fontSize = 11.sp,
                                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                                 color = if (selected) colors.onPrimaryContainer else colors.textPrimary
                                             )
                                             Text(
                                                 text = preview?.intervalLabel.orEmpty(),
                                                 fontSize = 10.sp,
-                                                color = colors.textMuted
+                                                color = if (selected) colors.onPrimaryContainer.copy(alpha = 0.85f) else colors.textMuted
                                             )
                                         }
                                     }
@@ -585,7 +586,7 @@ fun StudyScreenContent(
                                 onClick = onCommitAndNext,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .heightIn(min = 46.dp),
+                                    .heightIn(min = 44.dp),
                                 shape = RoundedCornerShape(radii.md),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = colors.primary,
@@ -764,22 +765,19 @@ fun StudyScreenContent(
                                         )
 
                                         AnimatedVisibility(visible = state.hintVisible && !state.hasSubmitted) {
-                                            val clue = q.sense.mnemonicTip.ifBlank {
-                                                q.entry.etymologyBranches.firstOrNull()?.shuowenPlain.orEmpty()
-                                            }
-                                            if (clue.isNotBlank()) {
-                                                Surface(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    shape = RoundedCornerShape(radii.sm),
-                                                    color = colors.infoBg
-                                                ) {
-                                                    Text(
-                                                        text = "线索提示：$clue",
-                                                        fontSize = 12.sp,
-                                                        color = colors.info,
-                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                                                    )
-                                                }
+                                            val clue = QuizEngine.buildContextChoiceNonSpoilerHint(q)
+                                            Surface(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                shape = RoundedCornerShape(radii.sm),
+                                                color = colors.infoBg
+                                            ) {
+                                                Text(
+                                                    text = "字源线索：$clue",
+                                                    fontSize = 12.sp,
+                                                    lineHeight = 18.sp,
+                                                    color = colors.info,
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                                )
                                             }
                                         }
 
@@ -790,30 +788,11 @@ fun StudyScreenContent(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                                Surface(
-                                                    onClick = onTogglePinyin,
-                                                    shape = RoundedCornerShape(radii.sm),
-                                                    color = if (state.showPinyin) colors.secondaryContainer else colors.surfaceVariant
-                                                ) {
-                                                    Row(
-                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                                    ) {
-                                                        Icon(
-                                                            Icons.Outlined.Translate,
-                                                            contentDescription = null,
-                                                            tint = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary,
-                                                            modifier = Modifier.size(14.dp)
-                                                        )
-                                                        Text(
-                                                            text = if (state.showPinyin) "注音开" else "注音关",
-                                                            fontSize = 11.sp,
-                                                            fontWeight = FontWeight.Medium,
-                                                            color = if (state.showPinyin) colors.onSecondaryContainer else colors.textSecondary
-                                                        )
-                                                    }
-                                                }
+                                                PinyinToggleChip(
+                                                    hasPinyin = q.sentence.contextPinyin.isNotEmpty(),
+                                                    showPinyin = state.showPinyin,
+                                                    onToggle = onTogglePinyin
+                                                )
                                                 if (!state.hasSubmitted) {
                                                     Surface(
                                                         onClick = onRequestHint,
@@ -832,7 +811,7 @@ fun StudyScreenContent(
                                                                 modifier = Modifier.size(14.dp)
                                                             )
                                                             Text(
-                                                                text = "线索",
+                                                                text = if (state.hintVisible) "已看线索" else "字源线索",
                                                                 fontSize = 11.sp,
                                                                 fontWeight = FontWeight.Medium,
                                                                 color = if (state.hintVisible) colors.info else colors.textSecondary
@@ -841,37 +820,15 @@ fun StudyScreenContent(
                                                     }
                                                 }
                                             }
-                                            Surface(
+                                            SpeakSentenceChip(
                                                 onClick = {
                                                     onSpeakSentence(
                                                         q.sentence.text,
                                                         q.sentence.ttsText,
                                                         q.sentence.audioKey
                                                     )
-                                                },
-                                                shape = RoundedCornerShape(radii.sm),
-                                                color = colors.surfaceVariant,
-                                                border = BorderStroke(1.dp, colors.border)
-                                            ) {
-                                                Row(
-                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                                ) {
-                                                    Icon(
-                                                        Icons.AutoMirrored.Outlined.VolumeUp,
-                                                        contentDescription = "朗读",
-                                                        tint = colors.secondary,
-                                                        modifier = Modifier.size(14.dp)
-                                                    )
-                                                    Text(
-                                                        text = "0.88x 朗读",
-                                                        fontSize = 11.sp,
-                                                        fontWeight = FontWeight.Medium,
-                                                        color = colors.textPrimary
-                                                    )
                                                 }
-                                            }
+                                            )
                                         }
                                     }
                                 }
@@ -883,25 +840,18 @@ fun StudyScreenContent(
                                     color = colors.textSecondary
                                 )
 
-                                // Zero-scroll: collapse unselected wrong choices after submission
+                                // Retain unselected distractors at muted opacity for post-answer comparison
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     q.choices.forEach { choice ->
                                         val isSelected = state.selectedChoiceId == choice.id
-                                        val keepVisible = !state.hasSubmitted || choice.isCorrect || isSelected
-                                        AnimatedVisibility(
-                                            visible = keepVisible,
-                                            enter = fadeIn() + expandVertically(),
-                                            exit = fadeOut() + shrinkVertically()
-                                        ) {
-                                            ChoiceCardRow(
-                                                badge = choice.id,
-                                                text = choice.gloss,
-                                                isSelected = isSelected,
-                                                hasSubmitted = state.hasSubmitted,
-                                                isCorrectOption = choice.isCorrect,
-                                                onClick = { handleChoiceTap(choice.id, choice.isCorrect) }
-                                            )
-                                        }
+                                        ChoiceCardRow(
+                                            badge = choice.id,
+                                            text = choice.gloss,
+                                            isSelected = isSelected,
+                                            hasSubmitted = state.hasSubmitted,
+                                            isCorrectOption = choice.isCorrect,
+                                            onClick = { handleChoiceTap(choice.id, choice.isCorrect) }
+                                        )
                                     }
                                 }
 
@@ -961,25 +911,35 @@ fun StudyScreenContent(
                                                 color = colors.primary,
                                                 fontWeight = FontWeight.SemiBold
                                             )
-                                            Surface(
-                                                onClick = {
-                                                    onSpeakSentence(
-                                                        q.stemSentence.text,
-                                                        q.stemSentence.ttsText,
-                                                        q.stemSentence.audioKey
-                                                    )
-                                                },
-                                                shape = RoundedCornerShape(radii.pill),
-                                                color = colors.surfaceVariant
+                                            Row(
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                verticalAlignment = Alignment.CenterVertically
                                             ) {
-                                                Icon(
-                                                    Icons.AutoMirrored.Outlined.VolumeUp,
-                                                    contentDescription = "朗读例句",
-                                                    tint = colors.primary,
-                                                    modifier = Modifier
-                                                        .padding(6.dp)
-                                                        .size(16.dp)
+                                                PinyinToggleChip(
+                                                    hasPinyin = q.stemSentence.contextPinyin.isNotEmpty() || q.choices.any { it.sentence.contextPinyin.isNotEmpty() },
+                                                    showPinyin = state.showPinyin,
+                                                    onToggle = onTogglePinyin
                                                 )
+                                                Surface(
+                                                    onClick = {
+                                                        onSpeakSentence(
+                                                            q.stemSentence.text,
+                                                            q.stemSentence.ttsText,
+                                                            q.stemSentence.audioKey
+                                                        )
+                                                    },
+                                                    shape = RoundedCornerShape(radii.pill),
+                                                    color = colors.surfaceVariant
+                                                ) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Outlined.VolumeUp,
+                                                        contentDescription = "朗读例句",
+                                                        tint = colors.primary,
+                                                        modifier = Modifier
+                                                            .padding(6.dp)
+                                                            .size(16.dp)
+                                                    )
+                                                }
                                             }
                                         }
                                         RubySentence(
@@ -1167,14 +1127,26 @@ fun StudyScreenContent(
                                                     }
                                                 }
                                                 if (state.hasSubmitted) {
+                                                    val formattedSentTrans = UxParityHelpers.formatTranslationDisplay(sent.translation)
                                                     Text(
-                                                        text = "义项：${sense.gloss} · 译文：${sent.translation}",
+                                                        text = "义项：${sense.gloss} · ${formattedSentTrans.label}：${formattedSentTrans.displayText}",
                                                         fontSize = 12.sp,
                                                         color = colors.textSecondary,
                                                         modifier = Modifier.padding(start = 24.dp)
                                                     )
                                                 }
                                             }
+                                        }
+                                        HorizontalDivider(color = colors.divider)
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.Start
+                                        ) {
+                                            PinyinToggleChip(
+                                                hasPinyin = q.sentenceA.contextPinyin.isNotEmpty() || q.sentenceB.contextPinyin.isNotEmpty(),
+                                                showPinyin = state.showPinyin,
+                                                onToggle = onTogglePinyin
+                                            )
                                         }
                                     }
                                 }
@@ -1247,34 +1219,23 @@ fun StudyScreenContent(
                                         HorizontalDivider(color = colors.divider)
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.End
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Surface(
+                                            PinyinToggleChip(
+                                                hasPinyin = q.drill.contextPinyin.isNotEmpty(),
+                                                showPinyin = state.showPinyin,
+                                                onToggle = onTogglePinyin
+                                            )
+                                            SpeakSentenceChip(
                                                 onClick = {
                                                     onSpeakSentence(
                                                         q.drill.promptSentence,
                                                         q.drill.ttsText,
                                                         q.drill.audioKey
                                                     )
-                                                },
-                                                shape = RoundedCornerShape(radii.sm),
-                                                color = colors.surfaceVariant,
-                                                border = BorderStroke(1.dp, colors.border)
-                                            ) {
-                                                Row(
-                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                                ) {
-                                                    Icon(
-                                                        Icons.AutoMirrored.Outlined.VolumeUp,
-                                                        contentDescription = "朗读",
-                                                        tint = colors.secondary,
-                                                        modifier = Modifier.size(14.dp)
-                                                    )
-                                                    Text("0.88x 朗读", fontSize = 11.sp, color = colors.textPrimary)
                                                 }
-                                            }
+                                            )
                                         }
                                     }
                                 }
@@ -1290,21 +1251,14 @@ fun StudyScreenContent(
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     q.choices.forEach { choice ->
                                         val isSelected = state.selectedChoiceId == choice.id
-                                        val keepVisible = !state.hasSubmitted || choice.isCorrect || isSelected
-                                        AnimatedVisibility(
-                                            visible = keepVisible,
-                                            enter = fadeIn() + expandVertically(),
-                                            exit = fadeOut() + shrinkVertically()
-                                        ) {
-                                            ChoiceCardRow(
-                                                badge = choice.id,
-                                                text = choice.text,
-                                                isSelected = isSelected,
-                                                hasSubmitted = state.hasSubmitted,
-                                                isCorrectOption = choice.isCorrect,
-                                                onClick = { handleChoiceTap(choice.id, choice.isCorrect) }
-                                            )
-                                        }
+                                        ChoiceCardRow(
+                                            badge = choice.id,
+                                            text = choice.text,
+                                            isSelected = isSelected,
+                                            hasSubmitted = state.hasSubmitted,
+                                            isCorrectOption = choice.isCorrect,
+                                            onClick = { handleChoiceTap(choice.id, choice.isCorrect) }
+                                        )
                                     }
                                 }
 
@@ -1347,6 +1301,7 @@ fun StudyScreenContent(
                                     onUpdateBlindInput = onUpdateDictBlindInput,
                                     onSubmit = onSubmitDictation,
                                     onRequestHint = onRequestHint,
+                                    onTogglePinyin = onTogglePinyin,
                                     onSpeakSentence = onSpeakSentence
                                 )
                             }
@@ -1354,6 +1309,80 @@ fun StudyScreenContent(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+internal fun PinyinToggleChip(
+    hasPinyin: Boolean,
+    showPinyin: Boolean,
+    onToggle: () -> Unit
+) {
+    val colors = LocalSinoDrillColors.current
+    val radii = LocalSinoDrillRadii.current
+    val active = hasPinyin && showPinyin
+    Surface(
+        onClick = { if (hasPinyin) onToggle() },
+        enabled = hasPinyin,
+        shape = RoundedCornerShape(radii.sm),
+        color = if (active) colors.secondaryContainer else colors.surfaceVariant,
+        modifier = Modifier.alpha(if (hasPinyin) 1f else 0.6f)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                Icons.Outlined.Translate,
+                contentDescription = null,
+                tint = if (active) colors.onSecondaryContainer else colors.textSecondary,
+                modifier = Modifier.size(14.dp)
+            )
+            Text(
+                text = when {
+                    !hasPinyin -> "无生僻注音"
+                    showPinyin -> "隐藏注音"
+                    else -> "显示注音"
+                },
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                color = if (active) colors.onSecondaryContainer else colors.textSecondary
+            )
+        }
+    }
+}
+
+@Composable
+internal fun SpeakSentenceChip(
+    onClick: () -> Unit
+) {
+    val colors = LocalSinoDrillColors.current
+    val radii = LocalSinoDrillRadii.current
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(radii.sm),
+        color = colors.surfaceVariant,
+        border = BorderStroke(1.dp, colors.border)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                Icons.AutoMirrored.Outlined.VolumeUp,
+                contentDescription = "朗读",
+                tint = colors.secondary,
+                modifier = Modifier.size(14.dp)
+            )
+            Text(
+                text = "0.88x 朗读",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                color = colors.textPrimary
+            )
         }
     }
 }
@@ -1449,12 +1478,15 @@ private fun ChoiceCardRow(
         else -> colors.border
     }
 
+    val contentAlpha = if (hasSubmitted && !isCorrectOption && !isSelected) 0.55f else 1f
+
     Surface(
         onClick = onClick,
         enabled = !hasSubmitted,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 50.dp),
+            .heightIn(min = 50.dp)
+            .alpha(contentAlpha),
         shape = RoundedCornerShape(radii.md),
         color = bg,
         border = BorderStroke(1.dp, borderColor)
@@ -1529,8 +1561,9 @@ private fun PostAnswerFeedbackCard(
                 }
             }
             if (!translation.isNullOrBlank()) {
+                val formatted = UxParityHelpers.formatTranslationDisplay(translation)
                 Text(
-                    text = "译文：$translation",
+                    text = "${formatted.label}：${formatted.displayText}",
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
                     color = colors.textPrimary

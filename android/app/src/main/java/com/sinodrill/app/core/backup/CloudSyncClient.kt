@@ -134,7 +134,7 @@ class CloudSyncClient @Inject constructor(
         withContext(Dispatchers.IO) {
             val cleanKey = syncKey.trim()
             require(isValidSyncKey(cleanKey)) {
-                "Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符"
+                "跨端同步口令格式无效：需为 24–128 位字母、数字、下划线或连字符"
             }
             val prefs = preferences.getCurrentSettings()
             val reqBuilder = Request.Builder()
@@ -188,7 +188,7 @@ class CloudSyncClient @Inject constructor(
     suspend fun push(syncKey: String): PushResult = withContext(Dispatchers.IO) {
         val cleanKey = syncKey.trim()
         require(isValidSyncKey(cleanKey)) {
-            "Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符"
+            "跨端同步口令格式无效：需为 24–128 位字母、数字、下划线或连字符"
         }
         val payload = backupManager.exportBackup()
         val bodyJson = backupManager.encodeBackup(payload)

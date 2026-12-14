@@ -40,6 +40,17 @@ object PunctuationEngine {
         }
     }
 
+    /**
+     * Mode 4 progressive hint penalty (`QUIZ_ENGINE_SPEC §7.3`):
+     * First clue out of >=2 clues is a gentle nudge (no penalty); revealing >=2 clues
+     * (or the sole clue when `totalClues == 1`) applies Hard(2) cap penalty.
+     */
+    fun shouldPenalizeHint(totalClues: Int, revealedCount: Int): Boolean {
+        if (revealedCount <= 0) return false
+        if (totalClues <= 1) return true
+        return revealedCount >= 2
+    }
+
     fun grade(
         rawText: String,
         breakIndices: List<Int>,

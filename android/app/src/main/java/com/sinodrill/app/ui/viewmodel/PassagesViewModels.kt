@@ -181,7 +181,8 @@ data class ReaderLookupSheetState(
     val loadingDict: Boolean = false,
     val dictEntries: List<Pair<Entry, List<Sentence>>> = emptyList(),
     val bookmarkedEntryIds: Set<String> = emptySet(),
-    val extraDictInstalled: Boolean = true
+    val extraDictInstalled: Boolean = true,
+    val extraDictEntriesCount: Int? = null
 )
 
 data class PassageReaderUiState(
@@ -215,6 +216,12 @@ class PassageReaderViewModel @Inject constructor(
 
     private var readAllJob: Job? = null
     private var extraDictInstalled: Boolean = false
+    private val extraDictEntriesCount: Int? = runCatching {
+        packRepository.loadBundledRegistry().packs
+            .firstOrNull { it.packId == "extra-shuowen-dict-v1" }
+            ?.countsPreview
+            ?.entries
+    }.getOrNull()
 
     init {
         viewModelScope.launch {
@@ -295,7 +302,8 @@ class PassageReaderViewModel @Inject constructor(
                 title = ann.surface,
                 annotation = ann,
                 loadingDict = true,
-                extraDictInstalled = extraDictInstalled
+                extraDictInstalled = extraDictInstalled,
+                extraDictEntriesCount = extraDictEntriesCount
             )
         )
         val annBmTarget = when {
@@ -334,7 +342,8 @@ class PassageReaderViewModel @Inject constructor(
                 title = clean,
                 annotation = null,
                 loadingDict = true,
-                extraDictInstalled = extraDictInstalled
+                extraDictInstalled = extraDictInstalled,
+                extraDictEntriesCount = extraDictEntriesCount
             )
         )
         viewModelScope.launch {

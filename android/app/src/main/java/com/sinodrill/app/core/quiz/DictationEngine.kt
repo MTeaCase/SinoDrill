@@ -231,31 +231,45 @@ object DictationEngine {
         )
     }
 
+    private val CLAUSE_BREAK_PUNCTUATION = setOf(
+        "，", "。", "！", "？", "；", "：", ",", ".", "!", "?", ";", ":"
+    )
+    private val QUOTE_OR_PAUSE_PUNCTUATION = setOf(
+        "“", "”", "‘", "’", "《", "》", "〈", "〉", "（", "）", "(", ")", "、"
+    )
+
     /**
-     * Builds first-character-per-clause clue for 5B keyboard blind-write hints.
+     * Mode 5B non-spoiler blind-write clue (`QUIZ_ENGINE_SPEC §7.3`):
+     * Reveals only the first character of each clause + blank slots (`出 _ _ _ _ _ ， 濯 _ _ _ _ _ 。`),
+     * never exposing non-initial `error_prone_blanks[].char` characters.
      */
     fun buildFirstCharClue(quoteText: String): String {
-        val sb = StringBuilder()
-        var expectClauseHead = true
+        val tokens = ArrayList<String>(quoteText.length)
+        var isClauseStart = true
         var i = 0
         while (i < quoteText.length) {
             val cp = quoteText.codePointAt(i)
             val count = Character.charCount(cp)
             val ch = quoteText.substring(i, i + count)
-            val isPunct = Character.isWhitespace(cp) || cp == 0x3000 || cp in STRIPPED_PUNCTUATION
-            if (isPunct) {
-                sb.append(ch)
-                if (ch in setOf("，", "。", "！", "？", "；", "：", ",", ".", "!", "?", ";", ":")) {
-                    expectClauseHead = true
-                }
-            } else if (expectClauseHead) {
-                sb.append(ch)
-                expectClauseHead = false
-            } else {
-                sb.append('＿')
-            }
             i += count
+            if (Character.isWhitespace(cp) || cp == 0x3000) continue
+            when {
+                ch in CLAUSE_BREAK_PUNCTUATION -> {
+                    tokens.add(ch)
+                    isClauseStart = true
+                }
+                ch in QUOTE_OR_PAUSE_PUNCTUATION -> {
+                    tokens.add(ch)
+                }
+                isClauseStart -> {
+                    tokens.add(ch)
+                    isClauseStart = false
+                }
+                else -> {
+                    tokens.add("_")
+                }
+            }
         }
-        return sb.toString()
+        return tokens.joinToString(" ")
     }
 }

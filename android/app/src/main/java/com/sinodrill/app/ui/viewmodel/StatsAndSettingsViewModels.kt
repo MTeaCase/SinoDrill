@@ -38,8 +38,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 data class DayCount(val label: String, val count: Int)
@@ -48,7 +46,8 @@ data class BookmarkDisplayItem(
     val entity: BookmarkEntity,
     val title: String,
     val subtitle: String? = null,
-    val entryIdForNav: String? = null
+    val entryIdForNav: String? = null,
+    val isReferenceOnly: Boolean = false
 )
 
 data class MistakeDisplayItem(
@@ -89,7 +88,9 @@ data class StatsUiState(
     val modeDiagnostics: List<ModeDiagnosticItem> = emptyList(),
     val weakTags: List<WeakTagDiagnostic> = emptyList(),
     val bookmarks: List<BookmarkDisplayItem> = emptyList(),
-    val vocabBookmarkCount: Int = 0
+    val vocabBookmarkCount: Int = 0,
+    val playableVocabBookmarkCount: Int = 0,
+    val referenceOnlyBookmarkCount: Int = 0
 )
 
 @HiltViewModel
@@ -105,7 +106,9 @@ class StatsViewModel @Inject constructor(
             emptyList<WeakTagDiagnostic>()
         )
     )
-    private val _resolvedBookmarks = MutableStateFlow<List<BookmarkDisplayItem>>(emptyList())
+    private val _resolvedBookmarks = MutableStateFlow<Pair<List<BookmarkDisplayItem>, com.sinodrill.app.data.study.BookmarkStratification>>(
+        emptyList<BookmarkDisplayItem>() to com.sinodrill.app.data.study.BookmarkStratification()
+    )
 
     init {
         viewModelScope.launch {
@@ -239,15 +242,19 @@ class StatsViewModel @Inject constructor(
 
                 _extraStats.value = Triple(mistakeItems, diagnostics, weakTags)
 
+                val stratification = studyRepository.getBookmarkStratification()
                 val bmItems = bookmarks.map { bm ->
+                    val bmKey = "${bm.targetType}:${bm.targetId}"
+                    val refOnly = bmKey in stratification.referenceOnlyKeys
                     when (bm.targetType) {
                         "entry" -> {
-                            val e = coreEntries[bm.targetId]
+                            val e = coreEntries[bm.targetId] ?: studyRepository.getEntryWithDetails(bm.targetId)?.first
                             BookmarkDisplayItem(
                                 entity = bm,
                                 title = e?.let { "词条「${it.char}」" } ?: bm.targetId,
                                 subtitle = bm.note?.let { "源自 $it" },
-                                entryIdForNav = bm.targetId
+                                entryIdForNav = bm.targetId,
+                                isReferenceOnly = refOnly
                             )
                         }
                         "sense" -> {
@@ -259,7 +266,8 @@ class StatsViewModel @Inject constructor(
                                 entity = bm,
                                 title = if (s != null) "「$ch」 ${s.pinyin} · ${s.gloss}" else bm.targetId,
                                 subtitle = bm.note?.let { "源自 $it" },
-                                entryIdForNav = entryId
+                                entryIdForNav = entryId,
+                                isReferenceOnly = refOnly
                             )
                         }
                         "passage" -> {
@@ -281,7 +289,7 @@ class StatsViewModel @Inject constructor(
                         }
                     }
                 }
-                _resolvedBookmarks.value = bmItems
+                _resolvedBookmarks.value = bmItems to stratification
             }
         }
     }
@@ -291,6 +299,7 @@ class StatsViewModel @Inject constructor(
         studyRepository.observeDrillStates(),
         studyRepository.observeReviewLogs(),
         studyRepository.observeCoreSensesCount(),
+        studyRepository.observeCoreSenseToEntryMap(),
         _extraStats,
         _resolvedBookmarks
     ) { arr ->
@@ -302,12 +311,17 @@ class StatsViewModel @Inject constructor(
         val logs = arr[2] as List<com.sinodrill.app.data.db.ReviewLogEntity>
         val totalSenses = arr[3] as Int
         @Suppress("UNCHECKED_CAST")
-        val extra = arr[4] as Triple<List<MistakeDisplayItem>, List<ModeDiagnosticItem>, List<WeakTagDiagnostic>>
+        val coreSenseToEntry = arr[4] as Map<String, String>
         @Suppress("UNCHECKED_CAST")
-        val bmItems = arr[5] as List<BookmarkDisplayItem>
+        val extra = arr[5] as Triple<List<MistakeDisplayItem>, List<ModeDiagnosticItem>, List<WeakTagDiagnostic>>
+        @Suppress("UNCHECKED_CAST")
+        val bmPair = arr[6] as Pair<List<BookmarkDisplayItem>, com.sinodrill.app.data.study.BookmarkStratification>
+        val bmItems = bmPair.first
+        val bmStrat = bmPair.second
 
         val masteredSenses = senseStates.count {
-            fsrsEngine.isMastered(FsrsCardState.valueOf(it.state), it.stability)
+            it.senseId in coreSenseToEntry &&
+                fsrsEngine.isMastered(FsrsCardState.valueOf(it.state), it.stability)
         }
         val masteredDrills = drillStates.count {
             fsrsEngine.isMastered(FsrsCardState.valueOf(it.state), it.stability)
@@ -315,17 +329,10 @@ class StatsViewModel @Inject constructor(
         val correct = logs.count { it.isCorrect }
         val accuracy = if (logs.isNotEmpty()) ((correct * 100.0) / logs.size).toInt() else 0
 
-        val zone = ZoneId.systemDefault()
-        val now = Instant.now().atZone(zone).toLocalDate()
-        val fmt = DateTimeFormatter.ofPattern("M/d")
-        val logDates = logs.mapNotNull {
-            runCatching { Instant.parse(it.reviewedAtIso).atZone(zone).toLocalDate() }.getOrNull()
-        }
-        val days = (6 downTo 0).map { offset ->
-            val d = now.minusDays(offset.toLong())
-            val cnt = logDates.count { it == d }
-            DayCount(d.format(fmt), cnt)
-        }
+        val shanghaiActivity = com.sinodrill.app.core.quiz.UxParityHelpers.computeShanghai7DayActivity(
+            reviewTimestampsUtc = logs.map { it.reviewedAtIso }
+        )
+        val days = shanghaiActivity.days.map { DayCount(it.label, it.count) }
 
         val activeMistakes = extra.first.count { it.status == "active" }
         val vocabBookmarks = bmItems.count { it.entity.targetType == "sense" || it.entity.targetType == "entry" }
@@ -342,7 +349,9 @@ class StatsViewModel @Inject constructor(
             modeDiagnostics = extra.second,
             weakTags = extra.third,
             bookmarks = bmItems,
-            vocabBookmarkCount = vocabBookmarks
+            vocabBookmarkCount = vocabBookmarks,
+            playableVocabBookmarkCount = bmStrat.playableCount,
+            referenceOnlyBookmarkCount = bmStrat.referenceOnlyCount
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), StatsUiState())
 }
@@ -467,7 +476,7 @@ class SettingsViewModel @Inject constructor(
     fun markExportSuccess() {
         _uiState.value = _uiState.value.copy(
             errorMessage = null,
-            statusMessage = "已导出跨端兼容备份文件（sinodrill-backup-v1.json）"
+            statusMessage = "已导出跨端兼容备份档案"
         )
     }
 
@@ -516,7 +525,7 @@ class SettingsViewModel @Inject constructor(
                 cloudSyncClient.sync(key, overwriteSettings)
             }.onSuccess { res ->
                 val msg = when (res.action) {
-                    CloudSyncResult.Action.UP_TO_DATE -> "云端与本地已是最新一致状态（304）"
+                    CloudSyncResult.Action.UP_TO_DATE -> "云端与本地已是最新一致状态"
                     CloudSyncResult.Action.PULLED_ONLY -> "已从云端拉取并合并最新学习进度"
                     CloudSyncResult.Action.PUSHED_INITIAL -> "已将本机进度首次上传至云端"
                     CloudSyncResult.Action.PUSHED_LOCAL_CHANGES -> "已将本机新增进度推送至云端"
@@ -544,7 +553,7 @@ class SettingsViewModel @Inject constructor(
                 cloudSyncClient.pull(key, overwriteSettings)
             }.onSuccess { res ->
                 val msg = when (res) {
-                    is PullResult.NotModified -> "云端数据未发生变化（304 Not Modified）"
+                    is PullResult.NotModified -> "云端数据未发生变化，已是最新状态"
                     is PullResult.NotFound -> "该同步口令在云端暂无备份记录"
                     is PullResult.Merged -> "拉取合并成功：义项 ${res.summary.senseStatesCount} 条"
                 }

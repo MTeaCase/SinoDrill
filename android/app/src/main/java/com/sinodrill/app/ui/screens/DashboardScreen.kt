@@ -380,10 +380,10 @@ fun DashboardScreenContent(
             }
         }
 
-        // Three Core Practice Modes
+        // Core Wordbook Practice Modes
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "三大核心专项训练",
+                text = "词书核心刷题",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.textSecondary
@@ -419,7 +419,19 @@ fun DashboardScreenContent(
                 subtitle = "18 虚词、倒装判断被动、词类活用与古今异义",
                 onClick = { onStartStudy("grammar_drill", active?.wordbook?.wordbookId) }
             )
+        }
 
+        // Exam Special Breakthrough (Punctuation & Dictation + Mistake Retest)
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(
+                text = "中高考专项突破",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.textSecondary
+            )
+
+            val punctTotal = state.punctDrillsCount.takeIf { it > 0 } ?: 250
+            val dictTotal = state.dictationDrillsCount.takeIf { it > 0 } ?: 300
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -435,18 +447,28 @@ fun DashboardScreenContent(
                         modifier = Modifier.padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             Surface(shape = RoundedCornerShape(radii.xs), color = colors.secondaryContainer) {
                                 Text("新高考", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onSecondaryContainer, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                             }
                             Text(
-                                text = "${state.punctDrillsCount.takeIf { it > 0 } ?: 250} 题",
-                                fontSize = 10.sp,
-                                color = colors.textMuted
+                                text = "待练 ${state.punctTodayPending} 题",
+                                style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                                color = colors.secondary
                             )
                         }
                         Text("文言断句", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
-                        Text("自由插 / · 涂卡 A–H", fontSize = 11.sp, color = colors.textMuted)
+                        Text(
+                            text = "已掌握 ${state.punctMasteredCount}/$punctTotal · 自由/涂卡",
+                            style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
+                            color = colors.textMuted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
                 Surface(
@@ -460,18 +482,28 @@ fun DashboardScreenContent(
                         modifier = Modifier.padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             Surface(shape = RoundedCornerShape(radii.xs), color = colors.primaryContainer) {
                                 Text("名篇名句", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                             }
                             Text(
-                                text = "${state.dictationDrillsCount.takeIf { it > 0 } ?: 300} 题",
-                                fontSize = 10.sp,
-                                color = colors.textMuted
+                                text = "待练 ${state.dictTodayPending} 题",
+                                style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                                color = colors.primary
                             )
                         }
                         Text("情景默写", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
-                        Text("挖空点选 · 盲写 Diff", fontSize = 11.sp, color = colors.textMuted)
+                        Text(
+                            text = "已掌握 ${state.dictMasteredCount}/$dictTotal · 挖空/盲写",
+                            style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
+                            color = colors.textMuted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }

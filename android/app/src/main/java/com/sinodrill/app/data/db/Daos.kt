@@ -67,6 +67,33 @@ interface ContentDao {
     @Query("SELECT COUNT(*) FROM senses WHERE packId = :packId")
     fun observeSensesCountByPack(packId: String): Flow<Int>
 
+    @Query(
+        """
+        SELECT COUNT(*) FROM senses s
+        INNER JOIN entries e ON s.entryId = e.entryId
+        WHERE e.wordbookIdsJson != '[]' AND e.wordbookIdsJson != ''
+        """
+    )
+    fun observeCoreCurriculumSensesCount(): Flow<Int>
+
+    @Query(
+        """
+        SELECT s.* FROM senses s
+        INNER JOIN entries e ON s.entryId = e.entryId
+        WHERE e.wordbookIdsJson != '[]' AND e.wordbookIdsJson != ''
+        """
+    )
+    fun observeCoreCurriculumSenses(): Flow<List<SenseEntity>>
+
+    @Query(
+        """
+        SELECT s.* FROM senses s
+        INNER JOIN entries e ON s.entryId = e.entryId
+        WHERE e.wordbookIdsJson != '[]' AND e.wordbookIdsJson != ''
+        """
+    )
+    suspend fun getCoreCurriculumSenses(): List<SenseEntity>
+
     @Query("SELECT * FROM senses WHERE senseId = :senseId LIMIT 1")
     suspend fun getSense(senseId: String): SenseEntity?
 

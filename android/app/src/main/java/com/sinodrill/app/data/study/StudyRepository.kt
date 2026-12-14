@@ -108,7 +108,21 @@ data class WordbookSummary(
 
 data class SessionLoadResult(
     val wordbook: Wordbook,
-    val stats: QueueStats
+    val stats: QueueStats,
+    val autoSwitchedToGrammarWordbook: Boolean = false
+)
+
+data class ExamDrillProgress(
+    val totalCount: Int = 0,
+    val todayPendingCount: Int = 0,
+    val masteredCount: Int = 0
+)
+
+data class BookmarkStratification(
+    val playableCount: Int = 0,
+    val referenceOnlyCount: Int = 0,
+    val playableKeys: Set<String> = emptySet(),
+    val referenceOnlyKeys: Set<String> = emptySet()
 )
 
 @Singleton
@@ -163,10 +177,10 @@ class StudyRepository private constructor(
             list.map { it.toModel(emptyList()) }
         }
 
-    fun observeCoreSensesCount(): Flow<Int> = contentDao.observeSensesCountByPack("core-exam-v1")
+    fun observeCoreSensesCount(): Flow<Int> = contentDao.observeCoreCurriculumSensesCount()
 
     fun observeCoreSenseToEntryMap(): Flow<Map<String, String>> =
-        contentDao.observeSensesByPack("core-exam-v1").map { list ->
+        contentDao.observeCoreCurriculumSenses().map { list ->
             list.associate { it.senseId to it.entryId }
         }
 
@@ -249,10 +263,25 @@ class StudyRepository private constructor(
     ): SessionLoadResult = withContext(Dispatchers.IO) {
         val settings = preferences.getCurrentSettings()
         val targetWbId = wordbookId ?: settings.activeWordbookId
-        val wbEntity = contentDao.getWordbook(targetWbId)
-            ?: contentDao.getAllWordbooks().firstOrNull()
+        val allWordbooks = contentDao.getAllWordbooks().map { it.toModel() }
+        val baseWordbook = allWordbooks.firstOrNull { it.wordbookId == targetWbId }
+            ?: allWordbooks.firstOrNull()
             ?: error("尚未加载词书数据")
-        val wordbook = wbEntity.toModel()
+
+        var effectiveWordbook = baseWordbook
+        var autoSwitched = false
+        if (modeFilter == ExerciseMode.GRAMMAR_DRILL && baseWordbook.drillIds.isEmpty()) {
+            val resolved = com.sinodrill.app.core.quiz.UxParityHelpers.resolveGrammarWordbookFallback(
+                activeWordbook = baseWordbook,
+                installedWordbooks = allWordbooks
+            )
+            autoSwitched = resolved.fallbackTriggered
+            effectiveWordbook = resolved.wordbook ?: baseWordbook.copy(
+                entryIds = emptyList(),
+                drillIds = contentDao.getAllGrammarDrills().map { it.drillId }
+            )
+        }
+        val wordbook = effectiveWordbook
 
         val coreEntries = contentDao.getEntriesByPack("core-exam-v1")
         val coreSenses = contentDao.getSensesByPack("core-exam-v1")
@@ -332,7 +361,31 @@ class StudyRepository private constructor(
             now = Instant.now(),
             modeFilter = modeFilter
         )
-        SessionLoadResult(wordbook = wordbook, stats = stats)
+        SessionLoadResult(
+            wordbook = wordbook,
+            stats = stats,
+            autoSwitchedToGrammarWordbook = autoSwitched
+        )
+    }
+
+    suspend fun getExamDrillProgress(mode: ExerciseMode): ExamDrillProgress = withContext(Dispatchers.IO) {
+        val drillIds = when (mode) {
+            ExerciseMode.PUNCTUATION_DRILL -> contentDao.getAllPunctuationDrills().map { it.drillId }
+            ExerciseMode.DICTATION_DRILL -> contentDao.getAllDictationDrills().map { it.drillId }
+            else -> emptyList()
+        }
+        if (drillIds.isEmpty()) return@withContext ExamDrillProgress()
+        val drillSet = drillIds.toHashSet()
+        val drillStates = stateDao.getAllDrillStates()
+        val mastered = drillStates.count {
+            it.drillId in drillSet && fsrsEngine.isMastered(FsrsCardState.valueOf(it.state), it.stability)
+        }
+        val stats = loadExamDrillQueue(mode)
+        ExamDrillProgress(
+            totalCount = drillIds.size,
+            todayPendingCount = stats.queue.size,
+            masteredCount = mastered
+        )
     }
 
     suspend fun loadExamDrillQueue(
@@ -435,6 +488,9 @@ class StudyRepository private constructor(
             when (bm.targetType) {
                 "sense" -> {
                     val s = contentDao.getSense(bm.targetId) ?: continue
+                    val entryEntity = contentDao.getEntry(s.entryId) ?: continue
+                    val wbIds = json.decodeFromString<List<String>>(entryEntity.wordbookIdsJson)
+                    if (wbIds.isEmpty()) continue
                     val hasSent = contentDao.getSentencesBySense(s.senseId).isNotEmpty()
                     if (hasSent && seenSenseIds.add(s.senseId)) {
                         result.add(
@@ -449,6 +505,9 @@ class StudyRepository private constructor(
                     }
                 }
                 "entry" -> {
+                    val entryEntity = contentDao.getEntry(bm.targetId) ?: continue
+                    val wbIds = json.decodeFromString<List<String>>(entryEntity.wordbookIdsJson)
+                    if (wbIds.isEmpty()) continue
                     val senses = contentDao.getSensesByEntry(bm.targetId)
                     for (s in senses) {
                         val hasSent = contentDao.getSentencesBySense(s.senseId).isNotEmpty()
@@ -468,6 +527,43 @@ class StudyRepository private constructor(
             }
         }
         result
+    }
+
+    suspend fun getBookmarkStratification(): BookmarkStratification = withContext(Dispatchers.IO) {
+        val bms = stateDao.getAllBookmarks().filter { it.targetType == "sense" || it.targetType == "entry" }
+        if (bms.isEmpty()) return@withContext BookmarkStratification()
+        val playableKeys = LinkedHashSet<String>()
+        val referenceOnlyKeys = LinkedHashSet<String>()
+        for (bm in bms) {
+            val key = "${bm.targetType}:${bm.targetId}"
+            val isPlayable = when (bm.targetType) {
+                "sense" -> {
+                    val s = contentDao.getSense(bm.targetId)
+                    val entryEntity = s?.let { contentDao.getEntry(it.entryId) }
+                    val wbIds = entryEntity?.let { json.decodeFromString<List<String>>(it.wordbookIdsJson) }.orEmpty()
+                    s != null && wbIds.isNotEmpty() && contentDao.getSentencesBySense(s.senseId).isNotEmpty()
+                }
+                "entry" -> {
+                    val entryEntity = contentDao.getEntry(bm.targetId)
+                    val wbIds = entryEntity?.let { json.decodeFromString<List<String>>(it.wordbookIdsJson) }.orEmpty()
+                    wbIds.isNotEmpty() && contentDao.getSensesByEntry(bm.targetId).any {
+                        contentDao.getSentencesBySense(it.senseId).isNotEmpty()
+                    }
+                }
+                else -> false
+            }
+            if (isPlayable) {
+                playableKeys.add(key)
+            } else {
+                referenceOnlyKeys.add(key)
+            }
+        }
+        BookmarkStratification(
+            playableCount = playableKeys.size,
+            referenceOnlyCount = referenceOnlyKeys.size,
+            playableKeys = playableKeys,
+            referenceOnlyKeys = referenceOnlyKeys
+        )
     }
 
     suspend fun getMistakeNotebookRecords(): List<ActiveMistakeRecord> = withContext(Dispatchers.IO) {
@@ -545,6 +641,18 @@ class StudyRepository private constructor(
 
     suspend fun getAllDictationDrillsMap(): Map<String, DictationDrill> = withContext(Dispatchers.IO) {
         contentDao.getAllDictationDrills().associate { it.drillId to it.toModel() }
+    }
+
+    suspend fun getAllSenseStatesMap(): Map<String, String> = withContext(Dispatchers.IO) {
+        stateDao.getAllSenseStates().associate { st ->
+            val cardState = FsrsCardState.valueOf(st.state)
+            val status = when {
+                fsrsEngine.isMastered(cardState, st.stability) -> "mastered"
+                st.reps > 0 -> "learning"
+                else -> "new"
+            }
+            st.senseId to status
+        }
     }
 
     suspend fun getAllSensesMap(): Map<String, Pair<String, Sense>> = withContext(Dispatchers.IO) {
@@ -889,16 +997,23 @@ class StudyRepository private constructor(
             return@withContext contentDao.rawSearchLexicon(SimpleSQLiteQuery(sql, args.toTypedArray()))
         }
 
-        val asciiQ = PinyinNormalizer.normalize(cleanQ).split(' ').firstOrNull().orEmpty()
+        val asciiTokens = if (PinyinNormalizer.isAsciiPinyinQuery(cleanQ)) {
+            PinyinNormalizer.normalize(cleanQ).split(' ').filter { it.isNotBlank() }
+        } else {
+            emptyList()
+        }
+        val asciiQ = asciiTokens.firstOrNull().orEmpty()
         val ftsMatchExpr = buildFtsMatchExpression(cleanQ, asciiQ)
         val likeLiteral = "%$cleanQ%"
         val tradLiteral = "%/$cleanQ/%"
 
-        val matchBranches = ArrayList<String>(5)
+        val matchBranches = ArrayList<String>(6)
         matchBranches.add("char = ?")
         args.add(cleanQ)
         matchBranches.add("'/' || tradForms || '/' LIKE ?")
         args.add(tradLiteral)
+        matchBranches.add("radical = ?")
+        args.add(cleanQ)
         matchBranches.add("previewGloss LIKE ?")
         args.add(likeLiteral)
         if (asciiQ.isNotEmpty()) {
@@ -917,10 +1032,14 @@ class StudyRepository private constructor(
         rankCaseParts.append("WHEN primaryTradForm = ? OR '/' || tradForms || '/' LIKE ? THEN 1 ")
         args.add(cleanQ)
         args.add(tradLiteral)
-        if (asciiQ.isNotEmpty()) {
-            rankCaseParts.append("WHEN ' ' || pinyinNorm || ' ' LIKE ? THEN 2 ")
-            args.add("% $asciiQ %")
+        rankCaseParts.append("WHEN radical = ? ")
+        args.add(cleanQ)
+        if (asciiTokens.isNotEmpty()) {
+            val exactSyllaConds = asciiTokens.joinToString(" OR ") { "' ' || pinyinNorm || ' ' LIKE ?" }
+            rankCaseParts.append("OR ($exactSyllaConds) ")
+            asciiTokens.forEach { tok -> args.add("% $tok %") }
         }
+        rankCaseParts.append("THEN 2 ")
         rankCaseParts.append("WHEN char LIKE ? THEN 3 ")
         args.add("$cleanQ%")
         if (asciiQ.isNotEmpty()) {
@@ -934,7 +1053,7 @@ class StudyRepository private constructor(
         val sql = """
             SELECT * FROM lexicon_index
             $whereSql
-            ORDER BY $rankCaseParts ASC, sourceTier ASC, senseCount DESC, entryId ASC
+            ORDER BY $rankCaseParts ASC, sourceTier ASC, hasTextbookAlign DESC, senseCount DESC, entryId ASC
             LIMIT ?
         """.trimIndent()
         args.add(limit.coerceIn(1, 200))
@@ -943,7 +1062,7 @@ class StudyRepository private constructor(
             contentDao.rawSearchLexicon(SimpleSQLiteQuery(sql, args.toTypedArray()))
         }.getOrElse {
             // Safe fallback if any special FTS operator triggers SQLite syntax exception
-            val fbArgs = ArrayList<Any>(8)
+            val fbArgs = ArrayList<Any>(10)
             val fbWhere = ArrayList<String>(3)
             when (scope) {
                 "core" -> fbWhere.add("sourceTier = 0")
@@ -959,13 +1078,21 @@ class StudyRepository private constructor(
             fbArgs.add("%$cleanQ%")
             fbArgs.add("%${asciiQ.ifEmpty { cleanQ }}%")
             fbArgs.add("%$cleanQ%")
+            val fbRank = buildString {
+                append("CASE WHEN char = ? THEN 0 ")
+                fbArgs.add(cleanQ)
+                if (asciiQ.isNotEmpty()) {
+                    append("WHEN ' ' || pinyinNorm || ' ' LIKE ? THEN 1 ")
+                    fbArgs.add("% $asciiQ %")
+                }
+                append("ELSE 2 END")
+            }
             val fbSql = """
                 SELECT * FROM lexicon_index
                 WHERE ${fbWhere.joinToString(" AND ")}
-                ORDER BY CASE WHEN char = ? THEN 0 ELSE 1 END, sourceTier ASC, senseCount DESC
+                ORDER BY $fbRank ASC, sourceTier ASC, hasTextbookAlign DESC, senseCount DESC
                 LIMIT ?
             """.trimIndent()
-            fbArgs.add(cleanQ)
             fbArgs.add(limit.coerceIn(1, 200))
             contentDao.rawSearchLexicon(SimpleSQLiteQuery(fbSql, fbArgs.toTypedArray()))
         }

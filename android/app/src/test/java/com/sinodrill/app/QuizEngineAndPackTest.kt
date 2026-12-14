@@ -266,6 +266,17 @@ class QuizEngineAndPackTest {
         assertEquals(1, q1.choices.count { it.isCorrect })
         assertEquals(4, q1.choices.map { it.gloss }.toSet().size)
 
+        // Anti-spoiler Mode 1 hint must mask glosses and exclude mnemonicTip
+        val fakeSpoilerSense = targetSense.copy(
+            gloss = "关爱，喜爱",
+            mnemonicTip = "UNIQUE_MNEMONIC_SHOULD_NEVER_LEAK"
+        )
+        val spoilerQ = q1.copy(sense = fakeSpoilerSense)
+        val preHint = QuizEngine.buildContextChoiceNonSpoilerHint(spoilerQ)
+        assertTrue(!preHint.contains("UNIQUE_MNEMONIC_SHOULD_NEVER_LEAK"))
+        assertTrue(!preHint.contains("关爱"))
+        assertTrue(!preHint.contains("喜爱"))
+
         // Mode 2: Same-char compare
         val q2 = QuizEngine.buildSameCharCompareQuestion(
             entry = entry,
@@ -603,6 +614,40 @@ class QuizEngineAndPackTest {
             val snap = studyRepo.getDailyWidgetSnapshot(Instant.parse("2026-12-13T10:00:00Z"))
             assertNotNull(snap)
             assertTrue(snap!!.char.isNotEmpty())
+
+            // Verify Empty-Grammar Wordbook Fallback (v1.2.1 §7.1)
+            val shiciOnlyWb = db.contentDao().getAllWordbooks().firstOrNull { it.drillIdsJson == "[]" }
+            if (shiciOnlyWb != null) {
+                val grammarSession = studyRepo.loadSessionQueue(
+                    wordbookId = shiciOnlyWb.wordbookId,
+                    modeFilter = ExerciseMode.GRAMMAR_DRILL
+                )
+                assertTrue(grammarSession.autoSwitchedToGrammarWordbook)
+                assertTrue(grammarSession.stats.queue.isNotEmpty())
+                assertTrue(grammarSession.stats.queue.all { it.mode == ExerciseMode.GRAMMAR_DRILL })
+            }
+
+            // Verify Bookmark Stratification isolates Shuowen/sentence-less entries (v1.2.1 §7.5)
+            val coreEntryWithSents = db.contentDao().getEntriesByPack("core-exam-v1").firstOrNull { e ->
+                e.wordbookIdsJson != "[]"
+            }
+            if (coreEntryWithSents != null) {
+                studyRepo.toggleBookmark("entry", coreEntryWithSents.entryId, "《测试篇目》")
+            }
+            db.contentDao().upsertEntries(
+                listOf(
+                    com.sinodrill.app.data.db.EntryEntity(
+                        "e_shuowen_bookmark_test", "extra-shuowen-dict-v1", "亼", "shici", "人", "⿱亼",
+                        "[]", "[]", "[]"
+                    )
+                )
+            )
+            studyRepo.toggleBookmark("entry", "e_shuowen_bookmark_test", null)
+            val strat = studyRepo.getBookmarkStratification()
+            assertEquals(1, strat.playableCount)
+            assertEquals(1, strat.referenceOnlyCount)
+            val bmQueue = studyRepo.loadBookmarkDrillQueue()
+            assertTrue(bmQueue.none { it.entryId == "e_shuowen_bookmark_test" })
         } finally {
             db.close()
             context.deleteDatabase(dbName)

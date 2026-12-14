@@ -171,6 +171,68 @@ object UnicodeSpan {
             "金長門阜隶隹雨靑非面革韋韭音頁風飛食首香" +
             "馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠"
 
+    private val IDC_DESCRIPTORS: Map<Int, Pair<String, Int>> = mapOf(
+        0x2FF0 to ("左右结构" to 2), // ⿰
+        0x2FF1 to ("上下结构" to 2), // ⿱
+        0x2FF2 to ("左中右结构" to 3), // ⿲
+        0x2FF3 to ("上中下结构" to 3), // ⿳
+        0x2FF4 to ("全包围结构" to 2), // ⿴
+        0x2FF5 to ("上三包围" to 2), // ⿵
+        0x2FF6 to ("下三包围" to 2), // ⿶
+        0x2FF7 to ("左三包围" to 2), // ⿷
+        0x2FF8 to ("左上包围" to 2), // ⿸
+        0x2FF9 to ("右上包围" to 2), // ⿹
+        0x2FFA to ("左下包围" to 2), // ⿺
+        0x2FFB to ("镶嵌结构" to 2)  // ⿻
+    )
+
+    private data class IdsParseNode(val text: String, val next: Int, val isComposite: Boolean)
+
+    /**
+     * Formats Ideographic Description Sequences (e.g. `⿰亻爱`) into human-readable Chinese
+     * structural descriptions (e.g. `左右结构：亻 + 爱`), falling back cleanly for plain components.
+     */
+    fun formatIdsStructure(rawIds: String): String {
+        val clean = rawIds.trim()
+        if (clean.isEmpty()) return ""
+        val chars = toCodePointChars(clean)
+
+        fun parseNode(pos: Int): IdsParseNode {
+            if (pos >= chars.size) return IdsParseNode("", pos, false)
+            val ch = chars[pos]
+            val cp = ch.codePointAt(0)
+            val desc = IDC_DESCRIPTORS[cp]
+            if (desc == null) {
+                val norm = normalizeDisplayCjk(ch).trim().ifEmpty { ch }
+                return IdsParseNode(norm, pos + 1, false)
+            }
+            val (label, arity) = desc
+            val children = ArrayList<String>(arity)
+            var cursor = pos + 1
+            for (k in 0 until arity) {
+                if (cursor >= chars.size) break
+                val child = parseNode(cursor)
+                if (child.text.isNotEmpty()) {
+                    children.add(if (child.isComposite) "(${child.text})" else child.text)
+                }
+                cursor = child.next
+            }
+            return if (pos == 0) {
+                val txt = if (children.isNotEmpty()) "$label：${children.joinToString(" + ")}" else label
+                IdsParseNode(txt, cursor, true)
+            } else {
+                val txt = if (children.isNotEmpty()) children.joinToString("+") else label
+                IdsParseNode(txt, cursor, false)
+            }
+        }
+
+        val firstCp = chars.first().codePointAt(0)
+        if (firstCp !in IDC_DESCRIPTORS) {
+            return normalizeDisplayCjk(clean)
+        }
+        return parseNode(0).text
+    }
+
     /**
      * Normalizes Ext-B Shuowen radicals, Kangxi radicals (`U+2F00..U+2FD5`), and IDS operators
      * (`U+2FF0..U+2FFB`) for display so Android fonts never render missing-glyph boxes (`▯`).
