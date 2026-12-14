@@ -248,10 +248,11 @@ class StatsViewModel @Inject constructor(
                     val refOnly = bmKey in stratification.referenceOnlyKeys
                     when (bm.targetType) {
                         "entry" -> {
-                            val e = coreEntries[bm.targetId] ?: studyRepository.getEntryWithDetails(bm.targetId)?.first
+                            val entryChar = coreEntries[bm.targetId]?.char
+                                ?: studyRepository.getEntryWithDetails(bm.targetId)?.first?.char
                             BookmarkDisplayItem(
                                 entity = bm,
-                                title = e?.let { "词条「${it.char}」" } ?: bm.targetId,
+                                title = entryChar?.let { "词条「$it」" } ?: bm.targetId,
                                 subtitle = bm.note?.let { "源自 $it" },
                                 entryIdForNav = bm.targetId,
                                 isReferenceOnly = refOnly
