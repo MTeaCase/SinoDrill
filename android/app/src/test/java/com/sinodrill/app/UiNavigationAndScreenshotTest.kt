@@ -408,6 +408,9 @@ class UiNavigationAndScreenshotTest {
         // 1. Starts on Dashboard
         composeRule.onNodeWithText("SinoDrill 文言精练").assertIsDisplayed()
         capturePng("01_dashboard_paper_light.png")
+        composeRule.onNodeWithText("中高考专项突破").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("文言断句").performScrollTo().assertIsDisplayed()
+        capturePng("01b_dashboard_exam_breakthrough.png")
 
         // 2. Click "课文" bottom tab -> must navigate cleanly to PassagesScreen!
         composeRule.onNodeWithTag("nav_tab_课文").performClick()
@@ -733,8 +736,8 @@ class UiNavigationAndScreenshotTest {
                     )
                     "settings" -> SettingsScreenContent(
                         settings = UserSettingsState(
-                            themeStyle = ThemeStyle.MINIMAL,
-                            colorMode = ColorMode.LIGHT,
+                            themeStyle = currentThemeStyle,
+                            colorMode = currentColorMode,
                             syncKey = "sinodrill-demo-key-2026-abcd"
                         ),
                         uiState = SettingsUiState(
@@ -859,6 +862,8 @@ class UiNavigationAndScreenshotTest {
         currentColorMode = ColorMode.LIGHT
         activeScreen = "etymology"
         capturePng("04_etymology_paper_light.png")
+        composeRule.onNodeWithText("本义 → 引申义演进图谱").performScrollTo().assertIsDisplayed()
+        capturePng("04c_etymology_graph_paper_light.png")
 
         activeScreen = "etymology_extra"
         capturePng("04b_etymology_shuowen_duan.png")

@@ -663,9 +663,9 @@ fun StudyScreenContent(
                         modifier = Modifier
                             .fillMaxSize()
                             .verticalScroll(scrollState)
-                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
                             .animateContentSize(),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         when (q) {
                             is BuiltQuestion.ContextChoice -> {
@@ -841,7 +841,7 @@ fun StudyScreenContent(
                                 )
 
                                 // Retain unselected distractors at muted opacity for post-answer comparison
-                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(if (state.hasSubmitted) 6.dp else 8.dp)) {
                                     q.choices.forEach { choice ->
                                         val isSelected = state.selectedChoiceId == choice.id
                                         ChoiceCardRow(
@@ -1479,20 +1479,24 @@ private fun ChoiceCardRow(
     }
 
     val contentAlpha = if (hasSubmitted && !isCorrectOption && !isSelected) 0.55f else 1f
+    val compactMuted = hasSubmitted && !isCorrectOption && !isSelected
 
     Surface(
         onClick = onClick,
         enabled = !hasSubmitted,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 50.dp)
+            .heightIn(min = if (compactMuted) 38.dp else 46.dp)
             .alpha(contentAlpha),
         shape = RoundedCornerShape(radii.md),
         color = bg,
         border = BorderStroke(1.dp, borderColor)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
+            modifier = Modifier.padding(
+                horizontal = 13.dp,
+                vertical = if (compactMuted) 6.dp else 8.dp
+            ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {

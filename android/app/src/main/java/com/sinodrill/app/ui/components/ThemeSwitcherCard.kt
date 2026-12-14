@@ -89,7 +89,8 @@ fun ThemeSwitcherCard(
                             shape = RoundedCornerShape(radii.sm),
                             color = if (active) colors.surfaceElevated else colors.surfaceVariant,
                             border = if (active) BorderStroke(1.dp, colors.border) else null,
-                            shadowElevation = if (active) 1.dp else 0.dp
+                            shadowElevation = 0.dp,
+                            tonalElevation = 0.dp
                         ) {
                             Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
                                 Text(
@@ -138,7 +139,8 @@ fun ThemeSwitcherCard(
                             shape = RoundedCornerShape(radii.sm),
                             color = if (active) colors.surfaceElevated else colors.surfaceVariant,
                             border = if (active) BorderStroke(1.dp, colors.border) else null,
-                            shadowElevation = if (active) 1.dp else 0.dp
+                            shadowElevation = 0.dp,
+                            tonalElevation = 0.dp
                         ) {
                             Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)) {
                                 Text(
