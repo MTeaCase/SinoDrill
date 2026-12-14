@@ -23,7 +23,7 @@ export function ThemeSwitcherCard() {
     >
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold text-[var(--sd-text-primary)]">外观主题设置</span>
-        <span className="text-xs text-[var(--sd-text-muted)]">2×2 实时切换</span>
+        <span className="text-xs text-[var(--sd-text-muted)]">风格 × 明暗自适应</span>
       </div>
 
       <div className="flex items-center justify-between gap-3">
@@ -41,8 +41,8 @@ export function ThemeSwitcherCard() {
                 onClick={() => void setThemeStyle(s.key)}
                 className={`py-1.5 px-2 text-xs font-medium transition-all ${
                   active
-                    ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] border border-[var(--sd-border)]'
-                    : 'text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'
+                    ? 'bg-[var(--sd-surface-elevated)] text-[var(--sd-primary)] border border-[var(--sd-border)] font-semibold'
+                    : 'text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)] border border-transparent'
                 }`}
                 style={{
                   borderRadius: 'var(--sd-radius-sm)',
@@ -71,8 +71,8 @@ export function ThemeSwitcherCard() {
                 onClick={() => void setColorMode(m.key)}
                 className={`py-1.5 px-1.5 text-xs font-medium transition-all ${
                   active
-                    ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] border border-[var(--sd-border)]'
-                    : 'text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'
+                    ? 'bg-[var(--sd-surface-elevated)] text-[var(--sd-primary)] border border-[var(--sd-border)] font-semibold'
+                    : 'text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)] border border-transparent'
                 }`}
                 style={{
                   borderRadius: 'var(--sd-radius-sm)',

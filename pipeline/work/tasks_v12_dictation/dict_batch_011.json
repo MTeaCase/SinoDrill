@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_011",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_011.json",
+  "drill_count": 25,
+  "prose_count": 0,
+  "poetry_count": 25,
+  "items": [
+    {
+      "drill_id": "d_dict_yueke_001",
+      "genre": "poetry",
+      "quote_text": "有约不来过夜半，闲敲棋子落灯花。",
+      "source": {
+        "work": "约客",
+        "author": "赵师秀",
+        "dynasty": "南宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "有约不来过夜半，闲敲棋子落灯花。",
+      "audio_key": "d_dict_yueke_001"
+    },
+    {
+      "drill_id": "d_dict_wanchun_001",
+      "genre": "poetry",
+      "quote_text": "杨花榆荚无才思，惟解漫天作雪飞。",
+      "source": {
+        "work": "晚春",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "杨花榆荚无才思，惟解漫天作雪飞。",
+      "audio_key": "d_dict_wanchun_001"
+    },
+    {
+      "drill_id": "d_dict_huanghelou_001",
+      "genre": "poetry",
+      "quote_text": "晴川历历汉阳树，芳草萋萋鹦鹉洲。",
+      "source": {
+        "work": "黄鹤楼",
+        "author": "崔颢",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "晴川历历汉阳树，芳草萋萋鹦鹉洲。",
+      "audio_key": "d_dict_huanghelou_001"
+    },
+    {
+      "drill_id": "d_dict_huanghelou_002",
+      "genre": "poetry",
+      "quote_text": "日暮乡关何处是？烟波江上使人愁。",
+      "source": {
+        "work": "黄鹤楼",
+        "author": "崔颢",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "日暮乡关何处是？烟波江上使人愁。",
+      "audio_key": "d_dict_huanghelou_002"
+    },
+    {
+      "drill_id": "d_dict_shizhisaishang_001",
+      "genre": "poetry",
+      "quote_text": "大漠孤烟直，长河落日圆。",
+      "source": {
+        "work": "使至塞上",
+        "author": "王维",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "大漠孤烟直，长河落日圆。",
+      "audio_key": "d_dict_shizhisaishang_001"
+    },
+    {
+      "drill_id": "d_dict_dujingmensongbie_001",
+      "genre": "poetry",
+      "quote_text": "山随平野尽，江入大荒流。",
+      "source": {
+        "work": "渡荆门送别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "山随平野尽，江入大荒流。",
+      "audio_key": "d_dict_dujingmensongbie_001"
+    },
+    {
+      "drill_id": "d_dict_qiantanghuchunxing_001",
+      "genre": "poetry",
+      "quote_text": "几处早莺争暖树，谁家新燕啄春泥。",
+      "source": {
+        "work": "钱塘湖春行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "几处早莺争暖树，谁家新燕啄春泥。",
+      "audio_key": "d_dict_qiantanghuchunxing_001"
+    },
+    {
+      "drill_id": "d_dict_qiantanghuchunxing_002",
+      "genre": "poetry",
+      "quote_text": "乱花渐欲迷人眼，浅草才能没马蹄。",
+      "source": {
+        "work": "钱塘湖春行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乱花渐欲迷人眼，浅草才能没马蹄。",
+      "audio_key": "d_dict_qiantanghuchunxing_002"
+    },
+    {
+      "drill_id": "d_dict_yinjiuqiwu_001",
+      "genre": "poetry",
+      "quote_text": "采菊东篱下，悠然见南山。",
+      "source": {
+        "work": "饮酒（其五）",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "采菊东篱下，悠然见南山。",
+      "audio_key": "d_dict_yinjiuqiwu_001"
+    },
+    {
+      "drill_id": "d_dict_yinjiuqiwu_002",
+      "genre": "poetry",
+      "quote_text": "问君何能尔？心远地自偏。",
+      "source": {
+        "work": "饮酒（其五）",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "问君何能尔？心远地自偏。",
+      "audio_key": "d_dict_yinjiuqiwu_002"
+    },
+    {
+      "drill_id": "d_dict_chunwang_001",
+      "genre": "poetry",
+      "quote_text": "感时花溅泪，恨别鸟惊心。",
+      "source": {
+        "work": "春望",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "感时花溅泪，恨别鸟惊心。",
+      "audio_key": "d_dict_chunwang_001"
+    },
+    {
+      "drill_id": "d_dict_chunwang_002",
+      "genre": "poetry",
+      "quote_text": "烽火连三月，家书抵万金。",
+      "source": {
+        "work": "春望",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "烽火连三月，家书抵万金。",
+      "audio_key": "d_dict_chunwang_002"
+    },
+    {
+      "drill_id": "d_dict_yanmentaishouxing_001",
+      "genre": "poetry",
+      "quote_text": "黑云压城城欲摧，甲光向日金鳞开。",
+      "source": {
+        "work": "雁门太守行",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "黑云压城城欲摧，甲光向日金鳞开。",
+      "audio_key": "d_dict_yanmentaishouxing_001"
+    },
+    {
+      "drill_id": "d_dict_yanmentaishouxing_002",
+      "genre": "poetry",
+      "quote_text": "报君黄金台上意，提携玉龙为君死。",
+      "source": {
+        "work": "雁门太守行",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "报君黄金台上意，提携玉龙为君死。",
+      "audio_key": "d_dict_yanmentaishouxing_002"
+    },
+    {
+      "drill_id": "d_dict_chibi_001",
+      "genre": "poetry",
+      "quote_text": "东风不与周郎便，铜雀春深锁二乔。",
+      "source": {
+        "work": "赤壁",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "东风不与周郎便，铜雀春深锁二乔。",
+      "audio_key": "d_dict_chibi_001"
+    },
+    {
+      "drill_id": "d_dict_yujiaaotianjieyuntao_001",
+      "genre": "poetry",
+      "quote_text": "九万里风鹏正举。风休住，蓬舟吹取三山去！",
+      "source": {
+        "work": "渔家傲（天接云涛连晓雾）",
+        "author": "李清照",
+        "dynasty": "南宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "九万里风鹏正举。风休住，蓬舟吹取三山去！",
+      "audio_key": "d_dict_yujiaaotianjieyuntao_001"
+    },
+    {
+      "drill_id": "d_dict_huanxishayiquxinciji_001",
+      "genre": "poetry",
+      "quote_text": "无可奈何花落去，似曾相识燕归来。",
+      "source": {
+        "work": "浣溪沙（一曲新词酒一杯）",
+        "author": "晏殊",
+        "dynasty": "北宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "无可奈何花落去，似曾相识燕归来。",
+      "audio_key": "d_dict_huanxishayiquxinciji_001"
+    },
+    {
+      "drill_id": "d_dict_guisuishou_001",
+      "genre": "poetry",
+      "quote_text": "老骥伏枥，志在千里；烈士暮年，壮心不已。",
+      "source": {
+        "work": "龟虽寿",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "老骥伏枥，志在千里；烈士暮年，壮心不已。",
+      "audio_key": "d_dict_guisuishou_001"
+    },
+    {
+      "drill_id": "d_dict_guanju_001",
+      "genre": "poetry",
+      "quote_text": "关关雎鸠，在河之洲。窈窕淑女，君子好逑。",
+      "source": {
+        "work": "关雎",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "关关雎鸠，在河之洲。窈窕淑女，君子好逑。",
+      "audio_key": "d_dict_guanju_001"
+    },
+    {
+      "drill_id": "d_dict_jianjia_001",
+      "genre": "poetry",
+      "quote_text": "蒹葭苍苍，白露为霜。所谓伊人，在水一方。",
+      "source": {
+        "work": "蒹葭",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "蒹葭苍苍，白露为霜。所谓伊人，在水一方。",
+      "audio_key": "d_dict_jianjia_001"
+    },
+    {
+      "drill_id": "d_dict_jianjia_002",
+      "genre": "poetry",
+      "quote_text": "溯洄从之，道阻且长。溯游从之，宛在水中央。",
+      "source": {
+        "work": "蒹葭",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "溯洄从之，道阻且长。溯游从之，宛在水中央。",
+      "audio_key": "d_dict_jianjia_002"
+    },
+    {
+      "drill_id": "d_dict_songdushaofuzhirensh_001",
+      "genre": "poetry",
+      "quote_text": "海内存知己，天涯若比邻。",
+      "source": {
+        "work": "送杜少府之任蜀州",
+        "author": "王勃",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "海内存知己，天涯若比邻。",
+      "audio_key": "d_dict_songdushaofuzhirensh_001"
+    },
+    {
+      "drill_id": "d_dict_songdushaofuzhirensh_002",
+      "genre": "poetry",
+      "quote_text": "城阙辅三秦，风烟望五津。",
+      "source": {
+        "work": "送杜少府之任蜀州",
+        "author": "王勃",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "城阙辅三秦，风烟望五津。",
+      "audio_key": "d_dict_songdushaofuzhirensh_002"
+    },
+    {
+      "drill_id": "d_dict_wangdongtinghuzengzh_001",
+      "genre": "poetry",
+      "quote_text": "气蒸云梦泽，波撼岳阳城。",
+      "source": {
+        "work": "望洞庭湖赠张丞相",
+        "author": "孟浩然",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "气蒸云梦泽，波撼岳阳城。",
+      "audio_key": "d_dict_wangdongtinghuzengzh_001"
+    },
+    {
+      "drill_id": "d_dict_maowuweiqiufengsuopo_001",
+      "genre": "poetry",
+      "quote_text": "安得广厦千万间，大庇天下寒士俱欢颜！",
+      "source": {
+        "work": "茅屋为秋风所破歌",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "安得广厦千万间，大庇天下寒士俱欢颜！",
+      "audio_key": "d_dict_maowuweiqiufengsuopo_001"
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_007",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_007.json",
+  "drill_count": 25,
+  "prose_count": 0,
+  "poetry_count": 25,
+  "items": [
+    {
+      "drill_id": "d_dict_duangexing_004",
+      "genre": "poetry",
+      "quote_text": "山不厌高，海不厌深。周公吐哺，天下归心。",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "面对美酒放声高歌，人生能有多少时日？好比早晨的露水，逝去的日子实在太多。\n宴会上歌声慷慨激昂，心中的忧愁却难以忘怀。拿什么来排解忧愁？只有美酒杜康酒。\n那穿着青色衣领的贤才啊，令我深深思念。只是因为你们的缘故，我至今仍低声吟咏不能忘怀。\n群鹿在原野上呦呦和鸣，呼唤着啃食苹草。我有尊贵的客人，将弹瑟吹笙隆重宴请。\n明亮的月亮高悬天空，什么时候才能摘取？忧愁从中而来，绵绵不断无法断绝。\n远方宾客穿越纵横的田路，屈驾前来探望。久别重逢欢谈宴饮，心中惦念着往日的情谊。\n月光明亮星星稀疏，乌鹊向南飞去。绕着大树盘旋三圈，哪根树枝可以作为依托？\n山不满足于自己的高峻，海不满足于自己的深广。周公为接待贤士，进食时多次吐出口中食物，天下人才便都心悦诚服地归顺。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "山不厌高，海不厌深。周公吐哺，天下归心。",
+      "audio_key": "d_dict_duangexing_004"
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_001",
+      "genre": "poetry",
+      "quote_text": "羁鸟恋旧林，池鱼思故渊。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "年少时就没有适应世俗的情趣，天性本来热爱山林。误入尘世的罗网，一别田园就是三十年。\n笼中的鸟依恋往日的山林，池中的鱼思念旧日的深潭。到南面的原野开荒种地，守着愚拙的本性回归田园。\n住宅周围有十多亩地，茅草房屋八九间。榆树柳树遮蔽着后檐，桃树李树排列在堂前。\n远处的村庄依稀可见，村落里炊烟袅袅升起。狗在深深的街巷中吠叫，鸡在桑树顶上鸣唱。\n门户庭院没有尘俗杂事，空静的居室安闲有余。长久地困在樊笼之中，如今又得以返回自然。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "羁鸟恋旧林，池鱼思故渊。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_001"
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_002",
+      "genre": "poetry",
+      "quote_text": "暧暧远人村，依依墟里烟。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "年少时就没有适应世俗的情趣，天性本来热爱山林。误入尘世的罗网，一别田园就是三十年。\n笼中的鸟依恋往日的山林，池中的鱼思念旧日的深潭。到南面的原野开荒种地，守着愚拙的本性回归田园。\n住宅周围有十多亩地，茅草房屋八九间。榆树柳树遮蔽着后檐，桃树李树排列在堂前。\n远处的村庄依稀可见，村落里炊烟袅袅升起。狗在深深的街巷中吠叫，鸡在桑树顶上鸣唱。\n门户庭院没有尘俗杂事，空静的居室安闲有余。长久地困在樊笼之中，如今又得以返回自然。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "暧暧远人村，依依墟里烟。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_002"
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_003",
+      "genre": "poetry",
+      "quote_text": "狗吠深巷中，鸡鸣桑树颠。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "年少时就没有适应世俗的情趣，天性本来热爱山林。误入尘世的罗网，一别田园就是三十年。\n笼中的鸟依恋往日的山林，池中的鱼思念旧日的深潭。到南面的原野开荒种地，守着愚拙的本性回归田园。\n住宅周围有十多亩地，茅草房屋八九间。榆树柳树遮蔽着后檐，桃树李树排列在堂前。\n远处的村庄依稀可见，村落里炊烟袅袅升起。狗在深深的街巷中吠叫，鸡在桑树顶上鸣唱。\n门户庭院没有尘俗杂事，空静的居室安闲有余。长久地困在樊笼之中，如今又得以返回自然。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "狗吠深巷中，鸡鸣桑树颠。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_003"
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_004",
+      "genre": "poetry",
+      "quote_text": "久在樊笼里，复得返自然。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "年少时就没有适应世俗的情趣，天性本来热爱山林。误入尘世的罗网，一别田园就是三十年。\n笼中的鸟依恋往日的山林，池中的鱼思念旧日的深潭。到南面的原野开荒种地，守着愚拙的本性回归田园。\n住宅周围有十多亩地，茅草房屋八九间。榆树柳树遮蔽着后檐，桃树李树排列在堂前。\n远处的村庄依稀可见，村落里炊烟袅袅升起。狗在深深的街巷中吠叫，鸡在桑树顶上鸣唱。\n门户庭院没有尘俗杂事，空静的居室安闲有余。长久地困在樊笼之中，如今又得以返回自然。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "久在樊笼里，复得返自然。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_004"
+    },
+    {
+      "drill_id": "d_dict_mengyoutianlaoyinliu_001",
+      "genre": "poetry",
+      "quote_text": "脚著谢公屐，身登青云梯。半壁见海日，空中闻天鸡。",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "我依据越人的话梦游吴越，一夜之间就飞过洒满月光的镜湖。湖月照着我的身影，送我到剡溪。谢灵运住过的地方如今还在，清清的溪水荡漾，猿猴的啼声凄清。我脚上穿着谢公的木屐，身子登上直上青云的石梯。半山腰就望见太阳从海上升起，空中传来天鸡的啼叫。山路千回万转，方向不定，我迷恋着花草，倚着石头，不知不觉天色忽然暗了下来。熊在怒吼，龙在长鸣，声音震动了岩泉，使深林战栗，使层巅惊动。云黑沉沉的像要下雨，水波荡漾升起烟雾。电闪雷鸣，山峦崩裂倒塌。洞天石门，轰隆一声从中间打开。青天辽阔得看不见底，日月照耀着金碧辉煌的宫殿。以彩虹为衣，以风为马，云中的神仙纷纷降临。老虎鼓瑟，鸾鸟驾着车子转回来，仙人排列得密密麻麻。忽然魂魄惊动，猛然惊醒，长长地叹息。只有醒时枕席还在，刚才梦中的烟霞美景全都消失了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "脚著谢公屐，身登青云梯。半壁见海日，空中闻天鸡。",
+      "audio_key": "d_dict_mengyoutianlaoyinliu_001"
+    },
+    {
+      "drill_id": "d_dict_mengyoutianlaoyinliu_002",
+      "genre": "poetry",
+      "quote_text": "且放白鹿青崖间，须行即骑访名山。",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "世间的行乐也不过如此，古来万事都像东流的江水一样一去不返。告别诸位离去，什么时候回来呢？暂且把白鹿放在青崖之间，要出行时就骑上它寻访名山。怎么能低头弯腰去侍奉权贵，使自己不能舒心地展露笑颜呢！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "且放白鹿青崖间，须行即骑访名山。",
+      "audio_key": "d_dict_mengyoutianlaoyinliu_002"
+    },
+    {
+      "drill_id": "d_dict_mengyoutianlaoyinliu_003",
+      "genre": "poetry",
+      "quote_text": "安能摧眉折腰事权贵，使我不得开心颜！",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "世间的行乐也不过如此，古来万事都像东流的江水一样一去不返。告别诸位离去，什么时候回来呢？暂且把白鹿放在青崖之间，要出行时就骑上它寻访名山。怎么能低头弯腰去侍奉权贵，使自己不能舒心地展露笑颜呢！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "安能摧眉折腰事权贵，使我不得开心颜！",
+      "audio_key": "d_dict_mengyoutianlaoyinliu_003"
+    },
+    {
+      "drill_id": "d_dict_denggao_001",
+      "genre": "poetry",
+      "quote_text": "风急天高猿啸哀，渚清沙白鸟飞回。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "风急天高，猿猴的啼叫声悲哀凄清；水清沙白的河洲上，鸟儿盘旋飞翔。\n无边无际的落叶萧萧飘下，奔腾不尽的长江滚滚流来。\n离家万里，悲叹秋色，漂泊他乡常年作客；一生多灾多病，今日独自登上高台。\n艰难困苦，无限憾恨，双鬓早已白发日多；穷困潦倒，刚刚因病停止了饮酒。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "风急天高猿啸哀，渚清沙白鸟飞回。",
+      "audio_key": "d_dict_denggao_001"
+    },
+    {
+      "drill_id": "d_dict_denggao_002",
+      "genre": "poetry",
+      "quote_text": "无边落木萧萧下，不尽长江滚滚来。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "风急天高，猿猴的啼叫声悲哀凄清；水清沙白的河洲上，鸟儿盘旋飞翔。\n无边无际的落叶萧萧飘下，奔腾不尽的长江滚滚流来。\n离家万里，悲叹秋色，漂泊他乡常年作客；一生多灾多病，今日独自登上高台。\n艰难困苦，无限憾恨，双鬓早已白发日多；穷困潦倒，刚刚因病停止了饮酒。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "无边落木萧萧下，不尽长江滚滚来。",
+      "audio_key": "d_dict_denggao_002"
+    },
+    {
+      "drill_id": "d_dict_denggao_003",
+      "genre": "poetry",
+      "quote_text": "万里悲秋常作客，百年多病独登台。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "风急天高，猿猴的啼叫声悲哀凄清；水清沙白的河洲上，鸟儿盘旋飞翔。\n无边无际的落叶萧萧飘下，奔腾不尽的长江滚滚流来。\n离家万里，悲叹秋色，漂泊他乡常年作客；一生多灾多病，今日独自登上高台。\n艰难困苦，无限憾恨，双鬓早已白发日多；穷困潦倒，刚刚因病停止了饮酒。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "万里悲秋常作客，百年多病独登台。",
+      "audio_key": "d_dict_denggao_003"
+    },
+    {
+      "drill_id": "d_dict_denggao_004",
+      "genre": "poetry",
+      "quote_text": "艰难苦恨繁霜鬓，潦倒新停浊酒杯。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "风急天高，猿猴的啼叫声悲哀凄清；水清沙白的河洲上，鸟儿盘旋飞翔。\n无边无际的落叶萧萧飘下，奔腾不尽的长江滚滚流来。\n离家万里，悲叹秋色，漂泊他乡常年作客；一生多灾多病，今日独自登上高台。\n艰难困苦，无限憾恨，双鬓早已白发日多；穷困潦倒，刚刚因病停止了饮酒。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "艰难苦恨繁霜鬓，潦倒新停浊酒杯。",
+      "audio_key": "d_dict_denggao_004"
+    },
+    {
+      "drill_id": "d_dict_pipaxing_001",
+      "genre": "poetry",
+      "quote_text": "千呼万唤始出来，犹抱琵琶半遮面。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "忽然听到江面上传来琵琶声，主人忘了回去，客人也不肯启程。循着声音悄悄地问弹琵琶的是谁，琵琶声停了，那人想要回答却又迟疑。我们把船移过去请她相见，添上酒、拨亮灯重新摆开宴席。千呼万唤她才出来，还抱着琵琶遮着半边脸。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "千呼万唤始出来，犹抱琵琶半遮面。",
+      "audio_key": "d_dict_pipaxing_001"
+    },
+    {
+      "drill_id": "d_dict_pipaxing_002",
+      "genre": "poetry",
+      "quote_text": "嘈嘈切切错杂弹，大珠小珠落玉盘。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "她转动琴轴拨了三两声弦，还没成曲调就先有了情意。弦声低沉压抑，声声含着情思，像在诉说一生的不得志。她低眉随手慢慢地弹，说尽了心中无限的心事。轻拢慢捻又抹又挑，先弹《霓裳》后弹《六幺》。大弦粗重像急雨，小弦细促像私语。粗重细促交错弹奏，就像大珠小珠落满玉盘。像黄莺在花下啼叫那样婉转流利，又像幽咽的泉水在冰下流淌。泉水冰冷，弦声涩滞，渐渐凝住不通，声音暂时停歇。另有一种幽愁暗恨升起，此时无声却胜过了有声。银瓶突然破裂，水浆迸射，带甲的骑兵冲出，刀枪齐鸣。曲子终了，她用拨子在琵琶中心一划，四弦一声像撕裂绸帛。东西两处的船只都静悄悄地没有人说话，只看见江心一轮秋月泛着白光。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "嘈嘈切切错杂弹，大珠小珠落玉盘。",
+      "audio_key": "d_dict_pipaxing_002"
+    },
+    {
+      "drill_id": "d_dict_pipaxing_003",
+      "genre": "poetry",
+      "quote_text": "别有幽愁暗恨生，此时无声胜有声。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "她转动琴轴拨了三两声弦，还没成曲调就先有了情意。弦声低沉压抑，声声含着情思，像在诉说一生的不得志。她低眉随手慢慢地弹，说尽了心中无限的心事。轻拢慢捻又抹又挑，先弹《霓裳》后弹《六幺》。大弦粗重像急雨，小弦细促像私语。粗重细促交错弹奏，就像大珠小珠落满玉盘。像黄莺在花下啼叫那样婉转流利，又像幽咽的泉水在冰下流淌。泉水冰冷，弦声涩滞，渐渐凝住不通，声音暂时停歇。另有一种幽愁暗恨升起，此时无声却胜过了有声。银瓶突然破裂，水浆迸射，带甲的骑兵冲出，刀枪齐鸣。曲子终了，她用拨子在琵琶中心一划，四弦一声像撕裂绸帛。东西两处的船只都静悄悄地没有人说话，只看见江心一轮秋月泛着白光。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "别有幽愁暗恨生，此时无声胜有声。",
+      "audio_key": "d_dict_pipaxing_003"
+    },
+    {
+      "drill_id": "d_dict_pipaxing_004",
+      "genre": "poetry",
+      "quote_text": "东船西舫悄无言，唯见江心秋月白。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "她转动琴轴拨了三两声弦，还没成曲调就先有了情意。弦声低沉压抑，声声含着情思，像在诉说一生的不得志。她低眉随手慢慢地弹，说尽了心中无限的心事。轻拢慢捻又抹又挑，先弹《霓裳》后弹《六幺》。大弦粗重像急雨，小弦细促像私语。粗重细促交错弹奏，就像大珠小珠落满玉盘。像黄莺在花下啼叫那样婉转流利，又像幽咽的泉水在冰下流淌。泉水冰冷，弦声涩滞，渐渐凝住不通，声音暂时停歇。另有一种幽愁暗恨升起，此时无声却胜过了有声。银瓶突然破裂，水浆迸射，带甲的骑兵冲出，刀枪齐鸣。曲子终了，她用拨子在琵琶中心一划，四弦一声像撕裂绸帛。东西两处的船只都静悄悄地没有人说话，只看见江心一轮秋月泛着白光。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "东船西舫悄无言，唯见江心秋月白。",
+      "audio_key": "d_dict_pipaxing_004"
+    },
+    {
+      "drill_id": "d_dict_pipaxing_005",
+      "genre": "poetry",
+      "quote_text": "同是天涯沦落人，相逢何必曾相识！",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "我听了琵琶声已经叹息，又听了这番话更加叹息。同样是沦落天涯的人，相逢何必曾经相识！我从去年离开京城，被贬谪到浔阳城卧病。浔阳地方偏僻没有音乐，终年听不到丝竹之声。住的地方靠近湓江，地势低洼潮湿，黄芦苦竹绕着宅子生长。这里早晚能听到什么呢？只有杜鹃的悲啼和猿猴的哀鸣。春江花开的早晨，秋月明亮的夜晚，我常常拿酒独自倾倒。难道没有山歌和村笛？声音嘈杂刺耳实在难听。今夜听你弹奏琵琶，如同听到仙乐，耳朵顿时清亮。请不要推辞，再坐下来弹一曲，我为你按曲调写成《琵琶行》。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "同是天涯沦落人，相逢何必曾相识！",
+      "audio_key": "d_dict_pipaxing_005"
+    },
+    {
+      "drill_id": "d_dict_pipaxing_006",
+      "genre": "poetry",
+      "quote_text": "座中泣下谁最多？江州司马青衫湿。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "她被我的话感动，久久地站立，又坐下把弦拧紧，弦声变得更加急促。凄凄切切不像刚才的声音，满座的人再听都掩面哭泣。座中谁的眼泪流得最多？江州司马的青衫都被打湿了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "座中泣下谁最多？江州司马青衫湿。",
+      "audio_key": "d_dict_pipaxing_006"
+    },
+    {
+      "drill_id": "d_dict_niannujiaochibihuaig_001",
+      "genre": "poetry",
+      "quote_text": "乱石穿空，惊涛拍岸，卷起千堆雪。",
+      "source": {
+        "work": "念奴娇·赤壁怀古",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "大江滚滚向东流去，波涛淘洗尽了千古风流人物。旧时营垒的西边，人们说就是三国周瑜大破曹军的赤壁。陡峭的乱石直插天空，惊人的巨浪拍打江岸，卷起千万堆雪白的浪花。江山壮丽如画，一时间涌现出多少英雄豪杰。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乱石穿空，惊涛拍岸，卷起千堆雪。",
+      "audio_key": "d_dict_niannujiaochibihuaig_001"
+    },
+    {
+      "drill_id": "d_dict_niannujiaochibihuaig_002",
+      "genre": "poetry",
+      "quote_text": "羽扇纶巾，谈笑间，樯橹灰飞烟灭。",
+      "source": {
+        "work": "念奴娇·赤壁怀古",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "遥想公瑾当年，小乔刚刚出嫁，英姿雄健，风度不凡。手摇羽扇，头戴纶巾，在谈笑之间，曹军的战船便灰飞烟灭。神游故国旧地，多情的恐怕会笑我，头发早就花白了。人生如同一场梦，且洒一杯酒祭奠江上的明月。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "羽扇纶巾，谈笑间，樯橹灰飞烟灭。",
+      "audio_key": "d_dict_niannujiaochibihuaig_002"
+    },
+    {
+      "drill_id": "d_dict_niannujiaochibihuaig_003",
+      "genre": "poetry",
+      "quote_text": "人生如梦，一尊还酹江月。",
+      "source": {
+        "work": "念奴娇·赤壁怀古",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "遥想公瑾当年，小乔刚刚出嫁，英姿雄健，风度不凡。手摇羽扇，头戴纶巾，在谈笑之间，曹军的战船便灰飞烟灭。神游故国旧地，多情的恐怕会笑我，头发早就花白了。人生如同一场梦，且洒一杯酒祭奠江上的明月。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人生如梦，一尊还酹江月。",
+      "audio_key": "d_dict_niannujiaochibihuaig_003"
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_001",
+      "genre": "poetry",
+      "quote_text": "舞榭歌台，风流总被，雨打风吹去。",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "历经千古的江山，再也找不到像孙仲谋那样的英雄了。当年的歌舞楼台，风流余韵，都已被雨打风吹而去。斜阳照着草树，普通的街巷，人们说刘裕曾经在这里居住。想当年，他金戈铁马，气势像猛虎一样吞并万里。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "舞榭歌台，风流总被，雨打风吹去。",
+      "audio_key": "d_dict_yongyulejingkoubeigu_001"
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_002",
+      "genre": "poetry",
+      "quote_text": "想当年，金戈铁马，气吞万里如虎。",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "历经千古的江山，再也找不到像孙仲谋那样的英雄了。当年的歌舞楼台，风流余韵，都已被雨打风吹而去。斜阳照着草树，普通的街巷，人们说刘裕曾经在这里居住。想当年，他金戈铁马，气势像猛虎一样吞并万里。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "想当年，金戈铁马，气吞万里如虎。",
+      "audio_key": "d_dict_yongyulejingkoubeigu_002"
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_003",
+      "genre": "poetry",
+      "quote_text": "元嘉草草，封狼居胥，赢得仓皇北顾。",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "元嘉年间草率北伐，想建立封狼居胥的功业，却落得仓皇南逃、屡屡北望追兵。四十三年过去了，遥望中原，还记得扬州路上的烽火。真不忍心回首，佛狸祠下，一片乌鸦啄食祭品和社日鼓声。靠谁来问：廉颇老了，饭量还好吗？",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "元嘉草草，封狼居胥，赢得仓皇北顾。",
+      "audio_key": "d_dict_yongyulejingkoubeigu_003"
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_004",
+      "genre": "poetry",
+      "quote_text": "凭谁问，廉颇老矣，尚能饭否？",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "元嘉年间草率北伐，想建立封狼居胥的功业，却落得仓皇南逃、屡屡北望追兵。四十三年过去了，遥望中原，还记得扬州路上的烽火。真不忍心回首，佛狸祠下，一片乌鸦啄食祭品和社日鼓声。靠谁来问：廉颇老了，饭量还好吗？",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "凭谁问，廉颇老矣，尚能饭否？",
+      "audio_key": "d_dict_yongyulejingkoubeigu_004"
+    }
+  ]
+}

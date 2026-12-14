@@ -123,14 +123,14 @@ export function SettingsPage() {
     const next = generateSyncKey(32);
     handleSyncKeyChange(next);
     setSyncError(null);
-    setSyncStatus('已生成新的 32 位高熵同步口令，请妥善保存并在另一端粘贴使用。');
+    setSyncStatus('已生成新的 32 位跨端同步口令，请妥善保存并在另一端粘贴使用。');
   };
 
   const handleCopyKey = async () => {
     if (!syncKey.trim()) return;
     try {
       await navigator.clipboard.writeText(syncKey.trim());
-      setSyncStatus('已复制 Sync Key 到剪贴板');
+      setSyncStatus('已复制跨端同步口令到剪贴板');
     } catch {
       setSyncError('无法访问剪贴板，请手动全选复制');
     }
@@ -152,10 +152,10 @@ export function SettingsPage() {
         setMissingPackIds(res.summary.missingPackIds);
       }
       const actionLabels: Record<typeof res.action, string> = {
-        up_to_date: '云端与本地已是最新一致状态（304 Not Modified，无需重复上传）',
+        up_to_date: '云端与本地已是最新一致状态（无需重复上传）',
         pulled_only: '已从云端拉取并合并最新学习进度',
         pushed_initial: '云端暂无记录，已将本机进度首次上传至云端',
-        pushed_local_changes: '云端无新变更（304），已将本机新增进度推送至云端',
+        pushed_local_changes: '云端无新变更，已将本机新增进度推送至云端',
         merged_and_pushed: '已完成双向合并并将最新进度回传云端',
       };
       setSyncStatus(actionLabels[res.action]);
@@ -179,7 +179,7 @@ export function SettingsPage() {
         setSyncEtag(res.etag);
         setSyncUpdatedAt(res.updatedAt);
         setSyncBackend(res.backend);
-        setSyncStatus('云端数据未发生变化（304 Not Modified）');
+        setSyncStatus('云端数据未发生变化，当前已是最新');
       } else if (res.status === 'not_found') {
         setSyncStatus('该同步口令在云端暂无备份记录，请先点击上传或双向同步');
       } else {
@@ -354,9 +354,9 @@ export function SettingsPage() {
 
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <div>
-                <div className="text-sm">FSRS 复习间隔微调（Fuzz）</div>
+                <div className="text-sm">复习时间随机微调</div>
                 <div className="text-xs text-[var(--sd-text-muted)]">
-                  开启后会在到期日附近轻微随机打散（默认关闭以保证双端绝对一致）
+                  开启后会在到期日附近轻微随机打散，防止集中堆积（默认关闭以保持双端调度一致）
                 </div>
               </div>
               <input
@@ -381,7 +381,7 @@ export function SettingsPage() {
               <div>
                 <h2 className="text-sm font-semibold flex items-center gap-1.5">
                   <CalendarClock className="w-4 h-4 text-[var(--sd-primary)]" />
-                  中高考倒计时徽章（Dashboard 展示）
+                  中高考倒计时（首页展示）
                 </h2>
                 <p className="text-xs text-[var(--sd-text-muted)] mt-1">
                   严格按北京时间（UTC+08:00）计算，支持导出/云同步跨端互通。
@@ -524,7 +524,7 @@ export function SettingsPage() {
 
           <div className="space-y-2">
             <label htmlFor="sync-key-input" className="text-xs font-medium text-[var(--sd-text-secondary)] block">
-              高熵 Sync Key（24–128 位 [A-Za-z0-9_-]，通过 X-Sync-Key 请求头加密哈希验证）
+              跨端同步口令（用于 Web 与手机端互传进度，可点击生成或复制）
             </label>
             <div className="flex gap-2">
               <input
@@ -540,7 +540,7 @@ export function SettingsPage() {
               <button
                 type="button"
                 onClick={handleGenerateKey}
-                title="生成 32 位高熵 Sync Key"
+                title="生成 32 位跨端同步口令"
                 className="px-3 py-2 text-xs font-medium border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] hover:border-[var(--sd-primary)] rounded inline-flex items-center gap-1 shrink-0"
               >
                 <KeyRound className="w-3.5 h-3.5" />

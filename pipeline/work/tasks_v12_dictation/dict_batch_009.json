@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_009",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_009.json",
+  "drill_count": 25,
+  "prose_count": 0,
+  "poetry_count": 25,
+  "items": [
+    {
+      "drill_id": "d_dict_jiangchengziyimaozhe_001",
+      "genre": "poetry",
+      "quote_text": "十年生死两茫茫，不思量，自难忘。",
+      "source": {
+        "work": "江城子·乙卯正月二十日夜记梦",
+        "author": "苏轼",
+        "dynasty": "宋代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "十年生死相隔，彼此音讯渺茫。不用刻意思念，本来就难以忘怀。千里之外那座孤坟，没有地方可以诉说心中的凄凉。即使相逢恐怕你也认不出我了，我已灰尘满面，两鬓如霜。\n昨夜在朦胧的梦中忽然回到了家乡，你正在小窗前对镜梳妆。你我相对无言，只有泪水流淌千行。料想那年年令我伤心断肠的地方，就是明月照着的夜晚，那长着小松树的山冈。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "十年生死两茫茫，不思量，自难忘。",
+      "audio_key": "d_dict_jiangchengziyimaozhe_001"
+    },
+    {
+      "drill_id": "d_dict_jiangchengziyimaozhe_002",
+      "genre": "poetry",
+      "quote_text": "相顾无言，惟有泪千行。料得年年肠断处，明月夜，短松冈。",
+      "source": {
+        "work": "江城子·乙卯正月二十日夜记梦",
+        "author": "苏轼",
+        "dynasty": "宋代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "十年生死相隔，彼此音讯渺茫。不用刻意思念，本来就难以忘怀。千里之外那座孤坟，没有地方可以诉说心中的凄凉。即使相逢恐怕你也认不出我了，我已灰尘满面，两鬓如霜。\n昨夜在朦胧的梦中忽然回到了家乡，你正在小窗前对镜梳妆。你我相对无言，只有泪水流淌千行。料想那年年令我伤心断肠的地方，就是明月照着的夜晚，那长着小松树的山冈。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "相顾无言，惟有泪千行。料得年年肠断处，明月夜，短松冈。",
+      "audio_key": "d_dict_jiangchengziyimaozhe_002"
+    },
+    {
+      "drill_id": "d_dict_yangexing_001",
+      "genre": "poetry",
+      "quote_text": "战士军前半死生，美人帐下犹歌舞。",
+      "source": {
+        "work": "燕歌行",
+        "author": "高适",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "唐朝东北边境战火频仍，将士们辞别家园去讨伐凶残的敌人。\n男子汉本来就看重在沙场上纵横驰骋，天子又格外赐予礼遇恩宠。\n（大军）敲钲击鼓奔赴山海关，旌旗在碣石山间曲折连绵地行进。\n校尉送来的紧急军书飞越浩瀚沙漠，单于打猎的火光照亮了狼山。\n山河萧条，直到边境的尽头，胡人的骑兵仗势侵犯，如狂风骤雨般袭来。\n士兵们在阵前殊死搏斗、伤亡过半，将帅的营帐里美人还在轻歌曼舞。\n深秋时节大漠上塞外的衰草枯萎，落日下孤城中能战之士越来越少。\n将士身受朝廷恩遇却常常轻敌冒进，在关山力战至力量耗尽也没能解围。\n身披铁甲远戍边疆辛苦劳累已久，家中的妻子定在离别后泪如玉箸（日夜啼哭）。\n少妇在城南思念征人肝肠寸断，征人在蓟北遥望故乡空自回首。\n边境动荡飘摇，哪里能够度越（赴归），绝远之地一片苍茫，还有什么。\n从早到晚杀气腾腾，凝成浓重的战云；彻夜只听得寒风中传来刁斗的敲击声。\n将士们相视而看，雪白的刀刃上血迹纷纷，以死报国从来哪是为了个人功勋。\n你没看见沙场征战的艰苦，至今人们还思念着那位爱护士卒的汉代名将李广。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "战士军前半死生，美人帐下犹歌舞。",
+      "audio_key": "d_dict_yangexing_001"
+    },
+    {
+      "drill_id": "d_dict_yangexing_002",
+      "genre": "poetry",
+      "quote_text": "君不见沙场征战苦，至今犹忆李将军。",
+      "source": {
+        "work": "燕歌行",
+        "author": "高适",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "唐朝东北边境战火频仍，将士们辞别家园去讨伐凶残的敌人。\n男子汉本来就看重在沙场上纵横驰骋，天子又格外赐予礼遇恩宠。\n（大军）敲钲击鼓奔赴山海关，旌旗在碣石山间曲折连绵地行进。\n校尉送来的紧急军书飞越浩瀚沙漠，单于打猎的火光照亮了狼山。\n山河萧条，直到边境的尽头，胡人的骑兵仗势侵犯，如狂风骤雨般袭来。\n士兵们在阵前殊死搏斗、伤亡过半，将帅的营帐里美人还在轻歌曼舞。\n深秋时节大漠上塞外的衰草枯萎，落日下孤城中能战之士越来越少。\n将士身受朝廷恩遇却常常轻敌冒进，在关山力战至力量耗尽也没能解围。\n身披铁甲远戍边疆辛苦劳累已久，家中的妻子定在离别后泪如玉箸（日夜啼哭）。\n少妇在城南思念征人肝肠寸断，征人在蓟北遥望故乡空自回首。\n边境动荡飘摇，哪里能够度越（赴归），绝远之地一片苍茫，还有什么。\n从早到晚杀气腾腾，凝成浓重的战云；彻夜只听得寒风中传来刁斗的敲击声。\n将士们相视而看，雪白的刀刃上血迹纷纷，以死报国从来哪是为了个人功勋。\n你没看见沙场征战的艰苦，至今人们还思念着那位爱护士卒的汉代名将李广。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "君不见沙场征战苦，至今犹忆李将军。",
+      "audio_key": "d_dict_yangexing_002"
+    },
+    {
+      "drill_id": "d_dict_lipingkonghouyin_001",
+      "genre": "poetry",
+      "quote_text": "昆山玉碎凤凰叫，芙蓉泣露香兰笑。",
+      "source": {
+        "work": "李凭箜篌引",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "用吴地之丝、蜀地之桐制成的箜篌，在深秋时节弹奏起来，空旷山野间的流云为之凝滞，颓然堆积、不再飘流。\n湘妃对竹挥泪，素女也愁容满面，原来是李凭在京城长安弹奏箜篌。\n乐声时而像昆仑山上美玉碎裂般清脆，时而像凤凰长鸣般悠扬；时而像带露的芙蓉幽幽哭泣，时而像盛开的香兰盈盈含笑。\n乐声融化了长安城十二座城门前的清冷寒气，二十三根丝弦（的乐音）惊动了天上的紫皇。\n乐声传到女娲炼石补天的地方，石头为之震破，引出漫天秋雨。\n（乐师技艺精妙，仿佛）梦中进入神山，把技艺传授给善弹箜篌的神妪，老鱼在波中跳跃，瘦蛟也随之起舞。\n月宫中的吴刚彻夜不眠，倚着桂树听得入迷；露珠斜斜飞洒，打湿了月中的寒兔。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "昆山玉碎凤凰叫，芙蓉泣露香兰笑。",
+      "audio_key": "d_dict_lipingkonghouyin_001"
+    },
+    {
+      "drill_id": "d_dict_lipingkonghouyin_002",
+      "genre": "poetry",
+      "quote_text": "女娲炼石补天处，石破天惊逗秋雨。",
+      "source": {
+        "work": "李凭箜篌引",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "用吴地之丝、蜀地之桐制成的箜篌，在深秋时节弹奏起来，空旷山野间的流云为之凝滞，颓然堆积、不再飘流。\n湘妃对竹挥泪，素女也愁容满面，原来是李凭在京城长安弹奏箜篌。\n乐声时而像昆仑山上美玉碎裂般清脆，时而像凤凰长鸣般悠扬；时而像带露的芙蓉幽幽哭泣，时而像盛开的香兰盈盈含笑。\n乐声融化了长安城十二座城门前的清冷寒气，二十三根丝弦（的乐音）惊动了天上的紫皇。\n乐声传到女娲炼石补天的地方，石头为之震破，引出漫天秋雨。\n（乐师技艺精妙，仿佛）梦中进入神山，把技艺传授给善弹箜篌的神妪，老鱼在波中跳跃，瘦蛟也随之起舞。\n月宫中的吴刚彻夜不眠，倚着桂树听得入迷；露珠斜斜飞洒，打湿了月中的寒兔。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "女娲炼石补天处，石破天惊逗秋雨。",
+      "audio_key": "d_dict_lipingkonghouyin_002"
+    },
+    {
+      "drill_id": "d_dict_jinse_001",
+      "genre": "poetry",
+      "quote_text": "锦瑟无端五十弦，一弦一柱思华年。",
+      "source": {
+        "work": "锦瑟",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "锦瑟啊，你为什么无缘无故有五十根弦？每一弦、每一柱都令人追忆那青春年华。\n（我）像庄子梦见自己化身蝴蝶，醒来怅然，梦与真难以分辨；（又）像望帝把伤春的深情寄托给啼血的杜鹃。\n明月映照沧海，鲛人泣泪成珠；蓝田山上日光和暖，美玉升起朦胧的烟霭（可望而不可即）。\n这份情感哪里需要等到今天才成为追忆？只是在当时就已经令人怅惘迷惘了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "锦瑟无端五十弦，一弦一柱思华年。",
+      "audio_key": "d_dict_jinse_001"
+    },
+    {
+      "drill_id": "d_dict_jinse_002",
+      "genre": "poetry",
+      "quote_text": "庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
+      "source": {
+        "work": "锦瑟",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "锦瑟啊，你为什么无缘无故有五十根弦？每一弦、每一柱都令人追忆那青春年华。\n（我）像庄子梦见自己化身蝴蝶，醒来怅然，梦与真难以分辨；（又）像望帝把伤春的深情寄托给啼血的杜鹃。\n明月映照沧海，鲛人泣泪成珠；蓝田山上日光和暖，美玉升起朦胧的烟霭（可望而不可即）。\n这份情感哪里需要等到今天才成为追忆？只是在当时就已经令人怅惘迷惘了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
+      "audio_key": "d_dict_jinse_002"
+    },
+    {
+      "drill_id": "d_dict_jinse_003",
+      "genre": "poetry",
+      "quote_text": "沧海月明珠有泪，蓝田日暖玉生烟。",
+      "source": {
+        "work": "锦瑟",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "锦瑟啊，你为什么无缘无故有五十根弦？每一弦、每一柱都令人追忆那青春年华。\n（我）像庄子梦见自己化身蝴蝶，醒来怅然，梦与真难以分辨；（又）像望帝把伤春的深情寄托给啼血的杜鹃。\n明月映照沧海，鲛人泣泪成珠；蓝田山上日光和暖，美玉升起朦胧的烟霭（可望而不可即）。\n这份情感哪里需要等到今天才成为追忆？只是在当时就已经令人怅惘迷惘了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "沧海月明珠有泪，蓝田日暖玉生烟。",
+      "audio_key": "d_dict_jinse_003"
+    },
+    {
+      "drill_id": "d_dict_shufen_001",
+      "genre": "poetry",
+      "quote_text": "楼船夜雪瓜洲渡，铁马秋风大散关。",
+      "source": {
+        "work": "书愤",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "年轻时哪里知道世事的艰难，北望中原，收复故土的豪情壮志坚定如山。\n（犹记）雪夜中高大的战船（巡弋）瓜洲渡，秋风里披甲的战马（驰骋）大散关。\n白白地把自己比作守边卫国的塞上长城，如今对镜自照，衰疏的鬓发已经斑白。\n（诸葛亮的）《出师表》一篇真可名传后世，千年以来谁能与他相提并论（不相上下）呢！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "楼船夜雪瓜洲渡，铁马秋风大散关。",
+      "audio_key": "d_dict_shufen_001"
+    },
+    {
+      "drill_id": "d_dict_shufen_002",
+      "genre": "poetry",
+      "quote_text": "出师一表真名世，千载谁堪伯仲间。",
+      "source": {
+        "work": "书愤",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "年轻时哪里知道世事的艰难，北望中原，收复故土的豪情壮志坚定如山。\n（犹记）雪夜中高大的战船（巡弋）瓜洲渡，秋风里披甲的战马（驰骋）大散关。\n白白地把自己比作守边卫国的塞上长城，如今对镜自照，衰疏的鬓发已经斑白。\n（诸葛亮的）《出师表》一篇真可名传后世，千年以来谁能与他相提并论（不相上下）呢！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "出师一表真名世，千载谁堪伯仲间。",
+      "audio_key": "d_dict_shufen_002"
+    },
+    {
+      "drill_id": "d_dict_mang_001",
+      "genre": "poetry",
+      "quote_text": "桑之未落，其叶沃若。",
+      "source": {
+        "work": "氓",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "桑树还没有落叶的时候，它的叶子（润泽）有光泽。唉，斑鸠啊，不要贪吃那桑葚！唉，姑娘啊，不要同男子沉溺于爱情！男子沉溺于爱情，还可以解脱；女子沉溺于爱情，就无法解脱了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "桑之未落，其叶沃若。",
+      "audio_key": "d_dict_mang_001"
+    },
+    {
+      "drill_id": "d_dict_mang_002",
+      "genre": "poetry",
+      "quote_text": "女也不爽，士贰其行。士也罔极，二三其德。",
+      "source": {
+        "work": "氓",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "桑树落叶的时候，它的叶子枯黄（纷纷）凋落。自从我嫁到你家，多年来过着贫苦（的生活）。淇水水势浩大，（水花）打湿了车上的布幔。（我）女子没有什么差错，（是）男子前后行为不一致。男子（的心思）没有定准，（对你的爱恋）三心二意（品德反复无常）。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "女也不爽，士贰其行。士也罔极，二三其德。",
+      "audio_key": "d_dict_mang_002"
+    },
+    {
+      "drill_id": "d_dict_mang_003",
+      "genre": "poetry",
+      "quote_text": "总角之宴，言笑晏晏。信誓旦旦，不思其反。",
+      "source": {
+        "work": "氓",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "（本想同你）白头到老，（但）老（了）却使我怨恨。淇水再宽（总）有个岸，低湿的洼地再大（总）有个边。（回想）少年时代（我们）一起愉快地玩耍，尽情地说说笑笑。当年的海誓山盟诚恳清晰，没料想你竟违反了（誓言）。你违反誓言（却）不加考虑，（那）就算了吧！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "总角之宴，言笑晏晏。信誓旦旦，不思其反。",
+      "audio_key": "d_dict_mang_003"
+    },
+    {
+      "drill_id": "d_dict_lisaojiexuan_001",
+      "genre": "poetry",
+      "quote_text": "纷吾既有此内美兮，又重之以修能。",
+      "source": {
+        "work": "离骚（节选）",
+        "author": "屈原",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "（我是）古帝颛顼高阳氏的后代子孙啊，我已去世的父亲字伯庸。岁星在寅那一年的孟春正月啊，恰在庚寅之日我降生人间。父亲仔细观察、估量我初生的气度啊，一开始就赐给我美好的名字。父亲给我取名叫正则啊，又给我取字叫灵均。上天既赋予我这么多内在的美质啊，又加上我优异的才能。（我）披上江离和幽香的白芷啊，又编结秋兰作为佩饰。（光阴似流水）我总怕追赶不上啊，担心岁月不等待我。清晨我到山坡上拔取木兰啊，傍晚我在水洲中采摘宿莽。日月匆匆运行从不停留啊，春天和秋天依次交替。想到草木不断地飘零凋落啊，唯恐美人（君王）渐渐衰老。为什么不趁着壮年抛弃秽恶的（德行）啊，何不改变这种不善的法度？乘上骏马纵横驰骋吧，来，我愿为你在前面引导开路！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "纷吾既有此内美兮，又重之以修能。",
+      "audio_key": "d_dict_lisaojiexuan_001"
+    },
+    {
+      "drill_id": "d_dict_lisaojiexuan_002",
+      "genre": "poetry",
+      "quote_text": "日月忽其不淹兮，春与秋其代序。",
+      "source": {
+        "work": "离骚（节选）",
+        "author": "屈原",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "（我是）古帝颛顼高阳氏的后代子孙啊，我已去世的父亲字伯庸。岁星在寅那一年的孟春正月啊，恰在庚寅之日我降生人间。父亲仔细观察、估量我初生的气度啊，一开始就赐给我美好的名字。父亲给我取名叫正则啊，又给我取字叫灵均。上天既赋予我这么多内在的美质啊，又加上我优异的才能。（我）披上江离和幽香的白芷啊，又编结秋兰作为佩饰。（光阴似流水）我总怕追赶不上啊，担心岁月不等待我。清晨我到山坡上拔取木兰啊，傍晚我在水洲中采摘宿莽。日月匆匆运行从不停留啊，春天和秋天依次交替。想到草木不断地飘零凋落啊，唯恐美人（君王）渐渐衰老。为什么不趁着壮年抛弃秽恶的（德行）啊，何不改变这种不善的法度？乘上骏马纵横驰骋吧，来，我愿为你在前面引导开路！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "日月忽其不淹兮，春与秋其代序。",
+      "audio_key": "d_dict_lisaojiexuan_002"
+    },
+    {
+      "drill_id": "d_dict_lisaojiexuan_003",
+      "genre": "poetry",
+      "quote_text": "惟草木之零落兮，恐美人之迟暮。",
+      "source": {
+        "work": "离骚（节选）",
+        "author": "屈原",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "（我是）古帝颛顼高阳氏的后代子孙啊，我已去世的父亲字伯庸。岁星在寅那一年的孟春正月啊，恰在庚寅之日我降生人间。父亲仔细观察、估量我初生的气度啊，一开始就赐给我美好的名字。父亲给我取名叫正则啊，又给我取字叫灵均。上天既赋予我这么多内在的美质啊，又加上我优异的才能。（我）披上江离和幽香的白芷啊，又编结秋兰作为佩饰。（光阴似流水）我总怕追赶不上啊，担心岁月不等待我。清晨我到山坡上拔取木兰啊，傍晚我在水洲中采摘宿莽。日月匆匆运行从不停留啊，春天和秋天依次交替。想到草木不断地飘零凋落啊，唯恐美人（君王）渐渐衰老。为什么不趁着壮年抛弃秽恶的（德行）啊，何不改变这种不善的法度？乘上骏马纵横驰骋吧，来，我愿为你在前面引导开路！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "惟草木之零落兮，恐美人之迟暮。",
+      "audio_key": "d_dict_lisaojiexuan_003"
+    },
+    {
+      "drill_id": "d_dict_kongquedongnanfeibin_001",
+      "genre": "poetry",
+      "quote_text": "君当作磐石，妾当作蒲苇，蒲苇纫如丝，磐石无转移。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "新妇对府吏说：“多谢你（这样）深厚真挚的情意！既然承蒙你记着我，（就）盼望你不久来（接我）。你应当做磐石，我应当做蒲苇，蒲苇（像丝一样）柔韧结实，磐石坚固永不转移。（只是）我有一个亲哥哥，性情行为暴躁如雷，恐怕不会依从我的心意，（想到这里）心如油煎。”举手告别，怅惘忧伤，二人的感情同样依依不舍。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "君当作磐石，妾当作蒲苇，蒲苇纫如丝，磐石无转移。",
+      "audio_key": "d_dict_kongquedongnanfeibin_001"
+    },
+    {
+      "drill_id": "d_dict_shudaonan_001",
+      "genre": "poetry",
+      "quote_text": "地崩山摧壮士死，然后天梯石栈相钩连。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "哎呀呀，多么高峻多么伟岸！蜀道难走啊，比登上青天还难！蚕丛和鱼凫（两位远古的蜀王），建立蜀国的年代多么渺茫不清。（从那以来）约有四万八千年了吧，（蜀地）不与秦地来往通婚人烟。（长安）西面有太白山挡住（去蜀的）去路，只有（一条飞鸟能通过的）小路，（沿这条山路）可以横越峨眉山顶。（传说“五丁开山”时）山崩地裂壮士（被压）死亡，（从此）才有高梯（似的山岭）和栈道互相钩连。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "地崩山摧壮士死，然后天梯石栈相钩连。",
+      "audio_key": "d_dict_shudaonan_001"
+    },
+    {
+      "drill_id": "d_dict_shudaonan_002",
+      "genre": "poetry",
+      "quote_text": "黄鹤之飞尚不得过，猿猱欲度愁攀援。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "（蜀山的）上面有迫使（载着太阳的）六龙（之车）回转的高峰，下面有波浪冲激、曲折迂回的川流。善飞的黄鹤尚且飞不过去，善攀援的猿猴想过去也愁于攀援。青泥岭（的山路）多么曲折盘旋，百步之内就有九道弯萦绕着山岩。（行人）可以摸到参星、经过井星，仰着头屏住呼吸，用手抚着胸口坐下来长叹。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "黄鹤之飞尚不得过，猿猱欲度愁攀援。",
+      "audio_key": "d_dict_shudaonan_002"
+    },
+    {
+      "drill_id": "d_dict_shudaonan_003",
+      "genre": "poetry",
+      "quote_text": "飞湍瀑流争喧豗，砯崖转石万壑雷。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "绵延的山峰离天不到一尺，枯松倒挂着倚靠在绝壁上。飞泻的急流和瀑布争相喧闹（轰鸣），（水流）冲击山崖使石头翻滚，像万山谷中响起雷声。蜀道竟这样艰险，唉，你这远方的人为什么（非要）到这里来呢！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "飞湍瀑流争喧豗，砯崖转石万壑雷。",
+      "audio_key": "d_dict_shudaonan_003"
+    },
+    {
+      "drill_id": "d_dict_shudaonan_004",
+      "genre": "poetry",
+      "quote_text": "剑阁峥嵘而崔嵬，一夫当关，万夫莫开。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "剑阁（所在之处）峥嵘高峻，一个人把守关口，一万人也攻不开。（如果）守关的不是（国君的）亲信，（他）就会变成豺狼（一样的祸患）。（行人）早晨躲避猛虎，晚上躲避长蛇；它们磨快牙齿吸吮人血，杀死的人多得像乱麻。锦官城虽然说快乐，不如早早回家。蜀道难走啊，比登上青天还难，（我）转身向西眺望，不由得长长地叹息！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "剑阁峥嵘而崔嵬，一夫当关，万夫莫开。",
+      "audio_key": "d_dict_shudaonan_004"
+    },
+    {
+      "drill_id": "d_dict_shuxiang_001",
+      "genre": "poetry",
+      "quote_text": "映阶碧草自春色，隔叶黄鹂空好音。",
+      "source": {
+        "work": "蜀相",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "诸葛丞相的祠堂到哪里去寻找？在锦官城外苍翠茂密的柏树林中。映照台阶的碧草自顾自地呈现春色，藏在树叶深处的黄鹂徒然唱出好听的歌声。（先主刘备）三顾茅庐，屡次同（诸葛亮）商讨天下大计；辅佐两朝（先主开创基业、后主匡济危局），（表现出）老臣的忠心。可惜出师伐魏还没有取得胜利就病死军中，永远使后代英雄（感怀）泪满衣襟。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "映阶碧草自春色，隔叶黄鹂空好音。",
+      "audio_key": "d_dict_shuxiang_001"
+    },
+    {
+      "drill_id": "d_dict_shuxiang_002",
+      "genre": "poetry",
+      "quote_text": "三顾频烦天下计，两朝开济老臣心。",
+      "source": {
+        "work": "蜀相",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "诸葛丞相的祠堂到哪里去寻找？在锦官城外苍翠茂密的柏树林中。映照台阶的碧草自顾自地呈现春色，藏在树叶深处的黄鹂徒然唱出好听的歌声。（先主刘备）三顾茅庐，屡次同（诸葛亮）商讨天下大计；辅佐两朝（先主开创基业、后主匡济危局），（表现出）老臣的忠心。可惜出师伐魏还没有取得胜利就病死军中，永远使后代英雄（感怀）泪满衣襟。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "三顾频烦天下计，两朝开济老臣心。",
+      "audio_key": "d_dict_shuxiang_002"
+    },
+    {
+      "drill_id": "d_dict_shuxiang_003",
+      "genre": "poetry",
+      "quote_text": "出师未捷身先死，长使英雄泪满襟。",
+      "source": {
+        "work": "蜀相",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "诸葛丞相的祠堂到哪里去寻找？在锦官城外苍翠茂密的柏树林中。映照台阶的碧草自顾自地呈现春色，藏在树叶深处的黄鹂徒然唱出好听的歌声。（先主刘备）三顾茅庐，屡次同（诸葛亮）商讨天下大计；辅佐两朝（先主开创基业、后主匡济危局），（表现出）老臣的忠心。可惜出师伐魏还没有取得胜利就病死军中，永远使后代英雄（感怀）泪满衣襟。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "出师未捷身先死，长使英雄泪满襟。",
+      "audio_key": "d_dict_shuxiang_003"
+    }
+  ]
+}

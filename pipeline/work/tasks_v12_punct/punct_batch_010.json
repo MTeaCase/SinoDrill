@@ -1,0 +1,927 @@
+{
+  "schema_version": 1,
+  "batch_id": "punct_batch_010",
+  "task_type": "punctuation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_punct/punct_batch_010.json",
+  "drill_count": 25,
+  "textbook_count": 0,
+  "extracurricular_count": 25,
+  "items": [
+    {
+      "drill_id": "d_punct_zuozhuan_014",
+      "raw_text": "夫晋国将守唐叔之所受法度以经纬其民卿大夫以序守之民是以能尊其贵贵是以能守其业",
+      "punctuated_text": "夫晋国将守唐叔之所受法度，以经纬其民，卿大夫以序守之。民是以能尊其贵，贵是以能守其业。",
+      "break_indices": [
+        12,
+        17,
+        24,
+        31
+      ],
+      "slashed_preview": "夫晋国将守唐叔之所受法度/以经纬其民/卿大夫以序守之/民是以能尊其贵/贵是以能守其业",
+      "suggested_candidate_slots": [
+        8,
+        12,
+        17,
+        20,
+        24,
+        26,
+        31
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "晋国应该遵守唐叔传下来的法度，作为百姓的准则，卿大夫按照他们的位次来维护它，百姓才能尊敬贵人，贵人因此能保守他们的家业。",
+      "source": {
+        "work": "左传·昭公二十九年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫晋国将守唐叔之所受法度，以经纬其民，卿大夫以序守之。民是以能尊其贵，贵是以能守其业。",
+      "audio_key": "d_punct_zuozhuan_014"
+    },
+    {
+      "drill_id": "d_punct_zhanguoce_014",
+      "raw_text": "今山东之主不知秦之即己也而尚相斗两敝而归其国于秦知不如禽远矣愿王熟虑之也",
+      "punctuated_text": "今山东之主不知秦之即己也，而尚相斗两敝，而归其国于秦，知不如禽远矣。愿王熟虑之也。",
+      "break_indices": [
+        12,
+        18,
+        24,
+        30
+      ],
+      "slashed_preview": "今山东之主不知秦之即己也/而尚相斗两敝/而归其国于秦/知不如禽远矣/愿王熟虑之也",
+      "suggested_candidate_slots": [
+        5,
+        12,
+        18,
+        20,
+        22,
+        24,
+        30
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "如今山东六国的君主不知道秦国正在靠近自己，而且互裙争斗两败俱伤，最终使自己的国家归于秦国，智慧比野兽差远了，希望君王仔细考虑一下这些事。",
+      "source": {
+        "work": "战国策·赵一",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今山东之主不知秦之即己也，而尚相斗两敝，而归其国于秦，知不如禽远矣。愿王熟虑之也。",
+      "audio_key": "d_punct_zhanguoce_014"
+    },
+    {
+      "drill_id": "d_punct_zizhitongjian_014",
+      "raw_text": "若以其诛武三思父子而嘉之则兴兵以诛奸臣而尊君父可也今欲自取之是与三思竞为逆也又足嘉乎",
+      "punctuated_text": "若以其诛武三思父子而嘉之，则兴兵以诛奸臣而尊君父可也；今欲自取之，是与三思竞为逆也，又足嘉乎！",
+      "break_indices": [
+        12,
+        25,
+        30,
+        38
+      ],
+      "slashed_preview": "若以其诛武三思父子而嘉之/则兴兵以诛奸臣而尊君父可也/今欲自取之/是与三思竞为逆也/又足嘉乎",
+      "suggested_candidate_slots": [
+        2,
+        9,
+        12,
+        25,
+        27,
+        30,
+        38
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "嘉奖他起兵诛杀武三思父子是可以，但只有在他起兵铲除奸臣是为了尊崇皇帝的时候才可以这样做。现在他是为了自己当皇帝，那就只能说明他与武三思一样，都是图谋不轨的乱臣贼子，对这样的人还值得立谥嘉奖吗！",
+      "source": {
+        "work": "资治通鉴·唐纪二十六",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若以其诛武三思父子而嘉之，则兴兵以诛奸臣而尊君父可也；今欲自取之，是与三思竞为逆也，又足嘉乎！",
+      "audio_key": "d_punct_zizhitongjian_014"
+    },
+    {
+      "drill_id": "d_punct_shishuoxinyu_014",
+      "raw_text": "桓公将伐蜀在事诸贤咸以李势在蜀既久承藉累叶且形据上流三峡未易可克",
+      "punctuated_text": "桓公将伐蜀，在事诸贤咸以李势在蜀既久，承藉累叶，且形据上流，三峡未易可克。",
+      "break_indices": [
+        5,
+        17,
+        21,
+        26
+      ],
+      "slashed_preview": "桓公将伐蜀/在事诸贤咸以李势在蜀既久/承藉累叶/且形据上流/三峡未易可克",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        10,
+        17,
+        21,
+        26,
+        30
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "桓温将要讨伐蜀地，当时居官的贤明人士都认为李势在蜀地已经很久，继承了好几代的基业，而且地理形势又居上游，长江三峡不是轻易能够攻克的。",
+      "source": {
+        "work": "世说新语·识鉴",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "桓公将伐蜀，在事诸贤咸以李势在蜀既久，承藉累叶，且形据上流，三峡未易可克。",
+      "audio_key": "d_punct_shishuoxinyu_014"
+    },
+    {
+      "drill_id": "d_punct_mengzi_014",
+      "raw_text": "先生以利说秦楚之王秦楚之王悦于利以罢三军之师是三军之士乐罢而悦于利也",
+      "punctuated_text": "先生以利说秦楚之王，秦楚之王悦于利，以罢三军之师，是三军之士乐罢而悦于利也。",
+      "break_indices": [
+        9,
+        16,
+        22
+      ],
+      "slashed_preview": "先生以利说秦楚之王/秦楚之王悦于利/以罢三军之师/是三军之士乐罢而悦于利也",
+      "suggested_candidate_slots": [
+        3,
+        9,
+        12,
+        14,
+        16,
+        20,
+        22
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "先生以利害关系劝说秦楚两王，秦楚两国君王因对利感兴趣而罢兵，这就使三军官兵乐于罢兵而喜欢利。",
+      "source": {
+        "work": "孟子·告子下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "先生以利说秦楚之王，秦楚之王悦于利，以罢三军之师，是三军之士乐罢而悦于利也。",
+      "audio_key": "d_punct_mengzi_014"
+    },
+    {
+      "drill_id": "d_punct_hanfeizi_014",
+      "raw_text": "礼者所以貌情也群义之文章也君臣父子之交也贵贱贤不肖之所以别也",
+      "punctuated_text": "礼者，所以貌情也，群义之文章也，君臣父子之交也，贵贱贤不肖之所以别也。",
+      "break_indices": [
+        2,
+        7,
+        13,
+        20
+      ],
+      "slashed_preview": "礼者/所以貌情也/群义之文章也/君臣父子之交也/贵贱贤不肖之所以别也",
+      "suggested_candidate_slots": [
+        2,
+        7,
+        9,
+        13,
+        17,
+        20,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "礼是体现内心感情的，是各种义的有条理的表现，是用来规定君臣、父子之间的关系的。是表明贵贱、贤不肖之间的区别的。",
+      "source": {
+        "work": "韩非子·解老",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "礼者，所以貌情也，群义之文章也，君臣父子之交也，贵贱贤不肖之所以别也。",
+      "audio_key": "d_punct_hanfeizi_014"
+    },
+    {
+      "drill_id": "d_punct_lvshichunqiu_014",
+      "raw_text": "若此人也有势则必不自私矣处官则必不为污矣将众则必不挠北矣",
+      "punctuated_text": "若此人也，有势则必不自私矣，处官则必不为污矣，将众则必不挠北矣。",
+      "break_indices": [
+        4,
+        12,
+        20
+      ],
+      "slashed_preview": "若此人也/有势则必不自私矣/处官则必不为污矣/将众则必不挠北矣",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        9,
+        12,
+        15,
+        17,
+        20
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "像这样的人，有权势一定不会自私自利，居官一定不会贪赃枉法，率领军队一定不会屈服败逃。",
+      "source": {
+        "work": "吕氏春秋·仲冬纪",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若此人也，有势则必不自私矣，处官则必不为污矣，将众则必不挠北矣。",
+      "audio_key": "d_punct_lvshichunqiu_014"
+    },
+    {
+      "drill_id": "d_punct_shiji_015",
+      "raw_text": "夫割地包利五伯之所以覆军禽将而求也封侯贵戚汤武之所以放弑而争也",
+      "punctuated_text": "夫割地包利，五伯之所以覆军禽将而求也；封侯贵戚，汤武之所以放弑而争也。",
+      "break_indices": [
+        5,
+        17,
+        21
+      ],
+      "slashed_preview": "夫割地包利/五伯之所以覆军禽将而求也/封侯贵戚/汤武之所以放弑而争也",
+      "suggested_candidate_slots": [
+        5,
+        8,
+        10,
+        14,
+        17,
+        21,
+        25
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "获得割地、享受权利，正是春秋五霸不惜全军覆没、将领被俘的代价去追求的；使贵戚封侯，正是商汤、武王所以要起兵并采用流放甚至冒着弑君的罪名去争取的原因。",
+      "source": {
+        "work": "史记·苏秦列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫割地包利，五伯之所以覆军禽将而求也；封侯贵戚，汤武之所以放弑而争也。",
+      "audio_key": "d_punct_shiji_015"
+    },
+    {
+      "drill_id": "d_punct_zuozhuan_015",
+      "raw_text": "自颛顼以来不能纪远乃纪于近为民师而命以民事则不能故也",
+      "punctuated_text": "自颛顼以来，不能纪远，乃纪于近。为民师而命以民事，则不能故也。",
+      "break_indices": [
+        5,
+        9,
+        13,
+        21
+      ],
+      "slashed_preview": "自颛顼以来/不能纪远/乃纪于近/为民师而命以民事/则不能故也",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        9,
+        13,
+        16,
+        18,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "自从颛顼以来，不能记述远古的事情，就从近古开始记述，做百姓的长官而用百姓的事情来命名，那已经是不能照过去办理了。",
+      "source": {
+        "work": "左传·昭公十七年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自颛顼以来，不能纪远，乃纪于近。为民师而命以民事，则不能故也。",
+      "audio_key": "d_punct_zuozhuan_015"
+    },
+    {
+      "drill_id": "d_punct_zhanguoce_015",
+      "raw_text": "赵以亡败之余众收破军之敝守而秦罢于邯郸之下赵守而不可拔者以攻难而守者易也",
+      "punctuated_text": "赵以亡败之余众，收破军之敝守，而秦罢于邯郸之下，赵守而不可拔者，以攻难而守者易也。",
+      "break_indices": [
+        7,
+        13,
+        21,
+        28
+      ],
+      "slashed_preview": "赵以亡败之余众/收破军之敝守/而秦罢于邯郸之下/赵守而不可拔者/以攻难而守者易也",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        7,
+        13,
+        21,
+        24,
+        28
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "赵国用七败的余兵，收合了破散的败兵守卫邯郸城，然而秦国的攻城部队却在邯郸城下弄得疲倦不堪，赵国坚守不可攻破的缘故，是因为攻城困难防守容易。",
+      "source": {
+        "work": "战国策·赵三",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "赵以亡败之余众，收破军之敝守，而秦罢于邯郸之下，赵守而不可拔者，以攻难而守者易也。",
+      "audio_key": "d_punct_zhanguoce_015"
+    },
+    {
+      "drill_id": "d_punct_zizhitongjian_015",
+      "raw_text": "天下以其身为安危者殆三十年功盖天下而主不疑位极人臣而众不疾穷奢极欲而人不非之年八十五而终",
+      "punctuated_text": "天下以其身为安危者殆三十年，功盖天下而主不疑，位极人臣而众不疾，穷奢极欲而人不非之，年八十五而终。",
+      "break_indices": [
+        13,
+        21,
+        29,
+        38
+      ],
+      "slashed_preview": "天下以其身为安危者殆三十年/功盖天下而主不疑/位极人臣而众不疾/穷奢极欲而人不非之/年八十五而终",
+      "suggested_candidate_slots": [
+        3,
+        13,
+        21,
+        29,
+        33,
+        35,
+        38
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "郭子仪以一身维系全国安危将近三十年，他的功劳天下无双，但皇上不猜疑他；他的地位达到了人臣的顶峰，但众人不妒忌他；他穷极奢华，尽情享受；但人们不非难他。他八十五岁时寿终。",
+      "source": {
+        "work": "资治通鉴·唐纪四十三",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "天下以其身为安危者殆三十年，功盖天下而主不疑，位极人臣而众不疾，穷奢极欲而人不非之，年八十五而终。",
+      "audio_key": "d_punct_zizhitongjian_015"
+    },
+    {
+      "drill_id": "d_punct_shishuoxinyu_015",
+      "raw_text": "庾冰时为吴郡单身奔亡民吏皆去唯郡卒独以小船载冰出钱塘口蘧篨覆之",
+      "punctuated_text": "庾冰时为吴郡，单身奔亡，民吏皆去。唯郡卒独以小船载冰出钱塘口，蘧篨覆之。",
+      "break_indices": [
+        6,
+        10,
+        14,
+        27
+      ],
+      "slashed_preview": "庾冰时为吴郡/单身奔亡/民吏皆去/唯郡卒独以小船载冰出钱塘口/蘧篨覆之",
+      "suggested_candidate_slots": [
+        3,
+        6,
+        10,
+        12,
+        14,
+        19,
+        27
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "庾冰当时任吴郡内史，独自逃亡，百姓官吏都离开他跑了，只有郡衙里一个差役独自用只小船装着他逃到钱塘口，用席子遮掩着他。",
+      "source": {
+        "work": "世说新语·任诞",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庾冰时为吴郡，单身奔亡，民吏皆去。唯郡卒独以小船载冰出钱塘口，蘧篨覆之。",
+      "audio_key": "d_punct_shishuoxinyu_015"
+    },
+    {
+      "drill_id": "d_punct_mengzi_015",
+      "raw_text": "今夫天下之人牧未有不嗜杀人者也如有不嗜杀人者则天下之民皆引领而望之矣",
+      "punctuated_text": "今夫天下之人牧，未有不嗜杀人者也，如有不嗜杀人者，则天下之民皆引领而望之矣。",
+      "break_indices": [
+        7,
+        15,
+        22
+      ],
+      "slashed_preview": "今夫天下之人牧/未有不嗜杀人者也/如有不嗜杀人者/则天下之民皆引领而望之矣",
+      "suggested_candidate_slots": [
+        5,
+        7,
+        10,
+        13,
+        15,
+        17,
+        22
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "如今各国的国君，没有一个不喜欢杀人的。如果有一个不喜欢杀人的国君，那么，天下的老百姓都会伸长脖子期待着他来解救了。",
+      "source": {
+        "work": "孟子·梁惠王上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今夫天下之人牧，未有不嗜杀人者也，如有不嗜杀人者，则天下之民皆引领而望之矣。",
+      "audio_key": "d_punct_mengzi_015"
+    },
+    {
+      "drill_id": "d_punct_hanfeizi_015",
+      "raw_text": "虫有虺者一身两口争食相龁遂相杀也人臣之争事而亡其国者皆虺类也",
+      "punctuated_text": "虫有虺者，一身两口，争食相龁遂相杀也，人臣之争事而亡其国者，皆虺类也。",
+      "break_indices": [
+        4,
+        8,
+        16,
+        26
+      ],
+      "slashed_preview": "虫有虺者/一身两口/争食相龁遂相杀也/人臣之争事而亡其国者/皆虺类也",
+      "suggested_candidate_slots": [
+        4,
+        8,
+        12,
+        16,
+        18,
+        21,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "动物中有一种叫虺的毒蛇，一个身体上长着两张嘴巴，因为争食而相互咬斗。结果这两张嘴巴互相残杀，也就杀死了自己。臣子之间争权夺利致使国家灭亡的，都像旭蛇一样。",
+      "source": {
+        "work": "韩非子·说林下",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "虫有虺者，一身两口，争食相龁遂相杀也，人臣之争事而亡其国者，皆虺类也。",
+      "audio_key": "d_punct_hanfeizi_015"
+    },
+    {
+      "drill_id": "d_punct_lvshichunqiu_015",
+      "raw_text": "今世俗大乱人主愈侈其葬则心非为乎死者虑也生者以相矜尚也",
+      "punctuated_text": "今世俗大乱，人主愈侈其葬，则心非为乎死者虑也，生者以相矜尚也。",
+      "break_indices": [
+        5,
+        11,
+        20
+      ],
+      "slashed_preview": "今世俗大乱/人主愈侈其葬/则心非为乎死者虑也/生者以相矜尚也",
+      "suggested_candidate_slots": [
+        5,
+        9,
+        11,
+        14,
+        17,
+        20,
+        22
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "如今社会风气大坏，君主行葬越来越奢侈，他们心中不是为死者考虑，而是活着的人借以彼此夸耀，争出人上。",
+      "source": {
+        "work": "吕氏春秋·孟冬纪",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今世俗大乱，人主愈侈其葬，则心非为乎死者虑也，生者以相矜尚也。",
+      "audio_key": "d_punct_lvshichunqiu_015"
+    },
+    {
+      "drill_id": "d_punct_shiji_016",
+      "raw_text": "上以为丞相老谨不能与其议乃赐丞相告归而案御史大夫以下议为请者",
+      "punctuated_text": "上以为丞相老谨，不能与其议，乃赐丞相告归，而案御史大夫以下议为请者。",
+      "break_indices": [
+        7,
+        12,
+        18
+      ],
+      "slashed_preview": "上以为丞相老谨/不能与其议/乃赐丞相告归/而案御史大夫以下议为请者",
+      "suggested_candidate_slots": [
+        2,
+        7,
+        10,
+        12,
+        18,
+        24,
+        27
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "皇帝认为丞相年老谨慎，不可能参与这种商议，就让他请假回家，而查办御史大夫以下商议提出这种请求的官吏。",
+      "source": {
+        "work": "史记·万石张叔列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "上以为丞相老谨，不能与其议，乃赐丞相告归，而案御史大夫以下议为请者。",
+      "audio_key": "d_punct_shiji_016"
+    },
+    {
+      "drill_id": "d_punct_zuozhuan_016",
+      "raw_text": "夫小人之性衅于勇啬于祸以足其性而求名焉者非国家之利也",
+      "punctuated_text": "夫小人之性，衅于勇，啬于祸，以足其性而求名焉者，非国家之利也。",
+      "break_indices": [
+        5,
+        8,
+        11,
+        20
+      ],
+      "slashed_preview": "夫小人之性/衅于勇/啬于祸/以足其性而求名焉者/非国家之利也",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        8,
+        11,
+        14,
+        16,
+        20
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "小人的本性，一有空子就凭血气之勇，在祸乱中有所贪图，以满足他的本性而追求虚名，这不符合国家的利益，怎么可以听从？",
+      "source": {
+        "work": "左传·襄公二十六年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫小人之性，衅于勇，啬于祸，以足其性而求名焉者，非国家之利也。",
+      "audio_key": "d_punct_zuozhuan_016"
+    },
+    {
+      "drill_id": "d_punct_zhanguoce_016",
+      "raw_text": "今赵留天下之甲于成皋而阴鬻之于秦已讲则令秦攻魏以成其私封王之事赵也何得矣",
+      "punctuated_text": "今赵留天下之甲于成皋，而阴鬻之于秦，已讲，则令秦攻魏以成其私封，王之事赵也何得矣？",
+      "break_indices": [
+        10,
+        16,
+        18,
+        28
+      ],
+      "slashed_preview": "今赵留天下之甲于成皋/而阴鬻之于秦/已讲/则令秦攻魏以成其私封/王之事赵也何得矣",
+      "suggested_candidate_slots": [
+        5,
+        10,
+        14,
+        16,
+        18,
+        23,
+        28
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "如今赵国把诸侯联军驻留在成皋，暗中却出卖诸侯，和秦国勾结媾和，还订立和约，还想联合秦国一起来进攻魏国，图谋为李兑夺取封地，这么一来，大王您尊崇赵国究竟又得到了什么好处呢？",
+      "source": {
+        "work": "战国策·赵四",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今赵留天下之甲于成皋，而阴鬻之于秦，已讲，则令秦攻魏以成其私封，王之事赵也何得矣？",
+      "audio_key": "d_punct_zhanguoce_016"
+    },
+    {
+      "drill_id": "d_punct_zizhitongjian_016",
+      "raw_text": "挤彼于死地而求此之久生也措彼于危地而求此之久安也从古及今未之有焉",
+      "punctuated_text": "挤彼于死地而求此之久生也，措彼于危地而求此之久安也，从古及今，未之有焉。",
+      "break_indices": [
+        12,
+        24,
+        28
+      ],
+      "slashed_preview": "挤彼于死地而求此之久生也/措彼于危地而求此之久安也/从古及今/未之有焉",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        8,
+        12,
+        17,
+        24,
+        28
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "将那些人推到必死之地，而想让这些人长久生存；将那些人丢到危殆之地，而想让这些人长久安宁，从古至今，没有过这样的事情。",
+      "source": {
+        "work": "资治通鉴·唐纪四十八",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "挤彼于死地而求此之久生也，措彼于危地而求此之久安也，从古及今，未之有焉。",
+      "audio_key": "d_punct_zizhitongjian_016"
+    },
+    {
+      "drill_id": "d_punct_shishuoxinyu_016",
+      "raw_text": "又义兴水中有蛟山中有邅迹虎并皆暴犯百姓义兴人谓为三横而处尤剧",
+      "punctuated_text": "又义兴水中有蛟，山中有邅迹虎，并皆暴犯百姓，义兴人谓为三横，而处尤剧。",
+      "break_indices": [
+        7,
+        13,
+        19,
+        26
+      ],
+      "slashed_preview": "又义兴水中有蛟/山中有邅迹虎/并皆暴犯百姓/义兴人谓为三横/而处尤剧",
+      "suggested_candidate_slots": [
+        7,
+        13,
+        15,
+        19,
+        21,
+        23,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "义兴的河中有条蛟龙，山上有只跛足老虎，一起祸害百姓。义兴的百姓称他们是三大祸害，三害当中周处最为厉害。",
+      "source": {
+        "work": "世说新语·自新",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "又义兴水中有蛟，山中有邅迹虎，并皆暴犯百姓，义兴人谓为三横，而处尤剧。",
+      "audio_key": "d_punct_shishuoxinyu_016"
+    },
+    {
+      "drill_id": "d_punct_mengzi_016",
+      "raw_text": "且王者之不作未有疏于此时者也民之憔悴于虐政未有甚于此时者也",
+      "punctuated_text": "且王者之不作，未有疏于此时者也；民之憔悴于虐政，未有甚于此时者也。",
+      "break_indices": [
+        6,
+        14,
+        21
+      ],
+      "slashed_preview": "且王者之不作/未有疏于此时者也/民之憔悴于虐政/未有甚于此时者也",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        9,
+        14,
+        16,
+        21
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "况且，称王天下的贤君不出现，时间没有比现在更久的了；民众被暴政的摧残迫害，没有比现在更厉害的了。",
+      "source": {
+        "work": "孟子·公孙丑上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "且王者之不作，未有疏于此时者也；民之憔悴于虐政，未有甚于此时者也。",
+      "audio_key": "d_punct_mengzi_016"
+    },
+    {
+      "drill_id": "d_punct_hanfeizi_016",
+      "raw_text": "今君少主也而务名不如令荆贺君之孝也则君不寿公位而大敬重公则公常用宋矣",
+      "punctuated_text": "今君少主也，而务名，不如令荆贺君之孝也，则君不寿公位而大敬重公，则公常用宋矣。",
+      "break_indices": [
+        5,
+        8,
+        17,
+        28
+      ],
+      "slashed_preview": "今君少主也/而务名/不如令荆贺君之孝也/则君不寿公位而大敬重公/则公常用宋矣",
+      "suggested_candidate_slots": [
+        5,
+        8,
+        14,
+        17,
+        19,
+        21,
+        28
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "这样您有了齐国的帮助，进而在齐、魏也都有了地位。 白圭对宋国大尹说： 君主长大后自己掌握政事，您就没事干了。现在君主年幼而追求名声，不如叫楚国来祝贺君主的孝顺，君主就不会剥夺您的权位，反会大大敬重您，这样，您就能长期在宋国掌权了。",
+      "source": {
+        "work": "韩非子·说林下",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今君少主也，而务名，不如令荆贺君之孝也，则君不寿公位而大敬重公，则公常用宋矣。",
+      "audio_key": "d_punct_hanfeizi_016"
+    },
+    {
+      "drill_id": "d_punct_lvshichunqiu_016",
+      "raw_text": "皆患其身不贵于其国也而不患其主之不贵于天下也此所以欲荣而逾辱也欲安而逾危也",
+      "punctuated_text": "皆患其身不贵于其国也，而不患其主之不贵于天下也，此所以欲荣而逾辱也，欲安而逾危也。",
+      "break_indices": [
+        10,
+        22,
+        31
+      ],
+      "slashed_preview": "皆患其身不贵于其国也/而不患其主之不贵于天下也/此所以欲荣而逾辱也/欲安而逾危也",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        10,
+        16,
+        22,
+        25,
+        31
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "他们都担心自身不显贵于本国，却不担心君主不显贵干天下，这是他们希望荣耀反而更加耻辱、希望安定反而更加危险的原因。",
+      "source": {
+        "work": "吕氏春秋·士容论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "皆患其身不贵于其国也，而不患其主之不贵于天下也，此所以欲荣而逾辱也，欲安而逾危也。",
+      "audio_key": "d_punct_lvshichunqiu_016"
+    },
+    {
+      "drill_id": "d_punct_shiji_017",
+      "raw_text": "胜相士多者千人寡者百数自以为不失天下之士今乃於毛先生而失之也",
+      "punctuated_text": "胜相士多者千人，寡者百数，自以为不失天下之士，今乃於毛先生而失之也。",
+      "break_indices": [
+        7,
+        11,
+        20
+      ],
+      "slashed_preview": "胜相士多者千人/寡者百数/自以为不失天下之士/今乃於毛先生而失之也",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        11,
+        14,
+        20,
+        26,
+        29
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "我观察识别人才多说上千，少说几百，自认为不会遗漏天下的贤能之士，现在竟然把毛先生给漏下了。",
+      "source": {
+        "work": "史记·平原君虞卿列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "胜相士多者千人，寡者百数，自以为不失天下之士，今乃於毛先生而失之也。",
+      "audio_key": "d_punct_shiji_017"
+    },
+    {
+      "drill_id": "d_punct_zuozhuan_017",
+      "raw_text": "凡诸侯之女归宁曰来出曰来归夫人归宁曰如某出曰归于某",
+      "punctuated_text": "凡诸侯之女，归宁曰来，出曰来归。夫人归宁曰如某，出曰归于某。",
+      "break_indices": [
+        5,
+        9,
+        13,
+        20
+      ],
+      "slashed_preview": "凡诸侯之女/归宁曰来/出曰来归/夫人归宁曰如某/出曰归于某",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        9,
+        13,
+        15,
+        17,
+        20
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "凡是诸侯的女儿，回娘家叫做 来 ，被夫家休弃叫做 来归 ，本国国君的夫人回娘家叫做 如某 ，被休弃叫做 归于某 。",
+      "source": {
+        "work": "左传·庄公二十七年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "凡诸侯之女，归宁曰来，出曰来归。夫人归宁曰如某，出曰归于某。",
+      "audio_key": "d_punct_zuozhuan_017"
+    }
+  ]
+}

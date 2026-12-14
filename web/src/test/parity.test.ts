@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import parityVectors from '@shared/schema/parity_test_vectors.json';
 import fsrsConfig from '@shared/schema/fsrs_config.json';
-import { sliceByCodePoints } from '@/core/unicode';
+import { formatIdsStructure, sliceByCodePoints } from '@/core/unicode';
 import { resolveTheme } from '@/theme/themeResolver';
 import {
   createScheduler,
@@ -10,19 +10,36 @@ import {
   mapResponseToRating,
   toTsFsrsCard,
 } from '@/core/fsrs';
+import { formatPackCountsSubtitle, formatTranslationDisplay } from '@/core/labels';
 import { selectTtsStrategy } from '@/core/tts';
 import { exportBackup, importBackup } from '@/core/backup';
 import {
+  buildBlindDictationSlotsHint,
   computeBlindWriteDiff,
   gradeBlankTileDictation,
   gradePunctuationDrill,
+  shouldPenalizePunctuationHint,
 } from '@/core/examDrills';
 import {
+  computeCoreCurriculumSenseCount,
   computeExamCountdown,
+  computeShanghai7DayActivity,
   evaluateMistakeStatus,
 } from '@/core/mistakesAndCountdown';
+import { buildDailySessionQueue } from '@/core/quizEngine';
+import { resolveGrammarWordbookFallback } from '@/db/queries';
 import { SinoDrillDB } from '@/db/schema';
-import type { ColorMode, FsrsStateString, ThemeStyle } from '@/types/contracts';
+import type {
+  ColorMode,
+  Entry,
+  ExerciseMode,
+  FsrsStateString,
+  GrammarDrill,
+  Sense,
+  Sentence,
+  ThemeStyle,
+  Wordbook,
+} from '@/types/contracts';
 import { Rating } from 'ts-fsrs';
 
 describe('Cross-Platform Parity Vectors (parity_test_vectors.json)', () => {
@@ -225,6 +242,210 @@ describe('Cross-Platform Parity Vectors (parity_test_vectors.json)', () => {
       expect(res.status, `case ${c.id} status`).toBe(c.expectedStatus);
       if ('expectedStatusLabel' in c && c.expectedStatusLabel) {
         expect(res.statusLabel, `case ${c.id} statusLabel`).toBe(c.expectedStatusLabel);
+      }
+    }
+  });
+
+  it('passes all v1_2_1_ux_vectors (all 7 groups)', () => {
+    const ux = parityVectors.v1_2_1_ux_vectors;
+
+    // 1. modeFilter-before-quota & empty-grammar wordbook fallback
+    for (const c of ux.mode_filter_before_quota_cases) {
+      if (c.id === 'grammar_drill_not_starved_by_senses') {
+        const senseCount = c.wordbook_sense_count!;
+        const drillCount = c.wordbook_drill_count!;
+        const entryIds = Array.from({ length: senseCount }, (_, idx) => `e_mock_${idx}`);
+        const drillIds = Array.from({ length: drillCount }, (_, idx) => `d_gram_${idx}`);
+
+        const entriesById = new Map<string, Entry>();
+        const sensesByEntryId = new Map<string, Sense[]>();
+        const sentencesBySenseId = new Map<string, Sentence[]>();
+        for (const eid of entryIds) {
+          const sid = `s_${eid}`;
+          entriesById.set(eid, {
+            entry_id: eid,
+            pack_id: 'core-exam-v1',
+            char: '文',
+            category: 'shici',
+            stage_tags: ['senior'],
+            wordbook_ids: ['wb_test'],
+            radical: '文',
+            ids_decomposition: '文',
+            etymology_branches: [],
+            senses: [],
+          });
+          sensesByEntryId.set(eid, [
+            {
+              sense_id: sid,
+              entry_id: eid,
+              pack_id: 'core-exam-v1',
+              branch_id: 'b1',
+              trad_form: '文',
+              pinyin: 'wén',
+              pos: 'n',
+              gloss: '测试释义',
+              stage_tags: ['senior'],
+              grammar_tags: [],
+              textbook_gloss_align: '',
+              conflict_group: null,
+              extra_distractors: [],
+              mnemonic_tip: '',
+              verified: true,
+            },
+          ]);
+          sentencesBySenseId.set(sid, [
+            {
+              sentence_id: `sent_${eid}`,
+              entry_id: eid,
+              sense_id: sid,
+              pack_id: 'core-exam-v1',
+              text: '测试句子。',
+              target_span: [0, 1],
+              context_pinyin: [],
+              translation: '译文',
+              tts_text: '测试句子',
+              audio_key: `sent_${eid}`,
+              source: { work: '测试', textbook_volume: null, is_textbook: false },
+              stage_tags: ['senior'],
+              verified: true,
+              grammar_tags: [],
+            },
+          ]);
+        }
+
+        const drillsById = new Map<string, GrammarDrill>();
+        for (const did of drillIds) {
+          drillsById.set(did, {
+            drill_id: did,
+            pack_id: 'core-exam-v1',
+            drill_type: 'xuci_usage',
+            sub_type: 'xuci',
+            stage_tags: ['senior'],
+            entry_id: null,
+            prompt_sentence: '测试语法句',
+            highlight_span: [0, 1],
+            context_pinyin: [],
+            question: '题干',
+            choices: [
+              { id: 'A', text: '1', is_correct: true },
+              { id: 'B', text: '2', is_correct: false },
+              { id: 'C', text: '3', is_correct: false },
+              { id: 'D', text: '4', is_correct: false },
+            ],
+            explanation: '解析',
+            source_work: '测试',
+            tts_text: '测试语法句',
+            audio_key: did,
+          });
+        }
+
+        const res = buildDailySessionQueue({
+          wordbook: {
+            wordbook_id: 'wb_test',
+            pack_id: 'core-exam-v1',
+            title: '测试词书',
+            description: '',
+            stage: 'senior',
+            kind: 'exam_core',
+            order: 1,
+            entry_ids: entryIds,
+            drill_ids: drillIds,
+          },
+          entriesById,
+          sensesByEntryId,
+          sentencesBySenseId,
+          drillsById,
+          senseStatesById: new Map(),
+          drillStatesById: new Map(),
+          reviewLogs: [],
+          dailyNewLimit: c.daily_new_limit!,
+          dailyReviewLimit: 80,
+          now: new Date('2026-12-14T10:00:00Z'),
+          modeFilter: c.mode_filter as ExerciseMode,
+        });
+
+        expect(res.queue).toHaveLength(c.expected_queue_length!);
+        expect(res.queue.every((q) => q.targetType === c.expected_target_type)).toBe(true);
+      } else if (c.id === 'empty_grammar_wordbook_triggers_fallback') {
+        const activeWb: Wordbook = {
+          wordbook_id: 'wb_senior_shici',
+          pack_id: 'core-exam-v1',
+          title: '高考高频实词精讲',
+          description: '',
+          stage: 'senior',
+          kind: 'exam_core',
+          order: 1,
+          entry_ids: ['e1'],
+          drill_ids: [],
+        };
+        const fallbackWb: Wordbook = {
+          wordbook_id: c.fallback_grammar_wordbook_id!,
+          pack_id: 'core-exam-v1',
+          title: '虚词与语法专项库',
+          description: '',
+          stage: 'senior',
+          kind: 'grammar_special',
+          order: 2,
+          entry_ids: [],
+          drill_ids: Array.from(
+            { length: c.fallback_grammar_wordbook_drill_count! },
+            (_, i) => `d_${i}`
+          ),
+        };
+        const resolved = resolveGrammarWordbookFallback(activeWb, [activeWb, fallbackWb]);
+        expect(resolved.fallbackTriggered).toBe(c.expected_fallback_triggered);
+        expect(resolved.wordbook?.wordbook_id).toBe(c.expected_resolved_wordbook_id);
+      }
+    }
+
+    // 2. Asia/Shanghai (UTC+8) 7-day bucketing
+    for (const c of ux.shanghai_7day_bucketing_cases) {
+      const activity = computeShanghai7DayActivity(c.reviewTimestampsUtc, c.nowUtcIso);
+      expect(activity.todayCst, `case ${c.id} todayCst`).toBe(c.expectedTodayCst);
+      for (const [cstDate, expectedCnt] of Object.entries(c.expectedCountsByCstDate)) {
+        expect(activity.countsByDate[cstDate], `case ${c.id} date ${cstDate}`).toBe(expectedCnt);
+      }
+    }
+
+    // 3. Core curriculum denominator isolation
+    for (const c of ux.core_denominator_isolation_cases) {
+      const denom = computeCoreCurriculumSenseCount(c.entries);
+      expect(denom, `case ${c.id}`).toBe(c.expected_core_sense_denominator);
+    }
+
+    // 4. Dynamic pack subtitle formatter
+    for (const c of ux.pack_subtitle_cases) {
+      expect(formatPackCountsSubtitle(c.counts_preview), `case ${c.id}`).toBe(
+        c.expected_counts_label
+      );
+    }
+
+    // 5. IDS structural formatting
+    for (const c of ux.ids_formatting_cases) {
+      expect(formatIdsStructure(c.ids), `ids ${c.ids}`).toBe(c.expected);
+    }
+
+    // 6. Annotation-style translation detection
+    for (const c of ux.annotation_translation_detection_cases) {
+      const formatted = formatTranslationDisplay(c.translation);
+      expect(formatted.isAnnotationNote).toBe(c.expected_is_annotation_note);
+      expect(formatted.label).toBe(c.expected_label);
+      expect(formatted.displayText).toBe(c.expected_display_text);
+    }
+
+    // 7. Anti-spoiler hint rules
+    for (const c of ux.anti_spoiler_hint_cases) {
+      if (c.id === 'blind_dictation_clue_never_leaks_blanks') {
+        const clue = buildBlindDictationSlotsHint(c.quote_text!);
+        expect(clue).toBe(c.expected_first_char_slots);
+        for (const forbidden of c.expected_must_not_contain_non_initial_blanks!) {
+          expect(clue).not.toContain(forbidden);
+        }
+      } else {
+        expect(
+          shouldPenalizePunctuationHint(c.total_clues!, c.revealed_count!),
+          `case ${c.id}`
+        ).toBe(c.expected_used_hint_penalty);
       }
     }
   });

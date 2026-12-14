@@ -4,10 +4,10 @@
   "pack_type": "core",
   "title": "SinoDrill 中高考文言核心离线包",
   "description": "内置核心词库：274个中高考高频文言实虚词、说文解字小篆矢量字源、引申义图谱、统编教材与课外迁移例句及五大语法专项题库。",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "min_app_version": "1.0.0",
   "curriculum_standard": "CN-TongBian-2024",
-  "built_at": "2026-12-11T12:52:28Z",
+  "built_at": "2026-12-14T14:41:28Z",
   "stage_coverage": [
     "junior",
     "senior",
@@ -79,50 +79,50 @@
     {
       "kind": "sentences",
       "file": "sentences_01.json",
-      "sha256": "10d509ae966ee2a4d84766ba97e0dc98236a1c9357cf31c49ccbfcdce951c626",
+      "sha256": "c0c86e5762a4d8e15718ea5b2628bae3722ff3bba44c051df9327ccaf4e1dbbb",
       "size_bytes": 234426,
       "item_count": 300
     },
     {
       "kind": "sentences",
       "file": "sentences_02.json",
-      "sha256": "8349295f6be43aa1e3d9e9792d19d27729b36e62c70729bd3fee00fe3ceb9d83",
-      "size_bytes": 236527,
+      "sha256": "755042e12db729e1a879c0411a48516f70dd879eeac5e9636d9b6f05793ba866",
+      "size_bytes": 236557,
       "item_count": 300
     },
     {
       "kind": "sentences",
       "file": "sentences_03.json",
-      "sha256": "4d57411df9a8afc0e4fdd5726fa90ef071fe27e0829f660dcce860ad123782e6",
-      "size_bytes": 244425,
+      "sha256": "5168a39009a0046aac7a87cb363dfab1829a1ca72bf92128b354948f995cbd9e",
+      "size_bytes": 249658,
       "item_count": 300
     },
     {
       "kind": "sentences",
       "file": "sentences_04.json",
-      "sha256": "06642cff44d7b095e17eb72be1f2e01112d2e6ed6cf523236ca1047d207e3b55",
-      "size_bytes": 251526,
+      "sha256": "6c1cd2b0ea0218d357a86ffdfeda08bb442e7dc0ab5b6fced2812d1508a25cff",
+      "size_bytes": 258559,
       "item_count": 300
     },
     {
       "kind": "sentences",
       "file": "sentences_05.json",
-      "sha256": "4cc9fd35e9aecfc599913867a1d6b0a84a7253d24ac765a63e859ee6801403f4",
-      "size_bytes": 253838,
+      "sha256": "c36fd7f4dc5929187f0d3123423c113dc0a8c127e8ec28193277a078532d4269",
+      "size_bytes": 263662,
       "item_count": 300
     },
     {
       "kind": "sentences",
       "file": "sentences_06.json",
-      "sha256": "cdd59f42282cfc5c29d3a1c808780fba1fa3d12a109e077fc15fbe6c98d5a9f6",
-      "size_bytes": 263230,
+      "sha256": "d2c894a64f1e717b2b3b5171eb9669b5c007db07c9bb55f9892f5930b4369573",
+      "size_bytes": 273957,
       "item_count": 300
     },
     {
       "kind": "sentences",
       "file": "sentences_07.json",
-      "sha256": "9ef7c6d8a62ab26b493ad6f8fa60ae1b4780f9613b7de40211d04922f18c8357",
-      "size_bytes": 276982,
+      "sha256": "f2596f73bc1c7f4ae5d7029cbb0a96b422d580702f70cf49f97cbb4bd4dd6401",
+      "size_bytes": 276940,
       "item_count": 300
     },
     {

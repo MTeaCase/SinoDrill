@@ -109,6 +109,26 @@ export async function getWordbookSummaries(
   });
 }
 
+export function resolveGrammarWordbookFallback(
+  activeWordbook: Wordbook,
+  installedWordbooks: Wordbook[]
+): { wordbook: Wordbook | null; fallbackTriggered: boolean } {
+  if (activeWordbook.drill_ids.length > 0) {
+    return { wordbook: activeWordbook, fallbackTriggered: false };
+  }
+  const sameStage = installedWordbooks.find(
+    (w) => w.drill_ids.length > 0 && w.stage === activeWordbook.stage
+  );
+  if (sameStage) {
+    return { wordbook: sameStage, fallbackTriggered: true };
+  }
+  const anyGrammar = installedWordbooks.find((w) => w.drill_ids.length > 0);
+  if (anyGrammar) {
+    return { wordbook: anyGrammar, fallbackTriggered: true };
+  }
+  return { wordbook: null, fallbackTriggered: true };
+}
+
 export async function loadSessionQueue(options?: {
   wordbookId?: string;
   modeFilter?: 'mixed' | ExerciseMode;
@@ -116,15 +136,13 @@ export async function loadSessionQueue(options?: {
 }): Promise<{
   wordbook: Wordbook;
   stats: QueueStats;
+  autoSwitchedToGrammarWordbook: boolean;
 }> {
   const database = options?.database ?? db;
   const settings = await ensureDefaultSettings(database);
   const targetWbId = options?.wordbookId || settings.activeWordbookId;
-  let wordbook = await database.wordbooks.get(targetWbId);
-  if (!wordbook) {
-    const allWbs = await database.wordbooks.orderBy('order').toArray();
-    wordbook = allWbs[0];
-  }
+  const allWbs = await database.wordbooks.orderBy('order').toArray();
+  let wordbook = allWbs.find((w) => w.wordbook_id === targetWbId) ?? allWbs[0];
   if (!wordbook) {
     throw new Error('尚未加载任何词书数据');
   }
@@ -132,12 +150,14 @@ export async function loadSessionQueue(options?: {
   const now = new Date();
   const dayStartIso = getStudyDayStart(now).toISOString();
 
-  // Dedicated grammar drill mode: if current wordbook has no drill_ids, use grammar wordbook / all drills
+  // Dedicated grammar drill mode: if current wordbook has no drill_ids, auto-switch to grammar wordbook / all drills
   let effectiveWordbook = wordbook;
+  let autoSwitchedToGrammarWordbook = false;
   if (options?.modeFilter === 'grammar_drill' && wordbook.drill_ids.length === 0) {
-    const grammarWb = await database.wordbooks.where('kind').equals('grammar_special').first();
-    if (grammarWb) {
-      effectiveWordbook = grammarWb;
+    const resolved = resolveGrammarWordbookFallback(wordbook, allWbs);
+    autoSwitchedToGrammarWordbook = resolved.fallbackTriggered;
+    if (resolved.wordbook) {
+      effectiveWordbook = resolved.wordbook;
     } else {
       const allDrills = await database.grammar_drills.toArray();
       effectiveWordbook = {
@@ -215,36 +235,14 @@ export async function loadSessionQueue(options?: {
     dailyNewLimit: settings.dailyNewLimit,
     dailyReviewLimit: settings.dailyReviewLimit,
     now,
+    modeFilter: options?.modeFilter,
   });
 
-  if (options?.modeFilter && options.modeFilter !== 'mixed') {
-    if (options.modeFilter === 'context_choice') {
-      stats.queue = stats.queue
-        .filter((q) => q.targetType === 'sense')
-        .map((q) => ({ ...q, mode: 'context_choice' }));
-    } else if (options.modeFilter === 'same_char_compare') {
-      const compareItems: QueuedStudyItem[] = [];
-      for (const q of stats.queue) {
-        if (q.targetType !== 'sense' || !q.entryId) continue;
-        const eSenses = sensesByEntryId.get(q.entryId) ?? [];
-        const usableSenses = eSenses.filter(
-          (s) => (sentencesBySenseId.get(s.sense_id)?.length ?? 0) > 0
-        );
-        const totalSents = eSenses.reduce(
-          (acc, s) => acc + (sentencesBySenseId.get(s.sense_id)?.length ?? 0),
-          0
-        );
-        if (usableSenses.length >= 2 && totalSents >= 2) {
-          compareItems.push({ ...q, mode: 'same_char_compare' });
-        }
-      }
-      stats.queue = compareItems;
-    } else if (options.modeFilter === 'grammar_drill') {
-      stats.queue = stats.queue.filter((q) => q.targetType === 'drill');
-    }
-  }
-
-  return { wordbook: effectiveWordbook, stats };
+  return {
+    wordbook: effectiveWordbook,
+    stats,
+    autoSwitchedToGrammarWordbook,
+  };
 }
 
 export async function buildQuestionForQueuedItem(
@@ -560,10 +558,11 @@ export async function searchLexicon(params: {
       continue;
     }
 
-    const substrMatch =
-      row.search_blob.includes(qLower) ||
-      (cleanQLower !== '' && row.search_blob.includes(cleanQLower)) ||
-      row.preview_glosses.some((g) => g.toLowerCase().includes(qLower));
+    const substrMatch = asciiMode
+      ? row.preview_glosses.some((g) => g.toLowerCase().includes(qLower))
+      : row.search_blob.includes(qLower) ||
+        (cleanQLower !== '' && row.search_blob.includes(cleanQLower)) ||
+        row.preview_glosses.some((g) => g.toLowerCase().includes(qLower));
     if (substrMatch) {
       scored.push({ row, matchRank: 4 });
     }
@@ -1058,4 +1057,80 @@ export async function loadBookmarkReviewQueue(
     }
   }
   return queue;
+}
+
+export interface BookmarkStratification {
+  totalBookmarks: number;
+  vocabTotalCount: number;
+  playableCount: number;
+  referenceOnlyCount: number;
+  drillPlayableCount: number;
+  referenceOnlyKeys: string[];
+}
+
+export async function getBookmarkStratification(
+  database: SinoDrillDB = db
+): Promise<BookmarkStratification> {
+  const bookmarks = await database.bookmarks.toArray();
+  let vocabTotalCount = 0;
+  let playableCount = 0;
+  let referenceOnlyCount = 0;
+  let drillPlayableCount = 0;
+  const referenceOnlyKeys: string[] = [];
+
+  for (const bm of bookmarks) {
+    const key = `${bm.target_type}:${bm.target_id}`;
+    if (bm.target_type === 'sense') {
+      vocabTotalCount += 1;
+      const sense = await database.senses.get(bm.target_id);
+      const entry = sense ? await database.entries.get(sense.entry_id) : undefined;
+      const sentCount =
+        sense && entry && entry.wordbook_ids.length > 0
+          ? await database.sentences.where('sense_id').equals(sense.sense_id).count()
+          : 0;
+      if (sentCount > 0) {
+        playableCount += 1;
+      } else {
+        referenceOnlyCount += 1;
+        referenceOnlyKeys.push(key);
+      }
+    } else if (bm.target_type === 'entry') {
+      vocabTotalCount += 1;
+      const entry = await database.entries.get(bm.target_id);
+      let isPlayable = false;
+      if (entry && entry.wordbook_ids.length > 0) {
+        const senses = await database.senses.where('entry_id').equals(entry.entry_id).toArray();
+        for (const s of senses) {
+          if ((await database.sentences.where('sense_id').equals(s.sense_id).count()) > 0) {
+            isPlayable = true;
+            break;
+          }
+        }
+      }
+      if (isPlayable) {
+        playableCount += 1;
+      } else {
+        referenceOnlyCount += 1;
+        referenceOnlyKeys.push(key);
+      }
+    } else if (bm.target_type === 'drill') {
+      const exists = bm.target_id.startsWith('d_punct_')
+        ? Boolean(await database.punctuation_drills.get(bm.target_id))
+        : bm.target_id.startsWith('d_dict_')
+          ? Boolean(await database.dictation_drills.get(bm.target_id))
+          : Boolean(await database.grammar_drills.get(bm.target_id));
+      if (exists) {
+        drillPlayableCount += 1;
+      }
+    }
+  }
+
+  return {
+    totalBookmarks: bookmarks.length,
+    vocabTotalCount,
+    playableCount,
+    referenceOnlyCount,
+    drillPlayableCount,
+    referenceOnlyKeys,
+  };
 }

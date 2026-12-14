@@ -239,3 +239,27 @@ Update `packManager.ts` to handle `kind: "punctuation_drills"` and `kind: "dicta
   - `dictation_grading_cases.blank_tile_cases` and `blind_write_diff_cases` (`normalizeForDictation`, char-level diff, `missed_error_prone_blanks`, rating),
   - `mistake_notebook_cases`,
   - `exam_countdown_cases`.
+
+---
+
+## 10. v1.2.1 UX Audit Sync & Desktop Workbench Additions
+
+See [WEB_UX_AUDIT.md](./WEB_UX_AUDIT.md) and [QUIZ_ENGINE_SPEC.md §7](./QUIZ_ENGINE_SPEC.md) for full rules. All Web updates MUST stay 100% contract-aligned with Android:
+
+### 10.1 P0 Bug Fixes & Contract Alignment (Batch 1)
+1. **Queue Filter Order & Grammar Fallback (`web/src/db/queries.ts` & `web/src/core/quizEngine.ts`)**: Filter candidates by `modeFilter` BEFORE slicing by `dailyNewLimit` / `dailyReviewLimit`; when `modeFilter === 'grammar_drill'` on a wordbook with `drill_ids.length === 0`, auto-fallback to an installed grammar wordbook and show a top notice pill.
+2. **Android Release Check CORS (`web/src/core/androidRelease.ts`)**: Put EdgeOne CDN (`https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json`) FIRST in the browser fetch order (never hit CORS-blocked Gitee Raw first from a browser).
+3. **Stats Timezone, Denominator & Preview (`web/src/pages/StatsPage.tsx`)**: Bucket the 7-day chart strictly in `Asia/Shanghai (UTC+8)`; compute "已掌握义项" denominator exclusively over senses with `entry.wordbook_ids.length > 0` (excluding `extra-shuowen-dict-v1`); parse all bookmark types in the bottom preview (max 5 + link to all) and add "展开全部" when mistakes > 40.
+4. **Bookmark Stratification (`web/src/db/queries.ts` & `BookmarksPage.tsx`)**: Distinguish `playableCount` (with sentences, shown on the "一键专项重练" CTA) vs `referenceOnlyCount` (explicitly labeled `仅查阅 / 字卡自测`).
+5. **Missing Entity Empty States (`PassageReaderPage.tsx` & `EntryDetailPage.tsx`)**: Distinguish Dexie loading (`undefined` before resolve) from missing record (`null`) and render a clean "未找到或所属分册未安装" card with Back / Download CTAs.
+6. **Dark-Mode Segmented Control & De-Jargonized Copy (`theme.css`, `ThemeSwitcherCard.tsx`, `WordbooksPacksPage.tsx`, `SettingsPage.tsx`)**: Use `var(--sd-surface-elevated)` + `1px solid var(--sd-border)` for active segmented pills per `tokens.json#surfaceSemantics`; remove duplicate `ThemeSwitcherCard` from `/packs`; render `extra-exam-v1` via `formatPackCountsSubtitle` (`250 道断句 · 300 道默写`); default `stageFilter` to active wordbook stage; add search/filter in wordbook preview modal; replace developer jargon (`Sync Key`, `Fuzz`, `DAG`, `Hard/Good/Easy/Lapses`, `2×2 实时切换`, hardcoded `10,075`) per `QUIZ_ENGINE_SPEC.md §7.6`.
+
+### 10.2 Study Flow, Anti-Spoiler & Keyboard Shortcuts (Batch 2)
+- **Non-Occluding Flex Layout (`StudyPage.tsx`)**: Replace fixed overlapping bottom bar with `h-dvh flex flex-col` (fixed header + `flex-1 overflow-y-auto` body + natural `footer`); merge `PunctuationDrillCard` / `DictationDrillCard` submit CTAs into the unified footer to eliminate double footers.
+- **One-Tap FSRS Advance + Desktop Hotkeys**: Pre-select recommended FSRS rating on submit with immediate 「下一题 (Enter / Space)」 CTA + compact override strip; add `1–4` / `A–D` (select choice), `H` (hint), `P` (pinyin), `R` (read aloud), `B` (bookmark), `Enter` / `Space` (advance), and `Ctrl/Cmd+Enter` (submit blind dictation with visible shortcut hint).
+- **Anti-Spoiler, Ruby & Session Persistence**: Follow `QUIZ_ENGINE_SPEC.md §7.3–§7.4` (no `mnemonic_tip` spoiler, progressive 1-by-1 punctuation hints, non-leaking blind dictation slots, hide 「太简单 · 斩」 in `mistakes` / `punctuation_drill` / `dictation_drill`, hide/disable pinyin button when `context_pinyin.length === 0`, unify `DictationDrillCard` onto `<RubySentence />`, keep unselected distractors muted, reset `streakCount` on mode switch, widen free-slash hit targets to `>= 26px`); persist active session snapshot in `sessionStorage` so jumping to `/lexicon/:entryId` and returning restores exact `queue`/`cursor`/`streakCount`. Eliminate "0/0 / 本轮已完成" loading flashes on `/` and `/study`.
+
+### 10.3 Desktop Workbench (`>= 1024px`) & Lexicon/Passage Polish (Batch 3)
+- **Desktop Sidebar + 2-Column Dashboard (`AppShell.tsx`, `DashboardPage.tsx`)**: At `>= 1024px`, switch from mobile bottom bar to a left sidebar (`232px`, including explicit Settings & Bookmarks links) + `max-w-[1120px]` 2-column dashboard cleanly separating **「词书核心刷题」** and **「中高考专项突破」** (with live per-mode due/mastered counts).
+- **Lexicon & Passage Polish**: Switch `/lexicon` search input to `type="text"` (removes native double `×`), sync `q/scope/category/limit` to URL query params, prioritize exact-syllable pinyin matches, clarify scope counts when Shuowen is uninstalled; wrap `/passages` volume pills on desktop (`flex-wrap`), align desktop word-lookup drawer to content width/side panel, add prev/next passage navigation, format IDS structurally (`unicode.ts`), label legacy `（篇名）...` translations as 「课下注释参考」, and fix all `390×844` wrapping truncations.
+- **Vitest**: Assert 100% pass on `parity_test_vectors.json#v1_2_1_ux_vectors`.

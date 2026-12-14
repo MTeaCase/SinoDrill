@@ -1,0 +1,1623 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_009",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_jiangchengziyimaozhe_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《江城子·乙卯正月二十日夜记梦》开篇，苏轼以“______，______，______。”三句直抒对亡妻十载相隔却始终难以忘怀的深沉思念。",
+      "quote_text": "十年生死两茫茫，不思量，自难忘。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "茫",
+          "distractors": [
+            "芒",
+            "盲",
+            "忙"
+          ],
+          "tip": "从艹从氵，形容辽阔渺茫；“芒”指谷刺，“盲”表目瞎。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "量",
+          "distractors": [
+            "粮",
+            "良",
+            "凉"
+          ],
+          "tip": "思量意为惦念思考，读liáng，切勿误作“粮”或“凉”。"
+        }
+      ],
+      "translation": "十年来生与死遥遥相隔，音讯渺茫；不需要刻意去思念，却自然难以忘怀。",
+      "source": {
+        "work": "江城子·乙卯正月二十日夜记梦",
+        "author": "苏轼",
+        "dynasty": "宋代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "量",
+          "pinyin": "liáng",
+          "note": "思量，读 liáng（不读 liàng）"
+        }
+      ],
+      "tts_text": "十年生死两茫茫，不思粮，自难忘。",
+      "audio_key": "d_dict_jiangchengziyimaozhe_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiangchengziyimaozhe_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《江城子·乙卯正月二十日夜记梦》下片，苏轼用“______，______。______，______，______。”写梦中重逢时相对缄默悲泣，并想象皎洁寒夜里孤坟令人常年心碎的景象。",
+      "quote_text": "相顾无言，惟有泪千行。料得年年肠断处，明月夜，短松冈。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "惟",
+          "distractors": [
+            "唯",
+            "维",
+            "帷"
+          ],
+          "tip": "词中作“只、只有”，统编版教材写作“惟”，勿误作“唯”。"
+        },
+        {
+          "span": [
+            25,
+            26
+          ],
+          "char": "冈",
+          "distractors": [
+            "岗",
+            "刚",
+            "纲"
+          ],
+          "tip": "统编版写作“冈”，指较低的山脊；莫多写山字头成“岗”。"
+        }
+      ],
+      "translation": "彼此相对说不出话，只有泪水流淌千行。料想那年年令人伤心断肠的地方，就是明月照耀的夜晚、长着小松树的山冈。",
+      "source": {
+        "work": "江城子·乙卯正月二十日夜记梦",
+        "author": "苏轼",
+        "dynasty": "宋代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "行",
+          "pinyin": "háng",
+          "note": "量词，读 háng（不读 xíng）"
+        }
+      ],
+      "tts_text": "相顾无言，惟有泪千航。料得年年肠断处，明月夜，短松冈。",
+      "audio_key": "d_dict_jiangchengziyimaozhe_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yangexing_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《燕歌行》中，高适以“______，______。”两句将前线士卒浴血拼杀与主将营中纵乐形成强烈对比，锋芒直指军中苦乐不均。",
+      "quote_text": "战士军前半死生，美人帐下犹歌舞。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "帐",
+          "distractors": [
+            "账",
+            "胀",
+            "张"
+          ],
+          "tip": "从巾，指军中帷帐；“账”从贝，指账簿，切勿混淆。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "犹",
+          "distractors": [
+            "由",
+            "尤",
+            "邮"
+          ],
+          "tip": "意为“还、仍然”，从犭，切勿漏写部首误作“尤”。"
+        }
+      ],
+      "translation": "士兵在军前出生入死、死伤过半，而营帐中的美人还在轻歌曼舞。",
+      "source": {
+        "work": "燕歌行",
+        "author": "高适",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "战士军前半死生，美人帐下犹歌舞。",
+      "audio_key": "d_dict_yangexing_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yangexing_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《燕歌行》结尾，高适以“______，______。”两句感叹边塞作战极其艰难，并表达世人对汉代体恤士卒的名将的深切怀念。",
+      "quote_text": "君不见沙场征战苦，至今犹忆李将军。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "犹",
+          "distractors": [
+            "由",
+            "尤",
+            "忧"
+          ],
+          "tip": "意为“仍然、还是”，从犭，注意与副词“尤”区分。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "忆",
+          "distractors": [
+            "亿",
+            "意",
+            "亦"
+          ],
+          "tip": "从忄，表思念追想；勿误作表示数量的“亿”。"
+        }
+      ],
+      "translation": "你没看见沙场征战有多么艰苦，直到今天人们还怀念汉代的李广将军。",
+      "source": {
+        "work": "燕歌行",
+        "author": "高适",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "君不见沙场征战苦，至今犹忆李将军。",
+      "audio_key": "d_dict_yangexing_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lipingkonghouyin_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《李凭箜篌引》中，李贺以“______，______。”两句运用奇幻通感，摹写乐声时而清脆嘹亮、时而悲咽幽怨、时而明丽欢欣的丰富变化。",
+      "quote_text": "昆山玉碎凤凰叫，芙蓉泣露香兰笑。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "凰",
+          "distractors": [
+            "皇",
+            "惶",
+            "煌"
+          ],
+          "tip": "指传说中的神鸟雌鸟，外为“几”字框，勿漏偏旁写作“皇”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "芙",
+          "distractors": [
+            "夫",
+            "扶",
+            "符"
+          ],
+          "tip": "与“蓉”连用指荷花，从艹，勿漏草字头。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "蓉",
+          "distractors": [
+            "容",
+            "融",
+            "榕"
+          ],
+          "tip": "从艹，指芙蓉花；勿误作“容”或木字旁的“榕”。"
+        }
+      ],
+      "translation": "乐声清脆如昆仑美玉碎裂、悠扬如凤凰鸣叫，时而似带露荷花低泣，时而似芳兰含笑。",
+      "source": {
+        "work": "李凭箜篌引",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "昆山玉碎凤凰叫，芙蓉泣露香兰笑。",
+      "audio_key": "d_dict_lipingkonghouyin_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lipingkonghouyin_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《李凭箜篌引》中，李贺以“______，______。”两句极写箜篌乐音直冲云霄、震裂神话巨石并招来漫天凉雨的惊人艺术力量。",
+      "quote_text": "女娲炼石补天处，石破天惊逗秋雨。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "娲",
+          "distractors": [
+            "涡",
+            "蜗",
+            "窝"
+          ],
+          "tip": "女娲为神话女神，从女，切勿误作氵、虫或穴字头。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "炼",
+          "distractors": [
+            "练",
+            "链",
+            "恋"
+          ],
+          "tip": "指熔炼石头，从火；“练”从纟，指练习丝织。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "逗",
+          "distractors": [
+            "斗",
+            "读",
+            "抖"
+          ],
+          "tip": "此处意为引出，从辶，易误写为“斗”或“抖”。"
+        }
+      ],
+      "translation": "乐声传到女娲炼石补天的地方，巨石震裂、苍天惊动，竟引出了漫天秋雨。",
+      "source": {
+        "work": "李凭箜篌引",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "娲",
+          "pinyin": "wā",
+          "note": "女神名，读 wā"
+        }
+      ],
+      "tts_text": "女娲炼石补天处，石破天惊逗秋雨。",
+      "audio_key": "d_dict_lipingkonghouyin_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jinse_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《锦瑟》开篇，李商隐以“______，______。”两句借乐器起兴，诘问其何以有五十根丝弦，并在拨动间追忆逝去的青春时光。",
+      "quote_text": "锦瑟无端五十弦，一弦一柱思华年。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "锦",
+          "distractors": [
+            "绵",
+            "棉",
+            "紧"
+          ],
+          "tip": "指华丽彩绘的丝瑟，从钅帛，勿误作“绵”或“紧”。"
+        },
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "瑟",
+          "distractors": [
+            "塞",
+            "色",
+            "涩"
+          ],
+          "tip": "古弦乐器名，上为两个“王”，下为“必”，谨防写错笔画。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "弦",
+          "distractors": [
+            "贤",
+            "闲",
+            "悬"
+          ],
+          "tip": "从弓，指乐器上的丝弦；勿误作“贤”或“悬”。"
+        }
+      ],
+      "translation": "华美的瑟啊，为何无缘无故有五十根弦？每一根弦、每一根琴柱都在令人追思美好的年华。",
+      "source": {
+        "work": "锦瑟",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "锦瑟无端五十弦，一弦一柱思华年。",
+      "audio_key": "d_dict_jinse_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jinse_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《锦瑟》颔联，李商隐以“______，______。”两句连用两个典故，抒写人生如梦般恍惚迷离以及深情难酬、美好难寄的凄婉情怀。",
+      "quote_text": "庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "蝶",
+          "distractors": [
+            "谍",
+            "叠",
+            "碟"
+          ],
+          "tip": "昆虫名，从虫；勿误作言字旁的“谍”或石字旁的“碟”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "托",
+          "distractors": [
+            "脱",
+            "拖",
+            "驼"
+          ],
+          "tip": "意为寄托、委付，从扌，注意与“拖”“脱”区分。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "鹃",
+          "distractors": [
+            "捐",
+            "镌",
+            "绢"
+          ],
+          "tip": "鸟名，右为“鸟”，切勿误作“捐”或绞丝旁“绢”。"
+        }
+      ],
+      "translation": "如同庄子在晨梦中化作蝴蝶般真假难辨，又像望帝把满腔春意寄托给啼鸣的杜鹃。",
+      "source": {
+        "work": "锦瑟",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
+      "audio_key": "d_dict_jinse_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jinse_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《锦瑟》颈联，李商隐以“______，______。”两句营造出月照大海、鲛珠垂泪与日光温玉、雾霭氤氲的迷离意境，寄寓可望不可即的怅惘。",
+      "quote_text": "沧海月明珠有泪，蓝田日暖玉生烟。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "沧",
+          "distractors": [
+            "苍",
+            "仓",
+            "舱"
+          ],
+          "tip": "形容大海，从氵；“苍”从艹，指深青色或苍天。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "蓝",
+          "distractors": [
+            "篮",
+            "兰",
+            "岚"
+          ],
+          "tip": "蓝田为地名，从艹；“篮”从竹，指竹篮。"
+        }
+      ],
+      "translation": "明月照耀下的大海里，珍珠仿佛滴着泪水；阳光温暖的蓝田山上，美玉升腾起缥缈烟霭。",
+      "source": {
+        "work": "锦瑟",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "沧海月明珠有泪，蓝田日暖玉生烟。",
+      "audio_key": "d_dict_jinse_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shufen_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《书愤》颔联，陆游以“______，______。”两句通过高度凝练的名词意象，再现早年寒夜乘战船巡防渡口、飒爽萧瑟时节披甲驰骋关隘的抗金豪景。",
+      "quote_text": "楼船夜雪瓜洲渡，铁马秋风大散关。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "洲",
+          "distractors": [
+            "州",
+            "舟",
+            "周"
+          ],
+          "tip": "瓜洲为长江边沙洲渡口，从氵；勿漏三点水作“州”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "渡",
+          "distractors": [
+            "度",
+            "镀",
+            "踱"
+          ],
+          "tip": "从氵，指渡口、过河；“度”无三点水。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "散",
+          "distractors": [
+            "撒",
+            "伞",
+            "叁"
+          ],
+          "tip": "大散关为古关隘名，读 sàn，注意字形写法。"
+        }
+      ],
+      "translation": "雪夜中高大的战船停泊巡弋在瓜洲渡口，秋风里披着铁甲的战马驰骋于大散关。",
+      "source": {
+        "work": "书愤",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "散",
+          "pinyin": "sàn",
+          "note": "地名，大散关，读 sàn"
+        }
+      ],
+      "tts_text": "楼船夜雪瓜洲渡，铁马秋风大散关。",
+      "audio_key": "d_dict_shufen_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shufen_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《书愤》尾联，陆游以“______，______。”两句高度赞颂蜀汉丞相的忠烈功业与流传千古的篇章，以此自况并抒发报国无门的悲愤。",
+      "quote_text": "出师一表真名世，千载谁堪伯仲间。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "载",
+          "distractors": [
+            "在",
+            "再",
+            "哉"
+          ],
+          "tip": "指年岁，读 zǎi；勿同音误作“在”或“再”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "堪",
+          "distractors": [
+            "勘",
+            "湛",
+            "斟"
+          ],
+          "tip": "意为“能够、配得上”，从土；勿误作“勘”或“湛”。"
+        }
+      ],
+      "translation": "一篇《出师表》确实名扬后世，一千年以来又有谁能与诸葛亮不相上下呢？",
+      "source": {
+        "work": "书愤",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "载",
+          "pinyin": "zǎi",
+          "note": "年，读 zǎi（不读 zài）"
+        }
+      ],
+      "tts_text": "出师一表真名世，千宰谁堪伯仲间。",
+      "audio_key": "d_dict_shufen_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mang_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《诗经·氓》第三章开头，女主人公以“______，______。”两句起兴，借树木尚繁茂、枝叶润泽之景比喻女子青春貌美及新婚初期的欢愉。",
+      "quote_text": "桑之未落，其叶沃若。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "桑",
+          "distractors": [
+            "嗓",
+            "丧",
+            "搡"
+          ],
+          "tip": "指桑树，上为三个“又”，下为“木”，勿误作“丧”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "沃",
+          "distractors": [
+            "卧",
+            "握",
+            "肟"
+          ],
+          "tip": "意为润泽鲜亮，从氵；勿误作“卧”或“握”。"
+        }
+      ],
+      "translation": "桑树还没有落叶的时候，它的叶子润泽有光泽。",
+      "source": {
+        "work": "氓",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "桑之未落，其叶沃若。",
+      "audio_key": "d_dict_mang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mang_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《诗经·氓》中，女主人公在经历婚变后痛切控诉男子前后不一、背信弃义的句子是：“______，______。______，______。”",
+      "quote_text": "女也不爽，士贰其行。士也罔极，二三其德。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "爽",
+          "distractors": [
+            "丧",
+            "赏",
+            "双"
+          ],
+          "tip": "此处意为“差错”，字形为“大”中四个“×”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "贰",
+          "distractors": [
+            "二",
+            "腻",
+            "饵"
+          ],
+          "tip": "指不专一、有二心，下从贝；勿简写为“二”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "罔",
+          "distractors": [
+            "惘",
+            "网",
+            "妄"
+          ],
+          "tip": "意为“没有”，外框为“冂”内“亡”，勿加忄旁成“惘”。"
+        }
+      ],
+      "translation": "我作为女子并没有什么差错，是男子前后行为不一致。男子心思没有准则，对爱情三心二意。",
+      "source": {
+        "work": "氓",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "罔",
+          "pinyin": "wǎng",
+          "note": "无、没有，读 wǎng"
+        }
+      ],
+      "tts_text": "女也不爽，士贰其行。士也罔极，二三其德。",
+      "audio_key": "d_dict_mang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mang_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《诗经·氓》末章，女主人公深情追忆少年时代与对方无忧欢笑、海誓山盟却遭背叛的句子是：“______，______。______，______。”",
+      "quote_text": "总角之宴，言笑晏晏。信誓旦旦，不思其反。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "宴",
+          "distractors": [
+            "晏",
+            "燕",
+            "堰"
+          ],
+          "tip": "总角之宴意为快乐相聚，从宀；勿与“晏晏”混淆。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "晏",
+          "distractors": [
+            "宴",
+            "燕",
+            "雁"
+          ],
+          "tip": "言笑晏晏形容和悦欢乐，从日；勿误作宝盖头的“宴”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "誓",
+          "distractors": [
+            "逝",
+            "适",
+            "势"
+          ],
+          "tip": "指誓言，从折从言；勿同音误作“逝”或“势”。"
+        }
+      ],
+      "translation": "回想少年时一起愉快聚会，说说笑笑十分和悦。昔日誓言诚恳分明，没料到你竟然违背了它。",
+      "source": {
+        "work": "氓",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "总角之宴，言笑晏晏。信誓旦旦，不思其反。",
+      "audio_key": "d_dict_mang_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lisaojiexuan_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《离骚（节选）》中，屈原以“______，______。”两句自豪地表明自己既禀赋诸多内在美质，又具备优异出众的才能。",
+      "quote_text": "纷吾既有此内美兮，又重之以修能。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "既",
+          "distractors": [
+            "即",
+            "暨",
+            "继"
+          ],
+          "tip": "意为“已经”，右部为“旡”，注意与“即”字右耳区分。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "重",
+          "distractors": [
+            "众",
+            "中",
+            "终"
+          ],
+          "tip": "意为“加上”，此处读 chóng，勿误写作“众”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "修",
+          "distractors": [
+            "休",
+            "羞",
+            "循"
+          ],
+          "tip": "指优异、美好，中间一竖不能漏写。"
+        }
+      ],
+      "translation": "我既然已经具备这些内在的美好品质，又加上优异的才能。",
+      "source": {
+        "work": "离骚（节选）",
+        "author": "屈原",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "重",
+          "pinyin": "chóng",
+          "note": "加上，读 chóng（不读 zhòng）"
+        }
+      ],
+      "tts_text": "纷吾既有此内美兮，又虫之以修能。",
+      "audio_key": "d_dict_lisaojiexuan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lisaojiexuan_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《离骚（节选）》中，屈原以“______，______。”两句感叹光阴飞逝、毫不停留，春秋四季不断更替。",
+      "quote_text": "日月忽其不淹兮，春与秋其代序。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "淹",
+          "distractors": [
+            "掩",
+            "燕",
+            "厌"
+          ],
+          "tip": "此处意为“久留”，从氵；切勿误作扌旁的“掩”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "序",
+          "distractors": [
+            "叙",
+            "绪",
+            "续"
+          ],
+          "tip": "代序指依次替代，从广；勿误作“叙”或“绪”。"
+        }
+      ],
+      "translation": "太阳和月亮匆匆运转从不停留，春天和秋天依次更替。",
+      "source": {
+        "work": "离骚（节选）",
+        "author": "屈原",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "日月忽其不淹兮，春与秋其代序。",
+      "audio_key": "d_dict_lisaojiexuan_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lisaojiexuan_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《离骚（节选）》中，屈原以“______，______。”两句借花草凋零的自然规律，抒发担心君王日渐年迈、理想难酬的深沉忧虑。",
+      "quote_text": "惟草木之零落兮，恐美人之迟暮。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "惟",
+          "distractors": [
+            "唯",
+            "维",
+            "为"
+          ],
+          "tip": "意为“想到”，从忄；统编版教材写作“惟”，勿误作“唯”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "暮",
+          "distractors": [
+            "幕",
+            "墓",
+            "慕"
+          ],
+          "tip": "迟暮指衰老晚年，从日；勿误作“幕”“墓”或“慕”。"
+        }
+      ],
+      "translation": "想到草木不断地飘零凋落啊，唯恐我敬仰的美人（君王）渐渐衰老。",
+      "source": {
+        "work": "离骚（节选）",
+        "author": "屈原",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "惟草木之零落兮，恐美人之迟暮。",
+      "audio_key": "d_dict_lisaojiexuan_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_kongquedongnanfeibin_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《孔雀东南飞并序》中，刘兰芝与焦仲卿诀别时立下坚贞誓言：“______，______，______，______。”以自然之物比喻彼此爱情永不更改。",
+      "quote_text": "君当作磐石，妾当作蒲苇，蒲苇纫如丝，磐石无转移。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "磐",
+          "distractors": [
+            "盘",
+            "般",
+            "蟠"
+          ],
+          "tip": "指巨石，下为“石”；切勿误作表示器皿的“盘”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "蒲",
+          "distractors": [
+            "浦",
+            "脯",
+            "菩"
+          ],
+          "tip": "水草名，从艹，勿误作三点水的“浦”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "苇",
+          "distractors": [
+            "伟",
+            "纬",
+            "伪"
+          ],
+          "tip": "植物名，从艹；切勿误作“伟”或绞丝旁的“纬”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "纫",
+          "distractors": [
+            "韧",
+            "忍",
+            "刃"
+          ],
+          "tip": "通“韧”，柔韧结实；统编版教材写作绞丝旁的“纫”。"
+        }
+      ],
+      "translation": "你应当像大石头一样坚定，我应当像水边蒲苇一样柔顺；蒲苇像丝线般柔韧不断，磐石稳固永远不会转移。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "磐",
+          "pinyin": "pán",
+          "note": "大石，读 pán"
+        },
+        {
+          "index": 14,
+          "char": "纫",
+          "pinyin": "rèn",
+          "note": "通“韧”，柔韧结实"
+        }
+      ],
+      "tts_text": "君当作盘石，妾当作蒲苇，蒲苇韧如丝，盘石无转移。",
+      "audio_key": "d_dict_kongquedongnanfeibin_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shudaonan_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《蜀道难》中，李白引用“五丁开山”神话，以“______，______。”两句写蜀地通秦之路是在惊心动魄的牺牲之后才得以打通连接的。",
+      "quote_text": "地崩山摧壮士死，然后天梯石栈相钩连。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "摧",
+          "distractors": [
+            "催",
+            "崔",
+            "璀"
+          ],
+          "tip": "意为崩裂毁坏，从扌；勿误作“催”或山字头的“崔”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "栈",
+          "distractors": [
+            "战",
+            "溅",
+            "笺"
+          ],
+          "tip": "指悬崖上架木而成的栈道，从木；勿误作“战”或“笺”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "钩",
+          "distractors": [
+            "勾",
+            "沟",
+            "构"
+          ],
+          "tip": "统编版教材作金字旁的“钩连”，勿漏偏旁写作“勾”。"
+        }
+      ],
+      "translation": "山崩地裂，开山的壮士牺牲了，从此高峻的山路和石栈才互相连接起来。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "地崩山摧壮士死，然后天梯石栈相钩连。",
+      "audio_key": "d_dict_shudaonan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shudaonan_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《蜀道难》中，李白以“______，______。”两句借助善飞之鸟与善攀之兽尚且望而却步的夸张描写，侧面烘托蜀道之高险绝伦。",
+      "quote_text": "黄鹤之飞尚不得过，猿猱欲度愁攀援。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "猱",
+          "distractors": [
+            "柔",
+            "揉",
+            "饶"
+          ],
+          "tip": "猴类，从犭柔声，注意左边反犬旁不可写错。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "度",
+          "distractors": [
+            "渡",
+            "镀",
+            "踱"
+          ],
+          "tip": "此处指越过山峰，无三点水，勿误作“渡”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "援",
+          "distractors": [
+            "缘",
+            "媛",
+            "垣"
+          ],
+          "tip": "攀援意为攀爬抓住，从扌；勿误作绞丝旁的“缘”。"
+        }
+      ],
+      "translation": "连飞翔的黄鹤尚且飞不过去，善攀的猿猴想越过也发愁难以攀爬。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "猱",
+          "pinyin": "náo",
+          "note": "猿猱，善攀援的猴类"
+        }
+      ],
+      "tts_text": "黄鹤之飞尚不得过，猿猱欲度愁攀援。",
+      "audio_key": "d_dict_shudaonan_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shudaonan_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《蜀道难》中，李白以“______，______。”两句从听觉和动态角度描绘急流瀑布竞相呼啸、撞击崖石引发山谷如雷轰鸣的壮骇景象。",
+      "quote_text": "飞湍瀑流争喧豗，砯崖转石万壑雷。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "湍",
+          "distractors": [
+            "喘",
+            "端",
+            "揣"
+          ],
+          "tip": "急流，从氵；勿误作口字旁的“喘”或“端”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "豗",
+          "distractors": [
+            "灰",
+            "挥",
+            "辉"
+          ],
+          "tip": "喧豗指轰响，从石从豕，切勿同音误作“灰”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "砯",
+          "distractors": [
+            "乒",
+            "冰",
+            "凭"
+          ],
+          "tip": "水流冲击石头发出声响，从石冰声，易误写作“乒”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "壑",
+          "distractors": [
+            "贺",
+            "赫",
+            "喝"
+          ],
+          "tip": "指山谷，下部为“土”，切勿误写为“赫”或“贺”。"
+        }
+      ],
+      "translation": "飞泻的急流与瀑布争相发出喧响，水流撞击山崖、冲动巨石，如万条山谷里滚过阵阵雷声。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "豗",
+          "pinyin": "huī",
+          "note": "喧豗，轰鸣声，读 huī"
+        },
+        {
+          "index": 8,
+          "char": "砯",
+          "pinyin": "pīng",
+          "note": "水击石声，读 pīng"
+        },
+        {
+          "index": 13,
+          "char": "壑",
+          "pinyin": "hè",
+          "note": "山谷，读 hè"
+        }
+      ],
+      "tts_text": "飞湍瀑流争喧灰，乒崖转石万贺雷。",
+      "audio_key": "d_dict_shudaonan_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shudaonan_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《蜀道难》中，李白用“______，______，______。”三句极言剑阁地势高峻险要、易守难攻。",
+      "quote_text": "剑阁峥嵘而崔嵬，一夫当关，万夫莫开。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "峥",
+          "distractors": [
+            "狰",
+            "睁",
+            "挣"
+          ],
+          "tip": "形容山势高峻，从山；勿误作反犬旁“狰”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "嵘",
+          "distractors": [
+            "荣",
+            "融",
+            "溶"
+          ],
+          "tip": "与“峥”连用形容山高，从山；切勿漏写山字旁。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "崔",
+          "distractors": [
+            "摧",
+            "催",
+            "璀"
+          ],
+          "tip": "山势高大，从山；勿误作“摧”或“催”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "嵬",
+          "distractors": [
+            "巍",
+            "魏",
+            "伪"
+          ],
+          "tip": "上山下面鬼，意为高峻，勿误作“巍”。"
+        }
+      ],
+      "translation": "剑阁地势高峻险要，只要一个人把守关口，一万人也攻不开。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "嵬",
+          "pinyin": "wéi",
+          "note": "崔嵬，高峻，读 wéi"
+        }
+      ],
+      "tts_text": "剑阁峥嵘而崔嵬，一夫当关，万夫莫开。",
+      "audio_key": "d_dict_shudaonan_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shuxiang_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《蜀相》颔联，杜甫以“______，______。”两句写武侯祠内虽有芳草绿荫与清脆鸟鸣，却倍显冷寂无人、物是人非的凄清氛围。",
+      "quote_text": "映阶碧草自春色，隔叶黄鹂空好音。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "阶",
+          "distractors": [
+            "皆",
+            "街",
+            "杰"
+          ],
+          "tip": "指祠堂台阶，从阝，切勿误作“皆”或“街”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "鹂",
+          "distractors": [
+            "离",
+            "梨",
+            "篱"
+          ],
+          "tip": "黄鹂为鸟名，右为“鸟”，勿误作“离”或“梨”。"
+        }
+      ],
+      "translation": "映衬台阶的碧草自顾自地展现着春色，隐在枝叶间的黄鹂徒然发出动听的啼鸣。",
+      "source": {
+        "work": "蜀相",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "映阶碧草自春色，隔叶黄鹂空好音。",
+      "audio_key": "d_dict_shuxiang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shuxiang_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《蜀相》颈联，杜甫以“______，______。”两句高度概括了诸葛亮得遇明主、竭诚谋划天下并辅佐蜀汉两代君主的忠贞一生。",
+      "quote_text": "三顾频烦天下计，两朝开济老臣心。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "频",
+          "distractors": [
+            "贫",
+            "拼",
+            "凭"
+          ],
+          "tip": "意为多次，从步从页；勿误作“贫”或“凭”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "烦",
+          "distractors": [
+            "繁",
+            "凡",
+            "帆"
+          ],
+          "tip": "频烦即屡次烦劳，从火从页，切勿误作“繁”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "济",
+          "distractors": [
+            "计",
+            "记",
+            "寄"
+          ],
+          "tip": "开济指开创与匡扶，从氵；勿误作“计”。"
+        }
+      ],
+      "translation": "刘备三顾茅庐，屡次向他商讨天下大计；他辅佐两朝君主，一片老臣赤诚忠心。",
+      "source": {
+        "work": "蜀相",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "三顾频烦天下计，两朝开济老臣心。",
+      "audio_key": "d_dict_shuxiang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shuxiang_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《蜀相》尾联，杜甫以“______，______。”两句痛惜蜀汉丞相壮志未酬、病逝军中，抒发了对先贤的无限敬仰与深沉悲慨。",
+      "quote_text": "出师未捷身先死，长使英雄泪满襟。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "捷",
+          "distractors": [
+            "杰",
+            "洁",
+            "节"
+          ],
+          "tip": "指战胜、胜利，从扌；切勿误作“杰”或“洁”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "襟",
+          "distractors": [
+            "巾",
+            "今",
+            "津"
+          ],
+          "tip": "指衣襟，从衤；勿误作示字旁或“巾”。"
+        }
+      ],
+      "translation": "出师伐魏尚未取得胜利就先去世了，长久以来使历代英雄热泪沾满衣襟。",
+      "source": {
+        "work": "蜀相",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "出师未捷身先死，长使英雄泪满襟。",
+      "audio_key": "d_dict_shuxiang_003",
+      "verified": true
+    }
+  ]
+}

@@ -12,8 +12,10 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { formatBookmarkDisplay } from '@/core/bookmarkDisplay';
 import { isMastered } from '@/core/fsrs';
 import { getGrammarTagLabel } from '@/core/labels';
+import { computeShanghai7DayActivity } from '@/core/mistakesAndCountdown';
 import {
   loadMistakeNotebookData,
   matchesMistakeCategory,
@@ -34,43 +36,89 @@ export function StatsPage() {
   const navigate = useNavigate();
   const [mistakeTab, setMistakeTab] = useState<'active' | 'resolved'>('active');
   const [modeFilter, setModeFilter] = useState<MistakeFilterCategory>('all');
+  const [showAllMistakes, setShowAllMistakes] = useState(false);
 
   const senseStates = useLiveQuery(() => db.sense_states.toArray(), []);
   const drillStates = useLiveQuery(() => db.drill_states.toArray(), []);
   const reviewLogs = useLiveQuery(() => db.review_logs.toArray(), []);
-  const bookmarks = useLiveQuery(() => db.bookmarks.toArray(), []);
-  const entries = useLiveQuery(() => db.entries.toArray(), []);
-  const totalSenses = useLiveQuery(() => db.senses.count(), []);
+  const bookmarks = useLiveQuery(() => db.bookmarks.orderBy('created_at').reverse().toArray(), []);
+  const coreEntries = useLiveQuery(
+    () => db.entries.filter((e) => e.wordbook_ids.length > 0).toArray(),
+    []
+  );
+  const allEntries = useLiveQuery(() => db.entries.toArray(), []);
+  const allSenses = useLiveQuery(() => db.senses.toArray(), []);
+  const passages = useLiveQuery(() => db.passages.toArray(), []);
+  const grammarDrills = useLiveQuery(() => db.grammar_drills.toArray(), []);
+  const punctDrills = useLiveQuery(() => db.punctuation_drills.toArray(), []);
+  const dictDrills = useLiveQuery(() => db.dictation_drills.toArray(), []);
   const mistakeData = useLiveQuery(() => loadMistakeNotebookData(), []);
 
-  const entryMap = useMemo(
-    () => new Map((entries ?? []).map((e) => [e.entry_id, e])),
-    [entries]
+  const coreEntryIds = useMemo(
+    () => new Set((coreEntries ?? []).map((e) => e.entry_id)),
+    [coreEntries]
+  );
+
+  const coreSenses = useMemo(
+    () => (allSenses ?? []).filter((s) => coreEntryIds.has(s.entry_id)),
+    [allSenses, coreEntryIds]
+  );
+
+  const bookmarkMaps = useMemo(
+    () => ({
+      entryMap: new Map((allEntries ?? []).map((e) => [e.entry_id, e])),
+      senseMap: new Map((allSenses ?? []).map((s) => [s.sense_id, s])),
+      passageMap: new Map((passages ?? []).map((p) => [p.passage_id, p])),
+      grammarMap: new Map((grammarDrills ?? []).map((d) => [d.drill_id, d])),
+      punctMap: new Map((punctDrills ?? []).map((d) => [d.drill_id, d])),
+      dictMap: new Map((dictDrills ?? []).map((d) => [d.drill_id, d])),
+    }),
+    [allEntries, allSenses, passages, grammarDrills, punctDrills, dictDrills]
   );
 
   const stats = useMemo(() => {
-    const masteredSenses = (senseStates ?? []).filter((s) => isMastered(s.state, s.stability)).length;
-    const masteredDrills = (drillStates ?? []).filter((d) => isMastered(d.state, d.stability)).length;
+    const coreSenseIds = new Set(coreSenses.map((s) => s.sense_id));
+    const masteredSenses = (senseStates ?? []).filter(
+      (s) => coreSenseIds.has(s.sense_id) && isMastered(s.state, s.stability)
+    ).length;
+
+    const drillStateMap = new Map((drillStates ?? []).map((d) => [d.drill_id, d]));
+    const countMasteredDrills = (ids: string[]) =>
+      ids.filter((id) => {
+        const st = drillStateMap.get(id);
+        return Boolean(st && isMastered(st.state, st.stability));
+      }).length;
+
+    const grammarTotal = grammarDrills?.length ?? 0;
+    const grammarMastered = countMasteredDrills((grammarDrills ?? []).map((d) => d.drill_id));
+    const punctTotal = punctDrills?.length ?? 0;
+    const punctMastered = countMasteredDrills((punctDrills ?? []).map((d) => d.drill_id));
+    const dictTotal = dictDrills?.length ?? 0;
+    const dictMastered = countMasteredDrills((dictDrills ?? []).map((d) => d.drill_id));
+
     const logs = reviewLogs ?? [];
     const correctCount = logs.filter((l) => l.is_correct).length;
     const accuracy = logs.length > 0 ? Math.round((correctCount / logs.length) * 100) : 0;
 
-    // 7-day activity count
-    const days: Array<{ label: string; count: number }> = [];
-    for (let i = 6; i >= 0; i -= 1) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      const dayPrefix = d.toISOString().slice(0, 10);
-      const count = logs.filter((l) => l.reviewed_at.startsWith(dayPrefix)).length;
-      days.push({
-        label: `${d.getMonth() + 1}/${d.getDate()}`,
-        count,
-      });
-    }
-    const maxCount = Math.max(1, ...days.map((d) => d.count));
+    // Unified Asia/Shanghai (UTC+8) 7-day activity count
+    const activity = computeShanghai7DayActivity(logs.map((l) => l.reviewed_at));
+    const maxCount = Math.max(1, ...activity.days.map((d) => d.count));
 
-    return { masteredSenses, masteredDrills, totalLogs: logs.length, accuracy, days, maxCount };
-  }, [senseStates, drillStates, reviewLogs]);
+    return {
+      masteredSenses,
+      coreTotalSenses: coreSenses.length,
+      grammarMastered,
+      grammarTotal,
+      punctMastered,
+      punctTotal,
+      dictMastered,
+      dictTotal,
+      totalLogs: logs.length,
+      accuracy,
+      days: activity.days,
+      maxCount,
+    };
+  }, [coreSenses, senseStates, drillStates, reviewLogs, grammarDrills, punctDrills, dictDrills]);
 
   const filteredMistakes = useMemo(() => {
     return (mistakeData?.items ?? []).filter((item) => {
@@ -89,7 +137,7 @@ export function StatsPage() {
   );
 
   return (
-    <AppShell>
+    <AppShell wideDesktop>
       <header className="px-4 pt-4 pb-3 flex items-center justify-between border-b border-[var(--sd-divider)]">
         <h1 className="text-lg font-bold font-reading">学习统计与错题诊断</h1>
         <Link
@@ -106,43 +154,112 @@ export function StatsPage() {
         {/* Metric Cards */}
         <section className="grid grid-cols-3 gap-2.5">
           <div
-            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5"
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3 sm:p-3.5"
             style={{ borderRadius: 'var(--sd-radius-md)' }}
           >
-            <div className="flex items-center gap-1 text-xs text-[var(--sd-text-muted)]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[var(--sd-success)]" />
-              已掌握义项
+            <div className="flex items-center gap-1 text-[11px] sm:text-xs text-[var(--sd-text-muted)] whitespace-nowrap">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[var(--sd-success)] shrink-0" />
+              <span>已掌握义项</span>
             </div>
-            <div className="text-2xl font-bold tabular-nums mt-1 text-[var(--sd-success)]">
+            <div className="text-xl sm:text-2xl font-bold tabular-nums mt-1 text-[var(--sd-success)]">
               {stats.masteredSenses}
               <span className="text-xs font-normal text-[var(--sd-text-muted)]">
-                /{totalSenses ?? 0}
+                /{stats.coreTotalSenses}
               </span>
             </div>
           </div>
 
           <div
-            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5"
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3 sm:p-3.5"
             style={{ borderRadius: 'var(--sd-radius-md)' }}
           >
-            <div className="flex items-center gap-1 text-xs text-[var(--sd-text-muted)]">
-              <TrendingUp className="w-3.5 h-3.5 text-[var(--sd-primary)]" />
-              综合正确率
+            <div className="flex items-center gap-1 text-[11px] sm:text-xs text-[var(--sd-text-muted)] whitespace-nowrap">
+              <TrendingUp className="w-3.5 h-3.5 text-[var(--sd-primary)] shrink-0" />
+              <span>综合正确率</span>
             </div>
-            <div className="text-2xl font-bold tabular-nums mt-1 text-[var(--sd-primary)]">
+            <div className="text-xl sm:text-2xl font-bold tabular-nums mt-1 text-[var(--sd-primary)]">
               {stats.accuracy}%
             </div>
           </div>
 
           <div
-            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5"
+            className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3 sm:p-3.5"
             style={{ borderRadius: 'var(--sd-radius-md)' }}
           >
-            <div className="flex items-center gap-1 text-xs text-[var(--sd-text-muted)]">
-              <Clock className="w-3.5 h-3.5 text-[var(--sd-secondary)]" />
-              总复习次数
+            <div className="flex items-center gap-1 text-[11px] sm:text-xs text-[var(--sd-text-muted)] whitespace-nowrap">
+              <Clock className="w-3.5 h-3.5 text-[var(--sd-secondary)] shrink-0" />
+              <span>总复习次数</span>
             </div>
-            <div className="text-2xl font-bold tabular-nums mt-1">{stats.totalLogs}</div>
+            <div className="text-xl sm:text-2xl font-bold tabular-nums mt-1">{stats.totalLogs}</div>
+          </div>
+        </section>
+
+        {/* Five-Mode Mastery Breakdown */}
+        <section
+          className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
+          style={{ borderRadius: 'var(--sd-radius-lg)' }}
+          aria-label="五大题型掌握度分布"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold">五大题型掌握度分布</h2>
+            <span className="text-[11px] text-[var(--sd-text-muted)]">仅统计考纲词库与专项题库</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {[
+              {
+                label: '实词与辨析义项',
+                done: stats.masteredSenses,
+                total: stats.coreTotalSenses,
+                barCls: 'bg-[var(--sd-success)]',
+              },
+              {
+                label: '虚词与特殊句式',
+                done: stats.grammarMastered,
+                total: stats.grammarTotal,
+                barCls: 'bg-[var(--sd-secondary)]',
+              },
+              {
+                label: '文言断句专项',
+                done: stats.punctMastered,
+                total: stats.punctTotal,
+                barCls: 'bg-[var(--sd-primary)]',
+              },
+              {
+                label: '名句情景默写',
+                done: stats.dictMastered,
+                total: stats.dictTotal,
+                barCls: 'bg-[var(--sd-accent-seal)]',
+              },
+            ].map((item) => {
+              const itemPct = item.total > 0 ? Math.round((item.done / item.total) * 100) : 0;
+              return (
+                <div
+                  key={item.label}
+                  className="p-2.5 rounded-lg bg-[var(--sd-surface-variant)]/55 border border-[var(--sd-divider)] space-y-1.5"
+                >
+                  <div className="text-[11px] text-[var(--sd-text-secondary)] truncate">
+                    {item.label}
+                  </div>
+                  <div className="flex items-baseline justify-between tabular-nums">
+                    <span className="text-sm font-bold text-[var(--sd-text-primary)]">
+                      {item.done}
+                      <span className="text-[11px] font-normal text-[var(--sd-text-muted)]">
+                        /{item.total}
+                      </span>
+                    </span>
+                    <span className="text-[11px] font-medium text-[var(--sd-text-muted)]">
+                      {itemPct}%
+                    </span>
+                  </div>
+                  <div className="w-full h-1.5 bg-[var(--sd-surface-variant)] rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all ${item.barCls}`}
+                      style={{ width: `${itemPct}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -151,7 +268,7 @@ export function StatsPage() {
           className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
           style={{ borderRadius: 'var(--sd-radius-lg)' }}
         >
-          <h2 className="text-sm font-semibold">近 7 日刷题量（UTC 日期统计）</h2>
+          <h2 className="text-sm font-semibold">近 7 日刷题量（北京时间）</h2>
           <div className="grid grid-cols-7 gap-2 items-end h-28 pt-2">
             {stats.days.map((d) => {
               const hPct = Math.round((d.count / stats.maxCount) * 100);
@@ -190,7 +307,7 @@ export function StatsPage() {
               </h2>
               <p className="text-xs text-[var(--sd-text-muted)] mt-0.5">
                 未消除 {mistakeData?.diagnosis.activeCount ?? 0} 题 · 已攻克{' '}
-                {mistakeData?.diagnosis.resolvedCount ?? 0} 题（提示答对仅记 Hard，需 Good/Easy 才消除）
+                {mistakeData?.diagnosis.resolvedCount ?? 0} 题（提示答对仅记「困难」，需「良好 / 简单」才消除）
               </p>
             </div>
             <button
@@ -268,10 +385,10 @@ export function StatsPage() {
               <button
                 type="button"
                 onClick={() => setMistakeTab('active')}
-                className={`px-3 py-1 text-xs rounded-md font-medium ${
+                className={`px-3 py-1 text-xs rounded-md font-medium border ${
                   mistakeTab === 'active'
-                    ? 'bg-[var(--sd-surface)] text-[var(--sd-error)] font-semibold shadow-sm'
-                    : 'text-[var(--sd-text-secondary)]'
+                    ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-error)] font-semibold shadow-sm'
+                    : 'border-transparent text-[var(--sd-text-secondary)]'
                 }`}
               >
                 未消除（{mistakeData?.diagnosis.activeCount ?? 0}）
@@ -279,10 +396,10 @@ export function StatsPage() {
               <button
                 type="button"
                 onClick={() => setMistakeTab('resolved')}
-                className={`px-3 py-1 text-xs rounded-md font-medium ${
+                className={`px-3 py-1 text-xs rounded-md font-medium border ${
                   mistakeTab === 'resolved'
-                    ? 'bg-[var(--sd-surface)] text-[var(--sd-success)] font-semibold shadow-sm'
-                    : 'text-[var(--sd-text-secondary)]'
+                    ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-success)] font-semibold shadow-sm'
+                    : 'border-transparent text-[var(--sd-text-secondary)]'
                 }`}
               >
                 已攻克（{mistakeData?.diagnosis.resolvedCount ?? 0}）
@@ -317,41 +434,54 @@ export function StatsPage() {
 
           {/* Mistake List */}
           {filteredMistakes.length > 0 ? (
-            <div className="space-y-2 max-h-[340px] overflow-y-auto pr-0.5">
-              {filteredMistakes.slice(0, 40).map((item) => (
-                <div
-                  key={`${item.targetType}:${item.targetId}`}
-                  className="p-3 border border-[var(--sd-border)] rounded-lg flex items-start justify-between gap-2.5 bg-[var(--sd-background)]/40"
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] rounded">
-                        {MODE_DISPLAY_LABELS[item.exerciseMode]}
-                      </span>
-                      <span className="text-[11px] tabular-nums text-[var(--sd-text-muted)]">
-                        错 {item.wrongCount} 次 · Lapses {item.lapses}
-                      </span>
-                    </div>
-                    <div className="text-sm font-medium text-[var(--sd-text-primary)] line-clamp-2">
-                      {item.title}
-                    </div>
-                    {item.subtitle && (
-                      <div className="text-xs text-[var(--sd-text-secondary)] truncate">
-                        {item.subtitle}
+            <div className="space-y-2">
+              <div className="space-y-2 max-h-[380px] overflow-y-auto pr-0.5">
+                {(showAllMistakes ? filteredMistakes : filteredMistakes.slice(0, 40)).map((item) => (
+                  <div
+                    key={`${item.targetType}:${item.targetId}`}
+                    className="p-3 border border-[var(--sd-border)] rounded-lg flex items-start justify-between gap-2.5 bg-[var(--sd-background)]/40"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] rounded">
+                          {MODE_DISPLAY_LABELS[item.exerciseMode]}
+                        </span>
+                        <span className="text-[11px] tabular-nums text-[var(--sd-text-muted)]">
+                          错 {item.wrongCount} 次 · 遗忘次数 {item.lapses}
+                        </span>
                       </div>
+                      <div className="text-sm font-medium text-[var(--sd-text-primary)] line-clamp-2">
+                        {item.title}
+                      </div>
+                      {item.subtitle && (
+                        <div className="text-xs text-[var(--sd-text-secondary)] truncate">
+                          {item.subtitle}
+                        </div>
+                      )}
+                    </div>
+
+                    {item.entryId && (
+                      <Link
+                        to={`/lexicon/${item.entryId}`}
+                        className="text-xs font-semibold text-[var(--sd-primary)] shrink-0 hover:underline"
+                      >
+                        字源
+                      </Link>
                     )}
                   </div>
-
-                  {item.entryId && (
-                    <Link
-                      to={`/lexicon/${item.entryId}`}
-                      className="text-xs font-semibold text-[var(--sd-primary)] shrink-0 hover:underline"
-                    >
-                      字源
-                    </Link>
-                  )}
-                </div>
-              ))}
+                ))}
+              </div>
+              {filteredMistakes.length > 40 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllMistakes((v) => !v)}
+                  className="w-full py-2 text-xs font-semibold text-[var(--sd-primary)] border border-[var(--sd-border)] rounded-lg bg-[var(--sd-surface-variant)]/40 hover:border-[var(--sd-primary)] tabular-nums"
+                >
+                  {showAllMistakes
+                    ? '收起超长列表（仅显示前 40 条）'
+                    : `展开全部错题（当前显示 40 / 共 ${filteredMistakes.length} 条）`}
+                </button>
+              )}
             </div>
           ) : (
             <div className="text-xs text-[var(--sd-text-muted)] py-4 text-center border border-dashed border-[var(--sd-border)] rounded-lg">
@@ -380,31 +510,29 @@ export function StatsPage() {
 
           {bookmarks && bookmarks.length > 0 ? (
             <div className="space-y-2">
-              {bookmarks.map((bm) => {
-                const entry = bm.target_type === 'entry' ? entryMap.get(bm.target_id) : undefined;
-                const href =
-                  bm.target_type === 'entry'
-                    ? `/lexicon/${bm.target_id}`
-                    : bm.target_type === 'passage'
-                      ? `/passages/${bm.target_id}`
-                      : undefined;
+              {bookmarks.slice(0, 5).map((bm) => {
+                const display = formatBookmarkDisplay(bm, bookmarkMaps);
                 return (
                   <div
                     key={`${bm.target_type}:${bm.target_id}`}
                     className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3 flex items-center justify-between gap-3"
                     style={{ borderRadius: 'var(--sd-radius-md)' }}
                   >
-                    <div className="min-w-0">
-                      <div className="text-sm font-medium">
-                        {entry ? `词条「${entry.char}」` : `${bm.target_type}: ${bm.target_id}`}
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded shrink-0">
+                          {display.badge}
+                        </span>
+                        <span className="text-sm font-medium truncate">{display.title}</span>
                       </div>
-                      <div className="text-xs text-[var(--sd-text-muted)]">
+                      <div className="text-xs text-[var(--sd-text-muted)] truncate">
+                        {display.subtitle ? `${display.subtitle} · ` : ''}
                         收藏于 {new Date(bm.created_at).toLocaleDateString('zh-CN')}
                       </div>
                     </div>
-                    {href && (
+                    {display.href && (
                       <Link
-                        to={href}
+                        to={display.href}
                         className="text-xs font-semibold text-[var(--sd-primary)] hover:underline shrink-0"
                       >
                         查看
@@ -413,6 +541,14 @@ export function StatsPage() {
                   </div>
                 );
               })}
+              {bookmarks.length > 5 && (
+                <Link
+                  to="/bookmarks"
+                  className="block w-full py-2 text-center text-xs font-semibold text-[var(--sd-primary)] bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-lg hover:border-[var(--sd-primary)]"
+                >
+                  查看全部 {bookmarks.length} 条收藏 →
+                </Link>
+              )}
             </div>
           ) : (
             <div className="text-xs text-[var(--sd-text-muted)] py-4 text-center bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-lg">

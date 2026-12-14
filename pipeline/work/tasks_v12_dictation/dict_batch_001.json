@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_001",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_001.json",
+  "drill_count": 25,
+  "prose_count": 21,
+  "poetry_count": 4,
+  "items": [
+    {
+      "drill_id": "d_dict_lunyushierzhang_001",
+      "genre": "prose",
+      "quote_text": "学而时习之，不亦说乎？有朋自远方来，不亦乐乎？",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "孔子说：“学习了知识然后按时温习，不是很愉快吗？有志同道合的朋友从远方来，不是很快乐吗？人家不了解我，我却不恼怒，不也是有才德的人吗？”",
+      "context_pinyin_hint": [
+        {
+          "index": 8,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        }
+      ],
+      "tts_text_hint": "学而时习之，不亦悦乎？有朋自远方来，不亦乐乎？",
+      "audio_key": "d_dict_lunyushierzhang_001"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_002",
+      "genre": "prose",
+      "quote_text": "吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "曾子说：“我每天多次反省自己：替别人办事是不是尽心竭力了呢？同朋友交往是不是诚实呢？老师传授的知识是不是复习了呢？”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？",
+      "audio_key": "d_dict_lunyushierzhang_002"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_003",
+      "genre": "prose",
+      "quote_text": "温故而知新，可以为师矣。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孔子说：“温习学过的知识，可以得到新的理解和体会，就可以凭借这一点做老师了。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "温故而知新，可以为师矣。",
+      "audio_key": "d_dict_lunyushierzhang_003"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_004",
+      "genre": "prose",
+      "quote_text": "学而不思则罔，思而不学则殆。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孔子说：“只读书却不思考，就会感到迷茫而无所适从；只空想却不读书，就会疑惑。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "学而不思则罔，思而不学则殆。",
+      "audio_key": "d_dict_lunyushierzhang_004"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_005",
+      "genre": "prose",
+      "quote_text": "知之者不如好之者，好之者不如乐之者。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孔子说：“懂得学问的人不如喜爱它的人，喜爱它的人不如以它为快乐的人。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "知之者不如好之者，好之者不如乐之者。",
+      "audio_key": "d_dict_lunyushierzhang_005"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_006",
+      "genre": "prose",
+      "quote_text": "三人行，必有我师焉。择其善者而从之，其不善者而改之。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "孔子说：“几个人一起走路，其中必定有可以做我老师的人。我选择他的优点来学习，如果看到他有缺点就对照自己改正。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "三人行，必有我师焉。择其善者而从之，其不善者而改之。",
+      "audio_key": "d_dict_lunyushierzhang_006"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_007",
+      "genre": "prose",
+      "quote_text": "逝者如斯夫，不舍昼夜。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孔子在河边感叹说：“消逝的时光就像这河水一样啊，日夜不停地流淌。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "逝者如斯夫，不舍昼夜。",
+      "audio_key": "d_dict_lunyushierzhang_007"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_008",
+      "genre": "prose",
+      "quote_text": "三军可夺帅也，匹夫不可夺志也。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孔子说：“军队的主帅可以被夺走，但普通人的志向却不能被强行改变。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "三军可夺帅也，匹夫不可夺志也。",
+      "audio_key": "d_dict_lunyushierzhang_008"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_009",
+      "genre": "prose",
+      "quote_text": "博学而笃志，切问而近思，仁在其中矣。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "子夏说：“广泛学习且坚定志向，恳切地发问求教，多思考当前的事情，仁德就在这当中了。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "博学而笃志，切问而近思，仁在其中矣。",
+      "audio_key": "d_dict_lunyushierzhang_009"
+    },
+    {
+      "drill_id": "d_dict_jiezishu_001",
+      "genre": "prose",
+      "quote_text": "静以修身，俭以养德。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "君子的行为操守，以宁静来修养身心，以节俭来培养品德。不内心恬淡就无法明确志向，不宁静专一就无法达到远大目标。学习必须静心专一，才干来自学习，不学习就无法增长才干，没有志向就无法在学业上有所成就。放纵懈怠就无法振奋精神，轻薄浮躁就不能修养性情。年纪随同时光疾速逝去，意志随同岁月消逝，最终凋落衰残，大多对社会没有什么贡献，只能悲哀地守着穷困的陋室，到那时再后悔又怎么来得及！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "静以修身，俭以养德。",
+      "audio_key": "d_dict_jiezishu_001"
+    },
+    {
+      "drill_id": "d_dict_jiezishu_002",
+      "genre": "prose",
+      "quote_text": "非淡泊无以明志，非宁静无以致远。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "君子的行为操守，以宁静来修养身心，以节俭来培养品德。不内心恬淡就无法明确志向，不宁静专一就无法达到远大目标。学习必须静心专一，才干来自学习，不学习就无法增长才干，没有志向就无法在学业上有所成就。放纵懈怠就无法振奋精神，轻薄浮躁就不能修养性情。年纪随同时光疾速逝去，意志随同岁月消逝，最终凋落衰残，大多对社会没有什么贡献，只能悲哀地守着穷困的陋室，到那时再后悔又怎么来得及！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "非淡泊无以明志，非宁静无以致远。",
+      "audio_key": "d_dict_jiezishu_002"
+    },
+    {
+      "drill_id": "d_dict_jiezishu_003",
+      "genre": "prose",
+      "quote_text": "淫慢则不能励精，险躁则不能治性。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "君子的行为操守，以宁静来修养身心，以节俭来培养品德。不内心恬淡就无法明确志向，不宁静专一就无法达到远大目标。学习必须静心专一，才干来自学习，不学习就无法增长才干，没有志向就无法在学业上有所成就。放纵懈怠就无法振奋精神，轻薄浮躁就不能修养性情。年纪随同时光疾速逝去，意志随同岁月消逝，最终凋落衰残，大多对社会没有什么贡献，只能悲哀地守着穷困的陋室，到那时再后悔又怎么来得及！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "淫慢则不能励精，险躁则不能治性。",
+      "audio_key": "d_dict_jiezishu_003"
+    },
+    {
+      "drill_id": "d_dict_sunquanquanxue_001",
+      "genre": "prose",
+      "quote_text": "士别三日，即更刮目相待，大兄何见事之晚乎！",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "当初，孙权对吕蒙说：“你现在当权掌管政事，不可以不学习！”吕蒙用军中事务繁多来推辞。孙权说：“我难道想要你研究儒家经典成为专掌经学传授的学官吗！只是应当粗略地阅读，了解历史罢了。你说军中事务繁多，谁比得上我呢？我经常读书，自己觉得大有收益。”吕蒙于是开始学习。等到鲁肃经过寻阳，和吕蒙谈论议事，非常吃惊地说：“你现在的才干和谋略，不再是过去那个吴县的阿蒙了！”吕蒙说：“有志之士分别几天，就应该重新用新的眼光来看待，长兄怎么认清事物这么晚呢！”鲁肃于是拜见吕蒙的母亲，与吕蒙结为朋友后告别。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "士别三日，即更刮目相待，大兄何见事之晚乎！",
+      "audio_key": "d_dict_sunquanquanxue_001"
+    },
+    {
+      "drill_id": "d_dict_loushiming_001",
+      "genre": "prose",
+      "quote_text": "山不在高，有仙则名。水不在深，有龙则灵。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "山不在于高，有仙人居住就出名；水不在于深，有龙潜藏就显得灵异。这是简陋的屋子，只是我品德高尚（就不觉得简陋了）。苔藓的痕迹长上台阶显得碧绿，草色映入竹帘使屋里一片青翠。到这里谈笑的都是学识渊博的人，交往的没有平民庸俗之辈。可以弹奏不加装饰的琴，阅读珍贵的佛经。没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。孔子说：“有什么简陋的呢？”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "山不在高，有仙则名。水不在深，有龙则灵。",
+      "audio_key": "d_dict_loushiming_001"
+    },
+    {
+      "drill_id": "d_dict_loushiming_002",
+      "genre": "prose",
+      "quote_text": "斯是陋室，惟吾德馨。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "山不在于高，有仙人居住就出名；水不在于深，有龙潜藏就显得灵异。这是简陋的屋子，只是我品德高尚（就不觉得简陋了）。苔藓的痕迹长上台阶显得碧绿，草色映入竹帘使屋里一片青翠。到这里谈笑的都是学识渊博的人，交往的没有平民庸俗之辈。可以弹奏不加装饰的琴，阅读珍贵的佛经。没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。孔子说：“有什么简陋的呢？”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "斯是陋室，惟吾德馨。",
+      "audio_key": "d_dict_loushiming_002"
+    },
+    {
+      "drill_id": "d_dict_loushiming_003",
+      "genre": "prose",
+      "quote_text": "苔痕上阶绿，草色入帘青。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "山不在于高，有仙人居住就出名；水不在于深，有龙潜藏就显得灵异。这是简陋的屋子，只是我品德高尚（就不觉得简陋了）。苔藓的痕迹长上台阶显得碧绿，草色映入竹帘使屋里一片青翠。到这里谈笑的都是学识渊博的人，交往的没有平民庸俗之辈。可以弹奏不加装饰的琴，阅读珍贵的佛经。没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。孔子说：“有什么简陋的呢？”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "苔痕上阶绿，草色入帘青。",
+      "audio_key": "d_dict_loushiming_003"
+    },
+    {
+      "drill_id": "d_dict_loushiming_004",
+      "genre": "prose",
+      "quote_text": "谈笑有鸿儒，往来无白丁。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "山不在于高，有仙人居住就出名；水不在于深，有龙潜藏就显得灵异。这是简陋的屋子，只是我品德高尚（就不觉得简陋了）。苔藓的痕迹长上台阶显得碧绿，草色映入竹帘使屋里一片青翠。到这里谈笑的都是学识渊博的人，交往的没有平民庸俗之辈。可以弹奏不加装饰的琴，阅读珍贵的佛经。没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。孔子说：“有什么简陋的呢？”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "谈笑有鸿儒，往来无白丁。",
+      "audio_key": "d_dict_loushiming_004"
+    },
+    {
+      "drill_id": "d_dict_loushiming_005",
+      "genre": "prose",
+      "quote_text": "无丝竹之乱耳，无案牍之劳形。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "山不在于高，有仙人居住就出名；水不在于深，有龙潜藏就显得灵异。这是简陋的屋子，只是我品德高尚（就不觉得简陋了）。苔藓的痕迹长上台阶显得碧绿，草色映入竹帘使屋里一片青翠。到这里谈笑的都是学识渊博的人，交往的没有平民庸俗之辈。可以弹奏不加装饰的琴，阅读珍贵的佛经。没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。孔子说：“有什么简陋的呢？”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "无丝竹之乱耳，无案牍之劳形。",
+      "audio_key": "d_dict_loushiming_005"
+    },
+    {
+      "drill_id": "d_dict_ailianshuo_001",
+      "genre": "prose",
+      "quote_text": "予独爱莲之出淤泥而不染，濯清涟而不妖",
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "水上和陆地上各种草本木本的花，值得喜爱的非常多。晋代的陶渊明唯独喜爱菊花。从唐朝以来，世上的人们非常喜爱牡丹。我唯独喜爱莲花从淤泥里长出来却不被沾染，经过清水的洗涤却不显得妖艳，它的茎内空外直，不生蔓不长枝，香气传得越远越显得清芬，笔直洁净地立在水中，只可以从远处观赏，却不可以靠近去轻慢地玩弄它啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "予独爱莲之出淤泥而不染，濯清涟而不妖",
+      "audio_key": "d_dict_ailianshuo_001"
+    },
+    {
+      "drill_id": "d_dict_ailianshuo_002",
+      "genre": "prose",
+      "quote_text": "中通外直，不蔓不枝，香远益清，亭亭净植，可远观而不可亵玩焉。",
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "水上和陆地上各种草本木本的花，值得喜爱的非常多。晋代的陶渊明唯独喜爱菊花。从唐朝以来，世上的人们非常喜爱牡丹。我唯独喜爱莲花从淤泥里长出来却不被沾染，经过清水的洗涤却不显得妖艳，它的茎内空外直，不生蔓不长枝，香气传得越远越显得清芬，笔直洁净地立在水中，只可以从远处观赏，却不可以靠近去轻慢地玩弄它啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "中通外直，不蔓不枝，香远益清，亭亭净植，可远观而不可亵玩焉。",
+      "audio_key": "d_dict_ailianshuo_002"
+    },
+    {
+      "drill_id": "d_dict_mulanshi_001",
+      "genre": "poetry",
+      "quote_text": "万里赴戎机，关山度若飞。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "不远万里奔赴战场，飞速越过重重关隘和山岭。北方的寒气传送着打更的梆声，清冷的月光照耀着将士的铠甲。将士们身经百战，有的战死沙场，有的多年后胜利归来。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "万里赴戎机，关山度若飞。",
+      "audio_key": "d_dict_mulanshi_001"
+    },
+    {
+      "drill_id": "d_dict_mulanshi_002",
+      "genre": "poetry",
+      "quote_text": "朔气传金柝，寒光照铁衣。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "不远万里奔赴战场，飞速越过重重关隘和山岭。北方的寒气传送着打更的梆声，清冷的月光照耀着将士的铠甲。将士们身经百战，有的战死沙场，有的多年后胜利归来。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "朔气传金柝，寒光照铁衣。",
+      "audio_key": "d_dict_mulanshi_002"
+    },
+    {
+      "drill_id": "d_dict_mulanshi_003",
+      "genre": "poetry",
+      "quote_text": "当窗理云鬓，对镜帖花黄。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "父母听说女儿回来了，互相搀扶着出外城迎接；姐姐听说妹妹回来了，对着门窗梳妆打扮；小弟听说姐姐回来了，霍霍地磨刀准备宰杀猪羊。打开我东屋的门，坐在我西屋的床上。脱下我打仗时穿的战袍，穿上我以前穿的衣裳。对着窗户梳理像云一样柔美的鬓发，对着镜子贴上花黄。出门去看同伴，同伴们都很惊讶：共同行军作战十二年，竟然不知道木兰是个姑娘。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "当窗理云鬓，对镜帖花黄。",
+      "audio_key": "d_dict_mulanshi_003"
+    },
+    {
+      "drill_id": "d_dict_mulanshi_004",
+      "genre": "poetry",
+      "quote_text": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "雄兔的两只前脚时常动弹，雌兔的两只眼睛时常眯着；两只兔子贴着地面并排奔跑，怎能分辨出哪只是雄兔哪只是雌兔呢？",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？",
+      "audio_key": "d_dict_mulanshi_004"
+    },
+    {
+      "drill_id": "d_dict_sanxia_001",
+      "genre": "prose",
+      "quote_text": "重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "在七百里长的三峡当中，两岸都是连绵的高山，几乎没有中断的地方。层层叠叠的悬崖峭壁，把天空和太阳都遮蔽了，如果不是在正午或半夜，就看不见太阳和月亮。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。",
+      "audio_key": "d_dict_sanxia_001"
+    }
+  ]
+}

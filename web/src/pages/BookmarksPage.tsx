@@ -5,19 +5,35 @@ import {
   ArrowLeft,
   Bookmark,
   BookOpen,
+  Layers,
   Play,
+  RotateCw,
   Trash2,
+  X,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
-import { loadBookmarkReviewQueue } from '@/db/queries';
+import { formatBookmarkDisplay } from '@/core/bookmarkDisplay';
+import { getBookmarkStratification } from '@/db/queries';
 import { db } from '@/db/schema';
 import type { BookmarkRecord } from '@/types/contracts';
 
 type BookmarkFilter = 'all' | 'vocab' | 'passage' | 'drill';
 
+interface FlashcardItem {
+  key: string;
+  charTitle: string;
+  pinyin: string;
+  glossSummary: string;
+  detailText: string;
+  href?: string;
+  isReferenceOnly: boolean;
+}
+
 export function BookmarksPage() {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<BookmarkFilter>('all');
+  const [flashcardIdx, setFlashcardIdx] = useState<number | null>(null);
+  const [flashcardFlipped, setFlashcardFlipped] = useState(false);
 
   const bookmarks = useLiveQuery(() => db.bookmarks.orderBy('created_at').reverse().toArray(), []);
   const entries = useLiveQuery(() => db.entries.toArray(), []);
@@ -26,25 +42,23 @@ export function BookmarksPage() {
   const grammarDrills = useLiveQuery(() => db.grammar_drills.toArray(), []);
   const punctDrills = useLiveQuery(() => db.punctuation_drills.toArray(), []);
   const dictDrills = useLiveQuery(() => db.dictation_drills.toArray(), []);
-  const reviewableQueue = useLiveQuery(() => loadBookmarkReviewQueue(), [bookmarks?.length]);
+  const stratification = useLiveQuery(() => getBookmarkStratification(), [bookmarks?.length]);
 
-  const entryMap = useMemo(() => new Map((entries ?? []).map((e) => [e.entry_id, e])), [entries]);
-  const senseMap = useMemo(() => new Map((senses ?? []).map((s) => [s.sense_id, s])), [senses]);
-  const passageMap = useMemo(
-    () => new Map((passages ?? []).map((p) => [p.passage_id, p])),
-    [passages]
+  const maps = useMemo(
+    () => ({
+      entryMap: new Map((entries ?? []).map((e) => [e.entry_id, e])),
+      senseMap: new Map((senses ?? []).map((s) => [s.sense_id, s])),
+      passageMap: new Map((passages ?? []).map((p) => [p.passage_id, p])),
+      grammarMap: new Map((grammarDrills ?? []).map((d) => [d.drill_id, d])),
+      punctMap: new Map((punctDrills ?? []).map((d) => [d.drill_id, d])),
+      dictMap: new Map((dictDrills ?? []).map((d) => [d.drill_id, d])),
+    }),
+    [entries, senses, passages, grammarDrills, punctDrills, dictDrills]
   );
-  const grammarMap = useMemo(
-    () => new Map((grammarDrills ?? []).map((d) => [d.drill_id, d])),
-    [grammarDrills]
-  );
-  const punctMap = useMemo(
-    () => new Map((punctDrills ?? []).map((d) => [d.drill_id, d])),
-    [punctDrills]
-  );
-  const dictMap = useMemo(
-    () => new Map((dictDrills ?? []).map((d) => [d.drill_id, d])),
-    [dictDrills]
+
+  const referenceOnlySet = useMemo(
+    () => new Set(stratification?.referenceOnlyKeys ?? []),
+    [stratification?.referenceOnlyKeys]
   );
 
   const enriched = useMemo(() => {
@@ -56,62 +70,59 @@ export function BookmarksPage() {
         return bm.target_type === 'drill';
       })
       .map((bm) => {
-        let title = bm.target_id;
-        let subtitle = '';
-        let badge = '收藏';
-        let href: string | undefined;
-
-        if (bm.target_type === 'entry') {
-          const e = entryMap.get(bm.target_id);
-          badge = '字词';
-          title = e ? `「${e.char}」` : bm.target_id;
-          subtitle = e
-            ? e.senses
-                .slice(0, 2)
-                .map((s) => `[${s.pos}] ${s.gloss}`)
-                .join('；')
-            : '离线词条未加载';
-          href = `/lexicon/${bm.target_id}`;
-        } else if (bm.target_type === 'sense') {
-          const s = senseMap.get(bm.target_id);
-          const e = s ? entryMap.get(s.entry_id) : undefined;
-          badge = '义项';
-          title = e && s ? `「${e.char}」· [${s.pos}] ${s.gloss}` : bm.target_id;
-          subtitle = s ? `${s.pinyin}${s.mnemonic_tip ? ` · ${s.mnemonic_tip}` : ''}` : '';
-          href = e ? `/lexicon/${e.entry_id}?sense=${bm.target_id}` : undefined;
-        } else if (bm.target_type === 'passage') {
-          const p = passageMap.get(bm.target_id);
-          badge = '课文';
-          title = p ? `《${p.title}》` : bm.target_id;
-          subtitle = p ? `${p.dynasty} · ${p.author}` : '';
-          href = `/passages/${bm.target_id}`;
-        } else if (bm.target_type === 'drill') {
-          if (bm.target_id.startsWith('d_punct_')) {
-            const d = punctMap.get(bm.target_id);
-            badge = '断句';
-            title = d ? d.punctuated_text : bm.target_id;
-            subtitle = d ? `《${d.source.work}》` : '';
-          } else if (bm.target_id.startsWith('d_dict_')) {
-            const d = dictMap.get(bm.target_id);
-            badge = '默写';
-            title = d ? d.quote_text : bm.target_id;
-            subtitle = d ? `《${d.source.work}》` : '';
-          } else {
-            const d = grammarMap.get(bm.target_id);
-            badge = '语法';
-            title = d ? d.prompt_sentence : bm.target_id;
-            subtitle = d ? `《${d.source_work}》 · ${d.question}` : '';
-            if (d?.entry_id) href = `/lexicon/${d.entry_id}`;
-          }
-        }
-
-        return { bm, title, subtitle, badge, href };
+        const display = formatBookmarkDisplay(bm, maps);
+        const isReferenceOnly = referenceOnlySet.has(`${bm.target_type}:${bm.target_id}`);
+        return { ...display, isReferenceOnly };
       });
-  }, [bookmarks, filter, entryMap, senseMap, passageMap, punctMap, dictMap, grammarMap]);
+  }, [bookmarks, filter, maps, referenceOnlySet]);
+
+  const flashcardDeck = useMemo<FlashcardItem[]>(() => {
+    const cards: FlashcardItem[] = [];
+    for (const bm of bookmarks ?? []) {
+      if (bm.target_type !== 'entry' && bm.target_type !== 'sense') continue;
+      const isReferenceOnly = referenceOnlySet.has(`${bm.target_type}:${bm.target_id}`);
+      if (bm.target_type === 'entry') {
+        const e = maps.entryMap.get(bm.target_id);
+        if (!e) continue;
+        cards.push({
+          key: `entry:${bm.target_id}`,
+          charTitle: e.char,
+          pinyin: Array.from(new Set(e.senses.map((s) => s.pinyin).filter(Boolean))).join(' / '),
+          glossSummary: e.senses
+            .slice(0, 4)
+            .map((s, idx) => `${idx + 1}. [${s.pos}] ${s.gloss}`)
+            .join('\n'),
+          detailText: e.etymology_branches[0]?.shuowen_raw
+            ? `《说文》：${e.etymology_branches[0].shuowen_raw}`
+            : e.etymology_branches[0]?.shuowen_plain ?? '',
+          href: `/lexicon/${e.entry_id}`,
+          isReferenceOnly,
+        });
+      } else {
+        const s = maps.senseMap.get(bm.target_id);
+        const e = s ? maps.entryMap.get(s.entry_id) : undefined;
+        if (!s || !e) continue;
+        cards.push({
+          key: `sense:${bm.target_id}`,
+          charTitle: e.char,
+          pinyin: s.pinyin,
+          glossSummary: `[${s.pos}] ${s.gloss}`,
+          detailText: s.mnemonic_tip || e.etymology_branches[0]?.shuowen_raw || '',
+          href: `/lexicon/${e.entry_id}?sense=${s.sense_id}`,
+          isReferenceOnly,
+        });
+      }
+    }
+    return cards;
+  }, [bookmarks, maps, referenceOnlySet]);
 
   const handleDelete = async (bm: BookmarkRecord) => {
     await db.bookmarks.delete([bm.target_type, bm.target_id]);
   };
+
+  const playableVocabCount = stratification?.playableCount ?? 0;
+  const referenceOnlyCount = stratification?.referenceOnlyCount ?? 0;
+  const ctaReviewableCount = playableVocabCount + (stratification?.drillPlayableCount ?? 0);
 
   return (
     <AppShell>
@@ -158,21 +169,48 @@ export function BookmarksPage() {
             ))}
           </div>
 
-          <button
-            type="button"
-            disabled={!reviewableQueue || reviewableQueue.length === 0}
-            onClick={() => navigate('/study?mode=bookmarks')}
-            className="px-3.5 py-1.5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold rounded-lg inline-flex items-center gap-1 disabled:opacity-45"
-          >
-            <Play className="w-3.5 h-3.5" />
-            一键专项复习（{reviewableQueue?.length ?? 0}）
-          </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            {flashcardDeck.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFlashcardIdx(0);
+                  setFlashcardFlipped(false);
+                }}
+                className="px-3 py-1.5 border border-[var(--sd-border)] bg-[var(--sd-surface)] text-xs font-semibold rounded-lg inline-flex items-center gap-1 hover:border-[var(--sd-primary)]"
+              >
+                <Layers className="w-3.5 h-3.5 text-[var(--sd-secondary)]" />
+                字卡翻转自测（{flashcardDeck.length}）
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={ctaReviewableCount === 0}
+              onClick={() => navigate('/study?mode=bookmarks')}
+              className="px-3.5 py-1.5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold rounded-lg inline-flex items-center gap-1 disabled:opacity-45"
+            >
+              <Play className="w-3.5 h-3.5" />
+              一键专项重练（{ctaReviewableCount}）
+            </button>
+          </div>
         </div>
+
+        {(playableVocabCount > 0 || referenceOnlyCount > 0) && (
+          <div className="text-[11px] text-[var(--sd-text-muted)] flex flex-wrap items-center gap-2 pt-0.5">
+            <span>
+              考纲可入刷题队列：<strong className="text-[var(--sd-primary)] tabular-nums">{playableVocabCount}</strong> 个生词
+            </span>
+            <span>·</span>
+            <span>
+              仅查阅 / 无例句：<strong className="tabular-nums">{referenceOnlyCount}</strong> 个（不入刷题队列，支持字卡翻转自测）
+            </span>
+          </div>
+        )}
       </header>
 
       <main className="px-4 py-4 space-y-2.5">
         {enriched.length > 0 ? (
-          enriched.map(({ bm, title, subtitle, badge, href }) => (
+          enriched.map(({ bm, title, subtitle, badge, href, isReferenceOnly }) => (
             <div
               key={`${bm.target_type}:${bm.target_id}`}
               className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 flex items-start justify-between gap-3 rounded-xl"
@@ -182,6 +220,11 @@ export function BookmarksPage() {
                   <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded">
                     {badge}
                   </span>
+                  {isReferenceOnly && (
+                    <span className="px-1.5 py-0.5 text-[10px] font-medium bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border border-[var(--sd-border)] rounded">
+                      仅查阅 · 不入刷题队列
+                    </span>
+                  )}
                   {bm.note && (
                     <span className="px-1.5 py-0.5 text-[10px] bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] rounded">
                       来自 {bm.note}
@@ -234,6 +277,113 @@ export function BookmarksPage() {
           </div>
         )}
       </main>
+
+      {/* Lightweight Flashcard Flip Self-Check Modal for all & reference-only vocab */}
+      {flashcardIdx !== null && flashcardDeck[flashcardIdx] && (
+        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+          {(() => {
+            const card = flashcardDeck[flashcardIdx];
+            return (
+              <div
+                className="bg-[var(--sd-surface)] border border-[var(--sd-border)] max-w-md w-full p-5 space-y-4"
+                style={{ borderRadius: 'var(--sd-radius-lg)' }}
+                role="dialog"
+                aria-label="收藏生词字卡自测"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-[var(--sd-primary)] tabular-nums">
+                      字卡 {flashcardIdx + 1} / {flashcardDeck.length}
+                    </span>
+                    {card.isReferenceOnly && (
+                      <span className="px-1.5 py-0.5 text-[10px] bg-[var(--sd-surface-variant)] text-[var(--sd-text-muted)] rounded">
+                        仅查阅扩展词
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFlashcardIdx(null)}
+                    aria-label="关闭字卡自测"
+                    className="p-1 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setFlashcardFlipped((v) => !v)}
+                  className="w-full min-h-[200px] p-5 bg-[var(--sd-surface-variant)]/55 border border-[var(--sd-border)] rounded-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[var(--sd-primary)] transition-all"
+                >
+                  <div className="text-4xl font-bold font-reading text-[var(--sd-text-primary)]">
+                    {card.charTitle}
+                  </div>
+                  {card.pinyin && (
+                    <div className="text-xs font-medium text-[var(--sd-pinyin-text)]">
+                      {card.pinyin}
+                    </div>
+                  )}
+
+                  {!flashcardFlipped ? (
+                    <div className="pt-3 text-xs text-[var(--sd-primary)] inline-flex items-center gap-1">
+                      <RotateCw className="w-3.5 h-3.5" />
+                      点击翻面查看释义与出处
+                    </div>
+                  ) : (
+                    <div className="pt-3 border-t border-[var(--sd-divider)] w-full text-left space-y-1.5">
+                      <div className="text-xs text-[var(--sd-text-primary)] whitespace-pre-line leading-relaxed">
+                        {card.glossSummary}
+                      </div>
+                      {card.detailText && (
+                        <div className="text-[11px] text-[var(--sd-text-muted)] leading-relaxed">
+                          {card.detailText}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </button>
+
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFlashcardIdx((i) =>
+                        i === null ? 0 : (i - 1 + flashcardDeck.length) % flashcardDeck.length
+                      );
+                      setFlashcardFlipped(false);
+                    }}
+                    className="px-3.5 py-2 text-xs border border-[var(--sd-border)] rounded-lg"
+                  >
+                    上一张
+                  </button>
+                  {card.href && (
+                    <Link
+                      to={card.href}
+                      onClick={() => setFlashcardIdx(null)}
+                      className="text-xs font-semibold text-[var(--sd-primary)] hover:underline"
+                    >
+                      查看完整字源 →
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFlashcardIdx((i) =>
+                        i === null ? 0 : (i + 1) % flashcardDeck.length
+                      );
+                      setFlashcardFlipped(false);
+                    }}
+                    className="px-3.5 py-2 text-xs font-semibold bg-[var(--sd-primary)] text-[var(--sd-on-primary)] rounded-lg"
+                  >
+                    下一张
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      )}
     </AppShell>
   );
 }

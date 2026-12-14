@@ -1,0 +1,1750 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_011",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_yueke_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《约客》中，赵师秀用“______，______”两句写出了久候友人至深夜仍未赴约，只好百无聊赖地轻叩黑白子、震颤灯芯余烬的寂寥情态。",
+      "quote_text": "有约不来过夜半，闲敲棋子落灯花。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "敲",
+          "distractors": [
+            "跷",
+            "悄",
+            "巧"
+          ],
+          "tip": "“敲”从攴高声，指轻叩棋子，切勿误作形近字。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "棋",
+          "distractors": [
+            "旗",
+            "期",
+            "麒"
+          ],
+          "tip": "“棋”从木，指木制棋具；“旗”从方，指旗帜。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "落",
+          "distractors": [
+            "洛",
+            "络",
+            "烙"
+          ],
+          "tip": "“落”从艹洛声，表掉落；“洛”从氵，多指水名。"
+        }
+      ],
+      "translation": "和朋友约好一起相聚，可过了半夜他还没有来，我只得无聊地轻轻敲打着棋子，震落了灯花。",
+      "source": {
+        "work": "约客",
+        "author": "赵师秀",
+        "dynasty": "南宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "有约不来过夜半，闲敲棋子落灯花。",
+      "audio_key": "d_dict_yueke_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wanchun_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《晚春》中，韩愈以“______，______”两句拟写暮春时节缺少姿色的飞絮与榆钱不甘示弱，只懂得满天飞舞化作春雪的谐趣。",
+      "quote_text": "杨花榆荚无才思，惟解漫天作雪飞。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "榆",
+          "distractors": [
+            "愉",
+            "逾",
+            "渝"
+          ],
+          "tip": "“榆”从木，指榆树；“愉”从忄，表心情愉快。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "荚",
+          "distractors": [
+            "夹",
+            "颊",
+            "狭"
+          ],
+          "tip": "“荚”从艹，指草木果实的荚壳；“颊”指脸颊。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "惟",
+          "distractors": [
+            "唯",
+            "维",
+            "伟"
+          ],
+          "tip": "统编版此处作“惟”，从忄表只、仅，勿混“唯”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "漫",
+          "distractors": [
+            "慢",
+            "蔓",
+            "曼"
+          ],
+          "tip": "“漫”从氵，指遍布满空；“慢”从忄，表迟缓。"
+        }
+      ],
+      "translation": "杨花和榆荚没有艳丽的姿色和才思，只懂得像雪花一样漫天飞舞。",
+      "source": {
+        "work": "晚春",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "荚",
+          "pinyin": "jiá",
+          "note": "草木果实的外壳"
+        },
+        {
+          "index": 8,
+          "char": "惟",
+          "pinyin": "wéi",
+          "note": "只，仅仅"
+        }
+      ],
+      "tts_text": "杨花榆荚无才思，惟解漫天作雪飞。",
+      "audio_key": "d_dict_wanchun_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_huanghelou_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《黄鹤楼》中，崔颢凭栏远眺，以“______，______”两句描绘出阳光下江岸草木葱茏、沙洲芳菲明丽的晴朗江景。",
+      "quote_text": "晴川历历汉阳树，芳草萋萋鹦鹉洲。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "萋",
+          "distractors": [
+            "凄",
+            "栖",
+            "期"
+          ],
+          "tip": "“萋”从艹，形容草木茂盛；“凄”从冫，表凄凉。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "鹦",
+          "distractors": [
+            "樱",
+            "莺",
+            "缨"
+          ],
+          "tip": "“鹦”从鸟，指鹦鹉洲名；勿与“莺”或“樱”混淆。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "洲",
+          "distractors": [
+            "州",
+            "舟",
+            "周"
+          ],
+          "tip": "“洲”从氵，指水中陆地；“州”多指行政区划。"
+        }
+      ],
+      "translation": "阳光照耀下的汉阳树木清晰可见，长满茂盛芳草的鹦鹉洲一片碧绿。",
+      "source": {
+        "work": "黄鹤楼",
+        "author": "崔颢",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "萋",
+          "pinyin": "qī",
+          "note": "形容草木茂盛"
+        },
+        {
+          "index": 12,
+          "char": "鹦",
+          "pinyin": "yīng",
+          "note": "地名“鹦鹉洲”用字"
+        },
+        {
+          "index": 13,
+          "char": "鹉",
+          "pinyin": "wǔ",
+          "note": "地名“鹦鹉洲”用字"
+        }
+      ],
+      "tts_text": "晴川历历汉阳树，芳草萋萋鹦鹉洲。",
+      "audio_key": "d_dict_huanghelou_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_huanghelou_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《黄鹤楼》中，崔颢以“______？______”两句直抒胸臆，借薄暮江面烟雾迷蒙之景，道出游子不知故园方位的深沉乡思。",
+      "quote_text": "日暮乡关何处是？烟波江上使人愁。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "暮",
+          "distractors": [
+            "幕",
+            "慕",
+            "墓"
+          ],
+          "tip": "“暮”下从日，指傍晚；“幕”从巾，“慕”从心。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "烟",
+          "distractors": [
+            "胭",
+            "湮",
+            "焉"
+          ],
+          "tip": "“烟”从火，指水汽烟雾；勿误作“胭”或“湮”。"
+        }
+      ],
+      "translation": "太阳落山了，我的故乡在哪里呢？江面上烟波浩渺，不禁让人心生愁绪。",
+      "source": {
+        "work": "黄鹤楼",
+        "author": "崔颢",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "日暮乡关何处是？烟波江上使人愁。",
+      "audio_key": "d_dict_huanghelou_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shizhisaishang_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《使至塞上》中，王维用“______，______”两句以极简的笔墨勾勒出塞外瀚海雄浑苍凉、烽烟垂直、夕阳浑圆的壮阔画卷。",
+      "quote_text": "大漠孤烟直，长河落日圆。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "漠",
+          "distractors": [
+            "莫",
+            "幕",
+            "寞"
+          ],
+          "tip": "“漠”从氵，指沙漠；“寞”从宀，表寂寞。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "孤",
+          "distractors": [
+            "狐",
+            "弧",
+            "姑"
+          ],
+          "tip": "“孤”从子，表独自、单一；“弧”从弓，“狐”从犭。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "圆",
+          "distractors": [
+            "园",
+            "原",
+            "源"
+          ],
+          "tip": "“圆”指形状圆形；“园”指园囿，切勿混淆。"
+        }
+      ],
+      "translation": "浩瀚的沙漠上，一股烽烟笔直地升起；绵长的黄河边，一轮落日显得格外浑圆。",
+      "source": {
+        "work": "使至塞上",
+        "author": "王维",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "大漠孤烟直，长河落日圆。",
+      "audio_key": "d_dict_shizhisaishang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dujingmensongbie_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《渡荆门送别》中，李白以“______，______”两句动态地写出舟出三峡后，群山渐隐于辽阔原野、江水奔向无垠旷野的开阔气势。",
+      "quote_text": "山随平野尽，江入大荒流。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "随",
+          "distractors": [
+            "遂",
+            "隧",
+            "隋"
+          ],
+          "tip": "“随”从阝，表随着；“遂”指于是、顺遂。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "荒",
+          "distractors": [
+            "慌",
+            "谎",
+            "皇"
+          ],
+          "tip": "“荒”从艹，指辽阔荒原；“慌”从忄，表慌张。"
+        }
+      ],
+      "translation": "山峦随着平坦广阔的原野渐渐消失，江水奔涌流入辽阔无垠的原野。",
+      "source": {
+        "work": "渡荆门送别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "山随平野尽，江入大荒流。",
+      "audio_key": "d_dict_dujingmensongbie_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_qiantanghuchunxing_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《钱塘湖春行》中，白居易以“______，______”两句抓住早春飞鸟的动态，写出黄鹂竞栖向阳枝头、燕子衔泥筑巢的勃勃生机。",
+      "quote_text": "几处早莺争暖树，谁家新燕啄春泥。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "莺",
+          "distractors": [
+            "鹰",
+            "樱",
+            "鹦"
+          ],
+          "tip": "“莺”从鸟，指黄莺；“鹰”为猛禽，“樱”为花木。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "暖",
+          "distractors": [
+            "暧",
+            "缓",
+            "援"
+          ],
+          "tip": "“暖”从日，表温暖；“暧”亦从日，表昏暗不明。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "啄",
+          "distractors": [
+            "琢",
+            "逐",
+            "浊"
+          ],
+          "tip": "“啄”从口，指鸟类叼取；“琢”从王，指雕琢。"
+        }
+      ],
+      "translation": "几处早飞的黄莺争着停在向阳的树枝上，不知谁家新来的燕子正在衔啄春泥筑巢。",
+      "source": {
+        "work": "钱塘湖春行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "啄",
+          "pinyin": "zhuó",
+          "note": "鸟类用嘴叼取"
+        }
+      ],
+      "tts_text": "几处早莺争暖树，谁家新燕啄春泥。",
+      "audio_key": "d_dict_qiantanghuchunxing_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_qiantanghuchunxing_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《钱塘湖春行》中，白居易以“______，______”两句从植被视角描绘西湖早春野芳繁盛令人目眩、初生嫩草刚及骏足的清新景象。",
+      "quote_text": "乱花渐欲迷人眼，浅草才能没马蹄。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "渐",
+          "distractors": [
+            "溅",
+            "浅",
+            "践"
+          ],
+          "tip": "“渐”指逐渐；“溅”指水花飞溅，切勿误写。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "没",
+          "distractors": [
+            "漠",
+            "默",
+            "末"
+          ],
+          "tip": "“没”读 mò，淹没；勿误作“默”或“末”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "蹄",
+          "distractors": [
+            "啼",
+            "提",
+            "题"
+          ],
+          "tip": "“蹄”从足，指马蹄；“啼”从口，指啼鸣。"
+        }
+      ],
+      "translation": "纷繁的野花渐渐地要让人眼花缭乱，浅浅的青草刚刚能够淹没马蹄。",
+      "source": {
+        "work": "钱塘湖春行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "没",
+          "pinyin": "mò",
+          "note": "淹没，读 mò（不读 méi）"
+        }
+      ],
+      "tts_text": "乱花渐欲迷人眼，浅草才能默马蹄。",
+      "audio_key": "d_dict_qiantanghuchunxing_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yinjiuqiwu_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《饮酒（其五）》中，陶渊明用“______，______”两句写出了自己于东面篱笆旁摘取秋菊时，不经意间抬眼望见远山的悠闲自得。",
+      "quote_text": "采菊东篱下，悠然见南山。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "采",
+          "distractors": [
+            "彩",
+            "菜",
+            "踩"
+          ],
+          "tip": "“采”上爪下木，指摘取；勿误作“彩”或“踩”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "篱",
+          "distractors": [
+            "离",
+            "璃",
+            "梨"
+          ],
+          "tip": "“篱”从竹，指竹篱笆；“璃”从玉，“梨”从木。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "悠",
+          "distractors": [
+            "忧",
+            "幽",
+            "优"
+          ],
+          "tip": "“悠”从心，表悠闲自在；“忧”表忧愁，勿混。"
+        }
+      ],
+      "translation": "在东面的篱笆下采摘菊花，神态悠闲自在，不经意间抬头望见了南山。",
+      "source": {
+        "work": "饮酒（其五）",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "采菊东篱下，悠然见南山。",
+      "audio_key": "d_dict_yinjiuqiwu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yinjiuqiwu_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《饮酒（其五）》中，陶渊明以自问自答的“______？______”两句揭示身居闹市却仍能保持宁静心境的根源在于精神远离尘俗。",
+      "quote_text": "问君何能尔？心远地自偏。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "尔",
+          "distractors": [
+            "耳",
+            "儿",
+            "迩"
+          ],
+          "tip": "“尔”表如此、这样；“迩”指近，勿混淆。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "偏",
+          "distractors": [
+            "编",
+            "篇",
+            "翩"
+          ],
+          "tip": "“偏”从亻，指偏僻幽静；“编”从纟，“篇”从竹。"
+        }
+      ],
+      "translation": "问我为什么能够这样呢？只要内心远离尘俗，所处的地方自然就会显得偏僻宁静。",
+      "source": {
+        "work": "饮酒（其五）",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "问君何能尔？心远地自偏。",
+      "audio_key": "d_dict_yinjiuqiwu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chunwang_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《春望》中，杜甫以“______，______”两句移情于物，借赏花反落泪、闻鸣反悸动之景，深刻传达出忧国伤时与痛惜别离的悲苦。",
+      "quote_text": "感时花溅泪，恨别鸟惊心。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "溅",
+          "distractors": [
+            "渐",
+            "践",
+            "贱"
+          ],
+          "tip": "“溅”从氵，指泪水飞溅；“践”从足，指踏。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "惊",
+          "distractors": [
+            "经",
+            "精",
+            "景"
+          ],
+          "tip": "“惊”从忄，指惊恐悸动；勿误作“精”或“经”。"
+        }
+      ],
+      "translation": "感伤时局，连花儿也似乎溅落了眼泪；痛恨别离，连鸟儿也好像惊心不已。",
+      "source": {
+        "work": "春望",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "感时花溅泪，恨别鸟惊心。",
+      "audio_key": "d_dict_chunwang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chunwang_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《春望》中，杜甫以“______，______”两句写出战乱持久不息，一封亲人来信显得极其珍贵的沉痛现实。",
+      "quote_text": "烽火连三月，家书抵万金。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "烽",
+          "distractors": [
+            "峰",
+            "蜂",
+            "锋"
+          ],
+          "tip": "“烽”从火，指烽火；“峰”从山，“锋”从钅。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "抵",
+          "distractors": [
+            "低",
+            "底",
+            "诋"
+          ],
+          "tip": "“抵”从扌，指值、相当于；“诋”从讠，指诋毁。"
+        }
+      ],
+      "translation": "战火连续不断已经三个月了，一封家书珍贵得可以抵得上万两黄金。",
+      "source": {
+        "work": "春望",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "烽",
+          "pinyin": "fēng",
+          "note": "古代边防报警的烟火"
+        }
+      ],
+      "tts_text": "烽火连三月，家书抵万金。",
+      "audio_key": "d_dict_chunwang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yanmentaishouxing_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《雁门太守行》中，李贺用“______，______”两句借黑雾逼城渲染敌军兵临的危急，又以阳光映照铠甲闪耀的冷冽光泽展现守军严阵以待。",
+      "quote_text": "黑云压城城欲摧，甲光向日金鳞开。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "摧",
+          "distractors": [
+            "催",
+            "崔",
+            "萃"
+          ],
+          "tip": "“摧”从扌，指摧毁、塌陷；“催”从亻，指催促。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "鳞",
+          "distractors": [
+            "磷",
+            "邻",
+            "麟"
+          ],
+          "tip": "“鳞”从鱼，指铠甲如鱼鳞；“磷”从石，为化学元素。"
+        }
+      ],
+      "translation": "浓厚的乌云低垂压向城池，城墙仿佛将要坍塌；阳光照耀在铠甲上，如金色的鱼鳞般闪闪发光。",
+      "source": {
+        "work": "雁门太守行",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "摧",
+          "pinyin": "cuī",
+          "note": "毁坏，崩塌"
+        },
+        {
+          "index": 13,
+          "char": "鳞",
+          "pinyin": "lín",
+          "note": "鱼鳞，此处指铠甲甲片"
+        }
+      ],
+      "tts_text": "黑云压城城欲摧，甲光向日金鳞开。",
+      "audio_key": "d_dict_yanmentaishouxing_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yanmentaishouxing_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《雁门太守行》中，李贺用“______，______”两句引用燕昭王礼贤典故，表达将士手执宝剑、奋勇杀敌以报答君主知遇之恩的誓死决心。",
+      "quote_text": "报君黄金台上意，提携玉龙为君死。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "提",
+          "distractors": [
+            "题",
+            "蹄",
+            "啼"
+          ],
+          "tip": "“提”从扌，指手拿；“题”从页，“蹄”从足。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "携",
+          "distractors": [
+            "偕",
+            "谐",
+            "鞋"
+          ],
+          "tip": "“携”从扌，指手持；“偕”从亻，表一同。"
+        }
+      ],
+      "translation": "为了报答国君在黄金台上厚待贤才的诚意，将士们手握宝剑，愿为君王浴血奋战而死。",
+      "source": {
+        "work": "雁门太守行",
+        "author": "李贺",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "为",
+          "pinyin": "wèi",
+          "note": "为了，替，读 wèi"
+        }
+      ],
+      "tts_text": "报君黄金台上意，提携玉龙卫君死。",
+      "audio_key": "d_dict_yanmentaishouxing_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chibi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《赤壁》中，杜牧以“______，______”两句从反面假设历史结局，借周瑜险些失利与两位美人被囚高台，含蓄道出英雄成功亦需时势机遇。",
+      "quote_text": "东风不与周郎便，铜雀春深锁二乔。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "郎",
+          "distractors": [
+            "朗",
+            "廊",
+            "狼"
+          ],
+          "tip": "“郎”指年轻男子，如周郎；“朗”从月，指明亮。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "雀",
+          "distractors": [
+            "鹊",
+            "确",
+            "却"
+          ],
+          "tip": "“雀”指铜雀台；“鹊”指喜鹊，典故用字勿混。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "锁",
+          "distractors": [
+            "琐",
+            "索",
+            "所"
+          ],
+          "tip": "“锁”从钅，指囚禁；“琐”从王，指细碎。"
+        }
+      ],
+      "translation": "假如当年东风不给周瑜提供方便，那么铜雀台深深地春色里恐怕就要锁住大乔和小乔了。",
+      "source": {
+        "work": "赤壁",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "东风不与周郎便，铜雀春深锁二乔。",
+      "audio_key": "d_dict_chibi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yujiaaotianjieyuntao_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《渔家傲（天接云涛连晓雾）》中，李清照用“______。______，______！”三句化用大鹏展翅典故，高呼让长风不要停歇，把自己的一叶轻舟送往海上仙境。",
+      "quote_text": "九万里风鹏正举。风休住，蓬舟吹取三山去！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "鹏",
+          "distractors": [
+            "朋",
+            "棚",
+            "彭"
+          ],
+          "tip": "“鹏”从鸟，指神话中的大鹏鸟；“棚”从木。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "蓬",
+          "distractors": [
+            "篷",
+            "澎",
+            "朋"
+          ],
+          "tip": "“蓬”从艹，指如蓬草般漂泊的轻舟；勿作竹字头“篷”。"
+        }
+      ],
+      "translation": "大鹏鸟正乘着九万里长风高飞。风啊不要停歇，把我的轻舟吹送到蓬莱等三座仙山去吧！",
+      "source": {
+        "work": "渔家傲（天接云涛连晓雾）",
+        "author": "李清照",
+        "dynasty": "南宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "鹏",
+          "pinyin": "péng",
+          "note": "传说中的大鸟"
+        },
+        {
+          "index": 12,
+          "char": "蓬",
+          "pinyin": "péng",
+          "note": "蓬草，喻轻快漂泊"
+        }
+      ],
+      "tts_text": "九万里风鹏正举。风休住，蓬舟吹取三山去！",
+      "audio_key": "d_dict_yujiaaotianjieyuntao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_huanxishayiquxinciji_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《浣溪沙（一曲新词酒一杯）》中，晏殊以“______，______”两句对仗工整地抒写了对繁花凋谢的无奈叹惋与重逢旧燕的淡淡欣慰。",
+      "quote_text": "无可奈何花落去，似曾相识燕归来。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "奈",
+          "distractors": [
+            "耐",
+            "捺",
+            "态"
+          ],
+          "tip": "“奈”为“无可奈何”固定字；“耐”表忍受。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "曾",
+          "distractors": [
+            "层",
+            "增",
+            "赠"
+          ],
+          "tip": "“曾”读 céng，表曾经；勿误作“层”或“增”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "燕",
+          "distractors": [
+            "雁",
+            "艳",
+            "宴"
+          ],
+          "tip": "“燕”指春天归来的燕子；“雁”指大雁，勿混。"
+        }
+      ],
+      "translation": "春花凋零落去，让人无可奈何；仿佛曾经相识的燕子，又重新飞回来了。",
+      "source": {
+        "work": "浣溪沙（一曲新词酒一杯）",
+        "author": "晏殊",
+        "dynasty": "北宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "无可奈何花落去，似曾相识燕归来。",
+      "audio_key": "d_dict_huanxishayiquxinciji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guisuishou_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《龟虽寿》中，曹操以“______，______；______，______。”四句自比卧槽之老马，表达了即使步入晚年仍怀抱远大理想、永不放弃进取的豪迈精神。",
+      "quote_text": "老骥伏枥，志在千里；烈士暮年，壮心不已。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "骥",
+          "distractors": [
+            "冀",
+            "翼",
+            "纪"
+          ],
+          "tip": "“骥”从马，指千里马；“冀”表希望或河北。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "枥",
+          "distractors": [
+            "沥",
+            "励",
+            "厉"
+          ],
+          "tip": "“枥”从木，指马槽；“沥”从氵，“励”从力。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "暮",
+          "distractors": [
+            "幕",
+            "慕",
+            "墓"
+          ],
+          "tip": "“暮”从日，指晚年；“幕”指帷幕，“墓”指坟墓。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "已",
+          "distractors": [
+            "以",
+            "己",
+            "乙"
+          ],
+          "tip": "“已”表停止，半开；勿误作全闭的“己”或“以”。"
+        }
+      ],
+      "translation": "年老的千里马虽然伏在马槽旁，它的志向依然在于驰骋千里；有远大抱负的人到了晚年，雄心壮志依然不会停息。",
+      "source": {
+        "work": "龟虽寿",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "骥",
+          "pinyin": "jì",
+          "note": "千里马"
+        },
+        {
+          "index": 3,
+          "char": "枥",
+          "pinyin": "lì",
+          "note": "马槽"
+        }
+      ],
+      "tts_text": "老骥伏枥，志在千里；烈士暮年，壮心不已。",
+      "audio_key": "d_dict_guisuishou_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guanju_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《关雎》中，开篇“______，______。______，______。”四句以水鸟和鸣起兴，引出青年男子对文静美好姑娘的爱慕与追求。",
+      "quote_text": "关关雎鸠，在河之洲。窈窕淑女，君子好逑。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "雎",
+          "distractors": [
+            "睢",
+            "狙",
+            "沮"
+          ],
+          "tip": "“雎”从目且，指雎鸠鸟；勿与左目右佳的“睢”混淆。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "洲",
+          "distractors": [
+            "州",
+            "舟",
+            "周"
+          ],
+          "tip": "“洲”从氵，指河中沙洲；“州”多指地名。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "窕",
+          "distractors": [
+            "挑",
+            "眺",
+            "佻"
+          ],
+          "tip": "“窕”从穴，表文静美好；勿误作“挑”或“眺”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "逑",
+          "distractors": [
+            "求",
+            "球",
+            "仇"
+          ],
+          "tip": "“逑”从辶求声，指配偶；勿漏写走之底成“求”。"
+        }
+      ],
+      "translation": "关关和鸣的雎鸠鸟，栖息在河中的沙洲上。文静美丽的姑娘，正是君子的好配偶。",
+      "source": {
+        "work": "关雎",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "雎",
+          "pinyin": "jū",
+          "note": "水鸟名，读 jū"
+        },
+        {
+          "index": 3,
+          "char": "鸠",
+          "pinyin": "jiū",
+          "note": "水鸟名，读 jiū"
+        },
+        {
+          "index": 10,
+          "char": "窈",
+          "pinyin": "yǎo",
+          "note": "文静美好的样子"
+        },
+        {
+          "index": 11,
+          "char": "窕",
+          "pinyin": "tiǎo",
+          "note": "文静美好的样子"
+        },
+        {
+          "index": 18,
+          "char": "逑",
+          "pinyin": "qiú",
+          "note": "配偶"
+        }
+      ],
+      "tts_text": "关关雎鸠，在河之洲。窈窕淑女，君子好逑。",
+      "audio_key": "d_dict_guanju_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jianjia_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《蒹葭》首章中，“______，______。______，______。”四句以深秋芦苇茂密、露结寒霜起兴，营造出思慕对象隔水相望、朦胧缥缈的意境。",
+      "quote_text": "蒹葭苍苍，白露为霜。所谓伊人，在水一方。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "蒹",
+          "distractors": [
+            "兼",
+            "谦",
+            "廉"
+          ],
+          "tip": "“蒹”从艹，指未秀的芦苇；勿漏草字头作“兼”。"
+        },
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "葭",
+          "distractors": [
+            "遐",
+            "暇",
+            "假"
+          ],
+          "tip": "“葭”从艹，指初生的芦苇；勿误作“遐”或“暇”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "霜",
+          "distractors": [
+            "厢",
+            "相",
+            "双"
+          ],
+          "tip": "“霜”从雨，指寒霜；勿误作“厢”或“双”。"
+        }
+      ],
+      "translation": "茂密的芦苇一片青翠，晶莹的白露凝结成霜。我所思念的那个人啊，就在河水的那一边。",
+      "source": {
+        "work": "蒹葭",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "蒹",
+          "pinyin": "jiān",
+          "note": "没长穗的芦苇"
+        },
+        {
+          "index": 1,
+          "char": "葭",
+          "pinyin": "jiā",
+          "note": "初生的芦苇"
+        }
+      ],
+      "tts_text": "蒹葭苍苍，白露为霜。所谓伊人，在水一方。",
+      "audio_key": "d_dict_jianjia_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jianjia_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《蒹葭》首章中，“______，______。______，______。”四句写出诗人逆流与顺流往复追寻，虽觉路途艰险漫长，心上人却仿佛始终伫立于河心。",
+      "quote_text": "溯洄从之，道阻且长。溯游从之，宛在水中央。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "溯",
+          "distractors": [
+            "朔",
+            "塑",
+            "簌"
+          ],
+          "tip": "“溯”从氵，指逆流而上；“朔”指初一或北方。"
+        },
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "洄",
+          "distractors": [
+            "回",
+            "徊",
+            "茴"
+          ],
+          "tip": "“洄”从氵，指逆流曲折而行；勿漏三点水。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "宛",
+          "distractors": [
+            "婉",
+            "惋",
+            "碗"
+          ],
+          "tip": "“宛”从宀，表仿佛、好像；“婉”指委婉。"
+        }
+      ],
+      "translation": "逆着流水去追寻她，道路险阻而又漫长；顺着流水去追寻她，她仿佛就在河水的中央。",
+      "source": {
+        "work": "蒹葭",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "溯",
+          "pinyin": "sù",
+          "note": "逆流而上"
+        },
+        {
+          "index": 1,
+          "char": "洄",
+          "pinyin": "huí",
+          "note": "逆流而上"
+        }
+      ],
+      "tts_text": "溯洄从之，道阻且长。溯游从之，宛在水中央。",
+      "audio_key": "d_dict_jianjia_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_songdushaofuzhirensh_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《送杜少府之任蜀州》中，王勃用千古名句“______，______”冲破离别伤感，热情歌颂了真挚友谊足以跨越空间阻隔的豁达胸怀。",
+      "quote_text": "海内存知己，天涯若比邻。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "己",
+          "distractors": [
+            "已",
+            "以",
+            "纪"
+          ],
+          "tip": "“己”全闭，表自己；“已”半开，切勿混淆。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "涯",
+          "distractors": [
+            "崖",
+            "鸦",
+            "芽"
+          ],
+          "tip": "“涯”从氵，指水边、尽头；“崖”从山，指山崖。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "邻",
+          "distractors": [
+            "怜",
+            "玲",
+            "零"
+          ],
+          "tip": "“邻”从阝，指邻近；“怜”从忄，表怜悯。"
+        }
+      ],
+      "translation": "只要四海之内有了解自己的知心朋友，即使远隔天涯，也像紧挨着的邻居一样。",
+      "source": {
+        "work": "送杜少府之任蜀州",
+        "author": "王勃",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "海内存知己，天涯若比邻。",
+      "audio_key": "d_dict_songdushaofuzhirensh_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_songdushaofuzhirensh_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《送杜少府之任蜀州》中，王勃以“______，______”两句开篇点出送别与赴任之地，一边是京畿雄城护卫之势，一边是远望蜀中烟雾迷蒙的渡口。",
+      "quote_text": "城阙辅三秦，风烟望五津。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "阙",
+          "distractors": [
+            "缺",
+            "却",
+            "雀"
+          ],
+          "tip": "“阙”从门，指皇宫门楼；勿误作“缺”或“雀”。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "辅",
+          "distractors": [
+            "幅",
+            "抚",
+            "俯"
+          ],
+          "tip": "“辅”从车，指护卫；“抚”从扌，“幅”从巾。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "津",
+          "distractors": [
+            "尽",
+            "进",
+            "今"
+          ],
+          "tip": "“津”从氵，指渡口；勿误作“尽”或“进”。"
+        }
+      ],
+      "translation": "宏伟的京城由三秦大地护卫着，透过茫茫风烟，遥望着友人即将赴任的蜀地五津。",
+      "source": {
+        "work": "送杜少府之任蜀州",
+        "author": "王勃",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "阙",
+          "pinyin": "què",
+          "note": "古代宫殿前两边的高楼"
+        }
+      ],
+      "tts_text": "城阙辅三秦，风烟望五津。",
+      "audio_key": "d_dict_songdushaofuzhirensh_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wangdongtinghuzengzh_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《望洞庭湖赠张丞相》中，孟浩然以“______，______”两句运用夸张手法，从水汽升腾与巨浪震城两个角度极写湖面宏伟磅礴的气势。",
+      "quote_text": "气蒸云梦泽，波撼岳阳城。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "蒸",
+          "distractors": [
+            "争",
+            "征",
+            "正"
+          ],
+          "tip": "“蒸”从艹下灬，指水汽蒸腾；勿漏四点底。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "泽",
+          "distractors": [
+            "择",
+            "责",
+            "则"
+          ],
+          "tip": "“泽”从氵，指大湖沼泽；“择”从扌，指选择。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "撼",
+          "distractors": [
+            "憾",
+            "感",
+            "捍"
+          ],
+          "tip": "“撼”从扌，指摇动、震撼；“憾”从忄，指遗憾。"
+        }
+      ],
+      "translation": "湖面上蒸腾起的水汽笼罩了云梦泽，汹涌的波涛震撼着岳阳城。",
+      "source": {
+        "work": "望洞庭湖赠张丞相",
+        "author": "孟浩然",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "撼",
+          "pinyin": "hàn",
+          "note": "摇动，震撼"
+        }
+      ],
+      "tts_text": "气蒸云梦泽，波撼岳阳城。",
+      "audio_key": "d_dict_wangdongtinghuzengzh_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_maowuweiqiufengsuopo_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《茅屋为秋风所破歌》中，杜甫推己及人，以“______，______！”两句发出振聋发聩的呐喊，渴望有广袤居所庇护普天之下贫寒读书人，令其展露笑颜。",
+      "quote_text": "安得广厦千万间，大庇天下寒士俱欢颜！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "厦",
+          "distractors": [
+            "下",
+            "夏",
+            "狭"
+          ],
+          "tip": "“厦”从厂，读 shà，指大屋；勿误作“夏”或“狭”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "庇",
+          "distractors": [
+            "痹",
+            "毙",
+            "毕"
+          ],
+          "tip": "“庇”从广，指遮蔽保护；“痹”从疒，指麻痹。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "俱",
+          "distractors": [
+            "具",
+            "聚",
+            "拒"
+          ],
+          "tip": "“俱”从亻，表都、全；“具”表器具，勿混。"
+        }
+      ],
+      "translation": "怎么才能得到千万间宽敞的大屋，普遍地庇护天下的贫寒士人，让他们全都露出欢喜的笑颜呢！",
+      "source": {
+        "work": "茅屋为秋风所破歌",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "厦",
+          "pinyin": "shà",
+          "note": "大屋，统编版读 shà（不读 xià）"
+        },
+        {
+          "index": 9,
+          "char": "庇",
+          "pinyin": "bì",
+          "note": "遮蔽，保护"
+        }
+      ],
+      "tts_text": "安得广霎千万间，大庇天下寒士俱欢颜！",
+      "audio_key": "d_dict_maowuweiqiufengsuopo_001",
+      "verified": true
+    }
+  ]
+}

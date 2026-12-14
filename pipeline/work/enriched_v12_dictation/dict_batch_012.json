@@ -1,0 +1,1683 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_012",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_maitanweng_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《卖炭翁》中，白居易以“______，______”两句刻画老翁身着单薄衣衫却期盼天气更加严寒的矛盾心理，深刻揭示了底层劳动者的深重悲苦。",
+      "quote_text": "可怜身上衣正单，心忧炭贱愿天寒。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "炭",
+          "distractors": [
+            "碳",
+            "叹",
+            "探"
+          ],
+          "tip": "“炭”从山灰，指木炭；“碳”从石，指化学元素。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "贱",
+          "distractors": [
+            "溅",
+            "践",
+            "渐"
+          ],
+          "tip": "“贱”从贝，指价格低廉；“溅”从氵，“践”从足。"
+        }
+      ],
+      "translation": "可怜他身上只穿着单薄的衣服，心里却担心炭价便宜，巴不得天气更加寒冷。",
+      "source": {
+        "work": "卖炭翁",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "可怜身上衣正单，心忧炭贱愿天寒。",
+      "audio_key": "d_dict_maitanweng_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_tiposhansihouchanyua_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《题破山寺后禅院》中，常建以“______，______”两句描写一条蜿蜒小路通向幽静深处，寺院僧舍掩映在繁茂芳丛与林荫之中的清寂景致。",
+      "quote_text": "曲径通幽处，禅房花木深。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "径",
+          "distractors": [
+            "经",
+            "境",
+            "竟"
+          ],
+          "tip": "“径”从彳，指小路；“经”从纟，“境”从土。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "幽",
+          "distractors": [
+            "悠",
+            "忧",
+            "优"
+          ],
+          "tip": "“幽”指幽深寂静；“悠”从心，指悠闲，勿混。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "禅",
+          "distractors": [
+            "蝉",
+            "馋",
+            "单"
+          ],
+          "tip": "“禅”从礻，读 chán，与佛门有关；勿误作“蝉”。"
+        }
+      ],
+      "translation": "曲折的小路通向幽静深处，禅院的屋舍被茂密的花木深深掩映。",
+      "source": {
+        "work": "题破山寺后禅院",
+        "author": "常建",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "曲",
+          "pinyin": "qū",
+          "note": "弯弯曲曲，读 qū"
+        },
+        {
+          "index": 6,
+          "char": "禅",
+          "pinyin": "chán",
+          "note": "佛教用语，读 chán（不读 shàn）"
+        }
+      ],
+      "tts_text": "曲径通幽处，禅房花木深。",
+      "audio_key": "d_dict_tiposhansihouchanyua_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_songyouren_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《送友人》中，李白以“______，______”两句巧妙运用比喻，借空中飘荡的白云写远行者的漂泊心绪，借缓缓下沉的夕阳抒发老友的依依惜别。",
+      "quote_text": "浮云游子意，落日故人情。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "浮",
+          "distractors": [
+            "符",
+            "扶",
+            "服"
+          ],
+          "tip": "“浮”从氵，指飘浮；“符”从竹，“扶”从扌。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "游",
+          "distractors": [
+            "犹",
+            "由",
+            "邮"
+          ],
+          "tip": "“游”从氵，指远行之人；“犹”从犭，勿混。"
+        }
+      ],
+      "translation": "天上飘浮的白云仿佛游子漂泊不定的心意，缓缓西沉的落日恰似老朋友依依难舍的情谊。",
+      "source": {
+        "work": "送友人",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "浮云游子意，落日故人情。",
+      "audio_key": "d_dict_songyouren_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_bosuanziyongmei_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《卜算子·咏梅》中，陆游以“______，______”两句赞颂梅花即便凋谢坠地、受尽践踏化为埃土，其清芬高洁的品格依然保持原本。",
+      "quote_text": "零落成泥碾作尘，只有香如故。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "零",
+          "distractors": [
+            "聆",
+            "灵",
+            "玲"
+          ],
+          "tip": "“零”从雨，指凋落；“聆”从耳，“玲”从王。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "碾",
+          "distractors": [
+            "辗",
+            "展",
+            "念"
+          ],
+          "tip": "“碾”从石，指轧碎；“辗”从车，勿混淆。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "作",
+          "distractors": [
+            "做",
+            "座",
+            "坐"
+          ],
+          "tip": "“作”表示变成、化作，此处不写作“做”。"
+        }
+      ],
+      "translation": "即使凋谢飘落化为泥土，被碾压成尘埃，它的芳香依然像从前一样。",
+      "source": {
+        "work": "卜算子·咏梅",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "碾",
+          "pinyin": "niǎn",
+          "note": "轧碎，读 niǎn"
+        }
+      ],
+      "tts_text": "零落成泥碾作尘，只有香如故。",
+      "audio_key": "d_dict_bosuanziyongmei_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_xinglunanqiyi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《行路难（其一）》中，李白高歌“______，______”，借驾驭劲风、冲越波涛与扬帆远航的豪迈意象，抒发了自己坚信理想终将实现的乐观自信。",
+      "quote_text": "长风破浪会有时，直挂云帆济沧海。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "济",
+          "distractors": [
+            "剂",
+            "际",
+            "记"
+          ],
+          "tip": "“济”从氵，指渡过；“剂”指药剂，“际”指边际。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "沧",
+          "distractors": [
+            "苍",
+            "仓",
+            "舱"
+          ],
+          "tip": "“沧”从氵，指大海青绿；“苍”从艹，多指天色。"
+        }
+      ],
+      "translation": "相信总有一天能乘着长风破开巨浪，高高挂起云帆，横渡宽广的大海。",
+      "source": {
+        "work": "行路难（其一）",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "济",
+          "pinyin": "jì",
+          "note": "渡过"
+        }
+      ],
+      "tts_text": "长风破浪会有时，直挂云帆济沧海。",
+      "audio_key": "d_dict_xinglunanqiyi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_xinglunanqiyi_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《行路难（其一）》中，李白用“______，______”两句通过连续的动作细节，生动表现了自己面对盛宴却难以下咽、内心苦闷迷茫的情态。",
+      "quote_text": "停杯投箸不能食，拔剑四顾心茫然。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "箸",
+          "distractors": [
+            "著",
+            "煮",
+            "住"
+          ],
+          "tip": "“箸”从竹，指筷子；“著”从艹，指著作。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "茫",
+          "distractors": [
+            "盲",
+            "忙",
+            "芒"
+          ],
+          "tip": "“茫”从艹，指迷茫无措；“盲”从目，“忙”从忄。"
+        }
+      ],
+      "translation": "放下酒杯、扔下筷子却吃不下去，拔出宝剑环顾四周，心里一片迷茫。",
+      "source": {
+        "work": "行路难（其一）",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "箸",
+          "pinyin": "zhù",
+          "note": "筷子"
+        }
+      ],
+      "tts_text": "停杯投箸不能食，拔剑四顾心茫然。",
+      "audio_key": "d_dict_xinglunanqiyi_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chouletianyangzhouch_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《酬乐天扬州初逢席上见赠》中，刘禹锡以“______，______”两句蕴含新事物必将替代旧事物哲理的形象比喻，展现豁达积极的人生态度。",
+      "quote_text": "沉舟侧畔千帆过，病树前头万木春。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "沉",
+          "distractors": [
+            "陈",
+            "晨",
+            "尘"
+          ],
+          "tip": "“沉”从氵，指下沉的船；“陈”从阝，“尘”从土。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "侧",
+          "distractors": [
+            "测",
+            "策",
+            "厕"
+          ],
+          "tip": "“侧”从亻，指旁边；“测”从氵，表测量。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "畔",
+          "distractors": [
+            "叛",
+            "判",
+            "拌"
+          ],
+          "tip": "“畔”从田，指水边、旁边；“叛”指背叛。"
+        }
+      ],
+      "translation": "沉没的船只旁边有成千上万艘船驶过，枯病的树木前头有千万棵树木迎春生长。",
+      "source": {
+        "work": "酬乐天扬州初逢席上见赠",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "畔",
+          "pinyin": "pàn",
+          "note": "旁边，边侧"
+        }
+      ],
+      "tts_text": "沉舟侧畔千帆过，病树前头万木春。",
+      "audio_key": "d_dict_chouletianyangzhouch_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chouletianyangzhouch_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《酬乐天扬州初逢席上见赠》中，刘禹锡以“______，______”两句连用两个典故，抒发了自己久别归来时故友零落、恍如隔世的怅惘。",
+      "quote_text": "怀旧空吟闻笛赋，到乡翻似烂柯人。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "赋",
+          "distractors": [
+            "富",
+            "副",
+            "傅"
+          ],
+          "tip": "“赋”从贝，指文学体裁；“富”从宀，“傅”从亻。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "翻",
+          "distractors": [
+            "番",
+            "反",
+            "凡"
+          ],
+          "tip": "“翻”从羽，此处表反而；勿漏写右旁“羽”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "柯",
+          "distractors": [
+            "棵",
+            "颗",
+            "科"
+          ],
+          "tip": "“柯”从木，指斧柄；“棵”指株数，“颗”从页。"
+        }
+      ],
+      "translation": "怀念旧友只能徒然吟诵《思旧赋》，回到故乡却仿佛成了那个斧柄已烂的王质。",
+      "source": {
+        "work": "酬乐天扬州初逢席上见赠",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "柯",
+          "pinyin": "kē",
+          "note": "斧子的柄"
+        }
+      ],
+      "tts_text": "怀旧空吟闻笛赋，到乡翻似烂柯人。",
+      "audio_key": "d_dict_chouletianyangzhouch_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shuidiaogetoumingyue_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《水调歌头（明月几时有）》中，苏轼以“______，______，______。”三句将人间聚散与天上月相盈亏并举，宽解自己并道出世间万事难以十全十美的哲理。",
+      "quote_text": "人有悲欢离合，月有阴晴圆缺，此事古难全。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "离",
+          "distractors": [
+            "漓",
+            "篱",
+            "梨"
+          ],
+          "tip": "“离”指分离；“篱”从竹，“漓”从氵。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "圆",
+          "distractors": [
+            "园",
+            "缘",
+            "原"
+          ],
+          "tip": "“圆”指月圆，与“缺”相对；勿作“园”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "缺",
+          "distractors": [
+            "阙",
+            "却",
+            "雀"
+          ],
+          "tip": "“缺”从缶，指残缺；“阙”从门，指宫门楼。"
+        }
+      ],
+      "translation": "人有悲伤、欢喜、离别、团聚，月亮有阴暗、晴朗、圆盈、残缺，这种事自古以来就难以十全十美。",
+      "source": {
+        "work": "水调歌头（明月几时有）",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "人有悲欢离合，月有阴晴圆缺，此事古难全。",
+      "audio_key": "d_dict_shuidiaogetoumingyue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shuidiaogetoumingyue_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《水调歌头（明月几时有）》中，苏轼在词末以“______，______”两句寄寓美好祝愿，盼望亲人健康平安，虽身隔远方仍能共享同一轮明月。",
+      "quote_text": "但愿人长久，千里共婵娟。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "婵",
+          "distractors": [
+            "蝉",
+            "禅",
+            "馋"
+          ],
+          "tip": "“婵”从女，指美好月色；“蝉”从虫，“禅”从礻。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "娟",
+          "distractors": [
+            "捐",
+            "圈",
+            "涓"
+          ],
+          "tip": "“娟”从女，与“婵”合称指月亮；勿误作“涓”。"
+        }
+      ],
+      "translation": "只希望我们都能长久平安地生活，即使相隔千里，也能共同欣赏这美好的月色。",
+      "source": {
+        "work": "水调歌头（明月几时有）",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "婵",
+          "pinyin": "chán",
+          "note": "“婵娟”指月亮"
+        },
+        {
+          "index": 10,
+          "char": "娟",
+          "pinyin": "juān",
+          "note": "“婵娟”指月亮"
+        }
+      ],
+      "tts_text": "但愿人长久，千里共婵娟。",
+      "audio_key": "d_dict_shuidiaogetoumingyue_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wutixiangjianshinanb_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《无题（相见时难别亦难）》中，李商隐以“______，______”两句运用双关与比喻，赞美至死不渝的深情，后常被用来颂扬无私奉献的精神。",
+      "quote_text": "春蚕到死丝方尽，蜡炬成灰泪始干。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "蚕",
+          "distractors": [
+            "残",
+            "惨",
+            "参"
+          ],
+          "tip": "“蚕”下从虫，指春蚕；勿误作“残”或“惨”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "蜡",
+          "distractors": [
+            "腊",
+            "辣",
+            "喇"
+          ],
+          "tip": "“蜡”从虫，指蜡烛；“腊”从月，指腊月或腊肉。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "炬",
+          "distractors": [
+            "巨",
+            "距",
+            "拒"
+          ],
+          "tip": "“炬”从火，指火炬、烛火；“距”从足，“拒”从扌。"
+        }
+      ],
+      "translation": "春蚕直到死去才停止吐丝，蜡烛烧成灰烬，泪水才开始干涸。",
+      "source": {
+        "work": "无题（相见时难别亦难）",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "炬",
+          "pinyin": "jù",
+          "note": "火把，烛火"
+        }
+      ],
+      "tts_text": "春蚕到死丝方尽，蜡炬成灰泪始干。",
+      "audio_key": "d_dict_wutixiangjianshinanb_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_zuoqianzhilanguanshi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《左迁至蓝关示侄孙湘》中，韩愈以“______？______”两句借阴翳笼罩山脉、大雪封堵关隘之景，抒发壮士失路、不知前路归宿的悲愤苍凉。",
+      "quote_text": "云横秦岭家何在？雪拥蓝关马不前。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "横",
+          "distractors": [
+            "衡",
+            "恒",
+            "宏"
+          ],
+          "tip": "“横”从木，指横向遮蔽；“衡”表衡量或均衡。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "拥",
+          "distractors": [
+            "涌",
+            "勇",
+            "永"
+          ],
+          "tip": "“拥”从扌，指堵塞；“涌”从氵，表涌出。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "蓝",
+          "distractors": [
+            "篮",
+            "兰",
+            "拦"
+          ],
+          "tip": "“蓝”从艹，指蓝关地名；“篮”从竹，指竹篮。"
+        }
+      ],
+      "translation": "乌云横亘在秦岭上，我的家在哪里呢？大雪阻塞了蓝关，连马也停步不前。",
+      "source": {
+        "work": "左迁至蓝关示侄孙湘",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "云横秦岭家何在？雪拥蓝关马不前。",
+      "audio_key": "d_dict_zuoqianzhilanguanshi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shangshanzaoxing_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《商山早行》中，温庭筠用“______，______”两句连缀六个名词意象，不着一动词便勾勒出黎明时分清寒孤寂的早行图景。",
+      "quote_text": "鸡声茅店月，人迹板桥霜。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "茅",
+          "distractors": [
+            "矛",
+            "毛",
+            "猫"
+          ],
+          "tip": "“茅”从艹，指茅草屋店；“矛”指长矛。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "迹",
+          "distractors": [
+            "绩",
+            "寂",
+            "即"
+          ],
+          "tip": "“迹”从辶，指足迹；“绩”从纟，指功绩。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "霜",
+          "distractors": [
+            "厢",
+            "双",
+            "相"
+          ],
+          "tip": "“霜”从雨，指木桥上的白霜；勿误作“厢”。"
+        }
+      ],
+      "translation": "清晨鸡啼时，茅草旅店上方还挂着残月；结满白霜的木板桥上，已印下了早行人的足迹。",
+      "source": {
+        "work": "商山早行",
+        "author": "温庭筠",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "茅",
+          "pinyin": "máo",
+          "note": "茅草"
+        }
+      ],
+      "tts_text": "鸡声茅店月，人迹板桥霜。",
+      "audio_key": "d_dict_shangshanzaoxing_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yujiaaoqiusi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《渔家傲·秋思》中，范仲淹以“______，______”两句借边塞举杯独酌之举，点明了守边将士功业未建、无法踏上归途的深沉矛盾。",
+      "quote_text": "浊酒一杯家万里，燕然未勒归无计。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "浊",
+          "distractors": [
+            "酌",
+            "啄",
+            "琢"
+          ],
+          "tip": "“浊”从氵，指混浊的酒；“酌”从酉，指斟酒。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "燕",
+          "distractors": [
+            "雁",
+            "艳",
+            "宴"
+          ],
+          "tip": "“燕”读 yān，指燕然山；切勿误作“雁”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "勒",
+          "distractors": [
+            "肋",
+            "乐",
+            "略"
+          ],
+          "tip": "“勒”从力，指刻石记功；“肋”从月，指肋骨。"
+        }
+      ],
+      "translation": "端起一杯浊酒，思念万里之外的家乡，可是还没有建立功勋、刻石燕然，归家无计可施。",
+      "source": {
+        "work": "渔家傲·秋思",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "燕",
+          "pinyin": "yān",
+          "note": "山名“燕然”，读 yān（不读 yàn）"
+        },
+        {
+          "index": 11,
+          "char": "勒",
+          "pinyin": "lè",
+          "note": "刻石记功，读 lè"
+        }
+      ],
+      "tts_text": "浊酒一杯家万里，烟然未勒归无计。",
+      "audio_key": "d_dict_yujiaaoqiusi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yujiaaoqiusi_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《渔家傲·秋思》中，范仲淹以“______，______”两句直写戍边将士在凄切羌笛声中彻夜难眠、鬓发斑白、潸然泪下的悲壮情状。",
+      "quote_text": "人不寐，将军白发征夫泪。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "寐",
+          "distractors": [
+            "昧",
+            "魅",
+            "妹"
+          ],
+          "tip": "“寐”从宀，指入睡；“昧”从日，“魅”从鬼。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "征",
+          "distractors": [
+            "争",
+            "蒸",
+            "症"
+          ],
+          "tip": "“征”从彳，指出征戍边；“争”指争夺。"
+        }
+      ],
+      "translation": "人们难以入睡，无论是鬓发斑白的将军还是远征的士卒，都流下了悲伤的眼泪。",
+      "source": {
+        "work": "渔家傲·秋思",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "寐",
+          "pinyin": "mèi",
+          "note": "睡，入睡"
+        }
+      ],
+      "tts_text": "人不寐，将军白发征夫泪。",
+      "audio_key": "d_dict_yujiaaoqiusi_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiangchengzimizhouch_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《江城子·密州出猎》中，苏轼以“______，______，______。”三句运用典故，刻画出自己拉满劲弓、遥指边疆敌寇的豪迈报国形象。",
+      "quote_text": "会挽雕弓如满月，西北望，射天狼。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "挽",
+          "distractors": [
+            "晚",
+            "婉",
+            "碗"
+          ],
+          "tip": "“挽”从扌，指拉弓；“晚”从日，“婉”从女。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "雕",
+          "distractors": [
+            "凋",
+            "掉",
+            "调"
+          ],
+          "tip": "“雕”指雕饰的弓；“凋”从冫，指凋零。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "狼",
+          "distractors": [
+            "朗",
+            "郎",
+            "廊"
+          ],
+          "tip": "“狼”从犭，指天狼星，喻敌寇；勿误作“朗”。"
+        }
+      ],
+      "translation": "我将用力拉满雕花的强弓，如同圆月一般，朝着西北方向瞄准，射下那象征侵略者的天狼星。",
+      "source": {
+        "work": "江城子·密州出猎",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "挽",
+          "pinyin": "wǎn",
+          "note": "拉，牵引"
+        }
+      ],
+      "tts_text": "会挽雕弓如满月，西北望，射天狼。",
+      "audio_key": "d_dict_jiangchengzimizhouch_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiangchengzimizhouch_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《江城子·密州出猎》中，苏轼用“______，______？”两句借汉文帝派使者赦免魏尚的典故，委婉表达渴望得到朝廷重新任用的急切心情。",
+      "quote_text": "持节云中，何日遣冯唐？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "遣",
+          "distractors": [
+            "遗",
+            "谦",
+            "迁"
+          ],
+          "tip": "“遣”指派遣；“遗”指遗留、赠送，字形极近勿混。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "冯",
+          "distractors": [
+            "逢",
+            "缝",
+            "峰"
+          ],
+          "tip": "“冯”为姓氏，此处指汉代冯唐；勿作“逢”。"
+        }
+      ],
+      "translation": "朝廷什么时候能像派冯唐赦免魏尚那样，手持符节前往云中重新起用我呢？",
+      "source": {
+        "work": "江城子·密州出猎",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "遣",
+          "pinyin": "qiǎn",
+          "note": "派遣"
+        }
+      ],
+      "tts_text": "持节云中，何日遣冯唐？",
+      "audio_key": "d_dict_jiangchengzimizhouch_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pozhenziweichentongf_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《破阵子·为陈同甫赋壮词以寄之》中，辛弃疾以“______，______。______！”三句从建功立业的理想巅峰骤然跌落，痛叹自己年华已老、壮志难酬。",
+      "quote_text": "了却君王天下事，赢得生前身后名。可怜白发生！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "赢",
+          "distractors": [
+            "嬴",
+            "羸",
+            "营"
+          ],
+          "tip": "“赢”下从贝，表获得；“嬴”从女，“羸”从羊。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "怜",
+          "distractors": [
+            "邻",
+            "玲",
+            "伶"
+          ],
+          "tip": "“怜”从忄，表可惜、令人叹惜；勿作“邻”。"
+        }
+      ],
+      "translation": "完成君王统一天下的大业，赢得生前和死后的美名。可惜的是，如今我已白发苍苍！",
+      "source": {
+        "work": "破阵子·为陈同甫赋壮词以寄之",
+        "author": "辛弃疾",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "了",
+          "pinyin": "liǎo",
+          "note": "完成，了结"
+        }
+      ],
+      "tts_text": "了却君王天下事，赢得生前身后名。可怜白发生！",
+      "audio_key": "d_dict_pozhenziweichentongf_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pozhenziweichentongf_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《破阵子·为陈同甫赋壮词以寄之》中，辛弃疾以“______，______”两句连用夸张与比喻，再现战场上骏马疾驰如飞、弓弦急响如雷霆的激烈场面。",
+      "quote_text": "马作的卢飞快，弓如霹雳弦惊。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "的",
+          "distractors": [
+            "地",
+            "得",
+            "帝"
+          ],
+          "tip": "“的卢”为三国名马，此处读 dì，勿作“地”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "霹",
+          "distractors": [
+            "劈",
+            "辟",
+            "披"
+          ],
+          "tip": "“霹”从雨，指迅雷；勿误作“劈”或“披”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "雳",
+          "distractors": [
+            "历",
+            "沥",
+            "厉"
+          ],
+          "tip": "“雳”从雨，与“霹”合指响雷；勿漏雨字头。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "弦",
+          "distractors": [
+            "舷",
+            "悬",
+            "玄"
+          ],
+          "tip": "“弦”从弓，指弓弦；“舷”从舟，指船边。"
+        }
+      ],
+      "translation": "战马像的卢马一样跑得飞快，弓箭拉开发出像霹雳一样惊心动魄的响声。",
+      "source": {
+        "work": "破阵子·为陈同甫赋壮词以寄之",
+        "author": "辛弃疾",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "的",
+          "pinyin": "dì",
+          "note": "“的卢”马名，读 dì"
+        },
+        {
+          "index": 9,
+          "char": "霹",
+          "pinyin": "pī",
+          "note": "迅雷"
+        },
+        {
+          "index": 10,
+          "char": "雳",
+          "pinyin": "lì",
+          "note": "迅雷"
+        },
+        {
+          "index": 11,
+          "char": "弦",
+          "pinyin": "xián",
+          "note": "弓弦"
+        }
+      ],
+      "tts_text": "马作地卢飞快，弓如霹雳弦惊。",
+      "audio_key": "d_dict_pozhenziweichentongf_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_manjianghongxiaozhuj_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《满江红（小住京华）》中，秋瑾以“______？______”两句发问并自答，抒发了自己不为庸俗之人理解，即便身处困境亦敢于直面坎坷的豪情。",
+      "quote_text": "俗子胸襟谁识我？英雄末路当磨折。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "襟",
+          "distractors": [
+            "禁",
+            "巾",
+            "金"
+          ],
+          "tip": "“襟”从衤，指胸怀气度；勿误作“禁”或“巾”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "末",
+          "distractors": [
+            "未",
+            "抹",
+            "没"
+          ],
+          "tip": "“末”上横长下横短，指尽头；与“未”严格区分。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "磨",
+          "distractors": [
+            "模",
+            "魔",
+            "摩"
+          ],
+          "tip": "“磨”从石，指磨难挫折；勿误作“摩”或“魔”。"
+        }
+      ],
+      "translation": "庸俗之人的心胸怎能理解我的志向呢？英雄即使走到绝境，也应当经受住磨难挫折。",
+      "source": {
+        "work": "满江红（小住京华）",
+        "author": "秋瑾",
+        "dynasty": "清",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "襟",
+          "pinyin": "jīn",
+          "note": "胸怀，气度"
+        }
+      ],
+      "tts_text": "俗子胸襟谁识我？英雄末路当磨折。",
+      "audio_key": "d_dict_manjianghongxiaozhuj_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_baixuegesongwupangua_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《白雪歌送武判官归京》中，岑参以“______，______”两句奇绝的比喻，将塞外骤降大雪压满枝头的奇观比作暖风吹绽的漫天繁花。",
+      "quote_text": "忽如一夜春风来，千树万树梨花开。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "忽",
+          "distractors": [
+            "乎",
+            "胡",
+            "呼"
+          ],
+          "tip": "“忽”从心，表突然；勿误作“呼”或“胡”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "梨",
+          "distractors": [
+            "犁",
+            "离",
+            "篱"
+          ],
+          "tip": "“梨”从木，指梨花；“犁”从牛，指农具。"
+        }
+      ],
+      "translation": "仿佛一夜之间春风吹拂而来，千万棵树上盛开了雪白的梨花。",
+      "source": {
+        "work": "白雪歌送武判官归京",
+        "author": "岑参",
+        "dynasty": "唐",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "忽如一夜春风来，千树万树梨花开。",
+      "audio_key": "d_dict_baixuegesongwupangua_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_baixuegesongwupangua_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《白雪歌送武判官归京》中，岑参以“______，______”两句从大漠冰封纵横交错与阴云密布凝结辽阔长空两个维度，渲染出送别前酷寒压抑的氛围。",
+      "quote_text": "瀚海阑干百丈冰，愁云惨淡万里凝。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "瀚",
+          "distractors": [
+            "汗",
+            "汉",
+            "旱"
+          ],
+          "tip": "“瀚”从氵，指浩瀚沙漠；“汗”指汗水。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "阑",
+          "distractors": [
+            "栏",
+            "拦",
+            "兰"
+          ],
+          "tip": "“阑”从门，指纵横交错；“栏”从木，“拦”从扌。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "惨",
+          "distractors": [
+            "残",
+            "蚕",
+            "参"
+          ],
+          "tip": "“惨”从忄，指暗淡凄惨；勿误作“残”或“蚕”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "凝",
+          "distractors": [
+            "疑",
+            "拟",
+            "宁"
+          ],
+          "tip": "“凝”从冫，指凝结；“疑”表怀疑，“拟”表草拟。"
+        }
+      ],
+      "translation": "浩瀚的大漠上冰块纵横交错达百丈厚，惨淡的愁云凝结在万里高空。",
+      "source": {
+        "work": "白雪歌送武判官归京",
+        "author": "岑参",
+        "dynasty": "唐",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "瀚",
+          "pinyin": "hàn",
+          "note": "广大，浩瀚"
+        },
+        {
+          "index": 2,
+          "char": "阑",
+          "pinyin": "lán",
+          "note": "纵横交错"
+        }
+      ],
+      "tts_text": "瀚海阑干百丈冰，愁云惨淡万里凝。",
+      "audio_key": "d_dict_baixuegesongwupangua_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guolingdingyang_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《过零丁洋》中，文天祥以“______？______”两句直抒胸臆，发出舍生取义的千古绝唱，表明自己宁愿以一死捍卫气节、垂范史册的坚定意志。",
+      "quote_text": "人生自古谁无死？留取丹心照汗青。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "取",
+          "distractors": [
+            "去",
+            "曲",
+            "趣"
+          ],
+          "tip": "“取”表保持、留下；勿误作“去”或“曲”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "丹",
+          "distractors": [
+            "单",
+            "耽",
+            "担"
+          ],
+          "tip": "“丹”指赤诚之心；“单”表单一，勿混。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "汗",
+          "distractors": [
+            "汉",
+            "旱",
+            "瀚"
+          ],
+          "tip": "“汗青”指史册，古代烤竹简去水称杀青、汗青。"
+        }
+      ],
+      "translation": "人生自古以来谁能没有一死呢？只愿留下一颗赤诚之心，永照千古史册。",
+      "source": {
+        "work": "过零丁洋",
+        "author": "文天祥",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "人生自古谁无死？留取丹心照汗青。",
+      "audio_key": "d_dict_guolingdingyang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shanpoyangtongguanhu_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《山坡羊·潼关怀古》中，张养浩在篇末以“______，______；______，______。”四句高度凝练的感叹，一针见血地揭示了王朝更替无论成败皆由黎民受苦的历史真相。",
+      "quote_text": "兴，百姓苦；亡，百姓苦。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "兴",
+          "distractors": [
+            "星",
+            "欣",
+            "行"
+          ],
+          "tip": "“兴”读 xīng，指朝代兴盛；勿误作“欣”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "亡",
+          "distractors": [
+            "忘",
+            "望",
+            "妄"
+          ],
+          "tip": "“亡”指朝代灭亡；“忘”从心，表忘记。"
+        }
+      ],
+      "translation": "朝代兴盛，受苦的是百姓；朝代灭亡，受苦的还是百姓。",
+      "source": {
+        "work": "山坡羊·潼关怀古",
+        "author": "张养浩",
+        "dynasty": "元",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "兴",
+          "pinyin": "xīng",
+          "note": "兴盛，读 xīng（不读 xìng）"
+        }
+      ],
+      "tts_text": "兴，百姓苦；亡，百姓苦。",
+      "audio_key": "d_dict_shanpoyangtongguanhu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_nanxiangzidengjingko_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《南乡子·登京口北固亭有怀》中，辛弃疾以“______？______。______。”三句借追问三国豪杰并引曹操名言，暗讽南宋朝廷怯懦无能，流露对豪迈气概的崇敬。",
+      "quote_text": "天下英雄谁敌手？曹刘。生子当如孙仲谋。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "敌",
+          "distractors": [
+            "滴",
+            "嫡",
+            "迪"
+          ],
+          "tip": "“敌”从攵，指匹敌、对手；勿误作“嫡”或“迪”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "仲",
+          "distractors": [
+            "众",
+            "重",
+            "中"
+          ],
+          "tip": "“仲”从亻，指排行老二，孙仲谋即孙权字。"
+        }
+      ],
+      "translation": "天下的英雄谁能与孙权匹敌呢？只有曹操和刘备。生儿子就应当像孙权一样。",
+      "source": {
+        "work": "南乡子·登京口北固亭有怀",
+        "author": "辛弃疾",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "天下英雄谁敌手？曹刘。生子当如孙仲谋。",
+      "audio_key": "d_dict_nanxiangzidengjingko_001",
+      "verified": true
+    }
+  ]
+}

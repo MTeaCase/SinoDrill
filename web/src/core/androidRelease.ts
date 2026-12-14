@@ -16,8 +16,8 @@ export interface AndroidVersionManifest {
 export const ANDROID_APP_PACKAGE_ID = 'com.mteacase.sinodrill';
 
 export const ANDROID_VERSION_MANIFEST_URLS = [
-  'https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json',
   'https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json',
+  'https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json',
 ] as const;
 
 export const ANDROID_RELEASE_PAGE_FALLBACK = 'https://gitee.com/MTeaCase/SinoDrill/releases';
@@ -47,8 +47,8 @@ async function fetchWithTimeout(
 }
 
 /**
- * Fetches Android `app-version.json` following the dual-endpoint fallback order
- * (Gitee Raw primary -> EdgeOne/R2 CDN fallback) so the Web UI never hardcodes an APK version.
+ * Fetches Android `app-version.json` following the CORS-safe dual-endpoint fallback order
+ * (EdgeOne/R2 CDN primary -> Gitee Raw fallback) so browsers avoid spurious CORS console errors.
  */
 export async function fetchLatestAndroidRelease(
   options: FetchAndroidReleaseOptions = {}

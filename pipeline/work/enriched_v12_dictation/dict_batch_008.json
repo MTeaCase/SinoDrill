@@ -1,0 +1,1616 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_008",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_shengshengman_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《声声慢》开篇，李清照连用七组叠词写下“______，______，______。”三句，层层递进地抒写出自己失落孤寂、悲痛难抑的心境。",
+      "quote_text": "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "觅",
+          "distractors": [
+            "密",
+            "蜜",
+            "秘"
+          ],
+          "tip": "“觅”上爪下见，表寻找；勿误作“密”或“蜜”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "凄",
+          "distractors": [
+            "栖",
+            "欺",
+            "漆"
+          ],
+          "tip": "“凄凄”从两点水，表悲凉；木旁“栖”表栖息。"
+        }
+      ],
+      "translation": "苦苦地寻寻觅觅，却只见冷冷清清，怎不让人感到凄凉惨淡、悲戚难忍。",
+      "source": {
+        "work": "声声慢",
+        "author": "李清照",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。",
+      "audio_key": "d_dict_shengshengman_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shengshengman_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《声声慢》中，李清照以“______，______，______？”三句借眼前残败凋零的菊花自况，流露出无人赏识、年华老去的孤苦感伤。",
+      "quote_text": "满地黄花堆积，憔悴损，如今有谁堪摘？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "憔",
+          "distractors": [
+            "焦",
+            "礁",
+            "瞧"
+          ],
+          "tip": "“憔悴”均从竖心旁，指萎黄枯瘦；勿写“瞧”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "悴",
+          "distractors": [
+            "粹",
+            "萃",
+            "碎"
+          ],
+          "tip": "“憔悴”从竖心旁，别误作米字旁“粹”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "堪",
+          "distractors": [
+            "勘",
+            "坎",
+            "看"
+          ],
+          "tip": "“堪摘”指值得采摘，用土字旁“堪”。"
+        }
+      ],
+      "translation": "满地菊花堆积，枯萎凋零，如今还有谁值得去采摘呢？",
+      "source": {
+        "work": "声声慢",
+        "author": "李清照",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "憔",
+          "pinyin": "qiáo",
+          "note": "憔悴，萎黄枯瘦"
+        },
+        {
+          "index": 8,
+          "char": "悴",
+          "pinyin": "cuì",
+          "note": "憔悴，萎黄枯瘦"
+        }
+      ],
+      "tts_text": "满地黄花堆积，憔悴损，如今有谁堪摘？",
+      "audio_key": "d_dict_shengshengman_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shengshengman_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《声声慢》中，李清照以“______，______。”两句写傍晚时分雨打阔叶的声音接连不断，将抽象的离愁化作可闻可感的凄凉画面。",
+      "quote_text": "梧桐更兼细雨，到黄昏、点点滴滴。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "梧",
+          "distractors": [
+            "吾",
+            "吴",
+            "悟"
+          ],
+          "tip": "“梧桐”为树木，用木字旁“梧”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "兼",
+          "distractors": [
+            "廉",
+            "歉",
+            "谦"
+          ],
+          "tip": "“更兼”表再加上，注意中间两竖贯通。"
+        }
+      ],
+      "translation": "梧桐叶再加上细雨，到了黄昏时分，发出点点滴滴的声响。",
+      "source": {
+        "work": "声声慢",
+        "author": "李清照",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "更",
+          "pinyin": "gèng",
+          "note": "又、再，不读 gēng"
+        }
+      ],
+      "tts_text": "梧桐更兼细雨，到黄昏、点点滴滴。",
+      "audio_key": "d_dict_shengshengman_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jingnv_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《静女》中，先秦诗人用“______，______。______，______。”四句生动再现了女子娇美约会却调皮躲藏、男子抓头焦急等待的诙谐场景。",
+      "quote_text": "静女其姝，俟我于城隅。爱而不见，搔首踟蹰。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "姝",
+          "distractors": [
+            "殊",
+            "珠",
+            "株"
+          ],
+          "tip": "“姝”从女，指美丽；勿写成歹字旁“殊”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "俟",
+          "distractors": [
+            "埃",
+            "矣",
+            "唉"
+          ],
+          "tip": "“俟”从单人旁，意为等待；别误作“埃”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "踟",
+          "distractors": [
+            "痴",
+            "知",
+            "池"
+          ],
+          "tip": "“踟蹰”均从足字旁，指徘徊不定。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "蹰",
+          "distractors": [
+            "厨",
+            "除",
+            "储"
+          ],
+          "tip": "“踟蹰”从足字旁，勿误写为“厨”或“除”。"
+        }
+      ],
+      "translation": "娴静的姑娘真美丽，约我等在城角楼边。她却故意躲藏起来不出现，我挠着头来回徘徊。",
+      "source": {
+        "work": "静女",
+        "author": "《诗经》",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "姝",
+          "pinyin": "shū",
+          "note": "美丽"
+        },
+        {
+          "index": 5,
+          "char": "俟",
+          "pinyin": "sì",
+          "note": "等待"
+        },
+        {
+          "index": 11,
+          "char": "爱",
+          "pinyin": "ài",
+          "note": "通“薆”，隐藏、遮掩"
+        },
+        {
+          "index": 14,
+          "char": "见",
+          "pinyin": "xiàn",
+          "note": "通“现”，出现"
+        },
+        {
+          "index": 18,
+          "char": "踟",
+          "pinyin": "chí",
+          "note": "踟蹰，徘徊不前"
+        },
+        {
+          "index": 19,
+          "char": "蹰",
+          "pinyin": "chú",
+          "note": "踟蹰，徘徊不前"
+        }
+      ],
+      "tts_text": "静女其书，俟我于城隅。爱而不现，搔首踟蹰。",
+      "audio_key": "d_dict_jingnv_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shejiangcaifurong_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《涉江采芙蓉》开篇，诗人以“______，______。______？______。”四句写自己渡水采花本欲赠予亲人，随即因相隔天涯而顿生怅惘。",
+      "quote_text": "涉江采芙蓉，兰泽多芳草。采之欲遗谁？所思在远道。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "芙",
+          "distractors": [
+            "扶",
+            "符",
+            "夫"
+          ],
+          "tip": "“芙蓉”指荷花，二字均从草字头。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "泽",
+          "distractors": [
+            "择",
+            "译",
+            "驿"
+          ],
+          "tip": "“兰泽”指生兰草的沼泽，用三点水“泽”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "遗",
+          "distractors": [
+            "贻",
+            "移",
+            "仪"
+          ],
+          "tip": "“欲遗谁”此处读 wèi，表赠送，勿写作“贻”。"
+        }
+      ],
+      "translation": "渡过江水去采摘荷花，生有兰草的沼泽地里长满芳草。采了荷花想要送给谁呢？所思念的人在远方。",
+      "source": {
+        "work": "涉江采芙蓉",
+        "author": "《古诗十九首》",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 15,
+          "char": "遗",
+          "pinyin": "wèi",
+          "note": "赠送，读 wèi 不读 yí"
+        }
+      ],
+      "tts_text": "涉江采芙蓉，兰泽多芳草。采之欲卫谁？所思在远道。",
+      "audio_key": "d_dict_shejiangcaifurong_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yumeiren_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《虞美人》中，李煜以“______，______。”两句写春夜再临引发亡国之痛，表达自己在清冷月色下难以面对往昔旧朝的悲切。",
+      "quote_text": "小楼昨夜又东风，故国不堪回首月明中。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "昨",
+          "distractors": [
+            "作",
+            "座",
+            "祚"
+          ],
+          "tip": "“昨夜”从日，表昨天，勿写成“作”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "堪",
+          "distractors": [
+            "勘",
+            "坎",
+            "康"
+          ],
+          "tip": "“不堪”指不忍，用土字旁“堪”。"
+        }
+      ],
+      "translation": "小楼昨夜又吹起了春风，在这明月之夜，故国的一切实在不忍回首。",
+      "source": {
+        "work": "虞美人",
+        "author": "李煜",
+        "dynasty": "五代",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "小楼昨夜又东风，故国不堪回首月明中。",
+      "audio_key": "d_dict_yumeiren_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yumeiren_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《虞美人》结尾，李煜以“______，______。”两句设问作喻，将抽象无形的亡国哀痛化作滔滔不绝、奔涌向东的浩荡江水。",
+      "quote_text": "问君能有几多愁，恰似一江春水向东流。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "几",
+          "distractors": [
+            "己",
+            "已",
+            "纪"
+          ],
+          "tip": "“几多”表多少，勿误写为“己”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "恰",
+          "distractors": [
+            "洽",
+            "掐",
+            "给"
+          ],
+          "tip": "“恰似”从竖心旁，表正如；勿作“洽”。"
+        }
+      ],
+      "translation": "要问我心中能有多少哀愁，就像那一江春水滔滔不绝地向东流去。",
+      "source": {
+        "work": "虞美人",
+        "author": "李煜",
+        "dynasty": "五代",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "问君能有几多愁，恰似一江春水向东流。",
+      "audio_key": "d_dict_yumeiren_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_queqiaoxian_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《鹊桥仙》中，秦观以“______，______。”两句赞叹牛郎织女在秋夜中每年一度的短暂相会，远胜于世俗间数不清的庸常团聚。",
+      "quote_text": "金风玉露一相逢，便胜却人间无数。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "露",
+          "distractors": [
+            "路",
+            "鹭",
+            "录"
+          ],
+          "tip": "“玉露”指秋露，用雨字头“露”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "胜",
+          "distractors": [
+            "剩",
+            "盛",
+            "升"
+          ],
+          "tip": "“胜却”表胜过，勿误作“盛”或“剩”。"
+        }
+      ],
+      "translation": "秋风白露中一年一度相逢一次，便胜过人间那无数次的相聚。",
+      "source": {
+        "work": "鹊桥仙",
+        "author": "秦观",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "金风玉露一相逢，便胜却人间无数。",
+      "audio_key": "d_dict_queqiaoxian_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_queqiaoxian_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《鹊桥仙》的结尾，秦观以“______，______。”两句揭示真挚爱情的哲理：只要彼此心意恒久坚定，就不必执着于日日相守。",
+      "quote_text": "两情若是久长时，又岂在朝朝暮暮。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "岂",
+          "distractors": [
+            "启",
+            "起",
+            "企"
+          ],
+          "tip": "“岂”表难道，反问语气，勿写成“启”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "暮",
+          "distractors": [
+            "幕",
+            "慕",
+            "墓"
+          ],
+          "tip": "“朝朝暮暮”指早晚，下方是“日”非“巾”。"
+        }
+      ],
+      "translation": "两人的感情如果是长久不变的，又何必在乎是否天天早晚相守在一起。",
+      "source": {
+        "work": "鹊桥仙",
+        "author": "秦观",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "早晨，不读 cháo"
+        },
+        {
+          "index": 12,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "叠词“朝朝”读 zhāo zhāo"
+        }
+      ],
+      "tts_text": "两情若是久长时，又岂在招招暮暮。",
+      "audio_key": "d_dict_queqiaoxian_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dengyueyanglou_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《登岳阳楼》颔联中，杜甫以“______，______。”两句极其凝练雄浑地勾勒出洞庭湖劈分南北疆域、仿佛将宇宙万物浮于水面的浩瀚气势。",
+      "quote_text": "吴楚东南坼，乾坤日夜浮。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "坼",
+          "distractors": [
+            "拆",
+            "斥",
+            "折"
+          ],
+          "tip": "“坼”从土，表分裂；提手旁“拆”表拆开。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "乾",
+          "distractors": [
+            "干",
+            "虔",
+            "钱"
+          ],
+          "tip": "“乾坤”指天地，勿简写为“干”。"
+        }
+      ],
+      "translation": "吴、楚两地在东南方被洞庭湖分裂开来，整个天地日月仿佛昼夜都在湖水上浮动。",
+      "source": {
+        "work": "登岳阳楼",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "坼",
+          "pinyin": "chè",
+          "note": "分裂、裂开"
+        }
+      ],
+      "tts_text": "吴楚东南彻，乾坤日夜浮。",
+      "audio_key": "d_dict_dengyueyanglou_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dengyueyanglou_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《登岳阳楼》尾联中，杜甫以“______，______。”两句将个人命运与国家危局融为一体，表达自己远望北方战乱未平而倚栏痛哭的忧国深情。",
+      "quote_text": "戎马关山北，凭轩涕泗流。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "戎",
+          "distractors": [
+            "戌",
+            "戍",
+            "戒"
+          ],
+          "tip": "“戎”内为十，指兵戈战争；勿与“戍”“戌”混淆。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "涕",
+          "distractors": [
+            "递",
+            "梯",
+            "剃"
+          ],
+          "tip": "“涕泗”均从水，指眼泪和鼻涕。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "泗",
+          "distractors": [
+            "四",
+            "肆",
+            "泪"
+          ],
+          "tip": "“泗”从水，指鼻涕，别漏写三点水。"
+        }
+      ],
+      "translation": "关山以北战火未息，我倚着栏杆远望，眼泪鼻涕直流。",
+      "source": {
+        "work": "登岳阳楼",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "泗",
+          "pinyin": "sì",
+          "note": "鼻涕，“涕泗”指眼泪和鼻涕"
+        }
+      ],
+      "tts_text": "戎马关山北，凭轩涕泗流。",
+      "audio_key": "d_dict_dengyueyanglou_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guizhixiangjinlinghu_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《桂枝香·金陵怀古》中，王安石以“______，______。”两句远眺金陵秋景，用比喻写出江水如白绢般清澈明净、青山似箭镞般攒聚挺立。",
+      "quote_text": "千里澄江似练，翠峰如簇。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "澄",
+          "distractors": [
+            "登",
+            "橙",
+            "瞪"
+          ],
+          "tip": "“澄江”从水，指江水清澈；勿写木旁“橙”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "练",
+          "distractors": [
+            "炼",
+            "链",
+            "恋"
+          ],
+          "tip": "“练”指白绢，从绞丝旁；勿写火旁“炼”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "簇",
+          "distractors": [
+            "族",
+            "卒",
+            "促"
+          ],
+          "tip": "“簇”从竹，指丛聚如箭头，勿漏竹字头。"
+        }
+      ],
+      "translation": "千里长江澄澈得像一匹白绢，苍翠的山峰攒聚得像一支支箭头。",
+      "source": {
+        "work": "桂枝香·金陵怀古",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "澄",
+          "pinyin": "chéng",
+          "note": "清澈，不读 dèng"
+        },
+        {
+          "index": 10,
+          "char": "簇",
+          "pinyin": "cù",
+          "note": "丛聚、聚集"
+        }
+      ],
+      "tts_text": "千里澄江似练，翠峰如簇。",
+      "audio_key": "d_dict_guizhixiangjinlinghu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guizhixiangjinlinghu_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《桂枝香·金陵怀古》下片，王安石以“______，______。”两句感慨昔日王朝更迭早已一去不返，眼下只留下一片冷清荒凉的秋意。",
+      "quote_text": "六朝旧事随流水，但寒烟衰草凝绿。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "衰",
+          "distractors": [
+            "哀",
+            "衷",
+            "蓑"
+          ],
+          "tip": "“衰草”指枯草，中间是“口”加一横，非“哀”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "凝",
+          "distractors": [
+            "拟",
+            "宁",
+            "疑"
+          ],
+          "tip": "“凝绿”从两点水，指聚集、凝成。"
+        }
+      ],
+      "translation": "六朝的旧事已随着流水逝去，只剩下一片寒雾衰草凝成惨淡的绿色。",
+      "source": {
+        "work": "桂枝香·金陵怀古",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "朝",
+          "pinyin": "cháo",
+          "note": "朝代，不读 zhāo"
+        }
+      ],
+      "tts_text": "六朝旧事随流水，但寒烟衰草凝绿。",
+      "audio_key": "d_dict_guizhixiangjinlinghu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_niannujiaoguodongtin_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《念奴娇·过洞庭》中，张孝祥以“______，______。”两句设喻写月下湖面辽阔洁白宛如宝镜美田，反衬出湖中自己所乘小船的轻小。",
+      "quote_text": "玉鉴琼田三万顷，着我扁舟一叶。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "鉴",
+          "distractors": [
+            "镜",
+            "监",
+            "舰"
+          ],
+          "tip": "“玉鉴”即玉镜，用“鉴”字，别误作“镜”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "顷",
+          "distractors": [
+            "倾",
+            "顶",
+            "项"
+          ],
+          "tip": "“三万顷”表广阔面积，无单人旁。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "扁",
+          "distractors": [
+            "偏",
+            "篇",
+            "翩"
+          ],
+          "tip": "“扁舟”读 piān zhōu，指小船，勿写成“偏”。"
+        }
+      ],
+      "translation": "三万顷洞庭湖面像玉镜般明净、琼田般莹洁，湖上只安放着我的一叶小船。",
+      "source": {
+        "work": "念奴娇·过洞庭",
+        "author": "张孝祥",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "顷",
+          "pinyin": "qǐng",
+          "note": "面积单位"
+        },
+        {
+          "index": 10,
+          "char": "扁",
+          "pinyin": "piān",
+          "note": "小船，读 piān 不读 biǎn"
+        }
+      ],
+      "tts_text": "玉鉴琼田三万顷，着我篇舟一叶。",
+      "audio_key": "d_dict_niannujiaoguodongtin_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_niannujiaoguodongtin_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《念奴娇·过洞庭》中，张孝祥以“______，______，______。”三句写月光与星汉倒映湖中、水天浑然交融，并以此寄托自己高洁坦荡的襟怀。",
+      "quote_text": "素月分辉，明河共影，表里俱澄澈。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "辉",
+          "distractors": [
+            "晖",
+            "挥",
+            "灰"
+          ],
+          "tip": "“分辉”用光字旁“辉”，非日字旁“晖”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "俱",
+          "distractors": [
+            "具",
+            "惧",
+            "居"
+          ],
+          "tip": "“俱”表全、都，从单人旁；勿误作“具”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "澈",
+          "distractors": [
+            "彻",
+            "撤",
+            "辙"
+          ],
+          "tip": "“澄澈”从水，指水清；勿写成双人旁“彻”。"
+        }
+      ],
+      "translation": "皎洁的月光四射分洒，明亮的银河与明月一同映入湖中，天光水色里外上下全都澄澈清明。",
+      "source": {
+        "work": "念奴娇·过洞庭",
+        "author": "张孝祥",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "澄",
+          "pinyin": "chéng",
+          "note": "清澈，不读 dèng"
+        }
+      ],
+      "tts_text": "素月分辉，明河共影，表里俱澄澈。",
+      "audio_key": "d_dict_niannujiaoguodongtin_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_niannujiaoguodongtin_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《念奴娇·过洞庭》下片，张孝祥以“______，______，______。”三句展露超凡脱俗的浪漫想象，幻想舀大江为酒、以星辰为杯，宴请宇宙万物。",
+      "quote_text": "尽挹西江，细斟北斗，万象为宾客。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "挹",
+          "distractors": [
+            "抑",
+            "揖",
+            "邑"
+          ],
+          "tip": "“挹”从提手旁，意为舀取；勿写成“抑”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "斟",
+          "distractors": [
+            "堪",
+            "甚",
+            "针"
+          ],
+          "tip": "“细斟”从斗，指倒酒；勿误写为“堪”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "宾",
+          "distractors": [
+            "滨",
+            "鬓",
+            "缤"
+          ],
+          "tip": "“宾客”用宝盖头“宾”，勿加三点水。"
+        }
+      ],
+      "translation": "我要舀尽西江的清水，用北斗星作酒杯细细斟酌，请天地万物都来做我的宾客。",
+      "source": {
+        "work": "念奴娇·过洞庭",
+        "author": "张孝祥",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "挹",
+          "pinyin": "yì",
+          "note": "舀取"
+        },
+        {
+          "index": 8,
+          "char": "斗",
+          "pinyin": "dǒu",
+          "note": "北斗星，不读 dòu"
+        }
+      ],
+      "tts_text": "尽意西江，细斟北斗，万象为宾客。",
+      "audio_key": "d_dict_niannujiaoguodongtin_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wuyi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《无衣》第一章中，秦地将士高唱“______？______。______，______。______！”以问答与排比抒发同穿军衣、共修武器、一致抗敌的豪迈团结精神。",
+      "quote_text": "岂曰无衣？与子同袍。王于兴师，修我戈矛。与子同仇！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "岂",
+          "distractors": [
+            "启",
+            "起",
+            "企"
+          ],
+          "tip": "“岂曰”表谁说，反问词，勿误作“启”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "袍",
+          "distractors": [
+            "炮",
+            "抱",
+            "跑"
+          ],
+          "tip": "“同袍”指战袍，用衣字旁“袍”。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "戈",
+          "distractors": [
+            "弋",
+            "伐",
+            "戒"
+          ],
+          "tip": "“戈矛”均为古代兵器，勿少写一撇。"
+        }
+      ],
+      "translation": "谁说没有衣裳？和你同穿一件战袍。君王要起兵出征，修整好我们的戈与矛。我和你同仇敌忾！",
+      "source": {
+        "work": "无衣",
+        "author": "《诗经》",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "戈",
+          "pinyin": "gē",
+          "note": "古代长柄兵器"
+        }
+      ],
+      "tts_text": "岂曰无衣？与子同袍。王于兴师，修我戈矛。与子同仇！",
+      "audio_key": "d_dict_wuyi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《春江花月夜》开篇，张若虚以“______，______。”两句描绘春夜江潮奔涌与大海相接、银轮似随着水势一同缓缓升起的宏阔画面。",
+      "quote_text": "春江潮水连海平，海上明月共潮生。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "潮",
+          "distractors": [
+            "朝",
+            "嘲",
+            "巢"
+          ],
+          "tip": "“潮水”指江潮，用三点水“潮”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "生",
+          "distractors": [
+            "升",
+            "声",
+            "胜"
+          ],
+          "tip": "“共潮生”用“生”，表涌出、出现，非“升”。"
+        }
+      ],
+      "translation": "春天的江潮水势浩荡，与大海连成一片，一轮明月从海上升起，仿佛与潮水一同涌出。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "春江潮水连海平，海上明月共潮生。",
+      "audio_key": "d_dict_chunjianghuayueye_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《春江花月夜》中，张若虚以“______，______。”两句展现水天纯净无瑕、唯有冰轮高悬夜空的澄明静谧境界。",
+      "quote_text": "江天一色无纤尘，皎皎空中孤月轮。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "纤",
+          "distractors": [
+            "鲜",
+            "仙",
+            "迁"
+          ],
+          "tip": "“纤尘”指细微灰尘，用绞丝旁“纤”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "皎",
+          "distractors": [
+            "校",
+            "狡",
+            "绞"
+          ],
+          "tip": "“皎皎”指洁白明亮，用白字旁“皎”。"
+        }
+      ],
+      "translation": "江水与天空浑然一色，没有一点细微的灰尘，只有天空中一轮孤零零的明月高悬。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "纤",
+          "pinyin": "xiān",
+          "note": "细微，不读 qiàn"
+        }
+      ],
+      "tts_text": "江天一色无纤尘，皎皎空中孤月轮。",
+      "audio_key": "d_dict_chunjianghuayueye_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《春江花月夜》中，张若虚以“______，______。”两句表达对宇宙永恒与生命延绵的哲思：个体虽逝，但人类世代繁衍，正如长悬的银盘年年如旧。",
+      "quote_text": "人生代代无穷已，江月年年望相似。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "穷",
+          "distractors": [
+            "琼",
+            "穹",
+            "群"
+          ],
+          "tip": "“无穷已”指没有尽头，用“穷”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "已",
+          "distractors": [
+            "己",
+            "巳",
+            "以"
+          ],
+          "tip": "“穷已”意为停止，半开口写“已”，非“己”。"
+        }
+      ],
+      "translation": "人生一代一代没有穷尽，江上的月亮一年一年总是那样相似。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "人生代代无穷已，江月年年望相似。",
+      "audio_key": "d_dict_chunjianghuayueye_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《春江花月夜》中，张若虚以“______，______。”两句巧借古典书信意象，写即使大雁飞翔、鱼儿跳跃也无法传递消息，反衬相思难寄的幽怨。",
+      "quote_text": "鸿雁长飞光不度，鱼龙潜跃水成文。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "度",
+          "distractors": [
+            "渡",
+            "妒",
+            "杜"
+          ],
+          "tip": "统编版教材写作“不度”，表飞过，无三点水。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "文",
+          "distractors": [
+            "纹",
+            "闻",
+            "蚊"
+          ],
+          "tip": "“水成文”用“文”，通“纹”，指波纹。"
+        }
+      ],
+      "translation": "鸿雁不停地远飞，也不能飞出这月光；鱼龙潜游跳跃，只能在水面激起波纹。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "鸿雁长飞光不度，鱼龙潜跃水成文。",
+      "audio_key": "d_dict_chunjianghuayueye_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《将进酒》开篇，李白以夸张气势写下“______，______。”两句，借大河奔腾东去、永不折返的磅礴意象起兴，暗寓光阴飞逝。",
+      "quote_text": "君不见黄河之水天上来，奔流到海不复回。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "奔",
+          "distractors": [
+            "崩",
+            "蹦",
+            "笨"
+          ],
+          "tip": "“奔流”指急流，上为“大”下为“卉”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "复",
+          "distractors": [
+            "覆",
+            "负",
+            "赴"
+          ],
+          "tip": "“不复回”用“复”，表再，勿作“覆”。"
+        }
+      ],
+      "translation": "你难道没有看见吗？黄河之水仿佛从天上奔腾而来，波涛滚滚奔向大海，永远不再回来。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "君不见黄河之水天上来，奔流到海不复回。",
+      "audio_key": "d_dict_qiangjinjiu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《将进酒》中，李白以“______，______。”两句发出及时行乐的豪迈劝饮之声，呼吁莫负良辰美景与手中美酒。",
+      "quote_text": "人生得意须尽欢，莫使金樽空对月。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "须",
+          "distractors": [
+            "需",
+            "虚",
+            "徐"
+          ],
+          "tip": "“须”表应当、必须，勿误写成“需”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "樽",
+          "distractors": [
+            "尊",
+            "遵",
+            "俊"
+          ],
+          "tip": "统编版教材此处写作“樽”，木字旁指酒杯。"
+        }
+      ],
+      "translation": "人生得意的时候就要尽情欢乐，不要让金杯空空地对着明月。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "樽",
+          "pinyin": "zūn",
+          "note": "酒杯"
+        }
+      ],
+      "tts_text": "人生得意须尽欢，莫使金樽空对月。",
+      "audio_key": "d_dict_qiangjinjiu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《将进酒》中，李白以“______，______。”两句展现高度的自信与洒脱，坚信上天赋予的才干终有用武之地，财富耗尽亦可再来。",
+      "quote_text": "天生我材必有用，千金散尽还复来。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "材",
+          "distractors": [
+            "才",
+            "财",
+            "裁"
+          ],
+          "tip": "统编版教材写作“材”，从木，指才干。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "复",
+          "distractors": [
+            "覆",
+            "负",
+            "赴"
+          ],
+          "tip": "“还复来”意为再回来，用“复”不用“覆”。"
+        }
+      ],
+      "translation": "上天造就了我的才干就必定有用处，千两黄金散尽了还会重新得到。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "还",
+          "pinyin": "huán",
+          "note": "仍旧、再"
+        }
+      ],
+      "tts_text": "天生我材必有用，千金散尽还复来。",
+      "audio_key": "d_dict_qiangjinjiu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《将进酒》中，李白以“______，______。”两句表露出对奢华富贵生活的蔑视，宁愿长久沉醉于美酒之中也不愿面对浑浊世俗。",
+      "quote_text": "钟鼓馔玉不足贵，但愿长醉不复醒。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "馔",
+          "distractors": [
+            "撰",
+            "赚",
+            "转"
+          ],
+          "tip": "“馔”从食，指美食；勿写成提手旁“撰”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "醒",
+          "distractors": [
+            "星",
+            "腥",
+            "猩"
+          ],
+          "tip": "“不复醒”从酉，与饮酒相关，勿少写酉字旁。"
+        }
+      ],
+      "translation": "钟鸣鼎食的富贵生活不值得珍贵，只愿长久沉醉不再清醒。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "馔",
+          "pinyin": "zhuàn",
+          "note": "美食、菜肴"
+        }
+      ],
+      "tts_text": "钟鼓馔玉不足贵，但愿长醉不复醒。",
+      "audio_key": "d_dict_qiangjinjiu_004",
+      "verified": true
+    }
+  ]
+}

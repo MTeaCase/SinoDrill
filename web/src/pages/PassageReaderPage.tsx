@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
   Bookmark,
+  BookOpen,
   ChevronDown,
   ChevronUp,
   GitFork,
@@ -26,6 +27,7 @@ import { normalizeDisplayCjk } from '@/core/unicode';
 import { lookupCharEntries, toggleBookmark } from '@/db/queries';
 import { db } from '@/db/schema';
 import { EXTRA_DICT_PACK_ID } from '@/packs/packManager';
+import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type {
   Entry,
   PassageAnnotation,
@@ -90,11 +92,21 @@ interface LookupSheetState {
 export function PassageReaderPage() {
   const { passageId } = useParams<{ passageId: string }>();
   const navigate = useNavigate();
+  const { registry } = usePackBootstrap();
 
-  const passage = useLiveQuery(
-    () => (passageId ? db.passages.get(passageId) : undefined),
-    [passageId]
-  );
+  const passageQuery = useLiveQuery(async () => {
+    if (!passageId) return { status: 'missing' as const, passage: null };
+    const row = await db.passages.get(passageId);
+    return row
+      ? { status: 'found' as const, passage: row }
+      : { status: 'missing' as const, passage: null };
+  }, [passageId]);
+  const passage = passageQuery?.status === 'found' ? passageQuery.passage : undefined;
+  const extraDictCountLabel = useMemo(() => {
+    const pack = (registry?.packs ?? []).find((p) => p.pack_id === EXTRA_DICT_PACK_ID);
+    const count = pack?.counts_preview?.entries;
+    return typeof count === 'number' && count > 0 ? `${count.toLocaleString('en-US')} 词条` : '万余词条';
+  }, [registry]);
   const settings = useLiveQuery(() => db.settings.get('user'), []);
   const bookmark = useLiveQuery(
     () => (passageId ? db.bookmarks.get(['passage', passageId]) : undefined),
@@ -121,6 +133,24 @@ export function PassageReaderPage() {
       setLastPassageId(passage.passage_id);
     }
   }, [passage?.passage_id]);
+
+  const sameVolumePassages = useLiveQuery(
+    () =>
+      passage
+        ? db.passages.where('textbook_volume').equals(passage.textbook_volume).sortBy('passage_id')
+        : [],
+    [passage?.textbook_volume]
+  );
+
+  const { prevPassage, nextPassage } = useMemo(() => {
+    if (!passage || !sameVolumePassages?.length) return { prevPassage: null, nextPassage: null };
+    const idx = sameVolumePassages.findIndex((p) => p.passage_id === passage.passage_id);
+    if (idx === -1) return { prevPassage: null, nextPassage: null };
+    return {
+      prevPassage: idx > 0 ? sameVolumePassages[idx - 1] : null,
+      nextPassage: idx < sameVolumePassages.length - 1 ? sameVolumePassages[idx + 1] : null,
+    };
+  }, [passage, sameVolumePassages]);
 
   const segmentedParagraphs = useMemo(() => {
     if (!passage) return [];
@@ -235,10 +265,58 @@ export function PassageReaderPage() {
     });
   };
 
-  if (!passage) {
+  if (passageQuery === undefined) {
     return (
       <AppShell hideBottomNav>
         <div className="p-6 text-center text-sm text-[var(--sd-text-muted)]">正在加载课文…</div>
+      </AppShell>
+    );
+  }
+
+  if (passageQuery.status === 'missing' || !passage) {
+    return (
+      <AppShell hideBottomNav>
+        <header className="px-4 py-3 flex items-center gap-2 border-b border-[var(--sd-divider)]">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label="返回"
+            className="w-10 h-10 flex items-center justify-center"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <h1 className="text-base font-bold font-reading">统编版课文精读</h1>
+        </header>
+        <main className="p-6 flex-1 flex items-center justify-center">
+          <div className="max-w-sm w-full bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-xl p-6 text-center space-y-3">
+            <BookOpen className="w-9 h-9 mx-auto text-[var(--sd-text-muted)]" />
+            <h2 className="text-base font-bold font-reading">未找到该课文或所属分册未安装</h2>
+            <p className="text-xs text-[var(--sd-text-muted)] leading-relaxed">
+              当前离线库中未检索到该篇目。请返回课文目录确认对应教材分册是否已下载安装。
+            </p>
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="px-4 py-2 text-xs font-medium border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] rounded-lg"
+              >
+                返回上页
+              </button>
+              <Link
+                to="/passages"
+                className="px-4 py-2 text-xs font-semibold bg-[var(--sd-primary)] text-[var(--sd-on-primary)] rounded-lg"
+              >
+                前往课文目录
+              </Link>
+              <Link
+                to="/packs"
+                className="px-4 py-2 text-xs font-medium border border-[var(--sd-border)] bg-[var(--sd-surface)] rounded-lg"
+              >
+                下载分册
+              </Link>
+            </div>
+          </div>
+        </main>
       </AppShell>
     );
   }
@@ -247,8 +325,235 @@ export function PassageReaderPage() {
   const showTranslations = readerMode === 'parallel';
   const selectedAnn = lookupSheet?.annotation ?? null;
 
+  const renderLookupBody = () => {
+    if (!lookupSheet) return null;
+    return (
+      <div className="space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-baseline gap-2 flex-wrap">
+            {lookupSheet.annotation ? (
+              <>
+                <span className="text-lg font-bold font-reading text-[var(--sd-highlight-target)]">
+                  {lookupSheet.annotation.surface}
+                </span>
+                {lookupSheet.annotation.pinyin && (
+                  <span className="text-xs font-medium text-[var(--sd-pinyin-text)]">
+                    [{lookupSheet.annotation.pinyin}]
+                  </span>
+                )}
+                <span className="text-[11px] px-1.5 py-0.5 bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] font-semibold rounded">
+                  教材课下注释
+                </span>
+                {lookupSheet.annotation.grammar_tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] px-1.5 py-0.5 bg-[var(--sd-grammar-tag-bg)] text-[var(--sd-grammar-tag-text)] rounded"
+                  >
+                    {getGrammarTagLabel(tag)}
+                  </span>
+                ))}
+              </>
+            ) : (
+              <span className="text-lg font-bold font-reading text-[var(--sd-primary)]">
+                全库秒查 · 「{lookupSheet.title}」
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {(() => {
+              const annSenseId = lookupSheet.annotation?.sense_id;
+              const fallbackEntryId =
+                lookupSheet.annotation?.entry_id ?? lookupSheet.dictEntries[0]?.entry.entry_id;
+              if (annSenseId) {
+                const isSaved = bookmarkedSenseIds.has(annSenseId);
+                return (
+                  <button
+                    type="button"
+                    onClick={() => void handleToggleSenseBookmark(annSenseId)}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-lg border inline-flex items-center gap-1 ${
+                      isSaved
+                        ? 'bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] border-[var(--sd-accent-seal)]/40'
+                        : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                    }`}
+                  >
+                    <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
+                    {isSaved ? '已收藏生词' : '收藏生词'}
+                  </button>
+                );
+              }
+              if (fallbackEntryId) {
+                const isSaved = bookmarkedEntryIds.has(fallbackEntryId);
+                return (
+                  <button
+                    type="button"
+                    onClick={() => void handleToggleEntryBookmark(fallbackEntryId)}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-lg border inline-flex items-center gap-1 ${
+                      isSaved
+                        ? 'bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] border-[var(--sd-accent-seal)]/40'
+                        : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                    }`}
+                  >
+                    <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
+                    {isSaved ? '已收藏生词' : '收藏生词'}
+                  </button>
+                );
+              }
+              return null;
+            })()}
+            <button
+              type="button"
+              onClick={() => setLookupSheet(null)}
+              aria-label="关闭注释浮层"
+              className="p-1 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {lookupSheet.annotation && (
+          <div className="space-y-2">
+            <p className="text-sm leading-relaxed text-[var(--sd-text-primary)]">
+              {lookupSheet.annotation.gloss}
+            </p>
+            {lookupSheet.dictEntries.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setExpandDictInAnnotation((v) => !v)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sd-primary)] hover:underline"
+              >
+                {expandDictInAnnotation ? '收起词典全解' : '展开词典全解与《说文》义项'}
+                {expandDictInAnnotation ? (
+                  <ChevronUp className="w-3.5 h-3.5" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5" />
+                )}
+              </button>
+            )}
+          </div>
+        )}
+
+        {lookupSheet.loadingDict ? (
+          <div className="text-xs text-[var(--sd-text-muted)]">
+            正在检索内置词典与《说文解字》…
+          </div>
+        ) : (!lookupSheet.annotation || expandDictInAnnotation) &&
+          lookupSheet.dictEntries.length > 0 ? (
+          <div className="space-y-2.5 pt-2 border-t border-[var(--sd-divider)]">
+            {lookupSheet.dictEntries.map(({ entry }) => {
+              const branch = entry.etymology_branches[0];
+              const isBm = bookmarkedEntryIds.has(entry.entry_id);
+              const sortedSenses = [...entry.senses]
+                .sort((a, b) => {
+                  const aScore = a.textbook_gloss_align || a.pos !== '字源' ? 0 : 1;
+                  const bScore = b.textbook_gloss_align || b.pos !== '字源' ? 0 : 1;
+                  return aScore - bScore;
+                })
+                .slice(0, 4);
+              const pinyins = Array.from(
+                new Set(sortedSenses.map((s) => s.pinyin).filter(Boolean))
+              ).join(' / ');
+
+              return (
+                <div
+                  key={entry.entry_id}
+                  className="p-3 bg-[var(--sd-surface-variant)]/55 border border-[var(--sd-border)] rounded-lg space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-baseline gap-2 flex-wrap">
+                      <span className="text-lg font-bold font-reading">{entry.char}</span>
+                      {branch && branch.trad_form !== entry.char && (
+                        <span className="text-xs text-[var(--sd-text-secondary)]">
+                          正体 {branch.trad_form}
+                        </span>
+                      )}
+                      {pinyins && (
+                        <span className="text-xs font-medium text-[var(--sd-pinyin-text)]">
+                          {pinyins}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleToggleEntryBookmark(entry.entry_id)}
+                      aria-label={`收藏 ${entry.char}`}
+                      className={`p-1 ${
+                        isBm ? 'text-[var(--sd-accent-seal)]' : 'text-[var(--sd-text-muted)]'
+                      }`}
+                    >
+                      <Bookmark className="w-4 h-4" fill={isBm ? 'currentColor' : 'none'} />
+                    </button>
+                  </div>
+
+                  <div className="space-y-1 text-xs text-[var(--sd-text-primary)]">
+                    {sortedSenses.map((s, idx) => (
+                      <div key={s.sense_id}>
+                        {idx + 1}. [{s.pos}] {s.gloss}
+                      </div>
+                    ))}
+                  </div>
+
+                  {branch?.shuowen_raw && (
+                    <p className="text-xs text-[var(--sd-text-muted)] line-clamp-2">
+                      《说文》：{normalizeDisplayCjk(branch.shuowen_raw)}
+                    </p>
+                  )}
+
+                  <Link
+                    to={`/lexicon/${entry.entry_id}${
+                      lookupSheet.annotation?.sense_id
+                        ? `?sense=${lookupSheet.annotation.sense_id}`
+                        : sortedSenses[0]
+                          ? `?sense=${sortedSenses[0].sense_id}`
+                          : ''
+                    }`}
+                    onClick={() => setLookupSheet(null)}
+                    className="w-full py-2 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold rounded inline-flex items-center justify-center gap-1.5"
+                  >
+                    <GitFork className="w-3.5 h-3.5" />
+                    查看「{entry.char}」完整词典释义与字源
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        ) : !lookupSheet.annotation ? (
+          <div className="text-xs text-[var(--sd-text-secondary)] space-y-2 pt-1">
+            <p>
+              {extraInstalled
+                ? `当前词典索引暂未收录「${lookupSheet.title}」。`
+                : `核心 274 词库暂未收录「${lookupSheet.title}」。下载《说文》全库扩展词典（${extraDictCountLabel}）即可实现正文任意汉字点击秒查！`}
+            </p>
+            {!extraInstalled && (
+              <Link
+                to="/lexicon"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--sd-primary)] hover:underline"
+              >
+                前往字源词典安装《说文》全库 →
+              </Link>
+            )}
+          </div>
+        ) : (
+          lookupSheet.annotation.entry_id && (
+            <Link
+              to={`/lexicon/${lookupSheet.annotation.entry_id}${
+                lookupSheet.annotation.sense_id
+                  ? `?sense=${lookupSheet.annotation.sense_id}`
+                  : ''
+              }`}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sd-primary)] hover:underline"
+            >
+              <GitFork className="w-3.5 h-3.5" />
+              跳转到「{lookupSheet.annotation.surface}」说文字源图谱
+            </Link>
+          )
+        )}
+      </div>
+    );
+  };
+
   return (
-    <AppShell hideBottomNav>
+    <AppShell hideBottomNav wideDesktop>
       {/* Top Reader Header + 3-Mode Switcher + Font Adjuster */}
       <header className="sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm border-b border-[var(--sd-divider)]">
         <div className="px-4 py-2 flex items-center justify-between gap-2">
@@ -314,10 +619,10 @@ export function PassageReaderPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleModeChange(m.key)}
-                  className={`py-1.5 text-xs font-medium transition-all ${
+                  className={`py-1.5 text-xs font-medium border transition-all ${
                     active
-                      ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] font-bold shadow-xs'
-                      : 'text-[var(--sd-text-secondary)]'
+                      ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-primary)] font-bold shadow-xs'
+                      : 'border-transparent text-[var(--sd-text-secondary)]'
                   }`}
                   style={{ borderRadius: 'var(--sd-radius-sm)' }}
                 >
@@ -354,8 +659,10 @@ export function PassageReaderPage() {
         )}
       </header>
 
-      <main className="px-4 py-4 pb-44 space-y-4">
-        {passage.background_note && (
+      <main className="px-4 py-4 pb-44 lg:pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            {passage.background_note && (
           <div
             className="p-3 bg-[var(--sd-surface-variant)]/65 border border-[var(--sd-border)] text-xs leading-relaxed text-[var(--sd-text-secondary)] space-y-1"
             style={{ borderRadius: 'var(--sd-radius-md)' }}
@@ -500,238 +807,79 @@ export function PassageReaderPage() {
               )}
             </article>
           ))}
+            </div>
+
+            {(prevPassage || nextPassage) && (
+              <nav
+                aria-label="同册课文切换"
+                className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--sd-divider)]"
+              >
+                {prevPassage ? (
+                  <Link
+                    to={`/passages/${prevPassage.passage_id}`}
+                    onClick={() => setLookupSheet(null)}
+                    className="flex-1 min-w-0 p-3 bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-lg hover:border-[var(--sd-primary)] transition-all"
+                  >
+                    <div className="text-[11px] text-[var(--sd-text-muted)]">← 上一篇</div>
+                    <div className="text-sm font-bold font-reading truncate">
+                      《{prevPassage.title}》
+                    </div>
+                  </Link>
+                ) : (
+                  <div className="flex-1" />
+                )}
+
+                {nextPassage ? (
+                  <Link
+                    to={`/passages/${nextPassage.passage_id}`}
+                    onClick={() => setLookupSheet(null)}
+                    className="flex-1 min-w-0 p-3 text-right bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-lg hover:border-[var(--sd-primary)] transition-all"
+                  >
+                    <div className="text-[11px] text-[var(--sd-text-muted)]">下一篇 →</div>
+                    <div className="text-sm font-bold font-reading truncate">
+                      《{nextPassage.title}》
+                    </div>
+                  </Link>
+                ) : (
+                  <div className="flex-1" />
+                )}
+              </nav>
+            )}
+          </div>
+
+          {/* Desktop (>= 1024px) Sticky Inspector Panel aligned beside passage */}
+          <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-32">
+            <div
+              className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 max-h-[calc(100dvh-10rem)] overflow-y-auto"
+              style={{ borderRadius: 'var(--sd-radius-lg)', boxShadow: 'var(--sd-shadow-md)' }}
+              aria-label="桌面端字词精解面板"
+            >
+              {lookupSheet ? (
+                renderLookupBody()
+              ) : (
+                <div className="py-10 text-center space-y-2">
+                  <BookOpen className="w-8 h-8 mx-auto text-[var(--sd-text-muted)]" />
+                  <div className="text-sm font-semibold text-[var(--sd-text-secondary)]">
+                    字词即查 &amp; 统编课注面板
+                  </div>
+                  <p className="text-xs text-[var(--sd-text-muted)] leading-relaxed">
+                    点击左侧正文任意下划线注释或汉字，即可在此对照显示课下注释、《说文》原文与生词收藏。
+                  </p>
+                </div>
+              )}
+            </div>
+          </aside>
         </div>
       </main>
 
-      {/* Unified Instant Dictionary & Textbook Annotation Bottom Sheet */}
+      {/* Mobile (< 1024px) Bottom Sheet */}
       {lookupSheet && (
         <div
-          className="fixed bottom-0 left-0 right-0 z-40 bg-[var(--sd-surface)] border-t-2 border-[var(--sd-primary)] shadow-2xl max-h-[65vh] overflow-y-auto"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--sd-surface)] border-t-2 border-[var(--sd-primary)] shadow-2xl max-h-[65vh] overflow-y-auto"
           role="dialog"
           aria-label="字词即查释义浮层"
         >
-          <div className="max-w-[760px] mx-auto p-4 space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-baseline gap-2 flex-wrap">
-                {lookupSheet.annotation ? (
-                  <>
-                    <span className="text-lg font-bold font-reading text-[var(--sd-highlight-target)]">
-                      {lookupSheet.annotation.surface}
-                    </span>
-                    {lookupSheet.annotation.pinyin && (
-                      <span className="text-xs font-medium text-[var(--sd-pinyin-text)]">
-                        [{lookupSheet.annotation.pinyin}]
-                      </span>
-                    )}
-                    <span className="text-[11px] px-1.5 py-0.5 bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] font-semibold rounded">
-                      教材课下注释
-                    </span>
-                    {lookupSheet.annotation.grammar_tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] px-1.5 py-0.5 bg-[var(--sd-grammar-tag-bg)] text-[var(--sd-grammar-tag-text)] rounded"
-                      >
-                        {getGrammarTagLabel(tag)}
-                      </span>
-                    ))}
-                  </>
-                ) : (
-                  <span className="text-lg font-bold font-reading text-[var(--sd-primary)]">
-                    全库秒查 · 「{lookupSheet.title}」
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                {(() => {
-                  const annSenseId = lookupSheet.annotation?.sense_id;
-                  const fallbackEntryId =
-                    lookupSheet.annotation?.entry_id ?? lookupSheet.dictEntries[0]?.entry.entry_id;
-                  if (annSenseId) {
-                    const isSaved = bookmarkedSenseIds.has(annSenseId);
-                    return (
-                      <button
-                        type="button"
-                        onClick={() => void handleToggleSenseBookmark(annSenseId)}
-                        className={`px-2.5 py-1 text-xs font-semibold rounded-lg border inline-flex items-center gap-1 ${
-                          isSaved
-                            ? 'bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] border-[var(--sd-accent-seal)]/40'
-                            : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
-                        }`}
-                      >
-                        <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
-                        {isSaved ? '已收藏生词' : '收藏生词'}
-                      </button>
-                    );
-                  }
-                  if (fallbackEntryId) {
-                    const isSaved = bookmarkedEntryIds.has(fallbackEntryId);
-                    return (
-                      <button
-                        type="button"
-                        onClick={() => void handleToggleEntryBookmark(fallbackEntryId)}
-                        className={`px-2.5 py-1 text-xs font-semibold rounded-lg border inline-flex items-center gap-1 ${
-                          isSaved
-                            ? 'bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] border-[var(--sd-accent-seal)]/40'
-                            : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
-                        }`}
-                      >
-                        <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
-                        {isSaved ? '已收藏生词' : '收藏生词'}
-                      </button>
-                    );
-                  }
-                  return null;
-                })()}
-                <button
-                  type="button"
-                  onClick={() => setLookupSheet(null)}
-                  aria-label="关闭注释浮层"
-                  className="p-1 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {lookupSheet.annotation && (
-              <div className="space-y-2">
-                <p className="text-sm leading-relaxed text-[var(--sd-text-primary)]">
-                  {lookupSheet.annotation.gloss}
-                </p>
-                {lookupSheet.dictEntries.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setExpandDictInAnnotation((v) => !v)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sd-primary)] hover:underline"
-                  >
-                    {expandDictInAnnotation ? '收起词典全解' : '展开词典全解与《说文》义项'}
-                    {expandDictInAnnotation ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                )}
-              </div>
-            )}
-
-            {/* Dictionary Cards */}
-            {lookupSheet.loadingDict ? (
-              <div className="text-xs text-[var(--sd-text-muted)]">
-                正在检索内置词典与《说文解字》…
-              </div>
-            ) : (!lookupSheet.annotation || expandDictInAnnotation) &&
-              lookupSheet.dictEntries.length > 0 ? (
-              <div className="space-y-2.5 pt-2 border-t border-[var(--sd-divider)]">
-                {lookupSheet.dictEntries.map(({ entry }) => {
-                  const branch = entry.etymology_branches[0];
-                  const isBm = bookmarkedEntryIds.has(entry.entry_id);
-                  const sortedSenses = [...entry.senses]
-                    .sort((a, b) => {
-                      const aScore = a.textbook_gloss_align || a.pos !== '字源' ? 0 : 1;
-                      const bScore = b.textbook_gloss_align || b.pos !== '字源' ? 0 : 1;
-                      return aScore - bScore;
-                    })
-                    .slice(0, 4);
-                  const pinyins = Array.from(
-                    new Set(sortedSenses.map((s) => s.pinyin).filter(Boolean))
-                  ).join(' / ');
-
-                  return (
-                    <div
-                      key={entry.entry_id}
-                      className="p-3 bg-[var(--sd-surface-variant)]/55 border border-[var(--sd-border)] rounded-lg space-y-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-baseline gap-2 flex-wrap">
-                          <span className="text-lg font-bold font-reading">{entry.char}</span>
-                          {branch && branch.trad_form !== entry.char && (
-                            <span className="text-xs text-[var(--sd-text-secondary)]">
-                              正体 {branch.trad_form}
-                            </span>
-                          )}
-                          {pinyins && (
-                            <span className="text-xs font-medium text-[var(--sd-pinyin-text)]">
-                              {pinyins}
-                            </span>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => void handleToggleEntryBookmark(entry.entry_id)}
-                          aria-label={`收藏 ${entry.char}`}
-                          className={`p-1 ${
-                            isBm ? 'text-[var(--sd-accent-seal)]' : 'text-[var(--sd-text-muted)]'
-                          }`}
-                        >
-                          <Bookmark className="w-4 h-4" fill={isBm ? 'currentColor' : 'none'} />
-                        </button>
-                      </div>
-
-                      <div className="space-y-1 text-xs text-[var(--sd-text-primary)]">
-                        {sortedSenses.map((s, idx) => (
-                          <div key={s.sense_id}>
-                            {idx + 1}. [{s.pos}] {s.gloss}
-                          </div>
-                        ))}
-                      </div>
-
-                      {branch?.shuowen_raw && (
-                        <p className="text-xs text-[var(--sd-text-muted)] line-clamp-2">
-                          《说文》：{normalizeDisplayCjk(branch.shuowen_raw)}
-                        </p>
-                      )}
-
-                      <Link
-                        to={`/lexicon/${entry.entry_id}${
-                          lookupSheet.annotation?.sense_id
-                            ? `?sense=${lookupSheet.annotation.sense_id}`
-                            : sortedSenses[0]
-                              ? `?sense=${sortedSenses[0].sense_id}`
-                              : ''
-                        }`}
-                        onClick={() => setLookupSheet(null)}
-                        className="w-full py-2 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-xs font-semibold rounded inline-flex items-center justify-center gap-1.5"
-                      >
-                        <GitFork className="w-3.5 h-3.5" />
-                        查看「{entry.char}」完整词典释义与字源
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : !lookupSheet.annotation ? (
-              <div className="text-xs text-[var(--sd-text-secondary)] space-y-2 pt-1">
-                <p>
-                  {extraInstalled
-                    ? `当前词典索引暂未收录「${lookupSheet.title}」。`
-                    : `核心 274 词库暂未收录「${lookupSheet.title}」。下载《说文》全库扩展词典（10,075 词）即可实现正文任意汉字点击秒查！`}
-                </p>
-                {!extraInstalled && (
-                  <Link
-                    to="/lexicon"
-                    className="inline-flex items-center gap-1 font-semibold text-[var(--sd-primary)] hover:underline"
-                  >
-                    前往字源词典安装《说文》全库 →
-                  </Link>
-                )}
-              </div>
-            ) : (
-              lookupSheet.annotation.entry_id && (
-                <Link
-                  to={`/lexicon/${lookupSheet.annotation.entry_id}${
-                    lookupSheet.annotation.sense_id
-                      ? `?sense=${lookupSheet.annotation.sense_id}`
-                      : ''
-                  }`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sd-primary)] hover:underline"
-                >
-                  <GitFork className="w-3.5 h-3.5" />
-                  跳转到「{lookupSheet.annotation.surface}」说文字源图谱
-                </Link>
-              )
-            )}
-          </div>
+          <div className="max-w-[760px] mx-auto p-4">{renderLookupBody()}</div>
         </div>
       )}
     </AppShell>

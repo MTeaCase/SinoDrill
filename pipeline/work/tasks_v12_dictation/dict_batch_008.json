@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_008",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_008.json",
+  "drill_count": 25,
+  "prose_count": 0,
+  "poetry_count": 25,
+  "items": [
+    {
+      "drill_id": "d_dict_shengshengman_001",
+      "genre": "poetry",
+      "quote_text": "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。",
+      "source": {
+        "work": "声声慢",
+        "author": "李清照",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "苦苦地寻寻觅觅，却只见冷冷清清，怎不让人凄惨悲戚。冷暖不定的季节，最难调养休息。喝三杯两盏淡酒，怎能抵挡傍晚来得急的寒风！一行大雁飞过，正令人伤心，却原来是旧日相识。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。",
+      "audio_key": "d_dict_shengshengman_001"
+    },
+    {
+      "drill_id": "d_dict_shengshengman_002",
+      "genre": "poetry",
+      "quote_text": "满地黄花堆积，憔悴损，如今有谁堪摘？",
+      "source": {
+        "work": "声声慢",
+        "author": "李清照",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "满地黄花堆积，枯萎凋零，如今还有谁来采摘？守着窗户，独自一个人怎么挨到天黑！梧桐叶加上细雨，到黄昏时分，那点点滴滴的声音。这般情景，一个“愁”字怎么概括得了！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "满地黄花堆积，憔悴损，如今有谁堪摘？",
+      "audio_key": "d_dict_shengshengman_002"
+    },
+    {
+      "drill_id": "d_dict_shengshengman_003",
+      "genre": "poetry",
+      "quote_text": "梧桐更兼细雨，到黄昏、点点滴滴。",
+      "source": {
+        "work": "声声慢",
+        "author": "李清照",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "满地黄花堆积，枯萎凋零，如今还有谁来采摘？守着窗户，独自一个人怎么挨到天黑！梧桐叶加上细雨，到黄昏时分，那点点滴滴的声音。这般情景，一个“愁”字怎么概括得了！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "梧桐更兼细雨，到黄昏、点点滴滴。",
+      "audio_key": "d_dict_shengshengman_003"
+    },
+    {
+      "drill_id": "d_dict_jingnv_001",
+      "genre": "poetry",
+      "quote_text": "静女其姝，俟我于城隅。爱而不见，搔首踟蹰。",
+      "source": {
+        "work": "静女",
+        "author": "《诗经》",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "娴静的姑娘真美丽，约我等在城角楼边。她却故意躲藏起来不出现，我挠着头来回徘徊。\n娴静的姑娘真娇美，送我一支红色的彤管。彤管颜色红艳有光彩，我真喜爱你的美丽。\n她从郊野采来白茅的嫩芽送我，确实美好又珍异。不是这茅芽本身有什么美，只因它是美人所赠。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "静女其姝，俟我于城隅。爱而不见，搔首踟蹰。",
+      "audio_key": "d_dict_jingnv_001"
+    },
+    {
+      "drill_id": "d_dict_shejiangcaifurong_001",
+      "genre": "poetry",
+      "quote_text": "涉江采芙蓉，兰泽多芳草。采之欲遗谁？所思在远道。",
+      "source": {
+        "work": "涉江采芙蓉",
+        "author": "《古诗十九首》",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "渡过江水去采荷花，生有兰草的沼泽地里长满芳草。采了荷花想送给谁呢？所思念的人在远方。\n回头遥望故乡，长路漫漫遥远无边。两心相悦却分居两地，只能忧愁悲伤直到老去。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "涉江采芙蓉，兰泽多芳草。采之欲遗谁？所思在远道。",
+      "audio_key": "d_dict_shejiangcaifurong_001"
+    },
+    {
+      "drill_id": "d_dict_yumeiren_001",
+      "genre": "poetry",
+      "quote_text": "小楼昨夜又东风，故国不堪回首月明中。",
+      "source": {
+        "work": "虞美人",
+        "author": "李煜",
+        "dynasty": "五代",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "春花秋月什么时候才能了结，往事又知道有多少！小楼昨夜又吹起了春风，在这明月之夜，故国的生活不堪回首。\n雕花的栏杆、玉石的台阶应该还在，只是人的容颜已经改变。要问我心中能有多少哀愁，就像那一江春水滔滔不绝地向东流去。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "小楼昨夜又东风，故国不堪回首月明中。",
+      "audio_key": "d_dict_yumeiren_001"
+    },
+    {
+      "drill_id": "d_dict_yumeiren_002",
+      "genre": "poetry",
+      "quote_text": "问君能有几多愁，恰似一江春水向东流。",
+      "source": {
+        "work": "虞美人",
+        "author": "李煜",
+        "dynasty": "五代",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "春花秋月什么时候才能了结，往事又知道有多少！小楼昨夜又吹起了春风，在这明月之夜，故国的生活不堪回首。\n雕花的栏杆、玉石的台阶应该还在，只是人的容颜已经改变。要问我心中能有多少哀愁，就像那一江春水滔滔不绝地向东流去。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "问君能有几多愁，恰似一江春水向东流。",
+      "audio_key": "d_dict_yumeiren_002"
+    },
+    {
+      "drill_id": "d_dict_queqiaoxian_001",
+      "genre": "poetry",
+      "quote_text": "金风玉露一相逢，便胜却人间无数。",
+      "source": {
+        "work": "鹊桥仙",
+        "author": "秦观",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "纤细的云彩变幻出各种巧妙的花样，飞驰的流星传递着离恨，银河遥远，牛郎织女暗暗渡过。秋风白露中一年一度相逢一次，便胜过人间那无数次的相聚。\n缠绵的情意像流水一样深沉，美好的相会像梦一样短暂，怎么忍心回头看那鹊桥归路。两人的感情如果是长久不变的，又哪里在乎是不是天天朝朝暮暮相守在一起！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "金风玉露一相逢，便胜却人间无数。",
+      "audio_key": "d_dict_queqiaoxian_001"
+    },
+    {
+      "drill_id": "d_dict_queqiaoxian_002",
+      "genre": "poetry",
+      "quote_text": "两情若是久长时，又岂在朝朝暮暮。",
+      "source": {
+        "work": "鹊桥仙",
+        "author": "秦观",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "纤细的云彩变幻出各种巧妙的花样，飞驰的流星传递着离恨，银河遥远，牛郎织女暗暗渡过。秋风白露中一年一度相逢一次，便胜过人间那无数次的相聚。\n缠绵的情意像流水一样深沉，美好的相会像梦一样短暂，怎么忍心回头看那鹊桥归路。两人的感情如果是长久不变的，又哪里在乎是不是天天朝朝暮暮相守在一起！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "两情若是久长时，又岂在朝朝暮暮。",
+      "audio_key": "d_dict_queqiaoxian_002"
+    },
+    {
+      "drill_id": "d_dict_dengyueyanglou_001",
+      "genre": "poetry",
+      "quote_text": "吴楚东南坼，乾坤日夜浮。",
+      "source": {
+        "work": "登岳阳楼",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "从前只听说洞庭湖茫茫大水，如今终于登上这岳阳楼。\n吴、楚两地在东南方（被洞庭湖）分裂开来，整个天地日月星辰昼夜（仿佛）都在湖水上浮动。\n亲朋故旧竟没有只字书信（捎来），年老多病的我只有一只孤零零的小船。\n关山以北战火未息，（我）倚着栏杆（远望），泪流不止。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "吴楚东南坼，乾坤日夜浮。",
+      "audio_key": "d_dict_dengyueyanglou_001"
+    },
+    {
+      "drill_id": "d_dict_dengyueyanglou_002",
+      "genre": "poetry",
+      "quote_text": "戎马关山北，凭轩涕泗流。",
+      "source": {
+        "work": "登岳阳楼",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "从前只听说洞庭湖茫茫大水，如今终于登上这岳阳楼。\n吴、楚两地在东南方（被洞庭湖）分裂开来，整个天地日月星辰昼夜（仿佛）都在湖水上浮动。\n亲朋故旧竟没有只字书信（捎来），年老多病的我只有一只孤零零的小船。\n关山以北战火未息，（我）倚着栏杆（远望），泪流不止。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "戎马关山北，凭轩涕泗流。",
+      "audio_key": "d_dict_dengyueyanglou_002"
+    },
+    {
+      "drill_id": "d_dict_guizhixiangjinlinghu_001",
+      "genre": "poetry",
+      "quote_text": "千里澄江似练，翠峰如簇。",
+      "source": {
+        "work": "桂枝香·金陵怀古",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "登上高楼极目远望，正是故都金陵的晚秋时节，天气刚刚变得清朗高爽。千里奔流的长江澄澈得像一匹白绢，苍翠的山峰簇聚得像一支支箭头。（江上）归来的帆船和来往的船桨穿梭在斜阳里，船儿背向西风，酒家的旗子斜斜高竖。彩色画船在淡淡的云影里（漂动），白鹭从银河般（星光掩映）的江面飞起，这如画的美景难以完全描绘。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "千里澄江似练，翠峰如簇。",
+      "audio_key": "d_dict_guizhixiangjinlinghu_001"
+    },
+    {
+      "drill_id": "d_dict_guizhixiangjinlinghu_002",
+      "genre": "poetry",
+      "quote_text": "六朝旧事随流水，但寒烟衰草凝绿。",
+      "source": {
+        "work": "桂枝香·金陵怀古",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "回想往昔，（达官显贵）奢侈糜烂的生活彼此争逐。可叹（陈后主）在敌军已临门外时还倚着结绮楼（寻欢作乐），（亡国的）悲恨接连不断。千古以来（多少人）登高凭吊眼前（的景色），只是空叹（王朝的）兴衰荣辱。六朝的旧事已随着流水逝去，只剩下一片寒雾衰草凝成惨淡的绿色。直到如今，歌女们还时时唱着（陈后主亡国的）《玉树后庭花》的遗曲。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "六朝旧事随流水，但寒烟衰草凝绿。",
+      "audio_key": "d_dict_guizhixiangjinlinghu_002"
+    },
+    {
+      "drill_id": "d_dict_niannujiaoguodongtin_001",
+      "genre": "poetry",
+      "quote_text": "玉鉴琼田三万顷，着我扁舟一叶。",
+      "source": {
+        "work": "念奴娇·过洞庭",
+        "author": "张孝祥",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "洞庭湖与青草湖相连，临近中秋，湖上更没有一点风势（波平浪静）。三万顷湖面像玉镜般明净、琼田般莹洁，（湖上）只安放着我的（一叶）小船。皎洁的月光四射分洒，明亮的银河与明月一同映入湖中，天光水色里外上下全都澄澈清明。这景象悠然与我心领神会，那种美妙的体验却难以同你述说。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "玉鉴琼田三万顷，着我扁舟一叶。",
+      "audio_key": "d_dict_niannujiaoguodongtin_001"
+    },
+    {
+      "drill_id": "d_dict_niannujiaoguodongtin_002",
+      "genre": "poetry",
+      "quote_text": "素月分辉，明河共影，表里俱澄澈。",
+      "source": {
+        "work": "念奴娇·过洞庭",
+        "author": "张孝祥",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "洞庭湖与青草湖相连，临近中秋，湖上更没有一点风势（波平浪静）。三万顷湖面像玉镜般明净、琼田般莹洁，（湖上）只安放着我的（一叶）小船。皎洁的月光四射分洒，明亮的银河与明月一同映入湖中，天光水色里外上下全都澄澈清明。这景象悠然与我心领神会，那种美妙的体验却难以同你述说。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "素月分辉，明河共影，表里俱澄澈。",
+      "audio_key": "d_dict_niannujiaoguodongtin_002"
+    },
+    {
+      "drill_id": "d_dict_niannujiaoguodongtin_003",
+      "genre": "poetry",
+      "quote_text": "尽挹西江，细斟北斗，万象为宾客。",
+      "source": {
+        "work": "念奴娇·过洞庭",
+        "author": "张孝祥",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "应该想到在岭海为官的岁月之间，只有月光与孤身相伴、自我照耀，我的心地如同冰雪一样明洁。（尽管如今）短发稀疏、衣襟衣袖单薄清冷，（我却）安稳地泛舟在这广阔浩渺的沧浪水面。（我要）舀尽西江的（清）水，用北斗（星）作酒杯细细斟酌，请天地万物都来（做我的）宾客。敲击船舷独自放声长啸，不知道今天晚上是怎样美妙的夜晚。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "尽挹西江，细斟北斗，万象为宾客。",
+      "audio_key": "d_dict_niannujiaoguodongtin_003"
+    },
+    {
+      "drill_id": "d_dict_wuyi_001",
+      "genre": "poetry",
+      "quote_text": "岂曰无衣？与子同袍。王于兴师，修我戈矛。与子同仇！",
+      "source": {
+        "work": "无衣",
+        "author": "《诗经》",
+        "dynasty": "先秦",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "谁说没有衣裳？和你同穿一件战袍。君王要起兵出征，修整好我们的戈与矛。我和你同仇敌忾！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "岂曰无衣？与子同袍。王于兴师，修我戈矛。与子同仇！",
+      "audio_key": "d_dict_wuyi_001"
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_001",
+      "genre": "poetry",
+      "quote_text": "春江潮水连海平，海上明月共潮生。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "春天的江潮水势浩荡，与大海连成一片，一轮明月从海上升起，好像与潮水一同涌出。\n月光随着波浪闪耀千万里，哪一处春江没有明亮的月光呢！\n江水曲曲折折地绕过花草丛生的原野，月光照射着开满鲜花的树林，像撒满了雪珠。\n空中流散的霜华感觉不到它在飞，洲上的白沙和月色融成一片，看不分明了。\n江水与天空浑然一色，没有一点细微的灰尘，只有天空中一轮孤零零的明月高悬。\n江边是什么人最初见到月亮？江上的月亮又是哪一年最初照耀着世人？\n人生一代一代没有穷尽，江上的月亮一年一年总是那样相似。\n不知道江上的月亮在等待什么人，只看见长江源源不断地送走流水。\n白云一片缓缓离去，青枫浦上离人忧愁不堪。\n谁家的游子今夜乘着小船漂泊？何处有思妇在明月照着的楼上相思？\n可怜楼上不停移动的月光，应该正照耀着离人的梳妆台。\n卷起玉户的门帘，月光卷不走；在捣衣砧上拂拭，拂去了又回来。\n这时彼此望着明月却听不到彼此的音讯，只愿随着月光流去照耀着你。\n鸿雁不停地远飞，也不能飞出这月光；鱼龙潜游跳跃，只能在水面激起波纹。\n昨夜梦见花朵落在幽静的水潭，可怜春天已过半还不能回家。\n江水东流，春光将尽；江潭上的月亮又一次向西倾斜。\n斜月缓缓沉入海雾之中，碣石与潇湘之间路途遥远无边。\n不知道有几个人能趁着月光归家，只有西落的月亮摇荡着离情，洒满了江边的树林。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "春江潮水连海平，海上明月共潮生。",
+      "audio_key": "d_dict_chunjianghuayueye_001"
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_002",
+      "genre": "poetry",
+      "quote_text": "江天一色无纤尘，皎皎空中孤月轮。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "春天的江潮水势浩荡，与大海连成一片，一轮明月从海上升起，好像与潮水一同涌出。\n月光随着波浪闪耀千万里，哪一处春江没有明亮的月光呢！\n江水曲曲折折地绕过花草丛生的原野，月光照射着开满鲜花的树林，像撒满了雪珠。\n空中流散的霜华感觉不到它在飞，洲上的白沙和月色融成一片，看不分明了。\n江水与天空浑然一色，没有一点细微的灰尘，只有天空中一轮孤零零的明月高悬。\n江边是什么人最初见到月亮？江上的月亮又是哪一年最初照耀着世人？\n人生一代一代没有穷尽，江上的月亮一年一年总是那样相似。\n不知道江上的月亮在等待什么人，只看见长江源源不断地送走流水。\n白云一片缓缓离去，青枫浦上离人忧愁不堪。\n谁家的游子今夜乘着小船漂泊？何处有思妇在明月照着的楼上相思？\n可怜楼上不停移动的月光，应该正照耀着离人的梳妆台。\n卷起玉户的门帘，月光卷不走；在捣衣砧上拂拭，拂去了又回来。\n这时彼此望着明月却听不到彼此的音讯，只愿随着月光流去照耀着你。\n鸿雁不停地远飞，也不能飞出这月光；鱼龙潜游跳跃，只能在水面激起波纹。\n昨夜梦见花朵落在幽静的水潭，可怜春天已过半还不能回家。\n江水东流，春光将尽；江潭上的月亮又一次向西倾斜。\n斜月缓缓沉入海雾之中，碣石与潇湘之间路途遥远无边。\n不知道有几个人能趁着月光归家，只有西落的月亮摇荡着离情，洒满了江边的树林。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "江天一色无纤尘，皎皎空中孤月轮。",
+      "audio_key": "d_dict_chunjianghuayueye_002"
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_003",
+      "genre": "poetry",
+      "quote_text": "人生代代无穷已，江月年年望相似。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "春天的江潮水势浩荡，与大海连成一片，一轮明月从海上升起，好像与潮水一同涌出。\n月光随着波浪闪耀千万里，哪一处春江没有明亮的月光呢！\n江水曲曲折折地绕过花草丛生的原野，月光照射着开满鲜花的树林，像撒满了雪珠。\n空中流散的霜华感觉不到它在飞，洲上的白沙和月色融成一片，看不分明了。\n江水与天空浑然一色，没有一点细微的灰尘，只有天空中一轮孤零零的明月高悬。\n江边是什么人最初见到月亮？江上的月亮又是哪一年最初照耀着世人？\n人生一代一代没有穷尽，江上的月亮一年一年总是那样相似。\n不知道江上的月亮在等待什么人，只看见长江源源不断地送走流水。\n白云一片缓缓离去，青枫浦上离人忧愁不堪。\n谁家的游子今夜乘着小船漂泊？何处有思妇在明月照着的楼上相思？\n可怜楼上不停移动的月光，应该正照耀着离人的梳妆台。\n卷起玉户的门帘，月光卷不走；在捣衣砧上拂拭，拂去了又回来。\n这时彼此望着明月却听不到彼此的音讯，只愿随着月光流去照耀着你。\n鸿雁不停地远飞，也不能飞出这月光；鱼龙潜游跳跃，只能在水面激起波纹。\n昨夜梦见花朵落在幽静的水潭，可怜春天已过半还不能回家。\n江水东流，春光将尽；江潭上的月亮又一次向西倾斜。\n斜月缓缓沉入海雾之中，碣石与潇湘之间路途遥远无边。\n不知道有几个人能趁着月光归家，只有西落的月亮摇荡着离情，洒满了江边的树林。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人生代代无穷已，江月年年望相似。",
+      "audio_key": "d_dict_chunjianghuayueye_003"
+    },
+    {
+      "drill_id": "d_dict_chunjianghuayueye_004",
+      "genre": "poetry",
+      "quote_text": "鸿雁长飞光不度，鱼龙潜跃水成文。",
+      "source": {
+        "work": "春江花月夜",
+        "author": "张若虚",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "春天的江潮水势浩荡，与大海连成一片，一轮明月从海上升起，好像与潮水一同涌出。\n月光随着波浪闪耀千万里，哪一处春江没有明亮的月光呢！\n江水曲曲折折地绕过花草丛生的原野，月光照射着开满鲜花的树林，像撒满了雪珠。\n空中流散的霜华感觉不到它在飞，洲上的白沙和月色融成一片，看不分明了。\n江水与天空浑然一色，没有一点细微的灰尘，只有天空中一轮孤零零的明月高悬。\n江边是什么人最初见到月亮？江上的月亮又是哪一年最初照耀着世人？\n人生一代一代没有穷尽，江上的月亮一年一年总是那样相似。\n不知道江上的月亮在等待什么人，只看见长江源源不断地送走流水。\n白云一片缓缓离去，青枫浦上离人忧愁不堪。\n谁家的游子今夜乘着小船漂泊？何处有思妇在明月照着的楼上相思？\n可怜楼上不停移动的月光，应该正照耀着离人的梳妆台。\n卷起玉户的门帘，月光卷不走；在捣衣砧上拂拭，拂去了又回来。\n这时彼此望着明月却听不到彼此的音讯，只愿随着月光流去照耀着你。\n鸿雁不停地远飞，也不能飞出这月光；鱼龙潜游跳跃，只能在水面激起波纹。\n昨夜梦见花朵落在幽静的水潭，可怜春天已过半还不能回家。\n江水东流，春光将尽；江潭上的月亮又一次向西倾斜。\n斜月缓缓沉入海雾之中，碣石与潇湘之间路途遥远无边。\n不知道有几个人能趁着月光归家，只有西落的月亮摇荡着离情，洒满了江边的树林。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "鸿雁长飞光不度，鱼龙潜跃水成文。",
+      "audio_key": "d_dict_chunjianghuayueye_004"
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_001",
+      "genre": "poetry",
+      "quote_text": "君不见黄河之水天上来，奔流到海不复回。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "你难道没有看见吗？黄河之水从天上奔腾而来，波涛滚滚奔向大海，永远不再回来。\n你难道没有看见吗？高堂上的人对着明镜悲叹白发，早晨还是满头青丝，傍晚就变得如雪一般。\n人生得意的时候就要尽情欢乐，不要让金杯空空地对着明月。\n上天造就了我的才干就必定有用处，千两黄金散尽了还会重新得到。\n烹羊宰牛姑且尽情欢乐，应当一饮三百杯。\n岑夫子，丹丘生，请快快喝酒，杯子不要停。\n我为你们唱一曲，请你们为我侧耳倾听。\n钟鸣鼎食的富贵生活不值得珍贵，只愿长久沉醉不再清醒。\n自古以来圣人贤人都寂寞无闻，只有善饮的人才留下美名。\n陈王曹植当年在平乐观设宴，一斗酒值十千钱，尽情欢饮戏谑。\n主人为什么说钱已不多？只管买酒来让我们一起对饮。\n名贵的五花马，价值千金的皮裘，都叫孩子拿去换美酒吧，让我们一起来消解这万古的愁绪。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "君不见黄河之水天上来，奔流到海不复回。",
+      "audio_key": "d_dict_qiangjinjiu_001"
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_002",
+      "genre": "poetry",
+      "quote_text": "人生得意须尽欢，莫使金樽空对月。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "你难道没有看见吗？黄河之水从天上奔腾而来，波涛滚滚奔向大海，永远不再回来。\n你难道没有看见吗？高堂上的人对着明镜悲叹白发，早晨还是满头青丝，傍晚就变得如雪一般。\n人生得意的时候就要尽情欢乐，不要让金杯空空地对着明月。\n上天造就了我的才干就必定有用处，千两黄金散尽了还会重新得到。\n烹羊宰牛姑且尽情欢乐，应当一饮三百杯。\n岑夫子，丹丘生，请快快喝酒，杯子不要停。\n我为你们唱一曲，请你们为我侧耳倾听。\n钟鸣鼎食的富贵生活不值得珍贵，只愿长久沉醉不再清醒。\n自古以来圣人贤人都寂寞无闻，只有善饮的人才留下美名。\n陈王曹植当年在平乐观设宴，一斗酒值十千钱，尽情欢饮戏谑。\n主人为什么说钱已不多？只管买酒来让我们一起对饮。\n名贵的五花马，价值千金的皮裘，都叫孩子拿去换美酒吧，让我们一起来消解这万古的愁绪。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人生得意须尽欢，莫使金樽空对月。",
+      "audio_key": "d_dict_qiangjinjiu_002"
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_003",
+      "genre": "poetry",
+      "quote_text": "天生我材必有用，千金散尽还复来。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "你难道没有看见吗？黄河之水从天上奔腾而来，波涛滚滚奔向大海，永远不再回来。\n你难道没有看见吗？高堂上的人对着明镜悲叹白发，早晨还是满头青丝，傍晚就变得如雪一般。\n人生得意的时候就要尽情欢乐，不要让金杯空空地对着明月。\n上天造就了我的才干就必定有用处，千两黄金散尽了还会重新得到。\n烹羊宰牛姑且尽情欢乐，应当一饮三百杯。\n岑夫子，丹丘生，请快快喝酒，杯子不要停。\n我为你们唱一曲，请你们为我侧耳倾听。\n钟鸣鼎食的富贵生活不值得珍贵，只愿长久沉醉不再清醒。\n自古以来圣人贤人都寂寞无闻，只有善饮的人才留下美名。\n陈王曹植当年在平乐观设宴，一斗酒值十千钱，尽情欢饮戏谑。\n主人为什么说钱已不多？只管买酒来让我们一起对饮。\n名贵的五花马，价值千金的皮裘，都叫孩子拿去换美酒吧，让我们一起来消解这万古的愁绪。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "天生我材必有用，千金散尽还复来。",
+      "audio_key": "d_dict_qiangjinjiu_003"
+    },
+    {
+      "drill_id": "d_dict_qiangjinjiu_004",
+      "genre": "poetry",
+      "quote_text": "钟鼓馔玉不足贵，但愿长醉不复醒。",
+      "source": {
+        "work": "将进酒",
+        "author": "李白",
+        "dynasty": "唐代",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "你难道没有看见吗？黄河之水从天上奔腾而来，波涛滚滚奔向大海，永远不再回来。\n你难道没有看见吗？高堂上的人对着明镜悲叹白发，早晨还是满头青丝，傍晚就变得如雪一般。\n人生得意的时候就要尽情欢乐，不要让金杯空空地对着明月。\n上天造就了我的才干就必定有用处，千两黄金散尽了还会重新得到。\n烹羊宰牛姑且尽情欢乐，应当一饮三百杯。\n岑夫子，丹丘生，请快快喝酒，杯子不要停。\n我为你们唱一曲，请你们为我侧耳倾听。\n钟鸣鼎食的富贵生活不值得珍贵，只愿长久沉醉不再清醒。\n自古以来圣人贤人都寂寞无闻，只有善饮的人才留下美名。\n陈王曹植当年在平乐观设宴，一斗酒值十千钱，尽情欢饮戏谑。\n主人为什么说钱已不多？只管买酒来让我们一起对饮。\n名贵的五花马，价值千金的皮裘，都叫孩子拿去换美酒吧，让我们一起来消解这万古的愁绪。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "钟鼓馔玉不足贵，但愿长醉不复醒。",
+      "audio_key": "d_dict_qiangjinjiu_004"
+    }
+  ]
+}

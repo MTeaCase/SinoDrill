@@ -1,0 +1,987 @@
+{
+  "schema_version": 1,
+  "batch_id": "punct_batch_004",
+  "task_type": "punctuation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_punct/punct_batch_004.json",
+  "drill_count": 25,
+  "textbook_count": 25,
+  "extracurricular_count": 0,
+  "items": [
+    {
+      "drill_id": "d_punct_quanxue_002",
+      "raw_text": "吾尝终日而思矣不如须臾之所学也吾尝跂而望矣不如登高之博见也",
+      "punctuated_text": "吾尝终日而思矣，不如须臾之所学也；吾尝跂而望矣，不如登高之博见也。",
+      "break_indices": [
+        7,
+        15,
+        21
+      ],
+      "slashed_preview": "吾尝终日而思矣/不如须臾之所学也/吾尝跂而望矣/不如登高之博见也",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        12,
+        15,
+        18,
+        21,
+        25
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "我曾经整日思索，却不如片刻学习的收获大；我曾经踮起脚后跟远望，却不如登上高处见得广。登上高处招手，手臂并没有加长，但远处的人也能看见；顺着风呼喊，声音并没有更加劲疾，但听的人却听得清楚。借助车马的人，不是脚走得快，却能到达千里之外；借助船只的人，不是自己会游泳，却能横渡江河。君子的天性禀赋同一般人没有差别，只是善于借助外物罢了。",
+      "source": {
+        "work": "劝学",
+        "author": "荀子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "吾尝终日而思矣，不如须臾之所学也；吾尝跂而望矣，不如登高之博见也。",
+      "audio_key": "d_punct_quanxue_002"
+    },
+    {
+      "drill_id": "d_punct_dasimajianyishu_001",
+      "raw_text": "某启昨日蒙教窃以为与君实游处相好之日久而议事每不合所操之术多异故也",
+      "punctuated_text": "某启：昨日蒙教，窃以为与君实游处相好之日久，而议事每不合，所操之术多异故也。",
+      "break_indices": [
+        2,
+        6,
+        19,
+        25
+      ],
+      "slashed_preview": "某启/昨日蒙教/窃以为与君实游处相好之日久/而议事每不合/所操之术多异故也",
+      "suggested_candidate_slots": [
+        2,
+        6,
+        8,
+        10,
+        19,
+        23,
+        25
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "安石启：昨天承蒙（您）来信指教，我私下认为与您交往相处彼此友好的日子很久了，可是议论政事（意见）常常不一致，这是因为我们（彼此）所持的政治主张大多不同的缘故啊。我虽然想硬着头皮（向您）啰嗦几句，但最终必定不被您体察，所以只是简单地写一封回信，不再一一替自己分辩。又想到您看待我、对待我很优厚，在书信往来上不应该粗鲁草率，所以现在详细地说出我这样做的理由，希望您或许能够宽恕我。",
+      "source": {
+        "work": "答司马谏议书",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "某启：昨日蒙教，窃以为与君实游处相好之日久，而议事每不合，所操之术多异故也。",
+      "audio_key": "d_punct_dasimajianyishu_001"
+    },
+    {
+      "drill_id": "d_punct_lunyushierzhang_004",
+      "raw_text": "子贡问曰有一言而可以终身行之者乎子曰其恕乎己所不欲勿施于人",
+      "punctuated_text": "子贡问曰：“有一言而可以终身行之者乎？”子曰：“其恕乎！己所不欲，勿施于人。”",
+      "break_indices": [
+        4,
+        16,
+        18,
+        21,
+        25
+      ],
+      "slashed_preview": "子贡问曰/有一言而可以终身行之者乎/子曰/其恕乎/己所不欲/勿施于人",
+      "suggested_candidate_slots": [
+        4,
+        9,
+        14,
+        16,
+        18,
+        21,
+        23,
+        25
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "子贡问道：“有没有一个字可以终身奉行的？”孔子说：“那大概就是‘恕’吧！自己不愿意的事情，不要强加给别人。”（《卫灵公》）",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "子贡问曰：“有一言而可以终身行之者乎？”子曰：“其恕乎！己所不欲，勿施于人。”",
+      "audio_key": "d_punct_lunyushierzhang_004"
+    },
+    {
+      "drill_id": "d_punct_wudaishilingguanchua_002",
+      "raw_text": "其后用兵则遣从事以一少牢告庙请其矢盛以锦囊负而前驱及凯旋而纳之",
+      "punctuated_text": "其后用兵，则遣从事以一少牢告庙，请其矢，盛以锦囊，负而前驱，及凯旋而纳之。",
+      "break_indices": [
+        4,
+        14,
+        17,
+        21,
+        25
+      ],
+      "slashed_preview": "其后用兵/则遣从事以一少牢告庙/请其矢/盛以锦囊/负而前驱/及凯旋而纳之",
+      "suggested_candidate_slots": [
+        4,
+        8,
+        14,
+        17,
+        19,
+        21,
+        25,
+        28
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "世人说晋王临终的时候，拿三支箭赐给庄宗，告诉他说：“梁国，是我的仇敌；燕王是我扶立起来的；契丹同我订立盟约结为兄弟，可是他们都背叛晋国而归附了梁。这三件事，是我的遗恨。给你三支箭，你一定不要忘记你父亲的心愿！”庄宗接了箭，把它收藏在祖庙里。此后每逢出兵作战，就派属官用一猪一羊的少牢之礼到祖庙祷告，取出那三支箭，用锦囊盛着，背着它走在前面，等到凯旋（再把箭）送回祖庙。",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其后用兵，则遣从事以一少牢告庙，请其矢，盛以锦囊，负而前驱，及凯旋而纳之。",
+      "audio_key": "d_punct_wudaishilingguanchua_002"
+    },
+    {
+      "drill_id": "d_punct_chenqingbiao_001",
+      "raw_text": "猥以微贱当侍东宫非臣陨首所能上报臣具以表闻辞不就职",
+      "punctuated_text": "猥以微贱，当侍东宫，非臣陨首所能上报。臣具以表闻，辞不就职。",
+      "break_indices": [
+        4,
+        8,
+        16,
+        21
+      ],
+      "slashed_preview": "猥以微贱/当侍东宫/非臣陨首所能上报/臣具以表闻/辞不就职",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        18,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "到了（晋朝）建立圣明的朝廷（之时），（我）蒙受清明的教化。前次太守逵（奉命）察考（我的品行）推荐我为孝廉，后来刺史荣又推举我为秀才。我因为（祖母）没有人供养（她），辞谢没有接受（任命）。朝廷又特地颁下诏书，任命我为郎中，不久又蒙受国家恩典，授职我做洗马。（以）我这样卑微低贱（的人）去侍奉太子，这实在不是我杀身捐躯所能报答（朝廷）的。（我）把这些（苦情）全都写成表章上奏（使朝廷知道），辞谢不去就职。但是诏书急切严峻，责备我逃避任命、有意怠慢；郡县官员逼迫我，催促我立刻上路；州官登门督促，比流星（坠落）还要急迫。我想要遵奉诏书（为朝廷）奔走效劳，但祖母刘氏的病一天比一天沉重；想要姑且迁就自己的私情，（向上面）申诉（苦衷），（又）不被允许。（我）进退（两难），实在是狼狈。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "猥以微贱，当侍东宫，非臣陨首所能上报。臣具以表闻，辞不就职。",
+      "audio_key": "d_punct_chenqingbiao_001"
+    },
+    {
+      "drill_id": "d_punct_shishuo_002",
+      "raw_text": "是故圣益圣愚益愚圣人之所以为圣愚人之所以为愚其皆出于此乎",
+      "punctuated_text": "是故圣益圣，愚益愚。圣人之所以为圣，愚人之所以为愚，其皆出于此乎？",
+      "break_indices": [
+        5,
+        8,
+        15,
+        22
+      ],
+      "slashed_preview": "是故圣益圣/愚益愚/圣人之所以为圣/愚人之所以为愚/其皆出于此乎",
+      "suggested_candidate_slots": [
+        5,
+        8,
+        10,
+        12,
+        15,
+        17,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "唉，古代从师学习的风尚不流传已经很久了，想要人没有疑惑也难了！古代的圣人，他们超出一般人很远了，尚且跟从老师请教；现在的一般人，他们才智不及圣人也很远，却以向老师学习为耻。因此圣人就更加圣明，愚人就更加愚昧。圣人之所以能成为圣人，愚人之所以成为愚人，大概都是出于这个缘故吧？人们爱自己的孩子，就选择老师来教他；对于他们自己呢，却以跟从老师学习为耻，真是糊涂啊！那些孩子的老师，是教他们读书并帮助他们学习书中文句的，不是我所说的能传授道理、解答疑难问题的人。不通晓句读，不能解决疑惑，有的向书本学习，有的向老师学习，小的方面倒要学习，大的方面却放弃了，我没看出那种人是明智的。巫医、乐师和各种工匠这些人，不以互相学习为耻。士大夫这类人，一听到有人称“老师”称“弟子”的，就成群地聚在一起讥笑人家。问他们为什么讥笑，就说：“他和他年龄差不多，懂得的道理也差不多。把地位低的人当作老师，就足以感到耻辱；把官大的人当作老师，就被认为近于谄媚。”唉！古代那种跟从老师学习的风尚不能恢复，从这些话里就可以明白了。巫医、乐师和各种工匠这些人，君子们不屑一提，现在他们的见识竟反而赶不上这些人，真是令人奇怪啊！",
+      "source": {
+        "work": "师说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "是故圣益圣，愚益愚。圣人之所以为圣，愚人之所以为愚，其皆出于此乎？",
+      "audio_key": "d_punct_shishuo_002"
+    },
+    {
+      "drill_id": "d_punct_jiantaizongshisishu_001",
+      "raw_text": "虽董之以严刑振之以威怒终苟免而不怀仁貌恭而不心服",
+      "punctuated_text": "虽董之以严刑，振之以威怒，终苟免而不怀仁，貌恭而不心服。",
+      "break_indices": [
+        6,
+        11,
+        18
+      ],
+      "slashed_preview": "虽董之以严刑/振之以威怒/终苟免而不怀仁/貌恭而不心服",
+      "suggested_candidate_slots": [
+        3,
+        6,
+        8,
+        11,
+        15,
+        18,
+        21
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "（历代）所有的君主，承受上天的重大使命，没有不是在深深的忧虑中（治国之道）才显著，功业建成之后道德却随之衰落的。（开创基业时）做得好的实在很多，（但）能够坚持到底的大概很少。难道是夺取天下容易、守住天下困难吗？当初夺取天下时才能有余，如今守住天下却显得才能不足，这是为什么呢？（因为）处在深重忧虑之中，一定能竭尽诚心来对待臣民；（成功）得志之后，就放纵性情来傲视别人。竭尽诚心，那么（即使像）胡、越（那样疏远的人）也会结为一体；傲视别人，那么（至亲）骨肉也会成为互不相干的路人。即使用严酷的刑罚来督责（他们），用威风怒气来震慑（他们），（人们）最终只是苟且免于刑罚却不怀念（皇上的）仁德，表面恭敬而内心并不悦服。（对君主的）怨恨不在于大小，可怕的只是百姓（的力量）；（百姓像水一样）能够承载船只，也能够倾覆船只，这是应当深切谨慎的；（就像）用腐烂的绳索驾驭奔驰的马车，难道可以轻忽吗！",
+      "source": {
+        "work": "谏太宗十思疏",
+        "author": "魏征",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "虽董之以严刑，振之以威怒，终苟免而不怀仁，貌恭而不心服。",
+      "audio_key": "d_punct_jiantaizongshisishu_001"
+    },
+    {
+      "drill_id": "d_punct_jianai_002",
+      "raw_text": "圣人以治天下为事者也必知乱之所自起焉能治之不知乱之所自起则不能治",
+      "punctuated_text": "圣人以治天下为事者也，必知乱之所自起，焉能治之；不知乱之所自起，则不能治。",
+      "break_indices": [
+        10,
+        17,
+        21,
+        28
+      ],
+      "slashed_preview": "圣人以治天下为事者也/必知乱之所自起/焉能治之/不知乱之所自起/则不能治",
+      "suggested_candidate_slots": [
+        2,
+        10,
+        14,
+        17,
+        21,
+        25,
+        28
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "圣人是以治理天下为职业的人，必须知道混乱从哪里产生，才能治理它；不知道混乱从哪里产生，就不能治理。这就好比医生医治人的疾病一样：必须知道疾病从哪里产生，才能医治它；不知道疾病从哪里产生，就不能医治。治理混乱又何尝不是这样？必须知道混乱从哪里产生，才能治理它；不知道混乱从哪里产生，就不能治理。",
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "圣人以治天下为事者也，必知乱之所自起，焉能治之；不知乱之所自起，则不能治。",
+      "audio_key": "d_punct_jianai_002"
+    },
+    {
+      "drill_id": "d_punct_quyuanliezhuan_002",
+      "raw_text": "人穷则反本故劳苦倦极未尝不呼天也疾痛惨怛未尝不呼父母也",
+      "punctuated_text": "人穷则反本，故劳苦倦极，未尝不呼天也；疾痛惨怛，未尝不呼父母也。",
+      "break_indices": [
+        5,
+        10,
+        16,
+        20
+      ],
+      "slashed_preview": "人穷则反本/故劳苦倦极/未尝不呼天也/疾痛惨怛/未尝不呼父母也",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        10,
+        12,
+        16,
+        20,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "屈原痛心怀王听信小人之言，不能明辨是非，说谗言、谄媚的小人蒙蔽了怀王，邪恶不正的小人危害公正无私的人，品行方正的人不被朝廷所容，所以忧愁深思而写下了《离骚》。“离骚”，就是遭遇忧愁的意思。天，是人的起源；父母，是人的根本。人处境困窘就会追念本源，所以劳累困苦疲惫到极点，没有不呼叫上天的；疾病痛苦、内心悲痛，没有不呼叫父母的。屈原行为正直，竭尽自己的忠心和智慧来侍奉他的君主，却遭到小人离间，可以说处境困窘了。诚信却被怀疑，忠实却被诽谤，能够没有怨恨吗？屈原创作《离骚》，大概是由怨愤引起的。《国风》写男女恋情却不过分，《小雅》多有怨讽之言却不乖乱，像《离骚》这样的作品，可以说是兼有二者的优点了。它对远古称颂帝喾，对近世称述齐桓公，对中古称述商汤、周武王，用这些来讽刺当时的政事。阐明道德的广大崇高、国家治乱的规律，无不完全表现出来。他的文章简约，语言含蓄，志趣高洁，行为方正。其文辞写的虽是寻常细事，含义却极其重大；所举的事例虽近，体现的意义却极深远。他的志趣高洁，所以作品中所称引的事物都散发着芬芳；他的行为方正，所以至死也不容许自己苟且疏放。他虽身处污泥浊水之中，却像蝉脱壳那样摆脱污秽，浮游于尘埃之外，不沾染尘世的污垢，皎洁得不曾被污泥染黑、不被浊世玷辱。推究他这种志趣，即使同日月争光也是可以的。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人穷则反本，故劳苦倦极，未尝不呼天也；疾痛惨怛，未尝不呼父母也。",
+      "audio_key": "d_punct_quyuanliezhuan_002"
+    },
+    {
+      "drill_id": "d_punct_xiangjixuanzhi_001",
+      "raw_text": "室西连于中闺先妣尝一至妪每谓余曰某所而母立于兹",
+      "punctuated_text": "室西连于中闺，先妣尝一至。妪每谓余曰：“某所，而母立于兹。”",
+      "break_indices": [
+        6,
+        11,
+        16,
+        18
+      ],
+      "slashed_preview": "室西连于中闺/先妣尝一至/妪每谓余曰/某所/而母立于兹",
+      "suggested_candidate_slots": [
+        3,
+        6,
+        8,
+        11,
+        16,
+        18,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "可是我在这里居住，（它的境遇）喜悦多，也悲伤多。在这以前，庭院南北相通连成一体。等到伯父叔父们分家以后，室内外设置了许多小门和院墙，（门墙）到处都是。东家的狗（对着西家）叫，客人得越过厨房去赴宴，（鸡在）厅堂里栖宿。庭院中开始扎上篱笆（隔开），（后来）砌上了墙，一共变了两次。家里有一个老妇人，曾经在这里住过。这位老妇人，是我去世的祖母的婢女，在我家（给）两代人哺乳，我去世的母亲待她很好。轩的西边同内室相连，去世的母亲曾经来过一次。老妇人常常对我说：“这个地方，你的母亲（曾经）站在这里。”老妇人又说：“你姐姐在我怀中，呱呱地啼哭；你母亲用手指敲着门说：‘孩子是冷呢？还是想吃东西呢？’我在门外一一回答。”（她的）话还没说完，我就哭了，老妇人也哭了。我从束发的儿童时代起就在轩中读书。有一天，祖母来看我，说：“我的孩子，好长时间没见到你的影子，怎么整天默默地（呆）在这里，很像个大家闺秀（家的）女孩子呢？”等到离开时，（她）用手关上门，自言自语说：“我们家读书（的愿望）长期以来没有实现，（这）孩子的成就，倒是可以期待的吧！”过了一会儿，（她）拿着一个象牙手板进来，说：“这是我祖父太常公在宣德年间拿着上朝（用的），日后你应当用到它！”回忆旧日这些（事情），就像发生在昨天一样，（真）叫人忍不住放声大哭。",
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "室西连于中闺，先妣尝一至。妪每谓余曰：“某所，而母立于兹。”",
+      "audio_key": "d_punct_xiangjixuanzhi_001"
+    },
+    {
+      "drill_id": "d_punct_dengtaishanji_002",
+      "raw_text": "稍见云中白若摴蒱数十立者山也极天云一线异色须臾成五采",
+      "punctuated_text": "稍见云中白若摴蒱数十立者，山也。极天云一线异色，须臾成五采。",
+      "break_indices": [
+        12,
+        14,
+        21
+      ],
+      "slashed_preview": "稍见云中白若摴蒱数十立者/山也/极天云一线异色/须臾成五采",
+      "suggested_candidate_slots": [
+        5,
+        7,
+        12,
+        14,
+        16,
+        18,
+        21
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "戊申日正是月底，五更时分，我和子颍坐在日观亭里，等待日出。大风扬起积雪扑打着脸面。亭子的东面从脚下起都是云雾弥漫。渐渐看见云中几十个白色的像摴蒱一样立着的东西，是山峰。天边有一线云呈现出奇异的颜色，一会儿又变成五彩色。太阳升起来了，纯红得像朱砂，下面有红光晃动摇荡着承托着它，有人说，这就是东海。回头看日观峰以西的山峰，有的被阳光照着，有的没有照着，红白错杂，却都像弯着腰的样子。",
+      "source": {
+        "work": "登泰山记",
+        "author": "姚鼐",
+        "dynasty": "清",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "稍见云中白若摴蒱数十立者，山也。极天云一线异色，须臾成五采。",
+      "audio_key": "d_punct_dengtaishanji_002"
+    },
+    {
+      "drill_id": "d_punct_epanggongfu_001",
+      "raw_text": "使六国各爱其人则足以拒秦使秦复爱六国之人则递三世可至万世而为君谁得而族灭也",
+      "punctuated_text": "使六国各爱其人，则足以拒秦；使秦复爱六国之人，则递三世可至万世而为君，谁得而族灭也？",
+      "break_indices": [
+        7,
+        12,
+        20,
+        31
+      ],
+      "slashed_preview": "使六国各爱其人/则足以拒秦/使秦复爱六国之人/则递三世可至万世而为君/谁得而族灭也",
+      "suggested_candidate_slots": [
+        5,
+        7,
+        12,
+        15,
+        20,
+        29,
+        31
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "唉！灭掉六国的，是六国自己，不是秦国。使秦国灭亡的，是秦国自己，不是天下的人民。唉！如果六国（的君主）各自爱护自己的百姓，就完全可以抵挡秦国；如果秦国（统一后）同样爱护六国的百姓，那么就能三世以至万世做皇帝，谁能够灭掉（他们的）家族呢？秦人来不及为自己哀叹，只好让后世的人为他们哀叹；后世的人哀叹（秦人）却不引以为鉴，也会使（更）后世的人再哀叹（这）后世的人啊。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "使六国各爱其人，则足以拒秦；使秦复爱六国之人，则递三世可至万世而为君，谁得而族灭也？",
+      "audio_key": "d_punct_epanggongfu_001"
+    },
+    {
+      "drill_id": "d_punct_daxuezhidao_002",
+      "raw_text": "物有本末事有终始知所先后则近道矣",
+      "punctuated_text": "物有本末，事有终始。知所先后，则近道矣。",
+      "break_indices": [
+        4,
+        8,
+        12
+      ],
+      "slashed_preview": "物有本末/事有终始/知所先后/则近道矣",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "大学的宗旨，在于彰明美好的品德，在于亲近爱抚民众，在于使人达到道德的最高境界。知道要达到的“至善”境界，然后才能志向坚定；志向坚定，然后才能心不妄动；心不妄动，然后才能性情安和；性情安和，然后才能思虑周详；思虑周详，然后才能有所收获。万物都有根本和枝末，万事都有开端和终结。知道了事物的先后次序，就接近大学所讲的道理了。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "物有本末，事有终始。知所先后，则近道矣。",
+      "audio_key": "d_punct_daxuezhidao_002"
+    },
+    {
+      "drill_id": "d_punct_suwuchuan_002",
+      "raw_text": "剑斩虞常已律曰汉使张胜谋杀单于近臣当死单于募降者赦罪",
+      "punctuated_text": "剑斩虞常已，律曰：“汉使张胜谋杀单于近臣，当死。单于募降者赦罪。”",
+      "break_indices": [
+        5,
+        7,
+        17,
+        19
+      ],
+      "slashed_preview": "剑斩虞常已/律曰/汉使张胜谋杀单于近臣/当死/单于募降者赦罪",
+      "suggested_candidate_slots": [
+        5,
+        7,
+        9,
+        17,
+        19,
+        21,
+        23
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "苏武渐渐痊愈。单于派使者通知苏武，会同（他）审判虞常，想趁这个时候使苏武投降。（卫律）用剑斩杀虞常后，说：“汉使张胜谋杀单于亲近的大臣，判处死罪。（但）单于招募愿意投降的人赦免其罪。”举起剑要击杀张胜，张胜请求投降。卫律对苏武说：“副使有罪，（正使）应当连带治罪。”苏武说：“我本来没有参与谋划，又不是他的亲属，怎么谈得上连带治罪？”卫律又举起剑对着苏武比划（作势要杀），苏武岿然不动。卫律说：“苏君！我从前背弃汉朝归顺匈奴，幸运地蒙受大恩，赐予爵号、称王，拥有民众几万，马匹牲畜满山，富贵到这种地步。苏君您今日投降，明日也会这样。否则白白地用身体做野草的肥料，又有谁会知道您呢！”苏武毫无反应。卫律说：“您通过我的关系投降，我就与您结为兄弟；今天不听我的劝告，以后即使想再见我，还能有机会吗？”苏武痛骂卫律说：“你做人家的臣下和儿子，不顾念恩德义理，背叛君主、抛弃亲人，在异族那里做投降的奴隶，我为什么要见你！况且单于信任你，让你决定人的生死，你不但不公平、不主持公道，反而想让汉、匈两国君主相斗，坐观成败。南越国杀汉朝使者，（被汉朝）屠平而设为九个郡；大宛王杀汉朝使者，头颅悬挂在宫殿的北门；朝鲜杀汉朝使者，立即就被诛灭。唯独匈奴还没有这样（下场）罢了。你明知我决不会投降，想让两国互相攻打，匈奴的灭亡之祸，就从我（杀我）开始了！”",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "context_pinyin_hint": [
+        {
+          "index": 13,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 14,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 19,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 20,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text_hint": "剑斩虞常已，律曰：“汉使张胜谋杀蝉于近臣，当死。蝉于募降者赦罪。”",
+      "audio_key": "d_punct_suwuchuan_002"
+    },
+    {
+      "drill_id": "d_punct_lantingjixu_002",
+      "raw_text": "永和九年岁在癸丑暮春之初会于会稽山阴之兰亭修禊事也",
+      "punctuated_text": "永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。",
+      "break_indices": [
+        4,
+        8,
+        12,
+        21
+      ],
+      "slashed_preview": "永和九年/岁在癸丑/暮春之初/会于会稽山阴之兰亭/修禊事也",
+      "suggested_candidate_slots": [
+        4,
+        8,
+        10,
+        12,
+        14,
+        18,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "永和九年，即癸丑之年，暮春三月初，（我们）在会稽郡山阴县的兰亭聚会，为了举行修禊的仪式。众多贤能的人才都到了，年轻的年长的都聚集在一起。这个地方有高峻的山岭，茂密的树林、修长的竹子，又有清水急流，环绕（辉映）在亭子左右，（大家）引来（它）作为飘流酒杯的环形弯曲水流，（人们）依次排列坐在水边。虽然没有演奏丝竹管弦（乐器）的热闹场面，但是喝一杯酒，吟一首诗，也足够来畅快地抒发幽深内藏的感情了。",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。",
+      "audio_key": "d_punct_lantingjixu_002"
+    },
+    {
+      "drill_id": "d_punct_chibifu_002",
+      "raw_text": "歌曰桂棹兮兰桨击空明兮溯流光渺渺兮予怀望美人兮天一方",
+      "punctuated_text": "歌曰：“桂棹兮兰桨，击空明兮溯流光。渺渺兮予怀，望美人兮天一方。”",
+      "break_indices": [
+        2,
+        7,
+        14,
+        19
+      ],
+      "slashed_preview": "歌曰/桂棹兮兰桨/击空明兮溯流光/渺渺兮予怀/望美人兮天一方",
+      "suggested_candidate_slots": [
+        2,
+        7,
+        9,
+        11,
+        14,
+        19,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "这时候，喝着酒，快乐极了，敲着船舷唱起歌来。歌中唱道：“桂木做的棹啊木兰做的桨，拍打着澄澈的江水啊，迎着流动的波光。多么深沉啊我的情怀，遥望我思慕的美人啊，她远在天那一边。”客人中有会吹洞箫的，依照歌曲的声调和节拍伴奏。那箫声呜呜咽咽，像怨恨，像思慕，像哭泣，像倾诉，吹完后余音婉转悠长，像细丝一样连绵不断。能使深渊里的蛟龙起舞，能使孤舟上的寡妇哭泣。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "歌曰：“桂棹兮兰桨，击空明兮溯流光。渺渺兮予怀，望美人兮天一方。”",
+      "audio_key": "d_punct_chibifu_002"
+    },
+    {
+      "drill_id": "d_punct_hongmenyan_001",
+      "raw_text": "所以遣将守关者备他盗之出入与非常也日夜望将军至岂敢反乎",
+      "punctuated_text": "所以遣将守关者，备他盗之出入与非常也。日夜望将军至，岂敢反乎！",
+      "break_indices": [
+        7,
+        17,
+        23
+      ],
+      "slashed_preview": "所以遣将守关者/备他盗之出入与非常也/日夜望将军至/岂敢反乎",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        7,
+        11,
+        13,
+        17,
+        23
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "楚国的左尹项伯，是项羽的叔父，（他）一向跟留侯张良交好。这时张良正跟随着刘邦，项伯就连夜骑马奔到刘邦军营，私下会见张良，把事情详细地告诉（他），想叫张良和自己一起离开，说：\"不要跟着（刘邦）一起送死啊。\"张良说：\"我是替韩王护送沛公（入关）的，如今发生危急的事情，逃离而去是不合道义的，（我）不能不告诉（他）。\"张良就进去，把情况详细告诉刘邦。刘邦大吃一惊，说：\"对这怎么办？\"张良说：\"谁替大王出了这个主意？\"（刘邦）说：\"有个浅陋的小人劝我说：'把守住关口，不要放诸侯进来，秦地的土地可以全部由您称王了。'所以听了他的话。\"张良说：\"料想大王的士兵足够用来抵挡项王吗？\"刘邦沉默（了一会儿），说：\"本来就比不上啊。那对这又怎么办呢？\"张良说：\"请（让我）去对项伯说，就说沛公不敢背叛项王。\"刘邦说：\"您怎么和项伯有交情？\"张良说：\"秦朝的时候（他）和我交往，项伯杀了人，我救了他；如今事情危急，所以幸亏他来告诉我。\"刘邦说：\"（他）和你相比，谁年长？\"张良说：\"（他）比我大。\"刘邦说：\"你替我请他进来，我要用对待兄长的礼节侍奉他。\"张良出去，邀请项伯。项伯随即进来见刘邦。刘邦捧上一杯酒向项伯祝寿，并约定结为儿女亲家，说：\"我进入关中以后，连秋毫那样细小的东西都不敢占有，登记官吏和百姓（的户籍），封存官府（的府库），专门等待将军（的到来）。之所以派遣将士把守函谷关，是为了防备其他盗贼进出和意外的变故。日日夜夜盼望将军到来，哪里敢造反呢！希望您详细地转告（项王），说我不敢忘恩负义。\"项伯答应了，对刘邦说：\"明天早晨不能不早点亲自来向项王道歉。\"刘邦说：\"好。\"于是项伯又连夜离去，回到军营，把刘邦的话详细报告给项王，趁机说道：\"如果不是沛公先攻破关中，您怎么敢进关呢？如今人家有了大功却要攻打他，这是不合道义的。不如趁此好好对待他。\"项王答应了。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "所以遣将守关者，备他盗之出入与非常也。日夜望将军至，岂敢反乎！",
+      "audio_key": "d_punct_hongmenyan_001"
+    },
+    {
+      "drill_id": "d_punct_laozisizhang_002",
+      "raw_text": "企者不立跨者不行自见者不明自是者不彰自伐者无功自矜者不长",
+      "punctuated_text": "企者不立，跨者不行，自见者不明，自是者不彰，自伐者无功，自矜者不长。",
+      "break_indices": [
+        4,
+        8,
+        13,
+        18,
+        23
+      ],
+      "slashed_preview": "企者不立/跨者不行/自见者不明/自是者不彰/自伐者无功/自矜者不长",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        8,
+        11,
+        13,
+        18,
+        23
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "踮起脚跟的人反而站不稳，跨着大步的人反而走不远。自我显露的人反而不能显明，自以为是的人反而不能彰显，自我夸耀的人反而没有功劳，自高自大的人反而不能长久。从“道”的角度来看，这些急躁炫耀的行为，可以说是剩饭赘瘤，人们大都厌恶它们，所以有道的人不居于其中。（《二十四章》）",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "企者不立，跨者不行，自见者不明，自是者不彰，自伐者无功，自矜者不长。",
+      "audio_key": "d_punct_laozisizhang_002"
+    },
+    {
+      "drill_id": "d_punct_guoqinlun_002",
+      "raw_text": "乃使蒙恬北筑长城而守藩篱却匈奴七百余里胡人不敢南下而牧马士不敢弯弓而报怨",
+      "punctuated_text": "乃使蒙恬北筑长城而守藩篱，却匈奴七百余里；胡人不敢南下而牧马，士不敢弯弓而报怨。",
+      "break_indices": [
+        12,
+        19,
+        28
+      ],
+      "slashed_preview": "乃使蒙恬北筑长城而守藩篱/却匈奴七百余里/胡人不敢南下而牧马/士不敢弯弓而报怨",
+      "suggested_candidate_slots": [
+        1,
+        12,
+        19,
+        21,
+        25,
+        28,
+        33
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "等到秦始皇即位，他发扬六代祖先遗留下来的功业，像挥动长鞭赶马那样驾御天下，吞并西周、东周，灭亡诸侯各国，登上至高的皇位来控制天地四方，用严酷的刑罚来奴役天下的百姓，威势震慑四海。向南攻取百越的土地，把它划为桂林郡和象郡；百越的君主低着头，颈上系着绳子，性命听凭秦的下级官吏处置。于是（秦始皇）又派蒙恬到北方去修筑长城、守卫边境，击退匈奴七百多里；（从此）胡人不敢到南边来放牧，六国的勇士不敢拉弓报仇来（反秦）。于是（秦始皇）废除先王的治国之道，焚烧诸子百家的著作，使百姓愚昧无知；毁坏高大的城墙，杀害英雄豪杰，收缴天下的兵器，集中在咸阳，销毁刀刃和箭头，铸成十二个铜人，用来削弱天下百姓（的反抗力量）。此后，凭借华山当作城墙，凭借黄河当作护城河，占据亿丈高的城墙，下临深不可测的护城河，把这些作为险固（的屏障）。优秀的将领、强劲的弓弩手把守着要害的地方，可靠的大臣、精锐的士卒拿着锋利的武器盘问过往行人。天下已经安定，秦始皇的心里，自己认为关中的险固地势、方圆千里的坚固城墙（金城汤池），正是子孙称帝称王万代的基业。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乃使蒙恬北筑长城而守藩篱，却匈奴七百余里；胡人不敢南下而牧马，士不敢弯弓而报怨。",
+      "audio_key": "d_punct_guoqinlun_002"
+    },
+    {
+      "drill_id": "d_punct_guiqulaixicibingxu_002",
+      "raw_text": "既窈窕以寻壑亦崎岖而经丘木欣欣以向荣泉涓涓而始流",
+      "punctuated_text": "既窈窕以寻壑，亦崎岖而经丘。木欣欣以向荣，泉涓涓而始流。",
+      "break_indices": [
+        6,
+        12,
+        18
+      ],
+      "slashed_preview": "既窈窕以寻壑/亦崎岖而经丘/木欣欣以向荣/泉涓涓而始流",
+      "suggested_candidate_slots": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "回去吧！（我）要断绝同世俗的交游。世俗同我的情志相违背，我还要驾车出游（追求）什么呢？亲戚们（之间）的情话使我高兴，弹琴读书（的乐趣）使我消解忧愁。农夫们告诉我春天到了，将要到西边的田里（耕种）。有时驾着有布篷的小车，有时划着一条小船。（我）既要探寻幽深曲折的沟壑，又要经过高低不平的山丘。树木欣欣向荣，泉水涓涓始流。（我）羡慕（自然界的）万物恰逢（繁荣的）时节，感叹自己的一生将要结束了。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "既窈窕以寻壑，亦崎岖而经丘。木欣欣以向荣，泉涓涓而始流。",
+      "audio_key": "d_punct_guiqulaixicibingxu_002"
+    },
+    {
+      "drill_id": "d_punct_quanxue_003",
+      "raw_text": "登高而招臂非加长也而见者远顺风而呼声非加疾也而闻者彰",
+      "punctuated_text": "登高而招，臂非加长也，而见者远；顺风而呼，声非加疾也，而闻者彰。",
+      "break_indices": [
+        4,
+        9,
+        13,
+        17,
+        22
+      ],
+      "slashed_preview": "登高而招/臂非加长也/而见者远/顺风而呼/声非加疾也/而闻者彰",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        9,
+        11,
+        13,
+        15,
+        17,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "我曾经整日思索，却不如片刻学习的收获大；我曾经踮起脚后跟远望，却不如登上高处见得广。登上高处招手，手臂并没有加长，但远处的人也能看见；顺着风呼喊，声音并没有更加劲疾，但听的人却听得清楚。借助车马的人，不是脚走得快，却能到达千里之外；借助船只的人，不是自己会游泳，却能横渡江河。君子的天性禀赋同一般人没有差别，只是善于借助外物罢了。",
+      "source": {
+        "work": "劝学",
+        "author": "荀子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "登高而招，臂非加长也，而见者远；顺风而呼，声非加疾也，而闻者彰。",
+      "audio_key": "d_punct_quanxue_003"
+    },
+    {
+      "drill_id": "d_punct_qihuanjinwenzhishi_001",
+      "raw_text": "故推恩足以保四海不推恩无以保妻子古之人所以大过人者无他焉善推其所为而已矣",
+      "punctuated_text": "故推恩足以保四海，不推恩无以保妻子。古之人所以大过人者，无他焉，善推其所为而已矣。",
+      "break_indices": [
+        8,
+        16,
+        25,
+        28
+      ],
+      "slashed_preview": "故推恩足以保四海/不推恩无以保妻子/古之人所以大过人者/无他焉/善推其所为而已矣",
+      "suggested_candidate_slots": [
+        8,
+        12,
+        16,
+        19,
+        25,
+        28,
+        31
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "（孟子又说：）\"敬爱自家的长辈，从而推广到敬爱别人家的长辈；爱护自家的孩子，从而推广到爱护别人家的孩子：（这样）统一天下就像在手掌里转动东西一样容易。《诗经》说：'（这榜样）先给自己的妻子做示范，再推广到兄弟，进而用来治理好家和国。'这不过是说把（爱自己亲人的）这份心推广开去加到别人身上罢了。所以推广恩德就足以安定天下，不推广恩德就连自己的妻子儿女也保护不了。古代的圣贤之所以远远超过一般人，没有别的缘故，只是善于推广他们的善行罢了。如今您的恩德足以施及禽兽，而功德却没有到达百姓身上，偏偏是为什么呢？",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": "孟子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故推恩足以保四海，不推恩无以保妻子。古之人所以大过人者，无他焉，善推其所为而已矣。",
+      "audio_key": "d_punct_qihuanjinwenzhishi_001"
+    },
+    {
+      "drill_id": "d_punct_lunyushierzhang_005",
+      "raw_text": "子曰克己复礼为仁一日克己复礼天下归仁焉为仁由己而由人乎哉",
+      "punctuated_text": "子曰：“克己复礼为仁。一日克己复礼，天下归仁焉。为仁由己，而由人乎哉？”",
+      "break_indices": [
+        2,
+        8,
+        14,
+        19,
+        23
+      ],
+      "slashed_preview": "子曰/克己复礼为仁/一日克己复礼/天下归仁焉/为仁由己/而由人乎哉",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        14,
+        19,
+        23
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "颜渊请教什么是仁。孔子说：“约束自己，使言行归复于礼，就是仁。一旦做到了约束自己而归复于礼，天下的人就会称许你有仁德。实行仁德在于自己，难道在于别人吗？”颜渊说：“请问实行仁德的具体条目。”孔子说：“不合礼的东西不要看，不合礼的话不要听，不合礼的话不要说，不合礼的事不要做。”颜渊说：“我虽然不聪敏，也一定遵照您这些话去实行。”（《颜渊》）",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "子曰：“克己复礼为仁。一日克己复礼，天下归仁焉。为仁由己，而由人乎哉？”",
+      "audio_key": "d_punct_lunyushierzhang_005"
+    },
+    {
+      "drill_id": "d_punct_wudaishilingguanchua_003",
+      "raw_text": "夫祸患常积于忽微而智勇多困于所溺岂独伶人也哉",
+      "punctuated_text": "夫祸患常积于忽微，而智勇多困于所溺，岂独伶人也哉！",
+      "break_indices": [
+        8,
+        16
+      ],
+      "slashed_preview": "夫祸患常积于忽微/而智勇多困于所溺/岂独伶人也哉",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        8,
+        14,
+        16,
+        20
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "正当他强盛的时候，全天下的豪杰，没有谁能同他争锋；等到他衰败的时候，几十个伶人围困他，（他）就身死国灭，被天下人耻笑。祸患常常是从细微的小事积累起来的，而智勇双全的人又大多被所沉溺的人（或事物）困扰，难道仅仅是伶人（才如此）吗！",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫祸患常积于忽微，而智勇多困于所溺，岂独伶人也哉！",
+      "audio_key": "d_punct_wudaishilingguanchua_003"
+    },
+    {
+      "drill_id": "d_punct_shizhongshanji_002",
+      "raw_text": "而陋者乃以斧斤考击而求之自以为得其实余是以记之盖叹郦元之简而笑李渤之陋也",
+      "punctuated_text": "而陋者乃以斧斤考击而求之，自以为得其实。余是以记之，盖叹郦元之简，而笑李渤之陋也。",
+      "break_indices": [
+        12,
+        18,
+        23,
+        29
+      ],
+      "slashed_preview": "而陋者乃以斧斤考击而求之/自以为得其实/余是以记之/盖叹郦元之简/而笑李渤之陋也",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        12,
+        14,
+        18,
+        23,
+        29
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "凡事不亲眼看到、亲耳听到，却凭主观想象去推断它的有或者没有，可以吗？郦道元所看到和听到的，大概和我相同，但是（他的记载）说得不详细；士大夫终究不肯用小船在夜里停靠在悬崖绝壁的下面，所以没有人能知道（真相）；而渔人船工虽然知道却不能用（文字）表达（出来）。这就是（石钟山得名的缘由）在世上没有流传（开来）的原因啊。而浅陋的人竟然用斧头敲打（石头的办法）来寻求（石钟山得名的）缘由，自以为得到了它的真相。我因此记下这件事，是感叹郦道元（记事）的简略，讥笑李渤（见识）的浅陋啊。",
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "而陋者乃以斧斤考击而求之，自以为得其实。余是以记之，盖叹郦元之简，而笑李渤之陋也。",
+      "audio_key": "d_punct_shizhongshanji_002"
+    }
+  ]
+}

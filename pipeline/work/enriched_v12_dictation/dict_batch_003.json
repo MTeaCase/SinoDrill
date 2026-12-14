@@ -1,0 +1,1672 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_003",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_suiyoujiayao_002",
+      "genre": "prose",
+      "scenario_prompt": "在《虽有嘉肴》中，作者总结教与学互相推动、共同提高的关系时，引用了广为流传的名言：“______：______。”",
+      "quote_text": "故曰：教学相长也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "曰",
+          "distractors": [
+            "日",
+            "口",
+            "言"
+          ],
+          "tip": "“曰”扁宽表“说”；“日”瘦长表太阳。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "长",
+          "distractors": [
+            "涨",
+            "掌",
+            "丈"
+          ],
+          "tip": "“长”指促进、增长，读zhǎng，非“涨”。"
+        }
+      ],
+      "translation": "所以说：教与学是互相推动、互相促进的。",
+      "source": {
+        "work": "虽有嘉肴",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "长",
+          "pinyin": "zhǎng",
+          "note": "促进、增长，读 zhǎng"
+        }
+      ],
+      "tts_text": "故曰：教学相掌也。",
+      "audio_key": "d_dict_suiyoujiayao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dadaozhixingye_001",
+      "genre": "prose",
+      "scenario_prompt": "《大道之行也》（《礼记》）开篇描绘“大同”社会的政治理想与选人标准、人际准则：“______，______。______，______。”",
+      "quote_text": "大道之行也，天下为公。选贤与能，讲信修睦。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "与",
+          "distractors": [
+            "举",
+            "予",
+            "余"
+          ],
+          "tip": "“与”通“举”，选拔推举，切勿误写为“举”。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "睦",
+          "distractors": [
+            "目",
+            "慕",
+            "穆"
+          ],
+          "tip": "“睦”从目坴声，表和睦；勿与“穆”混淆。"
+        }
+      ],
+      "translation": "在大道施行的时候，天下是人们所共有的。选拔推举品德高尚、有才干的人，讲求诚信，培养和睦的气氛。",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "与",
+          "pinyin": "jǔ",
+          "note": "同“举”，推举、选拔"
+        }
+      ],
+      "tts_text": "大道之行也，天下为公。选贤举能，讲信修睦。",
+      "audio_key": "d_dict_dadaozhixingye_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dadaozhixingye_002",
+      "genre": "prose",
+      "scenario_prompt": "在《大道之行也》中，体现“大同”社会里人们打破血缘私心、普遍关爱他人的两句是：“______，______。”",
+      "quote_text": "故人不独亲其亲，不独子其子",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "独",
+          "distractors": [
+            "毒",
+            "读",
+            "渎"
+          ],
+          "tip": "“独”表仅仅、只，反犬旁；勿误作“毒”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "亲",
+          "distractors": [
+            "青",
+            "侵",
+            "卿"
+          ],
+          "tip": "前“亲”意动，以……为亲；后“亲”指父母。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "子",
+          "distractors": [
+            "籽",
+            "孜",
+            "仔"
+          ],
+          "tip": "前“子”意动，以……为子；后“子”指子女。"
+        }
+      ],
+      "translation": "因此人们不只是敬爱自己的父母，不只是疼爱自己的子女。",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "故人不独亲其亲，不独子其子",
+      "audio_key": "d_dict_dadaozhixingye_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mashuo_001",
+      "genre": "prose",
+      "scenario_prompt": "韩愈在《马说》开篇连用四个短句点明伯乐与千里马的关系，感叹人才难遇知己：“______，______。______，______。”",
+      "quote_text": "世有伯乐，然后有千里马。千里马常有，而伯乐不常有。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "伯",
+          "distractors": [
+            "泊",
+            "博",
+            "柏"
+          ],
+          "tip": "“伯乐”是古代相马名家，单人旁“伯”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "常",
+          "distractors": [
+            "长",
+            "尝",
+            "裳"
+          ],
+          "tip": "“常”表经常，勿误写为“长”。"
+        }
+      ],
+      "translation": "世上先有伯乐，然后才有千里马。千里马经常有，但是伯乐却不常有。",
+      "source": {
+        "work": "马说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "世有伯乐，然后有千里马。千里马常有，而伯乐不常有。",
+      "audio_key": "d_dict_mashuo_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mashuo_002",
+      "genre": "prose",
+      "scenario_prompt": "在《马说》中，韩愈痛惜千里马因不被识别而遭受屈辱、与普通马一同死去的悲惨遭遇的句子是：“______，______，______。”",
+      "quote_text": "祗辱于奴隶人之手，骈死于槽枥之间，不以千里称也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "祗",
+          "distractors": [
+            "只",
+            "祇",
+            "低"
+          ],
+          "tip": "“祗”从示氐声，表只是，勿写为“祇”或“只”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "骈",
+          "distractors": [
+            "并",
+            "拼",
+            "屏"
+          ],
+          "tip": "“骈”从马并声，本义两马并驾，指并列而死。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "槽",
+          "distractors": [
+            "遭",
+            "糟",
+            "曹"
+          ],
+          "tip": "“槽”从木，指马槽；勿误写为米字旁“糟”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "枥",
+          "distractors": [
+            "历",
+            "励",
+            "沥"
+          ],
+          "tip": "“枥”从木，指马棚；勿误写为“历”。"
+        }
+      ],
+      "translation": "（也）只是屈辱地死在奴仆的手中，跟普通的马一同死在马槽之间，不能凭借日行千里而闻名。",
+      "source": {
+        "work": "马说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "祗",
+          "pinyin": "zhǐ",
+          "note": "只、只是，教材读 zhǐ"
+        },
+        {
+          "index": 9,
+          "char": "骈",
+          "pinyin": "pián",
+          "note": "两马并驾，引申为一同"
+        },
+        {
+          "index": 13,
+          "char": "枥",
+          "pinyin": "lì",
+          "note": "马棚、马槽"
+        }
+      ],
+      "tts_text": "只辱于奴隶人之手，骈死于槽枥之间，不以千里称也。",
+      "audio_key": "d_dict_mashuo_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_001",
+      "genre": "prose",
+      "scenario_prompt": "范仲淹在《岳阳楼记》中以高度凝练的语言描绘洞庭湖水势浩瀚、早晚阴晴变幻的雄伟景象：“______，______，______，______，______，______。”",
+      "quote_text": "衔远山，吞长江，浩浩汤汤，横无际涯，朝晖夕阴，气象万千",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "衔",
+          "distractors": [
+            "含",
+            "咸",
+            "舰"
+          ],
+          "tip": "“衔”含着、连接，中间是“钅”非“含”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "汤",
+          "distractors": [
+            "荡",
+            "扬",
+            "淌"
+          ],
+          "tip": "“浩浩汤汤”水势浩大貌，勿误写为“荡荡”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "涯",
+          "distractors": [
+            "崖",
+            "雅",
+            "鸦"
+          ],
+          "tip": "“际涯”指水边，三点水旁；勿误作山字旁“崖”。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "晖",
+          "distractors": [
+            "辉",
+            "挥",
+            "晕"
+          ],
+          "tip": "“朝晖”指日光，日字旁；勿误写为“辉”。"
+        }
+      ],
+      "translation": "（它）连接着远处的山峦，吞吐着长江的水流，水势浩大，宽阔无边；早晚阴晴变化多端，景象千变万化。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "汤",
+          "pinyin": "shāng",
+          "note": "浩浩汤汤，水势浩大貌，读 shāng"
+        },
+        {
+          "index": 18,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "早晨，读 zhāo"
+        }
+      ],
+      "tts_text": "衔远山，吞长江，浩浩商商，横无际涯，招晖夕阴，气象万千",
+      "audio_key": "d_dict_yueyanglouji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_002",
+      "genre": "prose",
+      "scenario_prompt": "在《岳阳楼记》中，范仲淹运用动静结合与比喻手法，生动描摹月光洒在湖面上的绝美画面的两句是：“______，______。”",
+      "quote_text": "浮光跃金，静影沉璧",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "跃",
+          "distractors": [
+            "耀",
+            "约",
+            "岳"
+          ],
+          "tip": "“浮光跃金”写波光跳动如金，用足字旁“跃”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "璧",
+          "distractors": [
+            "壁",
+            "碧",
+            "避"
+          ],
+          "tip": "“璧”指圆玉，玉字底；勿误作土字底“壁”。"
+        }
+      ],
+      "translation": "浮动的光像跳动的金子，静静的月影像沉入水中的玉璧。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "浮光跃金，静影沉璧",
+      "audio_key": "d_dict_yueyanglouji_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_003",
+      "genre": "prose",
+      "scenario_prompt": "在《岳阳楼记》中，范仲淹赞美“古仁人”不因外界环境好坏和个人得失而产生喜怒哀乐的旷达胸襟的两句是：“______，______。”",
+      "quote_text": "不以物喜，不以己悲",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "以",
+          "distractors": [
+            "因",
+            "为",
+            "已"
+          ],
+          "tip": "“以”表因为，注意与后句“己”字形区分。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "己",
+          "distractors": [
+            "已",
+            "巳",
+            "纪"
+          ],
+          "tip": "“己”指自己，不出头；勿误写为“已”。"
+        }
+      ],
+      "translation": "不因外物和自己处境的变化而喜悲。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "不以物喜，不以己悲",
+      "audio_key": "d_dict_yueyanglouji_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_004",
+      "genre": "prose",
+      "scenario_prompt": "《岳阳楼记》中，范仲淹具体阐述“古仁人”无论身处朝堂还是远居地方都心怀家国、各尽其忧的两句是：“______，______。”",
+      "quote_text": "居庙堂之高则忧其民，处江湖之远则忧其君。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "庙",
+          "distractors": [
+            "苗",
+            "描",
+            "貌"
+          ],
+          "tip": "“庙堂”指朝廷，广字头里是“朝”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "忧",
+          "distractors": [
+            "优",
+            "犹",
+            "尤"
+          ],
+          "tip": "“忧”心字底，表担忧；勿误写为“优”。"
+        }
+      ],
+      "translation": "在朝廷做高官就担忧百姓，被贬到边远地区做地方官就担忧君主。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "处",
+          "pinyin": "chǔ",
+          "note": "处于、身处，读 chǔ"
+        }
+      ],
+      "tts_text": "居庙堂之高则忧其民，处江湖之远则忧其君。",
+      "audio_key": "d_dict_yueyanglouji_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_005",
+      "genre": "prose",
+      "scenario_prompt": "在《岳阳楼记》结尾处，范仲淹以两句千古名言集中抒发了自己以天下为己任的崇高政治抱负：“______，______。”",
+      "quote_text": "先天下之忧而忧，后天下之乐而乐",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "忧",
+          "distractors": [
+            "优",
+            "犹",
+            "幽"
+          ],
+          "tip": "前“忧”指忧虑，心字底；勿误写为“优”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "乐",
+          "distractors": [
+            "悦",
+            "落",
+            "咯"
+          ],
+          "tip": "“先……后……”句式对称，切勿颠倒顺序。"
+        }
+      ],
+      "translation": "在天下人忧愁之前先忧愁，在天下人快乐之后才快乐。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "先天下之忧而忧，后天下之乐而乐",
+      "audio_key": "d_dict_yueyanglouji_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_zuiwengtingji_001",
+      "genre": "prose",
+      "scenario_prompt": "欧阳修在《醉翁亭记》中点明自己自号“醉翁”的深意并非单纯嗜酒，而是寄情自然山水的名句是：“______，______。”",
+      "quote_text": "醉翁之意不在酒，在乎山水之间也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "翁",
+          "distractors": [
+            "公",
+            "嗡",
+            "松"
+          ],
+          "tip": "“翁”上公下羽，勿误写为“公”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "乎",
+          "distractors": [
+            "于",
+            "呼",
+            "忽"
+          ],
+          "tip": "此处用介词“在乎”，勿习惯性误写为“在于”。"
+        }
+      ],
+      "translation": "醉翁的情趣不在酒上，而在山光水色之间啊。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "醉翁之意不在酒，在乎山水之间也。",
+      "audio_key": "d_dict_zuiwengtingji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_zuiwengtingji_002",
+      "genre": "prose",
+      "scenario_prompt": "在《醉翁亭记》中，欧阳修描写山间早晚雾气消散、云聚昏暗以及明暗交替景象的句子是：“______，______，______，______。”",
+      "quote_text": "若夫日出而林霏开，云归而岩穴暝，晦明变化者，山间之朝暮也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "霏",
+          "distractors": [
+            "菲",
+            "飞",
+            "非"
+          ],
+          "tip": "“林霏”指树林雾气，雨字头“霏”；勿作“菲”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "暝",
+          "distractors": [
+            "冥",
+            "瞑",
+            "明"
+          ],
+          "tip": "“暝”日字旁，表昏暗；勿误作目字旁“瞑”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "晦",
+          "distractors": [
+            "悔",
+            "诲",
+            "海"
+          ],
+          "tip": "“晦”日字旁，表昏暗；勿误作竖心旁“悔”。"
+        }
+      ],
+      "translation": "要说那太阳出来而树林里的雾气散开，烟云聚拢来而山谷洞穴昏暗，明暗交替变化的景象，就是山间的早晨和傍晚。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 14,
+          "char": "暝",
+          "pinyin": "míng",
+          "note": "昏暗，读 míng"
+        },
+        {
+          "index": 25,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "早晨，读 zhāo"
+        }
+      ],
+      "tts_text": "若夫日出而林霏开，云归而岩穴暝，晦明变化者，山间之招暮也。",
+      "audio_key": "d_dict_zuiwengtingji_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_zuiwengtingji_003",
+      "genre": "prose",
+      "scenario_prompt": "在《醉翁亭记》中，欧阳修依次用四个四字短语描绘春夏秋冬四季不同景致，并点明这是山中四季之景的句子是：“______，______，______，______，______。”",
+      "quote_text": "野芳发而幽香，佳木秀而繁阴，风霜高洁，水落而石出者，山间之四时也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "芳",
+          "distractors": [
+            "花",
+            "香",
+            "坊"
+          ],
+          "tip": "“野芳”指野花，用“芳”字；勿误作“花”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "阴",
+          "distractors": [
+            "荫",
+            "影",
+            "音"
+          ],
+          "tip": "教材正字为“繁阴”，勿误写为“繁荫”。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "洁",
+          "distractors": [
+            "结",
+            "节",
+            "竭"
+          ],
+          "tip": "“高洁”指高爽洁白，三点水“洁”。"
+        }
+      ],
+      "translation": "野花开放散发出清幽的香气，美好的树木枝叶繁茂形成浓密的绿荫，天高气爽、霜色洁白，水位下降、石头显露出来，这就是山间的四季景色。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "野芳发而幽香，佳木秀而繁阴，风霜高洁，水落而石出者，山间之四时也。",
+      "audio_key": "d_dict_zuiwengtingji_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_huxintingkanxue_001",
+      "genre": "prose",
+      "scenario_prompt": "张岱在《湖心亭看雪》中以白描手法勾勒雪后西湖上下浑然一体、白茫茫一片的静谧奇景的句子是：“______，______，______。”",
+      "quote_text": "雾凇沆砀，天与云与山与水，上下一白",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "凇",
+          "distractors": [
+            "松",
+            "淞",
+            "耸"
+          ],
+          "tip": "“雾凇”从两点水，勿误写为三点水“淞”。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "沆",
+          "distractors": [
+            "抗",
+            "坑",
+            "航"
+          ],
+          "tip": "“沆”三点水加亢，勿误写为“抗”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "砀",
+          "distractors": [
+            "荡",
+            "汤",
+            "宕"
+          ],
+          "tip": "“砀”石字旁加昜，指白气弥漫。"
+        }
+      ],
+      "translation": "湖面上冰花一片弥漫，天与云与山与水，浑然一体，白茫茫一片。",
+      "source": {
+        "work": "湖心亭看雪",
+        "author": "张岱",
+        "dynasty": "明末清初",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "凇",
+          "pinyin": "sōng",
+          "note": "雾凇，水汽凝结的冰花"
+        },
+        {
+          "index": 2,
+          "char": "沆",
+          "pinyin": "hàng",
+          "note": "沆砀，白气弥漫的样子"
+        },
+        {
+          "index": 3,
+          "char": "砀",
+          "pinyin": "dàng",
+          "note": "沆砀，白气弥漫的样子"
+        }
+      ],
+      "tts_text": "雾凇沆砀，天与云与山与水，上下一白",
+      "audio_key": "d_dict_huxintingkanxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yuwosuoyuye_001",
+      "genre": "prose",
+      "scenario_prompt": "在《鱼我所欲也》中，孟子由鱼和熊掌的取舍类推出人生最高道德抉择的两句是：“______，______。”",
+      "quote_text": "二者不可得兼，舍生而取义者也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "兼",
+          "distractors": [
+            "谦",
+            "廉",
+            "嫌"
+          ],
+          "tip": "“得兼”指同时得到，勿误写为“谦”或“廉”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "舍",
+          "distractors": [
+            "射",
+            "赦",
+            "设"
+          ],
+          "tip": "“舍生”指舍弃生命，人字头下“吉”。"
+        }
+      ],
+      "translation": "如果这两样东西不能同时具有，那么我就舍弃生命而选取大义。",
+      "source": {
+        "work": "鱼我所欲也",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "舍",
+          "pinyin": "shě",
+          "note": "舍弃，读 shě"
+        }
+      ],
+      "tts_text": "二者不可得兼，舍生而取义者也。",
+      "audio_key": "d_dict_yuwosuoyuye_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yuwosuoyuye_002",
+      "genre": "prose",
+      "scenario_prompt": "《鱼我所欲也》中，孟子强烈抨击某些人面对丰厚俸禄时丧失本心、不顾礼义就欣然接受的句子是：“______，______！”",
+      "quote_text": "万钟则不辩礼义而受之，万钟于我何加焉！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "辩",
+          "distractors": [
+            "辨",
+            "辫",
+            "瓣"
+          ],
+          "tip": "“辩”通“辨”，辨别；教材正字作“辩”。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "焉",
+          "distractors": [
+            "然",
+            "也",
+            "乎"
+          ],
+          "tip": "“何加焉”中“焉”为句末语气词，表反问。"
+        }
+      ],
+      "translation": "（可是对于）优厚的俸禄如果不辨别是否符合礼义就接受了，那么这优厚的俸禄对我有什么益处呢！",
+      "source": {
+        "work": "鱼我所欲也",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "辩",
+          "pinyin": "biàn",
+          "note": "同“辨”，辨别"
+        }
+      ],
+      "tts_text": "万钟则不辨礼义而受之，万钟于我何加焉！",
+      "audio_key": "d_dict_yuwosuoyuye_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_songdongyangmashengx_001",
+      "genre": "prose",
+      "scenario_prompt": "在《送东阳马生序》中，宋濂直接点明自己身处富贵同学之中却毫无羡慕之心、甘于清贫求学的原因的两句是：“______，______。”",
+      "quote_text": "以中有足乐者，不知口体之奉不若人也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "奉",
+          "distractors": [
+            "俸",
+            "捧",
+            "缝"
+          ],
+          "tip": "“口体之奉”指吃穿供给，勿误写为“俸”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "若",
+          "distractors": [
+            "如",
+            "诺",
+            "弱"
+          ],
+          "tip": "“不若”即不如，勿习惯性误写为“不如”。"
+        }
+      ],
+      "translation": "因为内心有足以快乐的事，就不觉得吃的穿的享受不如别人了。",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "以中有足乐者，不知口体之奉不若人也。",
+      "audio_key": "d_dict_songdongyangmashengx_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_songdongyangmashengx_002",
+      "genre": "prose",
+      "scenario_prompt": "《送东阳马生序》中，宋濂描写太学里同住的学生衣着华美、帽饰璀璨、腰佩玉环的奢华装束的句子是：“______，______，______。”",
+      "quote_text": "同舍生皆被绮绣，戴朱缨宝饰之帽，腰白玉之环",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "被",
+          "distractors": [
+            "披",
+            "破",
+            "彼"
+          ],
+          "tip": "“被”通“披”，穿；切勿误写为“披”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "绮",
+          "distractors": [
+            "倚",
+            "奇",
+            "骑"
+          ],
+          "tip": "“绮绣”绞丝旁，指华丽丝绸。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "缨",
+          "distractors": [
+            "婴",
+            "樱",
+            "鹰"
+          ],
+          "tip": "“朱缨”绞丝旁，指帽上红缨带。"
+        }
+      ],
+      "translation": "同住的学生都穿着华丽的丝绸衣服，戴着有红缨和宝石装饰的帽子，腰间挂着白玉环。",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "被",
+          "pinyin": "pī",
+          "note": "同“披”，穿"
+        },
+        {
+          "index": 5,
+          "char": "绮",
+          "pinyin": "qǐ",
+          "note": "华丽丝绸"
+        }
+      ],
+      "tts_text": "同舍生皆披绮绣，戴朱缨宝饰之帽，腰白玉之环",
+      "audio_key": "d_dict_songdongyangmashengx_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_caoguilunzhan_001",
+      "genre": "prose",
+      "scenario_prompt": "在《曹刿论战》中，曹刿向鲁庄公精辟阐释作战时击鼓次数与士气盛衰关系的句子是：“______，______，______。”",
+      "quote_text": "一鼓作气，再而衰，三而竭。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "鼓",
+          "distractors": [
+            "股",
+            "古",
+            "故"
+          ],
+          "tip": "“一鼓”指第一次击鼓，勿误写为“股”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "衰",
+          "distractors": [
+            "哀",
+            "衷",
+            "蓑"
+          ],
+          "tip": "“衰”表衰减，中间是一横；勿误作“哀”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "竭",
+          "distractors": [
+            "渴",
+            "揭",
+            "歇"
+          ],
+          "tip": "“竭”立字旁，表耗尽；勿误作“渴”。"
+        }
+      ],
+      "translation": "第一次击鼓能够振作士气，第二次击鼓士气就衰减了，第三次击鼓士气就耗尽了。",
+      "source": {
+        "work": "曹刿论战",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "一鼓作气，再而衰，三而竭。",
+      "audio_key": "d_dict_caoguilunzhan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_zoujifengqiwangnajia_001",
+      "genre": "prose",
+      "scenario_prompt": "在《邹忌讽齐王纳谏》中，描写齐威王悬赏纳谏后，从初期、数月后到满一年三个阶段臣民进谏人数变化的句子是：“______，______，______；______，______；______，______，______。”",
+      "quote_text": "令初下，群臣进谏，门庭若市；数月之后，时时而间进；期年之后，虽欲言，无可进者。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "谏",
+          "distractors": [
+            "练",
+            "炼",
+            "拣"
+          ],
+          "tip": "“进谏”言字旁，指规劝君主。"
+        },
+        {
+          "span": [
+            22,
+            23
+          ],
+          "char": "间",
+          "distractors": [
+            "简",
+            "溅",
+            "渐"
+          ],
+          "tip": "“间进”指偶尔进谏，勿误写为“渐”。"
+        },
+        {
+          "span": [
+            25,
+            26
+          ],
+          "char": "期",
+          "distractors": [
+            "其",
+            "欺",
+            "旗"
+          ],
+          "tip": "“期年”指满一年，读jī，勿误写为“其”。"
+        }
+      ],
+      "translation": "命令刚下达时，群臣纷纷进谏，门前院内像集市一样热闹；几个月以后，还时常有人偶尔进谏；满一年以后，即使想说，也没有什么可以进谏的了。",
+      "source": {
+        "work": "邹忌讽齐王纳谏",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 22,
+          "char": "间",
+          "pinyin": "jiàn",
+          "note": "偶尔、间或，读 jiàn"
+        },
+        {
+          "index": 25,
+          "char": "期",
+          "pinyin": "jī",
+          "note": "期年，满一年，读 jī"
+        }
+      ],
+      "tts_text": "令初下，群臣进谏，门庭若市；数月之后，时时而见进；机年之后，虽欲言，无可进者。",
+      "audio_key": "d_dict_zoujifengqiwangnajia_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chushibiao_001",
+      "genre": "prose",
+      "scenario_prompt": "诸葛亮在《出师表》中劝诫后主刘禅，宫廷与丞相府本是一个整体，赏罚评判标准应当统一的句子是：“______，______，______，______。”",
+      "quote_text": "宫中府中，俱为一体，陟罚臧否，不宜异同。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "陟",
+          "distractors": [
+            "涉",
+            "徒",
+            "步"
+          ],
+          "tip": "“陟”左耳旁加步，指提拔奖赏。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "臧",
+          "distractors": [
+            "藏",
+            "赃",
+            "脏"
+          ],
+          "tip": "“臧”表善、好，勿误加草字头作“藏”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "否",
+          "distractors": [
+            "鄙",
+            "痞",
+            "坯"
+          ],
+          "tip": "“否”在此读pǐ，表恶、坏。"
+        }
+      ],
+      "translation": "皇宫中和丞相府中的官员，都是一个整体，奖惩功过、评判好坏，不应该有不同的标准。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "陟",
+          "pinyin": "zhì",
+          "note": "提拔、奖赏"
+        },
+        {
+          "index": 13,
+          "char": "否",
+          "pinyin": "pǐ",
+          "note": "恶、坏，读 pǐ"
+        }
+      ],
+      "tts_text": "宫中府中，俱为一体，陟罚臧痞，不宜异同。",
+      "audio_key": "d_dict_chushibiao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chushibiao_002",
+      "genre": "prose",
+      "scenario_prompt": "在《出师表》中，诸葛亮对比西汉与东汉兴衰的历史教训，提醒后主注意用人导向的句子是：“______，______，______；______，______，______。”",
+      "quote_text": "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "兴",
+          "distractors": [
+            "欣",
+            "星",
+            "心"
+          ],
+          "tip": "“兴隆”指兴盛，勿误写为“欣”。"
+        },
+        {
+          "span": [
+            30,
+            31
+          ],
+          "char": "倾",
+          "distractors": [
+            "顷",
+            "清",
+            "轻"
+          ],
+          "tip": "“倾颓”单人旁“倾”，表倾覆衰败。"
+        },
+        {
+          "span": [
+            31,
+            32
+          ],
+          "char": "颓",
+          "distractors": [
+            "退",
+            "推",
+            "腿"
+          ],
+          "tip": "“颓”左秃右页，指衰败；勿误写为“退”。"
+        }
+      ],
+      "translation": "亲近贤臣，疏远小人，这是西汉之所以兴盛的原因；亲近小人，疏远贤臣，这是东汉之所以衰败的原因。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。",
+      "audio_key": "d_dict_chushibiao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chushibiao_003",
+      "genre": "prose",
+      "scenario_prompt": "在《出师表》中，诸葛亮自述早年躬耕南阳时淡泊名利、只求乱世自保的隐逸志向的两句是：“______，______。”",
+      "quote_text": "苟全性命于乱世，不求闻达于诸侯。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "苟",
+          "distractors": [
+            "狗",
+            "勾",
+            "构"
+          ],
+          "tip": "“苟全”草字头，表姑且、暂且。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "达",
+          "distractors": [
+            "大",
+            "答",
+            "踏"
+          ],
+          "tip": "“闻达”指显达闻名，勿误写为“大”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "侯",
+          "distractors": [
+            "候",
+            "喉",
+            "猴"
+          ],
+          "tip": "“诸侯”无中间一竖；“候”有一竖表时候。"
+        }
+      ],
+      "translation": "只想在乱世中保全性命，不奢求在诸侯中显达闻名。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "苟全性命于乱世，不求闻达于诸侯。",
+      "audio_key": "d_dict_chushibiao_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chushibiao_004",
+      "genre": "prose",
+      "scenario_prompt": "诸葛亮在《出师表》中回顾自己临危受命、在蜀汉局势最艰难时挺身而出承担重任的两句是：“______，______。”",
+      "quote_text": "受任于败军之际，奉命于危难之间",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "际",
+          "distractors": [
+            "继",
+            "记",
+            "纪"
+          ],
+          "tip": "“败军之际”指之时，勿误写为“继”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "难",
+          "distractors": [
+            "男",
+            "南",
+            "蓝"
+          ],
+          "tip": "“危难之间”指困难险境之中。"
+        }
+      ],
+      "translation": "在战败的时候接受重任，在危难的关头奉命出使。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "受任于败军之际，奉命于危难之间",
+      "audio_key": "d_dict_chushibiao_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_quanxue_001",
+      "genre": "prose",
+      "scenario_prompt": "在《劝学》中，荀子用木材经墨线校正、金属经磨刀石打磨作比，阐明君子通过广泛学习并每日自省所能达到的境界的句子是：“______，______，______，______。”",
+      "quote_text": "故木受绳则直，金就砺则利，君子博学而日参省乎己，则知明而行无过矣。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "砺",
+          "distractors": [
+            "历",
+            "励",
+            "厉"
+          ],
+          "tip": "“砺”石字旁，指磨刀石；勿误写为“厉”。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "参",
+          "distractors": [
+            "叁",
+            "残",
+            "餐"
+          ],
+          "tip": "“参省”指检验反省，勿误写为“叁”。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "省",
+          "distractors": [
+            "醒",
+            "幸",
+            "性"
+          ],
+          "tip": "“参省”之“省”读xǐng，反省；勿作“醒”。"
+        },
+        {
+          "span": [
+            25,
+            26
+          ],
+          "char": "知",
+          "distractors": [
+            "智",
+            "志",
+            "致"
+          ],
+          "tip": "“知”通“智”，智慧；切勿误写为“智”。"
+        }
+      ],
+      "translation": "所以木材经墨线量过就笔直了，金属刀剑在磨刀石上磨过就锋利了。君子广泛地学习并且每天对自己检验反省，就能智慧明达，行为没有过错了。",
+      "source": {
+        "work": "劝学",
+        "author": "荀子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 19,
+          "char": "参",
+          "pinyin": "cān",
+          "note": "检验，读 cān"
+        },
+        {
+          "index": 20,
+          "char": "省",
+          "pinyin": "xǐng",
+          "note": "反省，读 xǐng"
+        },
+        {
+          "index": 25,
+          "char": "知",
+          "pinyin": "zhì",
+          "note": "同“智”，智慧"
+        }
+      ],
+      "tts_text": "故木受绳则直，金就砺则利，君子博学而日参省乎己，则智明而行无过矣。",
+      "audio_key": "d_dict_quanxue_001",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_006",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_006.json",
+  "drill_count": 25,
+  "prose_count": 22,
+  "poetry_count": 3,
+  "items": [
+    {
+      "drill_id": "d_dict_quyuanliezhuan_003",
+      "genre": "prose",
+      "quote_text": "举世混浊而我独清，众人皆醉而我独醒，是以见放。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "屈原来到江边，披散着头发，在水泽边一边走一边吟唱，脸色憔悴，形体面貌枯瘦。渔父看见他，问道：“您不是三闾大夫吗？为什么落到这个地步？”屈原说：“整个世界都混浊，唯独我一人清白；众人都沉醉，唯独我一人清醒，因此被放逐。”渔父说：“聪明通达的人，不被外物所拘束，而能够随世道一起变化。整个世界都混浊，为什么不随大流并且推波助澜呢？众人都沉醉，为什么不吃那酒糟、喝那薄酒呢？为什么要怀抱美玉般的节操，却使自己被放逐呢？”屈原说：“我听说，刚洗过头的人一定要弹去帽子上的灰尘，刚洗过澡的人一定要抖净衣上的尘土。人们又有谁愿意让自己洁净的身体，去接受脏物的玷污呢？我宁可跳入常流的江水葬身鱼腹罢了，又怎么能拿高洁的品质，去蒙受世俗的尘垢呢？”于是写了《怀沙》赋。……就抱着石头，投汨罗江自尽了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "举世混浊而我独清，众人皆醉而我独醒，是以见放。",
+      "audio_key": "d_dict_quyuanliezhuan_003"
+    },
+    {
+      "drill_id": "d_dict_quyuanliezhuan_004",
+      "genre": "prose",
+      "quote_text": "皭然泥而不滓者也。推此志也，虽与日月争光可也。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "屈原痛心怀王听信小人之言，不能明辨是非，说谗言、谄媚的小人蒙蔽了怀王，邪恶不正的小人危害公正无私的人，品行方正的人不被朝廷所容，所以忧愁深思而写下了《离骚》。“离骚”，就是遭遇忧愁的意思。天，是人的起源；父母，是人的根本。人处境困窘就会追念本源，所以劳累困苦疲惫到极点，没有不呼叫上天的；疾病痛苦、内心悲痛，没有不呼叫父母的。屈原行为正直，竭尽自己的忠心和智慧来侍奉他的君主，却遭到小人离间，可以说处境困窘了。诚信却被怀疑，忠实却被诽谤，能够没有怨恨吗？屈原创作《离骚》，大概是由怨愤引起的。《国风》写男女恋情却不过分，《小雅》多有怨讽之言却不乖乱，像《离骚》这样的作品，可以说是兼有二者的优点了。它对远古称颂帝喾，对近世称述齐桓公，对中古称述商汤、周武王，用这些来讽刺当时的政事。阐明道德的广大崇高、国家治乱的规律，无不完全表现出来。他的文章简约，语言含蓄，志趣高洁，行为方正。其文辞写的虽是寻常细事，含义却极其重大；所举的事例虽近，体现的意义却极深远。他的志趣高洁，所以作品中所称引的事物都散发着芬芳；他的行为方正，所以至死也不容许自己苟且疏放。他虽身处污泥浊水之中，却像蝉脱壳那样摆脱污秽，浮游于尘埃之外，不沾染尘世的污垢，皎洁得不曾被污泥染黑、不被浊世玷辱。推究他这种志趣，即使同日月争光也是可以的。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "皭然泥而不滓者也。推此志也，虽与日月争光可也。",
+      "audio_key": "d_dict_quyuanliezhuan_004"
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_001",
+      "genre": "prose",
+      "quote_text": "乃使蒙恬北筑长城而守藩篱，却匈奴七百余里",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "等到秦始皇即位，他发扬六代祖先遗留下来的功业，像挥动长鞭赶马那样驾御天下，吞并西周、东周，灭亡诸侯各国，登上至高的皇位来控制天地四方，用严酷的刑罚来奴役天下的百姓，威势震慑四海。向南攻取百越的土地，把它划为桂林郡和象郡；百越的君主低着头，颈上系着绳子，性命听凭秦的下级官吏处置。于是（秦始皇）又派蒙恬到北方去修筑长城、守卫边境，击退匈奴七百多里；（从此）胡人不敢到南边来放牧，六国的勇士不敢拉弓报仇来（反秦）。于是（秦始皇）废除先王的治国之道，焚烧诸子百家的著作，使百姓愚昧无知；毁坏高大的城墙，杀害英雄豪杰，收缴天下的兵器，集中在咸阳，销毁刀刃和箭头，铸成十二个铜人，用来削弱天下百姓（的反抗力量）。此后，凭借华山当作城墙，凭借黄河当作护城河，占据亿丈高的城墙，下临深不可测的护城河，把这些作为险固（的屏障）。优秀的将领、强劲的弓弩手把守着要害的地方，可靠的大臣、精锐的士卒拿着锋利的武器盘问过往行人。天下已经安定，秦始皇的心里，自己认为关中的险固地势、方圆千里的坚固城墙（金城汤池），正是子孙称帝称王万代的基业。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乃使蒙恬北筑长城而守藩篱，却匈奴七百余里",
+      "audio_key": "d_dict_guoqinlun_001"
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_002",
+      "genre": "prose",
+      "quote_text": "胡人不敢南下而牧马，士不敢弯弓而报怨。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "等到秦始皇即位，他发扬六代祖先遗留下来的功业，像挥动长鞭赶马那样驾御天下，吞并西周、东周，灭亡诸侯各国，登上至高的皇位来控制天地四方，用严酷的刑罚来奴役天下的百姓，威势震慑四海。向南攻取百越的土地，把它划为桂林郡和象郡；百越的君主低着头，颈上系着绳子，性命听凭秦的下级官吏处置。于是（秦始皇）又派蒙恬到北方去修筑长城、守卫边境，击退匈奴七百多里；（从此）胡人不敢到南边来放牧，六国的勇士不敢拉弓报仇来（反秦）。于是（秦始皇）废除先王的治国之道，焚烧诸子百家的著作，使百姓愚昧无知；毁坏高大的城墙，杀害英雄豪杰，收缴天下的兵器，集中在咸阳，销毁刀刃和箭头，铸成十二个铜人，用来削弱天下百姓（的反抗力量）。此后，凭借华山当作城墙，凭借黄河当作护城河，占据亿丈高的城墙，下临深不可测的护城河，把这些作为险固（的屏障）。优秀的将领、强劲的弓弩手把守着要害的地方，可靠的大臣、精锐的士卒拿着锋利的武器盘问过往行人。天下已经安定，秦始皇的心里，自己认为关中的险固地势、方圆千里的坚固城墙（金城汤池），正是子孙称帝称王万代的基业。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "胡人不敢南下而牧马，士不敢弯弓而报怨。",
+      "audio_key": "d_dict_guoqinlun_002"
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_003",
+      "genre": "prose",
+      "quote_text": "斩木为兵，揭竿为旗，天下云集响应，赢粮而景从。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "秦始皇去世之后，他遗留下的威势（仍然）震慑着风俗不同的边远地区。然而陈涉不过是个用破瓮做窗户、用草绳系门轴的穷人家子弟，是（受雇耕田的）雇农，也是被征发戍边的兵卒；才能赶不上平常的人，没有孔子、墨子那样的贤能，也没有陶朱公、猗顿那样的富有。（他）跻身于戍卒的队伍之中，从田野间突然兴起，率领疲惫困乏的士卒，统率几百人的队伍，掉转头来进攻秦国，砍下树木作兵器，举起竹竿作旗帜，天下人如同云一样聚集起来，像回声一样应和他，（人们）担着粮食如影随形地跟从他。崤山以东的英雄豪杰于是一同起来，使秦王朝的宗族灭亡了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "斩木为兵，揭竿为旗，天下云集响应，赢粮而景从。",
+      "audio_key": "d_dict_guoqinlun_003"
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_004",
+      "genre": "prose",
+      "quote_text": "一夫作难而七庙隳，身死人手，为天下笑者，何也？仁义不施而攻守之势异也。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "再说，天下并没有变小变弱，雍州的地势、崤山函谷关的险固，还是从前的样子。陈涉的地位，没有比齐、楚、燕、赵、韩、魏、宋、卫、中山各国的君主尊贵；锄头、木棍，没有比钩戟、长矛锋利；被征发戍边的兵众，没有比九国的军队强大；深谋远虑，行军用兵的策略，也比不上先前的谋士。（可是）成功与失败发生了不同的变化，功业完全相反，这是为什么呢？假使拿崤山以东的各国同陈涉量量长短、比比大小，比较权势、衡量力量，就完全不能相提并论了。然而秦国凭借狭小的土地，发展到拥有万辆兵车（的权势地位），招致八州诸侯排列座次来朝拜同列（使原本同列的各国来朝拜），已经一百多年了；此后才把天地四方当作自己的家，把崤山、函谷关当作宫墙；可是陈涉一个人发难，秦王朝的宗庙就毁掉了，（秦王子婴）自己也死在别人手里，被天下人耻笑，这是为什么呢？是因为不施行仁义，攻取和防守的形势不同了啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "一夫作难而七庙隳，身死人手，为天下笑者，何也？仁义不施而攻守之势异也。",
+      "audio_key": "d_dict_guoqinlun_004"
+    },
+    {
+      "drill_id": "d_dict_wudaishilingguanchua_001",
+      "genre": "prose",
+      "quote_text": "盛衰之理，虽曰天命，岂非人事哉！",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "唉！国家兴盛与衰亡的道理，虽然说是天命，难道不也是人为的吗！推究庄宗得到天下和失去天下的原因，就可以明白这个道理了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "盛衰之理，虽曰天命，岂非人事哉！",
+      "audio_key": "d_dict_wudaishilingguanchua_001"
+    },
+    {
+      "drill_id": "d_dict_wudaishilingguanchua_002",
+      "genre": "prose",
+      "quote_text": "忧劳可以兴国，逸豫可以亡身，自然之理也。",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "当他用绳子捆绑燕王父子、用木匣装着梁国君臣的头颅，进入太庙，把箭交还先王，并把成功禀告先王的时候，那意气的旺盛，可以说够雄壮的了！等到仇敌已经消灭，天下已经平定，一个人在夜里呼喊作乱，叛乱的人便四面响应，（庄宗）仓皇向东出逃，还没见到乱贼，士卒就已经离散，君臣面面相觑，不知道该逃向哪里，以至于对天发誓、剪断头发，眼泪落下来沾湿了衣襟，是多么衰败啊！难道是取得天下艰难、失去天下容易吗？还是推究他成功和失败的轨迹，都是由于人为的原因呢？《尚书》上说：“自满招致损失，谦虚得到益处。”忧患劳苦可以使国家兴盛，安逸享乐可以使自身败亡，这是自然的道理啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "忧劳可以兴国，逸豫可以亡身，自然之理也。",
+      "audio_key": "d_dict_wudaishilingguanchua_002"
+    },
+    {
+      "drill_id": "d_dict_wudaishilingguanchua_003",
+      "genre": "prose",
+      "quote_text": "夫祸患常积于忽微，而智勇多困于所溺",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "正当他强盛的时候，全天下的豪杰，没有谁能同他争锋；等到他衰败的时候，几十个伶人围困他，（他）就身死国灭，被天下人耻笑。祸患常常是从细微的小事积累起来的，而智勇双全的人又大多被所沉溺的人（或事物）困扰，难道仅仅是伶人（才如此）吗！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫祸患常积于忽微，而智勇多困于所溺",
+      "audio_key": "d_dict_wudaishilingguanchua_003"
+    },
+    {
+      "drill_id": "d_dict_chenqingbiao_001",
+      "genre": "prose",
+      "quote_text": "外无期功强近之亲，内无应门五尺之僮，茕茕孑立，形影相吊。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "臣子李密陈言：我因为命运险恶，很早就遭遇不幸。刚出生六个月，慈爱的父亲就去世了；经过四年，舅舅强行改变了母亲守节的心愿（迫使她改嫁）。祖母刘氏怜悯我孤单弱小，亲自抚养（我）。我小时候经常生病，九岁还不能行走，孤苦零丁，一直到成人自立。既没有叔叔伯伯，又没有兄弟，门庭衰微、福分浅薄，很晚才有儿子。在外面没有（为祖父母、伯叔父母等）服丧（一周年）的比较亲近的亲戚，在家里又没有照应门户的僮仆，（我）孤孤单单地独自生活，只有自己的身子和影子互相安慰。而祖母刘氏很早就被疾病缠绕，经常躺在床上（不能行动），我侍奉（她喝）汤药，从来没有停止和离开过。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "外无期功强近之亲，内无应门五尺之僮，茕茕孑立，形影相吊。",
+      "audio_key": "d_dict_chenqingbiao_001"
+    },
+    {
+      "drill_id": "d_dict_chenqingbiao_002",
+      "genre": "prose",
+      "quote_text": "但以刘日薄西山，气息奄奄，人命危浅，朝不虑夕。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "我想圣明的朝廷是用孝道来治理天下的，凡是年老而有德望的旧臣，尚且受到怜悯养育，何况我的孤苦，（比他们）特别更为严重呢。况且我年轻时在伪朝做官，一直做到郎官这一职务，本来就希图官职显达，并不顾惜什么名誉节操。现在我是（一个）低贱的亡国俘虏，极其卑微鄙陋，（却）受到过分的提拔，恩宠任命十分优厚，怎么敢犹豫不决，另有什么非分的企求呢！只是因为祖母刘氏像（即将落山的）太阳（垂危），气息微弱，生命危险浅薄，早晨不能料到晚上。我如果没有祖母，无法活到今天；祖母如果没有我，也无法度过她的余生。祖孙二人，互相依靠着维持生命，因此（我）（怀着）拳拳私情，不能停止奉养（祖母）而远离。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "但以刘日薄西山，气息奄奄，人命危浅，朝不虑夕。",
+      "audio_key": "d_dict_chenqingbiao_002"
+    },
+    {
+      "drill_id": "d_dict_chenqingbiao_003",
+      "genre": "prose",
+      "quote_text": "乌鸟私情，愿乞终养。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "我今年四十四岁，祖母今年九十六岁，（这样看来）我为陛下尽节效力的日子还长，而报答、奉养祖母刘氏的日子却很短。（我怀着）乌鸦反哺（一般的）私情，乞求（准许我）为祖母养老送终。（我的）辛酸苦楚，不仅仅是蜀地的人士和梁、益二州的长官亲眼所见、清清楚楚知道的，就是天地神明，也实在都看得清清楚楚。希望陛下怜悯我愚拙的诚心，成全我微小的心愿，或许祖母刘氏能够侥幸地保全她的余生。我活着应当（为陛下）献出生命，死了也要像结草老人（那样来）报答（陛下的恩情）。（我）怀着犬马（一样）恐惧不安的心情，恭谨地呈上这份表章来（禀告陛下）。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乌鸟私情，愿乞终养。",
+      "audio_key": "d_dict_chenqingbiao_003"
+    },
+    {
+      "drill_id": "d_dict_xiangjixuanzhi_001",
+      "genre": "prose",
+      "quote_text": "借书满架，偃仰啸歌，冥然兀坐，万籁有声",
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "项脊轩，就是原来的南阁子。室内面积只有一丈见方，只容纳一个人居住。（这是有）上百年历史的老屋，屋顶墙上的泥土（从上面）渗漏下来，雨水也一直往下流；每次挪动桌子，环顾四周没有可以安置（桌案）的地方。加上屋子又朝北，不能被阳光照到，一过中午（屋里）就已昏暗。我稍微给它加以修补，使（屋顶）不再漏雨。前面开了四扇窗子，院子四周砌上围墙，用来挡住南边射来的阳光，（借助）日光的反射，室内才明亮起来。（我）又在庭院里错杂地种上兰花、桂树、竹子等，往日的栏杆，也就增添了光彩。借来的图书堆满书架，（我）时而伏案长啸（吟诵），时而静静地端坐，自然界的种种声响都能听到；而庭院、台阶（却）静悄悄的，小鸟（不时）飞下来啄食，人走到跟前也不离去。农历十五的夜晚，明月高悬，照亮半截墙壁，桂树的影子（浓密）纷杂，微风吹来，影子摇曳，轻盈舒缓，（十分）可爱。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "借书满架，偃仰啸歌，冥然兀坐，万籁有声",
+      "audio_key": "d_dict_xiangjixuanzhi_001"
+    },
+    {
+      "drill_id": "d_dict_xiangjixuanzhi_002",
+      "genre": "prose",
+      "quote_text": "庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣。",
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "庭院中有一株枇杷树，是我妻子去世那年（她）亲手种植的，如今已经高高挺立，（枝叶繁茂）像伞盖一样了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣。",
+      "audio_key": "d_dict_xiangjixuanzhi_002"
+    },
+    {
+      "drill_id": "d_dict_lantingjixu_001",
+      "genre": "prose",
+      "quote_text": "此地有崇山峻岭，茂林修竹，又有清流激湍，映带左右",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "永和九年，即癸丑之年，暮春三月初，（我们）在会稽郡山阴县的兰亭聚会，为了举行修禊的仪式。众多贤能的人才都到了，年轻的年长的都聚集在一起。这个地方有高峻的山岭，茂密的树林、修长的竹子，又有清水急流，环绕（辉映）在亭子左右，（大家）引来（它）作为飘流酒杯的环形弯曲水流，（人们）依次排列坐在水边。虽然没有演奏丝竹管弦（乐器）的热闹场面，但是喝一杯酒，吟一首诗，也足够来畅快地抒发幽深内藏的感情了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "此地有崇山峻岭，茂林修竹，又有清流激湍，映带左右",
+      "audio_key": "d_dict_lantingjixu_001"
+    },
+    {
+      "drill_id": "d_dict_lantingjixu_002",
+      "genre": "prose",
+      "quote_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "这一天，天空晴朗，空气清新，和风温暖舒畅。抬头纵观宇宙的广大，低头俯察万物的繁多，用来纵展眼力、开阔胸怀，足够用来穷尽（耳目）视听的乐趣，实在快乐啊！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "audio_key": "d_dict_lantingjixu_002"
+    },
+    {
+      "drill_id": "d_dict_lantingjixu_003",
+      "genre": "prose",
+      "quote_text": "固知一死生为虚诞，齐彭殇为妄作。",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "每当我看到前人（对生死）发出感慨的原因，（与我们的感受）像符契那样相合，（我）没有一次不对着（他们的）文章叹息哀伤，（心里却）不能明白（这是）怎么回事。本来知道把死和生（等同起来）的说法是虚妄荒诞的，把长寿和短命（等同看待）的说法是凭空妄造的。后人看待今天，也像今天的人看待过去（一样），（可）悲啊！所以（我）一个一个记下（当时）参加聚会的人，抄录他们（所作）的诗篇。即使时代变了，世事不同了，（但人们）触发感慨的原因，（人们的）情趣是一致的。后世的读者，也将（会）对这次集会的诗文有所感慨吧。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "固知一死生为虚诞，齐彭殇为妄作。",
+      "audio_key": "d_dict_lantingjixu_003"
+    },
+    {
+      "drill_id": "d_dict_guiqulaixicibingxu_001",
+      "genre": "prose",
+      "quote_text": "悟已往之不谏，知来者之可追。实迷途其未远，觉今是而昨非。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "回去吧！田园将要荒芜了，为什么还不回去呢？既然自己让心灵被形体役使，为什么还惆怅而独自悲伤呢？（我）觉悟到过去的（错误已经）不可挽救，但知道未来的（事情）还来得及补救。（我）确实走入了迷途大概还不算远，已觉悟到今天（的选择）是正确的，而（此）前（的做法）是错误的。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "悟已往之不谏，知来者之可追。实迷途其未远，觉今是而昨非。",
+      "audio_key": "d_dict_guiqulaixicibingxu_001"
+    },
+    {
+      "drill_id": "d_dict_guiqulaixicibingxu_002",
+      "genre": "prose",
+      "quote_text": "云无心以出岫，鸟倦飞而知还。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "船在水面上轻轻飘荡着前进，微风飘飘地吹拂着衣裳。向行人打听前面的路，只遗憾晨光（朦胧）天亮得慢。（终于）望见了自己的家（简陋的屋舍），（我）一边高兴一边奔跑。僮仆欢快地迎接，孩子们在门口等候。院里的小路快要荒芜了，松树菊花还长得好。拉着孩子们的手走进屋里，（屋里）有盛满酒的酒樽。（我）拿起酒壶酒杯来自斟自饮，看看院子里的树木（使我）露出愉快的神色。（我）倚着南窗寄托傲世（的情怀），（深知）这仅能容膝的狭小之地（反而）容易使我安适。（每天在）小园中（行走）成为乐趣，（园）门虽然设有却常常关闭。（我）拄着拐杖（随意地）走走歇歇，时时抬起头向远处眺望。云气自然而然地从山穴（那里）飘出，鸟飞倦了也知道飞回（巢中）。夕阳（的光影）暗淡，（太阳）将要落山，（我）手抚孤松（不肯离去而）流连徘徊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "云无心以出岫，鸟倦飞而知还。",
+      "audio_key": "d_dict_guiqulaixicibingxu_002"
+    },
+    {
+      "drill_id": "d_dict_guiqulaixicibingxu_003",
+      "genre": "prose",
+      "quote_text": "木欣欣以向荣，泉涓涓而始流。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "回去吧！（我）要断绝同世俗的交游。世俗同我的情志相违背，我还要驾车出游（追求）什么呢？亲戚们（之间）的情话使我高兴，弹琴读书（的乐趣）使我消解忧愁。农夫们告诉我春天到了，将要到西边的田里（耕种）。有时驾着有布篷的小车，有时划着一条小船。（我）既要探寻幽深曲折的沟壑，又要经过高低不平的山丘。树木欣欣向荣，泉水涓涓始流。（我）羡慕（自然界的）万物恰逢（繁荣的）时节，感叹自己的一生将要结束了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "木欣欣以向荣，泉涓涓而始流。",
+      "audio_key": "d_dict_guiqulaixicibingxu_003"
+    },
+    {
+      "drill_id": "d_dict_shizhongshanji_001",
+      "genre": "prose",
+      "quote_text": "事不目见耳闻，而臆断其有无，可乎？",
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "凡事不亲眼看到、亲耳听到，却凭主观想象去推断它的有或者没有，可以吗？郦道元所看到和听到的，大概和我相同，但是（他的记载）说得不详细；士大夫终究不肯用小船在夜里停靠在悬崖绝壁的下面，所以没有人能知道（真相）；而渔人船工虽然知道却不能用（文字）表达（出来）。这就是（石钟山得名的缘由）在世上没有流传（开来）的原因啊。而浅陋的人竟然用斧头敲打（石头的办法）来寻求（石钟山得名的）缘由，自以为得到了它的真相。我因此记下这件事，是感叹郦道元（记事）的简略，讥笑李渤（见识）的浅陋啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "事不目见耳闻，而臆断其有无，可乎？",
+      "audio_key": "d_dict_shizhongshanji_001"
+    },
+    {
+      "drill_id": "d_dict_zhongshuguotuotuochu_001",
+      "genre": "prose",
+      "quote_text": "能顺木之天，以致其性焉尔。",
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "有人问他（其中的道理），（他）回答说：“我橐驼并不是能使（所种的）树活得长久而且生长（得快），（只是）能顺应树木的自然（生长规律），使它的本性充分发展罢了。大凡种树（的规律），树根要舒展，培土要均匀，（移栽要用）树木原来（生长的）旧土，捣土要紧实。已经这样做了之后，就不要（再去）动它，不要再为它担心，离开之后就不再回头看。（栽种）时（要像）对待子女一样（精心），（栽好后）放置（不管）如同丢弃了一样，那么树木的自然（天性）就得以保全，它的本性（也）就能发展了。所以我只是不妨害它的生长罢了，并不是有能使它长得高大茂盛的（本领）；只是不抑制、减少它结果罢了，并不是有能使果实结得又早又多的（本领）。别的种树人却不是这样，（种树时）树根拳曲又换上新土；（给树）培土啊，不是过多就是不够。假使有能够与此相反（做法正确）的，（可种树人）却又爱它（爱）得过于深厚，（放心不下地）担忧它，早晨去看看，晚上又去摸摸，已经离开了又回头去看看。更严重的（甚至）用指甲划破树皮来验查（它的）活着还是枯死，摇晃树干来察看（培土）是松了还是紧了，（这样）树木的天性就一天天丧失了。虽说是爱护树，其实是害了它；虽说是忧虑树，其实是仇视它。所以（他们都）比不上我啊。我又能有什么（特别的）本领呢！”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "能顺木之天，以致其性焉尔。",
+      "audio_key": "d_dict_zhongshuguotuotuochu_001"
+    },
+    {
+      "drill_id": "d_dict_duangexing_001",
+      "genre": "poetry",
+      "quote_text": "对酒当歌，人生几何！譬如朝露，去日苦多。",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "面对美酒放声高歌，人生能有多少时日？好比早晨的露水，逝去的日子实在太多。\n宴会上歌声慷慨激昂，心中的忧愁却难以忘怀。拿什么来排解忧愁？只有美酒杜康酒。\n那穿着青色衣领的贤才啊，令我深深思念。只是因为你们的缘故，我至今仍低声吟咏不能忘怀。\n群鹿在原野上呦呦和鸣，呼唤着啃食苹草。我有尊贵的客人，将弹瑟吹笙隆重宴请。\n明亮的月亮高悬天空，什么时候才能摘取？忧愁从中而来，绵绵不断无法断绝。\n远方宾客穿越纵横的田路，屈驾前来探望。久别重逢欢谈宴饮，心中惦念着往日的情谊。\n月光明亮星星稀疏，乌鹊向南飞去。绕着大树盘旋三圈，哪根树枝可以作为依托？\n山不满足于自己的高峻，海不满足于自己的深广。周公为接待贤士，进食时多次吐出口中食物，天下人才便都心悦诚服地归顺。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "对酒当歌，人生几何！譬如朝露，去日苦多。",
+      "audio_key": "d_dict_duangexing_001"
+    },
+    {
+      "drill_id": "d_dict_duangexing_002",
+      "genre": "poetry",
+      "quote_text": "青青子衿，悠悠我心。但为君故，沉吟至今。",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "面对美酒放声高歌，人生能有多少时日？好比早晨的露水，逝去的日子实在太多。\n宴会上歌声慷慨激昂，心中的忧愁却难以忘怀。拿什么来排解忧愁？只有美酒杜康酒。\n那穿着青色衣领的贤才啊，令我深深思念。只是因为你们的缘故，我至今仍低声吟咏不能忘怀。\n群鹿在原野上呦呦和鸣，呼唤着啃食苹草。我有尊贵的客人，将弹瑟吹笙隆重宴请。\n明亮的月亮高悬天空，什么时候才能摘取？忧愁从中而来，绵绵不断无法断绝。\n远方宾客穿越纵横的田路，屈驾前来探望。久别重逢欢谈宴饮，心中惦念着往日的情谊。\n月光明亮星星稀疏，乌鹊向南飞去。绕着大树盘旋三圈，哪根树枝可以作为依托？\n山不满足于自己的高峻，海不满足于自己的深广。周公为接待贤士，进食时多次吐出口中食物，天下人才便都心悦诚服地归顺。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "青青子衿，悠悠我心。但为君故，沉吟至今。",
+      "audio_key": "d_dict_duangexing_002"
+    },
+    {
+      "drill_id": "d_dict_duangexing_003",
+      "genre": "poetry",
+      "quote_text": "月明星稀，乌鹊南飞。绕树三匝，何枝可依？",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "面对美酒放声高歌，人生能有多少时日？好比早晨的露水，逝去的日子实在太多。\n宴会上歌声慷慨激昂，心中的忧愁却难以忘怀。拿什么来排解忧愁？只有美酒杜康酒。\n那穿着青色衣领的贤才啊，令我深深思念。只是因为你们的缘故，我至今仍低声吟咏不能忘怀。\n群鹿在原野上呦呦和鸣，呼唤着啃食苹草。我有尊贵的客人，将弹瑟吹笙隆重宴请。\n明亮的月亮高悬天空，什么时候才能摘取？忧愁从中而来，绵绵不断无法断绝。\n远方宾客穿越纵横的田路，屈驾前来探望。久别重逢欢谈宴饮，心中惦念着往日的情谊。\n月光明亮星星稀疏，乌鹊向南飞去。绕着大树盘旋三圈，哪根树枝可以作为依托？\n山不满足于自己的高峻，海不满足于自己的深广。周公为接待贤士，进食时多次吐出口中食物，天下人才便都心悦诚服地归顺。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "月明星稀，乌鹊南飞。绕树三匝，何枝可依？",
+      "audio_key": "d_dict_duangexing_003"
+    }
+  ]
+}

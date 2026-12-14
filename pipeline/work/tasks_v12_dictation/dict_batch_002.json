@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_002",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_002.json",
+  "drill_count": 25,
+  "prose_count": 25,
+  "poetry_count": 0,
+  "items": [
+    {
+      "drill_id": "d_dict_sanxia_002",
+      "genre": "prose",
+      "quote_text": "虽乘奔御风，不以疾也。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "到了夏天江水漫上山陵的时候，下行和上行的航道都被阻断了。有时皇帝的命令要紧急传达，早晨从白帝城出发，傍晚就到了江陵，这中间相距一千二百里，即使骑着飞奔的骏马、驾着疾风，也不如这样快。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "虽乘奔御风，不以疾也。",
+      "audio_key": "d_dict_sanxia_002"
+    },
+    {
+      "drill_id": "d_dict_sanxia_003",
+      "genre": "prose",
+      "quote_text": "清荣峻茂，良多趣味。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "春冬季节，白色的急流回旋着清波，碧绿的深潭倒映着景物的影子，极高的山峰上多生长着奇形怪状的柏树，悬泉和瀑布在山峰之间飞速冲荡，水清树荣，山高草盛，实在有很多趣味。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "清荣峻茂，良多趣味。",
+      "audio_key": "d_dict_sanxia_003"
+    },
+    {
+      "drill_id": "d_dict_sanxia_004",
+      "genre": "prose",
+      "quote_text": "巴东三峡巫峡长，猿鸣三声泪沾裳。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "每到天刚放晴或下霜的早晨，树林和山涧一片清寒寂静，常常有高处的猿猴拉长声音啼叫，声音接连不断，凄惨悲凉，空旷的山谷里传来猿啼的回声，悲哀婉转，很久才消失。所以渔民唱道：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "巴东三峡巫峡长，猿鸣三声泪沾裳。",
+      "audio_key": "d_dict_sanxia_004"
+    },
+    {
+      "drill_id": "d_dict_daxiezhongshushu_001",
+      "genre": "prose",
+      "quote_text": "高峰入云，清流见底。两岸石壁，五色交辉。",
+      "source": {
+        "work": "答谢中书书",
+        "author": "陶弘景",
+        "dynasty": "南朝齐梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "山川景色的美丽，自古以来就是文人雅士共同谈赏的。巍峨的山峰耸入云端，明净的溪流清澈见底。两岸的石壁色彩斑斓，交相辉映。青葱的树林、翠绿的竹子，四季都有。清晨的薄雾将要消散，猿猴和百鸟此起彼伏地啼叫；夕阳快要落山了，潜游在水中的鱼儿争相跳出水面。这里实在是人间的仙境啊！自从南朝的谢灵运以来，就再也没有人能够欣赏这种奇丽的景色了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "高峰入云，清流见底。两岸石壁，五色交辉。",
+      "audio_key": "d_dict_daxiezhongshushu_001"
+    },
+    {
+      "drill_id": "d_dict_daxiezhongshushu_002",
+      "genre": "prose",
+      "quote_text": "晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。",
+      "source": {
+        "work": "答谢中书书",
+        "author": "陶弘景",
+        "dynasty": "南朝齐梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "山川景色的美丽，自古以来就是文人雅士共同谈赏的。巍峨的山峰耸入云端，明净的溪流清澈见底。两岸的石壁色彩斑斓，交相辉映。青葱的树林、翠绿的竹子，四季都有。清晨的薄雾将要消散，猿猴和百鸟此起彼伏地啼叫；夕阳快要落山了，潜游在水中的鱼儿争相跳出水面。这里实在是人间的仙境啊！自从南朝的谢灵运以来，就再也没有人能够欣赏这种奇丽的景色了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。",
+      "audio_key": "d_dict_daxiezhongshushu_002"
+    },
+    {
+      "drill_id": "d_dict_jichengtiansiyeyou_001",
+      "genre": "prose",
+      "quote_text": "庭下如积水空明，水中藻、荇交横，盖竹柏影也。",
+      "source": {
+        "work": "记承天寺夜游",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "元丰六年十月十二日夜晚，我正准备脱衣入睡，月光照进门里，便高兴地起身出门。想到没有可以共同游乐的人，于是到承天寺寻找张怀民。张怀民也还没有睡觉，我们便一起在院子里散步。庭院中的月光宛如积水那样清澈透明，水中好像有水藻、荇菜纵横交错，原来那是竹子和柏树的影子。哪一个夜晚没有月亮？哪一个地方没有竹子和柏树呢？只是缺少像我俩这样清闲的人罢了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庭下如积水空明，水中藻、荇交横，盖竹柏影也。",
+      "audio_key": "d_dict_jichengtiansiyeyou_001"
+    },
+    {
+      "drill_id": "d_dict_jichengtiansiyeyou_002",
+      "genre": "prose",
+      "quote_text": "何夜无月？何处无竹柏？但少闲人如吾两人者耳。",
+      "source": {
+        "work": "记承天寺夜游",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "元丰六年十月十二日夜晚，我正准备脱衣入睡，月光照进门里，便高兴地起身出门。想到没有可以共同游乐的人，于是到承天寺寻找张怀民。张怀民也还没有睡觉，我们便一起在院子里散步。庭院中的月光宛如积水那样清澈透明，水中好像有水藻、荇菜纵横交错，原来那是竹子和柏树的影子。哪一个夜晚没有月亮？哪一个地方没有竹子和柏树呢？只是缺少像我俩这样清闲的人罢了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "何夜无月？何处无竹柏？但少闲人如吾两人者耳。",
+      "audio_key": "d_dict_jichengtiansiyeyou_002"
+    },
+    {
+      "drill_id": "d_dict_yuzhuyuansishu_001",
+      "genre": "prose",
+      "quote_text": "风烟俱净，天山共色。从流飘荡，任意东西。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "风尘和雾气全部消散了，天空和远山呈现出相同的颜色。乘船随着江流飘荡，任凭船随意向东或向西漂流。从富阳到桐庐大约一百里左右，奇异的山水，是天下独一无二的。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "风烟俱净，天山共色。从流飘荡，任意东西。",
+      "audio_key": "d_dict_yuzhuyuansishu_001"
+    },
+    {
+      "drill_id": "d_dict_yuzhuyuansishu_002",
+      "genre": "prose",
+      "quote_text": "急湍甚箭，猛浪若奔。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "江水都是青白色的，深达千丈也能看见水底。游动的鱼儿和细小的石子，一直看下去毫无障碍。湍急的水流比箭还快，凶猛的巨浪就像飞奔的骏马。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "急湍甚箭，猛浪若奔。",
+      "audio_key": "d_dict_yuzhuyuansishu_002"
+    },
+    {
+      "drill_id": "d_dict_yuzhuyuansishu_003",
+      "genre": "prose",
+      "quote_text": "鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "夹江两岸的高山上，都生长着耐寒常绿的树，山峦凭依着高峻的地势争着向上，仿佛彼此都在争着往高处、远处伸展，争相比高，笔直地指向天空，形成了千百座山峰。泉水冲击着石头，发出泠泠的清脆声响；美丽的鸟儿互相和鸣，发出嘤嘤的和谐鸣声。蝉长久不断地叫着，猿猴千百遍地啼叫不绝。那些极力追求名利的人，看到这些雄奇的山峰，就会平息名利之心；那些治理国家大事的人，看到这些幽美的山谷，就会流连忘返。横斜的树枝在上方遮蔽着，在白天也像黄昏一样昏暗；稀疏的枝条互相掩映，有时还能见到阳光。",
+      "context_pinyin_hint": [
+        {
+          "index": 20,
+          "char": "反",
+          "pinyin": "fǎn",
+          "note": "tongjia:反→返"
+        }
+      ],
+      "tts_text_hint": "鸢飞戾天者，望峰息心；经纶世务者，窥谷忘返。",
+      "audio_key": "d_dict_yuzhuyuansishu_003"
+    },
+    {
+      "drill_id": "d_dict_dedaoduozhushidaogua_001",
+      "genre": "prose",
+      "quote_text": "天时不如地利，地利不如人和。",
+      "source": {
+        "work": "得道多助，失道寡助",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "有利于作战的天气、时令，比不上有利于作战的地理形势；有利于作战的地理形势，比不上作战中的人心所向、内部团结。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "天时不如地利，地利不如人和。",
+      "audio_key": "d_dict_dedaoduozhushidaogua_001"
+    },
+    {
+      "drill_id": "d_dict_dedaoduozhushidaogua_002",
+      "genre": "prose",
+      "quote_text": "得道者多助，失道者寡助。",
+      "source": {
+        "work": "得道多助，失道寡助",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "所以说：使人民定居下来（而不迁到别的地方去），不能靠疆域的边界；巩固国防，不能靠山河的险要；震慑天下，不能靠武器的锐利。能行“仁政”的君主，支持帮助他的人就多；不行“仁政”的君主，支持帮助他的人就少。帮助他的人少到了极点，内外亲属都会背叛他；帮助他的人多到了极点，天下的人都会归顺他。凭着天下人都归顺他的条件，去攻打连亲属都背叛他的寡助之君，所以能行仁政的君主不战则已，战就一定能胜利。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "得道者多助，失道者寡助。",
+      "audio_key": "d_dict_dedaoduozhushidaogua_002"
+    },
+    {
+      "drill_id": "d_dict_fuguibunengyin_001",
+      "genre": "prose",
+      "quote_text": "富贵不能淫，贫贱不能移，威武不能屈。",
+      "source": {
+        "work": "富贵不能淫",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孟子说：“这怎么能算是大丈夫呢？你没有学过礼吗？男子行加冠礼时，父亲给予训导；女子出嫁时，母亲给予训导，送她到门口，告诫她说：‘到了你丈夫家里，一定要恭敬，一定要谨慎，不要违背丈夫！’把顺从当作准则，这是妾妇之道。（大丈夫应该）住进天下最宽广的住宅——仁，站在天下最正确的位置——礼，走着天下最光明的大道——义。得志的时候，与百姓一同遵循正道而行；不得志的时候，独自走自己的道路。富贵不能使他迷惑，贫贱不能使他动摇，威武不能使他屈服。这才叫作大丈夫。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "富贵不能淫，贫贱不能移，威武不能屈。",
+      "audio_key": "d_dict_fuguibunengyin_001"
+    },
+    {
+      "drill_id": "d_dict_shengyuyouhuansiyuan_001",
+      "genre": "prose",
+      "quote_text": "故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行拂乱其所为",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "所以上天将要下达重大使命给这样的人，一定要先使他的内心痛苦，使他的筋骨劳累，使他经受饥饿之苦，使他身处贫困之中，使他做事不顺，通过这些来使他的心受到震撼，使他的性格坚忍起来，增加他所不具备的能力。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行拂乱其所为",
+      "audio_key": "d_dict_shengyuyouhuansiyuan_001"
+    },
+    {
+      "drill_id": "d_dict_shengyuyouhuansiyuan_002",
+      "genre": "prose",
+      "quote_text": "入则无法家拂士，出则无敌国外患者，国恒亡。",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "（一个国家）内部如果没有守法度的大臣和辅佐君王的贤士，外部如果没有能匹敌的邻国和外患的侵扰，这个国家往往就容易灭亡。这样以后才知道忧愁患害使人生存发展，安逸享乐使人萎靡死亡。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "入则无法家拂士，出则无敌国外患者，国恒亡。",
+      "audio_key": "d_dict_shengyuyouhuansiyuan_002"
+    },
+    {
+      "drill_id": "d_dict_shengyuyouhuansiyuan_003",
+      "genre": "prose",
+      "quote_text": "然后知生于忧患而死于安乐也。",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "（一个国家）内部如果没有守法度的大臣和辅佐君王的贤士，外部如果没有能匹敌的邻国和外患的侵扰，这个国家往往就容易灭亡。这样以后才知道忧愁患害使人生存发展，安逸享乐使人萎靡死亡。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然后知生于忧患而死于安乐也。",
+      "audio_key": "d_dict_shengyuyouhuansiyuan_003"
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_001",
+      "genre": "prose",
+      "quote_text": "芳草鲜美，落英缤纷。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "东晋太元年间，武陵郡有个人以捕鱼为生。他顺着溪水划船行进，忘记了路途的远近。忽然遇到一片桃花林，溪水两岸几百步以内，中间没有别的树木，花草鲜艳美丽，地上的落花繁多交杂。渔人对此感到非常惊异，又继续往前走，想要走到那片林子的尽头。",
+      "context_pinyin_hint": [
+        {
+          "index": 2,
+          "char": "鲜",
+          "pinyin": "xiǎn",
+          "note": "podu:鲜"
+        }
+      ],
+      "tts_text_hint": "芳草显美，落英缤纷。",
+      "audio_key": "d_dict_taohuayuanji_001"
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_002",
+      "genre": "prose",
+      "quote_text": "土地平旷，屋舍俨然，有良田、美池、桑竹之属。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "桃林在溪水发源的地方到头了，便出现一座山，山上有个小洞口，隐隐约约好像有光亮。渔人就下了船，从洞口进去。起初洞口非常狭窄，仅容一人通过。又走了几十步，突然变得开阔敞亮了。呈现在眼前的是一片平坦宽广的土地，一排排房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树、竹林之类。田间小路交错相通，村落间能互相听见鸡鸣狗叫的声音。人们在田野里来来往往耕种劳作，男女的穿戴，完全像桃花源以外的世人。老人和小孩，都安闲快乐。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "土地平旷，屋舍俨然，有良田、美池、桑竹之属。",
+      "audio_key": "d_dict_taohuayuanji_002"
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_003",
+      "genre": "prose",
+      "quote_text": "阡陌交通，鸡犬相闻。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "桃林在溪水发源的地方到头了，便出现一座山，山上有个小洞口，隐隐约约好像有光亮。渔人就下了船，从洞口进去。起初洞口非常狭窄，仅容一人通过。又走了几十步，突然变得开阔敞亮了。呈现在眼前的是一片平坦宽广的土地，一排排房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树、竹林之类。田间小路交错相通，村落间能互相听见鸡鸣狗叫的声音。人们在田野里来来往往耕种劳作，男女的穿戴，完全像桃花源以外的世人。老人和小孩，都安闲快乐。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "阡陌交通，鸡犬相闻。",
+      "audio_key": "d_dict_taohuayuanji_003"
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_004",
+      "genre": "prose",
+      "quote_text": "黄发垂髫，并怡然自乐。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "桃林在溪水发源的地方到头了，便出现一座山，山上有个小洞口，隐隐约约好像有光亮。渔人就下了船，从洞口进去。起初洞口非常狭窄，仅容一人通过。又走了几十步，突然变得开阔敞亮了。呈现在眼前的是一片平坦宽广的土地，一排排房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树、竹林之类。田间小路交错相通，村落间能互相听见鸡鸣狗叫的声音。人们在田野里来来往往耕种劳作，男女的穿戴，完全像桃花源以外的世人。老人和小孩，都安闲快乐。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "黄发垂髫，并怡然自乐。",
+      "audio_key": "d_dict_taohuayuanji_004"
+    },
+    {
+      "drill_id": "d_dict_xiaoshitanji_001",
+      "genre": "prose",
+      "quote_text": "青树翠蔓，蒙络摇缀，参差披拂。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "从小土丘向西走一百二十步，隔着成片的竹林，听见流水声，好像玉佩玉环相碰发出的清脆声音，心里很是高兴。于是砍倒竹子开辟出一条小路，向下看见一个小水潭，潭水格外清凉澄澈。小潭以整块石头作为潭底，靠近岸边的地方，石底向上翻卷露出水面，成为水中高地、小岛、不平的岩石和山崖。青翠的树木，碧绿的藤蔓，遮盖缠绕，摇动连结，参差不齐，随风飘拂。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "青树翠蔓，蒙络摇缀，参差披拂。",
+      "audio_key": "d_dict_xiaoshitanji_001"
+    },
+    {
+      "drill_id": "d_dict_xiaoshitanji_002",
+      "genre": "prose",
+      "quote_text": "潭中鱼可百许头，皆若空游无所依，日光下澈，影布石上。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "潭中的鱼大约有一百来条，都好像在空中游动，什么依靠也没有。阳光直照到水底，鱼的影子映在石头上。鱼儿呆呆地一动不动，忽然间又向远处游去，来来往往轻快敏捷，好像在和游玩的人互相逗乐。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "潭中鱼可百许头，皆若空游无所依，日光下澈，影布石上。",
+      "audio_key": "d_dict_xiaoshitanji_002"
+    },
+    {
+      "drill_id": "d_dict_xiaoshitanji_003",
+      "genre": "prose",
+      "quote_text": "凄神寒骨，悄怆幽邃。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "坐在潭边，四面被竹子和树木环绕合围，寂静寥落，空无一人，让人感到心神凄凉、寒气透骨，环境凄清幽深。因为这里的环境太过凄清，不能长久停留，于是记录下这里的景致就离开了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "凄神寒骨，悄怆幽邃。",
+      "audio_key": "d_dict_xiaoshitanji_003"
+    },
+    {
+      "drill_id": "d_dict_beimingyouyu_001",
+      "genre": "prose",
+      "quote_text": "水击三千里，抟扶摇而上者九万里",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "北海里有一条鱼，它的名字叫鲲。鲲的体积之大，不知道有几千里；它变化成为鸟，它的名字叫鹏。鹏的脊背，不知道有几千里；振奋翅膀飞起来，它的翅膀就像悬挂在天空的云彩。这只鸟，海水运动的时候就要迁徙到南海去。南海，就是天然形成的大池。《齐谐》是一部专门记载怪异事物的书。《齐谐》中的话说道：“大鹏迁徙到南海的时候，翅膀拍击水面激起三千里的浪涛，乘着旋风盘旋飞上九万里的高空，离开北海是凭借六月的大风。”山野中的雾气、空气中飘浮的尘埃，都是有生命的物体用气息互相吹拂的结果。天空呈深青色，难道是它真正的颜色吗？还是因为高远而没有尽头呢？大鹏从高空往下看，也不过像人在地面上看天一样罢了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "水击三千里，抟扶摇而上者九万里",
+      "audio_key": "d_dict_beimingyouyu_001"
+    },
+    {
+      "drill_id": "d_dict_suiyoujiayao_001",
+      "genre": "prose",
+      "quote_text": "是故学然后知不足，教然后知困。",
+      "source": {
+        "work": "虽有嘉肴",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "即使有美味的肉食，不去品尝，就不知道它的味美；即使有最好的道理，不去学习，就不知道它的好处。因此，学习之后才知道自己的不足，教人之后才知道自己有困惑的地方。知道了自己的不足，这样以后才能自我反省；知道了自己的困惑，这样以后才能自我勉励。所以说：教与学是互相推动、互相促进的。《尚书·兑命》说“教别人，占自己学习的一半”，大概说的就是这个道理吧！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "是故学然后知不足，教然后知困。",
+      "audio_key": "d_dict_suiyoujiayao_001"
+    }
+  ]
+}

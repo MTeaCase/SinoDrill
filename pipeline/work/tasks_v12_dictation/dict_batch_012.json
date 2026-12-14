@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_012",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_012.json",
+  "drill_count": 25,
+  "prose_count": 0,
+  "poetry_count": 25,
+  "items": [
+    {
+      "drill_id": "d_dict_maitanweng_001",
+      "genre": "poetry",
+      "quote_text": "可怜身上衣正单，心忧炭贱愿天寒。",
+      "source": {
+        "work": "卖炭翁",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "可怜身上衣正单，心忧炭贱愿天寒。",
+      "audio_key": "d_dict_maitanweng_001"
+    },
+    {
+      "drill_id": "d_dict_tiposhansihouchanyua_001",
+      "genre": "poetry",
+      "quote_text": "曲径通幽处，禅房花木深。",
+      "source": {
+        "work": "题破山寺后禅院",
+        "author": "常建",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "曲径通幽处，禅房花木深。",
+      "audio_key": "d_dict_tiposhansihouchanyua_001"
+    },
+    {
+      "drill_id": "d_dict_songyouren_001",
+      "genre": "poetry",
+      "quote_text": "浮云游子意，落日故人情。",
+      "source": {
+        "work": "送友人",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "浮云游子意，落日故人情。",
+      "audio_key": "d_dict_songyouren_001"
+    },
+    {
+      "drill_id": "d_dict_bosuanziyongmei_001",
+      "genre": "poetry",
+      "quote_text": "零落成泥碾作尘，只有香如故。",
+      "source": {
+        "work": "卜算子·咏梅",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "零落成泥碾作尘，只有香如故。",
+      "audio_key": "d_dict_bosuanziyongmei_001"
+    },
+    {
+      "drill_id": "d_dict_xinglunanqiyi_001",
+      "genre": "poetry",
+      "quote_text": "长风破浪会有时，直挂云帆济沧海。",
+      "source": {
+        "work": "行路难（其一）",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "长风破浪会有时，直挂云帆济沧海。",
+      "audio_key": "d_dict_xinglunanqiyi_001"
+    },
+    {
+      "drill_id": "d_dict_xinglunanqiyi_002",
+      "genre": "poetry",
+      "quote_text": "停杯投箸不能食，拔剑四顾心茫然。",
+      "source": {
+        "work": "行路难（其一）",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "停杯投箸不能食，拔剑四顾心茫然。",
+      "audio_key": "d_dict_xinglunanqiyi_002"
+    },
+    {
+      "drill_id": "d_dict_chouletianyangzhouch_001",
+      "genre": "poetry",
+      "quote_text": "沉舟侧畔千帆过，病树前头万木春。",
+      "source": {
+        "work": "酬乐天扬州初逢席上见赠",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "沉舟侧畔千帆过，病树前头万木春。",
+      "audio_key": "d_dict_chouletianyangzhouch_001"
+    },
+    {
+      "drill_id": "d_dict_chouletianyangzhouch_002",
+      "genre": "poetry",
+      "quote_text": "怀旧空吟闻笛赋，到乡翻似烂柯人。",
+      "source": {
+        "work": "酬乐天扬州初逢席上见赠",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "怀旧空吟闻笛赋，到乡翻似烂柯人。",
+      "audio_key": "d_dict_chouletianyangzhouch_002"
+    },
+    {
+      "drill_id": "d_dict_shuidiaogetoumingyue_001",
+      "genre": "poetry",
+      "quote_text": "人有悲欢离合，月有阴晴圆缺，此事古难全。",
+      "source": {
+        "work": "水调歌头（明月几时有）",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人有悲欢离合，月有阴晴圆缺，此事古难全。",
+      "audio_key": "d_dict_shuidiaogetoumingyue_001"
+    },
+    {
+      "drill_id": "d_dict_shuidiaogetoumingyue_002",
+      "genre": "poetry",
+      "quote_text": "但愿人长久，千里共婵娟。",
+      "source": {
+        "work": "水调歌头（明月几时有）",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "但愿人长久，千里共婵娟。",
+      "audio_key": "d_dict_shuidiaogetoumingyue_002"
+    },
+    {
+      "drill_id": "d_dict_wutixiangjianshinanb_001",
+      "genre": "poetry",
+      "quote_text": "春蚕到死丝方尽，蜡炬成灰泪始干。",
+      "source": {
+        "work": "无题（相见时难别亦难）",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "春蚕到死丝方尽，蜡炬成灰泪始干。",
+      "audio_key": "d_dict_wutixiangjianshinanb_001"
+    },
+    {
+      "drill_id": "d_dict_zuoqianzhilanguanshi_001",
+      "genre": "poetry",
+      "quote_text": "云横秦岭家何在？雪拥蓝关马不前。",
+      "source": {
+        "work": "左迁至蓝关示侄孙湘",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "云横秦岭家何在？雪拥蓝关马不前。",
+      "audio_key": "d_dict_zuoqianzhilanguanshi_001"
+    },
+    {
+      "drill_id": "d_dict_shangshanzaoxing_001",
+      "genre": "poetry",
+      "quote_text": "鸡声茅店月，人迹板桥霜。",
+      "source": {
+        "work": "商山早行",
+        "author": "温庭筠",
+        "dynasty": "唐",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "鸡声茅店月，人迹板桥霜。",
+      "audio_key": "d_dict_shangshanzaoxing_001"
+    },
+    {
+      "drill_id": "d_dict_yujiaaoqiusi_001",
+      "genre": "poetry",
+      "quote_text": "浊酒一杯家万里，燕然未勒归无计。",
+      "source": {
+        "work": "渔家傲·秋思",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "浊酒一杯家万里，燕然未勒归无计。",
+      "audio_key": "d_dict_yujiaaoqiusi_001"
+    },
+    {
+      "drill_id": "d_dict_yujiaaoqiusi_002",
+      "genre": "poetry",
+      "quote_text": "人不寐，将军白发征夫泪。",
+      "source": {
+        "work": "渔家傲·秋思",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人不寐，将军白发征夫泪。",
+      "audio_key": "d_dict_yujiaaoqiusi_002"
+    },
+    {
+      "drill_id": "d_dict_jiangchengzimizhouch_001",
+      "genre": "poetry",
+      "quote_text": "会挽雕弓如满月，西北望，射天狼。",
+      "source": {
+        "work": "江城子·密州出猎",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "会挽雕弓如满月，西北望，射天狼。",
+      "audio_key": "d_dict_jiangchengzimizhouch_001"
+    },
+    {
+      "drill_id": "d_dict_jiangchengzimizhouch_002",
+      "genre": "poetry",
+      "quote_text": "持节云中，何日遣冯唐？",
+      "source": {
+        "work": "江城子·密州出猎",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "持节云中，何日遣冯唐？",
+      "audio_key": "d_dict_jiangchengzimizhouch_002"
+    },
+    {
+      "drill_id": "d_dict_pozhenziweichentongf_001",
+      "genre": "poetry",
+      "quote_text": "了却君王天下事，赢得生前身后名。可怜白发生！",
+      "source": {
+        "work": "破阵子·为陈同甫赋壮词以寄之",
+        "author": "辛弃疾",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "了却君王天下事，赢得生前身后名。可怜白发生！",
+      "audio_key": "d_dict_pozhenziweichentongf_001"
+    },
+    {
+      "drill_id": "d_dict_pozhenziweichentongf_002",
+      "genre": "poetry",
+      "quote_text": "马作的卢飞快，弓如霹雳弦惊。",
+      "source": {
+        "work": "破阵子·为陈同甫赋壮词以寄之",
+        "author": "辛弃疾",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "马作的卢飞快，弓如霹雳弦惊。",
+      "audio_key": "d_dict_pozhenziweichentongf_002"
+    },
+    {
+      "drill_id": "d_dict_manjianghongxiaozhuj_001",
+      "genre": "poetry",
+      "quote_text": "俗子胸襟谁识我？英雄末路当磨折。",
+      "source": {
+        "work": "满江红（小住京华）",
+        "author": "秋瑾",
+        "dynasty": "清",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "俗子胸襟谁识我？英雄末路当磨折。",
+      "audio_key": "d_dict_manjianghongxiaozhuj_001"
+    },
+    {
+      "drill_id": "d_dict_baixuegesongwupangua_001",
+      "genre": "poetry",
+      "quote_text": "忽如一夜春风来，千树万树梨花开。",
+      "source": {
+        "work": "白雪歌送武判官归京",
+        "author": "岑参",
+        "dynasty": "唐",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "忽如一夜春风来，千树万树梨花开。",
+      "audio_key": "d_dict_baixuegesongwupangua_001"
+    },
+    {
+      "drill_id": "d_dict_baixuegesongwupangua_002",
+      "genre": "poetry",
+      "quote_text": "瀚海阑干百丈冰，愁云惨淡万里凝。",
+      "source": {
+        "work": "白雪歌送武判官归京",
+        "author": "岑参",
+        "dynasty": "唐",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "瀚海阑干百丈冰，愁云惨淡万里凝。",
+      "audio_key": "d_dict_baixuegesongwupangua_002"
+    },
+    {
+      "drill_id": "d_dict_guolingdingyang_001",
+      "genre": "poetry",
+      "quote_text": "人生自古谁无死？留取丹心照汗青。",
+      "source": {
+        "work": "过零丁洋",
+        "author": "文天祥",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人生自古谁无死？留取丹心照汗青。",
+      "audio_key": "d_dict_guolingdingyang_001"
+    },
+    {
+      "drill_id": "d_dict_shanpoyangtongguanhu_001",
+      "genre": "poetry",
+      "quote_text": "兴，百姓苦；亡，百姓苦。",
+      "source": {
+        "work": "山坡羊·潼关怀古",
+        "author": "张养浩",
+        "dynasty": "元",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "兴，百姓苦；亡，百姓苦。",
+      "audio_key": "d_dict_shanpoyangtongguanhu_001"
+    },
+    {
+      "drill_id": "d_dict_nanxiangzidengjingko_001",
+      "genre": "poetry",
+      "quote_text": "天下英雄谁敌手？曹刘。生子当如孙仲谋。",
+      "source": {
+        "work": "南乡子·登京口北固亭有怀",
+        "author": "辛弃疾",
+        "dynasty": "南宋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "天下英雄谁敌手？曹刘。生子当如孙仲谋。",
+      "audio_key": "d_dict_nanxiangzidengjingko_001"
+    }
+  ]
+}

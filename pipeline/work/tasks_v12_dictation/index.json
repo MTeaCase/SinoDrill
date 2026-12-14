@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_dir_expected": "pipeline/work/enriched_v12_dictation/",
+  "summary": {
+    "total_drills": 300,
+    "batch_size": 25,
+    "batch_count": 12,
+    "prose_total": 143,
+    "poetry_total": 157,
+    "junior_total": 145,
+    "senior_total": 155,
+    "by_volume": {
+      "g7a": 24,
+      "g7b": 23,
+      "g8a": 33,
+      "g8b": 25,
+      "g9a": 18,
+      "g9b": 22,
+      "hs_opt1": 22,
+      "hs_opt2": 20,
+      "hs_opt3": 31,
+      "hs_req1": 57,
+      "hs_req2": 25
+    }
+  },
+  "batches": [
+    {
+      "batch_id": "dict_batch_001",
+      "file": "dict_batch_001.json",
+      "drill_count": 25,
+      "prose_count": 21,
+      "poetry_count": 4
+    },
+    {
+      "batch_id": "dict_batch_002",
+      "file": "dict_batch_002.json",
+      "drill_count": 25,
+      "prose_count": 25,
+      "poetry_count": 0
+    },
+    {
+      "batch_id": "dict_batch_003",
+      "file": "dict_batch_003.json",
+      "drill_count": 25,
+      "prose_count": 25,
+      "poetry_count": 0
+    },
+    {
+      "batch_id": "dict_batch_004",
+      "file": "dict_batch_004.json",
+      "drill_count": 25,
+      "prose_count": 25,
+      "poetry_count": 0
+    },
+    {
+      "batch_id": "dict_batch_005",
+      "file": "dict_batch_005.json",
+      "drill_count": 25,
+      "prose_count": 25,
+      "poetry_count": 0
+    },
+    {
+      "batch_id": "dict_batch_006",
+      "file": "dict_batch_006.json",
+      "drill_count": 25,
+      "prose_count": 22,
+      "poetry_count": 3
+    },
+    {
+      "batch_id": "dict_batch_007",
+      "file": "dict_batch_007.json",
+      "drill_count": 25,
+      "prose_count": 0,
+      "poetry_count": 25
+    },
+    {
+      "batch_id": "dict_batch_008",
+      "file": "dict_batch_008.json",
+      "drill_count": 25,
+      "prose_count": 0,
+      "poetry_count": 25
+    },
+    {
+      "batch_id": "dict_batch_009",
+      "file": "dict_batch_009.json",
+      "drill_count": 25,
+      "prose_count": 0,
+      "poetry_count": 25
+    },
+    {
+      "batch_id": "dict_batch_010",
+      "file": "dict_batch_010.json",
+      "drill_count": 25,
+      "prose_count": 0,
+      "poetry_count": 25
+    },
+    {
+      "batch_id": "dict_batch_011",
+      "file": "dict_batch_011.json",
+      "drill_count": 25,
+      "prose_count": 0,
+      "poetry_count": 25
+    },
+    {
+      "batch_id": "dict_batch_012",
+      "file": "dict_batch_012.json",
+      "drill_count": 25,
+      "prose_count": 0,
+      "poetry_count": 25
+    }
+  ]
+}

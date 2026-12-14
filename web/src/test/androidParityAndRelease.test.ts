@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ANDROID_RELEASE_PAGE_FALLBACK,
+  ANDROID_VERSION_MANIFEST_URLS,
   fetchLatestAndroidRelease,
 } from '@/core/androidRelease';
 import {
@@ -81,7 +82,11 @@ describe('Android v1.0.1 Parity: CJK Display Normalization, Labels & Release Man
     expect(getTextbookShortLabel('hs_opt3')).toBe('选必下');
   });
 
-  it('parses root app-version.json and falls back from primary HTML/error response to CDN URL', async () => {
+  it('prioritizes CORS-safe EdgeOne CDN URL first and supports fallback across app-version endpoints', async () => {
+    expect(ANDROID_VERSION_MANIFEST_URLS[0]).toBe(
+      'https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json'
+    );
+
     const realRaw = await fs.readFile(ROOT_APP_VERSION_PATH, 'utf8');
     const expected = JSON.parse(realRaw) as {
       latest_version_name: string;
@@ -93,9 +98,9 @@ describe('Android v1.0.1 Parity: CJK Display Normalization, Labels & Release Man
     const mockFetch: typeof fetch = async (input) => {
       const url = typeof input === 'string' ? input : input.toString();
       calledUrls.push(url);
-      if (url.includes('gitee.com')) {
-        // Simulate Gitee returning HTML error/rate-limit page
-        return new Response('<html><body>error</body></html>', { status: 200 });
+      if (url.includes('sinodrill-cdn.mteacase.dpdns.org')) {
+        // Simulate transient CDN 502 so secondary endpoint fallback is also exercised
+        return new Response('<html><body>error</body></html>', { status: 502 });
       }
       return new Response(realRaw, {
         status: 200,
@@ -108,7 +113,10 @@ describe('Android v1.0.1 Parity: CJK Display Normalization, Labels & Release Man
       timeoutMs: 2000,
     });
 
-    expect(calledUrls.length).toBe(2);
+    expect(calledUrls).toEqual([
+      'https://sinodrill-cdn.mteacase.dpdns.org/releases/android/app-version.json',
+      'https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json',
+    ]);
     expect(manifest.latest_version_name).toBe(expected.latest_version_name);
     expect(manifest.latest_version_code).toBe(expected.latest_version_code);
     expect(manifest.apk_url).toBe(expected.apk_url);

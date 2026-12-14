@@ -1,3 +1,4 @@
+import { formatIdsStructure, normalizeDisplayCjk } from './unicode';
 import type {
   DictationDrill,
   DrillFsrsState,
@@ -130,6 +131,7 @@ export interface QueueBuilderInput {
   dailyNewLimit: number;
   dailyReviewLimit: number;
   now: Date;
+  modeFilter?: 'mixed' | ExerciseMode;
 }
 
 export interface QueueStats {
@@ -168,56 +170,109 @@ export function buildDailySessionQueue(input: QueueBuilderInput): QueueStats {
   const bucketC: QueuedStudyItem[] = [];
 
   const nowMs = input.now.getTime();
+  const modeFilter = input.modeFilter ?? 'mixed';
 
-  // 1. Collect senses in wordbook.entry_ids order
+  // 1. Collect senses in wordbook.entry_ids order (skip completely when modeFilter === 'grammar_drill')
   // Strict FSRS isolation: entries with empty wordbook_ids (e.g. extra-shuowen-dict-v1)
   // never enter the FSRS study queue even if referenced elsewhere.
-  for (const entryId of input.wordbook.entry_ids) {
-    const entry = input.entriesById.get(entryId);
-    const senses = input.sensesByEntryId.get(entryId) ?? [];
-    if (!entry || entry.wordbook_ids.length === 0) continue;
+  if (modeFilter !== 'grammar_drill') {
+    for (const entryId of input.wordbook.entry_ids) {
+      const entry = input.entriesById.get(entryId);
+      const senses = input.sensesByEntryId.get(entryId) ?? [];
+      if (!entry || entry.wordbook_ids.length === 0) continue;
 
-    // Count usable sentences across all senses of this entry for compare eligibility
-    let totalEntrySentences = 0;
-    let sensesWithSentences = 0;
-    for (const s of senses) {
-      const sents = input.sentencesBySenseId.get(s.sense_id) ?? [];
-      totalEntrySentences += sents.length;
-      if (sents.length > 0) sensesWithSentences += 1;
+      // Count usable sentences across all senses of this entry for compare eligibility
+      let totalEntrySentences = 0;
+      let sensesWithSentences = 0;
+      for (const s of senses) {
+        const sents = input.sentencesBySenseId.get(s.sense_id) ?? [];
+        totalEntrySentences += sents.length;
+        if (sents.length > 0) sensesWithSentences += 1;
+      }
+      const compareEligible = sensesWithSentences >= 2 && totalEntrySentences >= 2;
+      if (modeFilter === 'same_char_compare' && !compareEligible) {
+        continue;
+      }
+
+      for (const sense of senses) {
+        const sents = input.sentencesBySenseId.get(sense.sense_id) ?? [];
+        if (sents.length === 0) continue;
+
+        const st = input.senseStatesById.get(sense.sense_id);
+        const reps = st?.reps ?? 0;
+        const state = st?.state ?? 'New';
+
+        const mode: ExerciseMode =
+          modeFilter === 'context_choice'
+            ? 'context_choice'
+            : modeFilter === 'same_char_compare'
+              ? 'same_char_compare'
+              : reps === 0 || state === 'Relearning'
+                ? 'context_choice'
+                : compareEligible && deterministicHash(`${sense.sense_id}:${reps}`) % 100 < 35
+                  ? 'same_char_compare'
+                  : 'context_choice';
+
+        if (!st || st.state === 'New') {
+          bucketC.push({
+            targetType: 'sense',
+            targetId: sense.sense_id,
+            entryId,
+            bucket: 'new',
+            mode: modeFilter === 'same_char_compare' ? 'same_char_compare' : 'context_choice',
+          });
+        } else if (st.state === 'Learning' || st.state === 'Relearning') {
+          if (new Date(st.due).getTime() <= nowMs) {
+            bucketA.push({
+              targetType: 'sense',
+              targetId: sense.sense_id,
+              entryId,
+              bucket: 'learning',
+              mode,
+            });
+          }
+        } else if (st.state === 'Review') {
+          const dueMs = new Date(st.due).getTime();
+          if (dueMs <= nowMs) {
+            bucketBDue.push({
+              item: {
+                targetType: 'sense',
+                targetId: sense.sense_id,
+                entryId,
+                bucket: 'review',
+                mode,
+              },
+              dueMs,
+            });
+          }
+        }
+      }
     }
-    const compareEligible = sensesWithSentences >= 2 && totalEntrySentences >= 2;
+  }
 
-    for (const sense of senses) {
-      const sents = input.sentencesBySenseId.get(sense.sense_id) ?? [];
-      if (sents.length === 0) continue;
-
-      const st = input.senseStatesById.get(sense.sense_id);
-      const reps = st?.reps ?? 0;
-      const state = st?.state ?? 'New';
-
-      const mode: ExerciseMode =
-        reps === 0 || state === 'Relearning'
-          ? 'context_choice'
-          : compareEligible && deterministicHash(`${sense.sense_id}:${reps}`) % 100 < 35
-            ? 'same_char_compare'
-            : 'context_choice';
+  // 2. Collect drills in wordbook.drill_ids order (only in mixed or grammar_drill mode)
+  if (modeFilter === 'mixed' || modeFilter === 'grammar_drill') {
+    for (const drillId of input.wordbook.drill_ids) {
+      const drill = input.drillsById.get(drillId);
+      if (!drill) continue;
+      const st = input.drillStatesById.get(drillId);
 
       if (!st || st.state === 'New') {
         bucketC.push({
-          targetType: 'sense',
-          targetId: sense.sense_id,
-          entryId,
+          targetType: 'drill',
+          targetId: drillId,
+          entryId: drill.entry_id ?? undefined,
           bucket: 'new',
-          mode: 'context_choice',
+          mode: 'grammar_drill',
         });
       } else if (st.state === 'Learning' || st.state === 'Relearning') {
         if (new Date(st.due).getTime() <= nowMs) {
           bucketA.push({
-            targetType: 'sense',
-            targetId: sense.sense_id,
-            entryId,
+            targetType: 'drill',
+            targetId: drillId,
+            entryId: drill.entry_id ?? undefined,
             bucket: 'learning',
-            mode,
+            mode: 'grammar_drill',
           });
         }
       } else if (st.state === 'Review') {
@@ -225,56 +280,15 @@ export function buildDailySessionQueue(input: QueueBuilderInput): QueueStats {
         if (dueMs <= nowMs) {
           bucketBDue.push({
             item: {
-              targetType: 'sense',
-              targetId: sense.sense_id,
-              entryId,
+              targetType: 'drill',
+              targetId: drillId,
+              entryId: drill.entry_id ?? undefined,
               bucket: 'review',
-              mode,
+              mode: 'grammar_drill',
             },
             dueMs,
           });
         }
-      }
-    }
-  }
-
-  // 2. Collect drills in wordbook.drill_ids order
-  for (const drillId of input.wordbook.drill_ids) {
-    const drill = input.drillsById.get(drillId);
-    if (!drill) continue;
-    const st = input.drillStatesById.get(drillId);
-
-    if (!st || st.state === 'New') {
-      bucketC.push({
-        targetType: 'drill',
-        targetId: drillId,
-        entryId: drill.entry_id ?? undefined,
-        bucket: 'new',
-        mode: 'grammar_drill',
-      });
-    } else if (st.state === 'Learning' || st.state === 'Relearning') {
-      if (new Date(st.due).getTime() <= nowMs) {
-        bucketA.push({
-          targetType: 'drill',
-          targetId: drillId,
-          entryId: drill.entry_id ?? undefined,
-          bucket: 'learning',
-          mode: 'grammar_drill',
-        });
-      }
-    } else if (st.state === 'Review') {
-      const dueMs = new Date(st.due).getTime();
-      if (dueMs <= nowMs) {
-        bucketBDue.push({
-          item: {
-            targetType: 'drill',
-            targetId: drillId,
-            entryId: drill.entry_id ?? undefined,
-            bucket: 'review',
-            mode: 'grammar_drill',
-          },
-          dueMs,
-        });
       }
     }
   }
@@ -477,6 +491,75 @@ export function buildContextChoiceQuestion(params: {
       isCorrect: c.isCorrect,
     })),
   };
+}
+
+/**
+ * Mode 1 anti-spoiler etymology hint (`QUIZ_ENGINE_SPEC §7.3`):
+ * Never exposes `sense.mnemonic_tip` before submission; builds cue from radical, IDS
+ * structure, source work, and masked `shuowen_raw` excerpt.
+ */
+export function buildContextChoiceNonSpoilerHint(question: ContextChoiceQuestion): string {
+  const { entry, sense, sentence, choices } = question;
+  const branch =
+    entry.etymology_branches.find((b) => b.branch_id === sense.branch_id) ??
+    entry.etymology_branches[0];
+
+  const cues: string[] = [];
+  const rad = normalizeDisplayCjk(entry.radical).trim();
+  const ids = formatIdsStructure(entry.ids_decomposition).trim();
+  if (rad && ids) {
+    cues.push(`部首「${rad}」· ${ids}`);
+  } else if (rad) {
+    cues.push(`部首「${rad}」`);
+  } else if (ids) {
+    cues.push(ids);
+  }
+  if (branch?.trad_form && branch.trad_form !== entry.char) {
+    cues.push(`繁体「${branch.trad_form}」`);
+  }
+  if (sentence.source.work) {
+    cues.push(`出处：《${sentence.source.work}》`);
+  }
+
+  let shuowenExcerpt = branch?.shuowen_raw ? normalizeDisplayCjk(branch.shuowen_raw).trim() : '';
+  if (shuowenExcerpt) {
+    const maskTokens = new Set<string>();
+    const collectTokens = (raw: string) => {
+      const trimmed = raw.trim();
+      if (trimmed.length >= 2) maskTokens.add(trimmed);
+      for (const seg of trimmed.split(/[；;，,、（）()\s]+/)) {
+        const s = seg.trim();
+        if (s.length >= 2) maskTokens.add(s);
+      }
+      if (Array.from(trimmed).length === 1) {
+        maskTokens.add(trimmed);
+      }
+    };
+    collectTokens(sense.gloss);
+    for (const c of choices) {
+      collectTokens(c.gloss);
+    }
+
+    const sortedTokens = Array.from(maskTokens).sort((a, b) => b.length - a.length);
+    for (const token of sortedTokens) {
+      if (token.length === 1 && ['之', '也', '者', '从', '曰', '意', '象'].includes(token)) {
+        continue;
+      }
+      if (shuowenExcerpt.includes(token)) {
+        shuowenExcerpt = shuowenExcerpt.split(token).join('□'.repeat(Array.from(token).length));
+      }
+    }
+
+    const meaningfulChars = shuowenExcerpt.replace(/[□\s，。；：、“”「」]/g, '');
+    if (meaningfulChars.length >= 2) {
+      const sliced = Array.from(shuowenExcerpt).slice(0, 32).join('');
+      cues.push(
+        `《说文》：「${sliced}${Array.from(shuowenExcerpt).length > 32 ? '…' : ''}」`
+      );
+    }
+  }
+
+  return cues.length > 0 ? cues.join(' ｜ ') : `提示：请结合《${sentence.source.work}》语境作答`;
 }
 
 /**

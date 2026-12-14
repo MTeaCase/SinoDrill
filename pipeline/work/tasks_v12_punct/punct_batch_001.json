@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "batch_id": "punct_batch_001",
+  "task_type": "punctuation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_punct/punct_batch_001.json",
+  "drill_count": 25,
+  "textbook_count": 25,
+  "extracurricular_count": 0,
+  "items": [
+    {
+      "drill_id": "d_punct_lunyushierzhang_001",
+      "raw_text": "曾子曰吾日三省吾身为人谋而不忠乎与朋友交而不信乎传不习乎",
+      "punctuated_text": "曾子曰：“吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？”",
+      "break_indices": [
+        3,
+        9,
+        16,
+        24
+      ],
+      "slashed_preview": "曾子曰/吾日三省吾身/为人谋而不忠乎/与朋友交而不信乎/传不习乎",
+      "suggested_candidate_slots": [
+        3,
+        9,
+        11,
+        13,
+        16,
+        21,
+        24
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "曾子说：“我每天多次反省自己：替别人办事是不是尽心竭力了呢？同朋友交往是不是诚实呢？老师传授的知识是不是复习了呢？”",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "曾子曰：“吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？”",
+      "audio_key": "d_punct_lunyushierzhang_001"
+    },
+    {
+      "drill_id": "d_punct_maiyouweng_001",
+      "raw_text": "乃取一葫芦置于地以钱覆其口徐以杓酌油沥之自钱孔入而钱不湿",
+      "punctuated_text": "乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。",
+      "break_indices": [
+        8,
+        13,
+        20,
+        24
+      ],
+      "slashed_preview": "乃取一葫芦置于地/以钱覆其口/徐以杓酌油沥之/自钱孔入/而钱不湿",
+      "suggested_candidate_slots": [
+        6,
+        8,
+        11,
+        13,
+        15,
+        20,
+        24
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "康肃公问道：“你也懂得射箭吗？我的射箭技艺难道不精湛吗？”老翁说：“没有别的奥妙，只是手熟罢了。”康肃公气愤地说：“你怎么敢轻视我的射箭本领！”老翁说：“凭我倒油的经验知道这个道理。”于是拿出一个葫芦放在地上，用铜钱盖住它的口，慢慢地用勺子舀油滴入葫芦，油从铜钱的方孔注入，而铜钱却没有沾湿。接着说：“我也没有别的奥妙，只是手熟罢了。”康肃公笑着打发他走了。",
+      "source": {
+        "work": "卖油翁",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。",
+      "audio_key": "d_punct_maiyouweng_001"
+    },
+    {
+      "drill_id": "d_punct_sanxia_001",
+      "raw_text": "故渔者歌曰巴东三峡巫峡长猿鸣三声泪沾裳",
+      "punctuated_text": "故渔者歌曰：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+      "break_indices": [
+        5,
+        12
+      ],
+      "slashed_preview": "故渔者歌曰/巴东三峡巫峡长/猿鸣三声泪沾裳",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        7,
+        9,
+        12,
+        14
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "每到天刚放晴或下霜的早晨，树林和山涧一片清寒寂静，常常有高处的猿猴拉长声音啼叫，声音接连不断，凄惨悲凉，空旷的山谷里传来猿啼的回声，悲哀婉转，很久才消失。所以渔民唱道：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故渔者歌曰：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+      "audio_key": "d_punct_sanxia_001"
+    },
+    {
+      "drill_id": "d_punct_beimingyouyu_001",
+      "raw_text": "鹏之背不知其几千里也怒而飞其翼若垂天之云是鸟也海运则将徙于南冥",
+      "punctuated_text": "鹏之背，不知其几千里也；怒而飞，其翼若垂天之云。是鸟也，海运则将徙于南冥。",
+      "break_indices": [
+        3,
+        10,
+        13,
+        20,
+        23
+      ],
+      "slashed_preview": "鹏之背/不知其几千里也/怒而飞/其翼若垂天之云/是鸟也/海运则将徙于南冥",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        10,
+        13,
+        18,
+        20,
+        23,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "北海里有一条鱼，它的名字叫鲲。鲲的体积之大，不知道有几千里；它变化成为鸟，它的名字叫鹏。鹏的脊背，不知道有几千里；振奋翅膀飞起来，它的翅膀就像悬挂在天空的云彩。这只鸟，海水运动的时候就要迁徙到南海去。南海，就是天然形成的大池。《齐谐》是一部专门记载怪异事物的书。《齐谐》中的话说道：“大鹏迁徙到南海的时候，翅膀拍击水面激起三千里的浪涛，乘着旋风盘旋飞上九万里的高空，离开北海是凭借六月的大风。”山野中的雾气、空气中飘浮的尘埃，都是有生命的物体用气息互相吹拂的结果。天空呈深青色，难道是它真正的颜色吗？还是因为高远而没有尽头呢？大鹏从高空往下看，也不过像人在地面上看天一样罢了。",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "鹏之背，不知其几千里也；怒而飞，其翼若垂天之云。是鸟也，海运则将徙于南冥。",
+      "audio_key": "d_punct_beimingyouyu_001"
+    },
+    {
+      "drill_id": "d_punct_yueyanglouji_001",
+      "raw_text": "登斯楼也则有去国怀乡忧谗畏讥满目萧然感极而悲者矣",
+      "punctuated_text": "登斯楼也，则有去国怀乡，忧谗畏讥，满目萧然，感极而悲者矣。",
+      "break_indices": [
+        4,
+        10,
+        14,
+        18
+      ],
+      "slashed_preview": "登斯楼也/则有去国怀乡/忧谗畏讥/满目萧然/感极而悲者矣",
+      "suggested_candidate_slots": [
+        4,
+        6,
+        10,
+        14,
+        18,
+        20,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "像那连绵不断的雨纷纷而下，接连几个月不放晴，阴冷的风怒吼着，浑浊的浪涛冲向天空；太阳和星星隐藏起光辉，山岳隐没了形体；商人和旅客无法通行，桅杆倒下，船桨折断；傍晚天色昏暗，老虎长啸，猿猴悲啼。这时登上这座楼，就会产生离开国都、怀念家乡，担心人家说坏话、惧怕人家批评指责，满眼萧条冷落，感慨到了极点而悲伤的心情。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "登斯楼也，则有去国怀乡，忧谗畏讥，满目萧然，感极而悲者矣。",
+      "audio_key": "d_punct_yueyanglouji_001"
+    },
+    {
+      "drill_id": "d_punct_chushibiao_001",
+      "raw_text": "然侍卫之臣不懈于内忠志之士忘身于外者盖追先帝之殊遇欲报之于陛下也",
+      "punctuated_text": "然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。",
+      "break_indices": [
+        9,
+        18,
+        25
+      ],
+      "slashed_preview": "然侍卫之臣不懈于内/忠志之士忘身于外者/盖追先帝之殊遇/欲报之于陛下也",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        9,
+        12,
+        18,
+        25,
+        28
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "先帝开创大业还没有完成一半就中途去世了，如今天下分为三国，益州地区人力物力疲惫困乏，这实在是国家危急存亡的时刻。然而侍卫朝廷的臣子在宫内毫不懈怠，忠贞有志的将士在疆场奋不顾身，都是因为追念先帝给予的优厚待遇，想要报答在陛下身上。陛下实在应该广泛听取群臣的意见，来发扬光大先帝遗留下来的美德，振奋有志之士的勇气，不应该随便看轻自己，说话不恰当，以致堵塞了忠臣劝谏的道路。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。",
+      "audio_key": "d_punct_chushibiao_001"
+    },
+    {
+      "drill_id": "d_punct_yongxue_001",
+      "raw_text": "俄而雪骤公欣然曰白雪纷纷何所似兄子胡儿曰撒盐空中差可拟",
+      "punctuated_text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”兄子胡儿曰：“撒盐空中差可拟。”",
+      "break_indices": [
+        4,
+        8,
+        15,
+        20
+      ],
+      "slashed_preview": "俄而雪骤/公欣然曰/白雪纷纷何所似/兄子胡儿曰/撒盐空中差可拟",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        8,
+        13,
+        15,
+        20,
+        25
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "谢安在寒冷的下雪天把家里人聚集在一起，跟小辈们谈论文章的义理。不久雪下得急了，太傅高兴地说：“这纷纷扬扬的大雪像什么呢？”他哥哥的儿子胡儿说：“把盐撒在空中大体可以相比。”他哥哥的女儿道韫说：“不如比作柳絮乘风满天飞舞。”太傅高兴得大笑起来。她就是谢安大哥谢无奕的女儿，左将军王凝之的妻子。",
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”兄子胡儿曰：“撒盐空中差可拟。”",
+      "audio_key": "d_punct_yongxue_001"
+    },
+    {
+      "drill_id": "d_punct_sunquanquanxue_001",
+      "raw_text": "及鲁肃过寻阳与蒙论议大惊曰卿今者才略非复吴下阿蒙",
+      "punctuated_text": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "break_indices": [
+        6,
+        10,
+        13,
+        18
+      ],
+      "slashed_preview": "及鲁肃过寻阳/与蒙论议/大惊曰/卿今者才略/非复吴下阿蒙",
+      "suggested_candidate_slots": [
+        2,
+        6,
+        10,
+        13,
+        15,
+        18,
+        20
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "当初，孙权对吕蒙说：“你现在当权掌管政事，不可以不学习！”吕蒙用军中事务繁多来推辞。孙权说：“我难道想要你研究儒家经典成为专掌经学传授的学官吗！只是应当粗略地阅读，了解历史罢了。你说军中事务繁多，谁比得上我呢？我经常读书，自己觉得大有收益。”吕蒙于是开始学习。等到鲁肃经过寻阳，和吕蒙谈论议事，非常吃惊地说：“你现在的才干和谋略，不再是过去那个吴县的阿蒙了！”吕蒙说：“有志之士分别几天，就应该重新用新的眼光来看待，长兄怎么认清事物这么晚呢！”鲁肃于是拜见吕蒙的母亲，与吕蒙结为朋友后告别。",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "audio_key": "d_punct_sunquanquanxue_001"
+    },
+    {
+      "drill_id": "d_punct_yuzhuyuansishu_001",
+      "raw_text": "蝉则千转不穷猿则百叫无绝鸢飞戾天者望峰息心经纶世务者窥谷忘反",
+      "punctuated_text": "蝉则千转不穷，猿则百叫无绝。鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反。",
+      "break_indices": [
+        6,
+        12,
+        17,
+        21,
+        26
+      ],
+      "slashed_preview": "蝉则千转不穷/猿则百叫无绝/鸢飞戾天者/望峰息心/经纶世务者/窥谷忘反",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        17,
+        21,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "夹江两岸的高山上，都生长着耐寒常绿的树，山峦凭依着高峻的地势争着向上，仿佛彼此都在争着往高处、远处伸展，争相比高，笔直地指向天空，形成了千百座山峰。泉水冲击着石头，发出泠泠的清脆声响；美丽的鸟儿互相和鸣，发出嘤嘤的和谐鸣声。蝉长久不断地叫着，猿猴千百遍地啼叫不绝。那些极力追求名利的人，看到这些雄奇的山峰，就会平息名利之心；那些治理国家大事的人，看到这些幽美的山谷，就会流连忘返。横斜的树枝在上方遮蔽着，在白天也像黄昏一样昏暗；稀疏的枝条互相掩映，有时还能见到阳光。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "context_pinyin_hint": [
+        {
+          "index": 29,
+          "char": "反",
+          "pinyin": "fǎn",
+          "note": "tongjia:反→返"
+        }
+      ],
+      "tts_text_hint": "蝉则千转不穷，猿则百叫无绝。鸢飞戾天者，望峰息心；经纶世务者，窥谷忘返。",
+      "audio_key": "d_punct_yuzhuyuansishu_001"
+    },
+    {
+      "drill_id": "d_punct_dadaozhixingye_001",
+      "raw_text": "货恶其弃于地也不必藏于己力恶其不出于身也不必为己",
+      "punctuated_text": "货恶其弃于地也，不必藏于己；力恶其不出于身也，不必为己。",
+      "break_indices": [
+        7,
+        12,
+        20
+      ],
+      "slashed_preview": "货恶其弃于地也/不必藏于己/力恶其不出于身也/不必为己",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        7,
+        12,
+        15,
+        20,
+        22
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "在大道施行的时候，天下是人们所共有的。选拔推举品德高尚、有才干的人，讲求诚信，培养和睦的气氛。因此人们不只是敬爱自己的父母，不只是疼爱自己的子女，要使老年人能安享晚年，壮年人能发挥才干为社会效力，幼童能顺利成长，老而无妻、老而无夫、幼而无父、老而无子以及有残疾而不能做事的人都能得到供养，男子有职务，女子有归宿。对于财物，人们憎恨把它扔在地上浪费掉，却不一定要自己私藏；对于力气，人们憎恨它不出于自己，却不一定要为了自己谋私利。因此图谋之心闭塞而不会兴起，偷盗、作乱、害人的事不会发生，所以门从外面合上而不用上闩。这就叫作“大同”。",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "货恶其弃于地也，不必藏于己；力恶其不出于身也，不必为己。",
+      "audio_key": "d_punct_dadaozhixingye_001"
+    },
+    {
+      "drill_id": "d_punct_huxintingkanxue_001",
+      "raw_text": "到亭上有两人铺毡对坐一童子烧酒炉正沸见余大喜曰湖中焉得更有此人",
+      "punctuated_text": "到亭上，有两人铺毡对坐，一童子烧酒炉正沸。见余大喜曰：“湖中焉得更有此人！”",
+      "break_indices": [
+        3,
+        10,
+        18,
+        23
+      ],
+      "slashed_preview": "到亭上/有两人铺毡对坐/一童子烧酒炉正沸/见余大喜曰/湖中焉得更有此人",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        7,
+        10,
+        13,
+        18,
+        23
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "到了亭子上，看见有两个人铺好毡子面对面坐着，一个童子正把酒炉里的酒烧得滚沸。他们看见我非常高兴地说：“在湖中怎么还能有这样的人呢！”拉着我一同饮酒。我尽力喝了三大杯就告别了。问他们的姓氏，得知他们是金陵人，在这里客居。等到下了船，船夫低声自言自语地说：“不要说相公您痴，还有像您一样痴的人呢！”",
+      "source": {
+        "work": "湖心亭看雪",
+        "author": "张岱",
+        "dynasty": "明末清初",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "到亭上，有两人铺毡对坐，一童子烧酒炉正沸。见余大喜曰：“湖中焉得更有此人！”",
+      "audio_key": "d_punct_huxintingkanxue_001"
+    },
+    {
+      "drill_id": "d_punct_tangjuburushiming_001",
+      "raw_text": "秦王怫然怒谓唐雎曰公亦尝闻天子之怒乎唐雎对曰臣未尝闻也",
+      "punctuated_text": "秦王怫然怒，谓唐雎曰：“公亦尝闻天子之怒乎？”唐雎对曰：“臣未尝闻也。”",
+      "break_indices": [
+        5,
+        9,
+        18,
+        22
+      ],
+      "slashed_preview": "秦王怫然怒/谓唐雎曰/公亦尝闻天子之怒乎/唐雎对曰/臣未尝闻也",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        9,
+        11,
+        15,
+        18,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "秦王勃然大怒，对唐雎说：“您也曾听说过天子发怒吗？”唐雎回答说：“我未曾听说过。”秦王说：“天子发怒，会让百万具尸体倒下，鲜血顺流千里。”唐雎说：“大王曾听说过平民发怒吗？”秦王说：“平民发怒，也不过是摘掉帽子，光着脚，把头往地上撞罢了。”唐雎说：“这是平庸无能的人发怒，不是有胆识有骨气的人发怒。专诸刺杀吴王僚的时候，彗星的尾巴扫过月亮；聂政刺杀韩傀的时候，一道白光直冲上太阳；要离刺杀庆忌的时候，苍鹰扑击在殿堂上。这三个人，都是平民中的有志之士，心里的愤怒还没发作，上天就降示了吉凶的征兆，加上我就将成为四个人了。如果有胆识的人一定发怒，就要让两个人倒下，鲜血流淌五步，天下人都会穿上白色的丧服，今天就是这样！”说完拔剑起身。",
+      "source": {
+        "work": "唐雎不辱使命",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "秦王怫然怒，谓唐雎曰：“公亦尝闻天子之怒乎？”唐雎对曰：“臣未尝闻也。”",
+      "audio_key": "d_punct_tangjuburushiming_001"
+    },
+    {
+      "drill_id": "d_punct_qirenyoutian_001",
+      "raw_text": "晓之者曰日月星宿亦积气中之有光耀者只使坠亦不能有所中伤",
+      "punctuated_text": "晓之者曰：“日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。”",
+      "break_indices": [
+        4,
+        8,
+        17,
+        20
+      ],
+      "slashed_preview": "晓之者曰/日月星宿/亦积气中之有光耀者/只使坠/亦不能有所中伤",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        8,
+        12,
+        17,
+        20,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "杞国有个人担心天会塌下来、地会陷下去，自己没有地方依托，以致睡不着觉、吃不下饭。另外又有个人替那个人的忧虑而发愁，于是去开导他，说：“天不过是积聚的气体罢了，没有哪个地方没有空气。你一举一动、一呼一吸，整天都在天空中活动，为什么还担心天会塌下来呢？”那个人说：“天果真只是积聚的气体，那么太阳、月亮和星辰不就会掉下来了吗？”开导他的人说：“太阳、月亮和星辰，也不过是积聚的气体中发光的东西，即使掉下来，也不可能伤害到谁。”那人又问：“如果地陷下去怎么办？”开导他的人说：“地不过是堆积的土块罢了，填满了四面八方，没有哪个地方没有土块。你整天在地上行走踩踏，为什么还担心它会陷下去呢？”那个人消除疑虑非常高兴，开导他的人也放心地大喜。",
+      "source": {
+        "work": "杞人忧天",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "晓之者曰：“日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。”",
+      "audio_key": "d_punct_qirenyoutian_001"
+    },
+    {
+      "drill_id": "d_punct_hezhongshishou_001",
+      "raw_text": "阅十余岁僧募金重修求二石兽于水中竟不可得以为顺流下矣",
+      "punctuated_text": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "break_indices": [
+        4,
+        9,
+        16,
+        20
+      ],
+      "slashed_preview": "阅十余岁/僧募金重修/求二石兽于水中/竟不可得/以为顺流下矣",
+      "suggested_candidate_slots": [
+        4,
+        9,
+        13,
+        16,
+        18,
+        20,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "沧州南面有一座寺庙靠近河岸，寺庙的大门倒塌在河里，门口的两只石兽一起沉入水中。过了十多年，和尚们募集钱财重修寺庙，在河水中寻找那两只石兽，竟然找不到，便认为石兽顺着水流冲到下游去了。于是划着几只小船，拖着铁耙，向下游寻找了十多里，没有一点踪迹。",
+      "source": {
+        "work": "河中石兽",
+        "author": "纪昀",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "audio_key": "d_punct_hezhongshishou_001"
+    },
+    {
+      "drill_id": "d_punct_zhouyafujunxiliu_001",
+      "raw_text": "于是天子乃按辔徐行至营将军亚夫持兵揖曰介胄之士不拜请以军礼见",
+      "punctuated_text": "于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”",
+      "break_indices": [
+        9,
+        11,
+        19,
+        25
+      ],
+      "slashed_preview": "于是天子乃按辔徐行/至营/将军亚夫持兵揖曰/介胄之士不拜/请以军礼见",
+      "suggested_candidate_slots": [
+        4,
+        9,
+        11,
+        19,
+        21,
+        23,
+        25
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "皇上亲自去慰劳军队。到了霸上和棘门的军营，直接驱车驰入，将军以下的官兵骑马迎送。不久来到细柳军营，军中官兵都披戴盔甲，手持锋利的兵器，张开弓弩，把弓拉满。皇上的先导人员到了，却不能进入军营。先导人员说：“皇上将要到了！”守卫军营大门的都尉说：“将军命令说：‘军中只听从将军的命令，不听从天子的诏令。’”过了不久，皇上到了，又不能进入。于是皇上就派使臣拿着符节去告诉将军：“我要进营慰劳军队。”周亚夫才传令打开营门。守卫营门的官兵对跟随皇上的车马随从说：“将军规定，军营中不准驱车奔驰。”于是皇上就拉紧缰绳慢慢前行。到了大营，将军周亚夫手持兵器拱手行礼说：“穿戴盔甲的将士不行跪拜礼，请允许我按照军礼拜见皇上。”皇上被感动了，表情变得严肃起来，扶着车前横木俯下身子表示敬意。并派人向周亚夫致意说：“皇帝敬重地慰劳将军。”行礼完毕后才离开。",
+      "source": {
+        "work": "周亚夫军细柳",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”",
+      "audio_key": "d_punct_zhouyafujunxiliu_001"
+    },
+    {
+      "drill_id": "d_punct_xiaoshitanji_001",
+      "raw_text": "潭西南而望斗折蛇行明灭可见其岸势犬牙差互不可知其源",
+      "punctuated_text": "潭西南而望，斗折蛇行，明灭可见。其岸势犬牙差互，不可知其源。",
+      "break_indices": [
+        5,
+        9,
+        13,
+        20
+      ],
+      "slashed_preview": "潭西南而望/斗折蛇行/明灭可见/其岸势犬牙差互/不可知其源",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        9,
+        11,
+        13,
+        20,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "向小石潭的西南方望去，溪水像北斗星那样曲折，像蛇那样蜿蜒前行，时隐时现。两岸的地势像狗的牙齿那样交错不齐，无法知道溪水的源头在哪里。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "潭西南而望，斗折蛇行，明灭可见。其岸势犬牙差互，不可知其源。",
+      "audio_key": "d_punct_xiaoshitanji_001"
+    },
+    {
+      "drill_id": "d_punct_zuiwengtingji_001",
+      "raw_text": "太守自谓也太守与客来饮于此饮少辄醉而年又最高故自号曰醉翁也",
+      "punctuated_text": "太守自谓也。太守与客来饮于此，饮少辄醉，而年又最高，故自号曰醉翁也。",
+      "break_indices": [
+        5,
+        13,
+        17,
+        22
+      ],
+      "slashed_preview": "太守自谓也/太守与客来饮于此/饮少辄醉/而年又最高/故自号曰醉翁也",
+      "suggested_candidate_slots": [
+        5,
+        8,
+        13,
+        17,
+        22,
+        24,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "环绕滁州的都是山。它西南方的几座山峰，树林和山谷尤其优美，远远望去树木茂盛、幽深秀丽的，是琅琊山。沿着山路走六七里，渐渐听到潺潺的水声，从两座山峰中间倾泻而出的，是酿泉。山势回环，路也跟着拐弯，有一座亭子像鸟张开翅膀一样高踞在泉水上面的，是醉翁亭。修建亭子的人是谁？是山里的和尚智仙。给它取名的人是谁？是太守用自己的别号来命名的。太守和宾客来这里饮酒，喝得少也总是醉，而且年纪又最大，所以给自己取个外号叫“醉翁”。醉翁的情趣不在酒上，而在山光水色之间啊。欣赏山水的乐趣，领会在心里，寄托在酒上。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "太守自谓也。太守与客来饮于此，饮少辄醉，而年又最高，故自号曰醉翁也。",
+      "audio_key": "d_punct_zuiwengtingji_001"
+    },
+    {
+      "drill_id": "d_punct_caoguilunzhan_001",
+      "raw_text": "公将战曹刿请见其乡人曰肉食者谋之又何间焉",
+      "punctuated_text": "公将战，曹刿请见。其乡人曰：“肉食者谋之，又何间焉？”",
+      "break_indices": [
+        3,
+        7,
+        11,
+        16
+      ],
+      "slashed_preview": "公将战/曹刿请见/其乡人曰/肉食者谋之/又何间焉",
+      "suggested_candidate_slots": [
+        1,
+        3,
+        7,
+        9,
+        11,
+        13,
+        16
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "鲁庄公十年春天，齐国军队攻打我们鲁国。鲁庄公将要迎战，曹刿请求拜见。他的同乡说：“当权的人会谋划这件事，你又何必参与呢？”曹刿说：“当权的人目光短浅，不能深谋远虑。”于是进宫拜见。曹刿问：“您凭什么作战？”鲁庄公说：“衣食这类用来养生的东西，我不敢独自专有，一定拿来分给别人。”曹刿回答说：“这种小恩小惠不能遍及百姓，老百姓是不会听从您的。”鲁庄公说：“祭祀用的牛羊玉帛，我不敢虚报夸大，一定用诚信对待神灵。”曹刿回答说：“这点小信用还不能使神灵信服，神灵是不会保佑您的。”鲁庄公说：“大大小小的诉讼案件，即使不能件件明察，也一定凭实情处理。”曹刿回答说：“这是尽职分之类的事情。可以凭这个条件打一仗。作战时请允许我跟从您去。”",
+      "source": {
+        "work": "曹刿论战",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "公将战，曹刿请见。其乡人曰：“肉食者谋之，又何见焉？”",
+      "audio_key": "d_punct_caoguilunzhan_001"
+    },
+    {
+      "drill_id": "d_punct_lang_001",
+      "raw_text": "复投之后狼止而前狼又至骨已尽矣而两狼之并驱如故",
+      "punctuated_text": "复投之，后狼止而前狼又至。骨已尽矣，而两狼之并驱如故。",
+      "break_indices": [
+        3,
+        11,
+        15
+      ],
+      "slashed_preview": "复投之/后狼止而前狼又至/骨已尽矣/而两狼之并驱如故",
+      "suggested_candidate_slots": [
+        3,
+        6,
+        8,
+        11,
+        15,
+        18,
+        20
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "屠夫害怕了，把骨头扔给狼。一只狼得到骨头停了下来，另一只狼仍然跟着。屠夫又扔给它骨头，后面得到骨头的狼停下了，可是前面那只狼又赶上来了。骨头已经扔完了，但两只狼像原来一样一起追赶。",
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "复投之，后狼止而前狼又至。骨已尽矣，而两狼之并驱如故。",
+      "audio_key": "d_punct_lang_001"
+    },
+    {
+      "drill_id": "d_punct_huoban_001",
+      "raw_text": "板印书籍唐人尚未盛为之自冯瀛王始印五经已后典籍皆为板本",
+      "punctuated_text": "板印书籍，唐人尚未盛为之。自冯瀛王始印五经，已后典籍皆为板本。",
+      "break_indices": [
+        4,
+        11,
+        19
+      ],
+      "slashed_preview": "板印书籍/唐人尚未盛为之/自冯瀛王始印五经/已后典籍皆为板本",
+      "suggested_candidate_slots": [
+        4,
+        6,
+        9,
+        11,
+        14,
+        19,
+        24
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "用雕版印刷书籍，唐代人还没有大规模地做这件事。从五代冯道开始用雕版印刷《五经》，以后的重要文献典籍就都是雕版印本了。",
+      "source": {
+        "work": "活板",
+        "author": "沈括",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "板印书籍，唐人尚未盛为之。自冯瀛王始印五经，已后典籍皆为板本。",
+      "audio_key": "d_punct_huoban_001"
+    },
+    {
+      "drill_id": "d_punct_dedaoduozhushidaogua_001",
+      "raw_text": "故曰域民不以封疆之界固国不以山溪之险威天下不以兵革之利",
+      "punctuated_text": "故曰：域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利。",
+      "break_indices": [
+        2,
+        10,
+        18
+      ],
+      "slashed_preview": "故曰/域民不以封疆之界/固国不以山溪之险/威天下不以兵革之利",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        8,
+        10,
+        13,
+        18,
+        22
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "所以说：使人民定居下来（而不迁到别的地方去），不能靠疆域的边界；巩固国防，不能靠山河的险要；震慑天下，不能靠武器的锐利。能行“仁政”的君主，支持帮助他的人就多；不行“仁政”的君主，支持帮助他的人就少。帮助他的人少到了极点，内外亲属都会背叛他；帮助他的人多到了极点，天下的人都会归顺他。凭着天下人都归顺他的条件，去攻打连亲属都背叛他的寡助之君，所以能行仁政的君主不战则已，战就一定能胜利。",
+      "source": {
+        "work": "得道多助，失道寡助",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故曰：域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利。",
+      "audio_key": "d_punct_dedaoduozhushidaogua_001"
+    },
+    {
+      "drill_id": "d_punct_zhuangziyuhuiziyouyu_001",
+      "raw_text": "庄子与惠子游于濠梁之上庄子曰鲦鱼出游从容是鱼之乐也",
+      "punctuated_text": "庄子与惠子游于濠梁之上。庄子曰：“鲦鱼出游从容，是鱼之乐也。”",
+      "break_indices": [
+        11,
+        14,
+        20
+      ],
+      "slashed_preview": "庄子与惠子游于濠梁之上/庄子曰/鲦鱼出游从容/是鱼之乐也",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        9,
+        11,
+        14,
+        20
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "庄子和惠子在濠水的桥上游玩。庄子说：“鲦鱼在河水中悠然自得地游来游去，这是鱼的快乐啊。”惠子说：“你不是鱼，怎么知道鱼的快乐呢？”庄子说：“你不是我，怎么知道我不知道鱼的快乐呢？”惠子说：“我不是你，固然不知道你；你本来也不是鱼，你不知道鱼的快乐，这是完全可以确定的了！”庄子说：“请追溯话题本源。你说‘你从哪里知道鱼快乐’的话，既然已经知道我知道鱼快乐却还问我，我是在濠水的桥上知道的啊。”",
+      "source": {
+        "work": "庄子与惠子游于濠梁之上",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "context_pinyin_hint": [
+        {
+          "index": 18,
+          "char": "从",
+          "pinyin": "cóng",
+          "note": "大陆普通话读 cóng róng"
+        }
+      ],
+      "tts_text_hint": "庄子与惠子游于濠梁之上。庄子曰：“鲦鱼出游从容，是鱼之乐也。”",
+      "audio_key": "d_punct_zhuangziyuhuiziyouyu_001"
+    },
+    {
+      "drill_id": "d_punct_yueyanglouji_002",
+      "raw_text": "登斯楼也则有心旷神怡宠辱偕忘把酒临风其喜洋洋者矣",
+      "punctuated_text": "登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。",
+      "break_indices": [
+        4,
+        10,
+        14,
+        18
+      ],
+      "slashed_preview": "登斯楼也/则有心旷神怡/宠辱偕忘/把酒临风/其喜洋洋者矣",
+      "suggested_candidate_slots": [
+        4,
+        6,
+        8,
+        10,
+        14,
+        18,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "至于到了春风和煦、阳光明媚的时候，湖面平静，没有风浪，天色湖光相连，一片碧绿，广阔无际；沙洲上的鸥鸟时而飞翔，时而停歇，美丽的鱼儿在水中游动；岸上的香草和小洲上的兰花，香气浓郁，颜色青翠。有时大片的烟雾完全消散，皎洁的月光一泻千里，浮动的光像跳动的金子，静静的月影像沉入水中的玉璧，渔夫的歌声一唱一和，这种乐趣哪有穷尽！这时登上这座楼，就会感到心胸开阔，精神愉快，荣耀和屈辱一并忘掉，端着酒杯面对清风，那真是快乐极了。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。",
+      "audio_key": "d_punct_yueyanglouji_002"
+    },
+    {
+      "drill_id": "d_punct_songdongyangmashengx_001",
+      "raw_text": "自谓少时用心于学甚劳是可谓善学者矣其将归见其亲也余故道为学之难以告之",
+      "punctuated_text": "自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。",
+      "break_indices": [
+        10,
+        17,
+        24
+      ],
+      "slashed_preview": "自谓少时用心于学甚劳/是可谓善学者矣/其将归见其亲也/余故道为学之难以告之",
+      "suggested_candidate_slots": [
+        6,
+        10,
+        12,
+        15,
+        17,
+        19,
+        24
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "东阳的太学生马君则，在太学已经两年了，同辈人很称赞他贤能。我回京师朝见皇上，马生以同乡晚辈的身份来拜见我，写了一封长信作为见面的礼物，文辞很流畅通达，同他辩论，言语温和而态度谦恭。他自己说年轻时在学习上非常用心劳苦，这可以称得上是善于学习的人了。在他将要回家探望父母的时候，我特意把求学的艰难讲出来告诉他。说我勉励同乡努力学习，是我的本意；诋毁我夸耀自己际遇的显赫而向同乡炫耀的人，难道是了解我的人吗！",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。",
+      "audio_key": "d_punct_songdongyangmashengx_001"
+    },
+    {
+      "drill_id": "d_punct_chuanjingdeyiren_001",
+      "raw_text": "及其家穿井告人曰吾穿井得一人有闻而传之者曰丁氏穿井得一人",
+      "punctuated_text": "及其家穿井，告人曰：“吾穿井得一人。”有闻而传之者曰：“丁氏穿井得一人。”",
+      "break_indices": [
+        5,
+        8,
+        14,
+        21
+      ],
+      "slashed_preview": "及其家穿井/告人曰/吾穿井得一人/有闻而传之者曰/丁氏穿井得一人",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        8,
+        14,
+        16,
+        19,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "宋国有一户姓丁的人家，家里没有水井，需要出门去打水浇田，经常要有一个人专门在外面住。等到他家挖了一口井后，便告诉别人说：“我家挖井得到了一个人。”有人听到这话后传播说：“丁家挖井挖出了一个人。”全国的人都在谈论这件事，使宋国国君听到了这件事。宋君派人向丁氏询问这件事，丁氏回答说：“是得到了一个人的劳力，并不是在井里挖出了一个人。”像这样寻究传闻，还不如不知道呢。",
+      "source": {
+        "work": "穿井得一人",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "及其家穿井，告人曰：“吾穿井得一人。”有闻而传之者曰：“丁氏穿井得一人。”",
+      "audio_key": "d_punct_chuanjingdeyiren_001"
+    }
+  ]
+}

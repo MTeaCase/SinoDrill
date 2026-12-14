@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   Bookmark,
@@ -52,12 +52,30 @@ function saveRecentSearches(items: string[]): void {
 
 export function LexiconPage() {
   const { registry, progress, installPack, removePack } = usePackBootstrap();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [inputQuery, setInputQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [scope, setScope] = useState<LexiconScope>('all');
-  const [categoryFilter, setCategoryFilter] = useState<LexiconCategoryFilter>('all');
-  const [limit, setLimit] = useState(PAGE_SIZE);
+  const initialQ = searchParams.get('q') ?? '';
+  const initialScopeParam = searchParams.get('scope');
+  const initialScope: LexiconScope =
+    initialScopeParam === 'core' ||
+    initialScopeParam === 'textbook' ||
+    initialScopeParam === 'shuowen'
+      ? initialScopeParam
+      : 'all';
+  const initialCategoryParam = searchParams.get('category');
+  const initialCategory: LexiconCategoryFilter =
+    initialCategoryParam === 'shici' ||
+    initialCategoryParam === 'xuci' ||
+    initialCategoryParam === 'compound'
+      ? initialCategoryParam
+      : 'all';
+  const initialLimit = Math.max(PAGE_SIZE, Number(searchParams.get('limit')) || PAGE_SIZE);
+
+  const [inputQuery, setInputQuery] = useState(initialQ);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialQ);
+  const [scope, setScope] = useState<LexiconScope>(initialScope);
+  const [categoryFilter, setCategoryFilter] = useState<LexiconCategoryFilter>(initialCategory);
+  const [limit, setLimit] = useState(initialLimit);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => loadRecentSearches());
   const [confirmUninstallExtra, setConfirmUninstallExtra] = useState(false);
   const [dictError, setDictError] = useState<string | null>(null);
@@ -114,6 +132,16 @@ export function LexiconPage() {
     }, 180);
     return () => window.clearTimeout(timer);
   }, [inputQuery]);
+
+  // Sync URL query params for back-navigation state preservation
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (debouncedQuery.trim()) next.set('q', debouncedQuery.trim());
+    if (scope !== 'all') next.set('scope', scope);
+    if (categoryFilter !== 'all') next.set('category', categoryFilter);
+    if (limit > PAGE_SIZE) next.set('limit', String(limit));
+    setSearchParams(next, { replace: true });
+  }, [debouncedQuery, scope, categoryFilter, limit, setSearchParams]);
 
   // Execute search on index change, query, scope, category, or limit
   useEffect(() => {
@@ -183,36 +211,38 @@ export function LexiconPage() {
     : '13.93';
 
   return (
-    <AppShell>
+    <AppShell wideDesktop>
       <header className="sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm px-4 pt-4 pb-3 space-y-2.5 border-b border-[var(--sd-divider)]">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-lg font-bold font-reading">
+          <h1 className="text-base sm:text-lg font-bold font-reading whitespace-nowrap">
             {isExtraInstalled ? '说文全库 · 字源词典' : '说文小篆 · 字源词典'}
           </h1>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <Link
               to="/bookmarks"
-              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1 whitespace-nowrap"
             >
-              <Bookmark className="w-3 h-3" />
-              生词收藏夹（{bookmarksCount ?? 0}）
+              <Bookmark className="w-3 h-3 shrink-0" />
+              <span>
+                <span className="hidden sm:inline">生词</span>收藏夹（{bookmarksCount ?? 0}）
+              </span>
             </Link>
             <span
-              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] tabular-nums"
+              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] tabular-nums whitespace-nowrap"
               style={{ borderRadius: 'var(--sd-radius-pill)' }}
             >
               {debouncedQuery.trim()
                 ? `命中 ${totalMatched} 条`
-                : `共 ${counts.total || lexiconTotalCount || 0} 词条`}
+                : `共 ${counts.total || lexiconTotalCount || 0} 词`}
             </span>
           </div>
         </div>
 
-        {/* Fast Search Input */}
+        {/* Fast Search Input (type="text" avoids native browser double clear icons) */}
         <div className="relative">
           <Search className="w-4 h-4 text-[var(--sd-text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
-            type="search"
+            type="text"
             value={inputQuery}
             onChange={(e) => setInputQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -220,7 +250,7 @@ export function LexiconPage() {
                 recordSearch(inputQuery);
               }
             }}
-            placeholder="字头 / 无声调拼音(yue, lv) / 部首 / 简繁异体 / 释义"
+            placeholder="搜字头 / 无声调拼音(yue, lv) / 部首 / 释义"
             className="w-full min-h-[44px] pl-9 pr-9 text-sm bg-[var(--sd-surface)] border border-[var(--sd-border)] text-[var(--sd-text-primary)] placeholder:text-[var(--sd-text-muted)] focus:outline-none focus:border-[var(--sd-primary)]"
             style={{ borderRadius: 'var(--sd-radius-md)' }}
           />
@@ -237,13 +267,20 @@ export function LexiconPage() {
         </div>
 
         {/* Scope Pills */}
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
-          {[
-            { key: 'all', label: `全部(${counts.total})` },
-            { key: 'core', label: `考纲(${counts.core})` },
-            { key: 'textbook', label: `教材(${counts.textbook})` },
-            { key: 'shuowen', label: `说文全库(${counts.shuowen})` },
-          ].map((tab) => {
+        <div className="flex gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible pb-0.5">
+          {(isExtraInstalled
+            ? [
+                { key: 'all', label: `全部(${counts.total})` },
+                { key: 'core', label: `考纲核心(${counts.core})` },
+                { key: 'textbook', label: `教材关联(${counts.textbook})` },
+                { key: 'shuowen', label: `说文扩展(${counts.shuowen})` },
+              ]
+            : [
+                { key: 'all', label: `考纲全库(${counts.total})` },
+                { key: 'textbook', label: `含教材注解(${counts.textbook})` },
+                { key: 'shuowen', label: '说文全库(未下载)' },
+              ]
+          ).map((tab) => {
             const active = scope === tab.key;
             return (
               <button
@@ -318,7 +355,11 @@ export function LexiconPage() {
                 <div className="text-sm font-semibold">
                   {isExtraInstalled
                     ? `已启用《说文》全库（共 ${counts.total} 词条）`
-                    : `《说文》全库与教材扩展词典（+${extraDictPack.counts_preview?.entries ?? 10075} 词条）`}
+                    : `《说文》全库与教材扩展词典（${
+                        extraDictPack.counts_preview?.entries
+                          ? `+${extraDictPack.counts_preview.entries.toLocaleString('en-US')} 词条`
+                          : '+万余词条'
+                      }）`}
                 </div>
                 <p className="text-xs text-[var(--sd-text-secondary)]">
                   {isExtraInstalled
@@ -386,7 +427,10 @@ export function LexiconPage() {
                 <button
                   key={term}
                   type="button"
-                  onClick={() => setInputQuery(term)}
+                  onClick={() => {
+                    setInputQuery(term);
+                    recordSearch(term);
+                  }}
                   className="px-2.5 py-1 text-xs bg-[var(--sd-surface)] border border-[var(--sd-border)] hover:border-[var(--sd-primary)]"
                   style={{ borderRadius: 'var(--sd-radius-pill)' }}
                 >
@@ -399,7 +443,8 @@ export function LexiconPage() {
 
         {/* Dictionary Entries List */}
         <section className="space-y-2.5">
-          {results.map((item) => {
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+            {results.map((item) => {
             const mastered = item.source_tier === 0 ? coreMasteredByEntry.get(item.entry_id) ?? 0 : 0;
             const tierBadge =
               item.source_tier === 0
@@ -472,6 +517,7 @@ export function LexiconPage() {
               </Link>
             );
           })}
+          </div>
 
           {results.length === 0 && (
             <div className="text-center py-12 text-sm text-[var(--sd-text-muted)]">

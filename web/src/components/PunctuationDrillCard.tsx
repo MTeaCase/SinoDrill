@@ -1,14 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type MutableRefObject } from 'react';
 import { CheckCircle2, HelpCircle, RotateCcw, Volume2, XCircle } from 'lucide-react';
 import {
   gradePunctuationDrill,
+  shouldPenalizePunctuationHint,
   type PunctuationGradeResult,
 } from '@/core/examDrills';
 import type { NumericRating } from '@/core/fsrs';
+import { formatTranslationDisplay } from '@/core/labels';
 import { tokenizeSentenceWithRuby } from '@/core/unicode';
 import type { PunctuationDrill } from '@/types/contracts';
 
 export type PunctuationSubMode = 'free' | 'slots';
+
+export interface ExternalDrillSubmitMeta {
+  canSubmit: boolean;
+  label: string;
+}
 
 interface PunctuationDrillCardProps {
   drill: PunctuationDrill;
@@ -21,6 +28,11 @@ interface PunctuationDrillCardProps {
   hasSubmitted: boolean;
   getElapsedMs: () => number;
   onHintUsed: () => void;
+  onHintPenaltyChange?: (penalized: boolean) => void;
+  hideInternalSubmit?: boolean;
+  submitRef?: MutableRefObject<(() => void) | null>;
+  hintRef?: MutableRefObject<(() => void) | null>;
+  onSubmitMetaChange?: (meta: ExternalDrillSubmitMeta) => void;
   onSubmitGrade: (result: {
     isCorrect: boolean;
     rating: NumericRating;
@@ -39,6 +51,11 @@ export function PunctuationDrillCard({
   hasSubmitted,
   getElapsedMs,
   onHintUsed,
+  onHintPenaltyChange,
+  hideInternalSubmit = false,
+  submitRef,
+  hintRef,
+  onSubmitMetaChange,
   onSubmitGrade,
 }: PunctuationDrillCardProps) {
   const candidateSlots = useMemo(
@@ -48,32 +65,39 @@ export function PunctuationDrillCard({
   const canUseSlotsMode = candidateSlots.length > 0;
   const effectiveSubMode: PunctuationSubMode =
     subMode === 'slots' && canUseSlotsMode ? 'slots' : 'free';
+  const hasPinyinData = drill.context_pinyin.length > 0;
 
   const [userBreaks, setUserBreaks] = useState<number[]>([]);
-  const [usedHint, setUsedHint] = useState(false);
+  const [revealedClueCount, setRevealedClueCount] = useState(0);
   const [gradeResult, setGradeResult] = useState<PunctuationGradeResult | null>(null);
 
   useEffect(() => {
     setUserBreaks([]);
-    setUsedHint(false);
+    setRevealedClueCount(0);
     setGradeResult(null);
   }, [drill.drill_id]);
+
+  const hintPenalized = shouldPenalizePunctuationHint(drill.clue_spans.length, revealedClueCount);
 
   const tokens = useMemo(
     () => tokenizeSentenceWithRuby(drill.raw_text, null, drill.context_pinyin),
     [drill.raw_text, drill.context_pinyin]
   );
 
+  const visibleClues = useMemo(
+    () => (hasSubmitted ? drill.clue_spans : drill.clue_spans.slice(0, revealedClueCount)),
+    [drill.clue_spans, hasSubmitted, revealedClueCount]
+  );
+
   const clueIndexSet = useMemo(() => {
     const set = new Set<number>();
-    if (!usedHint && !hasSubmitted) return set;
-    for (const clue of drill.clue_spans) {
+    for (const clue of visibleClues) {
       for (let idx = clue.span[0]; idx < clue.span[1]; idx += 1) {
         set.add(idx);
       }
     }
     return set;
-  }, [drill.clue_spans, usedHint, hasSubmitted]);
+  }, [visibleClues]);
 
   const slotLabelByBreakIndex = useMemo(() => {
     const map = new Map<number, string>();
@@ -92,29 +116,58 @@ export function PunctuationDrillCard({
     );
   };
 
-  const handleTriggerHint = () => {
-    if (usedHint) return;
-    setUsedHint(true);
-    onHintUsed();
-  };
+  const handleTriggerHint = useCallback(() => {
+    if (hasSubmitted || revealedClueCount >= drill.clue_spans.length) return;
+    const nextCount = revealedClueCount + 1;
+    setRevealedClueCount(nextCount);
+    const nextPenalized = shouldPenalizePunctuationHint(drill.clue_spans.length, nextCount);
+    onHintPenaltyChange?.(nextPenalized);
+    if (nextPenalized) {
+      onHintUsed();
+    }
+  }, [hasSubmitted, revealedClueCount, drill.clue_spans.length, onHintPenaltyChange, onHintUsed]);
 
-  const handleSubmit = () => {
-    if (hasSubmitted) return;
+  const handleSubmit = useCallback(() => {
+    if (hasSubmitted || userBreaks.length === 0) return;
     const res = gradePunctuationDrill({
       rawText: drill.raw_text,
       breakIndices: drill.break_indices,
       acceptableExtraBreaks: drill.acceptable_extra_breaks,
       userBreaks,
-      usedHint,
+      usedHint: hintPenalized,
       elapsedMs: getElapsedMs(),
     });
     setGradeResult(res);
     onSubmitGrade({
       isCorrect: res.isCorrect,
       rating: res.rating,
-      usedHint,
+      usedHint: hintPenalized,
     });
-  };
+  }, [
+    hasSubmitted,
+    userBreaks,
+    drill.raw_text,
+    drill.break_indices,
+    drill.acceptable_extra_breaks,
+    hintPenalized,
+    getElapsedMs,
+    onSubmitGrade,
+  ]);
+
+  useEffect(() => {
+    if (submitRef) submitRef.current = handleSubmit;
+  }, [submitRef, handleSubmit]);
+
+  useEffect(() => {
+    if (hintRef) hintRef.current = handleTriggerHint;
+  }, [hintRef, handleTriggerHint]);
+
+  useEffect(() => {
+    onSubmitMetaChange?.({
+      canSubmit: userBreaks.length > 0 && !hasSubmitted,
+      label: `提交断句答案（已选 ${userBreaks.length} 处）`,
+    });
+  }, [userBreaks.length, hasSubmitted, onSubmitMetaChange]);
 
   const selectedSet = new Set(userBreaks);
   const requiredSet = new Set(drill.break_indices);
@@ -149,10 +202,10 @@ export function PunctuationDrillCard({
             type="button"
             disabled={hasSubmitted}
             onClick={() => onSubModeChange('free')}
-            className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all ${
+            className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-all ${
               effectiveSubMode === 'free'
-                ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] shadow-sm font-semibold'
-                : 'text-[var(--sd-text-secondary)]'
+                ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-primary)] shadow-sm font-semibold'
+                : 'border-transparent text-[var(--sd-text-secondary)]'
             }`}
           >
             自由插 /
@@ -161,10 +214,10 @@ export function PunctuationDrillCard({
             type="button"
             disabled={hasSubmitted || !canUseSlotsMode}
             onClick={() => onSubModeChange('slots')}
-            className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all disabled:opacity-40 ${
+            className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-all disabled:opacity-40 ${
               effectiveSubMode === 'slots'
-                ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] shadow-sm font-semibold'
-                : 'text-[var(--sd-text-secondary)]'
+                ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-primary)] shadow-sm font-semibold'
+                : 'border-transparent text-[var(--sd-text-secondary)]'
             }`}
           >
             新高考 A–H 涂卡
@@ -247,7 +300,7 @@ export function PunctuationDrillCard({
                       type="button"
                       onClick={() => toggleBreak(breakIdx)}
                       aria-label={`涂卡位 ${slotLetter}`}
-                      className={`inline-flex items-center justify-center min-w-[26px] h-7 px-1 mx-0.5 text-xs font-bold rounded-md border transition-all ${
+                      className={`inline-flex items-center justify-center self-center min-w-[26px] h-7 px-1 mx-0.5 text-xs font-bold rounded-md border transition-all leading-none ${
                         isSelected
                           ? 'bg-[var(--sd-primary)] text-[var(--sd-on-primary)] border-[var(--sd-primary)] scale-105'
                           : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)] hover:border-[var(--sd-primary)]'
@@ -263,10 +316,10 @@ export function PunctuationDrillCard({
                     type="button"
                     onClick={() => toggleBreak(breakIdx)}
                     aria-label={`字缝 ${breakIdx}${isSelected ? ' 已断' : ''}`}
-                    className={`inline-flex items-center justify-center min-w-[18px] h-8 px-0.5 mx-0.5 rounded transition-all ${
+                    className={`inline-flex items-center justify-center self-center min-w-[28px] h-9 px-1 mx-0.5 rounded-md transition-all ${
                       isSelected
                         ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] font-bold text-lg'
-                        : 'text-[var(--sd-text-muted)]/50 hover:text-[var(--sd-primary)] hover:bg-[var(--sd-surface-variant)] text-sm'
+                        : 'text-[var(--sd-text-muted)]/60 hover:text-[var(--sd-primary)] hover:bg-[var(--sd-surface-variant)] text-sm'
                     }`}
                   >
                     {isSelected ? '/' : '·'}
@@ -276,7 +329,7 @@ export function PunctuationDrillCard({
             }
 
             return (
-              <span key={idx} className="inline-flex items-end">
+              <span key={idx} className="inline-flex items-center">
                 <span
                   className={`inline-flex flex-col items-center px-0.5 rounded ${
                     isClueChar
@@ -322,14 +375,21 @@ export function PunctuationDrillCard({
           </div>
         )}
 
-        {/* Hint clues when revealed or submitted */}
-        {(usedHint || hasSubmitted) && drill.clue_spans.length > 0 && (
+        {/* Hint clues when revealed step-by-step or after submit */}
+        {visibleClues.length > 0 && (
           <div className="pt-2 border-t border-[var(--sd-divider)] space-y-1.5">
-            <div className="text-xs font-semibold text-[var(--sd-highlight-target)]">
-              断句关键线索（{drill.clue_spans.length} 条）
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[var(--sd-highlight-target)]">
+              <span>
+                断句关键线索（{visibleClues.length} / {drill.clue_spans.length} 条）
+              </span>
+              {!hasSubmitted && drill.clue_spans.length >= 2 && revealedClueCount === 1 && (
+                <span className="text-[11px] font-normal text-[var(--sd-success)]">
+                  轻度启发 · 不扣分
+                </span>
+              )}
             </div>
             <div className="space-y-1">
-              {drill.clue_spans.map((clue, idx) => {
+              {visibleClues.map((clue, idx) => {
                 const seg = Array.from(drill.raw_text).slice(clue.span[0], clue.span[1]).join('');
                 return (
                   <div
@@ -364,24 +424,31 @@ export function PunctuationDrillCard({
             </button>
             <button
               type="button"
+              disabled={!hasPinyinData}
               onClick={onTogglePinyin}
-              className="min-h-[38px] px-2.5 border border-[var(--sd-border)] text-xs text-[var(--sd-text-secondary)] rounded-lg"
+              className="min-h-[38px] px-2.5 border border-[var(--sd-border)] text-xs text-[var(--sd-text-secondary)] rounded-lg disabled:opacity-45"
             >
-              {showPinyin ? '隐藏注音' : '显示注音'}
+              {!hasPinyinData ? '无生僻注音' : showPinyin ? '隐藏注音' : '显示注音'}
             </button>
           </div>
 
           {!hasSubmitted && (
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleTriggerHint}
-                disabled={usedHint}
-                className="min-h-[38px] px-3 border border-[var(--sd-border)] text-xs text-[var(--sd-text-secondary)] inline-flex items-center gap-1 rounded-lg disabled:opacity-50"
-              >
-                <HelpCircle className="w-3.5 h-3.5" />
-                {usedHint ? '已提示线索' : '思路提示'}
-              </button>
+              {drill.clue_spans.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleTriggerHint}
+                  disabled={revealedClueCount >= drill.clue_spans.length}
+                  className="min-h-[38px] px-3 border border-[var(--sd-border)] text-xs text-[var(--sd-text-secondary)] inline-flex items-center gap-1 rounded-lg disabled:opacity-50"
+                >
+                  <HelpCircle className="w-3.5 h-3.5" />
+                  {revealedClueCount === 0
+                    ? '思路提示'
+                    : revealedClueCount < drill.clue_spans.length
+                      ? `再看提示 (${revealedClueCount}/${drill.clue_spans.length})`
+                      : `已全部提示 (${revealedClueCount}/${drill.clue_spans.length})`}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setUserBreaks([])}
@@ -396,8 +463,8 @@ export function PunctuationDrillCard({
         </div>
       </section>
 
-      {/* Pre-answer Submit Button */}
-      {!hasSubmitted && (
+      {/* Pre-answer Submit Button (hidden when StudyPage renders unified footer) */}
+      {!hasSubmitted && !hideInternalSubmit && (
         <button
           type="button"
           onClick={() => handleSubmit()}
@@ -447,9 +514,14 @@ export function PunctuationDrillCard({
             {drill.punctuated_text}
           </div>
 
-          <p className="text-sm leading-relaxed text-[var(--sd-text-primary)]">
-            译文：{drill.translation}
-          </p>
+          {(() => {
+            const tr = formatTranslationDisplay(drill.translation);
+            return (
+              <p className="text-sm leading-relaxed text-[var(--sd-text-primary)]">
+                {tr.label}：{tr.displayText}
+              </p>
+            );
+          })()}
         </section>
       )}
     </div>

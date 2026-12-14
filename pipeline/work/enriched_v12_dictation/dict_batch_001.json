@@ -1,0 +1,1754 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_001",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_lunyushierzhang_001",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子用“______，______？______，______？”表达学习温习之悦与迎接远方挚友的欢喜。",
+      "quote_text": "学而时习之，不亦说乎？有朋自远方来，不亦乐乎？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "说",
+          "distractors": [
+            "悦",
+            "阅",
+            "设"
+          ],
+          "tip": "通“悦”，表愉快；默写须写原字“说”，勿改作“悦”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "乎",
+          "distractors": [
+            "呼",
+            "于",
+            "夫"
+          ],
+          "tip": "反问句末语气词，注意与“呼”“夫”区分。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "乐",
+          "distractors": [
+            "悦",
+            "欣",
+            "欢"
+          ],
+          "tip": "后句用“乐”，切勿与前句“说”混淆。"
+        }
+      ],
+      "translation": "学习后按时温习，不是很愉快吗？有志同道合的朋友从远方来，不是很快乐吗？",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "同“悦”，愉快"
+        }
+      ],
+      "tts_text": "学而时习之，不亦悦乎？有朋自远方来，不亦乐乎？",
+      "audio_key": "d_dict_lunyushierzhang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_002",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，曾子以“______：______？______？______？”自述每日从尽心办事、诚实待友、温习旧业三方面自我检视。",
+      "quote_text": "吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "省",
+          "distractors": [
+            "醒",
+            "审",
+            "浅"
+          ],
+          "tip": "“三省”指多次自我反省，勿误作“醒”或“审”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "谋",
+          "distractors": [
+            "某",
+            "媒",
+            "模"
+          ],
+          "tip": "“为人谋”指替人谋划办事，从言部。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "char": "传",
+          "distractors": [
+            "转",
+            "傅",
+            "专"
+          ],
+          "tip": "此处指老师传授的知识，作名词。"
+        }
+      ],
+      "translation": "我每天多次反省自己：替别人办事是不是尽心竭力了呢？同朋友交往是不是诚实呢？老师传授的知识是不是复习了呢？",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "省",
+          "pinyin": "xǐng",
+          "note": "自我检查、反省"
+        },
+        {
+          "index": 24,
+          "char": "传",
+          "pinyin": "chuán",
+          "note": "老师传授的知识"
+        }
+      ],
+      "tts_text": "吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？",
+      "audio_key": "d_dict_lunyushierzhang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_003",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子指出“______，______”，强调复习旧业并从中获得新体会，是胜任师长之道。",
+      "quote_text": "温故而知新，可以为师矣。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "温",
+          "distractors": [
+            "瘟",
+            "蕴",
+            "湿"
+          ],
+          "tip": "“温”有温习义，三点水旁，勿与“蕴”混。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "矣",
+          "distractors": [
+            "以",
+            "已",
+            "也"
+          ],
+          "tip": "句末语气词“矣”表推断，易误写为“也”。"
+        }
+      ],
+      "translation": "温习学过的知识，可以得到新的理解和体会，就可以凭借这一点做老师了。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "温故而知新，可以为师矣。",
+      "audio_key": "d_dict_lunyushierzhang_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_004",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子以“______，______”精辟阐明阅读与思考必须相辅相成、缺一不可的道理。",
+      "quote_text": "学而不思则罔，思而不学则殆。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "罔",
+          "distractors": [
+            "惘",
+            "网",
+            "冈"
+          ],
+          "tip": "“罔”从网亡声，意为迷茫，勿加竖心旁。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "殆",
+          "distractors": [
+            "怠",
+            "台",
+            "治"
+          ],
+          "tip": "“殆”为歹字旁，表疑惑；勿误作“怠”。"
+        }
+      ],
+      "translation": "只读书却不思考，就会感到迷茫而无所适从；只空想却不读书，就会疑惑。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "罔",
+          "pinyin": "wǎng",
+          "note": "迷惑，迷茫而无所适从"
+        },
+        {
+          "index": 12,
+          "char": "殆",
+          "pinyin": "dài",
+          "note": "疑惑"
+        }
+      ],
+      "tts_text": "学而不思则罔，思而不学则殆。",
+      "audio_key": "d_dict_lunyushierzhang_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_005",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子用“______，______”层层递进，点出对学问“懂得—喜爱—乐在其中”的三重境界。",
+      "quote_text": "知之者不如好之者，好之者不如乐之者。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "知",
+          "distractors": [
+            "智",
+            "枝",
+            "致"
+          ],
+          "tip": "此处“知”指懂得、了解，勿写作“智”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "好",
+          "distractors": [
+            "号",
+            "耗",
+            "浩"
+          ],
+          "tip": "“好”读 hào，意为喜爱，构成递进。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "乐",
+          "distractors": [
+            "悦",
+            "跃",
+            "洛"
+          ],
+          "tip": "“乐之者”指以之为乐的人，勿误作“悦”。"
+        }
+      ],
+      "translation": "懂得学问的人不如喜爱它的人，喜爱它的人不如以它为快乐的人。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "好",
+          "pinyin": "hào",
+          "note": "喜爱、爱好"
+        },
+        {
+          "index": 9,
+          "char": "好",
+          "pinyin": "hào",
+          "note": "喜爱、爱好"
+        },
+        {
+          "index": 14,
+          "char": "乐",
+          "pinyin": "lè",
+          "note": "以……为快乐"
+        }
+      ],
+      "tts_text": "知之者不如号之者，号之者不如乐之者。",
+      "audio_key": "d_dict_lunyushierzhang_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_006",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子以“______，______。______，______。”告诫世人要谦虚好学，见贤思齐并反躬自省。",
+      "quote_text": "三人行，必有我师焉。择其善者而从之，其不善者而改之。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "焉",
+          "distractors": [
+            "然",
+            "也",
+            "矣"
+          ],
+          "tip": "句末兼词“焉”表“在其中”，勿漏勿错。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "择",
+          "distractors": [
+            "泽",
+            "译",
+            "绎"
+          ],
+          "tip": "“择”为提手旁，表选择；勿误作“泽”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "善",
+          "distractors": [
+            "缮",
+            "膳",
+            "擅"
+          ],
+          "tip": "“善者”指优点，勿误作形近字“缮”。"
+        }
+      ],
+      "translation": "几个人一起走路，其中必定有可以做我老师的人。我选择他的优点来学习，看到他有缺点就对照自己改正。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "三人行，必有我师焉。择其善者而从之，其不善者而改之。",
+      "audio_key": "d_dict_lunyushierzhang_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_007",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子立于河畔，以“______，______”感叹光阴如流水一去不返、永不停歇。",
+      "quote_text": "逝者如斯夫，不舍昼夜。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "逝",
+          "distractors": [
+            "誓",
+            "势",
+            "世"
+          ],
+          "tip": "“逝”为走之底，指时光消逝，勿误作“誓”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "斯",
+          "distractors": [
+            "嘶",
+            "撕",
+            "期"
+          ],
+          "tip": "“斯”指“这”，勿加口旁或提手旁。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "舍",
+          "distractors": [
+            "射",
+            "社",
+            "赦"
+          ],
+          "tip": "“不舍”即不停歇、不舍弃，非“射”。"
+        }
+      ],
+      "translation": "消逝的时光就像这河水一样啊，日夜不停地流淌。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "夫",
+          "pinyin": "fú",
+          "note": "句末语气词，表感叹"
+        },
+        {
+          "index": 7,
+          "char": "舍",
+          "pinyin": "shě",
+          "note": "舍弃，停止"
+        }
+      ],
+      "tts_text": "逝者如斯夫，不舍昼夜。",
+      "audio_key": "d_dict_lunyushierzhang_007",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_008",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子用“______，______”鲜明对比军队统帅与普通人的信念，强调志向不可强夺。",
+      "quote_text": "三军可夺帅也，匹夫不可夺志也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "帅",
+          "distractors": [
+            "师",
+            "率",
+            "刷"
+          ],
+          "tip": "“主帅”无撇上横，勿与“师”字混淆。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "匹",
+          "distractors": [
+            "区",
+            "巨",
+            "必"
+          ],
+          "tip": "“匹夫”指普通人，注意笔顺与字形。"
+        }
+      ],
+      "translation": "军队的主帅可以被夺走，但普通人的志向却不能被强行改变。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "三军可夺帅也，匹夫不可夺志也。",
+      "audio_key": "d_dict_lunyushierzhang_008",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_009",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，子夏以“______，______，______”指出广博求知、立定心志、恳切发问、切近思索即可涵养仁德。",
+      "quote_text": "博学而笃志，切问而近思，仁在其中矣。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "笃",
+          "distractors": [
+            "驾",
+            "骂",
+            "督"
+          ],
+          "tip": "“笃”从竹马声，表坚定，勿误作“督”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "切",
+          "distractors": [
+            "窃",
+            "砌",
+            "彻"
+          ],
+          "tip": "“切问”指恳切发问，勿写作“窃”或“彻”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "矣",
+          "distractors": [
+            "以",
+            "已",
+            "也"
+          ],
+          "tip": "句末语气词“矣”表肯定，勿误作“也”。"
+        }
+      ],
+      "translation": "广泛学习且坚定志向，恳切地发问求教，多思考当前的事情，仁德就在这当中了。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "笃",
+          "pinyin": "dǔ",
+          "note": "坚定"
+        }
+      ],
+      "tts_text": "博学而笃志，切问而近思，仁在其中矣。",
+      "audio_key": "d_dict_lunyushierzhang_009",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiezishu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《诫子书》中，诸葛亮开篇便用“______，______”凝练概括君子修养身心与培养品德的根本途径。",
+      "quote_text": "静以修身，俭以养德。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "静",
+          "distractors": [
+            "净",
+            "镜",
+            "竞"
+          ],
+          "tip": "“静”指宁静专一，青字旁，勿误作“净”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "俭",
+          "distractors": [
+            "检",
+            "险",
+            "剑"
+          ],
+          "tip": "“俭”指节俭，单人旁，勿误作“检”。"
+        }
+      ],
+      "translation": "以宁静来修养身心，以节俭来培养品德。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "静以修身，俭以养德。",
+      "audio_key": "d_dict_jiezishu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiezishu_002",
+      "genre": "prose",
+      "scenario_prompt": "在《诫子书》中，诸葛亮用“______，______”阐述内心恬淡与心境沉静对于立志和远行的决定作用。",
+      "quote_text": "非淡泊无以明志，非宁静无以致远。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "淡",
+          "distractors": [
+            "担",
+            "但",
+            "谈"
+          ],
+          "tip": "“淡泊”指不慕名利，前字从水。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "泊",
+          "distractors": [
+            "薄",
+            "博",
+            "柏"
+          ],
+          "tip": "“泊”读 bó，勿误作“薄”或“博”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "致",
+          "distractors": [
+            "至",
+            "志",
+            "制"
+          ],
+          "tip": "“致远”意为达到远大目标，非“至”。"
+        }
+      ],
+      "translation": "不内心恬淡就无法明确志向，不宁静专一就无法达到远大目标。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "泊",
+          "pinyin": "bó",
+          "note": "淡泊，内心恬淡"
+        }
+      ],
+      "tts_text": "非淡泊无以明志，非宁静无以致远。",
+      "audio_key": "d_dict_jiezishu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiezishu_003",
+      "genre": "prose",
+      "scenario_prompt": "在《诫子书》中，诸葛亮从反面劝诫儿子，用“______，______”警示放纵懈怠与轻薄浮躁的危害。",
+      "quote_text": "淫慢则不能励精，险躁则不能治性。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "淫",
+          "distractors": [
+            "盈",
+            "阴",
+            "隐"
+          ],
+          "tip": "“淫慢”指放纵懈怠，三点水旁。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "励",
+          "distractors": [
+            "厉",
+            "历",
+            "力"
+          ],
+          "tip": "“励精”表振奋精神，右从“力”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "躁",
+          "distractors": [
+            "燥",
+            "噪",
+            "操"
+          ],
+          "tip": "“险躁”指轻薄浮躁，足字旁，非火旁。"
+        }
+      ],
+      "translation": "放纵懈怠就无法振奋精神，轻薄浮躁就不能修养性情。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "躁",
+          "pinyin": "zào",
+          "note": "浮躁、急躁"
+        }
+      ],
+      "tts_text": "淫慢则不能励精，险躁则不能治性。",
+      "audio_key": "d_dict_jiezishu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_sunquanquanxue_001",
+      "genre": "prose",
+      "scenario_prompt": "在《孙权劝学》中，吕蒙面对鲁肃的赞叹，用“______，______，______！”自信回应自己短时间内的巨大进步。",
+      "quote_text": "士别三日，即更刮目相待，大兄何见事之晚乎！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "即",
+          "distractors": [
+            "既",
+            "计",
+            "记"
+          ],
+          "tip": "“即更”指就应当重新，右为单耳刀。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "更",
+          "distractors": [
+            "耕",
+            "经",
+            "庚"
+          ],
+          "tip": "“更”此处读 gēng，意为“另、重新”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "刮",
+          "distractors": [
+            "括",
+            "乱",
+            "扩"
+          ],
+          "tip": "“刮目相待”从刀，喻拭目重看。"
+        }
+      ],
+      "translation": "有志之士分别几天，就应该重新用新的眼光来看待，长兄怎么认清事物这么晚呢！",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "更",
+          "pinyin": "gēng",
+          "note": "另，另外、重新"
+        }
+      ],
+      "tts_text": "士别三日，即耕刮目相待，大兄何见事之晚乎！",
+      "audio_key": "d_dict_sunquanquanxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_loushiming_001",
+      "genre": "prose",
+      "scenario_prompt": "在《陋室铭》中，刘禹锡开篇以山水设喻，“______，______。______，______。”为引出居室不陋的立意蓄势。",
+      "quote_text": "山不在高，有仙则名。水不在深，有龙则灵。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "仙",
+          "distractors": [
+            "先",
+            "山",
+            "迁"
+          ],
+          "tip": "“有仙则名”指仙人，单人旁。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "名",
+          "distractors": [
+            "明",
+            "铭",
+            "鸣"
+          ],
+          "tip": "“名”意为出名、著名，勿写作“明”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "灵",
+          "distractors": [
+            "凌",
+            "令",
+            "林"
+          ],
+          "tip": "“有龙则灵”表灵异，注意下部“火”形。"
+        }
+      ],
+      "translation": "山不在于高，有仙人居住就出名；水不在于深，有龙潜藏就显得灵异。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "山不在高，有仙则名。水不在深，有龙则灵。",
+      "audio_key": "d_dict_loushiming_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_loushiming_002",
+      "genre": "prose",
+      "scenario_prompt": "在《陋室铭》中，刘禹锡点明全文主旨的句子是“______，______”，道出居所虽简而品德芳洁。",
+      "quote_text": "斯是陋室，惟吾德馨。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "斯",
+          "distractors": [
+            "此",
+            "思",
+            "私"
+          ],
+          "tip": "“斯”为文言指示代词“这”，勿作“此”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "惟",
+          "distractors": [
+            "唯",
+            "维",
+            "为"
+          ],
+          "tip": "教材原文作竖心旁“惟”，勿误作“唯”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "馨",
+          "distractors": [
+            "辛",
+            "欣",
+            "心"
+          ],
+          "tip": "“德馨”指品德高尚，下部为“香”。"
+        }
+      ],
+      "translation": "这是简陋的屋子，只是我品德高尚（就不觉得简陋了）。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "馨",
+          "pinyin": "xīn",
+          "note": "香气远播，指品德美好"
+        }
+      ],
+      "tts_text": "斯是陋室，惟吾德馨。",
+      "audio_key": "d_dict_loushiming_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_loushiming_003",
+      "genre": "prose",
+      "scenario_prompt": "在《陋室铭》中，刘禹锡用“______，______”对偶写景，勾勒出居所清幽寂静、绿意盎然的环境。",
+      "quote_text": "苔痕上阶绿，草色入帘青。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "苔",
+          "distractors": [
+            "台",
+            "胎",
+            "抬"
+          ],
+          "tip": "“苔”指苔藓，草字头，勿漏偏旁。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "阶",
+          "distractors": [
+            "皆",
+            "街",
+            "借"
+          ],
+          "tip": "“上阶绿”指台阶，左耳旁。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "帘",
+          "distractors": [
+            "廉",
+            "连",
+            "怜"
+          ],
+          "tip": "“入帘青”指竹帘，竹字头，勿误作“廉”。"
+        }
+      ],
+      "translation": "苔藓的痕迹长上台阶显得碧绿，草色映入竹帘使屋里一片青翠。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "苔",
+          "pinyin": "tái",
+          "note": "青苔"
+        }
+      ],
+      "tts_text": "苔痕上阶绿，草色入帘青。",
+      "audio_key": "d_dict_loushiming_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_loushiming_004",
+      "genre": "prose",
+      "scenario_prompt": "在《陋室铭》中，刘禹锡通过“______，______”描绘来往宾客皆为博学之士、不杂俗人的高雅交游。",
+      "quote_text": "谈笑有鸿儒，往来无白丁。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "鸿",
+          "distractors": [
+            "红",
+            "宏",
+            "洪"
+          ],
+          "tip": "“鸿儒”的“鸿”指大、博，左从三点水。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "儒",
+          "distractors": [
+            "需",
+            "濡",
+            "懦"
+          ],
+          "tip": "“儒”为单人旁，指读书人，勿误作“需”。"
+        }
+      ],
+      "translation": "到这里谈笑的都是学识渊博的人，交往的没有平民庸俗之辈。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "儒",
+          "pinyin": "rú",
+          "note": "鸿儒，博学的人"
+        }
+      ],
+      "tts_text": "谈笑有鸿儒，往来无白丁。",
+      "audio_key": "d_dict_loushiming_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_loushiming_005",
+      "genre": "prose",
+      "scenario_prompt": "在《陋室铭》中，刘禹锡以“______，______”从反面写自己远离世俗喧嚣与公务劳顿的惬意生活。",
+      "quote_text": "无丝竹之乱耳，无案牍之劳形。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "案",
+          "distractors": [
+            "暗",
+            "岸",
+            "按"
+          ],
+          "tip": "“案牍”指官府公文，下从“木”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "牍",
+          "distractors": [
+            "读",
+            "独",
+            "犊"
+          ],
+          "tip": "“牍”为片字旁，指文书木简，勿作“读”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "形",
+          "distractors": [
+            "型",
+            "行",
+            "刑"
+          ],
+          "tip": "“劳形”指使身体劳累，勿误作“行”。"
+        }
+      ],
+      "translation": "没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "牍",
+          "pinyin": "dú",
+          "note": "案牍，官府文书"
+        }
+      ],
+      "tts_text": "无丝竹之乱耳，无案牍之劳形。",
+      "audio_key": "d_dict_loushiming_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_ailianshuo_001",
+      "genre": "prose",
+      "scenario_prompt": "在《爱莲说》中，周敦颐以“______，______”赞美莲花身处污浊却洁身自好、经清水洗礼而不显妖冶的品格。",
+      "quote_text": "予独爱莲之出淤泥而不染，濯清涟而不妖",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "淤",
+          "distractors": [
+            "瘀",
+            "于",
+            "余"
+          ],
+          "tip": "“淤泥”指水底污泥，三点水旁。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "濯",
+          "distractors": [
+            "擢",
+            "跃",
+            "耀"
+          ],
+          "tip": "“濯”为三点水，意为洗涤，勿误作“擢”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "涟",
+          "distractors": [
+            "连",
+            "莲",
+            "怜"
+          ],
+          "tip": "“清涟”指清澈水波，三点水旁。"
+        }
+      ],
+      "translation": "我唯独喜爱莲花从淤泥里长出来却不被沾染，经过清水的洗涤却不显得妖艳。",
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "濯",
+          "pinyin": "zhuó",
+          "note": "洗涤"
+        },
+        {
+          "index": 14,
+          "char": "涟",
+          "pinyin": "lián",
+          "note": "清澈的水波"
+        }
+      ],
+      "tts_text": "予独爱莲之出淤泥而不染，濯清涟而不妖",
+      "audio_key": "d_dict_ailianshuo_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_ailianshuo_002",
+      "genre": "prose",
+      "scenario_prompt": "在《爱莲说》中，周敦颐继续以“______，______，______，______，______。”刻画莲花正直挺立、芬芳高洁、令人敬重而不可轻慢的君子形象。",
+      "quote_text": "中通外直，不蔓不枝，香远益清，亭亭净植，可远观而不可亵玩焉。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "蔓",
+          "distractors": [
+            "漫",
+            "慢",
+            "曼"
+          ],
+          "tip": "“不蔓不枝”指不生枝蔓，草字头。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "益",
+          "distractors": [
+            "意",
+            "溢",
+            "易"
+          ],
+          "tip": "“益清”意为越发清芬，勿误作“溢”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "植",
+          "distractors": [
+            "直",
+            "置",
+            "值"
+          ],
+          "tip": "“净植”指洁净竖立，木字旁。"
+        },
+        {
+          "span": [
+            26,
+            27
+          ],
+          "char": "亵",
+          "distractors": [
+            "泄",
+            "泻",
+            "谢"
+          ],
+          "tip": "“亵玩”指轻慢玩弄，上执下衣，极易写错。"
+        }
+      ],
+      "translation": "它的茎内空外直，不生蔓不长枝，香气传得越远越显得清芬，笔直洁净地立在水中，只可以从远处观赏，却不可以靠近去轻慢地玩弄它啊。",
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 26,
+          "char": "亵",
+          "pinyin": "xiè",
+          "note": "亲近而不庄重"
+        }
+      ],
+      "tts_text": "中通外直，不蔓不枝，香远益清，亭亭净植，可远观而不可亵玩焉。",
+      "audio_key": "d_dict_ailianshuo_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mulanshi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《木兰诗》中，写木兰不远万里急赴战阵、疾速越过重重山岭关隘的诗句是“______，______”。",
+      "quote_text": "万里赴戎机，关山度若飞。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "赴",
+          "distractors": [
+            "赋",
+            "负",
+            "附"
+          ],
+          "tip": "“赴”从走卜声，意为奔赴战场。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "戎",
+          "distractors": [
+            "戒",
+            "成",
+            "戊"
+          ],
+          "tip": "“戎机”指战事，勿与“戒”字混淆。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "度",
+          "distractors": [
+            "渡",
+            "镀",
+            "肚"
+          ],
+          "tip": "“关山度”指越过，勿误加三点水。"
+        }
+      ],
+      "translation": "不远万里奔赴战场，飞速越过重重关隘和山岭。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "戎",
+          "pinyin": "róng",
+          "note": "戎机，战事"
+        }
+      ],
+      "tts_text": "万里赴戎机，关山度若飞。",
+      "audio_key": "d_dict_mulanshi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mulanshi_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《木兰诗》中，诗人用“______，______”以视觉与听觉交融的手法，渲染边塞夜晚严寒清冷的军旅氛围。",
+      "quote_text": "朔气传金柝，寒光照铁衣。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "朔",
+          "distractors": [
+            "塑",
+            "溯",
+            "槊"
+          ],
+          "tip": "“朔气”指北方寒气，右为“月”，勿作“槊”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "柝",
+          "distractors": [
+            "析",
+            "折",
+            "诉"
+          ],
+          "tip": "“金柝”指打更梆子，木旁斥，易误作“析”。"
+        }
+      ],
+      "translation": "北方的寒气传送着打更的梆声，清冷的月光照耀着将士的铠甲。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "朔",
+          "pinyin": "shuò",
+          "note": "北方"
+        },
+        {
+          "index": 4,
+          "char": "柝",
+          "pinyin": "tuò",
+          "note": "打更用的梆子"
+        }
+      ],
+      "tts_text": "朔气传金柝，寒光照铁衣。",
+      "audio_key": "d_dict_mulanshi_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mulanshi_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《木兰诗》中，木兰归家卸甲后，以“______，______”两句生动描摹她恢复女儿身、临窗揽镜梳妆打扮的欢欣情态。",
+      "quote_text": "当窗理云鬓，对镜帖花黄。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "鬓",
+          "distractors": [
+            "宾",
+            "滨",
+            "频"
+          ],
+          "tip": "“云鬓”指柔美鬓发，上为髟，下为宾。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "帖",
+          "distractors": [
+            "贴",
+            "铁",
+            "蝶"
+          ],
+          "tip": "通“贴”，默写须写原字“帖”，勿写作“贴”。"
+        }
+      ],
+      "translation": "对着窗户梳理像云一样柔美的鬓发，对着镜子贴上花黄。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "鬓",
+          "pinyin": "bìn",
+          "note": "耳旁靠脸的头发"
+        },
+        {
+          "index": 8,
+          "char": "帖",
+          "pinyin": "tiē",
+          "note": "同“贴”，粘贴"
+        }
+      ],
+      "tts_text": "当窗理云鬓，对镜贴花黄。",
+      "audio_key": "d_dict_mulanshi_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mulanshi_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《木兰诗》结尾，木兰以兔为喻，“______，______；______，______？”巧妙解答同伴对自己十二年女扮男装毫无察觉的疑惑。",
+      "quote_text": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "朔",
+          "distractors": [
+            "塑",
+            "溯",
+            "数"
+          ],
+          "tip": "“扑朔”指动弹，勿误作“溯”或“塑”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "傍",
+          "distractors": [
+            "旁",
+            "榜",
+            "膀"
+          ],
+          "tip": "“傍地走”意为贴地跑，单人旁。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "辨",
+          "distractors": [
+            "辩",
+            "瓣",
+            "辫"
+          ],
+          "tip": "“辨”指分辨，中间为两点撇点，非言旁。"
+        }
+      ],
+      "translation": "雄兔的两只前脚时常动弹，雌兔的两只眼睛时常眯着；两只兔子贴着地面并排奔跑，怎能分辨出哪只是雄兔哪只是雌兔呢？",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 14,
+          "char": "傍",
+          "pinyin": "bàng",
+          "note": "靠近、贴近"
+        }
+      ],
+      "tts_text": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？",
+      "audio_key": "d_dict_mulanshi_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_sanxia_001",
+      "genre": "prose",
+      "scenario_prompt": "在《三峡》中，郦道元用“______，______，______，______。”极写两岸峰峦连绵险峻、遮天蔽日的雄奇景象。",
+      "quote_text": "重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "嶂",
+          "distractors": [
+            "障",
+            "涨",
+            "彰"
+          ],
+          "tip": "“叠嶂”指如屏山峰，山字旁，勿误作“障”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "蔽",
+          "distractors": [
+            "弊",
+            "憋",
+            "避"
+          ],
+          "tip": "“隐天蔽日”指遮蔽，草字头。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "曦",
+          "distractors": [
+            "稀",
+            "熙",
+            "羲"
+          ],
+          "tip": "“曦月”指日月，日字旁，勿误作“羲”。"
+        }
+      ],
+      "translation": "层层叠叠的悬崖峭壁，把天空和太阳都遮蔽了，如果不是在正午或半夜，就看不见太阳和月亮。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "重",
+          "pinyin": "chóng",
+          "note": "层层叠叠"
+        },
+        {
+          "index": 3,
+          "char": "嶂",
+          "pinyin": "zhàng",
+          "note": "高耸险峻如屏障的山峰"
+        },
+        {
+          "index": 19,
+          "char": "曦",
+          "pinyin": "xī",
+          "note": "日光，此处指太阳"
+        }
+      ],
+      "tts_text": "虫岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。",
+      "audio_key": "d_dict_sanxia_001",
+      "verified": true
+    }
+  ]
+}

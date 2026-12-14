@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_010",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_010.json",
+  "drill_count": 25,
+  "prose_count": 0,
+  "poetry_count": 25,
+  "items": [
+    {
+      "drill_id": "d_dict_wanghaichao_001",
+      "genre": "poetry",
+      "quote_text": "云树绕堤沙，怒涛卷霜雪，天堑无涯。",
+      "source": {
+        "work": "望海潮",
+        "author": "柳永",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "（杭州）是东南（地区）形势重要（交通方便）的地方、三吴的都会，钱塘自古以来就十分繁华。如烟的柳树、彩绘的桥梁，挡风的帘子、翠绿的帐幕，（房屋楼阁）高高低低，大约有十万户人家。茂密高耸的树木环绕着江堤（的沙路），汹涌的江涛卷起（雪白的）浪花，（钱塘江像）天然的壕沟，宽广无边。街市上陈列着珠玉珍宝，家家户户满是绫罗绸缎，（人们）竞相奢华。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "云树绕堤沙，怒涛卷霜雪，天堑无涯。",
+      "audio_key": "d_dict_wanghaichao_001"
+    },
+    {
+      "drill_id": "d_dict_wanghaichao_002",
+      "genre": "poetry",
+      "quote_text": "重湖叠巘清嘉，有三秋桂子，十里荷花。",
+      "source": {
+        "work": "望海潮",
+        "author": "柳永",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "（西湖）里湖外湖与（南北对峙的）重重山峰清秀美好，（秋天）有满山的桂子，夏天有十里的荷花。（晴天）羌笛吹奏，（夜里）采菱的歌声（飘荡），钓鱼的老翁、采莲的姑娘都嬉笑颜开。千名骑兵簇拥着（长官的）高高牙旗，（长官）乘着酒兴听箫鼓的吹奏，吟咏、欣赏（湖光山色中的）烟霞。日后（把这西湖美景）描绘出来（进京献上），回朝（升官）好向（朝廷的）凤池（中人）夸耀。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "重湖叠巘清嘉，有三秋桂子，十里荷花。",
+      "audio_key": "d_dict_wanghaichao_002"
+    },
+    {
+      "drill_id": "d_dict_yangzhouman_001",
+      "genre": "poetry",
+      "quote_text": "自胡马窥江去后，废池乔木，犹厌言兵。",
+      "source": {
+        "work": "扬州慢",
+        "author": "姜夔",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "扬州是淮河东部著名的都城，（这里曾有）竹西亭（那样）幽美的去处，（如今我）解下马鞍稍稍停留在这（旅途）最初的行程中。（昔日游人如织的）春风十里（扬州路），如今长满了青青的荠菜野麦。自从金兵进犯长江（流域）离去以后，废弃的池苑、高大的乔木，（人们）至今还厌恶谈起（那场）战争。渐渐到了黄昏，凄清的号角吹送着寒意，（这声音）回荡在（这座）空城（上空）。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自胡马窥江去后，废池乔木，犹厌言兵。",
+      "audio_key": "d_dict_yangzhouman_001"
+    },
+    {
+      "drill_id": "d_dict_yangzhouman_002",
+      "genre": "poetry",
+      "quote_text": "二十四桥仍在，波心荡、冷月无声。",
+      "source": {
+        "work": "扬州慢",
+        "author": "姜夔",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "杜牧有卓越的鉴赏力，料想今天他重到（扬州）也一定（会）吃惊。纵使（他有）歌咏“豆蔻”（那样）精巧的词才、（“青楼梦好”那样）美妙的诗句，也难以表达（我此刻）深沉的悲情。二十四桥仍然还在，水波荡漾，清冷的月亮（却）寂然无声。想那桥边的红芍药，年复一年，不知是为谁（生长、开放）呢！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "二十四桥仍在，波心荡、冷月无声。",
+      "audio_key": "d_dict_yangzhouman_002"
+    },
+    {
+      "drill_id": "d_dict_guancanghai_001",
+      "genre": "poetry",
+      "quote_text": "水何澹澹，山岛竦峙。",
+      "source": {
+        "work": "观沧海",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "水何澹澹，山岛竦峙。",
+      "audio_key": "d_dict_guancanghai_001"
+    },
+    {
+      "drill_id": "d_dict_guancanghai_002",
+      "genre": "poetry",
+      "quote_text": "日月之行，若出其中；星汉灿烂，若出其里。",
+      "source": {
+        "work": "观沧海",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "日月之行，若出其中；星汉灿烂，若出其里。",
+      "audio_key": "d_dict_guancanghai_002"
+    },
+    {
+      "drill_id": "d_dict_wenwangchanglingzuoq_001",
+      "genre": "poetry",
+      "quote_text": "我寄愁心与明月，随君直到夜郎西。",
+      "source": {
+        "work": "闻王昌龄左迁龙标遥有此寄",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "我寄愁心与明月，随君直到夜郎西。",
+      "audio_key": "d_dict_wenwangchanglingzuoq_001"
+    },
+    {
+      "drill_id": "d_dict_cibeigushanxia_001",
+      "genre": "poetry",
+      "quote_text": "潮平两岸阔，风正一帆悬。",
+      "source": {
+        "work": "次北固山下",
+        "author": "王湾",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "潮平两岸阔，风正一帆悬。",
+      "audio_key": "d_dict_cibeigushanxia_001"
+    },
+    {
+      "drill_id": "d_dict_cibeigushanxia_002",
+      "genre": "poetry",
+      "quote_text": "海日生残夜，江春入旧年。",
+      "source": {
+        "work": "次北固山下",
+        "author": "王湾",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "海日生残夜，江春入旧年。",
+      "audio_key": "d_dict_cibeigushanxia_002"
+    },
+    {
+      "drill_id": "d_dict_tianjingshaqiusi_001",
+      "genre": "poetry",
+      "quote_text": "枯藤老树昏鸦，小桥流水人家，古道西风瘦马。",
+      "source": {
+        "work": "天净沙·秋思",
+        "author": "马致远",
+        "dynasty": "元",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "枯藤老树昏鸦，小桥流水人家，古道西风瘦马。",
+      "audio_key": "d_dict_tianjingshaqiusi_001"
+    },
+    {
+      "drill_id": "d_dict_emeishanyuege_001",
+      "genre": "poetry",
+      "quote_text": "夜发清溪向三峡，思君不见下渝州。",
+      "source": {
+        "work": "峨眉山月歌",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夜发清溪向三峡，思君不见下渝州。",
+      "audio_key": "d_dict_emeishanyuege_001"
+    },
+    {
+      "drill_id": "d_dict_jiangnanfengliguinia_001",
+      "genre": "poetry",
+      "quote_text": "正是江南好风景，落花时节又逢君。",
+      "source": {
+        "work": "江南逢李龟年",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "正是江南好风景，落花时节又逢君。",
+      "audio_key": "d_dict_jiangnanfengliguinia_001"
+    },
+    {
+      "drill_id": "d_dict_yeyujibei_001",
+      "genre": "poetry",
+      "quote_text": "何当共剪西窗烛，却话巴山夜雨时。",
+      "source": {
+        "work": "夜雨寄北",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "何当共剪西窗烛，却话巴山夜雨时。",
+      "audio_key": "d_dict_yeyujibei_001"
+    },
+    {
+      "drill_id": "d_dict_qiuciqiyi_001",
+      "genre": "poetry",
+      "quote_text": "晴空一鹤排云上，便引诗情到碧霄。",
+      "source": {
+        "work": "秋词（其一）",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "晴空一鹤排云上，便引诗情到碧霄。",
+      "audio_key": "d_dict_qiuciqiyi_001"
+    },
+    {
+      "drill_id": "d_dict_shiyiyuesirifengyuda_001",
+      "genre": "poetry",
+      "quote_text": "夜阑卧听风吹雨，铁马冰河入梦来。",
+      "source": {
+        "work": "十一月四日风雨大作（其二）",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夜阑卧听风吹雨，铁马冰河入梦来。",
+      "audio_key": "d_dict_shiyiyuesirifengyuda_001"
+    },
+    {
+      "drill_id": "d_dict_tongguan_001",
+      "genre": "poetry",
+      "quote_text": "河流大野犹嫌束，山入潼关不解平。",
+      "source": {
+        "work": "潼关",
+        "author": "谭嗣同",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "河流大野犹嫌束，山入潼关不解平。",
+      "audio_key": "d_dict_tongguan_001"
+    },
+    {
+      "drill_id": "d_dict_dengyouzhoutaige_001",
+      "genre": "poetry",
+      "quote_text": "念天地之悠悠，独怆然而涕下！",
+      "source": {
+        "work": "登幽州台歌",
+        "author": "陈子昂",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "念天地之悠悠，独怆然而涕下！",
+      "audio_key": "d_dict_dengyouzhoutaige_001"
+    },
+    {
+      "drill_id": "d_dict_wangyue_001",
+      "genre": "poetry",
+      "quote_text": "造化钟神秀，阴阳割昏晓。",
+      "source": {
+        "work": "望岳",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "造化钟神秀，阴阳割昏晓。",
+      "audio_key": "d_dict_wangyue_001"
+    },
+    {
+      "drill_id": "d_dict_wangyue_002",
+      "genre": "poetry",
+      "quote_text": "会当凌绝顶，一览众山小。",
+      "source": {
+        "work": "望岳",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "会当凌绝顶，一览众山小。",
+      "audio_key": "d_dict_wangyue_002"
+    },
+    {
+      "drill_id": "d_dict_dengfeilaifeng_001",
+      "genre": "poetry",
+      "quote_text": "不畏浮云遮望眼，自缘身在最高层。",
+      "source": {
+        "work": "登飞来峰",
+        "author": "王安石",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "不畏浮云遮望眼，自缘身在最高层。",
+      "audio_key": "d_dict_dengfeilaifeng_001"
+    },
+    {
+      "drill_id": "d_dict_youshanxicun_001",
+      "genre": "poetry",
+      "quote_text": "山重水复疑无路，柳暗花明又一村。",
+      "source": {
+        "work": "游山西村",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "山重水复疑无路，柳暗花明又一村。",
+      "audio_key": "d_dict_youshanxicun_001"
+    },
+    {
+      "drill_id": "d_dict_youshanxicun_002",
+      "genre": "poetry",
+      "quote_text": "箫鼓追随春社近，衣冠简朴古风存。",
+      "source": {
+        "work": "游山西村",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "箫鼓追随春社近，衣冠简朴古风存。",
+      "audio_key": "d_dict_youshanxicun_002"
+    },
+    {
+      "drill_id": "d_dict_jihaizashiqiwu_001",
+      "genre": "poetry",
+      "quote_text": "落红不是无情物，化作春泥更护花。",
+      "source": {
+        "work": "己亥杂诗（其五）",
+        "author": "龚自珍",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "落红不是无情物，化作春泥更护花。",
+      "audio_key": "d_dict_jihaizashiqiwu_001"
+    },
+    {
+      "drill_id": "d_dict_poqinhuai_001",
+      "genre": "poetry",
+      "quote_text": "商女不知亡国恨，隔江犹唱后庭花。",
+      "source": {
+        "work": "泊秦淮",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "商女不知亡国恨，隔江犹唱后庭花。",
+      "audio_key": "d_dict_poqinhuai_001"
+    },
+    {
+      "drill_id": "d_dict_jiasheng_001",
+      "genre": "poetry",
+      "quote_text": "可怜夜半虚前席，不问苍生问鬼神。",
+      "source": {
+        "work": "贾生",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "可怜夜半虚前席，不问苍生问鬼神。",
+      "audio_key": "d_dict_jiasheng_001"
+    }
+  ]
+}

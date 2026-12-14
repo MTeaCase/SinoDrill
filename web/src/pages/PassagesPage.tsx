@@ -75,7 +75,14 @@ export function PassagesPage() {
     });
   }, [passages, stageTab, volumeFilter, searchQuery]);
 
-  const missingTextbookPacks = textbookPacks.filter((p) => !installedSet.has(p.pack_id));
+  const missingTextbookPacks = useMemo(() => {
+    return textbookPacks.filter((p) => {
+      if (installedSet.has(p.pack_id)) return false;
+      if (stageTab === 'junior') return p.textbook_volume?.startsWith('g');
+      if (stageTab === 'senior') return p.textbook_volume?.startsWith('hs_');
+      return true;
+    });
+  }, [textbookPacks, installedSet, stageTab]);
 
   const handleInstall = async (packId: string) => {
     const item = textbookPacks.find((p) => p.pack_id === packId);
@@ -92,19 +99,21 @@ export function PassagesPage() {
   };
 
   return (
-    <AppShell>
+    <AppShell wideDesktop>
       <header className="sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm px-4 pt-4 pb-3 space-y-2.5 border-b border-[var(--sd-divider)]">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-lg font-bold font-reading">统编版初高中课文精读</h1>
-          <div className="flex items-center gap-2">
+          <h1 className="text-base sm:text-lg font-bold font-reading whitespace-nowrap">
+            统编版初高中课文精读
+          </h1>
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/bookmarks"
-              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1"
+              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1 whitespace-nowrap"
             >
               <Bookmark className="w-3 h-3" />
               收藏夹（{bookmarksCount ?? 0}）
             </Link>
-            <span className="text-xs text-[var(--sd-text-muted)] tabular-nums hidden sm:inline">
+            <span className="text-xs text-[var(--sd-text-muted)] tabular-nums hidden sm:inline whitespace-nowrap">
               已安装 {passages?.length ?? 0} 篇
             </span>
           </div>
@@ -114,10 +123,10 @@ export function PassagesPage() {
         <div className="relative">
           <Search className="w-4 h-4 text-[var(--sd-text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
-            type="search"
+            type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="搜索篇名、作者或朝代（如：苏轼、岳阳楼记）"
+            placeholder="搜篇名、作者或朝代（如：苏轼）"
             className="w-full min-h-[42px] pl-9 pr-9 text-sm bg-[var(--sd-surface)] border border-[var(--sd-border)] text-[var(--sd-text-primary)] placeholder:text-[var(--sd-text-muted)] focus:outline-none focus:border-[var(--sd-primary)]"
             style={{ borderRadius: 'var(--sd-radius-md)' }}
           />
@@ -159,8 +168,8 @@ export function PassagesPage() {
           })}
         </div>
 
-        {/* Volume Filter Chips */}
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+        {/* Volume Filter Chips (wraps cleanly on desktop, scrollable on mobile) */}
+        <div className="flex gap-1.5 overflow-x-auto lg:flex-wrap lg:overflow-visible pb-0.5">
           {volumeChips.map((chip) => {
             const active = volumeFilter === chip.key;
             return (
@@ -210,7 +219,7 @@ export function PassagesPage() {
 
         {/* Installed Passages List */}
         {filteredPassages.length > 0 ? (
-          <section className="space-y-2">
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
             {filteredPassages.map((p) => {
               const annCount = p.paragraphs.reduce((acc, para) => acc + para.annotations.length, 0);
               return (
@@ -265,7 +274,7 @@ export function PassagesPage() {
                 前往词书书架
               </Link>
             </div>
-            <div className="space-y-2">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
               {missingTextbookPacks.map((pack) => {
                 const isBusy = busyPackId === pack.pack_id;
                 const kb = Math.round(pack.total_size_bytes / 1024);

@@ -1,0 +1,1819 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_005",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_dasimajianyishu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《答司马谏议书》中，王安石以商王迁都的历史典故作比，指出其并不因抱怨者而变更既定计划的两句是“______，______，______”。",
+      "quote_text": "盘庚不为怨者故改其度，度义而后动，是而不见可悔故也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "庚",
+          "distractors": [
+            "更",
+            "耕",
+            "羹"
+          ],
+          "tip": "“盘庚”之“庚”从广，勿误写作“更”或“耕”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "怨",
+          "distractors": [
+            "苑",
+            "冤",
+            "院"
+          ],
+          "tip": "“怨”下从“心”，表怨恨，勿误作“冤”或“苑”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "度",
+          "distractors": [
+            "渡",
+            "踱",
+            "督"
+          ],
+          "tip": "“度义”之“度”读duó，意为考虑、计议，勿误作“渡”。"
+        },
+        {
+          "span": [
+            22,
+            23
+          ],
+          "char": "悔",
+          "distractors": [
+            "诲",
+            "晦",
+            "梅"
+          ],
+          "tip": "“悔”从竖心旁，表后悔，勿误作言字旁“诲”。"
+        }
+      ],
+      "translation": "盘庚不因为有人怨恨的缘故就改变自己的计划，（是因为）考虑到迁都合理然后行动，认定正确就看不出有什么可以后悔的缘故。",
+      "source": {
+        "work": "答司马谏议书",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "度",
+          "pinyin": "duó",
+          "note": "podu:度，意为考虑、计议"
+        }
+      ],
+      "tts_text": "盘庚不为怨者故改其度，夺义而后动，是而不见可悔故也。",
+      "audio_key": "d_dict_dasimajianyishu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《阿房宫赋》开篇，杜牧用极简炼的四组三字短句“______，______；______，______”，高度概括了秦统一天下与大兴土木的巨变。",
+      "quote_text": "六王毕，四海一；蜀山兀，阿房出。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "毕",
+          "distractors": [
+            "蔽",
+            "避",
+            "必"
+          ],
+          "tip": "“毕”意为完结、灭亡，勿误写作“必”或“蔽”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "蜀",
+          "distractors": [
+            "属",
+            "署",
+            "舒"
+          ],
+          "tip": "“蜀”指古蜀地，下为“虫”形，勿误作“属”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "兀",
+          "distractors": [
+            "元",
+            "秃",
+            "无"
+          ],
+          "tip": "“兀”指山顶秃平、树木伐尽，比“元”少一横。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "房",
+          "distractors": [
+            "防",
+            "访",
+            "妨"
+          ],
+          "tip": "“阿房”固定读ē páng，写法仍是“房”字。"
+        }
+      ],
+      "translation": "六国灭亡，天下统一；蜀山的树木被砍伐一空，阿房宫才建成。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "阿",
+          "pinyin": "ē",
+          "note": "统编版高中教材固定注音 ē páng gōng"
+        },
+        {
+          "index": 13,
+          "char": "房",
+          "pinyin": "páng",
+          "note": "统编版高中教材固定注音 ē páng gōng"
+        }
+      ],
+      "tts_text": "六王毕，四海一；蜀山兀，额旁出。",
+      "audio_key": "d_dict_epanggongfu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_002",
+      "genre": "prose",
+      "scenario_prompt": "在《阿房宫赋》中，杜牧巧用设问与比喻，以“______，______？______，______？”描绘宫中跨越水面的长桥和架于半空的楼阁通道。",
+      "quote_text": "长桥卧波，未云何龙？复道行空，不霁何虹？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "卧",
+          "distractors": [
+            "握",
+            "沃",
+            "污"
+          ],
+          "tip": "“卧”从臣从人，写长桥横躺水面之态，勿误作“握”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "复",
+          "distractors": [
+            "覆",
+            "负",
+            "赴"
+          ],
+          "tip": "“复道”指上下双层通道，勿误作“覆”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "霁",
+          "distractors": [
+            "济",
+            "剂",
+            "寄"
+          ],
+          "tip": "“霁”从雨齐声，指雨过天晴，勿误作“济”。"
+        }
+      ],
+      "translation": "长桥横卧在水面上，没有云彩出现，哪里来的龙？楼阁之间的通道架在半空中，没有雨过初晴，哪里来的彩虹？",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 16,
+          "char": "霁",
+          "pinyin": "jì",
+          "note": "雨雪停止、天放晴"
+        }
+      ],
+      "tts_text": "长桥卧波，未云何龙？复道行空，不霁何虹？",
+      "audio_key": "d_dict_epanggongfu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_003",
+      "genre": "prose",
+      "scenario_prompt": "在《阿房宫赋》中，杜牧以“______，______；______，______”两句写宫人清晨对镜梳妆时镜光闪耀、乌发缭绕的画面。",
+      "quote_text": "明星荧荧，开妆镜也；绿云扰扰，梳晓鬟也",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "荧",
+          "distractors": [
+            "莹",
+            "营",
+            "萦"
+          ],
+          "tip": "“荧荧”下从“火”，形容镜光闪烁，勿误作“莹”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "妆",
+          "distractors": [
+            "装",
+            "庄",
+            "壮"
+          ],
+          "tip": "“妆镜”从“女”旁，指梳妆之镜，勿误作“装”。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "鬟",
+          "distractors": [
+            "环",
+            "寰",
+            "圜"
+          ],
+          "tip": "“鬟”从“髟”，指古代妇女环形发髻，勿误作“环”。"
+        }
+      ],
+      "translation": "像明星闪亮，是宫人们打开了梳妆的镜子；像绿云缭绕纷乱，是她们早晨在梳理发鬟。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "鬟",
+          "pinyin": "huán",
+          "note": "环形发髻"
+        }
+      ],
+      "tts_text": "明星荧荧，开妆镜也；绿云扰扰，梳晓鬟也",
+      "audio_key": "d_dict_epanggongfu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_004",
+      "genre": "prose",
+      "scenario_prompt": "在《阿房宫赋》中，杜牧以反问句“______，______？”痛斥秦统治者搜刮民财极端苛细、挥霍起来却毫无节制。",
+      "quote_text": "奈何取之尽锱铢，用之如泥沙？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "奈",
+          "distractors": [
+            "耐",
+            "乃",
+            "柰"
+          ],
+          "tip": "“奈何”表“为什么”，上大下示，勿误作“耐”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "锱",
+          "distractors": [
+            "资",
+            "兹",
+            "滋"
+          ],
+          "tip": "“锱”从金旁，古代极小重量单位，勿误作“资”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "铢",
+          "distractors": [
+            "珠",
+            "株",
+            "诛"
+          ],
+          "tip": "“铢”从金旁，与“锱”连用指一丝一毫，勿误作“珠”。"
+        }
+      ],
+      "translation": "为什么搜刮钱财到了一丝一毫都不放过，用起来却像泥沙那样不珍惜？",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "锱",
+          "pinyin": "zī",
+          "note": "古代极小的重量单位"
+        },
+        {
+          "index": 6,
+          "char": "铢",
+          "pinyin": "zhū",
+          "note": "古代极小的重量单位"
+        }
+      ],
+      "tts_text": "奈何取之尽锱铢，用之如泥沙？",
+      "audio_key": "d_dict_epanggongfu_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_005",
+      "genre": "prose",
+      "scenario_prompt": "在《阿房宫赋》中，杜牧用“______，______，______，______”四个短句凝练概括了秦王朝在起义、破关与大火中迅速覆灭的结局。",
+      "quote_text": "戍卒叫，函谷举，楚人一炬，可怜焦土。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "戍",
+          "distractors": [
+            "戌",
+            "戊",
+            "戎"
+          ],
+          "tip": "“戍”内为点，表守边；牢记口诀“横戌点戍戊中空”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "函",
+          "distractors": [
+            "寒",
+            "含",
+            "涵"
+          ],
+          "tip": "“函谷”指函谷关，勿误作“含”或“涵”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "炬",
+          "distractors": [
+            "巨",
+            "拒",
+            "距"
+          ],
+          "tip": "“炬”从火旁，指火把，勿误作“巨”或“拒”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "焦",
+          "distractors": [
+            "胶",
+            "骄",
+            "交"
+          ],
+          "tip": "“焦土”下为四点底“灬”，表被火烧焦。"
+        }
+      ],
+      "translation": "戍边的士卒呐喊起义，函谷关被攻破，楚人放了一把火，可惜富丽堂皇的阿房宫化为一片焦土。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "戍",
+          "pinyin": "shù",
+          "note": "防守边疆"
+        }
+      ],
+      "tts_text": "戍卒叫，函谷举，楚人一炬，可怜焦土。",
+      "audio_key": "d_dict_epanggongfu_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_006",
+      "genre": "prose",
+      "scenario_prompt": "在《阿房宫赋》中，杜牧一针见血地指出六国与秦朝皆因自身失政而亡的两组判断句是“______，______，______。______，______，______。”",
+      "quote_text": "灭六国者，六国也，非秦也。族秦者，秦也，非天下也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "灭",
+          "distractors": [
+            "蔑",
+            "没",
+            "昧"
+          ],
+          "tip": "“灭”勿漏写中间的“火”字或误作“蔑”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "非",
+          "distractors": [
+            "飞",
+            "菲",
+            "匪"
+          ],
+          "tip": "“非”作否定判断，意为“不是”，勿误作“菲”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "族",
+          "distractors": [
+            "足",
+            "卒",
+            "祖"
+          ],
+          "tip": "“族”在此作动词，意为灭族，勿误作“足”。"
+        }
+      ],
+      "translation": "灭掉六国的，是六国自己，不是秦国。使秦国灭亡的，是秦国自己，不是天下的人民。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "灭六国者，六国也，非秦也。族秦者，秦也，非天下也。",
+      "audio_key": "d_dict_epanggongfu_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_007",
+      "genre": "prose",
+      "scenario_prompt": "在《阿房宫赋》结尾，杜牧以“______，______；______，______”警示当朝统治者：若只哀悼前代覆亡而不引以为戒，便会重蹈覆辙。",
+      "quote_text": "秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "暇",
+          "distractors": [
+            "遐",
+            "瑕",
+            "霞"
+          ],
+          "tip": "“暇”从日旁，指时间空闲，勿误作“遐”或“瑕”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "哀",
+          "distractors": [
+            "衰",
+            "衷",
+            "爱"
+          ],
+          "tip": "“哀”中间是“口”，表哀叹，勿误作“衰”。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "鉴",
+          "distractors": [
+            "见",
+            "键",
+            "剑"
+          ],
+          "tip": "“鉴”本义为镜子，此指引以为戒，下从“金”。"
+        }
+      ],
+      "translation": "秦人来不及为自己哀叹，只好让后世的人为他们哀叹；后世的人哀叹秦人却不引以为鉴，也会使更后世的人再哀叹这后世的人啊。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "暇",
+          "pinyin": "xiá",
+          "note": "空闲"
+        }
+      ],
+      "tts_text": "秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。",
+      "audio_key": "d_dict_epanggongfu_007",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_liuguolun_001",
+      "genre": "prose",
+      "scenario_prompt": "在《六国论》开篇，苏洵便开门见山提出中心论点，指出六国败亡并非武器或战术问题，而是源于割地讨好秦国的句子是“______，______，______，______。”",
+      "quote_text": "六国破灭，非兵不利，战不善，弊在赂秦。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "弊",
+          "distractors": [
+            "蔽",
+            "避",
+            "必"
+          ],
+          "tip": "“弊”下从“廾”，指弊病、害处，勿误作“蔽”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "赂",
+          "distractors": [
+            "路",
+            "露",
+            "鹿"
+          ],
+          "tip": "“赂”从贝旁，与财物土地有关，意为贿赂。"
+        }
+      ],
+      "translation": "六国的灭亡，不是因为他们的兵器不锋利、仗打得不好，弊病在于用土地贿赂秦国。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 16,
+          "char": "赂",
+          "pinyin": "lù",
+          "note": "贿赂、赠送财物"
+        }
+      ],
+      "tts_text": "六国破灭，非兵不利，战不善，弊在赂秦。",
+      "audio_key": "d_dict_liuguolun_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_liuguolun_002",
+      "genre": "prose",
+      "scenario_prompt": "在《六国论》中，苏洵追述六国先辈艰苦创业、历尽风霜开辟疆土的句子是“______，______，______，______。”",
+      "quote_text": "思厥先祖父，暴霜露，斩荆棘，以有尺寸之地。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "厥",
+          "distractors": [
+            "决",
+            "绝",
+            "掘"
+          ],
+          "tip": "“厥”在文言中作代词，意为“其、他们的”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "暴",
+          "distractors": [
+            "爆",
+            "报",
+            "曝"
+          ],
+          "tip": "“暴”在此通“曝”，读pù，意为冒着、暴露在。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "棘",
+          "distractors": [
+            "刺",
+            "极",
+            "疾"
+          ],
+          "tip": "“棘”由两个“朿”并列，指有刺的灌木，勿漏笔画。"
+        }
+      ],
+      "translation": "想想他们死去的祖辈父辈，冒着霜露，披荆斩棘，才有了很少的一点土地。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "厥",
+          "pinyin": "jué",
+          "note": "代词，他们的"
+        },
+        {
+          "index": 6,
+          "char": "暴",
+          "pinyin": "pù",
+          "note": "通“曝”，暴露、冒着"
+        }
+      ],
+      "tts_text": "思厥先祖父，曝霜露，斩荆棘，以有尺寸之地。",
+      "audio_key": "d_dict_liuguolun_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_liuguolun_003",
+      "genre": "prose",
+      "scenario_prompt": "在《六国论》中，苏洵引用古语，以形象的比喻阐明割地讨好强敌只会助长对方野心的句子是“______，______，______，______。”",
+      "quote_text": "以地事秦，犹抱薪救火，薪不尽，火不灭。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "犹",
+          "distractors": [
+            "由",
+            "尤",
+            "游"
+          ],
+          "tip": "“犹”从反犬旁，意为“如同、好像”，勿误作“由”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "薪",
+          "distractors": [
+            "心",
+            "新",
+            "辛"
+          ],
+          "tip": "“薪”从草头，指柴草，勿误作“新”或“辛”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "尽",
+          "distractors": [
+            "进",
+            "近",
+            "禁"
+          ],
+          "tip": "“尽”意为烧完、穷尽，勿误作“进”。"
+        }
+      ],
+      "translation": "用土地侍奉秦国，就好像抱着柴草去救火，柴草不烧完，火就不会熄灭。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "以地事秦，犹抱薪救火，薪不尽，火不灭。",
+      "audio_key": "d_dict_liuguolun_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_liuguolun_004",
+      "genre": "prose",
+      "scenario_prompt": "在《六国论》结尾，苏洵借古讽今，告诫北宋统治者切勿凭广袤疆土重蹈前代覆亡旧例的句子是“______，______，______。”",
+      "quote_text": "苟以天下之大，下而从六国破亡之故事，是又在六国下矣。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "苟",
+          "distractors": [
+            "狗",
+            "勾",
+            "构"
+          ],
+          "tip": "“苟”从草头，意为“如果、假使”，勿误作“狗”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "亡",
+          "distractors": [
+            "忘",
+            "妄",
+            "往"
+          ],
+          "tip": "“破亡”之“亡”表灭亡，勿误作“忘”。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "char": "矣",
+          "distractors": [
+            "已",
+            "以",
+            "乙"
+          ],
+          "tip": "“矣”为文言句末语气词，勿误作“已”。"
+        }
+      ],
+      "translation": "如果凭借偌大的天下，自降身份追随六国灭亡的旧例，这就又在六国之下了。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "苟以天下之大，下而从六国破亡之故事，是又在六国下矣。",
+      "audio_key": "d_dict_liuguolun_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_010",
+      "genre": "prose",
+      "scenario_prompt": "在高中选必《〈论语〉十二章》中，孔子用“______，______”两句，从价值取向的高度鲜明对比了品格高尚者与平庸逐利者的差异。",
+      "quote_text": "君子喻于义，小人喻于利。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "喻",
+          "distractors": [
+            "谕",
+            "愈",
+            "遇"
+          ],
+          "tip": "“喻”从口旁，意为明白、知晓，勿误作言字旁“谕”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "义",
+          "distractors": [
+            "意",
+            "异",
+            "议"
+          ],
+          "tip": "“义”指道义、公正，与下文“利”相对。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "利",
+          "distractors": [
+            "例",
+            "立",
+            "力"
+          ],
+          "tip": "“利”指私利、利益，勿误作“力”。"
+        }
+      ],
+      "translation": "君子明白的是道义，小人明白的是利益。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "君子喻于义，小人喻于利。",
+      "audio_key": "d_dict_lunyushierzhang_010",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_011",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子教导人们不论面对德才兼备者还是品行不佳者，都应见机学习与自我检讨的两句是“______，______”。",
+      "quote_text": "见贤思齐焉，见不贤而内自省也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "贤",
+          "distractors": [
+            "闲",
+            "嫌",
+            "弦"
+          ],
+          "tip": "“贤”下从“贝”，指有德才之人，勿误作“闲”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "焉",
+          "distractors": [
+            "延",
+            "言",
+            "烟"
+          ],
+          "tip": "“焉”为句末语气词，勿误写或遗漏。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "省",
+          "distractors": [
+            "醒",
+            "幸",
+            "性"
+          ],
+          "tip": "“自省”之“省”读xǐng，意为反省，勿误作“醒”。"
+        }
+      ],
+      "translation": "看见有才德的人就想着向他看齐，看见没有才德的人就要在内心反省自己。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "省",
+          "pinyin": "xǐng",
+          "note": "反省、自我检查"
+        }
+      ],
+      "tts_text": "见贤思齐焉，见不贤而内自省也。",
+      "audio_key": "d_dict_lunyushierzhang_011",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_012",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子论述内在修养与外在修饰应当均衡配合，最终达到理想人格标准的句子是“______，______。______，______。”",
+      "quote_text": "质胜文则野，文胜质则史。文质彬彬，然后君子。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "质",
+          "distractors": [
+            "制",
+            "至",
+            "致"
+          ],
+          "tip": "“质”指质朴、本质，勿误作“制”或“致”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "野",
+          "distractors": [
+            "也",
+            "业",
+            "页"
+          ],
+          "tip": "“野”指粗野鄙陋，与下文“史”相对。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "彬",
+          "distractors": [
+            "宾",
+            "滨",
+            "鬓"
+          ],
+          "tip": "“彬”从林从彡，形容文质配合适当，勿误作“宾”。"
+        }
+      ],
+      "translation": "质朴超过文采就会粗野鄙陋，文采超过质朴就会虚饰浮夸。文采和质朴配合适当，这样之后才能成为君子。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "质胜文则野，文胜质则史。文质彬彬，然后君子。",
+      "audio_key": "d_dict_lunyushierzhang_012",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_013",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，曾子以“______，______”两句勉励读书人必须志向广博、意志坚毅，因为所担负的使命重大而路程遥远。",
+      "quote_text": "士不可以不弘毅，任重而道远。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "弘",
+          "distractors": [
+            "红",
+            "宏",
+            "洪"
+          ],
+          "tip": "“弘毅”之“弘”从弓旁，意为宽广远大，勿误作“宏”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "毅",
+          "distractors": [
+            "义",
+            "意",
+            "异"
+          ],
+          "tip": "“毅”指意志坚强，勿误作“义”或“意”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "任",
+          "distractors": [
+            "忍",
+            "认",
+            "人"
+          ],
+          "tip": "“任重”指担负的责任重大，勿误作“忍”。"
+        }
+      ],
+      "translation": "士人不可以不志向远大、意志坚强，因为他肩负的责任重大，路程又很遥远。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "士不可以不弘毅，任重而道远。",
+      "audio_key": "d_dict_lunyushierzhang_013",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_014",
+      "genre": "prose",
+      "scenario_prompt": "在《〈论语〉十二章》中，孔子用“______，______”八个字概括了值得终身奉行的“恕”道，教导人们推己及人、尊重他人。",
+      "quote_text": "己所不欲，勿施于人。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "己",
+          "distractors": [
+            "已",
+            "巳",
+            "纪"
+          ],
+          "tip": "“己”字上方全开，表自己；莫与半开的“已”混淆。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "欲",
+          "distractors": [
+            "裕",
+            "御",
+            "郁"
+          ],
+          "tip": "“欲”从谷欠，指想要、愿意，勿误作“裕”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "勿",
+          "distractors": [
+            "物",
+            "务",
+            "恶"
+          ],
+          "tip": "“勿”表否定劝阻，意为“不要”，勿误作“物”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "施",
+          "distractors": [
+            "师",
+            "失",
+            "实"
+          ],
+          "tip": "“施”指强加、施加于人，勿误作“失”。"
+        }
+      ],
+      "translation": "自己不愿意的事情，不要强加给别人。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "己所不欲，勿施于人。",
+      "audio_key": "d_dict_lunyushierzhang_014",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_daxuezhidao_001",
+      "genre": "prose",
+      "scenario_prompt": "在《礼记·大学之道》开篇，作者开宗明义提出“三纲领”，阐明大学根本宗旨的句子是“______，______，______，______。”",
+      "quote_text": "大学之道，在明明德，在亲民，在止于至善。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "道",
+          "distractors": [
+            "到",
+            "导",
+            "盗"
+          ],
+          "tip": "“道”指宗旨、道理，勿误作“导”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "亲",
+          "distractors": [
+            "新",
+            "心",
+            "辛"
+          ],
+          "tip": "统编版教材原文作“亲民”，切勿误写作“新民”。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "至",
+          "distractors": [
+            "致",
+            "志",
+            "制"
+          ],
+          "tip": "“至善”之“至”表“最、极”，勿误作“致”。"
+        }
+      ],
+      "translation": "大学的宗旨，在于彰明美好的品德，在于亲近爱抚民众，在于使人达到道德的最高境界。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "大学之道，在明明德，在亲民，在止于至善。",
+      "audio_key": "d_dict_daxuezhidao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_daxuezhidao_002",
+      "genre": "prose",
+      "scenario_prompt": "在《礼记·大学之道》中，作者强调无论地位尊卑，所有人都必须把完善自身道德作为立身处世根基的句子是“______，______”。",
+      "quote_text": "自天子以至于庶人，壹是皆以修身为本。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "庶",
+          "distractors": [
+            "数",
+            "述",
+            "树"
+          ],
+          "tip": "“庶人”之“庶”从广，指平民百姓，勿误作“数”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "壹",
+          "distractors": [
+            "一",
+            "医",
+            "仪"
+          ],
+          "tip": "“壹是”是文言固定词，意为一律、一概，勿简化成“一是”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "修",
+          "distractors": [
+            "羞",
+            "休",
+            "秀"
+          ],
+          "tip": "“修身”指修养品性，勿漏写中间短竖。"
+        }
+      ],
+      "translation": "从天子直到平民百姓，一律都要把修养品性作为根本。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "庶",
+          "pinyin": "shù",
+          "note": "平民百姓"
+        }
+      ],
+      "tts_text": "自天子以至于庶人，壹是皆以修身为本。",
+      "audio_key": "d_dict_daxuezhidao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_laozisizhang_001",
+      "genre": "prose",
+      "scenario_prompt": "在《老子四章》中，老子指出认识他人不如自知、战胜他人不如自我克服的哲理句是“______，______。______，______。”",
+      "quote_text": "知人者智，自知者明。胜人者有力，自胜者强。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "智",
+          "distractors": [
+            "知",
+            "志",
+            "至"
+          ],
+          "tip": "“知人者智”此处写作“智”，下有“日”，表有智慧。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "胜",
+          "distractors": [
+            "生",
+            "升",
+            "盛"
+          ],
+          "tip": "“胜人”指战胜别人，勿误作“盛”。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "强",
+          "distractors": [
+            "墙",
+            "抢",
+            "祥"
+          ],
+          "tip": "“自胜者强”指刚强有力，勿误作“墙”。"
+        }
+      ],
+      "translation": "了解别人的人有智慧，了解自己的人才算高明。战胜别人的人有力量，战胜自己的人才算刚强。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "知人者智，自知者明。胜人者有力，自胜者强。",
+      "audio_key": "d_dict_laozisizhang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_laozisizhang_002",
+      "genre": "prose",
+      "scenario_prompt": "在《老子四章》中，老子连用树木、高台与远行三个比喻，说明宏伟成就皆须从微处积累起步的句子是“______，______；______，______；______，______。”",
+      "quote_text": "合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "毫",
+          "distractors": [
+            "豪",
+            "号",
+            "浩"
+          ],
+          "tip": "“毫末”从“毛”，指细小萌芽，勿误作“豪”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "末",
+          "distractors": [
+            "未",
+            "木",
+            "本"
+          ],
+          "tip": "“末”字上横长下横短，表末端；莫与“未”混淆。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "累",
+          "distractors": [
+            "垒",
+            "雷",
+            "类"
+          ],
+          "tip": "“累土”之“累”读lěi，通“蔂”或意为堆积，勿误作“垒”。"
+        }
+      ],
+      "translation": "合抱的大树，是从细小的萌芽生长起来的；九层的高台，是从一筐筐泥土堆积起来的；千里的远行，是从脚下第一步开始的。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "累",
+          "pinyin": "lěi",
+          "note": "堆积、积累"
+        }
+      ],
+      "tts_text": "合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。",
+      "audio_key": "d_dict_laozisizhang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_laozisizhang_003",
+      "genre": "prose",
+      "scenario_prompt": "在《老子四章》中，老子提醒世人做事常在接近完工时功亏一篑，唯有一如既往地谨慎对待方能成功的句子是“______，______。______，______。”",
+      "quote_text": "民之从事，常于几成而败之。慎终如始，则无败事。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "几",
+          "distractors": [
+            "己",
+            "既",
+            "机"
+          ],
+          "tip": "“几成”之“几”读jī，意为接近、将近，勿误作“机”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "慎",
+          "distractors": [
+            "顺",
+            "甚",
+            "肾"
+          ],
+          "tip": "“慎终”从竖心旁，意为谨慎对待终结，勿误作“甚”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "终",
+          "distractors": [
+            "中",
+            "钟",
+            "忠"
+          ],
+          "tip": "“终”与“始”相对，表事情结束。"
+        }
+      ],
+      "translation": "人们做事，常常在快要成功的时候失败。在事情将要完成时像开始时那样谨慎，就不会有办不成的事了。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "几",
+          "pinyin": "jī",
+          "note": "接近、将近"
+        }
+      ],
+      "tts_text": "民之从事，常于几成而败之。慎终如始，则无败事。",
+      "audio_key": "d_dict_laozisizhang_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_renjieyouburenrenzhi_001",
+      "genre": "prose",
+      "scenario_prompt": "在《人皆有不忍人之心》中，孟子以工整的排比明确指出仁、义、礼、智四种道德发端各源于何种内心的句子是“______，______；______，______；______，______；______，______。”",
+      "quote_text": "恻隐之心，仁之端也；羞恶之心，义之端也；辞让之心，礼之端也；是非之心，智之端也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "恻",
+          "distractors": [
+            "侧",
+            "测",
+            "策"
+          ],
+          "tip": "“恻隐”从竖心旁，表同情怜悯，勿误作“侧”或“测”。"
+        },
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "隐",
+          "distractors": [
+            "引",
+            "饮",
+            "印"
+          ],
+          "tip": "“恻隐”之“隐”从耳刀旁，指痛惜、同情。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "端",
+          "distractors": [
+            "短",
+            "断",
+            "段"
+          ],
+          "tip": "“端”指发端、萌芽，勿误作“段”或“短”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "恶",
+          "distractors": [
+            "务",
+            "误",
+            "悟"
+          ],
+          "tip": "“羞恶”之“恶”读wù，意为憎恶，勿误读ě。"
+        }
+      ],
+      "translation": "同情之心，是仁的发端；羞耻憎恶之心，是义的发端；谦让之心，是礼的发端；是非之心，是智的发端。",
+      "source": {
+        "work": "人皆有不忍人之心",
+        "author": "孟子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "恻",
+          "pinyin": "cè",
+          "note": "痛惜、同情"
+        },
+        {
+          "index": 11,
+          "char": "恶",
+          "pinyin": "wù",
+          "note": "podu:恶，意为憎恶"
+        }
+      ],
+      "tts_text": "恻隐之心，仁之端也；羞务之心，义之端也；辞让之心，礼之端也；是非之心，智之端也。",
+      "audio_key": "d_dict_renjieyouburenrenzhi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_quyuanliezhuan_001",
+      "genre": "prose",
+      "scenario_prompt": "在《屈原列传》中，司马迁用“______，______，______，______”四个三字短句高度赞誉屈原作品简约含蓄、本人品格高洁方正。",
+      "quote_text": "其文约，其辞微，其志洁，其行廉。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "约",
+          "distractors": [
+            "跃",
+            "悦",
+            "越"
+          ],
+          "tip": "“文约”指文辞简约，勿误作“跃”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "辞",
+          "distractors": [
+            "词",
+            "慈",
+            "瓷"
+          ],
+          "tip": "“辞微”之“辞”从辛，指言辞、文辞，勿误作“词”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "微",
+          "distractors": [
+            "危",
+            "威",
+            "违"
+          ],
+          "tip": "“微”意为含蓄隐微，勿漏写中间短横。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "廉",
+          "distractors": [
+            "连",
+            "怜",
+            "联"
+          ],
+          "tip": "“行廉”之“廉”指品行方正廉洁，勿误作“连”。"
+        }
+      ],
+      "translation": "他的文章简约，语言含蓄，志趣高洁，行为方正。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "其文约，其辞微，其志洁，其行廉。",
+      "audio_key": "d_dict_quyuanliezhuan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_quyuanliezhuan_002",
+      "genre": "prose",
+      "scenario_prompt": "在《屈原列传》中，司马迁深切同情屈原诚实忠诚却反遭猜忌诽谤的遭遇，并发出反问的句子是“______，______，______？”",
+      "quote_text": "信而见疑，忠而被谤，能无怨乎？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "疑",
+          "distractors": [
+            "仪",
+            "遗",
+            "移"
+          ],
+          "tip": "“见疑”指被怀疑，“疑”勿漏左上“匕”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "谤",
+          "distractors": [
+            "榜",
+            "傍",
+            "帮"
+          ],
+          "tip": "“谤”从言字旁，指毁谤、诽谤，勿误作“榜”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "怨",
+          "distractors": [
+            "冤",
+            "苑",
+            "愿"
+          ],
+          "tip": "“怨”下从“心”，表怨恨，勿误作“冤”。"
+        }
+      ],
+      "translation": "诚信却被怀疑，忠实却被诽谤，能够没有怨恨吗？",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "信而见疑，忠而被谤，能无怨乎？",
+      "audio_key": "d_dict_quyuanliezhuan_002",
+      "verified": true
+    }
+  ]
+}

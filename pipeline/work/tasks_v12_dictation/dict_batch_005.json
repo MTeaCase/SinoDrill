@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_005",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_005.json",
+  "drill_count": 25,
+  "prose_count": 25,
+  "poetry_count": 0,
+  "items": [
+    {
+      "drill_id": "d_dict_dasimajianyishu_001",
+      "genre": "prose",
+      "quote_text": "盘庚不为怨者故改其度，度义而后动，是而不见可悔故也。",
+      "source": {
+        "work": "答司马谏议书",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "（人们）习惯于得过且过（已经）不是一天了，士大夫大多把不体恤国事、附合世俗、向众人献媚讨好当作好事，皇上（却）想要改变这种风气，而我没有估量反对者的多少，想出力帮助皇上与他们对抗，那么（这些人）怎么会不大吵大闹呢？盘庚迁都（的时候），抱怨的是老百姓，不只是朝廷上的士大夫而已；盘庚不因为有人怨恨的缘故就改变自己的计划，（这是因为）考虑到（迁都）合理然后行动，认定正确就看不出有什么可以后悔的缘故。如果您责备我因为在位时间长，没能帮助皇上大有作为，来施予恩惠给百姓，那么我就知罪了；如果说今天应当什么事情都不做，守着前人的做法罢了，那就不是我所敢领教的了。",
+      "context_pinyin_hint": [
+        {
+          "index": 11,
+          "char": "度",
+          "pinyin": "duó",
+          "note": "podu:度"
+        }
+      ],
+      "tts_text_hint": "盘庚不为怨者故改其度，夺义而后动，是而不见可悔故也。",
+      "audio_key": "d_dict_dasimajianyishu_001"
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_001",
+      "genre": "prose",
+      "quote_text": "六王毕，四海一；蜀山兀，阿房出。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "六国灭亡，天下统一；蜀山的树木被砍伐一空，阿房宫（才）建成。（它）覆盖着三百多里地，（楼阁高耸）遮蔽了天日。（楼阁）从骊山向北建构，折而向西，一直通到咸阳。渭水、樊川两条河水浩荡，流进了宫墙。五步一座高楼，十步一座亭阁；走廊如腰带萦绕曲折，翘起的屋檐像鸟嘴向高处啄（食）；（楼阁亭台）各随地势环抱，（向）中心攒聚，檐角相对，好像争斗（钩连相斗）。盘旋着，屈曲着，像蜂房，像水涡，（高耸）矗立着，不知道它们有几千万座。长桥横卧在水面上，没有云彩（出现），哪里来的龙（其实是长桥）？楼阁之间的通道架在半空中，没有雨过初晴，哪里来的彩虹（其实是复道）？高低（的楼阁）使人分辨不清，分不出东西南北。台上歌声温柔，好像充满暖意，如同春光那样融和；殿中舞袖飘拂，好像带来寒气，如同风雨交加那样凄冷。同一天之内，同一座宫里，而气氛却不一样。",
+      "context_pinyin_hint": [
+        {
+          "index": 12,
+          "char": "阿",
+          "pinyin": "ē",
+          "note": "统编版高中教材固定注音 ē páng gōng"
+        },
+        {
+          "index": 13,
+          "char": "房",
+          "pinyin": "páng",
+          "note": "统编版高中教材固定注音 ē páng gōng"
+        }
+      ],
+      "tts_text_hint": "六王毕，四海一；蜀山兀，额旁出。",
+      "audio_key": "d_dict_epanggongfu_001"
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_002",
+      "genre": "prose",
+      "quote_text": "长桥卧波，未云何龙？复道行空，不霁何虹？",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "六国灭亡，天下统一；蜀山的树木被砍伐一空，阿房宫（才）建成。（它）覆盖着三百多里地，（楼阁高耸）遮蔽了天日。（楼阁）从骊山向北建构，折而向西，一直通到咸阳。渭水、樊川两条河水浩荡，流进了宫墙。五步一座高楼，十步一座亭阁；走廊如腰带萦绕曲折，翘起的屋檐像鸟嘴向高处啄（食）；（楼阁亭台）各随地势环抱，（向）中心攒聚，檐角相对，好像争斗（钩连相斗）。盘旋着，屈曲着，像蜂房，像水涡，（高耸）矗立着，不知道它们有几千万座。长桥横卧在水面上，没有云彩（出现），哪里来的龙（其实是长桥）？楼阁之间的通道架在半空中，没有雨过初晴，哪里来的彩虹（其实是复道）？高低（的楼阁）使人分辨不清，分不出东西南北。台上歌声温柔，好像充满暖意，如同春光那样融和；殿中舞袖飘拂，好像带来寒气，如同风雨交加那样凄冷。同一天之内，同一座宫里，而气氛却不一样。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "长桥卧波，未云何龙？复道行空，不霁何虹？",
+      "audio_key": "d_dict_epanggongfu_002"
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_003",
+      "genre": "prose",
+      "quote_text": "明星荧荧，开妆镜也；绿云扰扰，梳晓鬟也",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "六国王侯的宫妃、女儿孙女，辞别（六国的）楼阁宫殿，乘辇车来到秦国，早晨唱歌，晚上弹奏，成了秦国的宫人。（她们）像明星闪亮，是（她们）拉开了梳妆的镜子；像绿云缭绕纷乱，是（她们）早晨在梳理发鬟；渭水涨起（一层）油腻，是（她们）泼掉的含有脂粉的洗脸水；烟斜雾横，是（她们）在焚烧椒兰等香料。雷霆般的声音忽然惊起，是宫车驶过；车声辘辘，越听越远，杳无踪影，不知道它驶到哪里去了。（宫人们）任何一小块肌肤、任何一种容貌，都娇美到了极点，久久地伫立着向远处眺望，盼望着皇帝（到来）宠幸；（有的宫人）三十六年没能见到（皇帝）。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "明星荧荧，开妆镜也；绿云扰扰，梳晓鬟也",
+      "audio_key": "d_dict_epanggongfu_003"
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_004",
+      "genre": "prose",
+      "quote_text": "奈何取之尽锱铢，用之如泥沙？",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "唉！一个人的心思，就是千万个人的心思啊。秦王喜爱繁华奢侈，别人也（都）顾念自己的家。为什么搜刮钱财到了一丝一毫（都不放过），用起来却像泥沙（那样不珍惜）？（阿房宫中）使（承重的）柱子，比田里的农民还多；架在梁上的椽子，比织机上的女工还多；钉头个个突出，比粮仓里的谷粒还多；瓦缝密密层层，比（人们）周身的丝缕还多；纵横的栏杆，比九州的城郭还多；管弦乐声嘈杂，比集市上人们的说话声还多。（这就）使得天下的人民，不敢讲话，却（敢）在心里愤怒；暴虐的君主的心，一天比一天骄横顽固。陈胜、吴广（率领戍边的士卒）呐喊起义，函谷关（被刘邦攻）破；楚霸王项羽放了一把火，可惜（富丽堂皇的阿房宫）化为一片焦土。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "奈何取之尽锱铢，用之如泥沙？",
+      "audio_key": "d_dict_epanggongfu_004"
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_005",
+      "genre": "prose",
+      "quote_text": "戍卒叫，函谷举，楚人一炬，可怜焦土。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "唉！一个人的心思，就是千万个人的心思啊。秦王喜爱繁华奢侈，别人也（都）顾念自己的家。为什么搜刮钱财到了一丝一毫（都不放过），用起来却像泥沙（那样不珍惜）？（阿房宫中）使（承重的）柱子，比田里的农民还多；架在梁上的椽子，比织机上的女工还多；钉头个个突出，比粮仓里的谷粒还多；瓦缝密密层层，比（人们）周身的丝缕还多；纵横的栏杆，比九州的城郭还多；管弦乐声嘈杂，比集市上人们的说话声还多。（这就）使得天下的人民，不敢讲话，却（敢）在心里愤怒；暴虐的君主的心，一天比一天骄横顽固。陈胜、吴广（率领戍边的士卒）呐喊起义，函谷关（被刘邦攻）破；楚霸王项羽放了一把火，可惜（富丽堂皇的阿房宫）化为一片焦土。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "戍卒叫，函谷举，楚人一炬，可怜焦土。",
+      "audio_key": "d_dict_epanggongfu_005"
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_006",
+      "genre": "prose",
+      "quote_text": "灭六国者，六国也，非秦也。族秦者，秦也，非天下也。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "唉！灭掉六国的，是六国自己，不是秦国。使秦国灭亡的，是秦国自己，不是天下的人民。唉！如果六国（的君主）各自爱护自己的百姓，就完全可以抵挡秦国；如果秦国（统一后）同样爱护六国的百姓，那么就能三世以至万世做皇帝，谁能够灭掉（他们的）家族呢？秦人来不及为自己哀叹，只好让后世的人为他们哀叹；后世的人哀叹（秦人）却不引以为鉴，也会使（更）后世的人再哀叹（这）后世的人啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "灭六国者，六国也，非秦也。族秦者，秦也，非天下也。",
+      "audio_key": "d_dict_epanggongfu_006"
+    },
+    {
+      "drill_id": "d_dict_epanggongfu_007",
+      "genre": "prose",
+      "quote_text": "秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "唉！灭掉六国的，是六国自己，不是秦国。使秦国灭亡的，是秦国自己，不是天下的人民。唉！如果六国（的君主）各自爱护自己的百姓，就完全可以抵挡秦国；如果秦国（统一后）同样爱护六国的百姓，那么就能三世以至万世做皇帝，谁能够灭掉（他们的）家族呢？秦人来不及为自己哀叹，只好让后世的人为他们哀叹；后世的人哀叹（秦人）却不引以为鉴，也会使（更）后世的人再哀叹（这）后世的人啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。",
+      "audio_key": "d_dict_epanggongfu_007"
+    },
+    {
+      "drill_id": "d_dict_liuguolun_001",
+      "genre": "prose",
+      "quote_text": "六国破灭，非兵不利，战不善，弊在赂秦。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "六国的灭亡，不是（因为他们的）兵器不锋利，仗打得不好，弊病在于用土地贿赂秦国。用土地贿赂秦国（导致）自己的实力亏损，这是（六国）灭亡的原因。有人说：六国相继灭亡，全都是（因为）贿赂秦国吗？（回答）说：不贿赂的国家因为贿赂的国家而灭亡，（因为不贿赂的国家）失去了强大的援助，就不能单独保全。所以说：弊病在于用土地贿赂秦国啊。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "六国破灭，非兵不利，战不善，弊在赂秦。",
+      "audio_key": "d_dict_liuguolun_001"
+    },
+    {
+      "drill_id": "d_dict_liuguolun_002",
+      "genre": "prose",
+      "quote_text": "思厥先祖父，暴霜露，斩荆棘，以有尺寸之地。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "秦国（除了）用战争夺取（土地）之外，（还受到诸侯的贿赂），小的就得到邑镇，大的就得到城池。比较秦国（受贿赂）所得到的土地，与战胜而得到的土地，它的实际数目（前者）多百倍；六国诸侯（因贿赂）所丧失的土地，与战败而丧失的土地相比，它的实际数目（前者）也多百倍。那么秦国最想要的，六国诸侯最担心的，本来就不在于战争了。想想他们死去的祖辈父辈，冒着霜露，披荆斩棘，才有了很少的一点土地。子孙后代看待那些土地却不很爱惜，拿它送给别人，好像丢弃小草一样。今天割让五座城，明天割让十座城，然后才能得到一夜的安稳睡觉。（可是第二天）起来向四周边境一看，秦国的军队又到了。既然这样，那么诸侯的土地有限，强暴的秦国的欲望没有满足，（诸侯）送给秦国（的土地）越多，秦国（对诸侯）的侵犯就越急迫。所以不用作战，谁强谁弱、谁胜谁负已经确定了。（六国）落到覆灭的地步，按道理本来就应该这样。古人说：\"用土地侍奉秦国，就好像抱着柴草去救火，柴草不烧完，火就不会熄灭。\"这话说对了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "思厥先祖父，暴霜露，斩荆棘，以有尺寸之地。",
+      "audio_key": "d_dict_liuguolun_002"
+    },
+    {
+      "drill_id": "d_dict_liuguolun_003",
+      "genre": "prose",
+      "quote_text": "以地事秦，犹抱薪救火，薪不尽，火不灭。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "秦国（除了）用战争夺取（土地）之外，（还受到诸侯的贿赂），小的就得到邑镇，大的就得到城池。比较秦国（受贿赂）所得到的土地，与战胜而得到的土地，它的实际数目（前者）多百倍；六国诸侯（因贿赂）所丧失的土地，与战败而丧失的土地相比，它的实际数目（前者）也多百倍。那么秦国最想要的，六国诸侯最担心的，本来就不在于战争了。想想他们死去的祖辈父辈，冒着霜露，披荆斩棘，才有了很少的一点土地。子孙后代看待那些土地却不很爱惜，拿它送给别人，好像丢弃小草一样。今天割让五座城，明天割让十座城，然后才能得到一夜的安稳睡觉。（可是第二天）起来向四周边境一看，秦国的军队又到了。既然这样，那么诸侯的土地有限，强暴的秦国的欲望没有满足，（诸侯）送给秦国（的土地）越多，秦国（对诸侯）的侵犯就越急迫。所以不用作战，谁强谁弱、谁胜谁负已经确定了。（六国）落到覆灭的地步，按道理本来就应该这样。古人说：\"用土地侍奉秦国，就好像抱着柴草去救火，柴草不烧完，火就不会熄灭。\"这话说对了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "以地事秦，犹抱薪救火，薪不尽，火不灭。",
+      "audio_key": "d_dict_liuguolun_003"
+    },
+    {
+      "drill_id": "d_dict_liuguolun_004",
+      "genre": "prose",
+      "quote_text": "苟以天下之大，下而从六国破亡之故事，是又在六国下矣。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "六国和秦国都是诸侯之国，六国的国势比秦国弱，却还有可以不贿赂秦国而战胜它的形势。如果凭借偌大的天下，自降身份追随六国灭亡的旧例，这就又在六国之下了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "苟以天下之大，下而从六国破亡之故事，是又在六国下矣。",
+      "audio_key": "d_dict_liuguolun_004"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_010",
+      "genre": "prose",
+      "quote_text": "君子喻于义，小人喻于利。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孔子说：“君子明白的是义，小人明白的是利。”（《里仁》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "君子喻于义，小人喻于利。",
+      "audio_key": "d_dict_lunyushierzhang_010"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_011",
+      "genre": "prose",
+      "quote_text": "见贤思齐焉，见不贤而内自省也。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "孔子说：“看见有才德的人就想着向他看齐，看见没有才德的人就要在内心反省自己（有没有同样的毛病）。”（《里仁》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "见贤思齐焉，见不贤而内自省也。",
+      "audio_key": "d_dict_lunyushierzhang_011"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_012",
+      "genre": "prose",
+      "quote_text": "质胜文则野，文胜质则史。文质彬彬，然后君子。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "孔子说：“质朴超过文采就会粗野鄙陋，文采超过质朴就会虚饰浮夸。文采和质朴配合适当，这样之后才能成为君子。”（《雍也》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "质胜文则野，文胜质则史。文质彬彬，然后君子。",
+      "audio_key": "d_dict_lunyushierzhang_012"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_013",
+      "genre": "prose",
+      "quote_text": "士不可以不弘毅，任重而道远。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "曾子说：“士人不可以不志向远大、意志坚强，因为他肩负的责任重大，路程又很遥远。把实现仁德作为自己的责任，难道不重大吗？到死才停止，难道不遥远吗？”（《泰伯》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "士不可以不弘毅，任重而道远。",
+      "audio_key": "d_dict_lunyushierzhang_013"
+    },
+    {
+      "drill_id": "d_dict_lunyushierzhang_014",
+      "genre": "prose",
+      "quote_text": "己所不欲，勿施于人。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "子贡问道：“有没有一个字可以终身奉行的？”孔子说：“那大概就是‘恕’吧！自己不愿意的事情，不要强加给别人。”（《卫灵公》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "己所不欲，勿施于人。",
+      "audio_key": "d_dict_lunyushierzhang_014"
+    },
+    {
+      "drill_id": "d_dict_daxuezhidao_001",
+      "genre": "prose",
+      "quote_text": "大学之道，在明明德，在亲民，在止于至善。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "大学的宗旨，在于彰明美好的品德，在于亲近爱抚民众，在于使人达到道德的最高境界。知道要达到的“至善”境界，然后才能志向坚定；志向坚定，然后才能心不妄动；心不妄动，然后才能性情安和；性情安和，然后才能思虑周详；思虑周详，然后才能有所收获。万物都有根本和枝末，万事都有开端和终结。知道了事物的先后次序，就接近大学所讲的道理了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "大学之道，在明明德，在亲民，在止于至善。",
+      "audio_key": "d_dict_daxuezhidao_001"
+    },
+    {
+      "drill_id": "d_dict_daxuezhidao_002",
+      "genre": "prose",
+      "quote_text": "自天子以至于庶人，壹是皆以修身为本。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "古代想要把美德彰明于天下的人，先要治理好自己的国家；想要治理好自己的国家，先要管理好自己的家族；想要管理好自己的家族，先要修养自己的品性；想要修养自己的品性，先要端正自己的内心；想要端正自己的内心，先要使自己的意念真诚；想要使自己的意念真诚，先要获得知识。获得知识在于推究事物的原理。推究了事物的原理，然后才能获得知识；获得了知识，然后意念才能真诚；意念真诚，然后内心才能端正；内心端正，然后品性才能修养好；品性修养好，然后家族才能管理好；家族管理好，然后国家才能治理好；国家治理好，然后天下才能太平。从天子直到平民百姓，一律都要把修养品性作为根本。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自天子以至于庶人，壹是皆以修身为本。",
+      "audio_key": "d_dict_daxuezhidao_002"
+    },
+    {
+      "drill_id": "d_dict_laozisizhang_001",
+      "genre": "prose",
+      "quote_text": "知人者智，自知者明。胜人者有力，自胜者强。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "了解别人的人有智慧，了解自己的人才算高明。战胜别人的人有力量，战胜自己的人才算刚强。知道满足的人是富有的，坚持力行的人有志气。不失掉自己根基的人能够长久，身死而精神不泯的人才算长寿。（《三十三章》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "知人者智，自知者明。胜人者有力，自胜者强。",
+      "audio_key": "d_dict_laozisizhang_001"
+    },
+    {
+      "drill_id": "d_dict_laozisizhang_002",
+      "genre": "prose",
+      "quote_text": "合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "事物安稳的时候容易持守，事变还没有征兆的时候容易图谋；事物脆弱的时候容易分解，事物细微的时候容易消散。要在事情还没有发生时就处理它，要在祸乱还没有产生时就治理它。合抱的大树，是从细小的萌芽生长起来的；九层的高台，是从一筐筐泥土堆积起来的；千里的远行，是从脚下第一步开始的。硬要去做的人会招致失败，强行把持的人会失去。因此圣人顺应自然而不妄为，所以不会招致失败；不强行把持，所以不会失去。人们做事，常常在快要成功的时候失败。在事情将要完成时像开始时那样谨慎，就不会有办不成的事了。（《六十四章》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。",
+      "audio_key": "d_dict_laozisizhang_002"
+    },
+    {
+      "drill_id": "d_dict_laozisizhang_003",
+      "genre": "prose",
+      "quote_text": "民之从事，常于几成而败之。慎终如始，则无败事。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "事物安稳的时候容易持守，事变还没有征兆的时候容易图谋；事物脆弱的时候容易分解，事物细微的时候容易消散。要在事情还没有发生时就处理它，要在祸乱还没有产生时就治理它。合抱的大树，是从细小的萌芽生长起来的；九层的高台，是从一筐筐泥土堆积起来的；千里的远行，是从脚下第一步开始的。硬要去做的人会招致失败，强行把持的人会失去。因此圣人顺应自然而不妄为，所以不会招致失败；不强行把持，所以不会失去。人们做事，常常在快要成功的时候失败。在事情将要完成时像开始时那样谨慎，就不会有办不成的事了。（《六十四章》）",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "民之从事，常于几成而败之。慎终如始，则无败事。",
+      "audio_key": "d_dict_laozisizhang_003"
+    },
+    {
+      "drill_id": "d_dict_renjieyouburenrenzhi_001",
+      "genre": "prose",
+      "quote_text": "恻隐之心，仁之端也；羞恶之心，义之端也；辞让之心，礼之端也；是非之心，智之端也。",
+      "source": {
+        "work": "人皆有不忍人之心",
+        "author": "孟子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "孟子说：“每个人都有怜悯体恤别人的心。古代的圣王因为有怜悯体恤别人的心，这才有怜悯体恤百姓的政治。用怜悯体恤别人的心，施行怜悯体恤百姓的政治，治理天下就可以像在手掌心里运转东西一样容易了。之所以说每个人都有怜悯体恤别人的心，是因为：今天有人突然看见一个小孩子将要掉进井里，都会有惊惧和同情的心理——这不是为了借此跟小孩子的父母结交，不是为了在乡邻朋友中博取好名声，也不是因为厌恶小孩子的哭声才这样的。由此看来，没有同情之心，算不得人；没有羞耻憎恶之心，算不得人；没有谦让之心，算不得人；没有是非之心，算不得人。同情之心，是仁的发端；羞耻憎恶之心，是义的发端；谦让之心，是礼的发端；是非之心，是智的发端。人拥有这四种发端，就如同他拥有四肢一样。拥有这四种发端却认为自己做不到的人，是自我伤害的人；认为他的君主做不到的人，是伤害他的君主的人。凡是自身拥有这四种发端的人，如果懂得把它们扩充起来，就会像火刚刚燃起、泉水刚刚涌出一样（不可遏止）。如果能够扩充它们，就足以安定天下；如果不扩充它们，就连侍奉父母都做不到。”",
+      "context_pinyin_hint": [
+        {
+          "index": 11,
+          "char": "恶",
+          "pinyin": "wù",
+          "note": "podu:恶"
+        }
+      ],
+      "tts_text_hint": "恻隐之心，仁之端也；羞务之心，义之端也；辞让之心，礼之端也；是非之心，智之端也。",
+      "audio_key": "d_dict_renjieyouburenrenzhi_001"
+    },
+    {
+      "drill_id": "d_dict_quyuanliezhuan_001",
+      "genre": "prose",
+      "quote_text": "其文约，其辞微，其志洁，其行廉。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "屈原痛心怀王听信小人之言，不能明辨是非，说谗言、谄媚的小人蒙蔽了怀王，邪恶不正的小人危害公正无私的人，品行方正的人不被朝廷所容，所以忧愁深思而写下了《离骚》。“离骚”，就是遭遇忧愁的意思。天，是人的起源；父母，是人的根本。人处境困窘就会追念本源，所以劳累困苦疲惫到极点，没有不呼叫上天的；疾病痛苦、内心悲痛，没有不呼叫父母的。屈原行为正直，竭尽自己的忠心和智慧来侍奉他的君主，却遭到小人离间，可以说处境困窘了。诚信却被怀疑，忠实却被诽谤，能够没有怨恨吗？屈原创作《离骚》，大概是由怨愤引起的。《国风》写男女恋情却不过分，《小雅》多有怨讽之言却不乖乱，像《离骚》这样的作品，可以说是兼有二者的优点了。它对远古称颂帝喾，对近世称述齐桓公，对中古称述商汤、周武王，用这些来讽刺当时的政事。阐明道德的广大崇高、国家治乱的规律，无不完全表现出来。他的文章简约，语言含蓄，志趣高洁，行为方正。其文辞写的虽是寻常细事，含义却极其重大；所举的事例虽近，体现的意义却极深远。他的志趣高洁，所以作品中所称引的事物都散发着芬芳；他的行为方正，所以至死也不容许自己苟且疏放。他虽身处污泥浊水之中，却像蝉脱壳那样摆脱污秽，浮游于尘埃之外，不沾染尘世的污垢，皎洁得不曾被污泥染黑、不被浊世玷辱。推究他这种志趣，即使同日月争光也是可以的。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其文约，其辞微，其志洁，其行廉。",
+      "audio_key": "d_dict_quyuanliezhuan_001"
+    },
+    {
+      "drill_id": "d_dict_quyuanliezhuan_002",
+      "genre": "prose",
+      "quote_text": "信而见疑，忠而被谤，能无怨乎？",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "屈原痛心怀王听信小人之言，不能明辨是非，说谗言、谄媚的小人蒙蔽了怀王，邪恶不正的小人危害公正无私的人，品行方正的人不被朝廷所容，所以忧愁深思而写下了《离骚》。“离骚”，就是遭遇忧愁的意思。天，是人的起源；父母，是人的根本。人处境困窘就会追念本源，所以劳累困苦疲惫到极点，没有不呼叫上天的；疾病痛苦、内心悲痛，没有不呼叫父母的。屈原行为正直，竭尽自己的忠心和智慧来侍奉他的君主，却遭到小人离间，可以说处境困窘了。诚信却被怀疑，忠实却被诽谤，能够没有怨恨吗？屈原创作《离骚》，大概是由怨愤引起的。《国风》写男女恋情却不过分，《小雅》多有怨讽之言却不乖乱，像《离骚》这样的作品，可以说是兼有二者的优点了。它对远古称颂帝喾，对近世称述齐桓公，对中古称述商汤、周武王，用这些来讽刺当时的政事。阐明道德的广大崇高、国家治乱的规律，无不完全表现出来。他的文章简约，语言含蓄，志趣高洁，行为方正。其文辞写的虽是寻常细事，含义却极其重大；所举的事例虽近，体现的意义却极深远。他的志趣高洁，所以作品中所称引的事物都散发着芬芳；他的行为方正，所以至死也不容许自己苟且疏放。他虽身处污泥浊水之中，却像蝉脱壳那样摆脱污秽，浮游于尘埃之外，不沾染尘世的污垢，皎洁得不曾被污泥染黑、不被浊世玷辱。推究他这种志趣，即使同日月争光也是可以的。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "信而见疑，忠而被谤，能无怨乎？",
+      "audio_key": "d_dict_quyuanliezhuan_002"
+    }
+  ]
+}

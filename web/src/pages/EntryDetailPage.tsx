@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
@@ -14,9 +14,9 @@ import { RubySentence } from '@/components/RubySentence';
 import { SealGlyph } from '@/components/SealGlyph';
 import { SenseGraphSvg } from '@/components/SenseGraphSvg';
 import { isMastered } from '@/core/fsrs';
-import { getGrammarTagLabel } from '@/core/labels';
+import { formatTranslationDisplay, getGrammarTagLabel } from '@/core/labels';
 import { speakClassicalText } from '@/core/tts';
-import { normalizeDisplayCjk } from '@/core/unicode';
+import { formatIdsStructure, normalizeDisplayCjk } from '@/core/unicode';
 import { toggleBookmark } from '@/db/queries';
 import { db } from '@/db/schema';
 
@@ -65,10 +65,14 @@ export function EntryDetailPage() {
   const initialSenseParam = searchParams.get('sense');
   const navigate = useNavigate();
 
-  const entry = useLiveQuery(
-    () => (entryId ? db.entries.get(entryId) : undefined),
-    [entryId]
-  );
+  const entryQuery = useLiveQuery(async () => {
+    if (!entryId) return { status: 'missing' as const, entry: null };
+    const row = await db.entries.get(entryId);
+    return row
+      ? { status: 'found' as const, entry: row }
+      : { status: 'missing' as const, entry: null };
+  }, [entryId]);
+  const entry = entryQuery?.status === 'found' ? entryQuery.entry : undefined;
   const sentences = useLiveQuery(
     () => (entryId ? db.sentences.where('entry_id').equals(entryId).toArray() : []),
     [entryId]
@@ -85,6 +89,7 @@ export function EntryDetailPage() {
   const [duanExpanded, setDuanExpanded] = useState(false);
   const [showAllSentences, setShowAllSentences] = useState(false);
   const [ttsFallback, setTtsFallback] = useState(false);
+  const [speakingSentenceId, setSpeakingSentenceId] = useState<string | null>(null);
 
   useEffect(() => {
     setShowAllSentences(false);
@@ -154,10 +159,52 @@ export function EntryDetailPage() {
     [activeBranch?.shuowen_plain]
   );
 
-  if (!entry || !activeBranch) {
+  if (entryQuery === undefined) {
     return (
       <AppShell hideBottomNav>
         <div className="p-6 text-center text-sm text-[var(--sd-text-muted)]">正在加载词条…</div>
+      </AppShell>
+    );
+  }
+
+  if (entryQuery.status === 'missing' || !entry || !activeBranch) {
+    return (
+      <AppShell hideBottomNav>
+        <header className="px-4 py-3 flex items-center gap-2 border-b border-[var(--sd-divider)]">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label="返回"
+            className="w-10 h-10 flex items-center justify-center"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <h1 className="text-base font-bold font-reading">字源词典</h1>
+        </header>
+        <main className="p-6 flex-1 flex items-center justify-center">
+          <div className="max-w-sm w-full bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-xl p-6 text-center space-y-3">
+            <BookOpen className="w-9 h-9 mx-auto text-[var(--sd-text-muted)]" />
+            <h2 className="text-base font-bold font-reading">未找到该词条或所属词典未安装</h2>
+            <p className="text-xs text-[var(--sd-text-muted)] leading-relaxed">
+              若该词属于《说文》全库或教材扩展词条，请先在字源词典或词书页安装扩展词典包后再查阅。
+            </p>
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="px-4 py-2 text-xs font-medium border border-[var(--sd-border)] bg-[var(--sd-surface-variant)] rounded-lg"
+              >
+                返回上页
+              </button>
+              <Link
+                to="/lexicon"
+                className="px-4 py-2 text-xs font-semibold bg-[var(--sd-primary)] text-[var(--sd-on-primary)] rounded-lg"
+              >
+                前往字源词典
+              </Link>
+            </div>
+          </div>
+        </main>
       </AppShell>
     );
   }
@@ -170,7 +217,7 @@ export function EntryDetailPage() {
     new Set(branchSenses.map((s) => s.pinyin).filter(Boolean))
   ).join(' / ');
   const cleanRadical = normalizeDisplayCjk(entry.radical).trim() || '—';
-  const cleanIds = normalizeDisplayCjk(entry.ids_decomposition).trim() || '—';
+  const cleanIds = formatIdsStructure(entry.ids_decomposition).trim() || '—';
   const cleanShuowenRaw = activeBranch.shuowen_raw
     ? normalizeDisplayCjk(activeBranch.shuowen_raw).trim()
     : '';
@@ -196,12 +243,15 @@ export function EntryDetailPage() {
         <button
           type="button"
           onClick={() => void toggleBookmark('entry', entry.entry_id)}
-          aria-label="收藏词条"
-          className={`w-10 h-10 flex items-center justify-center ${
-            bookmark ? 'text-[var(--sd-accent-seal)]' : 'text-[var(--sd-text-secondary)]'
+          aria-label={bookmark ? '取消收藏词条' : '收藏词条'}
+          className={`min-h-[36px] px-2.5 inline-flex items-center gap-1 rounded-lg border text-xs font-semibold transition-all ${
+            bookmark
+              ? 'bg-[var(--sd-primary-container)] text-[var(--sd-accent-seal)] border-[var(--sd-accent-seal)]/35'
+              : 'bg-[var(--sd-surface)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
           }`}
         >
-          <Bookmark className="w-5 h-5" fill={bookmark ? 'currentColor' : 'none'} />
+          <Bookmark className="w-4 h-4" fill={bookmark ? 'currentColor' : 'none'} />
+          <span>{bookmark ? '已收藏' : '收藏'}</span>
         </button>
       </header>
 
@@ -249,7 +299,7 @@ export function EntryDetailPage() {
                 </span>
               )}
               <span className="text-xs text-[var(--sd-text-muted)]">
-                部首：{cleanRadical} · 部件：{cleanIds}
+                部首：{cleanRadical} · {cleanIds}
               </span>
             </div>
           </div>
@@ -404,11 +454,17 @@ export function EntryDetailPage() {
                         showPinyin
                       />
                     </p>
-                    {sent.translation && (
-                      <p className="text-xs text-[var(--sd-text-secondary)]">
-                        {sent.translation}
-                      </p>
-                    )}
+                    {sent.translation && (() => {
+                      const tr = formatTranslationDisplay(sent.translation);
+                      return (
+                        <p className="text-xs text-[var(--sd-text-secondary)]">
+                          <span className="font-semibold text-[var(--sd-text-primary)]">
+                            {tr.label}：
+                          </span>
+                          {tr.displayText}
+                        </p>
+                      );
+                    })()}
                     <div className="flex items-center justify-between text-xs text-[var(--sd-text-muted)] pt-1">
                       <span>
                         《{sent.source.work}》 ·{' '}
@@ -422,14 +478,21 @@ export function EntryDetailPage() {
                             tts_text: sent.tts_text,
                             audio_key: sent.audio_key,
                             rate: settings?.ttsRate ?? 0.88,
+                            onStart: () => setSpeakingSentenceId(sent.sentence_id),
+                            onEnd: () =>
+                              setSpeakingSentenceId((cur) => (cur === sent.sentence_id ? null : cur)),
                             onFallback: () => setTtsFallback(true),
                           });
                           if (r.mode === 'visual_pinyin_fallback') setTtsFallback(true);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded font-medium"
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded font-medium transition-all ${
+                          speakingSentenceId === sent.sentence_id
+                            ? 'bg-[var(--sd-primary)] text-[var(--sd-on-primary)]'
+                            : 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)]'
+                        }`}
                       >
-                        <Volume2 className="w-3.5 h-3.5" />
-                        朗读
+                        <Volume2 className={`w-3.5 h-3.5 ${speakingSentenceId === sent.sentence_id ? 'animate-pulse' : ''}`} />
+                        {speakingSentenceId === sent.sentence_id ? '朗读中…' : '朗读'}
                       </button>
                     </div>
                   </div>
@@ -529,10 +592,7 @@ export function EntryDetailPage() {
             aria-label="语义演化图谱"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold">
-                语义演化 DAG（tier 0 →{' '}
-                {Math.max(...activeBranch.sense_graph.nodes.map((n) => n.tier), 0)}）
-              </h2>
+              <h2 className="text-sm font-bold">本义 → 引申义演进图谱</h2>
               <span className="text-xs text-[var(--sd-text-muted)]">点击节点联动上方义项</span>
             </div>
             <SenseGraphSvg

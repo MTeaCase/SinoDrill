@@ -1,0 +1,931 @@
+{
+  "schema_version": 1,
+  "batch_id": "punct_batch_008",
+  "task_type": "punctuation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_punct/punct_batch_008.json",
+  "drill_count": 25,
+  "textbook_count": 0,
+  "extracurricular_count": 25,
+  "items": [
+    {
+      "drill_id": "d_punct_lvshichunqiu_007",
+      "raw_text": "为义者则不然始而相与久而相信卒而相亲后世以为法程",
+      "punctuated_text": "为义者则不然，始而相与，久而相信，卒而相亲，后世以为法程。",
+      "break_indices": [
+        6,
+        10,
+        14,
+        18
+      ],
+      "slashed_preview": "为义者则不然/始而相与/久而相信/卒而相亲/后世以为法程",
+      "suggested_candidate_slots": [
+        3,
+        6,
+        8,
+        10,
+        14,
+        18,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "坚守道义的人却不是这样。他们开始时互相帮助，时间越长越互相信任，最后更是互相亲近。后代把这种做法当作准则。",
+      "source": {
+        "work": "吕氏春秋·慎行论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "为义者则不然，始而相与，久而相信，卒而相亲，后世以为法程。",
+      "audio_key": "d_punct_lvshichunqiu_007"
+    },
+    {
+      "drill_id": "d_punct_shiji_008",
+      "raw_text": "屈平疾王听之不聪也谗谄之蔽明也邪曲之害公也方正之不容也故忧愁幽思而作离骚",
+      "punctuated_text": "屈平疾王听之不聪也，谗谄之蔽明也，邪曲之害公也，方正之不容也，故忧愁幽思而作离骚。",
+      "break_indices": [
+        9,
+        15,
+        21,
+        27
+      ],
+      "slashed_preview": "屈平疾王听之不聪也/谗谄之蔽明也/邪曲之害公也/方正之不容也/故忧愁幽思而作离骚",
+      "suggested_candidate_slots": [
+        3,
+        6,
+        9,
+        15,
+        21,
+        24,
+        27
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "屈原对怀王听闻失灵而不能分辨是非，视线被谗佞谄媚之徒所蒙蔽而不能辨明真伪，致使邪恶伤害了公道，正直的人不被朝廷所容，感到万分痛心，所以才忧愁苦闷，沉郁深思而写成《离骚》。",
+      "source": {
+        "work": "史记·屈原贾生列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "屈平疾王听之不聪也，谗谄之蔽明也，邪曲之害公也，方正之不容也，故忧愁幽思而作离骚。",
+      "audio_key": "d_punct_shiji_008"
+    },
+    {
+      "drill_id": "d_punct_zuozhuan_008",
+      "raw_text": "为是犯难而来吾若善逆彼以怀来者吾又执之以信齐沮吾不既过矣乎",
+      "punctuated_text": "为是犯难而来，吾若善逆彼，以怀来者，吾又执之以信齐沮，吾不既过矣乎？",
+      "break_indices": [
+        6,
+        11,
+        15,
+        23
+      ],
+      "slashed_preview": "为是犯难而来/吾若善逆彼/以怀来者/吾又执之以信齐沮/吾不既过矣乎",
+      "suggested_candidate_slots": [
+        4,
+        6,
+        11,
+        15,
+        19,
+        23,
+        25
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "为此他们甘冒危险而来。我们应该好好迎接他们，以使前来的人对我们怀念，但是我们偏偏逮捕了他们，以证明齐国人的劝阻是对的，我们不是已经做错了吗？",
+      "source": {
+        "work": "左传·宣公十七年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "为是犯难而来，吾若善逆彼，以怀来者，吾又执之以信齐沮，吾不既过矣乎？",
+      "audio_key": "d_punct_zuozhuan_008"
+    },
+    {
+      "drill_id": "d_punct_zhanguoce_008",
+      "raw_text": "故寡人以子之知虑为辩足以道人危足以持难忠可以写意信可以远期",
+      "punctuated_text": "故寡人以子之知虑，为辩足以道人，危足以持难，忠可以写意，信可以远期。",
+      "break_indices": [
+        8,
+        14,
+        19,
+        24
+      ],
+      "slashed_preview": "故寡人以子之知虑/为辩足以道人/危足以持难/忠可以写意/信可以远期",
+      "suggested_candidate_slots": [
+        3,
+        5,
+        8,
+        14,
+        19,
+        21,
+        24
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "所以寡人认为您的智谋巧言完全可以引导别人，纯正的为人完全可以扶助危难，忠诚可以表露心意，守信可以长久不变。",
+      "source": {
+        "work": "战国策·赵二",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故寡人以子之知虑，为辩足以道人，危足以持难，忠可以写意，信可以远期。",
+      "audio_key": "d_punct_zhanguoce_008"
+    },
+    {
+      "drill_id": "d_punct_zizhitongjian_008",
+      "raw_text": "夫圣贤之谋事也为之于未有治之于未乱道不著而平德不显而成",
+      "punctuated_text": "夫圣贤之谋事也，为之于未有，治之于未乱，道不著而平，德不显而成。",
+      "break_indices": [
+        7,
+        12,
+        17,
+        22
+      ],
+      "slashed_preview": "夫圣贤之谋事也/为之于未有/治之于未乱/道不著而平/德不显而成",
+      "suggested_candidate_slots": [
+        3,
+        7,
+        9,
+        12,
+        14,
+        17,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "圣贤之人谋事，在事情未发生时就进行处置，在尚未动乱时就去治理，至道未显现天下就已平定，恩德未炫露事情就已成功。",
+      "source": {
+        "work": "资治通鉴·晋纪五",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫圣贤之谋事也，为之于未有，治之于未乱，道不著而平，德不显而成。",
+      "audio_key": "d_punct_zizhitongjian_008"
+    },
+    {
+      "drill_id": "d_punct_shishuoxinyu_008",
+      "raw_text": "七月七日北阮盛晒衣皆纱罗锦绮仲容以竿挂大布犊鼻于中庭",
+      "punctuated_text": "七月七日，北阮盛晒衣，皆纱罗锦绮。仲容以竿挂大布犊鼻于中庭。",
+      "break_indices": [
+        4,
+        9,
+        14
+      ],
+      "slashed_preview": "七月七日/北阮盛晒衣/皆纱罗锦绮/仲容以竿挂大布犊鼻于中庭",
+      "suggested_candidate_slots": [
+        4,
+        9,
+        14,
+        16,
+        19,
+        21,
+        23
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "七月七日那天，道北阮家大晒衣服，晒的都是华贵的绫罗绸缎；阮仲容却用竹竿挂起一条粗布短裤晒在院子里。",
+      "source": {
+        "work": "世说新语·任诞",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "七月七日，北阮盛晒衣，皆纱罗锦绮。仲容以竿挂大布犊鼻于中庭。",
+      "audio_key": "d_punct_shishuoxinyu_008"
+    },
+    {
+      "drill_id": "d_punct_mengzi_008",
+      "raw_text": "经界既正分田制禄可坐而定也夫滕壤地褊小将为君子焉将为野人焉",
+      "punctuated_text": "经界既正，分田制禄可坐而定也。夫滕壤地褊小，将为君子焉，将为野人焉。",
+      "break_indices": [
+        4,
+        13,
+        19,
+        24
+      ],
+      "slashed_preview": "经界既正/分田制禄可坐而定也/夫滕壤地褊小/将为君子焉/将为野人焉",
+      "suggested_candidate_slots": [
+        4,
+        8,
+        10,
+        13,
+        19,
+        21,
+        24
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "田土的经纬之界一旦划分正确，怎样分配田土和俸禄就可以坐下来议定了。 而滕国，虽然土地狭小，但一样要有官员，一样要有在田野里耕田的农民。",
+      "source": {
+        "work": "孟子·滕文公上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "经界既正，分田制禄可坐而定也。夫滕壤地褊小，将为君子焉，将为野人焉。",
+      "audio_key": "d_punct_mengzi_008"
+    },
+    {
+      "drill_id": "d_punct_hanfeizi_008",
+      "raw_text": "故为人臣者窥觇其君心也无须臾之休而人主怠傲处上此世所以有劫君杀主也",
+      "punctuated_text": "故为人臣者，窥觇其君心也，无须臾之休，而人主怠傲处上，此世所以有劫君杀主也。",
+      "break_indices": [
+        5,
+        11,
+        16,
+        23
+      ],
+      "slashed_preview": "故为人臣者/窥觇其君心也/无须臾之休/而人主怠傲处上/此世所以有劫君杀主也",
+      "suggested_candidate_slots": [
+        2,
+        5,
+        8,
+        11,
+        16,
+        23,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "所以做臣子的，窥测君主的意图，没有一会儿停止过，而君主却懈怠傲慢地处于上位，这就是世上出现劫持杀害君主事件的原因。",
+      "source": {
+        "work": "韩非子·备内",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故为人臣者，窥觇其君心也，无须臾之休，而人主怠傲处上，此世所以有劫君杀主也。",
+      "audio_key": "d_punct_hanfeizi_008"
+    },
+    {
+      "drill_id": "d_punct_lvshichunqiu_008",
+      "raw_text": "吾将死之以丑后世人主之不知其臣者也所以激君人者之行而厉人主之节也",
+      "punctuated_text": "吾将死之，以丑后世人主之不知其臣者也，所以激君人者之行，而厉人主之节也。",
+      "break_indices": [
+        4,
+        17,
+        25
+      ],
+      "slashed_preview": "吾将死之/以丑后世人主之不知其臣者也/所以激君人者之行/而厉人主之节也",
+      "suggested_candidate_slots": [
+        4,
+        9,
+        11,
+        17,
+        21,
+        23,
+        25
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "我将为他而死，以便使后世当君主却不了解自己臣子的人感到惭愧，用以激励君主的品行，磨砺君主的节操。",
+      "source": {
+        "work": "吕氏春秋·恃君览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "吾将死之，以丑后世人主之不知其臣者也，所以激君人者之行，而厉人主之节也。",
+      "audio_key": "d_punct_lvshichunqiu_008"
+    },
+    {
+      "drill_id": "d_punct_shiji_009",
+      "raw_text": "略闻夏殷欲卜者乃取蓍龟已则弃去之以为龟藏则不灵蓍久则不神",
+      "punctuated_text": "略闻夏殷欲卜者，乃取蓍龟，已则弃去之，以为龟藏则不灵，蓍久则不神。",
+      "break_indices": [
+        7,
+        11,
+        16,
+        23
+      ],
+      "slashed_preview": "略闻夏殷欲卜者/乃取蓍龟/已则弃去之/以为龟藏则不灵/蓍久则不神",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        11,
+        16,
+        21,
+        23,
+        26
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "我略有所闻：夏、殷时期，临到要卜筮时，才找来蓍龟，占卜完就丢弃它们，因为他们认为，龟甲蓍草，收藏起来就不灵验了。",
+      "source": {
+        "work": "史记·龟策列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "略闻夏殷欲卜者，乃取蓍龟，已则弃去之，以为龟藏则不灵，蓍久则不神。",
+      "audio_key": "d_punct_shiji_009"
+    },
+    {
+      "drill_id": "d_punct_zuozhuan_009",
+      "raw_text": "故以国则废名以官则废职以山川则废主以畜牲则废祀以器币则废礼",
+      "punctuated_text": "故以国则废名，以官则废职，以山川则废主，以畜牲则废祀，以器币则废礼。",
+      "break_indices": [
+        6,
+        11,
+        17,
+        23
+      ],
+      "slashed_preview": "故以国则废名/以官则废职/以山川则废主/以畜牲则废祀/以器币则废礼",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        11,
+        14,
+        17,
+        23
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "所以用国名命名，就会废除人名，用官名命名就会改变官称，用山川命名就会改变山川的神名，用牲畜命名就会废除祭祀，用器物礼品命名就会废除礼仪。",
+      "source": {
+        "work": "左传·桓公六年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故以国则废名，以官则废职，以山川则废主，以畜牲则废祀，以器币则废礼。",
+      "audio_key": "d_punct_zuozhuan_009"
+    },
+    {
+      "drill_id": "d_punct_zhanguoce_009",
+      "raw_text": "夫二君者固已不欲矣今公又言有难以惧之是赵不伐而二士之谋困也",
+      "punctuated_text": "夫二君者，固已不欲矣，今公又言有难以惧之，是赵不伐，而二士之谋困也。",
+      "break_indices": [
+        4,
+        9,
+        18,
+        22
+      ],
+      "slashed_preview": "夫二君者/固已不欲矣/今公又言有难以惧之/是赵不伐/而二士之谋困也",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        9,
+        15,
+        18,
+        22,
+        25
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "那二位君主，本来就已经不想出兵。今天您又说出困难来吓唬他们，这样不但赵国不能攻打，而且我们两人的图谋也无法实现了。",
+      "source": {
+        "work": "战国策·魏二",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫二君者，固已不欲矣，今公又言有难以惧之，是赵不伐，而二士之谋困也。",
+      "audio_key": "d_punct_zhanguoce_009"
+    },
+    {
+      "drill_id": "d_punct_zizhitongjian_009",
+      "raw_text": "知其不忠则勿任而已矣任以大柄又从而猜之鲜有不召乱者也",
+      "punctuated_text": "知其不忠。则勿任而已矣。任以大柄，又从而猜之，鲜有不召乱者也。",
+      "break_indices": [
+        4,
+        10,
+        14,
+        19
+      ],
+      "slashed_preview": "知其不忠/则勿任而已矣/任以大柄/又从而猜之/鲜有不召乱者也",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        7,
+        10,
+        14,
+        19,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "如果知道他不忠诚，不加以任用就可以了；既然委之以重任，而又横加猜忌，没有不招来祸乱的。乙酉，苻健去世。",
+      "source": {
+        "work": "资治通鉴·晋纪二十二",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "知其不忠。则勿任而已矣。任以大柄，又从而猜之，鲜有不召乱者也。",
+      "audio_key": "d_punct_zizhitongjian_009"
+    },
+    {
+      "drill_id": "d_punct_shishuoxinyu_009",
+      "raw_text": "弼便作难一坐人便以为屈于是弼自为客主数番皆一坐所不及",
+      "punctuated_text": "弼便作难，一坐人便以为屈，于是弼自为客主数番，皆一坐所不及。",
+      "break_indices": [
+        4,
+        11,
+        20
+      ],
+      "slashed_preview": "弼便作难/一坐人便以为屈/于是弼自为客主数番/皆一坐所不及",
+      "suggested_candidate_slots": [
+        4,
+        6,
+        9,
+        11,
+        15,
+        20,
+        24
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "王弼便提出反驳，满座的人都觉得何晏理屈。于是王弼反复自问自答，所谈玄理都晕存摩的人赶不上的。",
+      "source": {
+        "work": "世说新语·文学",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "弼便作难，一坐人便以为屈，于是弼自为客主数番，皆一坐所不及。",
+      "audio_key": "d_punct_shishuoxinyu_009"
+    },
+    {
+      "drill_id": "d_punct_mengzi_009",
+      "raw_text": "有人于此力不能胜一匹雏则为无力人矣今曰举百钧则为有力人矣",
+      "punctuated_text": "有人于此，力不能胜一匹雏，则为无力人矣；今曰举百钧，则为有力人矣。",
+      "break_indices": [
+        4,
+        11,
+        17,
+        22
+      ],
+      "slashed_preview": "有人于此/力不能胜一匹雏/则为无力人矣/今曰举百钧/则为有力人矣",
+      "suggested_candidate_slots": [
+        2,
+        4,
+        6,
+        11,
+        13,
+        17,
+        22
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "这里有个人，自以为一只小鸡都提不起，那就是毫无力气的人；如今他说可以举起三千斤，那他就是个有力气的人。",
+      "source": {
+        "work": "孟子·告子下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "有人于此，力不能胜一匹雏，则为无力人矣；今曰举百钧，则为有力人矣。",
+      "audio_key": "d_punct_mengzi_009"
+    },
+    {
+      "drill_id": "d_punct_hanfeizi_009",
+      "raw_text": "故周之夺殷也拾遗于庭使殷不遗于朝则周不敢望秋毫于境而况敢易位乎",
+      "punctuated_text": "故周之夺殷也，拾遗于庭，使殷不遗于朝，则周不敢望秋毫于境。而况敢易位乎？",
+      "break_indices": [
+        6,
+        10,
+        16,
+        25
+      ],
+      "slashed_preview": "故周之夺殷也/拾遗于庭/使殷不遗于朝/则周不敢望秋毫于境/而况敢易位乎",
+      "suggested_candidate_slots": [
+        2,
+        6,
+        10,
+        12,
+        14,
+        16,
+        25
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "所以周朝夺取殷朝的政权，就像在庭院内捡到别人的东西一样容易。假使殷不在朝廷上丢失了什么，那么周人连殷境内的一根毫毛也不敢觊觎，何况敢于改变君位呢？",
+      "source": {
+        "work": "韩非子·安危",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故周之夺殷也，拾遗于庭，使殷不遗于朝，则周不敢望秋毫于境。而况敢易位乎？",
+      "audio_key": "d_punct_hanfeizi_009"
+    },
+    {
+      "drill_id": "d_punct_lvshichunqiu_009",
+      "raw_text": "故曰封人子高为之言也而匿己之为而为也段乔听而行之也匿己之行而行也",
+      "punctuated_text": "故曰封人子高为之言也，而匿己之为而为也；段乔听而行之也，匿己之行而行也。",
+      "break_indices": [
+        10,
+        18,
+        25
+      ],
+      "slashed_preview": "故曰封人子高为之言也/而匿己之为而为也/段乔听而行之也/匿己之行而行也",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        10,
+        14,
+        16,
+        18,
+        25
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "所以可以说，封人子高说服别人说了又不让人看出是在说服他，段乔听从别人的意见并加以实行，做了又不让人看出是自己做的。",
+      "source": {
+        "work": "吕氏春秋·开春论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故曰封人子高为之言也，而匿己之为而为也；段乔听而行之也，匿己之行而行也。",
+      "audio_key": "d_punct_lvshichunqiu_009"
+    },
+    {
+      "drill_id": "d_punct_shiji_010",
+      "raw_text": "故父有过子三谏不听则随而号之人臣三谏不听则其义可以去矣",
+      "punctuated_text": "故父有过，子三谏不听，则随而号之；人臣三谏不听，则其义可以去矣。",
+      "break_indices": [
+        4,
+        9,
+        14,
+        20
+      ],
+      "slashed_preview": "故父有过/子三谏不听/则随而号之/人臣三谏不听/则其义可以去矣",
+      "suggested_candidate_slots": [
+        4,
+        9,
+        14,
+        18,
+        20,
+        22,
+        24
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "所以父亲如果有过错，儿子屡次劝不听，就应随之而号哭；人臣如果屡次规劝，君主不听，那么从道义上讲，人臣便可以离开国君了。",
+      "source": {
+        "work": "史记·宋微子世家",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故父有过，子三谏不听，则随而号之；人臣三谏不听，则其义可以去矣。",
+      "audio_key": "d_punct_shiji_010"
+    },
+    {
+      "drill_id": "d_punct_zuozhuan_010",
+      "raw_text": "不然则重其币帛以贺其福而吊其凶皆小国之祸也焉用作坛以昭其祸",
+      "punctuated_text": "不然，则重其币帛，以贺其福而吊其凶，皆小国之祸也。焉用作坛以昭其祸。",
+      "break_indices": [
+        2,
+        7,
+        15,
+        21
+      ],
+      "slashed_preview": "不然/则重其币帛/以贺其福而吊其凶/皆小国之祸也/焉用作坛以昭其祸",
+      "suggested_candidate_slots": [
+        2,
+        7,
+        10,
+        12,
+        15,
+        18,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "不这样，就得加重小国的财礼，用来祝贺它的喜事和吊唁它的祸事，这都是小国的祸患，哪里用得着筑坛招来它的祸患？",
+      "source": {
+        "work": "左传·襄公二十八年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "不然，则重其币帛，以贺其福而吊其凶，皆小国之祸也。焉用作坛以昭其祸。",
+      "audio_key": "d_punct_zuozhuan_010"
+    },
+    {
+      "drill_id": "d_punct_zhanguoce_010",
+      "raw_text": "夫尧传舜舜传禹周成王任周公旦而世世称曰明主是以明乎士之贵也",
+      "punctuated_text": "夫尧传舜，舜传禹，周成王任周公旦，而世世称曰明主，是以明乎士之贵也。",
+      "break_indices": [
+        4,
+        7,
+        14,
+        21
+      ],
+      "slashed_preview": "夫尧传舜/舜传禹/周成王任周公旦/而世世称曰明主/是以明乎士之贵也",
+      "suggested_candidate_slots": [
+        4,
+        7,
+        9,
+        12,
+        14,
+        18,
+        21
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "像尧传位给舜、舜传位给禹、周成王重用周公旦，后世都称他们是贤君圣主，这足以证明贤士的尊贵。",
+      "source": {
+        "work": "战国策·齐四",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫尧传舜，舜传禹，周成王任周公旦，而世世称曰明主，是以明乎士之贵也。",
+      "audio_key": "d_punct_zhanguoce_010"
+    },
+    {
+      "drill_id": "d_punct_zizhitongjian_010",
+      "raw_text": "夫事未有不生于微而成于著圣人之虑远故能谨其微而治之众人之识近故必待其著而后救之",
+      "punctuated_text": "夫事未有不生于微而成于著。圣人之虑远，故能谨其微而治之；众人之识近，故必待其著而后救之。",
+      "break_indices": [
+        12,
+        17,
+        25,
+        30
+      ],
+      "slashed_preview": "夫事未有不生于微而成于著/圣人之虑远/故能谨其微而治之/众人之识近/故必待其著而后救之",
+      "suggested_candidate_slots": [
+        5,
+        12,
+        14,
+        17,
+        25,
+        27,
+        30
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "没有一件事情不是从微小之处产生而逐渐发展显著的，圣贤考虑久远，所以能够谨慎对待微小的变故及时予以处理；常人见识短浅，所以必等弊端闹大才来设法挽救。",
+      "source": {
+        "work": "资治通鉴·周纪一",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫事未有不生于微而成于著。圣人之虑远，故能谨其微而治之；众人之识近，故必待其著而后救之。",
+      "audio_key": "d_punct_zizhitongjian_010"
+    },
+    {
+      "drill_id": "d_punct_shishuoxinyu_010",
+      "raw_text": "行数十里淮乃命左右追夫人还于是文武奔驰如徇身首之急",
+      "punctuated_text": "行数十里，淮乃命左右追夫人还，于是文武奔驰，如徇身首之急。",
+      "break_indices": [
+        4,
+        13,
+        19
+      ],
+      "slashed_preview": "行数十里/淮乃命左右追夫人还/于是文武奔驰/如徇身首之急",
+      "suggested_candidate_slots": [
+        4,
+        6,
+        8,
+        11,
+        13,
+        19,
+        23
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "走了几十里路后，郭淮到底还是叫手下的人去把夫人追回来，于是文武官员飞跑传命，好像救自家性命那么着急。",
+      "source": {
+        "work": "世说新语·方正",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "行数十里，淮乃命左右追夫人还，于是文武奔驰，如徇身首之急。",
+      "audio_key": "d_punct_shishuoxinyu_010"
+    },
+    {
+      "drill_id": "d_punct_mengzi_010",
+      "raw_text": "仁者如射射者正己而后发发而不中不怨胜己者反求诸己而已矣",
+      "punctuated_text": "仁者如射，射者正己而后发。发而不中，不怨胜己者，反求诸己而已矣。",
+      "break_indices": [
+        4,
+        11,
+        15,
+        20
+      ],
+      "slashed_preview": "仁者如射/射者正己而后发/发而不中/不怨胜己者/反求诸己而已矣",
+      "suggested_candidate_slots": [
+        4,
+        6,
+        8,
+        11,
+        13,
+        15,
+        20
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "有仁德的人就像射手：射手先端正自己的姿势然后才放箭；如果没有射中，不怪比自己射得好的人，而是反过来找自己的原因。",
+      "source": {
+        "work": "孟子·公孙丑上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "仁者如射，射者正己而后发。发而不中，不怨胜己者，反求诸己而已矣。",
+      "audio_key": "d_punct_mengzi_010"
+    },
+    {
+      "drill_id": "d_punct_hanfeizi_010",
+      "raw_text": "彼显有所出事而乃以成他故说者不徒知所出而已矣又知其所以为如此者身危",
+      "punctuated_text": "彼显有所出事，而乃以成他故，说者不徒知所出而已矣，又知其所以为，如此者身危。",
+      "break_indices": [
+        6,
+        12,
+        22,
+        28
+      ],
+      "slashed_preview": "彼显有所出事/而乃以成他故/说者不徒知所出而已矣/又知其所以为/如此者身危",
+      "suggested_candidate_slots": [
+        6,
+        8,
+        12,
+        14,
+        22,
+        25,
+        28
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "君主表面上做这件事，心里却想借此办成别的事，进说者不但知道君主表面所做的事，而且知道他要这样做的意图，像这样的情况进说者就会身遭危险。",
+      "source": {
+        "work": "韩非子·说难",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "彼显有所出事，而乃以成他故，说者不徒知所出而已矣，又知其所以为，如此者身危。",
+      "audio_key": "d_punct_hanfeizi_010"
+    },
+    {
+      "drill_id": "d_punct_lvshichunqiu_010",
+      "raw_text": "故怒笞不可偃于家刑罚不可偃于国诛伐不可偃于天下有巧有拙而已矣",
+      "punctuated_text": "故怒笞不可偃于家，刑罚不可偃于国，诛伐不可偃于天下，有巧有拙而已矣。",
+      "break_indices": [
+        8,
+        15,
+        23
+      ],
+      "slashed_preview": "故怒笞不可偃于家/刑罚不可偃于国/诛伐不可偃于天下/有巧有拙而已矣",
+      "suggested_candidate_slots": [
+        4,
+        8,
+        11,
+        13,
+        15,
+        18,
+        23
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "所以，家中责打不可废止，国中刑罚不可废止，天下征伐不可废止，只不过在使用上有的高明、有的笨拙罢了。",
+      "source": {
+        "work": "吕氏春秋·孟秋纪",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故怒笞不可偃于家，刑罚不可偃于国，诛伐不可偃于天下，有巧有拙而已矣。",
+      "audio_key": "d_punct_lvshichunqiu_010"
+    }
+  ]
+}

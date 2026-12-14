@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_003",
+  "task_type": "dictation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_path_expected": "pipeline/work/enriched_v12_dictation/dict_batch_003.json",
+  "drill_count": 25,
+  "prose_count": 25,
+  "poetry_count": 0,
+  "items": [
+    {
+      "drill_id": "d_dict_suiyoujiayao_002",
+      "genre": "prose",
+      "quote_text": "故曰：教学相长也。",
+      "source": {
+        "work": "虽有嘉肴",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "即使有美味的肉食，不去品尝，就不知道它的味美；即使有最好的道理，不去学习，就不知道它的好处。因此，学习之后才知道自己的不足，教人之后才知道自己有困惑的地方。知道了自己的不足，这样以后才能自我反省；知道了自己的困惑，这样以后才能自我勉励。所以说：教与学是互相推动、互相促进的。《尚书·兑命》说“教别人，占自己学习的一半”，大概说的就是这个道理吧！",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故曰：教学相长也。",
+      "audio_key": "d_dict_suiyoujiayao_002"
+    },
+    {
+      "drill_id": "d_dict_dadaozhixingye_001",
+      "genre": "prose",
+      "quote_text": "大道之行也，天下为公。选贤与能，讲信修睦。",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "在大道施行的时候，天下是人们所共有的。选拔推举品德高尚、有才干的人，讲求诚信，培养和睦的气氛。因此人们不只是敬爱自己的父母，不只是疼爱自己的子女，要使老年人能安享晚年，壮年人能发挥才干为社会效力，幼童能顺利成长，老而无妻、老而无夫、幼而无父、老而无子以及有残疾而不能做事的人都能得到供养，男子有职务，女子有归宿。对于财物，人们憎恨把它扔在地上浪费掉，却不一定要自己私藏；对于力气，人们憎恨它不出于自己，却不一定要为了自己谋私利。因此图谋之心闭塞而不会兴起，偷盗、作乱、害人的事不会发生，所以门从外面合上而不用上闩。这就叫作“大同”。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "大道之行也，天下为公。选贤与能，讲信修睦。",
+      "audio_key": "d_dict_dadaozhixingye_001"
+    },
+    {
+      "drill_id": "d_dict_dadaozhixingye_002",
+      "genre": "prose",
+      "quote_text": "故人不独亲其亲，不独子其子",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "在大道施行的时候，天下是人们所共有的。选拔推举品德高尚、有才干的人，讲求诚信，培养和睦的气氛。因此人们不只是敬爱自己的父母，不只是疼爱自己的子女，要使老年人能安享晚年，壮年人能发挥才干为社会效力，幼童能顺利成长，老而无妻、老而无夫、幼而无父、老而无子以及有残疾而不能做事的人都能得到供养，男子有职务，女子有归宿。对于财物，人们憎恨把它扔在地上浪费掉，却不一定要自己私藏；对于力气，人们憎恨它不出于自己，却不一定要为了自己谋私利。因此图谋之心闭塞而不会兴起，偷盗、作乱、害人的事不会发生，所以门从外面合上而不用上闩。这就叫作“大同”。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故人不独亲其亲，不独子其子",
+      "audio_key": "d_dict_dadaozhixingye_002"
+    },
+    {
+      "drill_id": "d_dict_mashuo_001",
+      "genre": "prose",
+      "quote_text": "世有伯乐，然后有千里马。千里马常有，而伯乐不常有。",
+      "source": {
+        "work": "马说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "世上先有伯乐，然后才有千里马。千里马经常有，但是伯乐却不常有。所以即使有名贵的马，也只是屈辱地死在仆役的手中，跟普通的马一同死在马槽之间，不能凭借日行千里而闻名。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "世有伯乐，然后有千里马。千里马常有，而伯乐不常有。",
+      "audio_key": "d_dict_mashuo_001"
+    },
+    {
+      "drill_id": "d_dict_mashuo_002",
+      "genre": "prose",
+      "quote_text": "祗辱于奴隶人之手，骈死于槽枥之间，不以千里称也。",
+      "source": {
+        "work": "马说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "世上先有伯乐，然后才有千里马。千里马经常有，但是伯乐却不常有。所以即使有名贵的马，也只是屈辱地死在仆役的手中，跟普通的马一同死在马槽之间，不能凭借日行千里而闻名。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "祗辱于奴隶人之手，骈死于槽枥之间，不以千里称也。",
+      "audio_key": "d_dict_mashuo_002"
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_001",
+      "genre": "prose",
+      "quote_text": "衔远山，吞长江，浩浩汤汤，横无际涯，朝晖夕阴，气象万千",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "我看那巴陵郡的美好景色，全在洞庭湖上。它连接着远处的山峦，吞吐着长江的水流，水势浩大，宽阔无边；早晚阴晴变化多端，景象千变万化。这就是岳阳楼的雄伟景象，前人的记述已经很详尽了。既然这样，那么向北通向巫峡，向南直到潇水、湘水，被降职远调的官员和诗人，大多在这里聚会，他们看了自然景物而触发的感情，大概会有所不同吧？",
+      "context_pinyin_hint": [
+        {
+          "index": 18,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "podu:朝"
+        }
+      ],
+      "tts_text_hint": "衔远山，吞长江，浩浩汤汤，横无际涯，招晖夕阴，气象万千",
+      "audio_key": "d_dict_yueyanglouji_001"
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_002",
+      "genre": "prose",
+      "quote_text": "浮光跃金，静影沉璧",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "至于到了春风和煦、阳光明媚的时候，湖面平静，没有风浪，天色湖光相连，一片碧绿，广阔无际；沙洲上的鸥鸟时而飞翔，时而停歇，美丽的鱼儿在水中游动；岸上的香草和小洲上的兰花，香气浓郁，颜色青翠。有时大片的烟雾完全消散，皎洁的月光一泻千里，浮动的光像跳动的金子，静静的月影像沉入水中的玉璧，渔夫的歌声一唱一和，这种乐趣哪有穷尽！这时登上这座楼，就会感到心胸开阔，精神愉快，荣耀和屈辱一并忘掉，端着酒杯面对清风，那真是快乐极了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "浮光跃金，静影沉璧",
+      "audio_key": "d_dict_yueyanglouji_002"
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_003",
+      "genre": "prose",
+      "quote_text": "不以物喜，不以己悲",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "唉！我曾经探求古代品德高尚的人的心思，或许不同于以上两种表现，这是为什么呢？他们不因外物和自己处境的变化而喜悲；在朝廷做高官就担忧百姓，被贬到边远地区做地方官就担忧君主。这样看来，在朝廷做官也担忧，被贬到江湖也担忧。既然这样，那么他们什么时候才快乐呢？那一定要说“在天下人忧愁之前先忧愁，在天下人快乐之后才快乐”吧！唉！如果没有这种人，我同谁一道呢？写于庆历六年九月十五日。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "不以物喜，不以己悲",
+      "audio_key": "d_dict_yueyanglouji_003"
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_004",
+      "genre": "prose",
+      "quote_text": "居庙堂之高则忧其民，处江湖之远则忧其君。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "唉！我曾经探求古代品德高尚的人的心思，或许不同于以上两种表现，这是为什么呢？他们不因外物和自己处境的变化而喜悲；在朝廷做高官就担忧百姓，被贬到边远地区做地方官就担忧君主。这样看来，在朝廷做官也担忧，被贬到江湖也担忧。既然这样，那么他们什么时候才快乐呢？那一定要说“在天下人忧愁之前先忧愁，在天下人快乐之后才快乐”吧！唉！如果没有这种人，我同谁一道呢？写于庆历六年九月十五日。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "居庙堂之高则忧其民，处江湖之远则忧其君。",
+      "audio_key": "d_dict_yueyanglouji_004"
+    },
+    {
+      "drill_id": "d_dict_yueyanglouji_005",
+      "genre": "prose",
+      "quote_text": "先天下之忧而忧，后天下之乐而乐",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "唉！我曾经探求古代品德高尚的人的心思，或许不同于以上两种表现，这是为什么呢？他们不因外物和自己处境的变化而喜悲；在朝廷做高官就担忧百姓，被贬到边远地区做地方官就担忧君主。这样看来，在朝廷做官也担忧，被贬到江湖也担忧。既然这样，那么他们什么时候才快乐呢？那一定要说“在天下人忧愁之前先忧愁，在天下人快乐之后才快乐”吧！唉！如果没有这种人，我同谁一道呢？写于庆历六年九月十五日。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "先天下之忧而忧，后天下之乐而乐",
+      "audio_key": "d_dict_yueyanglouji_005"
+    },
+    {
+      "drill_id": "d_dict_zuiwengtingji_001",
+      "genre": "prose",
+      "quote_text": "醉翁之意不在酒，在乎山水之间也。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "环绕滁州的都是山。它西南方的几座山峰，树林和山谷尤其优美，远远望去树木茂盛、幽深秀丽的，是琅琊山。沿着山路走六七里，渐渐听到潺潺的水声，从两座山峰中间倾泻而出的，是酿泉。山势回环，路也跟着拐弯，有一座亭子像鸟张开翅膀一样高踞在泉水上面的，是醉翁亭。修建亭子的人是谁？是山里的和尚智仙。给它取名的人是谁？是太守用自己的别号来命名的。太守和宾客来这里饮酒，喝得少也总是醉，而且年纪又最大，所以给自己取个外号叫“醉翁”。醉翁的情趣不在酒上，而在山光水色之间啊。欣赏山水的乐趣，领会在心里，寄托在酒上。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "醉翁之意不在酒，在乎山水之间也。",
+      "audio_key": "d_dict_zuiwengtingji_001"
+    },
+    {
+      "drill_id": "d_dict_zuiwengtingji_002",
+      "genre": "prose",
+      "quote_text": "若夫日出而林霏开，云归而岩穴暝，晦明变化者，山间之朝暮也。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "要说那太阳出来而树林里的雾气散开，烟云聚拢来而山谷洞穴昏暗，明暗交替变化的景象，就是山间的早晨和傍晚。野花开放，散发出清幽的香气；美好的树木枝叶繁茂，形成浓密的绿荫；天高气爽，霜色洁白；水位下降，石头显露出来，这就是山间的四季景色。早晨进山，傍晚回来，四季的景色不同，那乐趣也是无穷无尽的。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若夫日出而林霏开，云归而岩穴暝，晦明变化者，山间之朝暮也。",
+      "audio_key": "d_dict_zuiwengtingji_002"
+    },
+    {
+      "drill_id": "d_dict_zuiwengtingji_003",
+      "genre": "prose",
+      "quote_text": "野芳发而幽香，佳木秀而繁阴，风霜高洁，水落而石出者，山间之四时也。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "要说那太阳出来而树林里的雾气散开，烟云聚拢来而山谷洞穴昏暗，明暗交替变化的景象，就是山间的早晨和傍晚。野花开放，散发出清幽的香气；美好的树木枝叶繁茂，形成浓密的绿荫；天高气爽，霜色洁白；水位下降，石头显露出来，这就是山间的四季景色。早晨进山，傍晚回来，四季的景色不同，那乐趣也是无穷无尽的。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "野芳发而幽香，佳木秀而繁阴，风霜高洁，水落而石出者，山间之四时也。",
+      "audio_key": "d_dict_zuiwengtingji_003"
+    },
+    {
+      "drill_id": "d_dict_huxintingkanxue_001",
+      "genre": "prose",
+      "quote_text": "雾凇沆砀，天与云与山与水，上下一白",
+      "source": {
+        "work": "湖心亭看雪",
+        "author": "张岱",
+        "dynasty": "明末清初",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "崇祯五年十二月，我住在西湖边。大雪下了三天，湖中行人和飞鸟的声音都消失了。这一天晚上八点左右，我撑着一叶小舟，裹着细毛皮衣，围着火炉，独自前往湖心亭看雪。湖面上冰花一片弥漫，天与云与山与水，浑然一体，白茫茫一片。湖上的影子，只有长堤淡淡的一道、湖心亭小小的一点、以及我的小船像一根小草、船中的人像两三粒米罢了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "雾凇沆砀，天与云与山与水，上下一白",
+      "audio_key": "d_dict_huxintingkanxue_001"
+    },
+    {
+      "drill_id": "d_dict_yuwosuoyuye_001",
+      "genre": "prose",
+      "quote_text": "二者不可得兼，舍生而取义者也。",
+      "source": {
+        "work": "鱼我所欲也",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "鱼是我所喜爱的，熊掌也是我所喜爱的。如果这两种东西不能同时得到，那么我就舍弃鱼而选取熊掌。生命是我所喜爱的，大义也是我所喜爱的。如果这两样东西不能同时具有，那么我就舍弃生命而选取大义。生命也是我所喜爱的，但所喜爱的东西还有比生命更重要的，所以不做苟且偷生的事；死亡也是我所厌恶的，但所厌恶的东西还有比死亡更令人厌恶的，所以有的祸患我不躲避。如果人们所喜爱的东西没有比生命更重要的，那么凡是可以用来求得生存的手段，哪一种不可以采用呢？如果人们所厌恶的东西没有比死亡更甚的，那么凡是可以用来躲避祸患的办法，哪一种不可以去做呢？按照某种办法就可以生存，但有人却不采用；按照某种办法就可以躲避祸患，但有人却不去做。由此可见，所喜爱的东西有比生命更重要的，所厌恶的东西有比死亡更甚的。不仅贤明的人有这种本心，人人都有，只不过贤明的人能够不丧失罢了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "二者不可得兼，舍生而取义者也。",
+      "audio_key": "d_dict_yuwosuoyuye_001"
+    },
+    {
+      "drill_id": "d_dict_yuwosuoyuye_002",
+      "genre": "prose",
+      "quote_text": "万钟则不辩礼义而受之，万钟于我何加焉！",
+      "source": {
+        "work": "鱼我所欲也",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "一碗饭，一碗汤，得到它就能活下去，得不到它就会饿死。如果轻蔑地呵斥着给别人吃，过路的饥民也不会接受；如果用脚踩踏过再给别人吃，乞丐也不屑于接受。可是对于优厚的俸禄，如果不辨别是否符合礼义就接受了，那么这优厚的俸禄对我有什么益处呢！是为了住宅的华美、妻妾的侍奉和所认识的穷困的人感激我吗？先前宁肯舍身去死也不肯接受，现在却为了住宅的华美而接受了；先前宁肯舍身去死也不肯接受，现在却为了妻妾的侍奉而接受了；先前宁肯舍身去死也不肯接受，现在却为了所认识的穷困的人感激自己而接受了：这种做法不是也可以停止了吗？这就叫作丧失了人固有的羞恶之心。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "万钟则不辩礼义而受之，万钟于我何加焉！",
+      "audio_key": "d_dict_yuwosuoyuye_002"
+    },
+    {
+      "drill_id": "d_dict_songdongyangmashengx_001",
+      "genre": "prose",
+      "quote_text": "以中有足乐者，不知口体之奉不若人也。",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "当我去从师求学的时候，背着书箱、拖着鞋子行走在深山大谷之中。严冬寒风凛冽，大雪有几尺深，脚上的皮肤因受冻裂开都不知道。到了学舍，四肢冻得僵硬不能动弹，服侍的人拿来热水给我浇洗，用被子裹盖住我，很久才暖和过来。寄居在旅店里，店主每天供给两顿饭，没有新鲜肥美食物的享受。同住的学生都穿着华丽的丝绸衣服，戴着有红缨和宝石装饰的帽子，腰间挂着白玉环，左边佩戴着佩刀，右边挂着香袋，光彩照人像神仙一样；我却穿着破旧的麻絮袍子和衣裳生活在他们中间，毫无羡慕的心思，因为内心有足以快乐的事，就不觉得吃的穿的享受不如别人了。大致我求学的勤奋和艰苦就是这样。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "以中有足乐者，不知口体之奉不若人也。",
+      "audio_key": "d_dict_songdongyangmashengx_001"
+    },
+    {
+      "drill_id": "d_dict_songdongyangmashengx_002",
+      "genre": "prose",
+      "quote_text": "同舍生皆被绮绣，戴朱缨宝饰之帽，腰白玉之环",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "当我去从师求学的时候，背着书箱、拖着鞋子行走在深山大谷之中。严冬寒风凛冽，大雪有几尺深，脚上的皮肤因受冻裂开都不知道。到了学舍，四肢冻得僵硬不能动弹，服侍的人拿来热水给我浇洗，用被子裹盖住我，很久才暖和过来。寄居在旅店里，店主每天供给两顿饭，没有新鲜肥美食物的享受。同住的学生都穿着华丽的丝绸衣服，戴着有红缨和宝石装饰的帽子，腰间挂着白玉环，左边佩戴着佩刀，右边挂着香袋，光彩照人像神仙一样；我却穿着破旧的麻絮袍子和衣裳生活在他们中间，毫无羡慕的心思，因为内心有足以快乐的事，就不觉得吃的穿的享受不如别人了。大致我求学的勤奋和艰苦就是这样。",
+      "context_pinyin_hint": [
+        {
+          "index": 4,
+          "char": "被",
+          "pinyin": "pī",
+          "note": "tongjia:被→披"
+        }
+      ],
+      "tts_text_hint": "同舍生皆披绮绣，戴朱缨宝饰之帽，腰白玉之环",
+      "audio_key": "d_dict_songdongyangmashengx_002"
+    },
+    {
+      "drill_id": "d_dict_caoguilunzhan_001",
+      "genre": "prose",
+      "quote_text": "一鼓作气，再而衰，三而竭。",
+      "source": {
+        "work": "曹刿论战",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "战胜之后，鲁庄公询问取胜的原因。曹刿回答说：“作战，靠的是士气。第一次击鼓能够振作士气，第二次击鼓士气就衰减了，第三次击鼓士气就耗尽了。敌方的士气已经耗尽而我方的士气正旺盛，所以打败了他们。齐国是大国，难以摸清底细，我担心那里设有埋伏。我看到他们的车辙混乱，望见他们的军旗倒下，所以下令追击他们。”",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "一鼓作气，再而衰，三而竭。",
+      "audio_key": "d_dict_caoguilunzhan_001"
+    },
+    {
+      "drill_id": "d_dict_zoujifengqiwangnajia_001",
+      "genre": "prose",
+      "quote_text": "令初下，群臣进谏，门庭若市；数月之后，时时而间进；期年之后，虽欲言，无可进者。",
+      "source": {
+        "work": "邹忌讽齐王纳谏",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "命令刚下达时，群臣纷纷进谏，门前院内像集市一样热闹；几个月以后，还时常有人偶尔进谏；满一年以后，即使想说，也没有什么可以进谏的了。燕、赵、韩、魏四国听说这件事，都到齐国来朝见。这就是人们所说的在朝廷上就战胜了别国。",
+      "context_pinyin_hint": [
+        {
+          "index": 22,
+          "char": "间",
+          "pinyin": "jiàn",
+          "note": "podu:间"
+        }
+      ],
+      "tts_text_hint": "令初下，群臣进谏，门庭若市；数月之后，时时而见进；期年之后，虽欲言，无可进者。",
+      "audio_key": "d_dict_zoujifengqiwangnajia_001"
+    },
+    {
+      "drill_id": "d_dict_chushibiao_001",
+      "genre": "prose",
+      "quote_text": "宫中府中，俱为一体，陟罚臧否，不宜异同。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 2,
+      "translation_hint": "皇宫中和丞相府中的官员，都是一个整体，奖惩功过、评判好坏，不应该有不同的标准。如果有做坏事、触犯法纪的人以及尽忠行善的人，应该交给主管的官吏评定对他们的惩罚或奖赏，来显示陛下公正严明的治理，不应该偏袒徇私，使宫内和朝廷的法度不同。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "宫中府中，俱为一体，陟罚臧否，不宜异同。",
+      "audio_key": "d_dict_chushibiao_001"
+    },
+    {
+      "drill_id": "d_dict_chushibiao_002",
+      "genre": "prose",
+      "quote_text": "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "亲近贤臣，疏远小人，这是西汉之所以兴盛的原因；亲近小人，疏远贤臣，这是东汉之所以衰败的原因。先帝在世的时候，每次同我谈论这件事，没有不对桓帝、灵帝的做法感到痛心和遗憾的。侍中、尚书、长史、参军，这些人都是坚贞可靠、能够以死报国的忠臣，希望陛下亲近他们、信任他们，那么汉朝的兴盛，就指日可待了。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。",
+      "audio_key": "d_dict_chushibiao_002"
+    },
+    {
+      "drill_id": "d_dict_chushibiao_003",
+      "genre": "prose",
+      "quote_text": "苟全性命于乱世，不求闻达于诸侯。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "我本来是个平民，在南阳亲自耕田，只想在乱世中保全性命，不奢求在诸侯中显达闻名。先帝不因为我身份低微、见识短浅，委屈自己，三次到草庐中来拜访我，询问我当代的大事，我因此感奋激发，就答应为先帝奔走效劳。后来遇到兵败，我在战败的时候接受重任，在危难的关头奉命出使，从那时以来已有二十一年了。先帝知道我做事谨慎，所以在临终时把国家大事托付给我。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "苟全性命于乱世，不求闻达于诸侯。",
+      "audio_key": "d_dict_chushibiao_003"
+    },
+    {
+      "drill_id": "d_dict_chushibiao_004",
+      "genre": "prose",
+      "quote_text": "受任于败军之际，奉命于危难之间",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "suggested_difficulty": 1,
+      "translation_hint": "我本来是个平民，在南阳亲自耕田，只想在乱世中保全性命，不奢求在诸侯中显达闻名。先帝不因为我身份低微、见识短浅，委屈自己，三次到草庐中来拜访我，询问我当代的大事，我因此感奋激发，就答应为先帝奔走效劳。后来遇到兵败，我在战败的时候接受重任，在危难的关头奉命出使，从那时以来已有二十一年了。先帝知道我做事谨慎，所以在临终时把国家大事托付给我。",
+      "context_pinyin_hint": [],
+      "tts_text_hint": "受任于败军之际，奉命于危难之间",
+      "audio_key": "d_dict_chushibiao_004"
+    },
+    {
+      "drill_id": "d_dict_quanxue_001",
+      "genre": "prose",
+      "quote_text": "故木受绳则直，金就砺则利，君子博学而日参省乎己，则知明而行无过矣。",
+      "source": {
+        "work": "劝学",
+        "author": "荀子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "suggested_difficulty": 3,
+      "translation_hint": "靛青是从蓝草里提取出来的，却比蓝草的颜色更青；冰是水凝结而成的，却比水更寒冷。所以木材经墨线量过就笔直了，金属刀剑在磨刀石上磨过就锋利了。君子广泛地学习并且每天对自己检验反省，就能智慧明达，行为没有过错了。",
+      "context_pinyin_hint": [
+        {
+          "index": 25,
+          "char": "知",
+          "pinyin": "zhì",
+          "note": "tongjia:知→智"
+        }
+      ],
+      "tts_text_hint": "故木受绳则直，金就砺则利，君子博学而日参省乎己，则智明而行无过矣。",
+      "audio_key": "d_dict_quanxue_001"
+    }
+  ]
+}

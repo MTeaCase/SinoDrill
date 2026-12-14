@@ -1,0 +1,1737 @@
+{
+  "schema_version": 1,
+  "batch_id": "punct_batch_003",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_punct_sanxia_002",
+      "raw_text": "或王命急宣有时朝发白帝暮到江陵其间千二百里虽乘奔御风不以疾也",
+      "punctuated_text": "或王命急宣，有时朝发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+      "break_indices": [
+        5,
+        11,
+        15,
+        21,
+        26
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        5,
+        7,
+        11,
+        15,
+        21,
+        26,
+        28
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            7,
+            11
+          ],
+          "label": "对偶排比",
+          "explanation": "“朝发白帝”“暮到江陵”结构对仗，各自成句。"
+        },
+        {
+          "span": [
+            21,
+            22
+          ],
+          "label": "虚词衔接",
+          "explanation": "“虽”表假设让步，引领新分句，其前应断开。"
+        },
+        {
+          "span": [
+            29,
+            30
+          ],
+          "label": "句末语气词",
+          "explanation": "“也”为陈述句末语气词，其后句意完结。"
+        }
+      ],
+      "translation": "有时皇帝的命令要紧急传达，早晨从白帝城出发，傍晚就到了江陵，这中间相距一千二百里，即使骑着飞奔的骏马、驾着疾风，也不如这样快。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "早晨，不读 cháo"
+        }
+      ],
+      "tts_text": "或王命急宣，有时招发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+      "audio_key": "d_punct_sanxia_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_beimingyouyu_002",
+      "raw_text": "是鸟也海运则将徙于南冥南冥者天池也",
+      "punctuated_text": "是鸟也，海运则将徙于南冥。南冥者，天池也。",
+      "break_indices": [
+        3,
+        11,
+        14
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        1,
+        3,
+        6,
+        8,
+        11,
+        14,
+        16
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "label": "句末语气词",
+          "explanation": "“是鸟也”句中“也”表停顿，提示话题，其后断开。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "label": "固定句式",
+          "explanation": "“……者，……也”构成判断句式，“者”后应断开。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "label": "虚词衔接",
+          "explanation": "“则”表承接，提示下文为动作结果，与前句紧扣。"
+        }
+      ],
+      "translation": "这只鸟，海水运动的时候就要迁徙到南海去。南海，就是天然形成的大池。",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "是鸟也，海运则将徙于南冥。南冥者，天池也。",
+      "audio_key": "d_punct_beimingyouyu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_zuiwengtingji_003",
+      "raw_text": "环滁皆山也其西南诸峰林壑尤美望之蔚然而深秀者琅琊也",
+      "punctuated_text": "环滁皆山也。其西南诸峰，林壑尤美，望之蔚然而深秀者，琅琊也。",
+      "break_indices": [
+        5,
+        10,
+        14,
+        22
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        5,
+        10,
+        14,
+        16,
+        18,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "label": "句末语气词",
+          "explanation": "“皆山也”句末“也”表判断收束，其后应断开。"
+        },
+        {
+          "span": [
+            21,
+            22
+          ],
+          "label": "固定句式",
+          "explanation": "“望之蔚然而深秀者，琅琊也”为判断句，“者”后断开。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "label": "句末语气词",
+          "explanation": "“琅琊也”句末“也”表判断结束，收束全句。"
+        }
+      ],
+      "translation": "环绕滁州的都是山。它西南方的几座山峰，树林和山谷尤其优美，远远望去树木茂盛、幽深秀丽的，是琅琊山。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "环滁皆山也。其西南诸峰，林壑尤美，望之蔚然而深秀者，琅琊也。",
+      "audio_key": "d_punct_zuiwengtingji_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_songdongyangmashengx_002",
+      "raw_text": "谓余勉乡人以学者余之志也诋我夸际遇之盛而骄乡人者岂知余者哉",
+      "punctuated_text": "谓余勉乡人以学者，余之志也；诋我夸际遇之盛而骄乡人者，岂知余者哉！",
+      "break_indices": [
+        8,
+        12,
+        24
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        5,
+        8,
+        10,
+        12,
+        17,
+        19,
+        24
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "label": "固定句式",
+          "explanation": "“……者，……也”为判断句，“者”后停顿断开。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "label": "句末语气词",
+          "explanation": "“余之志也”中“也”表判断句结束，其后断开。"
+        },
+        {
+          "span": [
+            28,
+            29
+          ],
+          "label": "句末语气词",
+          "explanation": "“哉”为反问句末语气词，标志全句完结。"
+        }
+      ],
+      "translation": "说我勉励同乡努力学习，是我的本意；诋毁我夸耀自己际遇的显赫而向同乡炫耀的人，难道是了解我的人吗！",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "谓余勉乡人以学者，余之志也；诋我夸际遇之盛而骄乡人者，岂知余者哉！",
+      "audio_key": "d_punct_songdongyangmashengx_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_qirenyoutian_002",
+      "raw_text": "杞国有人忧天地崩坠身亡所寄废寝食者",
+      "punctuated_text": "杞国有人忧天地崩坠，身亡所寄，废寝食者。",
+      "break_indices": [
+        9,
+        13
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        5,
+        9,
+        11,
+        13,
+        16
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "label": "主语切换",
+          "explanation": "由“天地崩坠”转为自身“身亡所寄”，其前应断开。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "label": "句末语气词",
+          "explanation": "“废寝食者”中“者”收束人物状态，全句结束。"
+        }
+      ],
+      "translation": "杞国有个人担心天会塌下来、地会陷下去，自己没有地方依托，以致睡不着觉、吃不下饭。",
+      "source": {
+        "work": "杞人忧天",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "亡",
+          "pinyin": "wú",
+          "note": "同“无”，没有"
+        }
+      ],
+      "tts_text": "杞国有人忧天地崩坠，身无所寄，废寝食者。",
+      "audio_key": "d_punct_qirenyoutian_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_quanxue_001",
+      "raw_text": "故木受绳则直金就砺则利君子博学而日参省乎己则知明而行无过矣",
+      "punctuated_text": "故木受绳则直，金就砺则利，君子博学而日参省乎己，则知明而行无过矣。",
+      "break_indices": [
+        6,
+        11,
+        21
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        6,
+        11,
+        15,
+        21,
+        24,
+        26
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "label": "发语词",
+          "explanation": "“故”为句首结论连词，引领全句。"
+        },
+        {
+          "span": [
+            1,
+            6
+          ],
+          "label": "对偶排比",
+          "explanation": "与“金就砺则利”构成对偶，中间应断开。"
+        },
+        {
+          "span": [
+            28,
+            29
+          ],
+          "label": "句末语气词",
+          "explanation": "“矣”为句末语气词，标志判断结果收束。"
+        }
+      ],
+      "translation": "所以木材经墨线量过就笔直了，金属刀剑在磨刀石上磨过就锋利了。君子广泛地学习并且每天对自己检验反省，就能智慧明达，行为没有过错了。",
+      "source": {
+        "work": "劝学",
+        "author": "荀子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 18,
+          "char": "省",
+          "pinyin": "xǐng",
+          "note": "反省，不读 shěng"
+        },
+        {
+          "index": 22,
+          "char": "知",
+          "pinyin": "zhì",
+          "note": "同“智”，智慧"
+        }
+      ],
+      "tts_text": "故木受绳则直，金就砺则利，君子博学而日参醒乎己，则智明而行无过矣。",
+      "audio_key": "d_punct_quanxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_yuqishu_001",
+      "raw_text": "吾牺牲百死而不辞而使汝担忧的的非吾所忍吾爱汝至所以为汝谋者惟恐未尽",
+      "punctuated_text": "吾牺牲百死而不辞，而使汝担忧，的的非吾所忍。吾爱汝至，所以为汝谋者惟恐未尽。",
+      "break_indices": [
+        8,
+        13,
+        19,
+        23
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        6,
+        8,
+        13,
+        17,
+        19,
+        23,
+        25
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "label": "虚词衔接",
+          "explanation": "“而使汝担忧”中“而”表转折，其前应断开。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "label": "主语切换",
+          "explanation": "“吾爱汝至”另起一层意思，其前应断开。"
+        },
+        {
+          "span": [
+            23,
+            25
+          ],
+          "label": "固定句式",
+          "explanation": "“所以”表原因或所用来做……，“所以”前断开。"
+        }
+      ],
+      "translation": "我为国牺牲，死一百次也不推辞，可是让你担忧，的确不是我所忍心的。我极爱你，为你打算的唯恐不够周全。",
+      "source": {
+        "work": "与妻书",
+        "author": "林觉民",
+        "dynasty": "近代",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 25,
+          "char": "为",
+          "pinyin": "wèi",
+          "note": "替、给，不读 wéi"
+        }
+      ],
+      "tts_text": "吾牺牲百死而不辞，而使汝担忧，的的非吾所忍。吾爱汝至，所以卫汝谋者惟恐未尽。",
+      "audio_key": "d_punct_yuqishu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_lunyushierzhang_003",
+      "raw_text": "子曰君子食无求饱居无求安敏于事而慎于言就有道而正焉可谓好学也已",
+      "punctuated_text": "子曰：“君子食无求饱，居无求安，敏于事而慎于言，就有道而正焉，可谓好学也已。”",
+      "break_indices": [
+        2,
+        8,
+        12,
+        19,
+        25
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        14,
+        19,
+        25
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            2
+          ],
+          "label": "对话标志",
+          "explanation": "“子曰”引出孔子言论，其后应断开。"
+        },
+        {
+          "span": [
+            4,
+            8
+          ],
+          "label": "对偶排比",
+          "explanation": "与“居无求安”结构整齐对偶，中间应断开。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "label": "句末语气词",
+          "explanation": "“正焉”中“焉”为兼词或句末语气词，其后断开。"
+        },
+        {
+          "span": [
+            29,
+            31
+          ],
+          "label": "句末语气词",
+          "explanation": "“也已”连用加强肯定语气，标志全句结束。"
+        }
+      ],
+      "translation": "孔子说：“君子吃饭不追求饱足，居住不追求安逸，做事勤勉，说话谨慎，接近有道德有学问的人并向他学习，纠正自己的缺点，这样就可以称得上好学了。”",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 27,
+          "char": "好",
+          "pinyin": "hào",
+          "note": "喜爱，不读 hǎo"
+        }
+      ],
+      "tts_text": "子曰：“君子食无求饱，居无求安，敏于事而慎于言，就有道而正焉，可谓号学也已。”",
+      "audio_key": "d_punct_lunyushierzhang_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_wudaishilingguanchua_001",
+      "raw_text": "盛衰之理虽曰天命岂非人事哉原庄宗之所以得天下与其所以失之者可以知之矣",
+      "punctuated_text": "盛衰之理，虽曰天命，岂非人事哉！原庄宗之所以得天下，与其所以失之者，可以知之矣。",
+      "break_indices": [
+        4,
+        8,
+        13,
+        22,
+        29
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        8,
+        13,
+        17,
+        19,
+        22,
+        24,
+        29
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "label": "虚词衔接",
+          "explanation": "“虽曰天命”表让步假设，其前应断开。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "label": "句末语气词",
+          "explanation": "“岂非人事哉”中“哉”表反问结束，其后断开。"
+        },
+        {
+          "span": [
+            17,
+            19
+          ],
+          "label": "固定句式",
+          "explanation": "“之所以得天下”与“所以失之者”对称成句。"
+        },
+        {
+          "span": [
+            33,
+            34
+          ],
+          "label": "句末语气词",
+          "explanation": "“可以知之矣”中“矣”为句末语气词，收束全句。"
+        }
+      ],
+      "translation": "国家兴盛与衰亡的道理，虽然说是天命，难道不也是人为的吗！推究庄宗得到天下和失去天下的原因，就可以明白这个道理了。",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "盛衰之理，虽曰天命，岂非人事哉！原庄宗之所以得天下，与其所以失之者，可以知之矣。",
+      "audio_key": "d_punct_wudaishilingguanchua_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_lantingjixu_001",
+      "raw_text": "仰观宇宙之大俯察品类之盛所以游目骋怀足以极视听之娱信可乐也",
+      "punctuated_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "break_indices": [
+        6,
+        12,
+        18,
+        25
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        6,
+        10,
+        12,
+        14,
+        18,
+        25
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            6
+          ],
+          "label": "对偶排比",
+          "explanation": "与“俯察品类之盛”严格对偶，中间应断开。"
+        },
+        {
+          "span": [
+            12,
+            14
+          ],
+          "label": "固定句式",
+          "explanation": "“所以”引出下文功用，其前应断开。"
+        },
+        {
+          "span": [
+            28,
+            29
+          ],
+          "label": "句末语气词",
+          "explanation": "“信可乐也”中“也”为感叹语气词，标志结束。"
+        }
+      ],
+      "translation": "抬头纵观宇宙的广大，低头俯察万物的繁多，用来纵展眼力、开阔胸怀，足够用来穷尽耳目视听的乐趣，实在快乐啊！",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "audio_key": "d_punct_lantingjixu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_shishuo_001",
+      "raw_text": "巫医乐师百工之人不耻相师士大夫之族曰师曰弟子云者则群聚而笑之",
+      "punctuated_text": "巫医乐师百工之人，不耻相师。士大夫之族，曰师曰弟子云者，则群聚而笑之。",
+      "break_indices": [
+        8,
+        12,
+        17,
+        24
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        8,
+        12,
+        17,
+        19,
+        21,
+        24,
+        27
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            12,
+            17
+          ],
+          "label": "主语切换",
+          "explanation": "与“巫医乐师百工之人”形成主语对比，其前断开。"
+        },
+        {
+          "span": [
+            23,
+            24
+          ],
+          "label": "虚词衔接",
+          "explanation": "“云者”表停顿并收束所听到的说法，其后断开。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "label": "虚词衔接",
+          "explanation": "“则”表承接，引出士大夫的反应，其前应断开。"
+        }
+      ],
+      "translation": "巫医、乐师和各种工匠这些人，不以互相学习为耻。士大夫这类人，一听到有人称“老师”称“弟子”的，就成群地聚在一起讥笑人家。",
+      "source": {
+        "work": "师说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "乐",
+          "pinyin": "yuè",
+          "note": "音乐，不读 lè"
+        }
+      ],
+      "tts_text": "巫医悦师百工之人，不耻相师。士大夫之族，曰师曰弟子云者，则群聚而笑之。",
+      "audio_key": "d_punct_shishuo_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_liuguolun_001",
+      "raw_text": "有如此之势而为秦人积威之所劫日削月割以趋于亡为国者无使为积威之所劫哉",
+      "punctuated_text": "有如此之势，而为秦人积威之所劫，日削月割，以趋于亡。为国者无使为积威之所劫哉！",
+      "break_indices": [
+        5,
+        14,
+        18,
+        22
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        5,
+        12,
+        14,
+        18,
+        22,
+        25,
+        27
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "label": "虚词衔接",
+          "explanation": "“而”表转折，引出被劫持的结果，其前应断开。"
+        },
+        {
+          "span": [
+            6,
+            14
+          ],
+          "label": "固定句式",
+          "explanation": "“为……之所……”为被动句式，不可随意拆断。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "label": "虚词衔接",
+          "explanation": "“以趋于亡”中“以”表结果，其前应断开。"
+        },
+        {
+          "span": [
+            33,
+            34
+          ],
+          "label": "句末语气词",
+          "explanation": "“哉”为句末感叹语气词，标志全句结束。"
+        }
+      ],
+      "translation": "（六国）有这样的形势，却被秦国积久的威势所胁迫，一天天地削减，一月月地割让，而走向灭亡。治理国家的人不要使自己被积久的威势所胁迫啊！",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "有如此之势，而为秦人积威之所劫，日削月割，以趋于亡。为国者无使为积威之所劫哉！",
+      "audio_key": "d_punct_liuguolun_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_jianai_001",
+      "raw_text": "故天下兼相爱则治交相恶则乱故子墨子曰不可以不劝爱人者此也",
+      "punctuated_text": "故天下兼相爱则治，交相恶则乱。故子墨子曰：“不可以不劝爱人者，此也。”",
+      "break_indices": [
+        8,
+        13,
+        18,
+        26
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        6,
+        8,
+        11,
+        13,
+        18,
+        21,
+        26
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "label": "发语词",
+          "explanation": "“故”为句首总结连词，引出下文结论。"
+        },
+        {
+          "span": [
+            3,
+            8
+          ],
+          "label": "对偶排比",
+          "explanation": "与“交相恶则乱”构成正反对偶，中间应断开。"
+        },
+        {
+          "span": [
+            13,
+            18
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出墨子原话，其后应断开。"
+        },
+        {
+          "span": [
+            27,
+            28
+          ],
+          "label": "句末语气词",
+          "explanation": "“此也”中“也”表判断句末收束。"
+        }
+      ],
+      "translation": "所以天下的人普遍相爱就安定，互相憎恶就混乱。所以墨子说：“不能不鼓励爱别人（的道理），就在于此。”",
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "恶",
+          "pinyin": "wù",
+          "note": "憎恶，不读 è"
+        }
+      ],
+      "tts_text": "故天下兼相爱则治，交相务则乱。故子墨子曰：“不可以不劝爱人者，此也。”",
+      "audio_key": "d_punct_jianai_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_quyuanliezhuan_001",
+      "raw_text": "濯淖污泥之中蝉蜕于浊秽以浮游尘埃之外不获世之滋垢皭然泥而不滓者也",
+      "punctuated_text": "濯淖污泥之中，蝉蜕于浊秽，以浮游尘埃之外，不获世之滋垢，皭然泥而不滓者也。",
+      "break_indices": [
+        6,
+        11,
+        18,
+        24
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        6,
+        11,
+        16,
+        18,
+        24,
+        28
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            11,
+            12
+          ],
+          "label": "虚词衔接",
+          "explanation": "“以浮游尘埃之外”中“以”表承接，其前断开。"
+        },
+        {
+          "span": [
+            30,
+            32
+          ],
+          "label": "句末语气词",
+          "explanation": "“者也”连用表强烈判断语气，收束全句。"
+        }
+      ],
+      "translation": "（他虽身处）污泥浊水之中，却像蝉脱壳那样摆脱污秽，浮游于尘埃之外，不沾染尘世的污垢，皎洁得不曾被污泥染黑、不被浊世玷辱。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 24,
+          "char": "皭",
+          "pinyin": "jiào",
+          "note": "洁白的样子"
+        },
+        {
+          "index": 26,
+          "char": "泥",
+          "pinyin": "niè",
+          "note": "同“涅”，染黑"
+        }
+      ],
+      "tts_text": "濯淖污泥之中，蝉蜕于浊秽，以浮游尘埃之外，不获世之滋垢，叫然聂而不滓者也。",
+      "audio_key": "d_punct_quyuanliezhuan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_guiqulaixicibingxu_001",
+      "raw_text": "登东皋以舒啸临清流而赋诗聊乘化以归尽乐夫天命复奚疑",
+      "punctuated_text": "登东皋以舒啸，临清流而赋诗。聊乘化以归尽，乐夫天命复奚疑！",
+      "break_indices": [
+        6,
+        12,
+        18
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            6
+          ],
+          "label": "对偶排比",
+          "explanation": "与“临清流而赋诗”构成对偶，中间应断开。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "label": "发语词",
+          "explanation": "“聊”为句首副词“姑且”，开启新句，其前断开。"
+        }
+      ],
+      "translation": "登上东边的高岗放声长啸，面对清澈的溪流写作诗篇。姑且顺随自然的变化走到生命的尽头，乐天安命还疑虑什么呢！",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 19,
+          "char": "夫",
+          "pinyin": "fú",
+          "note": "句中语气词，不读 fū"
+        }
+      ],
+      "tts_text": "登东皋以舒啸，临清流而赋诗。聊乘化以归尽，乐扶天命复奚疑！",
+      "audio_key": "d_punct_guiqulaixicibingxu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_dengtaishanji_001",
+      "raw_text": "今所经中岭及山巅崖限当道者世皆谓之天门云道中迷雾冰滑磴几不可登",
+      "punctuated_text": "今所经中岭及山巅，崖限当道者，世皆谓之天门云。道中迷雾冰滑，磴几不可登。",
+      "break_indices": [
+        8,
+        13,
+        20,
+        26
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        8,
+        13,
+        15,
+        17,
+        20,
+        26,
+        29
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            12,
+            13
+          ],
+          "label": "虚词衔接",
+          "explanation": "“崖限当道者”中“者”表停顿，提示被称谓对象。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "label": "句末语气词",
+          "explanation": "“云”为句末语气词，其后应断开。"
+        },
+        {
+          "span": [
+            20,
+            22
+          ],
+          "label": "主语切换",
+          "explanation": "叙述由“天门”转向“道中”环境，其前断开。"
+        }
+      ],
+      "translation": "现在经过的中岭和山顶，像门槛一样挡在路上的山崖，世人都叫它天门。路上大雾迷蒙，冰面湿滑，石阶几乎无法攀登。",
+      "source": {
+        "work": "登泰山记",
+        "author": "姚鼐",
+        "dynasty": "清",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 27,
+          "char": "几",
+          "pinyin": "jī",
+          "note": "几乎，不读 jǐ"
+        }
+      ],
+      "tts_text": "今所经中岭及山巅，崖限当道者，世皆谓之天门云。道中迷雾冰滑，磴机不可登。",
+      "audio_key": "d_punct_dengtaishanji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_paodingjieniu_001",
+      "raw_text": "彼节者有间而刀刃者无厚以无厚入有间恢恢乎其于游刃必有余地矣是以十九年而刀刃若新发于硎",
+      "punctuated_text": "彼节者有间，而刀刃者无厚；以无厚入有间，恢恢乎其于游刃必有余地矣，是以十九年而刀刃若新发于硎。",
+      "break_indices": [
+        5,
+        11,
+        17,
+        29
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        5,
+        9,
+        11,
+        13,
+        17,
+        21,
+        29
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            5
+          ],
+          "label": "对偶排比",
+          "explanation": "与“而刀刃者无厚”构成对比，中间应断开。"
+        },
+        {
+          "span": [
+            28,
+            29
+          ],
+          "label": "句末语气词",
+          "explanation": "“必有余地矣”中“矣”表句意完结，其后断开。"
+        },
+        {
+          "span": [
+            29,
+            31
+          ],
+          "label": "固定句式",
+          "explanation": "“是以”意为“因此”，引出结论，其前应断开。"
+        }
+      ],
+      "translation": "牛的骨节之间有空隙，而刀刃却薄得没有厚度；用没有厚度的刀刃进入有空隙的骨节，那就会宽绰有余，运转刀刃当然还有回旋的余地。所以用了十九年，刀刃还像刚从磨刀石上磨出来的一样。",
+      "source": {
+        "work": "庖丁解牛",
+        "author": "庄子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "间",
+          "pinyin": "jiàn",
+          "note": "空隙，不读 jiān"
+        },
+        {
+          "index": 16,
+          "char": "间",
+          "pinyin": "jiàn",
+          "note": "空隙，不读 jiān"
+        }
+      ],
+      "tts_text": "彼节者有见，而刀刃者无厚；以无厚入有见，恢恢乎其于游刃必有余地矣，是以十九年而刀刃若新发于硎。",
+      "audio_key": "d_punct_paodingjieniu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_daxuezhidao_001",
+      "raw_text": "知止而后有定定而后能静静而后能安安而后能虑虑而后能得",
+      "punctuated_text": "知止而后有定，定而后能静，静而后能安，安而后能虑，虑而后能得。",
+      "break_indices": [
+        6,
+        11,
+        16,
+        21
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        6,
+        8,
+        11,
+        13,
+        16,
+        21
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            6,
+            11
+          ],
+          "label": "对偶排比",
+          "explanation": "全句用顶真加排比推进，每处“……而后……”独立成句。"
+        },
+        {
+          "span": [
+            2,
+            4
+          ],
+          "label": "虚词衔接",
+          "explanation": "“而后”衔接前后状态，各分句末应断开。"
+        }
+      ],
+      "translation": "知道要达到的“至善”境界，然后才能志向坚定；志向坚定，然后才能心不妄动；心不妄动，然后才能性情安和；性情安和，然后才能思虑周详；思虑周详，然后才能有所收获。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "知止而后有定，定而后能静，静而后能安，安而后能虑，虑而后能得。",
+      "audio_key": "d_punct_daxuezhidao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_suwuchuan_001",
+      "raw_text": "使者大喜如惠语以让单于单于视左右而惊谢汉使曰武等实在",
+      "punctuated_text": "使者大喜，如惠语以让单于。单于视左右而惊，谢汉使曰：“武等实在。”",
+      "break_indices": [
+        4,
+        11,
+        18,
+        22
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        7,
+        11,
+        13,
+        16,
+        18,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            11,
+            13
+          ],
+          "label": "主语切换",
+          "explanation": "第二次“单于”开启新分句主语，其前应断开。"
+        },
+        {
+          "span": [
+            18,
+            22
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出单于回话，其后应断开。"
+        }
+      ],
+      "translation": "使者非常高兴，按照常惠的话责备单于。单于看着左右的人很惊讶，向汉朝使者道歉说：“苏武等人确实还活着。”",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 10,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 11,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 12,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text": "使者大喜，如惠语以让蝉于。蝉于视左右而惊，谢汉使曰：“武等实在。”",
+      "audio_key": "d_punct_suwuchuan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_shizhongshanji_001",
+      "raw_text": "徐而察之则山下皆石穴罅不知其浅深微波入焉涵淡澎湃而为此也",
+      "punctuated_text": "徐而察之，则山下皆石穴罅，不知其浅深，微波入焉，涵淡澎湃而为此也。",
+      "break_indices": [
+        4,
+        11,
+        16,
+        20
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        7,
+        11,
+        16,
+        20,
+        25
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "label": "虚词衔接",
+          "explanation": "“则”表发现结果，引出新分句，其前应断开。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "label": "句末语气词",
+          "explanation": "“微波入焉”中“焉”兼“于之”，其后应断开。"
+        },
+        {
+          "span": [
+            27,
+            28
+          ],
+          "label": "句末语气词",
+          "explanation": "“而为此也”中“也”为句末语气词，收束全句。"
+        }
+      ],
+      "translation": "慢慢地观察它，原来山脚下都是石头洞穴和裂缝，不知道它们的深浅，微微的波浪涌进洞穴和裂缝，激荡冲击便形成这种声音。",
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "罅",
+          "pinyin": "xià",
+          "note": "裂缝"
+        }
+      ],
+      "tts_text": "徐而察之，则山下皆石穴罅，不知其浅深，微波入焉，涵淡澎湃而为此也。",
+      "audio_key": "d_punct_shizhongshanji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_chibifu_001",
+      "raw_text": "浩浩乎如冯虚御风而不知其所止飘飘乎如遗世独立羽化而登仙",
+      "punctuated_text": "浩浩乎如冯虚御风，而不知其所止；飘飘乎如遗世独立，羽化而登仙。",
+      "break_indices": [
+        8,
+        14,
+        22
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        8,
+        10,
+        12,
+        14,
+        22,
+        24
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            8
+          ],
+          "label": "对偶排比",
+          "explanation": "与“飘飘乎如遗世独立”对称成句，前后各成节拍。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "label": "虚词衔接",
+          "explanation": "“而不知其所止”中“而”表转折，其前应断开。"
+        }
+      ],
+      "translation": "浩浩荡荡地像凌空驾风而行，却不知到哪里才停息；飘飘悠悠地像脱离人世飞升，升入仙境。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "冯",
+          "pinyin": "píng",
+          "note": "同“凭”，乘、驾"
+        }
+      ],
+      "tts_text": "浩浩乎如凭虚御风，而不知其所止；飘飘乎如遗世独立，羽化而登仙。",
+      "audio_key": "d_punct_chibifu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_zhuzhiwutuiqinshi_001",
+      "raw_text": "若亡郑而有益于君敢以烦执事越国以鄙远君知其难也",
+      "punctuated_text": "若亡郑而有益于君，敢以烦执事。越国以鄙远，君知其难也。",
+      "break_indices": [
+        8,
+        13,
+        18
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        6,
+        8,
+        10,
+        13,
+        15,
+        18
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "label": "发语词",
+          "explanation": "“若”表假设，开启分句，引出条件。"
+        },
+        {
+          "span": [
+            22,
+            23
+          ],
+          "label": "句末语气词",
+          "explanation": "“君知其难也”中“也”表判断语气，收束全句。"
+        }
+      ],
+      "translation": "如果灭掉郑国对您有好处，那就冒昧地拿亡郑这件事来麻烦您。越过别国而把远地当作边邑，您知道那是很难的。",
+      "source": {
+        "work": "烛之武退秦师",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "若亡郑而有益于君，敢以烦执事。越国以鄙远，君知其难也。",
+      "audio_key": "d_punct_zhuzhiwutuiqinshi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_laozisizhang_001",
+      "raw_text": "凿户牖以为室当其无有室之用故有之以为利无之以为用",
+      "punctuated_text": "凿户牖以为室，当其无，有室之用。故有之以为利，无之以为用。",
+      "break_indices": [
+        6,
+        9,
+        13,
+        19
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        6,
+        9,
+        13,
+        16,
+        19,
+        21
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            13,
+            14
+          ],
+          "label": "发语词",
+          "explanation": "“故”为结论连词，其前应断开。"
+        },
+        {
+          "span": [
+            14,
+            19
+          ],
+          "label": "对偶排比",
+          "explanation": "与“无之以为用”构成对称句式，中间应断开。"
+        }
+      ],
+      "translation": "开凿门窗建造房屋，正因为房屋中间是空的，所以房屋才能起作用。因此，“有”带给人便利，“无”发挥了作用。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "凿户牖以为室，当其无，有室之用。故有之以为利，无之以为用。",
+      "audio_key": "d_punct_laozisizhang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_guoqinlun_001",
+      "raw_text": "秦无亡矢遗镞之费而天下诸侯已困矣于是从散约败争割地而赂秦",
+      "punctuated_text": "秦无亡矢遗镞之费，而天下诸侯已困矣。于是从散约败，争割地而赂秦。",
+      "break_indices": [
+        8,
+        16,
+        22
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        6,
+        8,
+        16,
+        22,
+        25
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "label": "虚词衔接",
+          "explanation": "“而天下诸侯已困矣”中“而”表转折，其前断开。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "label": "句末语气词",
+          "explanation": "“已困矣”中“矣”为句末语气词，其后应断开。"
+        },
+        {
+          "span": [
+            16,
+            18
+          ],
+          "label": "发语词",
+          "explanation": "“于是”表承接新阶段，其前应断开。"
+        }
+      ],
+      "translation": "秦国没有耗费一支箭、一个箭头的损失，天下的诸侯却已经疲惫困乏了。于是合纵解散、盟约失败，各国争着割让土地去贿赂秦国。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 18,
+          "char": "从",
+          "pinyin": "zòng",
+          "note": "同“纵”，合纵"
+        }
+      ],
+      "tts_text": "秦无亡矢遗镞之费，而天下诸侯已困矣。于是纵散约败，争割地而赂秦。",
+      "audio_key": "d_punct_guoqinlun_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_zhongshuguotuotuochu_001",
+      "raw_text": "其乡曰丰乐乡在长安西驼业种树凡长安豪富人为观游及卖果者皆争迎取养",
+      "punctuated_text": "其乡曰丰乐乡，在长安西。驼业种树，凡长安豪富人为观游及卖果者，皆争迎取养。",
+      "break_indices": [
+        6,
+        10,
+        14,
+        27
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        6,
+        10,
+        14,
+        20,
+        27
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "label": "对话标志",
+          "explanation": "“其乡曰丰乐乡”交代乡名，其后应断开。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "label": "主语切换",
+          "explanation": "叙述由“乡”转向“驼”，其前应断开。"
+        },
+        {
+          "span": [
+            26,
+            27
+          ],
+          "label": "虚词衔接",
+          "explanation": "“卖果者”中“者”收束主语短语，其后应断开。"
+        }
+      ],
+      "translation": "他的家乡叫丰乐乡，在长安西边。橐驼以种树为职业，凡是长安城里经营园林游览的豪富人家和种树卖果盈利的人，都争着把他接到家中雇用他。",
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "其乡曰丰乐乡，在长安西。驼业种树，凡长安豪富人为观游及卖果者，皆争迎取养。",
+      "audio_key": "d_punct_zhongshuguotuotuochu_001",
+      "verified": true
+    }
+  ]
+}

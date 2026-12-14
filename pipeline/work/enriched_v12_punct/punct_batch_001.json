@@ -1,0 +1,1772 @@
+{
+  "schema_version": 1,
+  "batch_id": "punct_batch_001",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_punct_lunyushierzhang_001",
+      "raw_text": "曾子曰吾日三省吾身为人谋而不忠乎与朋友交而不信乎传不习乎",
+      "punctuated_text": "曾子曰：“吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？”",
+      "break_indices": [
+        3,
+        9,
+        16,
+        24
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        9,
+        11,
+        13,
+        16,
+        21,
+        24
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出曾子说话内容，其后应断开。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "label": "句末语气词",
+          "explanation": "“乎”为反问句末语气词，其后应断开。"
+        },
+        {
+          "span": [
+            23,
+            24
+          ],
+          "label": "句末语气词",
+          "explanation": "“乎”表反问停顿，与前句构成排比，其后断开。"
+        }
+      ],
+      "translation": "曾子说：“我每天多次反省自己：替别人办事是不是尽心竭力了呢？同朋友交往是不是诚实呢？老师传授的知识是不是复习了呢？”",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "省",
+          "pinyin": "xǐng",
+          "note": "自我检查、反省"
+        },
+        {
+          "index": 9,
+          "char": "为",
+          "pinyin": "wèi",
+          "note": "替、给，读第四声"
+        },
+        {
+          "index": 24,
+          "char": "传",
+          "pinyin": "chuán",
+          "note": "老师传授的知识，统编版读 chuán"
+        }
+      ],
+      "tts_text": "曾子曰：“吾日三醒吾身：卫人谋而不忠乎？与朋友交而不信乎？传不习乎？”",
+      "audio_key": "d_punct_lunyushierzhang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_maiyouweng_001",
+      "raw_text": "乃取一葫芦置于地以钱覆其口徐以杓酌油沥之自钱孔入而钱不湿",
+      "punctuated_text": "乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。",
+      "break_indices": [
+        8,
+        13,
+        20,
+        24
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        6,
+        8,
+        11,
+        13,
+        15,
+        20,
+        24
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "label": "虚词衔接",
+          "explanation": "介词“以”引出工具状语，其前应断开。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "label": "虚词衔接",
+          "explanation": "转折连词“而”连接前后分句，其前应断开。"
+        }
+      ],
+      "translation": "于是拿出一个葫芦放在地上，用铜钱盖住它的口，慢慢地用勺子舀油滴入葫芦，油从铜钱的方孔注入，而铜钱却没有沾湿。",
+      "source": {
+        "work": "卖油翁",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 15,
+          "char": "杓",
+          "pinyin": "sháo",
+          "note": "同“勺”，舀油的器具"
+        }
+      ],
+      "tts_text": "乃取一葫芦置于地，以钱覆其口，徐以勺酌油沥之，自钱孔入，而钱不湿。",
+      "audio_key": "d_punct_maiyouweng_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_sanxia_001",
+      "raw_text": "故渔者歌曰巴东三峡巫峡长猿鸣三声泪沾裳",
+      "punctuated_text": "故渔者歌曰：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+      "break_indices": [
+        5,
+        12
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        5,
+        7,
+        9,
+        12,
+        14
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出渔民歌谣内容，其后应断开。"
+        },
+        {
+          "span": [
+            5,
+            12
+          ],
+          "label": "对偶排比",
+          "explanation": "两句七言对仗成歌，中间应断开。"
+        }
+      ],
+      "translation": "所以渔民唱道：“巴东三峡巫峡长，猿鸣三声泪沾裳。”",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 18,
+          "char": "裳",
+          "pinyin": "cháng",
+          "note": "下衣，古诗文中读 cháng"
+        }
+      ],
+      "tts_text": "故渔者歌曰：“巴东三峡巫峡长，猿鸣三声泪沾常。”",
+      "audio_key": "d_punct_sanxia_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_beimingyouyu_001",
+      "raw_text": "鹏之背不知其几千里也怒而飞其翼若垂天之云是鸟也海运则将徙于南冥",
+      "punctuated_text": "鹏之背，不知其几千里也；怒而飞，其翼若垂天之云。是鸟也，海运则将徙于南冥。",
+      "break_indices": [
+        3,
+        10,
+        13,
+        20,
+        23
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        5,
+        10,
+        13,
+        18,
+        20,
+        23,
+        26
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "label": "句末语气词",
+          "explanation": "“也”表陈述句尾停顿，其后应断开。"
+        },
+        {
+          "span": [
+            22,
+            23
+          ],
+          "label": "句末语气词",
+          "explanation": "“是鸟也”中“也”表句中停顿，其后应断开。"
+        },
+        {
+          "span": [
+            25,
+            26
+          ],
+          "label": "虚词衔接",
+          "explanation": "“海运则将徙于南冥”承接前文，组成完整判断。"
+        }
+      ],
+      "translation": "鹏的脊背，不知道有几千里；振奋翅膀飞起来，它的翅膀就像悬挂在天空的云彩。这只鸟，海水运动的时候就要迁徙到南海去。",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 30,
+          "char": "冥",
+          "pinyin": "míng",
+          "note": "海，南冥指传说中的南海"
+        },
+        {
+          "index": 27,
+          "char": "徙",
+          "pinyin": "xǐ",
+          "note": "迁移、迁徙"
+        }
+      ],
+      "tts_text": "鹏之背，不知其几千里也；怒而飞，其翼若垂天之云。是鸟也，海运则将徙于南冥。",
+      "audio_key": "d_punct_beimingyouyu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_yueyanglouji_001",
+      "raw_text": "登斯楼也则有去国怀乡忧谗畏讥满目萧然感极而悲者矣",
+      "punctuated_text": "登斯楼也，则有去国怀乡，忧谗畏讥，满目萧然，感极而悲者矣。",
+      "break_indices": [
+        4,
+        10,
+        14,
+        18
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        6,
+        10,
+        14,
+        18,
+        20,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "label": "句末语气词",
+          "explanation": "“也”在“登斯楼也”后表停顿，其后应断开。"
+        },
+        {
+          "span": [
+            6,
+            10
+          ],
+          "label": "对偶排比",
+          "explanation": "与后两句四字短语排比成势，句间应断开。"
+        },
+        {
+          "span": [
+            22,
+            24
+          ],
+          "label": "句末语气词",
+          "explanation": "“者矣”为句末语气词连用，标志全句结束。"
+        }
+      ],
+      "translation": "这时登上这座楼，就会产生离开国都、怀念家乡，担心人家说坏话、惧怕人家批评指责，满眼萧条冷落，感慨到了极点而悲伤的心情。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "登斯楼也，则有去国怀乡，忧谗畏讥，满目萧然，感极而悲者矣。",
+      "audio_key": "d_punct_yueyanglouji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_chushibiao_001",
+      "raw_text": "然侍卫之臣不懈于内忠志之士忘身于外者盖追先帝之殊遇欲报之于陛下也",
+      "punctuated_text": "然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。",
+      "break_indices": [
+        9,
+        18,
+        25
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        5,
+        9,
+        12,
+        18,
+        25,
+        28
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            1,
+            9
+          ],
+          "label": "对偶排比",
+          "explanation": "与“忠志之士忘身于外”对仗，其后应断开。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "label": "发语词",
+          "explanation": "“盖”表推论原因，领起下文，其前应断开。"
+        },
+        {
+          "span": [
+            31,
+            32
+          ],
+          "label": "句末语气词",
+          "explanation": "“也”表判断句结束，收束全句。"
+        }
+      ],
+      "translation": "然而侍卫朝廷的臣子在宫内毫不懈怠，忠贞有志的将士在疆场奋不顾身，都是因为追念先帝给予的优厚待遇，想要报答在陛下身上。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "然侍卫之臣不懈于内，忠志之士忘身于外者，盖追先帝之殊遇，欲报之于陛下也。",
+      "audio_key": "d_punct_chushibiao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_yongxue_001",
+      "raw_text": "俄而雪骤公欣然曰白雪纷纷何所似兄子胡儿曰撒盐空中差可拟",
+      "punctuated_text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”兄子胡儿曰：“撒盐空中差可拟。”",
+      "break_indices": [
+        4,
+        8,
+        15,
+        20
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        8,
+        13,
+        15,
+        20,
+        25
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出谢太傅问话，其后应断开。"
+        },
+        {
+          "span": [
+            15,
+            19
+          ],
+          "label": "主语切换",
+          "explanation": "主语由“公”切换为“兄子胡儿”，其前断开。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出胡儿答话，其后应断开。"
+        }
+      ],
+      "translation": "不久雪下得急了，太傅高兴地说：“这纷纷扬扬的大雪像什么呢？”他哥哥的儿子胡儿说：“把盐撒在空中大体可以相比。”",
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 24,
+          "char": "差",
+          "pinyin": "chā",
+          "note": "大体、大致"
+        }
+      ],
+      "tts_text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”兄子胡儿曰：“撒盐空中差可拟。”",
+      "audio_key": "d_punct_yongxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_sunquanquanxue_001",
+      "raw_text": "及鲁肃过寻阳与蒙论议大惊曰卿今者才略非复吴下阿蒙",
+      "punctuated_text": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "break_indices": [
+        6,
+        10,
+        13,
+        18
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        6,
+        10,
+        13,
+        15,
+        18,
+        20
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "label": "发语词",
+          "explanation": "“及”领起时间状语分句，引出鲁肃与吕蒙相见。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出鲁肃感叹之语，其后应断开。"
+        },
+        {
+          "span": [
+            18,
+            20
+          ],
+          "label": "虚词衔接",
+          "explanation": "“非复”表否定转折，其前“卿今者才略”后断开。"
+        }
+      ],
+      "translation": "等到鲁肃经过寻阳，和吕蒙谈论议事，非常吃惊地说：“你现在的才干和谋略，不再是过去那个吴县的阿蒙了！”",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "audio_key": "d_punct_sunquanquanxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_yuzhuyuansishu_001",
+      "raw_text": "蝉则千转不穷猿则百叫无绝鸢飞戾天者望峰息心经纶世务者窥谷忘反",
+      "punctuated_text": "蝉则千转不穷，猿则百叫无绝。鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反。",
+      "break_indices": [
+        6,
+        12,
+        17,
+        21,
+        26
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        17,
+        21,
+        26
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            6
+          ],
+          "label": "对偶排比",
+          "explanation": "与“猿则百叫无绝”对偶，中间应断开。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "label": "句末语气词",
+          "explanation": "“鸢飞戾天者”中“者”表停顿，其后应断开。"
+        },
+        {
+          "span": [
+            25,
+            26
+          ],
+          "label": "句末语气词",
+          "explanation": "“经纶世务者”中“者”表停顿，其后应断开。"
+        }
+      ],
+      "translation": "蝉长久不断地叫着，猿猴千百遍地啼叫不绝。那些极力追求名利的人，看到这些雄奇的山峰，就会平息名利之心；那些治理国家大事的人，看到这些幽美的山谷，就会流连忘返。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "转",
+          "pinyin": "zhuàn",
+          "note": "同“啭”，鸟鸣，这里指蝉鸣"
+        },
+        {
+          "index": 29,
+          "char": "反",
+          "pinyin": "fǎn",
+          "note": "同“返”，返回"
+        }
+      ],
+      "tts_text": "蝉则千啭不穷，猿则百叫无绝。鸢飞戾天者，望峰息心；经纶世务者，窥谷忘返。",
+      "audio_key": "d_punct_yuzhuyuansishu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_dadaozhixingye_001",
+      "raw_text": "货恶其弃于地也不必藏于己力恶其不出于身也不必为己",
+      "punctuated_text": "货恶其弃于地也，不必藏于己；力恶其不出于身也，不必为己。",
+      "break_indices": [
+        7,
+        12,
+        20
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        7,
+        12,
+        15,
+        20,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "label": "句末语气词",
+          "explanation": "“也”表句中停顿，其后应断开。"
+        },
+        {
+          "span": [
+            0,
+            7
+          ],
+          "label": "对偶排比",
+          "explanation": "与“力恶其不出于身也”对仗，中间应断开。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "label": "句末语气词",
+          "explanation": "“也”表停顿，其后引出“不必为己”。"
+        }
+      ],
+      "translation": "对于财物，人们憎恨把它扔在地上浪费掉，却不一定要自己私藏；对于力气，人们憎恨它不出于自己，却不一定要为了自己谋私利。",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "恶",
+          "pinyin": "wù",
+          "note": "厌恶、憎恨"
+        },
+        {
+          "index": 13,
+          "char": "恶",
+          "pinyin": "wù",
+          "note": "厌恶、憎恨"
+        },
+        {
+          "index": 22,
+          "char": "为",
+          "pinyin": "wèi",
+          "note": "为了，读第四声"
+        }
+      ],
+      "tts_text": "货务其弃于地也，不必藏于己；力务其不出于身也，不必卫己。",
+      "audio_key": "d_punct_dadaozhixingye_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_huxintingkanxue_001",
+      "raw_text": "到亭上有两人铺毡对坐一童子烧酒炉正沸见余大喜曰湖中焉得更有此人",
+      "punctuated_text": "到亭上，有两人铺毡对坐，一童子烧酒炉正沸。见余大喜曰：“湖中焉得更有此人！”",
+      "break_indices": [
+        3,
+        10,
+        18,
+        23
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        5,
+        7,
+        10,
+        13,
+        18,
+        23
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            10,
+            13
+          ],
+          "label": "主语切换",
+          "explanation": "叙述对象由“两人”切换为“一童子”，其前断开。"
+        },
+        {
+          "span": [
+            22,
+            23
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出两人惊叹之语，其后应断开。"
+        },
+        {
+          "span": [
+            25,
+            27
+          ],
+          "label": "固定句式",
+          "explanation": "“焉得”表反问“怎么能”，领起感叹句。"
+        }
+      ],
+      "translation": "到了亭子上，看见有两个人铺好毡子面对面坐着，一个童子正把酒炉里的酒烧得滚沸。他们看见我非常高兴地说：“在湖中怎么还能有这样的人呢！”",
+      "source": {
+        "work": "湖心亭看雪",
+        "author": "张岱",
+        "dynasty": "明末清初",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 27,
+          "char": "更",
+          "pinyin": "gèng",
+          "note": "还，副词，读第四声"
+        }
+      ],
+      "tts_text": "到亭上，有两人铺毡对坐，一童子烧酒炉正沸。见余大喜曰：“湖中焉得更有此人！”",
+      "audio_key": "d_punct_huxintingkanxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_tangjuburushiming_001",
+      "raw_text": "秦王怫然怒谓唐雎曰公亦尝闻天子之怒乎唐雎对曰臣未尝闻也",
+      "punctuated_text": "秦王怫然怒，谓唐雎曰：“公亦尝闻天子之怒乎？”唐雎对曰：“臣未尝闻也。”",
+      "break_indices": [
+        5,
+        9,
+        18,
+        22
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        5,
+        9,
+        11,
+        15,
+        18,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "label": "对话标志",
+          "explanation": "“谓唐雎曰”引出秦王问话，其后应断开。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "label": "句末语气词",
+          "explanation": "“乎”为疑问句末语气词，其后应断开。"
+        },
+        {
+          "span": [
+            21,
+            22
+          ],
+          "label": "对话标志",
+          "explanation": "“唐雎对曰”引出答话，其后应断开。"
+        }
+      ],
+      "translation": "秦王勃然大怒，对唐雎说：“您也曾听说过天子发怒吗？”唐雎回答说：“我未曾听说过。”",
+      "source": {
+        "work": "唐雎不辱使命",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "怫",
+          "pinyin": "fú",
+          "note": "盛怒的样子"
+        },
+        {
+          "index": 7,
+          "char": "雎",
+          "pinyin": "jū",
+          "note": "人名用字"
+        }
+      ],
+      "tts_text": "秦王怫然怒，谓唐雎曰：“公亦尝闻天子之怒乎？”唐雎对曰：“臣未尝闻也。”",
+      "audio_key": "d_punct_tangjuburushiming_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_qirenyoutian_001",
+      "raw_text": "晓之者曰日月星宿亦积气中之有光耀者只使坠亦不能有所中伤",
+      "punctuated_text": "晓之者曰：“日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。”",
+      "break_indices": [
+        4,
+        8,
+        17,
+        20
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        8,
+        12,
+        17,
+        20,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "label": "对话标志",
+          "explanation": "“晓之者曰”引出开导者话语，其后应断开。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "label": "虚词衔接",
+          "explanation": "“亦”引出判断谓语，其前主语“日月星宿”后断开。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "label": "句末语气词",
+          "explanation": "“者”收束判断短语，其后应断开。"
+        }
+      ],
+      "translation": "开导他的人说：“太阳、月亮和星辰，也不过是积聚的气体中发光的东西，即使掉下来，也不可能伤害到谁。”",
+      "source": {
+        "work": "杞人忧天",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "宿",
+          "pinyin": "xiù",
+          "note": "星宿，读 xiù"
+        },
+        {
+          "index": 11,
+          "char": "中",
+          "pinyin": "zhòng",
+          "note": "伤害，读第四声"
+        }
+      ],
+      "tts_text": "晓之者曰：“日月星秀，亦积气中之有光耀者，只使坠，亦不能有所重伤。”",
+      "audio_key": "d_punct_qirenyoutian_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_hezhongshishou_001",
+      "raw_text": "阅十余岁僧募金重修求二石兽于水中竟不可得以为顺流下矣",
+      "punctuated_text": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "break_indices": [
+        4,
+        9,
+        16,
+        20
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        9,
+        13,
+        16,
+        18,
+        20,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "label": "主语切换",
+          "explanation": "时间状语后出现主语“僧”，其前应断开。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "label": "虚词衔接",
+          "explanation": "副词“竟”表结果转折，其前应断开。"
+        },
+        {
+          "span": [
+            25,
+            26
+          ],
+          "label": "句末语气词",
+          "explanation": "“矣”为句末语气词，标志全句结束。"
+        }
+      ],
+      "translation": "过了十多年，和尚们募集钱财重修寺庙，在河水中寻找那两只石兽，竟然找不到，便认为石兽顺着水流冲到下游去了。",
+      "source": {
+        "work": "河中石兽",
+        "author": "纪昀",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "audio_key": "d_punct_hezhongshishou_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_zhouyafujunxiliu_001",
+      "raw_text": "于是天子乃按辔徐行至营将军亚夫持兵揖曰介胄之士不拜请以军礼见",
+      "punctuated_text": "于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”",
+      "break_indices": [
+        9,
+        11,
+        19,
+        25
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        9,
+        11,
+        19,
+        21,
+        23,
+        25
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            2
+          ],
+          "label": "发语词",
+          "explanation": "“于是”承接上文引出天子按辔徐行之举。"
+        },
+        {
+          "span": [
+            11,
+            15
+          ],
+          "label": "主语切换",
+          "explanation": "地点交代后主语切换为“将军亚夫”，其前断开。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "label": "对话标志",
+          "explanation": "“曰”引出周亚夫陈辞，其后应断开。"
+        }
+      ],
+      "translation": "于是皇上就拉紧缰绳慢慢前行。到了大营，将军周亚夫手持兵器拱手行礼说：“穿戴盔甲的将士不行跪拜礼，请允许我按照军礼拜见皇上。”",
+      "source": {
+        "work": "周亚夫军细柳",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "辔",
+          "pinyin": "pèi",
+          "note": "马的缰绳"
+        }
+      ],
+      "tts_text": "于是天子乃按辔徐行。至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”",
+      "audio_key": "d_punct_zhouyafujunxiliu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_xiaoshitanji_001",
+      "raw_text": "潭西南而望斗折蛇行明灭可见其岸势犬牙差互不可知其源",
+      "punctuated_text": "潭西南而望，斗折蛇行，明灭可见。其岸势犬牙差互，不可知其源。",
+      "break_indices": [
+        5,
+        9,
+        13,
+        20
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        5,
+        9,
+        11,
+        13,
+        20,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            5,
+            9
+          ],
+          "label": "对偶排比",
+          "explanation": "四字状景短语“斗折蛇行”前后均应断开。"
+        },
+        {
+          "span": [
+            13,
+            16
+          ],
+          "label": "主语切换",
+          "explanation": "描写对象由溪水转为两岸地势，其前应断开。"
+        }
+      ],
+      "translation": "向小石潭的西南方望去，溪水像北斗星那样曲折，像蛇那样蜿蜒前行，时隐时现。两岸的地势像狗的牙齿那样交错不齐，无法知道溪水的源头在哪里。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "斗",
+          "pinyin": "dǒu",
+          "note": "像北斗星那样，读第三声"
+        },
+        {
+          "index": 18,
+          "char": "差",
+          "pinyin": "cī",
+          "note": "交错不齐，读 cī"
+        }
+      ],
+      "tts_text": "潭西南而望，斗折蛇行，明灭可见。其岸势犬牙疵互，不可知其源。",
+      "audio_key": "d_punct_xiaoshitanji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_zuiwengtingji_001",
+      "raw_text": "太守自谓也太守与客来饮于此饮少辄醉而年又最高故自号曰醉翁也",
+      "punctuated_text": "太守自谓也。太守与客来饮于此，饮少辄醉，而年又最高，故自号曰醉翁也。",
+      "break_indices": [
+        5,
+        13,
+        17,
+        22
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        5,
+        8,
+        13,
+        17,
+        22,
+        24,
+        26
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "label": "句末语气词",
+          "explanation": "“太守自谓也”中“也”表判断句结束，其后断开。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "label": "虚词衔接",
+          "explanation": "连词“而”表递进，其前应断开。"
+        },
+        {
+          "span": [
+            22,
+            23
+          ],
+          "label": "虚词衔接",
+          "explanation": "因果连词“故”引出结论，其前应断开。"
+        }
+      ],
+      "translation": "是太守用自己的别号来命名的。太守和宾客来这里饮酒，喝得少也总是醉，而且年纪又最大，所以给自己取个外号叫“醉翁”。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 15,
+          "char": "辄",
+          "pinyin": "zhé",
+          "note": "就、总是"
+        }
+      ],
+      "tts_text": "太守自谓也。太守与客来饮于此，饮少辄醉，而年又最高，故自号曰醉翁也。",
+      "audio_key": "d_punct_zuiwengtingji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_caoguilunzhan_001",
+      "raw_text": "公将战曹刿请见其乡人曰肉食者谋之又何间焉",
+      "punctuated_text": "公将战，曹刿请见。其乡人曰：“肉食者谋之，又何间焉？”",
+      "break_indices": [
+        3,
+        7,
+        11,
+        16
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        1,
+        3,
+        7,
+        9,
+        11,
+        13,
+        16
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            3,
+            5
+          ],
+          "label": "主语切换",
+          "explanation": "主语由“公”切换为“曹刿”，其前应断开。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "label": "对话标志",
+          "explanation": "“其乡人曰”引出同乡话语，其后应断开。"
+        },
+        {
+          "span": [
+            19,
+            20
+          ],
+          "label": "句末语气词",
+          "explanation": "“焉”表反问语气，收束全句。"
+        }
+      ],
+      "translation": "鲁庄公将要迎战，曹刿请求拜见。他的同乡说：“当权的人会谋划这件事，你又何必参与呢？”",
+      "source": {
+        "work": "曹刿论战",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 18,
+          "char": "间",
+          "pinyin": "jiàn",
+          "note": "参与，读第四声"
+        }
+      ],
+      "tts_text": "公将战，曹刿请见。其乡人曰：“肉食者谋之，又何见焉？”",
+      "audio_key": "d_punct_caoguilunzhan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_lang_001",
+      "raw_text": "复投之后狼止而前狼又至骨已尽矣而两狼之并驱如故",
+      "punctuated_text": "复投之，后狼止而前狼又至。骨已尽矣，而两狼之并驱如故。",
+      "break_indices": [
+        3,
+        11,
+        15
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        3,
+        6,
+        8,
+        11,
+        15,
+        18,
+        20
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            3,
+            6
+          ],
+          "label": "主语切换",
+          "explanation": "动作主体由屠夫转为后狼，其前应断开。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "label": "句末语气词",
+          "explanation": "“矣”表陈述语气结束，其后应断开。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "label": "虚词衔接",
+          "explanation": "转折连词“而”承接前句，位于断句之后。"
+        }
+      ],
+      "translation": "屠夫又扔给它骨头，后面得到骨头的狼停下了，可是前面那只狼又赶上来了。骨头已经扔完了，但两只狼像原来一样一起追赶。",
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "复投之，后狼止而前狼又至。骨已尽矣，而两狼之并驱如故。",
+      "audio_key": "d_punct_lang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_huoban_001",
+      "raw_text": "板印书籍唐人尚未盛为之自冯瀛王始印五经已后典籍皆为板本",
+      "punctuated_text": "板印书籍，唐人尚未盛为之。自冯瀛王始印五经，已后典籍皆为板本。",
+      "break_indices": [
+        4,
+        11,
+        19
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        6,
+        9,
+        11,
+        14,
+        19,
+        24
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            4,
+            6
+          ],
+          "label": "主语切换",
+          "explanation": "提示话题后主语“唐人”出现，其前应断开。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "label": "发语词",
+          "explanation": "“自”领起新时间状语，其前应断开。"
+        },
+        {
+          "span": [
+            19,
+            21
+          ],
+          "label": "虚词衔接",
+          "explanation": "“已后”引出结果分句，其前应断开。"
+        }
+      ],
+      "translation": "用雕版印刷书籍，唐代人还没有大规模地做这件事。从五代冯道开始用雕版印刷《五经》，以后的重要文献典籍就都是雕版印本了。",
+      "source": {
+        "work": "活板",
+        "author": "沈括",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "板",
+          "pinyin": "bǎn",
+          "note": "同“版”，雕版"
+        },
+        {
+          "index": 19,
+          "char": "已",
+          "pinyin": "yǐ",
+          "note": "同“以”，以后"
+        }
+      ],
+      "tts_text": "板印书籍，唐人尚未盛为之。自冯瀛王始印五经，已后典籍皆为板本。",
+      "audio_key": "d_punct_huoban_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_dedaoduozhushidaogua_001",
+      "raw_text": "故曰域民不以封疆之界固国不以山溪之险威天下不以兵革之利",
+      "punctuated_text": "故曰：域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利。",
+      "break_indices": [
+        2,
+        10,
+        18
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        5,
+        8,
+        10,
+        13,
+        18,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            2
+          ],
+          "label": "对话标志",
+          "explanation": "“故曰”引出下文论述，其后应断开。"
+        },
+        {
+          "span": [
+            2,
+            10
+          ],
+          "label": "对偶排比",
+          "explanation": "三句排比结构相同，句间应一一断开。"
+        }
+      ],
+      "translation": "所以说：使人民定居下来，不能靠疆域的边界；巩固国防，不能靠山河的险要；震慑天下，不能靠武器的锐利。",
+      "source": {
+        "work": "得道多助，失道寡助",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "故曰：域民不以封疆之界，固国不以山溪之险，威天下不以兵革之利。",
+      "audio_key": "d_punct_dedaoduozhushidaogua_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_zhuangziyuhuiziyouyu_001",
+      "raw_text": "庄子与惠子游于濠梁之上庄子曰鲦鱼出游从容是鱼之乐也",
+      "punctuated_text": "庄子与惠子游于濠梁之上。庄子曰：“鲦鱼出游从容，是鱼之乐也。”",
+      "break_indices": [
+        11,
+        14,
+        20
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        4,
+        6,
+        9,
+        11,
+        14,
+        20
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            11,
+            14
+          ],
+          "label": "对话标志",
+          "explanation": "“庄子曰”引出话语，其前后均应断开。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "label": "句末语气词",
+          "explanation": "“也”表判断语气，收束全句。"
+        }
+      ],
+      "translation": "庄子和惠子在濠水的桥上游玩。庄子说：“鲦鱼在河水中悠然自得地游来游去，这是鱼的快乐啊。”",
+      "source": {
+        "work": "庄子与惠子游于濠梁之上",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 18,
+          "char": "从",
+          "pinyin": "cóng",
+          "note": "大陆普通话读 cóng róng"
+        }
+      ],
+      "tts_text": "庄子与惠子游于濠梁之上。庄子曰：“鲦鱼出游从容，是鱼之乐也。”",
+      "audio_key": "d_punct_zhuangziyuhuiziyouyu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_yueyanglouji_002",
+      "raw_text": "登斯楼也则有心旷神怡宠辱偕忘把酒临风其喜洋洋者矣",
+      "punctuated_text": "登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。",
+      "break_indices": [
+        4,
+        10,
+        14,
+        18
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        4,
+        6,
+        8,
+        10,
+        14,
+        18,
+        22
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "label": "句末语气词",
+          "explanation": "“登斯楼也”中“也”表停顿，其后应断开。"
+        },
+        {
+          "span": [
+            10,
+            14
+          ],
+          "label": "对偶排比",
+          "explanation": "与前后四字短语并列排比，前后均应断开。"
+        },
+        {
+          "span": [
+            22,
+            24
+          ],
+          "label": "句末语气词",
+          "explanation": "“者矣”为句末语气词，标志全句结束。"
+        }
+      ],
+      "translation": "这时登上这座楼，就会感到心胸开阔，精神愉快，荣耀和屈辱一并忘掉，端着酒杯面对清风，那真是快乐极了。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "偕",
+          "pinyin": "xié",
+          "note": "一并、一起"
+        }
+      ],
+      "tts_text": "登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。",
+      "audio_key": "d_punct_yueyanglouji_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_songdongyangmashengx_001",
+      "raw_text": "自谓少时用心于学甚劳是可谓善学者矣其将归见其亲也余故道为学之难以告之",
+      "punctuated_text": "自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。",
+      "break_indices": [
+        10,
+        17,
+        24
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        6,
+        10,
+        12,
+        15,
+        17,
+        19,
+        24
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            15,
+            17
+          ],
+          "label": "句末语气词",
+          "explanation": "“者矣”表判断感叹结束，其后应断开。"
+        },
+        {
+          "span": [
+            23,
+            24
+          ],
+          "label": "句末语气词",
+          "explanation": "“其将归见其亲也”中“也”表停顿，其后断开。"
+        },
+        {
+          "span": [
+            24,
+            25
+          ],
+          "label": "主语切换",
+          "explanation": "主语切换为作者“余”，引出写序缘由。"
+        }
+      ],
+      "translation": "他自己说年轻时在学习上非常用心劳苦，这可以称得上是善于学习的人了。在他将要回家探望父母的时候，我特意把求学的艰难讲出来告诉他。",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "少",
+          "pinyin": "shào",
+          "note": "年轻时，读第四声"
+        }
+      ],
+      "tts_text": "自谓少时用心于学甚劳，是可谓善学者矣。其将归见其亲也，余故道为学之难以告之。",
+      "audio_key": "d_punct_songdongyangmashengx_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_punct_chuanjingdeyiren_001",
+      "raw_text": "及其家穿井告人曰吾穿井得一人有闻而传之者曰丁氏穿井得一人",
+      "punctuated_text": "及其家穿井，告人曰：“吾穿井得一人。”有闻而传之者曰：“丁氏穿井得一人。”",
+      "break_indices": [
+        5,
+        8,
+        14,
+        21
+      ],
+      "acceptable_extra_breaks": [],
+      "candidate_slots": [
+        2,
+        5,
+        8,
+        14,
+        16,
+        19,
+        21
+      ],
+      "clue_spans": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "label": "发语词",
+          "explanation": "“及”领起时间状语“及其家穿井”，其后断开。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "label": "对话标志",
+          "explanation": "“告人曰”引出丁氏的话，其后应断开。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "label": "对话标志",
+          "explanation": "“有闻而传之者曰”引出传闻，其后应断开。"
+        }
+      ],
+      "translation": "等到他家挖了一口井后，便告诉别人说：“我家挖井得到了一个人。”有人听到这话后传播说：“丁家挖井挖出了一个人。”",
+      "source": {
+        "work": "穿井得一人",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "及其家穿井，告人曰：“吾穿井得一人。”有闻而传之者曰：“丁氏穿井得一人。”",
+      "audio_key": "d_punct_chuanjingdeyiren_001",
+      "verified": true
+    }
+  ]
+}

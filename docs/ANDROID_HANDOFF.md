@@ -247,3 +247,28 @@ Add `androidx.glance:glance-appwidget` and `androidx.glance:glance-material3` to
   - `dictation_grading_cases.blank_tile_cases` and `blind_write_diff_cases` (`normalizeForDictation`, char-level diff, `missed_error_prone_blanks`, rating),
   - `mistake_notebook_cases`,
   - `exam_countdown_cases` (`ZoneId.of("Asia/Shanghai")`).
+
+---
+
+## 10. v1.2.1 UX Audit Sync & Parity Additions
+
+Keep Android 100% behaviorally and visually aligned with Web per [QUIZ_ENGINE_SPEC.md §7](./QUIZ_ENGINE_SPEC.md) and `public/design/tokens.json#surfaceSemantics`:
+
+1. **Dark-Mode Segmented Control Fix (`ThemeSwitcherCard.kt`)**:
+   - Change active segment `Surface` background from `colors.surface` to **`colors.surfaceElevated`** with `BorderStroke(1.dp, colors.border)` so `paper-dark` and `minimal-dark` active pills are visibly brighter than the `surfaceVariant` track.
+2. **Study Flow, Anti-Spoiler & Mode Guardrails (`StudyScreen.kt`, `StudyExamModeCards.kt`, `StudyViewModel.kt`)**:
+   - **One-Tap FSRS Advance**: Pre-select recommended FSRS rating on answer submit and keep a single compact override strip above the primary 「下一题」 button (eliminating double footers in punctuation/dictation and protecting small-screen explanation visibility).
+   - **Anti-Spoiler Hints**: Replace `q.sense.mnemonicTip` in pre-answer `context_choice` hint with radical/IDS/source/masked-shuowen cues (move `mnemonicTip` exclusively to post-answer explanation); change `punctuation_drill` hint to progressive 1-by-1 clue reveal (first clue non-penalizing when `>= 2` clues exist); ensure blind `dictation_drill` hint only reveals clause-initial chars + blank slots and never leaks non-initial `error_prone_blanks`.
+   - **Mode Guardrails**: Hide 「太简单 · 斩」 in `mistakes`, `punctuation_drill`, and `dictation_drill`; hide or disable the pinyin toggle when `contextPinyin.isEmpty()` (standardize copy to 「显示注音 / 隐藏注音」); keep unselected distractors dimly visible after submit; reset `streakCount` on top mode switch; ensure free-slash punctuation hit targets are `>= 36dp` (or right-half character tap).
+   - **Session & Empty-Grammar Safety**: Verify returning from `EntryDetailScreen` preserves `StudyViewModel` queue/cursor/streak without reloading; auto-fallback to an installed grammar wordbook with a notice pill when launching `grammar_drill` on a wordbook with `drillIds.isEmpty()`.
+3. **Dashboard, Wordbooks, Stats & Bookmarks Parity**:
+   - **Dashboard (`DashboardScreen.kt`)**: Split practice section into **「词书核心刷题」** and **「中高考专项突破」** (showing independent today-due & mastered counts for punctuation and dictation).
+   - **Wordbooks (`WordbooksScreen.kt`)**: Format pack subtitles dynamically via `countsPreview` (`250 道断句 · 300 道默写` for `extra-exam-v1`, never `0 词条`); default `stageFilter` to the active wordbook's stage; add search & mastery filter in the wordbook preview sheet.
+   - **Stats & Bookmarks (`StatsAndSettingsViewModels.kt`, `StudyRepository.kt`, `StatsScreen.kt`)**: Bucket the 7-day chart in `ZoneId.of("Asia/Shanghai")`; split bookmark counts into `playableVocabBookmarkCount` (used on the 「专项重练」 CTA) vs `referenceOnlyBookmarkCount` (explicitly labeled `仅查阅 / 字卡自测`).
+4. **De-Jargonized Copy, Dynamic Shuowen Count & IDS/Annotation Formatting**:
+   - Replace `Sync Key`, `Fuzz`, `DAG`, `Hard/Good/Easy/Lapses` across `SettingsScreen.kt`, `StatsScreen.kt`, and `EntryDetailScreen.kt` per `QUIZ_ENGINE_SPEC.md §7.6`.
+   - Replace hardcoded `10,075 词` in `PassageReaderScreen.kt` with dynamic count from `registry.json` (`countsPreview.entries`).
+   - Add structural IDS formatting (`⿰亻爱` → `左右结构：亻 + 爱`) and 「课下注释参考」 label detection for legacy `（篇名）...` translations.
+   - Prioritize exact-syllable pinyin matches in `LexiconViewModels.kt` / `StudyRepository.kt` and handle uninstalled/missing passage or entry IDs gracefully without infinite loading.
+5. **JUnit + Robolectric Verification**:
+   - Assert 100% pass on `parity_test_vectors.json#v1_2_1_ux_vectors` and refresh Robolectric screenshot checks for dark `ThemeSwitcherCard`, `StudyScreen` compact footer, and `WordbooksScreen` `extra-exam-v1` subtitle.

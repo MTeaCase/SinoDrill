@@ -1,0 +1,1552 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_007",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_duangexing_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《短歌行》中，曹操以“______，______。______，______。”四句借用古籍与先贤典故，表达自己广纳贤才、礼遇士人的宽广胸怀。",
+      "quote_text": "山不厌高，海不厌深。周公吐哺，天下归心。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "厌",
+          "distractors": [
+            "咽",
+            "餍",
+            "压"
+          ],
+          "tip": "“厌”此处表满足，不写作“餍”或“压”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "哺",
+          "distractors": [
+            "脯",
+            "捕",
+            "圃"
+          ],
+          "tip": "“哺”从口，指口中食物；“脯”从肉表肉干。"
+        }
+      ],
+      "translation": "山不满足于高峻，海不满足于深广。周公为接待贤士，进食时多次吐出口中食物，天下人才便都心悦诚服地归顺。",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "哺",
+          "pinyin": "bǔ",
+          "note": "口中正在咀嚼的食物"
+        }
+      ],
+      "tts_text": "山不厌高，海不厌深。周公吐哺，天下归心。",
+      "audio_key": "d_dict_duangexing_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《归园田居·其一》中，陶渊明以“______，______。”两句设喻，借动物眷恋昔日栖身之所抒发自己向往田园、厌倦官场的心志。",
+      "quote_text": "羁鸟恋旧林，池鱼思故渊。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "羁",
+          "distractors": [
+            "鸡",
+            "寄",
+            "迹"
+          ],
+          "tip": "“羁”上为网字头，指受拘束的鸟，别误写为“寄”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "渊",
+          "distractors": [
+            "冤",
+            "鸳",
+            "鸢"
+          ],
+          "tip": "“渊”从水，指深潭；切勿写作“冤”或“鸢”。"
+        }
+      ],
+      "translation": "笼中的鸟依恋往日的山林，池中的鱼思念旧日的深潭。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "羁",
+          "pinyin": "jī",
+          "note": "拘束、束缚"
+        }
+      ],
+      "tts_text": "羁鸟恋旧林，池鱼思故渊。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《归园田居·其一》中，陶渊明以“______，______。”两句远景白描，勾勒出村落隐约朦胧、炊烟袅袅升起的宁静画面。",
+      "quote_text": "暧暧远人村，依依墟里烟。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "暧",
+          "distractors": [
+            "暖",
+            "暗",
+            "霭"
+          ],
+          "tip": "“暧”从日爱声，表昏暗模糊，切忌误作“暖”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "墟",
+          "distractors": [
+            "虚",
+            "需",
+            "圩"
+          ],
+          "tip": "“墟”从土，指村落集市，勿写成“虚”。"
+        }
+      ],
+      "translation": "远处的村庄依稀可见，村落里的炊烟轻柔袅袅。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "暧",
+          "pinyin": "ài",
+          "note": "昏暗模糊，不读 nuǎn"
+        },
+        {
+          "index": 1,
+          "char": "暧",
+          "pinyin": "ài",
+          "note": "叠词“暧暧”读 ài ài"
+        },
+        {
+          "index": 8,
+          "char": "墟",
+          "pinyin": "xū",
+          "note": "村落"
+        }
+      ],
+      "tts_text": "暧暧远人村，依依墟里烟。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《归园田居·其一》中，陶渊明以“______，______。”两句以动衬静，选取乡间常见的禽畜叫声展现田园的生机与祥和。",
+      "quote_text": "狗吠深巷中，鸡鸣桑树颠。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "吠",
+          "distractors": [
+            "夫",
+            "伏",
+            "哭"
+          ],
+          "tip": "“吠”从口犬，表狗叫，留意右边是“犬”非“大”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "颠",
+          "distractors": [
+            "巅",
+            "滇",
+            "癫"
+          ],
+          "tip": "统编版教材写作“颠”，指树顶，非山字旁的“巅”。"
+        }
+      ],
+      "translation": "狗在深深的街巷里吠叫，鸡在桑树顶上鸣啼。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "吠",
+          "pinyin": "fèi",
+          "note": "狗叫"
+        }
+      ],
+      "tts_text": "狗吠深巷中，鸡鸣桑树颠。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guiyuantianjuqiyi_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《归园田居·其一》中，陶渊明以“______，______。”两句收束全诗，抒发自己摆脱官场羁绊、重回乡村怀抱的畅快与释然。",
+      "quote_text": "久在樊笼里，复得返自然。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "樊",
+          "distractors": [
+            "烦",
+            "繁",
+            "翻"
+          ],
+          "tip": "“樊”下有木、大，指鸟笼；切勿误作“烦”或“繁”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "返",
+          "distractors": [
+            "反",
+            "饭",
+            "泛"
+          ],
+          "tip": "“返”从辶，表返回；此处不用通假字“反”。"
+        }
+      ],
+      "translation": "长久地困在官场的牢笼里，如今又得以返回自然。",
+      "source": {
+        "work": "归园田居·其一",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "樊",
+          "pinyin": "fán",
+          "note": "鸟笼"
+        }
+      ],
+      "tts_text": "久在樊笼里，复得返自然。",
+      "audio_key": "d_dict_guiyuantianjuqiyi_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mengyoutianlaoyinliu_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《梦游天姥吟留别》中，李白用“______，______。______，______。”四句写自己换上特制登山木鞋攀援高耸石道，在半山腰即见海上日出并闻仙禽啼鸣。",
+      "quote_text": "脚著谢公屐，身登青云梯。半壁见海日，空中闻天鸡。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "著",
+          "distractors": [
+            "着",
+            "箸",
+            "煮"
+          ],
+          "tip": "统编版教材此处写作“著”，同“着”，表穿。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "屐",
+          "distractors": [
+            "履",
+            "展",
+            "居"
+          ],
+          "tip": "“屐”从尸，指木鞋；注意下方不是“复”或“衣”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "壁",
+          "distractors": [
+            "碧",
+            "避",
+            "臂"
+          ],
+          "tip": "“半壁”指半山腰，用土字底“壁”，勿写“碧”。"
+        }
+      ],
+      "translation": "我脚上穿着谢公的木屐，身子登上直入青云的石梯。半山腰就望见太阳从海上升起，空中传来天鸡的啼叫。",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "著",
+          "pinyin": "zhuó",
+          "note": "穿，同“着”"
+        },
+        {
+          "index": 4,
+          "char": "屐",
+          "pinyin": "jī",
+          "note": "木屐"
+        }
+      ],
+      "tts_text": "脚着谢公屐，身登青云梯。半壁见海日，空中闻天鸡。",
+      "audio_key": "d_dict_mengyoutianlaoyinliu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mengyoutianlaoyinliu_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《梦游天姥吟留别》中，李白以“______，______。”两句表达自己远离尘嚣、自由纵游山水之志，流露出洒脱飘逸的隐逸情怀。",
+      "quote_text": "且放白鹿青崖间，须行即骑访名山。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "崖",
+          "distractors": [
+            "涯",
+            "蚜",
+            "睚"
+          ],
+          "tip": "“崖”从山，指山崖；“涯”从水，指水边。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "骑",
+          "distractors": [
+            "奇",
+            "寄",
+            "琦"
+          ],
+          "tip": "大陆统编版审定读 qí，注意左边是“马”旁。"
+        }
+      ],
+      "translation": "暂且把白鹿放养在青色山崖间，要出行时就骑上它去寻访名山。",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "骑",
+          "pinyin": "qí",
+          "note": "大陆统编版教材统读 qí"
+        }
+      ],
+      "tts_text": "且放白鹿青崖间，须行即骑访名山。",
+      "audio_key": "d_dict_mengyoutianlaoyinliu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_mengyoutianlaoyinliu_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《梦游天姥吟留别》的结尾，李白以“______，______！”两句发出振聋发聩的呐喊，直抒自己不肯向显贵低头献媚、坚持人格独立的傲骨。",
+      "quote_text": "安能摧眉折腰事权贵，使我不得开心颜！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "摧",
+          "distractors": [
+            "催",
+            "萃",
+            "碎"
+          ],
+          "tip": "“摧眉”指低眉，用提手旁“摧”，非“催”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "折",
+          "distractors": [
+            "析",
+            "哲",
+            "浙"
+          ],
+          "tip": "“折腰”指弯腰，用“折”，注意右边是“斤”。"
+        }
+      ],
+      "translation": "怎么能低头弯腰去侍奉权贵，使自己不能舒心地展露笑颜呢！",
+      "source": {
+        "work": "梦游天姥吟留别",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "安能摧眉折腰事权贵，使我不得开心颜！",
+      "audio_key": "d_dict_mengyoutianlaoyinliu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_denggao_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《登高》中，杜甫开篇用“______，______。”两句描绘夔州秋日高空急风、猿啼凄凉、水边沙洲澄澈而飞鸟盘旋的开阔景象。",
+      "quote_text": "风急天高猿啸哀，渚清沙白鸟飞回。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "啸",
+          "distractors": [
+            "萧",
+            "肖",
+            "笑"
+          ],
+          "tip": "“啸”从口，指长声呼啸；草字头的“萧”表萧瑟。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "渚",
+          "distractors": [
+            "绪",
+            "暑",
+            "猪"
+          ],
+          "tip": "“渚”从水，指水中小洲，勿误写成“绪”。"
+        }
+      ],
+      "translation": "风急天高，猿猴的啼叫声悲哀凄清；水清沙白的河洲上，鸟儿盘旋飞翔。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "渚",
+          "pinyin": "zhǔ",
+          "note": "水中小块陆地"
+        }
+      ],
+      "tts_text": "风急天高猿啸哀，渚清沙白鸟飞回。",
+      "audio_key": "d_dict_denggao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_denggao_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《登高》中，杜甫以“______，______。”两句写阔大苍凉的秋景，既写出飘零枯叶的纷飞不止，也写出了大江奔腾不息的壮阔气势。",
+      "quote_text": "无边落木萧萧下，不尽长江滚滚来。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "萧",
+          "distractors": [
+            "啸",
+            "宵",
+            "消"
+          ],
+          "tip": "“萧萧”模拟落叶声，草字头；勿写口字旁“啸”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "滚",
+          "distractors": [
+            "辊",
+            "混",
+            "浑"
+          ],
+          "tip": "“滚”从水，形容水流翻腾，留意右边“衣”间“公”。"
+        }
+      ],
+      "translation": "无边无际的落叶萧萧飘下，奔腾不尽的长江滚滚流来。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "无边落木萧萧下，不尽长江滚滚来。",
+      "audio_key": "d_dict_denggao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_denggao_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《登高》颈联中，杜甫用“______，______。”两句从空间与时间双重维度概括自己长期漂泊异乡、垂暮多病又孤身登临的深沉愁苦。",
+      "quote_text": "万里悲秋常作客，百年多病独登台。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "常",
+          "distractors": [
+            "长",
+            "偿",
+            "裳"
+          ],
+          "tip": "“常作客”指经常漂泊，勿误写为“长”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "作",
+          "distractors": [
+            "做",
+            "坐",
+            "座"
+          ],
+          "tip": "统编版教材写作“作客”，指客居他乡。"
+        }
+      ],
+      "translation": "离家万里，悲叹秋色，常年漂泊他乡作客；一生多灾多病，今日独自登上高台。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "万里悲秋常作客，百年多病独登台。",
+      "audio_key": "d_dict_denggao_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_denggao_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《登高》尾联中，杜甫以“______，______。”两句抒发自己备尝国难家愁、白发日增且穷困多病而不得不放下酒杯的无奈与凄凉。",
+      "quote_text": "艰难苦恨繁霜鬓，潦倒新停浊酒杯。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "繁",
+          "distractors": [
+            "烦",
+            "翻",
+            "凡"
+          ],
+          "tip": "“繁霜鬓”指花白鬓发日多，用“繁”而非“烦”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "潦",
+          "distractors": [
+            "辽",
+            "嘹",
+            "僚"
+          ],
+          "tip": "“潦倒”指颓丧困顿，用三点水“潦”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "浊",
+          "distractors": [
+            "烛",
+            "蚀",
+            "独"
+          ],
+          "tip": "“浊酒”指未过滤的米酒，用三点水“浊”。"
+        }
+      ],
+      "translation": "艰难困苦，无限憾恨，双鬓早已白发日多；穷困潦倒，刚刚因病停止了饮酒。",
+      "source": {
+        "work": "登高",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "潦",
+          "pinyin": "liáo",
+          "note": "潦倒，失意困顿"
+        }
+      ],
+      "tts_text": "艰难苦恨繁霜鬓，潦倒新停浊酒杯。",
+      "audio_key": "d_dict_denggao_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pipaxing_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《琵琶行》中，白居易用“______，______。”两句细腻刻画出歌女在反复盛情相邀后才害羞现身、欲语还休的娇柔情态。",
+      "quote_text": "千呼万唤始出来，犹抱琵琶半遮面。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "犹",
+          "distractors": [
+            "尤",
+            "由",
+            "游"
+          ],
+          "tip": "“犹”表还、仍然，从犬；勿误作“尤”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "琵",
+          "distractors": [
+            "批",
+            "比",
+            "枇"
+          ],
+          "tip": "“琵琶”为乐器，上为“比”下为“王”，非木旁。"
+        }
+      ],
+      "translation": "千呼万唤她才出来，还抱着琵琶遮着半边脸。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "琵",
+          "pinyin": "pí",
+          "note": "琵琶，弹拨乐器"
+        },
+        {
+          "index": 11,
+          "char": "琶",
+          "pinyin": "pá",
+          "note": "琵琶，弹拨乐器"
+        }
+      ],
+      "tts_text": "千呼万唤始出来，犹抱琵琶半遮面。",
+      "audio_key": "d_dict_pipaxing_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pipaxing_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《琵琶行》中，白居易以“______，______。”两句善用通感与比喻，将粗重急促交错的琴音化为大小宝珠坠落洁白器具的清脆悦耳。",
+      "quote_text": "嘈嘈切切错杂弹，大珠小珠落玉盘。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "嘈",
+          "distractors": [
+            "槽",
+            "遭",
+            "漕"
+          ],
+          "tip": "“嘈嘈”形容粗重之声，从口；木字旁“槽”表水槽。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "错",
+          "distractors": [
+            "措",
+            "昔",
+            "借"
+          ],
+          "tip": "“错杂”指交错杂糅，从金；勿写提手旁“措”。"
+        }
+      ],
+      "translation": "粗重细促的弦声交错弹奏，就像大珠小珠落满玉盘。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "嘈",
+          "pinyin": "cáo",
+          "note": "粗重沉郁的声音"
+        },
+        {
+          "index": 6,
+          "char": "弹",
+          "pinyin": "tán",
+          "note": "弹奏，不读 dàn"
+        }
+      ],
+      "tts_text": "嘈嘈切切错杂弹，大珠小珠落玉盘。",
+      "audio_key": "d_dict_pipaxing_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pipaxing_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《琵琶行》中，白居易以“______，______。”两句点明乐曲短暂停歇时那种含蓄深沉的愁怨力量，揭示出留白艺术胜过有声演奏的妙境。",
+      "quote_text": "别有幽愁暗恨生，此时无声胜有声。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "幽",
+          "distractors": [
+            "忧",
+            "悠",
+            "优"
+          ],
+          "tip": "“幽愁”指深沉隐秘的愁绪，用“幽”而非“忧”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "胜",
+          "distractors": [
+            "升",
+            "剩",
+            "圣"
+          ],
+          "tip": "“胜”表超过，勿误写作“升”或“剩”。"
+        }
+      ],
+      "translation": "另有一种幽深的愁绪和暗藏的怨恨升起，此时无声却胜过了有声。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "别有幽愁暗恨生，此时无声胜有声。",
+      "audio_key": "d_dict_pipaxing_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pipaxing_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《琵琶行》中，白居易在乐曲收束后以“______，______。”两句侧面烘托演奏的震撼力，借周遭寂静与江上月色余韵表达众人沉醉其中。",
+      "quote_text": "东船西舫悄无言，唯见江心秋月白。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "舫",
+          "distractors": [
+            "访",
+            "纺",
+            "防"
+          ],
+          "tip": "“舫”从舟，指船；勿误作“访”或“纺”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "唯",
+          "distractors": [
+            "惟",
+            "维",
+            "微"
+          ],
+          "tip": "统编版教材此处写作“唯”，意为只。"
+        }
+      ],
+      "translation": "东西两处的船只都静悄悄地没有人说话，只看见江心一轮秋月泛着白光。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "舫",
+          "pinyin": "fǎng",
+          "note": "船"
+        }
+      ],
+      "tts_text": "东船西舫悄无言，唯见江心秋月白。",
+      "audio_key": "d_dict_pipaxing_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pipaxing_005",
+      "genre": "poetry",
+      "scenario_prompt": "在《琵琶行》中，白居易以“______，______！”两句抒写知音共鸣的主旨，道出同样失意飘零的两人即便初次相遇亦无需旧识便心意相通。",
+      "quote_text": "同是天涯沦落人，相逢何必曾相识！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "涯",
+          "distractors": [
+            "崖",
+            "雅",
+            "鸦"
+          ],
+          "tip": "“天涯”从水，指极远之地；勿写作山字旁“崖”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "沦",
+          "distractors": [
+            "伦",
+            "论",
+            "轮"
+          ],
+          "tip": "“沦落”指漂泊失意，从水，勿写单人旁“伦”。"
+        }
+      ],
+      "translation": "同样是沦落天涯的人，相逢何必曾经相识！",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "同是天涯沦落人，相逢何必曾相识！",
+      "audio_key": "d_dict_pipaxing_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_pipaxing_006",
+      "genre": "poetry",
+      "scenario_prompt": "在《琵琶行》结尾，白居易以自问自答的“______？______。”两句将全诗情绪推向顶点，凸显自己感同身受、泪染衣襟的深沉悲痛。",
+      "quote_text": "座中泣下谁最多？江州司马青衫湿。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "座",
+          "distractors": [
+            "坐",
+            "作",
+            "挫"
+          ],
+          "tip": "“座中”指在座众人，用广字头“座”而非“坐”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "衫",
+          "distractors": [
+            "杉",
+            "山",
+            "删"
+          ],
+          "tip": "“青衫”指衣裳，用衣字旁“衫”；木旁“杉”表树木。"
+        }
+      ],
+      "translation": "座中谁的眼泪流得最多？江州司马的青衫都被打湿了。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "座中泣下谁最多？江州司马青衫湿。",
+      "audio_key": "d_dict_pipaxing_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_niannujiaochibihuaig_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《念奴娇·赤壁怀古》中，苏轼以“______，______，______。”三句从视觉与色彩多角度铺陈赤壁险峻雄奇、巨浪排空、浪花似银的壮丽江景。",
+      "quote_text": "乱石穿空，惊涛拍岸，卷起千堆雪。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "穿",
+          "distractors": [
+            "川",
+            "串",
+            "窗"
+          ],
+          "tip": "“穿空”指直插天空，用“穿”字。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "涛",
+          "distractors": [
+            "滔",
+            "淘",
+            "陶"
+          ],
+          "tip": "“惊涛”指巨浪，注意右边是“寿”而非“舀”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "卷",
+          "distractors": [
+            "圈",
+            "倦",
+            "券"
+          ],
+          "tip": "“卷起”从卩，指翻卷，勿写错下方笔画。"
+        }
+      ],
+      "translation": "陡峭的乱石直插天空，惊人的巨浪拍打江岸，卷起千万堆雪白的浪花。",
+      "source": {
+        "work": "念奴娇·赤壁怀古",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "乱石穿空，惊涛拍岸，卷起千堆雪。",
+      "audio_key": "d_dict_niannujiaochibihuaig_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_niannujiaochibihuaig_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《念奴娇·赤壁怀古》中，苏轼以“______，______，______。”三句传神地刻画出周瑜儒雅从容的统帅风度，以及轻松击溃曹军水师的赫赫战功。",
+      "quote_text": "羽扇纶巾，谈笑间，樯橹灰飞烟灭。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "纶",
+          "distractors": [
+            "伦",
+            "轮",
+            "论"
+          ],
+          "tip": "“纶巾”读 guān jīn，丝带头巾，用绞丝旁。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "樯",
+          "distractors": [
+            "墙",
+            "枪",
+            "蔷"
+          ],
+          "tip": "“樯”从木，指船桅；勿写成土字旁“墙”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "橹",
+          "distractors": [
+            "鲁",
+            "卤",
+            "陆"
+          ],
+          "tip": "“橹”从木，指船桨；别漏写木字旁。"
+        }
+      ],
+      "translation": "手摇羽扇，头戴纶巾，在谈笑之间，曹军的战船便灰飞烟灭。",
+      "source": {
+        "work": "念奴娇·赤壁怀古",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "纶",
+          "pinyin": "guān",
+          "note": "青丝带头巾，读 guān 不读 lún"
+        },
+        {
+          "index": 9,
+          "char": "樯",
+          "pinyin": "qiáng",
+          "note": "船上的桅杆"
+        },
+        {
+          "index": 10,
+          "char": "橹",
+          "pinyin": "lǔ",
+          "note": "摇船的工具"
+        }
+      ],
+      "tts_text": "羽扇关巾，谈笑间，樯橹灰飞烟灭。",
+      "audio_key": "d_dict_niannujiaochibihuaig_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_niannujiaochibihuaig_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《念奴娇·赤壁怀古》的结尾，苏轼以“______，______。”两句感慨世事短促如幻，借向江水明月倾洒祭酒的举动排遣壮志难酬的郁结。",
+      "quote_text": "人生如梦，一尊还酹江月。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "尊",
+          "distractors": [
+            "樽",
+            "遵",
+            "俊"
+          ],
+          "tip": "统编版教材此处写作“尊”，同“樽”，指酒杯。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "酹",
+          "distractors": [
+            "类",
+            "累",
+            "擂"
+          ],
+          "tip": "“酹”从酉，指将酒洒地祭奠，勿写成“类”。"
+        }
+      ],
+      "translation": "人生如同一场梦，姑且洒一杯酒祭奠江上的明月。",
+      "source": {
+        "work": "念奴娇·赤壁怀古",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "尊",
+          "pinyin": "zūn",
+          "note": "同“樽”，酒杯"
+        },
+        {
+          "index": 7,
+          "char": "还",
+          "pinyin": "huán",
+          "note": "仍旧，且"
+        },
+        {
+          "index": 8,
+          "char": "酹",
+          "pinyin": "lèi",
+          "note": "将酒洒在地上祭奠"
+        }
+      ],
+      "tts_text": "人生如梦，一尊还类江月。",
+      "audio_key": "d_dict_niannujiaochibihuaig_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《永遇乐·京口北固亭怀古》中，辛弃疾以“______，______，______。”三句感叹昔日繁华的楼台殿阁与英雄业绩都随岁月无情消逝。",
+      "quote_text": "舞榭歌台，风流总被，雨打风吹去。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "榭",
+          "distractors": [
+            "谢",
+            "懈",
+            "泄"
+          ],
+          "tip": "“榭”从木，指建在高台上的房屋，非“谢”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "总",
+          "distractors": [
+            "纵",
+            "综",
+            "踪"
+          ],
+          "tip": "“风流总被”用“总”，勿误写为“纵”。"
+        }
+      ],
+      "translation": "当年的歌舞楼台，风流余韵，都已被雨打风吹而去。",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "榭",
+          "pinyin": "xiè",
+          "note": "建在高台上的房子"
+        }
+      ],
+      "tts_text": "舞榭歌台，风流总被，雨打风吹去。",
+      "audio_key": "d_dict_yongyulejingkoubeigu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《永遇乐·京口北固亭怀古》中，辛弃疾以“______，______，______。”三句盛赞刘裕当年北伐时装备精良、所向披靡的雄壮军威。",
+      "quote_text": "想当年，金戈铁马，气吞万里如虎。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "戈",
+          "distractors": [
+            "弋",
+            "伐",
+            "戒"
+          ],
+          "tip": "“戈”指古代兵器，注意比“弋”多一撇。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "吞",
+          "distractors": [
+            "吐",
+            "屯",
+            "呑"
+          ],
+          "tip": "“气吞万里”用“吞”，上为“天”下为“口”。"
+        }
+      ],
+      "translation": "想当年，他金戈铁马，气势像猛虎一样吞并万里。",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "戈",
+          "pinyin": "gē",
+          "note": "古代长柄兵器"
+        }
+      ],
+      "tts_text": "想当年，金戈铁马，气吞万里如虎。",
+      "audio_key": "d_dict_yongyulejingkoubeigu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《永遇乐·京口北固亭怀古》中，辛弃疾以“______，______，______。”三句借刘义隆贸然出兵惨败的典故，告诫南宋朝廷切勿轻率北伐。",
+      "quote_text": "元嘉草草，封狼居胥，赢得仓皇北顾。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "胥",
+          "distractors": [
+            "需",
+            "虚",
+            "须"
+          ],
+          "tip": "“封狼居胥”用“胥”，上匹下月，勿写作“须”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "赢",
+          "distractors": [
+            "嬴",
+            "羸",
+            "盈"
+          ],
+          "tip": "“赢得”从贝，表获得；勿误作“嬴”或“羸”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "仓",
+          "distractors": [
+            "苍",
+            "沧",
+            "创"
+          ],
+          "tip": "“仓皇”用人字头“仓”，无草字头或三点水。"
+        }
+      ],
+      "translation": "元嘉年间草率北伐，想建立封狼居胥的功业，却落得仓皇南逃、屡屡北望追兵。",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "胥",
+          "pinyin": "xū",
+          "note": "狼居胥山名"
+        }
+      ],
+      "tts_text": "元嘉草草，封狼居胥，赢得仓皇北顾。",
+      "audio_key": "d_dict_yongyulejingkoubeigu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yongyulejingkoubeigu_004",
+      "genre": "poetry",
+      "scenario_prompt": "在《永遇乐·京口北固亭怀古》的结尾，辛弃疾以“______，______，______？”三句借战国老将自况，抒发自己虽年老却仍报国无门的悲愤。",
+      "quote_text": "凭谁问，廉颇老矣，尚能饭否？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "凭",
+          "distractors": [
+            "平",
+            "评",
+            "瓶"
+          ],
+          "tip": "“凭谁问”用“凭”，表依靠、有谁，非“平”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "颇",
+          "distractors": [
+            "坡",
+            "破",
+            "泼"
+          ],
+          "tip": "“廉颇”用“颇”，右为“页”，切勿写成“坡”。"
+        }
+      ],
+      "translation": "靠谁来问：廉颇老了，饭量还好吗？",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "颇",
+          "pinyin": "pō",
+          "note": "廉颇，战国赵国名将"
+        }
+      ],
+      "tts_text": "凭谁问，廉颇老矣，尚能饭否？",
+      "audio_key": "d_dict_yongyulejingkoubeigu_004",
+      "verified": true
+    }
+  ]
+}

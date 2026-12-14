@@ -186,7 +186,7 @@ export async function pullFromCloud(
 ): Promise<PullResult> {
   const cleanKey = options.syncKey.trim();
   if (!isValidSyncKey(cleanKey)) {
-    throw new Error('Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符。');
+    throw new Error('跨端同步口令格式无效：需为 24–128 位字母、数字、下划线或连字符。');
   }
 
   const storage = options.storage === undefined ? getDefaultStorage() : options.storage;
@@ -271,7 +271,7 @@ export async function pushToCloud(
 ): Promise<PushResult> {
   const cleanKey = options.syncKey.trim();
   if (!isValidSyncKey(cleanKey)) {
-    throw new Error('Sync Key 格式无效：需为 24–128 位字母、数字、下划线或连字符。');
+    throw new Error('跨端同步口令格式无效：需为 24–128 位字母、数字、下划线或连字符。');
   }
 
   const storage = options.storage === undefined ? getDefaultStorage() : options.storage;

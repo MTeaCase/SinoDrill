@@ -1,21 +1,19 @@
 {
   "schema_version": 1,
-  "latest_version_code": 10100,
-  "latest_version_name": "1.1.0",
+  "latest_version_code": 10200,
+  "latest_version_name": "1.2.0",
   "min_supported_code": 10000,
-  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.1.0/sinodrill-v1.1.0.apk",
+  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.2.0/sinodrill-v1.2.0.apk",
   "fallback_urls": [
-    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.1.0.apk"
+    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.2.0.apk"
   ],
   "release_page_url": "https://gitee.com/MTeaCase/SinoDrill/releases",
-  "apk_sha256": "74f5090b5f446c6a595e4c0b952312173d496ef7deaff012a7a84700a7884598",
-  "apk_size_bytes": 3215535,
-  "released_at": "2026-12-11T14:34:29Z",
+  "apk_sha256": "7fc47c988621db76ef646890113a8729668a9d8c9d1874194699fd85224efeef",
+  "apk_size_bytes": 4204142,
+  "released_at": "2026-12-13T08:37:11Z",
   "changelog": [
-    "词典大幅扩容与检索提速：新增 SQLite FTS4 全文检索与拼音无声调归一化（含扩展包 extra-shuowen-dict-v1 按需 CDN 下载，收录 10,075 词条 / 10,624 义项，与考纲 FSRS 刷题队列严格隔离）",
-    "学习交互重构：新增顶部紧凑进度条与连击提示、答题后零滚动即时解析、触觉反馈及微印章标签，优化 FSRS 四档评分栏体验",
-    "词书书架重构：新增在学词书 Hero 卡片、双列书架网格、词表预览弹窗及学段筛选可折叠教材/扩展包列表",
-    "课文精读升级：新增课文标题/作者检索、分册筛选与“继续上次精读”卡片；阅读器新增纯享/对照/挖空背诵三种模式、15–25sp 字号调节、连续通读 TTS 及正文点字直查万字词典",
-    "内置 Room v1→v2 无损数据库迁移，支持从旧版本覆盖安装保留全部学习记录"
+    "新增「文言断句」（自由点字缝插 / + 新高考 A–H 涂卡）与「情景默写」（易错字挖空 + 全句键盘盲写 Diff）两大高考题型，内置 extra-exam-v1 专项题库（250 断句 + 300 默写）离线开箱即用",
+    "新增统一「错题本 & 一键重练」「错因诊断」、课文阅读一键「收藏生词」及「中高考目标倒计时」（UTC+8，支持云同步与备份导入导出）",
+    "新增 Android 专属「每日一字 · 待复习」Jetpack Glance 桌面小组件，跟随主题明暗配色并支持一键直达词条与复习"
   ]
 }

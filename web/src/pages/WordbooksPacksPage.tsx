@@ -10,13 +10,14 @@ import {
   Eye,
   Library,
   Play,
+  Search,
   Trash2,
   WifiOff,
   X,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
-import { ThemeSwitcherCard } from '@/components/ThemeSwitcherCard';
-import { getTextbookFullLabel } from '@/core/labels';
+import { isMastered } from '@/core/fsrs';
+import { formatPackCountsSubtitle, getTextbookFullLabel } from '@/core/labels';
 import {
   getWordbookPreviewEntries,
   getWordbookSummaries,
@@ -44,7 +45,9 @@ const VOLUME_ORDER = [
 export function WordbooksPacksPage() {
   const navigate = useNavigate();
   const { registry, installPack, removePack, progress } = usePackBootstrap();
-  const [stageFilter, setStageFilter] = useState<'junior' | 'senior' | 'grammar_special'>('senior');
+  const [stageFilter, setStageFilter] = useState<'junior' | 'senior' | 'grammar_special' | null>(
+    null
+  );
   const [busyPackId, setBusyPackId] = useState<string | null>(null);
   const [packError, setPackError] = useState<string | null>(null);
   const [packsExpanded, setPacksExpanded] = useState(true);
@@ -53,6 +56,8 @@ export function WordbooksPacksPage() {
   const [previewSummary, setPreviewSummary] = useState<WordbookSummary | null>(null);
   const [previewEntries, setPreviewEntries] = useState<LexiconIndexRecord[]>([]);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewQuery, setPreviewQuery] = useState('');
+  const [previewMasteryFilter, setPreviewMasteryFilter] = useState<'all' | 'unmastered' | 'mastered'>('all');
 
   // Extra dict uninstall confirmation
   const [confirmUninstallPackId, setConfirmUninstallPackId] = useState<string | null>(null);
@@ -60,6 +65,21 @@ export function WordbooksPacksPage() {
   const settings = useLiveQuery(() => db.settings.get('user'), []);
   const summaries = useLiveQuery(() => getWordbookSummaries(), []);
   const installedPacks = useLiveQuery(() => db.installed_packs.toArray(), []);
+  const coreSenses = useLiveQuery(() => db.senses.where('pack_id').equals('core-exam-v1').toArray(), []);
+  const senseStates = useLiveQuery(() => db.sense_states.toArray(), []);
+
+  const entryMasteredMap = useMemo(() => {
+    const stateMap = new Map((senseStates ?? []).map((s) => [s.sense_id, s]));
+    const counts = new Map<string, { mastered: number; total: number }>();
+    for (const s of coreSenses ?? []) {
+      const cur = counts.get(s.entry_id) ?? { mastered: 0, total: 0 };
+      cur.total += 1;
+      const st = stateMap.get(s.sense_id);
+      if (st && isMastered(st.state, st.stability)) cur.mastered += 1;
+      counts.set(s.entry_id, cur);
+    }
+    return counts;
+  }, [coreSenses, senseStates]);
 
   const installedMap = useMemo(
     () => new Map((installedPacks ?? []).map((p) => [p.pack_id, p])),
@@ -74,13 +94,38 @@ export function WordbooksPacksPage() {
     );
   }, [summaries, settings?.activeWordbookId]);
 
+  const effectiveStageFilter = useMemo(() => {
+    if (stageFilter !== null) return stageFilter;
+    if (!activeSummary) return 'senior';
+    if (activeSummary.wordbook.kind === 'grammar_special') return 'grammar_special';
+    return activeSummary.wordbook.stage === 'junior' ? 'junior' : 'senior';
+  }, [stageFilter, activeSummary]);
+
   const filteredWordbooks = useMemo(() => {
     return (summaries ?? []).filter((s) => {
-      if (stageFilter === 'grammar_special') return s.wordbook.kind === 'grammar_special';
-      if (stageFilter === 'junior') return s.wordbook.stage === 'junior';
+      if (effectiveStageFilter === 'grammar_special') return s.wordbook.kind === 'grammar_special';
+      if (effectiveStageFilter === 'junior') return s.wordbook.stage === 'junior';
       return s.wordbook.stage === 'senior';
     });
-  }, [summaries, stageFilter]);
+  }, [summaries, effectiveStageFilter]);
+
+  const filteredPreviewEntries = useMemo(() => {
+    const q = previewQuery.trim().toLowerCase();
+    return previewEntries.filter((row) => {
+      const m = entryMasteredMap.get(row.entry_id);
+      const isRowMastered = Boolean(m && m.total > 0 && m.mastered >= m.total);
+      if (previewMasteryFilter === 'mastered' && !isRowMastered) return false;
+      if (previewMasteryFilter === 'unmastered' && isRowMastered) return false;
+      if (!q) return true;
+      return (
+        row.char.includes(q) ||
+        row.trad_forms.some((t) => t.includes(q)) ||
+        row.pinyin_norm_tokens.some((p) => p.includes(q)) ||
+        row.pinyin_display.toLowerCase().includes(q) ||
+        row.preview_glosses.some((g) => g.toLowerCase().includes(q))
+      );
+    });
+  }, [previewEntries, previewQuery, previewMasteryFilter, entryMasteredMap]);
 
   const groupedPacks = useMemo(() => {
     const all = registry?.packs ?? [];
@@ -108,6 +153,8 @@ export function WordbooksPacksPage() {
 
   const handleOpenPreview = async (summary: WordbookSummary) => {
     setPreviewSummary(summary);
+    setPreviewQuery('');
+    setPreviewMasteryFilter('all');
     setPreviewLoading(true);
     try {
       const rows = await getWordbookPreviewEntries(summary.wordbook.entry_ids);
@@ -152,13 +199,16 @@ export function WordbooksPacksPage() {
   const renderPackRow = (pack: RegistryPackItem) => {
     const installed = installedMap.get(pack.pack_id);
     const isBusy = busyPackId === pack.pack_id;
-    const isExtra = pack.pack_type === 'extra' || pack.pack_id === EXTRA_DICT_PACK_ID;
+    const isExtraDict = pack.pack_id === EXTRA_DICT_PACK_ID;
 
     const titleText =
       pack.textbook_volume ? getTextbookFullLabel(pack.textbook_volume) : pack.title;
-    const subtitleText = isExtra
-      ? `${pack.counts_preview?.entries ?? 0} 词条 · ${formatSize(pack.total_size_bytes)} · 不进入刷题队列`
-      : `${pack.counts_preview?.passages ?? 0} 篇课文 · ${formatSize(pack.total_size_bytes)}`;
+    const countsText = formatPackCountsSubtitle(pack.counts_preview);
+    const subtitleParts = [countsText, formatSize(pack.total_size_bytes)].filter(Boolean);
+    if (isExtraDict) {
+      subtitleParts.push('不进入刷题队列');
+    }
+    const subtitleText = subtitleParts.join(' · ');
 
     return (
       <div
@@ -186,7 +236,7 @@ export function WordbooksPacksPage() {
               type="button"
               disabled={Boolean(busyPackId)}
               onClick={() => {
-                if (isExtra) {
+                if (isExtraDict) {
                   setConfirmUninstallPackId(pack.pack_id);
                 } else {
                   void handleUninstall(pack.pack_id);
@@ -221,7 +271,7 @@ export function WordbooksPacksPage() {
   };
 
   return (
-    <AppShell>
+    <AppShell wideDesktop>
       <header className="sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm px-4 h-14 flex items-center justify-between border-b border-[var(--sd-divider)]">
         <div className="flex items-center gap-2">
           <Library className="w-5 h-5 text-[var(--sd-primary)]" />
@@ -255,7 +305,7 @@ export function WordbooksPacksPage() {
                   className="px-2.5 py-0.5 text-xs font-semibold bg-[var(--sd-primary-container)] text-[var(--sd-primary)] tabular-nums"
                   style={{ borderRadius: 'var(--sd-radius-pill)' }}
                 >
-                  FSRS 待复习 {activeSummary.dueCount} 项
+                  待复习 {activeSummary.dueCount} 项
                 </span>
               </div>
 
@@ -327,16 +377,16 @@ export function WordbooksPacksPage() {
               { key: 'senior', label: '高中高考' },
               { key: 'grammar_special', label: '语法专项' },
             ].map((tab) => {
-              const active = stageFilter === tab.key;
+              const active = effectiveStageFilter === tab.key;
               return (
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setStageFilter(tab.key as typeof stageFilter)}
+                  onClick={() => setStageFilter(tab.key as 'junior' | 'senior' | 'grammar_special')}
                   className={`py-2 px-3 text-sm font-medium transition-all ${
                     active
-                      ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] border border-[var(--sd-border)]'
-                      : 'text-[var(--sd-text-secondary)]'
+                      ? 'bg-[var(--sd-surface-elevated)] text-[var(--sd-primary)] border border-[var(--sd-border)] font-semibold'
+                      : 'text-[var(--sd-text-secondary)] border border-transparent'
                   }`}
                   style={{
                     borderRadius: 'var(--sd-radius-md)',
@@ -499,8 +549,6 @@ export function WordbooksPacksPage() {
             </div>
           )}
         </section>
-
-        <ThemeSwitcherCard />
       </main>
 
       {/* Wordbook Vocabulary Preview Modal */}
@@ -543,35 +591,92 @@ export function WordbooksPacksPage() {
               </div>
             </div>
 
+            <div className="px-4 py-2.5 border-b border-[var(--sd-divider)] space-y-2">
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-[var(--sd-text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={previewQuery}
+                  onChange={(e) => setPreviewQuery(e.target.value)}
+                  placeholder="搜索字头、拼音或释义…"
+                  className="w-full pl-8 pr-8 py-1.5 text-xs bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded-md focus:outline-none focus:border-[var(--sd-primary)]"
+                />
+                {previewQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewQuery('')}
+                    aria-label="清空预览搜索"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex gap-1.5">
+                  {(
+                    [
+                      { key: 'all', label: '全部' },
+                      { key: 'unmastered', label: '未掌握' },
+                      { key: 'mastered', label: '已掌握' },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.key}
+                      type="button"
+                      onClick={() => setPreviewMasteryFilter(f.key)}
+                      className={`px-2.5 py-1 text-[11px] rounded-full border ${
+                        previewMasteryFilter === f.key
+                          ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/40 font-semibold'
+                          : 'bg-[var(--sd-surface)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="text-[11px] text-[var(--sd-text-muted)] tabular-nums">
+                  显示 {filteredPreviewEntries.length} / {previewEntries.length} 词
+                </span>
+              </div>
+            </div>
+
             <div className="flex-1 overflow-y-auto p-3 space-y-2">
               {previewLoading ? (
                 <div className="py-10 text-center text-xs text-[var(--sd-text-muted)]">
                   正在读取词表…
                 </div>
+              ) : filteredPreviewEntries.length === 0 ? (
+                <div className="py-10 text-center text-xs text-[var(--sd-text-muted)]">
+                  未找到匹配的词条
+                </div>
               ) : (
-                previewEntries.map((row) => (
-                  <Link
-                    key={row.entry_id}
-                    to={`/lexicon/${row.entry_id}`}
-                    onClick={() => setPreviewSummary(null)}
-                    className="flex items-center gap-3 p-2.5 bg-[var(--sd-surface-variant)]/50 border border-[var(--sd-divider)] rounded hover:border-[var(--sd-primary)]"
-                  >
-                    <span className="text-lg font-bold font-reading text-[var(--sd-primary)] w-7 text-center shrink-0">
-                      {row.char}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs text-[var(--sd-pinyin-text)] font-medium truncate">
-                        {row.pinyin_display}
+                filteredPreviewEntries.map((row) => {
+                  const m = entryMasteredMap.get(row.entry_id);
+                  return (
+                    <Link
+                      key={row.entry_id}
+                      to={`/lexicon/${row.entry_id}`}
+                      onClick={() => setPreviewSummary(null)}
+                      className="flex items-center gap-3 p-2.5 bg-[var(--sd-surface-variant)]/50 border border-[var(--sd-divider)] rounded hover:border-[var(--sd-primary)]"
+                    >
+                      <span className="text-lg font-bold font-reading text-[var(--sd-primary)] w-7 text-center shrink-0">
+                        {row.char}
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs text-[var(--sd-pinyin-text)] font-medium truncate">
+                          {row.pinyin_display}
+                        </div>
+                        <div className="text-xs text-[var(--sd-text-secondary)] truncate">
+                          {row.preview_glosses.join('；')}
+                        </div>
                       </div>
-                      <div className="text-xs text-[var(--sd-text-secondary)] truncate">
-                        {row.preview_glosses.join('；')}
-                      </div>
-                    </div>
-                    <span className="text-[11px] text-[var(--sd-text-muted)] tabular-nums shrink-0">
-                      {row.total_senses} 义
-                    </span>
-                  </Link>
-                ))
+                      <span className="text-[11px] text-[var(--sd-text-muted)] tabular-nums shrink-0">
+                        {m && m.total > 0 ? `已掌握 ${m.mastered}/${m.total}` : `${row.total_senses} 义`}
+                      </span>
+                    </Link>
+                  );
+                })
               )}
             </div>
           </div>

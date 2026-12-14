@@ -528,5 +528,123 @@
         "expectedStatusLabel": "已开考/已结束"
       }
     ]
+  },
+  "v1_2_1_ux_vectors": {
+    "description": "Shared golden vectors for v1.2.1 UX audit sync (modeFilter-before-quota, Asia/Shanghai 7-day bucketing, core denominator isolation, pack subtitles, IDS formatting, annotation-style translation detection, and non-spoiler hints).",
+    "mode_filter_before_quota_cases": [
+      {
+        "id": "grammar_drill_not_starved_by_senses",
+        "wordbook_sense_count": 50,
+        "wordbook_drill_count": 12,
+        "daily_new_limit": 15,
+        "mode_filter": "grammar_drill",
+        "expected_queue_length": 12,
+        "expected_target_type": "drill",
+        "note": "modeFilter 必须在 dailyNewLimit 截取前过滤候选集；不得被排在前面的 50 个实词义项吃光配额。"
+      },
+      {
+        "id": "empty_grammar_wordbook_triggers_fallback",
+        "active_wordbook_drill_count": 0,
+        "fallback_grammar_wordbook_id": "wb_senior_xuci",
+        "fallback_grammar_wordbook_drill_count": 18,
+        "mode_filter": "grammar_drill",
+        "expected_resolved_wordbook_id": "wb_senior_xuci",
+        "expected_fallback_triggered": true
+      }
+    ],
+    "shanghai_7day_bucketing_cases": [
+      {
+        "id": "beijing_early_morning_buckets_to_cst_day",
+        "nowUtcIso": "2026-12-14T02:00:00Z",
+        "reviewTimestampsUtc": [
+          "2026-12-13T16:30:00Z",
+          "2026-12-13T15:59:59Z",
+          "2026-12-14T01:15:00Z"
+        ],
+        "expectedTodayCst": "2026-12-14",
+        "expectedCountsByCstDate": {
+          "2026-12-13": 1,
+          "2026-12-14": 2
+        },
+        "note": "UTC 2026-12-13T16:30:00Z 为北京时间 12-14 00:30，必须归入 12-14 而非 12-13。"
+      }
+    ],
+    "core_denominator_isolation_cases": [
+      {
+        "id": "shuowen_extra_senses_excluded_from_denominator",
+        "entries": [
+          { "entry_id": "e_ai_7231", "wordbook_ids": ["wb_senior_shici"], "sense_count": 3 },
+          { "entry_id": "e_bing_5175", "wordbook_ids": ["wb_junior_core"], "sense_count": 4 },
+          { "entry_id": "e_shuowen_only_01", "wordbook_ids": [], "sense_count": 2 },
+          { "entry_id": "e_shuowen_only_02", "wordbook_ids": [], "sense_count": 5 }
+        ],
+        "expected_core_sense_denominator": 7
+      }
+    ],
+    "pack_subtitle_cases": [
+      {
+        "id": "core_exam_pack",
+        "counts_preview": { "entries": 274, "passages": 0, "punctuation_drills": 0, "dictation_drills": 0 },
+        "expected_counts_label": "274 词条"
+      },
+      {
+        "id": "textbook_pack",
+        "counts_preview": { "entries": 0, "passages": 8, "punctuation_drills": 0, "dictation_drills": 0 },
+        "expected_counts_label": "8 篇精读"
+      },
+      {
+        "id": "extra_exam_pack",
+        "counts_preview": { "entries": 0, "passages": 0, "punctuation_drills": 250, "dictation_drills": 300 },
+        "expected_counts_label": "250 道断句 · 300 道默写"
+      },
+      {
+        "id": "extra_shuowen_pack",
+        "counts_preview": { "entries": 10506, "passages": 0, "punctuation_drills": 0, "dictation_drills": 0 },
+        "expected_counts_label": "10,506 词条"
+      }
+    ],
+    "ids_formatting_cases": [
+      { "ids": "⿰亻爱", "expected": "左右结构：亻 + 爱" },
+      { "ids": "⿱艹明", "expected": "上下结构：艹 + 明" },
+      { "ids": "⿴囗玉", "expected": "全包围结构：囗 + 玉" },
+      { "ids": "⿸广林", "expected": "左上包围：广 + 林" },
+      { "ids": "⿲彳圭刂", "expected": "左中右结构：彳 + 圭 + 刂" }
+    ],
+    "annotation_translation_detection_cases": [
+      {
+        "translation": "（归园田居·其一）爱：喜爱；性本爱丘山",
+        "expected_is_annotation_note": true,
+        "expected_label": "课下注释参考",
+        "expected_display_text": "爱：喜爱；性本爱丘山"
+      },
+      {
+        "translation": "齐国虽然狭小，我怎么会吝惜一头牛呢",
+        "expected_is_annotation_note": false,
+        "expected_label": "白话译文",
+        "expected_display_text": "齐国虽然狭小，我怎么会吝惜一头牛呢"
+      }
+    ],
+    "anti_spoiler_hint_cases": [
+      {
+        "id": "blind_dictation_clue_never_leaks_blanks",
+        "quote_text": "出淤泥而不染，濯清涟而不妖。",
+        "error_prone_blanks": ["淤", "濯", "涟"],
+        "expected_first_char_slots": "出 _ _ _ _ _ ， 濯 _ _ _ _ _ 。",
+        "expected_must_not_contain_non_initial_blanks": ["淤", "涟"],
+        "note": "仅可露出每个分句的句首字与字数格，绝不直接列出非句首的易错答案字。"
+      },
+      {
+        "id": "punctuation_progressive_hint_first_step_no_penalty",
+        "total_clues": 3,
+        "revealed_count": 1,
+        "expected_used_hint_penalty": false
+      },
+      {
+        "id": "punctuation_progressive_hint_second_step_penalizes",
+        "total_clues": 3,
+        "revealed_count": 2,
+        "expected_used_hint_penalty": true
+      }
+    ]
   }
 }

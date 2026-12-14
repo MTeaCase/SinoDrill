@@ -1946,6 +1946,24 @@ def build_all() -> Dict[str, Any]:
         core_shards.append({"kind": "entries", "file": fname, "sha256": sh_sha, "size_bytes": sh_size, "item_count": len(chunk)})
         core_total_bytes += sh_size
 
+    # Apply v1.2.1 enriched translations override (if present) so full rebuilds never regress
+    enriched_trans_dir = PIPELINE_DIR / "work" / "enriched_v121_trans"
+    enriched_trans_map: Dict[str, str] = {}
+    if enriched_trans_dir.exists():
+        for tf in sorted(enriched_trans_dir.glob("trans_batch_*.json")):
+            tdata = json.loads(tf.read_text(encoding="utf-8"))
+            titems = tdata["items"] if isinstance(tdata, dict) and "items" in tdata else tdata
+            for tit in titems:
+                tr = (tit.get("translation") or "").strip()
+                if tr:
+                    enriched_trans_map[tit["sentence_id"]] = tr
+    if enriched_trans_map:
+        for s_obj in sentences:
+            override_tr = enriched_trans_map.get(s_obj["sentence_id"])
+            if override_tr:
+                s_obj["translation"] = override_tr
+    core_version = "1.1.0" if enriched_trans_map else "1.0.0"
+
     # Shard sentences (~300 sentences per file)
     SENT_SHARD_SIZE = 300
     for i in range(0, len(sentences), SENT_SHARD_SIZE):
@@ -1984,7 +2002,7 @@ def build_all() -> Dict[str, Any]:
         "pack_type": "core",
         "title": "SinoDrill 中高考文言核心离线包",
         "description": f"内置核心词库：{len(entries)}个中高考高频文言实虚词、说文解字小篆矢量字源、引申义图谱、统编教材与课外迁移例句及五大语法专项题库。",
-        "version": "1.0.0",
+        "version": core_version,
         "min_app_version": "1.0.0",
         "curriculum_standard": "CN-TongBian-2024",
         "built_at": built_at,
@@ -2134,7 +2152,7 @@ def build_all() -> Dict[str, Any]:
                 "pack_type": "core",
                 "title": core_manifest["title"],
                 "description": core_manifest["description"],
-                "version": "1.0.0",
+                "version": core_version,
                 "min_app_version": "1.0.0",
                 "bundled": True,
                 "stage_coverage": core_manifest["stage_coverage"],
@@ -2156,6 +2174,13 @@ def build_all() -> Dict[str, Any]:
         ],
     }
     write_json_lf(PACKS_OUT / "registry.json", registry)
+
+    # Also build/preserve extra-exam-v1 in registry.json when v1.2 enriched batches exist
+    try:
+        from build_extra_exam import build_extra_exam_pack
+        build_extra_exam_pack()
+    except Exception as exc:
+        print(f"  [warn] skipped build_extra_exam_pack hook: {exc}")
 
     summary = {
         "entries": len(entries),

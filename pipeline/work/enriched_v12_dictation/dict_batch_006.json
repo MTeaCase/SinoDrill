@@ -1,0 +1,1990 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_006",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_quyuanliezhuan_003",
+      "genre": "prose",
+      "scenario_prompt": "在《屈原列传》中，司马迁借渔父问答，记录屈原痛陈自己因不与世俗同流合污而遭放逐的名句是“______，______，______。”",
+      "quote_text": "举世混浊而我独清，众人皆醉而我独醒，是以见放。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "浊",
+          "distractors": [
+            "拙",
+            "酌",
+            "琢"
+          ],
+          "tip": "“混浊”从三点水，勿误作“拙”或“酌”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "醉",
+          "distractors": [
+            "罪",
+            "最",
+            "碎"
+          ],
+          "tip": "“醉”从酉旁，与酒有关，勿误作“罪”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "醒",
+          "distractors": [
+            "省",
+            "星",
+            "幸"
+          ],
+          "tip": "“醒”从酉旁，与上句“醉”相对。"
+        },
+        {
+          "span": [
+            21,
+            22
+          ],
+          "char": "放",
+          "distractors": [
+            "访",
+            "防",
+            "芳"
+          ],
+          "tip": "“见放”意为被放逐，勿误作“访”。"
+        }
+      ],
+      "translation": "整个世界都混浊，唯独我一人清白；众人都沉醉，唯独我一人清醒，因此被放逐。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "举世混浊而我独清，众人皆醉而我独醒，是以见放。",
+      "audio_key": "d_dict_quyuanliezhuan_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_quyuanliezhuan_004",
+      "genre": "prose",
+      "scenario_prompt": "在《屈原列传》中，司马迁赞叹屈原出淤泥而不染、高洁志操足可媲美日月光辉的句子是“______。______，______。”",
+      "quote_text": "皭然泥而不滓者也。推此志也，虽与日月争光可也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "皭",
+          "distractors": [
+            "爵",
+            "雀",
+            "嚼"
+          ],
+          "tip": "“皭然”从“白”旁，读jiào，形容洁白清高。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "泥",
+          "distractors": [
+            "尼",
+            "呢",
+            "溺"
+          ],
+          "tip": "“泥而不滓”之“泥”通“涅”，读niè，意为染黑。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "滓",
+          "distractors": [
+            "子",
+            "紫",
+            "梓"
+          ],
+          "tip": "“滓”从三点水，指污垢污染，勿误作“梓”。"
+        }
+      ],
+      "translation": "他皎洁得不曾被污泥染黑、不被浊世玷辱。推究他这种志趣，即使同日月争光也是可以的。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "皭",
+          "pinyin": "jiào",
+          "note": "洁白清高"
+        },
+        {
+          "index": 2,
+          "char": "泥",
+          "pinyin": "niè",
+          "note": "通“涅”，染黑"
+        },
+        {
+          "index": 5,
+          "char": "滓",
+          "pinyin": "zǐ",
+          "note": "污垢、污染"
+        }
+      ],
+      "tts_text": "较然聂而不子者也。推此志也，虽与日月争光可也。",
+      "audio_key": "d_dict_quyuanliezhuan_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_001",
+      "genre": "prose",
+      "scenario_prompt": "在《过秦论》中，贾谊叙述秦始皇派将领北修长城守卫边防、击退游牧民族七百余里的句子是“______，______”。",
+      "quote_text": "乃使蒙恬北筑长城而守藩篱，却匈奴七百余里",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "恬",
+          "distractors": [
+            "甜",
+            "填",
+            "田"
+          ],
+          "tip": "“蒙恬”之“恬”从竖心旁，勿误作“甜”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "藩",
+          "distractors": [
+            "番",
+            "翻",
+            "繁"
+          ],
+          "tip": "“藩篱”之“藩”从草头，指边境屏障，勿误作“翻”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "篱",
+          "distractors": [
+            "离",
+            "梨",
+            "璃"
+          ],
+          "tip": "“藩篱”之“篱”从竹头，古代篱笆多用竹编。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "却",
+          "distractors": [
+            "确",
+            "缺",
+            "雀"
+          ],
+          "tip": "“却”作使动，意为“使……退却”，勿误作“缺”。"
+        }
+      ],
+      "translation": "于是又派蒙恬到北方去修筑长城、守卫边境，击退匈奴七百多里。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "藩",
+          "pinyin": "fān",
+          "note": "屏障、边境"
+        },
+        {
+          "index": 11,
+          "char": "篱",
+          "pinyin": "lí",
+          "note": "篱笆，喻指边境"
+        }
+      ],
+      "tts_text": "乃使蒙恬北筑长城而守藩篱，却匈奴七百余里",
+      "audio_key": "d_dict_guoqinlun_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_002",
+      "genre": "prose",
+      "scenario_prompt": "在《过秦论》中，贾谊用“______，______”两句写秦朝强盛之时，北方部族与六国勇士皆慑于秦威而不敢反抗。",
+      "quote_text": "胡人不敢南下而牧马，士不敢弯弓而报怨。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "牧",
+          "distractors": [
+            "暮",
+            "目",
+            "木"
+          ],
+          "tip": "“牧马”从牛旁，指放牧，勿误作“目”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "弯",
+          "distractors": [
+            "万",
+            "腕",
+            "湾"
+          ],
+          "tip": "“弯弓”指拉开弓，勿误作“湾”。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "怨",
+          "distractors": [
+            "冤",
+            "愿",
+            "院"
+          ],
+          "tip": "“报怨”之“怨”从心，勿误作“冤”。"
+        }
+      ],
+      "translation": "胡人不敢到南边来放牧，六国的勇士不敢拉弓报仇。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "胡人不敢南下而牧马，士不敢弯弓而报怨。",
+      "audio_key": "d_dict_guoqinlun_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_003",
+      "genre": "prose",
+      "scenario_prompt": "在《过秦论》中，贾谊描绘陈涉振臂一呼后，天下百姓简陋武装却踊跃响应、携粮追随的句子是“______，______，______，______。”",
+      "quote_text": "斩木为兵，揭竿为旗，天下云集响应，赢粮而景从。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "揭",
+          "distractors": [
+            "竭",
+            "结",
+            "接"
+          ],
+          "tip": "“揭竿”从提手旁，意为高举，勿误作“竭”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "竿",
+          "distractors": [
+            "杆",
+            "干",
+            "甘"
+          ],
+          "tip": "“揭竿”指竹竿，从竹头，勿误作木旁“杆”。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "赢",
+          "distractors": [
+            "嬴",
+            "盈",
+            "迎"
+          ],
+          "tip": "“赢粮”之“赢”意为担负，下从“贝”，莫误作“嬴”。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "景",
+          "distractors": [
+            "影",
+            "境",
+            "警"
+          ],
+          "tip": "“景从”之“景”通“影”，读yǐng，勿直接写作“影”。"
+        }
+      ],
+      "translation": "砍下树木作兵器，举起竹竿作旗帜，天下人如同云一样聚集起来，像回声一样应和他，人们担着粮食如影随形地跟从他。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "赢",
+          "pinyin": "yíng",
+          "note": "担负"
+        },
+        {
+          "index": 20,
+          "char": "景",
+          "pinyin": "yǐng",
+          "note": "通“影”，像影子一样"
+        }
+      ],
+      "tts_text": "斩木为兵，揭竿为旗，天下云集响应，赢粮而影从。",
+      "audio_key": "d_dict_guoqinlun_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guoqinlun_004",
+      "genre": "prose",
+      "scenario_prompt": "在《过秦论》篇末，贾谊设问秦朝为何因一人起事而宗庙倾覆，并给出点明全篇主旨的答案：“______，______，______，______？______。”",
+      "quote_text": "一夫作难而七庙隳，身死人手，为天下笑者，何也？仁义不施而攻守之势异也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "难",
+          "distractors": [
+            "南",
+            "男",
+            "纳"
+          ],
+          "tip": "“作难”之“难”读nàn，意为起事、发难。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "隳",
+          "distractors": [
+            "灰",
+            "毁",
+            "恢"
+          ],
+          "tip": "“七庙隳”之“隳”读huī，意为毁坏，勿误作“毁”。"
+        },
+        {
+          "span": [
+            26,
+            27
+          ],
+          "char": "施",
+          "distractors": [
+            "失",
+            "师",
+            "实"
+          ],
+          "tip": "“仁义不施”之“施”意为施行，勿误作“失”。"
+        },
+        {
+          "span": [
+            32,
+            33
+          ],
+          "char": "异",
+          "distractors": [
+            "意",
+            "义",
+            "易"
+          ],
+          "tip": "“势异”指形势不同了，勿误作“易”。"
+        }
+      ],
+      "translation": "然而一个人发难，秦王朝的宗庙就毁掉了，自己也死在别人手里，被天下人耻笑，这是为什么呢？是因为不施行仁义，攻取和防守的形势不同了啊。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "难",
+          "pinyin": "nàn",
+          "note": "发难、起事"
+        },
+        {
+          "index": 7,
+          "char": "隳",
+          "pinyin": "huī",
+          "note": "毁坏、倾覆"
+        }
+      ],
+      "tts_text": "一夫作纳而七庙灰，身死人手，为天下笑者，何也？仁义不施而攻守之势异也。",
+      "audio_key": "d_dict_guoqinlun_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wudaishilingguanchua_001",
+      "genre": "prose",
+      "scenario_prompt": "在《五代史伶官传序》开篇，欧阳修以感叹反问提出全篇核心观点，认为王朝兴亡关键在于人为而非纯粹天意的句子是“______，______，______！”",
+      "quote_text": "盛衰之理，虽曰天命，岂非人事哉！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "盛",
+          "distractors": [
+            "胜",
+            "剩",
+            "圣"
+          ],
+          "tip": "“盛衰”之“盛”下从皿，指兴盛，勿误作“胜”。"
+        },
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "衰",
+          "distractors": [
+            "哀",
+            "衷",
+            "摔"
+          ],
+          "tip": "“衰”中间有短横，表衰败，莫与“哀”混淆。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "岂",
+          "distractors": [
+            "起",
+            "启",
+            "企"
+          ],
+          "tip": "“岂”表反问“难道”，勿误作“起”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "哉",
+          "distractors": [
+            "裁",
+            "载",
+            "栽"
+          ],
+          "tip": "“哉”从口，为句末反问感叹词，勿误作“裁”。"
+        }
+      ],
+      "translation": "国家兴盛与衰亡的道理，虽然说是天命，难道不也是人为的吗！",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "盛衰之理，虽曰天命，岂非人事哉！",
+      "audio_key": "d_dict_wudaishilingguanchua_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wudaishilingguanchua_002",
+      "genre": "prose",
+      "scenario_prompt": "在《五代史伶官传序》中，欧阳修对比两种治国态度带来的截然不同后果，总结出历史必然规律的句子是“______，______，______。”",
+      "quote_text": "忧劳可以兴国，逸豫可以亡身，自然之理也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "兴",
+          "distractors": [
+            "欣",
+            "星",
+            "心"
+          ],
+          "tip": "“兴国”指使国家兴盛，勿误作“欣”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "逸",
+          "distractors": [
+            "益",
+            "意",
+            "易"
+          ],
+          "tip": "“逸豫”之“逸”从走之底，指安逸，勿误作“益”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "豫",
+          "distractors": [
+            "遇",
+            "喻",
+            "御"
+          ],
+          "tip": "“逸豫”之“豫”指安乐、享乐，勿误作“遇”。"
+        }
+      ],
+      "translation": "忧患劳苦可以使国家兴盛，安逸享乐可以使自身败亡，这是自然的道理啊。",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "忧劳可以兴国，逸豫可以亡身，自然之理也。",
+      "audio_key": "d_dict_wudaishilingguanchua_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wudaishilingguanchua_003",
+      "genre": "prose",
+      "scenario_prompt": "在《五代史伶官传序》结尾，欧阳修警示世人灾难常源于不起眼的小节，而才智勇武之人往往被沉迷之物所累的两句是“______，______”。",
+      "quote_text": "夫祸患常积于忽微，而智勇多困于所溺",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "祸",
+          "distractors": [
+            "过",
+            "伙",
+            "货"
+          ],
+          "tip": "“祸”从示字旁，指灾祸，勿误作“伙”。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "患",
+          "distractors": [
+            "换",
+            "唤",
+            "幻"
+          ],
+          "tip": "“患”下从“心”，指忧患、灾难。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "溺",
+          "distractors": [
+            "泥",
+            "逆",
+            "拟"
+          ],
+          "tip": "“所溺”从三点水，意为沉溺、溺爱，读nì。"
+        }
+      ],
+      "translation": "祸患常常是从细微的小事积累起来的，而智勇双全的人又大多被所沉溺的人或事物困扰。",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "夫",
+          "pinyin": "fú",
+          "note": "句首发语词"
+        },
+        {
+          "index": 16,
+          "char": "溺",
+          "pinyin": "nì",
+          "note": "沉溺、过度喜爱"
+        }
+      ],
+      "tts_text": "夫祸患常积于忽微，而智勇多困于所溺",
+      "audio_key": "d_dict_wudaishilingguanchua_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chenqingbiao_001",
+      "genre": "prose",
+      "scenario_prompt": "在《陈情表》中，李密诉说自己家门孤苦，既无近亲照拂又无僮仆操持、形单影只的句子是“______，______，______，______。”",
+      "quote_text": "外无期功强近之亲，内无应门五尺之僮，茕茕孑立，形影相吊。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "期",
+          "distractors": [
+            "七",
+            "其",
+            "齐"
+          ],
+          "tip": "“期功”之“期”读jī，指服丧一年的亲属。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "僮",
+          "distractors": [
+            "童",
+            "同",
+            "桐"
+          ],
+          "tip": "统编版原文作“僮”，从单人旁，指僮仆。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "茕",
+          "distractors": [
+            "穷",
+            "琼",
+            "穹"
+          ],
+          "tip": "“茕茕”形容孤苦无依，下从“凡”，勿误作“穷”。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "孑",
+          "distractors": [
+            "子",
+            "节",
+            "洁"
+          ],
+          "tip": "“孑立”指孤单独自站立，勿误作“子”。"
+        }
+      ],
+      "translation": "在外面没有服丧一年以内的比较亲近的亲戚，在家里又没有照应门户的僮仆，孤孤单单地独自生活，只有自己的身子和影子互相安慰。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "期",
+          "pinyin": "jī",
+          "note": "穿一周年孝服的亲属"
+        },
+        {
+          "index": 4,
+          "char": "强",
+          "pinyin": "qiǎng",
+          "note": "勉强"
+        },
+        {
+          "index": 18,
+          "char": "茕",
+          "pinyin": "qióng",
+          "note": "孤单无依"
+        },
+        {
+          "index": 20,
+          "char": "孑",
+          "pinyin": "jié",
+          "note": "单独"
+        }
+      ],
+      "tts_text": "外无基功抢近之亲，内无应门五尺之童，琼琼洁立，形影相吊。",
+      "audio_key": "d_dict_chenqingbiao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chenqingbiao_002",
+      "genre": "prose",
+      "scenario_prompt": "在《陈情表》中，李密以落日比喻祖母年事已高、病重垂危且朝夕难保的句子是“______，______，______，______。”",
+      "quote_text": "但以刘日薄西山，气息奄奄，人命危浅，朝不虑夕。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "薄",
+          "distractors": [
+            "博",
+            "泊",
+            "迫"
+          ],
+          "tip": "“日薄西山”之“薄”读bó，意为迫近，勿误作“泊”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "奄",
+          "distractors": [
+            "掩",
+            "淹",
+            "厌"
+          ],
+          "tip": "“奄奄”形容气息微弱，无提手旁。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "危",
+          "distractors": [
+            "微",
+            "唯",
+            "维"
+          ],
+          "tip": "“人命危浅”指性命危急、余日无多。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "虑",
+          "distractors": [
+            "卢",
+            "滤",
+            "律"
+          ],
+          "tip": "“朝不虑夕”之“虑”下从“心”，表料想、预料。"
+        }
+      ],
+      "translation": "只是因为祖母刘氏像即将落山的太阳一样垂危，气息微弱，生命危浅，早晨不能料到晚上。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "薄",
+          "pinyin": "bó",
+          "note": "迫近"
+        },
+        {
+          "index": 10,
+          "char": "奄",
+          "pinyin": "yǎn",
+          "note": "气息微弱"
+        },
+        {
+          "index": 18,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "早晨"
+        }
+      ],
+      "tts_text": "但以刘日驳西山，气息掩掩，人命危浅，招不虑夕。",
+      "audio_key": "d_dict_chenqingbiao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_chenqingbiao_003",
+      "genre": "prose",
+      "scenario_prompt": "在《陈情表》中，李密以雏鸦反哺之典表明自己恳求为祖母养老送终的赤诚孝心，这两句是“______，______。”",
+      "quote_text": "乌鸟私情，愿乞终养。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "乌",
+          "distractors": [
+            "鸟",
+            "呜",
+            "无"
+          ],
+          "tip": "“乌”比“鸟”少一点，指乌鸦，莫与“鸟”写反。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "乞",
+          "distractors": [
+            "气",
+            "讫",
+            "弃"
+          ],
+          "tip": "“乞”意为恳求、请求，勿多加一笔。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "养",
+          "distractors": [
+            "仰",
+            "样",
+            "氧"
+          ],
+          "tip": "“终养”指养老送终，勿误作“仰”。"
+        }
+      ],
+      "translation": "我怀着乌鸦反哺般的私情，乞求准许我为祖母养老送终。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "乌鸟私情，愿乞终养。",
+      "audio_key": "d_dict_chenqingbiao_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_xiangjixuanzhi_001",
+      "genre": "prose",
+      "scenario_prompt": "在《项脊轩志》中，归有光描写修葺后的书屋宁静清幽，自己或在室内仰卧长啸吟诵、或静坐聆听自然界声响的句子是“______，______，______，______”。",
+      "quote_text": "借书满架，偃仰啸歌，冥然兀坐，万籁有声",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "偃",
+          "distractors": [
+            "掩",
+            "演",
+            "眼"
+          ],
+          "tip": "“偃仰”之“偃”从单人旁，意为仰卧、安息。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "啸",
+          "distractors": [
+            "笑",
+            "嚣",
+            "萧"
+          ],
+          "tip": "“啸歌”从口字旁，指长啸吟歌，勿误作“笑”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "冥",
+          "distractors": [
+            "鸣",
+            "明",
+            "铭"
+          ],
+          "tip": "“冥然”指静默深思的样子，上为秃宝盖“冖”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "籁",
+          "distractors": [
+            "赖",
+            "莱",
+            "雷"
+          ],
+          "tip": "“万籁”从竹头，指自然界各种声响，勿误作“赖”。"
+        }
+      ],
+      "translation": "借来的图书堆满书架，我时而俯仰之间长啸吟诵，时而静静地端坐，自然界的种种声响都能听到。",
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "偃",
+          "pinyin": "yǎn",
+          "note": "仰卧、安息"
+        },
+        {
+          "index": 16,
+          "char": "籁",
+          "pinyin": "lài",
+          "note": "自然界发出的声音"
+        }
+      ],
+      "tts_text": "借书满架，偃仰啸歌，冥然兀坐，万籁有声",
+      "audio_key": "d_dict_xiangjixuanzhi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_xiangjixuanzhi_002",
+      "genre": "prose",
+      "scenario_prompt": "在《项脊轩志》结尾，归有光以物是人非之景寄托对亡妻深沉的追思，写下“______，______，______。”",
+      "quote_text": "庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "枇",
+          "distractors": [
+            "批",
+            "毗",
+            "琵"
+          ],
+          "tip": "“枇杷”二字皆从木旁，勿误作“琵琶”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "杷",
+          "distractors": [
+            "把",
+            "爬",
+            "琶"
+          ],
+          "tip": "“枇杷”指果树，从木旁，勿与乐器“琶”混淆。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "植",
+          "distractors": [
+            "值",
+            "置",
+            "直"
+          ],
+          "tip": "“手植”从木旁，意为亲手种植，勿误作“值”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "亭",
+          "distractors": [
+            "停",
+            "庭",
+            "挺"
+          ],
+          "tip": "“亭亭”形容树高高挺立，无单人旁。"
+        }
+      ],
+      "translation": "庭院中有一株枇杷树，是我妻子去世那年她亲手种植的，如今已经高高挺立，枝叶繁茂像伞盖一样了。",
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "枇",
+          "pinyin": "pí",
+          "note": "果树名"
+        },
+        {
+          "index": 3,
+          "char": "杷",
+          "pinyin": "pa",
+          "note": "枇杷，此处读轻声"
+        }
+      ],
+      "tts_text": "庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣。",
+      "audio_key": "d_dict_xiangjixuanzhi_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lantingjixu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《兰亭集序》中，王羲之先概括兰亭四周山岭高峻、林木竹海繁茂，再写溪水清澈湍急环绕左右的句子是“______，______，______，______”。",
+      "quote_text": "此地有崇山峻岭，茂林修竹，又有清流激湍，映带左右",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "崇",
+          "distractors": [
+            "重",
+            "虫",
+            "宠"
+          ],
+          "tip": "“崇山”从山字头，意为高峻，勿误作“重”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "峻",
+          "distractors": [
+            "俊",
+            "骏",
+            "竣"
+          ],
+          "tip": "“峻岭”从山旁，形容山高陡，勿误作“俊”或“骏”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "修",
+          "distractors": [
+            "休",
+            "秀",
+            "羞"
+          ],
+          "tip": "“修竹”之“修”意为高、长，勿误作“休”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "湍",
+          "distractors": [
+            "端",
+            "喘",
+            "踹"
+          ],
+          "tip": "“激湍”从三点水，指急流，读tuān。"
+        }
+      ],
+      "translation": "这个地方有高峻的山岭，茂密的树林、修长的竹子，又有清水急流，辉映环绕在亭子左右。",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 18,
+          "char": "湍",
+          "pinyin": "tuān",
+          "note": "急流的水"
+        }
+      ],
+      "tts_text": "此地有崇山峻岭，茂林修竹，又有清流激湍，映带左右",
+      "audio_key": "d_dict_lantingjixu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lantingjixu_002",
+      "genre": "prose",
+      "scenario_prompt": "在《兰亭集序》中，王羲之写聚会当天俯仰天地万物、纵目抒怀以尽情享受耳目之欢的句子是“______，______，______，______，______。”",
+      "quote_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "察",
+          "distractors": [
+            "查",
+            "茶",
+            "插"
+          ],
+          "tip": "“俯察”从宝盖头，指仔细观察，勿误作“查”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "骋",
+          "distractors": [
+            "聘",
+            "呈",
+            "成"
+          ],
+          "tip": "“骋怀”从马旁，指舒展胸怀，莫与耳旁“聘”混淆。"
+        },
+        {
+          "span": [
+            27,
+            28
+          ],
+          "char": "娱",
+          "distractors": [
+            "误",
+            "吴",
+            "愉"
+          ],
+          "tip": "“之娱”从女旁，指乐趣、欢娱，勿误作“愉”。"
+        }
+      ],
+      "translation": "抬头纵观宇宙的广大，低头俯察万物的繁多，用来纵展眼力、开阔胸怀，足够用来穷尽耳目视听的乐趣，实在快乐啊！",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "audio_key": "d_dict_lantingjixu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_lantingjixu_003",
+      "genre": "prose",
+      "scenario_prompt": "在《兰亭集序》中，王羲之批判道家把生死等同、把长寿与夭折混为一谈之说荒谬不实的句子是“______，______。”",
+      "quote_text": "固知一死生为虚诞，齐彭殇为妄作。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "固",
+          "distractors": [
+            "故",
+            "顾",
+            "孤"
+          ],
+          "tip": "“固知”之“固”意为本来、确实，勿误作“故”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "诞",
+          "distractors": [
+            "但",
+            "淡",
+            "担"
+          ],
+          "tip": "“虚诞”从言字旁，指荒诞，勿误作“但”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "殇",
+          "distractors": [
+            "伤",
+            "商",
+            "尚"
+          ],
+          "tip": "“彭殇”之“殇”从歹旁，指未成年而死，读shāng。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "妄",
+          "distractors": [
+            "忘",
+            "亡",
+            "望"
+          ],
+          "tip": "“妄作”之“妄”上亡下女，指虚妄不实，勿误作“忘”。"
+        }
+      ],
+      "translation": "本来知道把死和生等同起来的说法是虚妄荒诞的，把长寿和短命等同看待的说法是凭空妄造的。",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "殇",
+          "pinyin": "shāng",
+          "note": "未成年而死去"
+        }
+      ],
+      "tts_text": "固知一死生为虚诞，齐彭殇为妄作。",
+      "audio_key": "d_dict_lantingjixu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guiqulaixicibingxu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《归去来兮辞并序》中，陶渊明表达过去之事无法挽回而未来尚可追寻、自己迷途未远并醒悟今日抉择正确的句子是“______，______。______，______。”",
+      "quote_text": "悟已往之不谏，知来者之可追。实迷途其未远，觉今是而昨非。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "已",
+          "distractors": [
+            "己",
+            "以",
+            "巳"
+          ],
+          "tip": "“已往”指已经过去，“已”字上方半开。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "谏",
+          "distractors": [
+            "见",
+            "间",
+            "鉴"
+          ],
+          "tip": "“不谏”从言字旁，指劝止、挽救，勿误作“间”。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "途",
+          "distractors": [
+            "涂",
+            "徒",
+            "图"
+          ],
+          "tip": "“迷途”从走之底，指道路，勿误作“涂”。"
+        },
+        {
+          "span": [
+            21,
+            22
+          ],
+          "char": "觉",
+          "distractors": [
+            "决",
+            "绝",
+            "角"
+          ],
+          "tip": "“觉今是”意为觉悟、认识到，勿误作“决”。"
+        }
+      ],
+      "translation": "我觉悟到过去的错误已经不可挽救，但知道未来的事情还来得及补救。我确实走入了迷途大概还不算远，已觉悟到今天的选择是正确的，而此前是错误的。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "悟已往之不谏，知来者之可追。实迷途其未远，觉今是而昨非。",
+      "audio_key": "d_dict_guiqulaixicibingxu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guiqulaixicibingxu_002",
+      "genre": "prose",
+      "scenario_prompt": "在《归去来兮辞并序》中，陶渊明借自然界云气与飞鸟的自在舒卷，象征自己厌倦官场、顺心归隐的两句是“______，______。”",
+      "quote_text": "云无心以出岫，鸟倦飞而知还。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "岫",
+          "distractors": [
+            "袖",
+            "秀",
+            "锈"
+          ],
+          "tip": "“出岫”从山旁，指山洞或峰峦，读xiù，勿误作“袖”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "倦",
+          "distractors": [
+            "卷",
+            "圈",
+            "券"
+          ],
+          "tip": "“倦飞”从单人旁，意为疲倦，勿误作“卷”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "还",
+          "distractors": [
+            "环",
+            "唤",
+            "欢"
+          ],
+          "tip": "“知还”读huán，意为返回，勿误作“环”。"
+        }
+      ],
+      "translation": "云气自然而然地从山穴里飘出，鸟飞倦了也知道飞回巢中。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "岫",
+          "pinyin": "xiù",
+          "note": "山洞、峰峦"
+        },
+        {
+          "index": 12,
+          "char": "还",
+          "pinyin": "huán",
+          "note": "返回"
+        }
+      ],
+      "tts_text": "云无心以出岫，鸟倦飞而知还。",
+      "audio_key": "d_dict_guiqulaixicibingxu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guiqulaixicibingxu_003",
+      "genre": "prose",
+      "scenario_prompt": "在《归去来兮辞并序》中，陶渊明以春回大地时草木茂盛、清泉初涌的生机景象抒发内心喜悦的两句是“______，______。”",
+      "quote_text": "木欣欣以向荣，泉涓涓而始流。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "欣",
+          "distractors": [
+            "心",
+            "新",
+            "辛"
+          ],
+          "tip": "“欣欣”指草木茂盛繁荣，右边为“欠”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "荣",
+          "distractors": [
+            "容",
+            "融",
+            "蓉"
+          ],
+          "tip": "“向荣”从草头，指草木茂盛，勿误作“容”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "涓",
+          "distractors": [
+            "捐",
+            "娟",
+            "鹃"
+          ],
+          "tip": "“涓涓”从三点水，形容泉水细流，勿误作“捐”。"
+        }
+      ],
+      "translation": "树木欣欣向荣，泉水涓涓开始流淌。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "木欣欣以向荣，泉涓涓而始流。",
+      "audio_key": "d_dict_guiqulaixicibingxu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shizhongshanji_001",
+      "genre": "prose",
+      "scenario_prompt": "在《石钟山记》结尾，苏轼通过夜探石钟山得出深刻启示，以反问句批评未经亲身查证便凭主观猜测下结论的做法：“______，______，______？”",
+      "quote_text": "事不目见耳闻，而臆断其有无，可乎？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "臆",
+          "distractors": [
+            "意",
+            "异",
+            "艺"
+          ],
+          "tip": "“臆断”从月字旁，指主观揣测，读yì，勿误作“意”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "断",
+          "distractors": [
+            "段",
+            "短",
+            "端"
+          ],
+          "tip": "“臆断”指判断，勿误作“段”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "乎",
+          "distractors": [
+            "呼",
+            "户",
+            "胡"
+          ],
+          "tip": "“乎”为句末反问语气词，勿误作“呼”。"
+        }
+      ],
+      "translation": "凡事不亲眼看到、亲耳听到，却凭主观想象去推断它的有或者没有，可以吗？",
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "臆",
+          "pinyin": "yì",
+          "note": "主观猜测"
+        }
+      ],
+      "tts_text": "事不目见耳闻，而臆断其有无，可乎？",
+      "audio_key": "d_dict_shizhongshanji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_zhongshuguotuotuochu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《种树郭橐驼传》中，郭橐驼谦称自己并无让树木速长的奇术，只是遵循其自然规律使本性得以充分发展的句子是“______，______。”",
+      "quote_text": "能顺木之天，以致其性焉尔。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "顺",
+          "distractors": [
+            "慎",
+            "瞬",
+            "润"
+          ],
+          "tip": "“顺”意为顺应、遵循，勿误作“慎”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "致",
+          "distractors": [
+            "至",
+            "志",
+            "制"
+          ],
+          "tip": "“致其性”之“致”指使达到、充分发展，勿误作“至”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "焉",
+          "distractors": [
+            "言",
+            "严",
+            "延"
+          ],
+          "tip": "“焉尔”为句末语气助词连用，勿漏写“焉”。"
+        }
+      ],
+      "translation": "只是能顺应树木的自然生长规律，使它的本性充分发展罢了。",
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "能顺木之天，以致其性焉尔。",
+      "audio_key": "d_dict_zhongshuguotuotuochu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_duangexing_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《短歌行》开篇，曹操借饮酒高歌叹息生命短暂、往日匆匆逝去的句子是“______，______！______，______。”",
+      "quote_text": "对酒当歌，人生几何！譬如朝露，去日苦多。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "譬",
+          "distractors": [
+            "辟",
+            "避",
+            "比"
+          ],
+          "tip": "“譬如”之“譬”下从“言”，指打比方，读pì。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "朝",
+          "distractors": [
+            "招",
+            "潮",
+            "照"
+          ],
+          "tip": "“朝露”之“朝”读zhāo，指早晨的露水。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "露",
+          "distractors": [
+            "路",
+            "鹿",
+            "录"
+          ],
+          "tip": "“朝露”从雨字头，指露水，勿误作“路”。"
+        }
+      ],
+      "translation": "面对美酒放声高歌，人生能有多少时日！好比早晨的露水，逝去的日子实在太多。",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "早晨"
+        }
+      ],
+      "tts_text": "对酒当歌，人生几何！譬如招露，去日苦多。",
+      "audio_key": "d_dict_duangexing_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_duangexing_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《短歌行》中，曹操化用《诗经》成句，表达自己对天下贤才长久思慕、至今低吟牵挂的句子是“______，______。______，______。”",
+      "quote_text": "青青子衿，悠悠我心。但为君故，沉吟至今。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "衿",
+          "distractors": [
+            "襟",
+            "今",
+            "巾"
+          ],
+          "tip": "“子衿”之“衿”从衣字旁右边“今”，指衣领，读jīn。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "悠",
+          "distractors": [
+            "忧",
+            "幽",
+            "优"
+          ],
+          "tip": "“悠悠”下从“心”，指思念绵长，勿误作“忧”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "沉",
+          "distractors": [
+            "晨",
+            "尘",
+            "陈"
+          ],
+          "tip": "“沉吟”指低声吟咏、思慕不已，勿误作“陈”。"
+        }
+      ],
+      "translation": "那穿着青色衣领的贤才啊，令我深深思念。只是因为你们的缘故，我至今仍低声吟咏不能忘怀。",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "衿",
+          "pinyin": "jīn",
+          "note": "衣服的交领"
+        },
+        {
+          "index": 11,
+          "char": "为",
+          "pinyin": "wèi",
+          "note": "podu:为，意为因为"
+        }
+      ],
+      "tts_text": "青青子今，悠悠我心。但卫君故，沉吟至今。",
+      "audio_key": "d_dict_duangexing_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_duangexing_003",
+      "genre": "poetry",
+      "scenario_prompt": "在《短歌行》中，曹操以夜间禽鸟南飞盘旋、难以择木栖息的画面，隐喻乱世人才急需明主依托的句子是“______，______。______，______？”",
+      "quote_text": "月明星稀，乌鹊南飞。绕树三匝，何枝可依？",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "稀",
+          "distractors": [
+            "希",
+            "息",
+            "悉"
+          ],
+          "tip": "“星稀”从禾旁，指稀疏，勿误作“希”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "鹊",
+          "distractors": [
+            "雀",
+            "缺",
+            "却"
+          ],
+          "tip": "“乌鹊”指喜鹊等鸟类，从鸟旁，勿误作“雀”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "匝",
+          "distractors": [
+            "杂",
+            "砸",
+            "扎"
+          ],
+          "tip": "“三匝”指绕树三圈，半包围“匚”，读zā。"
+        }
+      ],
+      "translation": "月光明亮星星稀疏，乌鹊向南飞去。绕着大树盘旋三圈，哪根树枝可以作为依托？",
+      "source": {
+        "work": "短歌行",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "匝",
+          "pinyin": "zā",
+          "note": "环绕一周"
+        }
+      ],
+      "tts_text": "月明星稀，乌鹊南飞。绕树三匝，何枝可依？",
+      "audio_key": "d_dict_duangexing_003",
+      "verified": true
+    }
+  ]
+}

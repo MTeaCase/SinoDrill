@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "task_type": "punctuation_drills",
+  "prompt_ref": "pipeline/prompts/06_enrich_v12_exam.md",
+  "output_dir_expected": "pipeline/work/enriched_v12_punct/",
+  "summary": {
+    "total_drills": 250,
+    "batch_size": 25,
+    "batch_count": 10,
+    "textbook_total": 120,
+    "textbook_junior": 55,
+    "textbook_senior": 65,
+    "extracurricular_total": 130,
+    "textbook_by_volume": {
+      "g7a": 10,
+      "g7b": 9,
+      "g8a": 9,
+      "g8b": 9,
+      "g9a": 9,
+      "g9b": 9,
+      "hs_opt1": 12,
+      "hs_opt2": 12,
+      "hs_opt3": 14,
+      "hs_req1": 12,
+      "hs_req2": 15
+    },
+    "extracurricular_by_book": {
+      "史记": 17,
+      "左传": 17,
+      "战国策": 16,
+      "资治通鉴": 16,
+      "世说新语": 16,
+      "孟子": 16,
+      "韩非子": 16,
+      "吕氏春秋": 16
+    }
+  },
+  "batches": [
+    {
+      "batch_id": "punct_batch_001",
+      "file": "punct_batch_001.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "punct_batch_002",
+      "file": "punct_batch_002.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "punct_batch_003",
+      "file": "punct_batch_003.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "punct_batch_004",
+      "file": "punct_batch_004.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "punct_batch_005",
+      "file": "punct_batch_005.json",
+      "drill_count": 25,
+      "textbook_count": 20,
+      "extracurricular_count": 5
+    },
+    {
+      "batch_id": "punct_batch_006",
+      "file": "punct_batch_006.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    },
+    {
+      "batch_id": "punct_batch_007",
+      "file": "punct_batch_007.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    },
+    {
+      "batch_id": "punct_batch_008",
+      "file": "punct_batch_008.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    },
+    {
+      "batch_id": "punct_batch_009",
+      "file": "punct_batch_009.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    },
+    {
+      "batch_id": "punct_batch_010",
+      "file": "punct_batch_010.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    }
+  ]
+}

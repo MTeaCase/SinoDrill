@@ -136,3 +136,78 @@ export function computeExamCountdown(
     statusLabel,
   };
 }
+
+export interface ShanghaiDayBucket {
+  dateCst: string;
+  label: string;
+  count: number;
+}
+
+/**
+ * Converts a UTC ISO timestamp to Mainland China Asia/Shanghai (`UTC+08:00`) `YYYY-MM-DD`.
+ */
+export function toShanghaiDateStr(utcIso: string): string | null {
+  const ms = new Date(utcIso).getTime();
+  if (Number.isNaN(ms)) return null;
+  return new Date(ms + CST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/**
+ * Computes the last 7 calendar days' review counts strictly in `Asia/Shanghai (UTC+08:00)`.
+ */
+export function computeShanghai7DayActivity(
+  reviewTimestampsUtc: string[],
+  nowUtcIso: string = new Date().toISOString()
+): {
+  todayCst: string;
+  days: ShanghaiDayBucket[];
+  countsByDate: Record<string, number>;
+} {
+  const nowMs = new Date(nowUtcIso).getTime();
+  const todayCst = new Date(nowMs + CST_OFFSET_MS).toISOString().slice(0, 10);
+  const todayMidnight = parseYyyyMmDdToUtcMidnightMs(todayCst);
+
+  const countMap = new Map<string, number>();
+  for (const ts of reviewTimestampsUtc) {
+    const cstDate = toShanghaiDateStr(ts);
+    if (!cstDate) continue;
+    countMap.set(cstDate, (countMap.get(cstDate) ?? 0) + 1);
+  }
+
+  const days: ShanghaiDayBucket[] = [];
+  const countsByDate: Record<string, number> = {};
+  for (let offset = 6; offset >= 0; offset -= 1) {
+    const dayDate = new Date(todayMidnight - offset * DAY_MS);
+    const dateCst = dayDate.toISOString().slice(0, 10);
+    const month = dayDate.getUTCMonth() + 1;
+    const day = dayDate.getUTCDate();
+    const count = countMap.get(dateCst) ?? 0;
+    days.push({
+      dateCst,
+      label: `${month}/${day}`,
+      count,
+    });
+    countsByDate[dateCst] = count;
+  }
+
+  return { todayCst, days, countsByDate };
+}
+
+/**
+ * Computes the curriculum sense denominator strictly excluding extension packs whose
+ * `wordbook_ids` is empty (such as `extra-shuowen-dict-v1`).
+ */
+export function computeCoreCurriculumSenseCount(
+  entries: Array<{ wordbook_ids: string[]; sense_count?: number; senses?: unknown[] }>
+): number {
+  let total = 0;
+  for (const e of entries) {
+    if (!e.wordbook_ids || e.wordbook_ids.length === 0) continue;
+    if (typeof e.sense_count === 'number') {
+      total += e.sense_count;
+    } else if (Array.isArray(e.senses)) {
+      total += e.senses.length;
+    }
+  }
+  return total;
+}

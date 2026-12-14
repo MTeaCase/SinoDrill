@@ -107,3 +107,70 @@ export function normalizeDisplayCjk(raw: string): string {
   }
   return out.join('');
 }
+
+const IDC_DESCRIPTORS: ReadonlyMap<string, { label: string; arity: 2 | 3 }> = new Map([
+  ['\u2FF0', { label: '左右结构', arity: 2 }], // ⿰
+  ['\u2FF1', { label: '上下结构', arity: 2 }], // ⿱
+  ['\u2FF2', { label: '左中右结构', arity: 3 }], // ⿲
+  ['\u2FF3', { label: '上中下结构', arity: 3 }], // ⿳
+  ['\u2FF4', { label: '全包围结构', arity: 2 }], // ⿴
+  ['\u2FF5', { label: '上三包围', arity: 2 }], // ⿵
+  ['\u2FF6', { label: '下三包围', arity: 2 }], // ⿶
+  ['\u2FF7', { label: '左三包围', arity: 2 }], // ⿷
+  ['\u2FF8', { label: '左上包围', arity: 2 }], // ⿸
+  ['\u2FF9', { label: '右上包围', arity: 2 }], // ⿹
+  ['\u2FFA', { label: '左下包围', arity: 2 }], // ⿺
+  ['\u2FFB', { label: '镶嵌结构', arity: 2 }], // ⿻
+]);
+
+/**
+ * Formats Ideographic Description Sequences (e.g. `⿰亻爱`) into human-readable Chinese
+ * structural descriptions (e.g. `左右结构：亻 + 爱`), falling back cleanly for plain components.
+ */
+export function formatIdsStructure(rawIds: string): string {
+  const clean = rawIds.trim();
+  if (!clean) return '';
+  const chars = Array.from(clean);
+
+  const parseNode = (pos: number): { text: string; next: number; isComposite: boolean } => {
+    if (pos >= chars.length) return { text: '', next: pos, isComposite: false };
+    const ch = chars[pos];
+    const desc = IDC_DESCRIPTORS.get(ch);
+    if (!desc) {
+      return {
+        text: normalizeDisplayCjk(ch).trim() || ch,
+        next: pos + 1,
+        isComposite: false,
+      };
+    }
+
+    const children: string[] = [];
+    let cursor = pos + 1;
+    for (let k = 0; k < desc.arity && cursor < chars.length; k += 1) {
+      const child = parseNode(cursor);
+      if (child.text) {
+        children.push(child.isComposite ? `(${child.text})` : child.text);
+      }
+      cursor = child.next;
+    }
+
+    if (pos === 0) {
+      return {
+        text: children.length > 0 ? `${desc.label}：${children.join(' + ')}` : desc.label,
+        next: cursor,
+        isComposite: true,
+      };
+    }
+    return {
+      text: children.length > 0 ? children.join('+') : desc.label,
+      next: cursor,
+      isComposite: false,
+    };
+  };
+
+  const firstDesc = IDC_DESCRIPTORS.get(chars[0]);
+  if (!firstDesc) {
+    return normalizeDisplayCjk(clean);
+  }
+  return parseNode(0).text;
+}

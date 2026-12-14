@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "curriculum_standard": "CN-TongBian-2024",
-  "updated_at": "2026-12-13T00:30:56Z",
+  "updated_at": "2026-12-14T14:41:28Z",
   "packs": [
     {
       "pack_id": "core-exam-v1",
       "pack_type": "core",
       "title": "SinoDrill 中高考文言核心离线包",
       "description": "内置核心词库：274个中高考高频文言实虚词、说文解字小篆矢量字源、引申义图谱、统编教材与课外迁移例句及五大语法专项题库。",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "min_app_version": "1.0.0",
       "bundled": true,
       "stage_coverage": [
@@ -21,8 +21,8 @@
         "xuci_18"
       ],
       "manifest_url": "core-exam-v1/manifest.json",
-      "manifest_sha256": "17297003126972d6c37ee4e2d7f335d0c6ca858da1897b40eb337cc8cd318232",
-      "total_size_bytes": 5254863,
+      "manifest_sha256": "76d7bbdd1e0e5edf1433de82bd0ae8e5892f2752f526b154782b0fd66ec179c6",
+      "total_size_bytes": 5287668,
       "dependencies": [],
       "counts_preview": {
         "entries": 274,

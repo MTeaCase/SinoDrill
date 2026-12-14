@@ -2,16 +2,29 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { exportBackup, importBackup } from '@/core/backup';
+import { buildContextChoiceNonSpoilerHint } from '@/core/quizEngine';
 import {
   buildQuestionForQueuedItem,
   commitReview,
+  getBookmarkStratification,
   loadExamDrillQueue,
   loadMistakeNotebookData,
   loadMistakeRetestQueue,
+  loadSessionQueue,
 } from '@/db/queries';
 import { ensureDefaultSettings, SinoDrillDB } from '@/db/schema';
 import { EXTRA_EXAM_PACK_ID, getPackBaseUrlsForItem } from '@/packs/packManager';
-import type { DictationDrill, PackManifest, PackRegistry, PunctuationDrill } from '@/types/contracts';
+import type {
+  DictationDrill,
+  Entry,
+  GrammarDrill,
+  PackManifest,
+  PackRegistry,
+  PunctuationDrill,
+  Sense,
+  Sentence,
+  Wordbook,
+} from '@/types/contracts';
 
 const PUBLIC_PACKS_DIR = path.resolve(__dirname, '../../../public/packs');
 
@@ -148,6 +161,201 @@ describe('v1.2 extra-exam-v1, Independent FSRS Queues, Mistake Retest & ExamGoal
       } finally {
         await db2.delete();
       }
+    } finally {
+      await db.delete();
+    }
+  });
+
+  it('auto-switches grammar mode, avoids spoiler hints, and stratifies playable vs reference-only bookmarks', async () => {
+    const db = new SinoDrillDB(`test-v121-ux-${Date.now()}`);
+    await db.open();
+    try {
+      await ensureDefaultSettings(db);
+      const wbShici: Wordbook = {
+        wordbook_id: 'wb_senior_shici',
+        pack_id: 'core-exam-v1',
+        title: '高考实词',
+        description: '',
+        stage: 'senior',
+        kind: 'exam_core',
+        order: 1,
+        entry_ids: ['e_shici_01'],
+        drill_ids: [],
+      };
+      const wbGrammar: Wordbook = {
+        wordbook_id: 'wb_senior_xuci',
+        pack_id: 'core-exam-v1',
+        title: '虚词与语法专项',
+        description: '',
+        stage: 'senior',
+        kind: 'grammar_special',
+        order: 2,
+        entry_ids: [],
+        drill_ids: ['d_gram_01'],
+      };
+      await db.wordbooks.bulkPut([wbShici, wbGrammar]);
+      await db.settings.update('user', { activeWordbookId: 'wb_senior_shici' });
+
+      const coreEntry: Entry = {
+        entry_id: 'e_shici_01',
+        pack_id: 'core-exam-v1',
+        char: '爱',
+        category: 'shici',
+        stage_tags: ['senior'],
+        wordbook_ids: ['wb_senior_shici'],
+        radical: '爪',
+        ids_decomposition: '⿱爫⿳冖心夂',
+        etymology_branches: [
+          {
+            branch_id: 'b1',
+            trad_form: '愛',
+            seal_glyph_key: null,
+            shuowen_raw: '行貌也，从夊㤅声，通指吝惜不舍之情。',
+            shuowen_plain: '',
+            extension_summary: '',
+            sense_graph: { nodes: [], edges: [] },
+          },
+        ],
+        senses: [
+          {
+            sense_id: 's_ai_01',
+            branch_id: 'b1',
+            trad_form: '愛',
+            pinyin: 'ài',
+            pos: '动',
+            gloss: '吝惜',
+            stage_tags: ['senior'],
+            grammar_tags: [],
+            textbook_gloss_align: '',
+            conflict_group: null,
+            extra_distractors: ['喜爱', '保护', '隐蔽'],
+            mnemonic_tip: '先秦两汉多指“舍不得、吝惜”',
+            verified: true,
+          },
+        ],
+      };
+      const shuowenEntry: Entry = {
+        entry_id: 'e_sw_only_01',
+        pack_id: 'extra-shuowen-dict-v1',
+        char: '巘',
+        category: 'shici',
+        stage_tags: ['senior'],
+        wordbook_ids: [],
+        radical: '山',
+        ids_decomposition: '⿰山獻',
+        etymology_branches: [],
+        senses: [
+          {
+            sense_id: 's_sw_01',
+            branch_id: 'b1',
+            trad_form: '巘',
+            pinyin: 'yǎn',
+            pos: '名',
+            gloss: '山峰顶部',
+            stage_tags: ['senior'],
+            grammar_tags: [],
+            textbook_gloss_align: '',
+            conflict_group: null,
+            extra_distractors: [],
+            mnemonic_tip: '',
+            verified: true,
+          },
+        ],
+      };
+      const drill: GrammarDrill = {
+        drill_id: 'd_gram_01',
+        pack_id: 'core-exam-v1',
+        drill_type: 'xuci_usage',
+        sub_type: 'xuci',
+        stage_tags: ['senior'],
+        entry_id: null,
+        prompt_sentence: '苛政猛于虎也。',
+        highlight_span: [4, 5],
+        context_pinyin: [],
+        question: '“于”在句中的用法是？',
+        choices: [
+          { id: 'A', text: '表比较，相当于“比”', is_correct: true },
+          { id: 'B', text: '表处所', is_correct: false },
+          { id: 'C', text: '表被动', is_correct: false },
+          { id: 'D', text: '表对象', is_correct: false },
+        ],
+        explanation: '介词，引入比较对象。',
+        source_work: '礼记',
+        tts_text: '苛政猛于虎也。',
+        audio_key: 'd_gram_01',
+      };
+      const coreSense: Sense = {
+        ...coreEntry.senses[0],
+        entry_id: coreEntry.entry_id,
+        pack_id: coreEntry.pack_id,
+      };
+      const coreSentence: Sentence = {
+        sentence_id: 'sent_ai_01',
+        entry_id: 'e_shici_01',
+        sense_id: 's_ai_01',
+        pack_id: 'core-exam-v1',
+        text: '齐国虽褊小，吾何爱一牛？',
+        target_span: [8, 9],
+        context_pinyin: [{ index: 2, char: '褊', pinyin: 'biǎn' }],
+        translation: '齐国虽然狭小，我怎么会吝惜一头牛呢？',
+        tts_text: '齐国虽褊小，吾何爱一牛？',
+        audio_key: 'sent_ai_01',
+        source: { work: '齐桓晋文之事', textbook_volume: 'hs_req2', is_textbook: true },
+        stage_tags: ['senior'],
+        verified: true,
+        grammar_tags: [],
+      };
+
+      await db.entries.bulkPut([coreEntry, shuowenEntry]);
+      await db.senses.bulkPut([
+        ...coreEntry.senses.map((s) => ({
+          ...s,
+          entry_id: coreEntry.entry_id,
+          pack_id: coreEntry.pack_id,
+        })),
+        ...shuowenEntry.senses.map((s) => ({
+          ...s,
+          entry_id: shuowenEntry.entry_id,
+          pack_id: shuowenEntry.pack_id,
+        })),
+      ]);
+      await db.sentences.put(coreSentence);
+      await db.grammar_drills.put(drill);
+
+      // 1. Grammar mode auto-fallback from empty-drill shici wordbook
+      const qRes = await loadSessionQueue({ modeFilter: 'grammar_drill', database: db });
+      expect(qRes.autoSwitchedToGrammarWordbook).toBe(true);
+      expect(qRes.wordbook.wordbook_id).toBe('wb_senior_xuci');
+      expect(qRes.stats.queue).toHaveLength(1);
+      expect(qRes.stats.queue[0].targetId).toBe('d_gram_01');
+
+      // 2. Non-spoiler Context Choice hint never reveals mnemonic_tip or unmasked gloss
+      const hint = buildContextChoiceNonSpoilerHint({
+        mode: 'context_choice',
+        entry: coreEntry,
+        sense: coreSense,
+        sentence: coreSentence,
+        choices: [
+          { id: 'A', gloss: '吝惜', isCorrect: true },
+          { id: 'B', gloss: '喜爱', isCorrect: false },
+          { id: 'C', gloss: '保护', isCorrect: false },
+          { id: 'D', gloss: '隐蔽', isCorrect: false },
+        ],
+      });
+      expect(hint).not.toContain('舍不得');
+      expect(hint).not.toContain('吝惜');
+      expect(hint).toContain('部首「爪」');
+
+      // 3. Bookmark stratification separates playable curriculum vs Shuowen reference-only
+      await db.bookmarks.bulkPut([
+        { target_type: 'entry', target_id: 'e_shici_01', created_at: new Date().toISOString() },
+        { target_type: 'entry', target_id: 'e_sw_only_01', created_at: new Date().toISOString() },
+      ]);
+      const strat = await getBookmarkStratification(db);
+      expect(strat.vocabTotalCount).toBe(2);
+      expect(strat.playableCount).toBe(1);
+      expect(strat.referenceOnlyCount).toBe(1);
+      expect(strat.referenceOnlyKeys).toContain('entry:e_sw_only_01');
     } finally {
       await db.delete();
     }

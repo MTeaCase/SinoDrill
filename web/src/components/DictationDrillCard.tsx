@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type MutableRefObject } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -8,17 +8,29 @@ import {
   Volume2,
   XCircle,
 } from 'lucide-react';
+import type { ExternalDrillSubmitMeta } from '@/components/PunctuationDrillCard';
+import { RubySentence } from '@/components/RubySentence';
 import {
+  buildBlindDictationSlotsHint,
   computeBlindWriteDiff,
   gradeBlankTileDictation,
   type BlindWriteDiffResult,
 } from '@/core/examDrills';
 import type { NumericRating } from '@/core/fsrs';
+import { formatTranslationDisplay } from '@/core/labels';
 import { shuffleArray } from '@/core/quizEngine';
-import { tokenizeSentenceWithRuby } from '@/core/unicode';
 import type { DictationDrill } from '@/types/contracts';
 
 export type DictationSubMode = 'blank_tiles' | 'blind_write';
+
+function maskSpoilerCharsFromTip(tip: string, hiddenChars: string[]): string {
+  let out = tip;
+  for (const ch of hiddenChars) {
+    if (!ch) continue;
+    out = out.split(ch).join('□');
+  }
+  return out;
+}
 
 interface DictationDrillCardProps {
   drill: DictationDrill;
@@ -31,6 +43,10 @@ interface DictationDrillCardProps {
   hasSubmitted: boolean;
   getElapsedMs: () => number;
   onHintUsed: () => void;
+  hideInternalSubmit?: boolean;
+  submitRef?: MutableRefObject<(() => void) | null>;
+  hintRef?: MutableRefObject<(() => void) | null>;
+  onSubmitMetaChange?: (meta: ExternalDrillSubmitMeta) => void;
   onSubmitGrade: (result: {
     isCorrect: boolean;
     rating: NumericRating;
@@ -49,6 +65,10 @@ export function DictationDrillCard({
   hasSubmitted,
   getElapsedMs,
   onHintUsed,
+  hideInternalSubmit = false,
+  submitRef,
+  hintRef,
+  onSubmitMetaChange,
   onSubmitGrade,
 }: DictationDrillCardProps) {
   const [usedHint, setUsedHint] = useState(false);
@@ -64,6 +84,8 @@ export function DictationDrillCard({
   // Sub-mode 5B state: full-sentence blind write
   const [userInput, setUserInput] = useState('');
   const [diffResult, setDiffResult] = useState<BlindWriteDiffResult | null>(null);
+
+  const hasPinyinData = drill.context_pinyin.length > 0;
 
   const blankOptions = useMemo(
     () =>
@@ -83,10 +105,6 @@ export function DictationDrillCard({
   }, [drill.drill_id, drill.error_prone_blanks.length]);
 
   const quoteChars = useMemo(() => Array.from(drill.quote_text), [drill.quote_text]);
-  const rubyTokens = useMemo(
-    () => tokenizeSentenceWithRuby(drill.quote_text, null, drill.context_pinyin),
-    [drill.quote_text, drill.context_pinyin]
-  );
 
   // Build segments splitting quote_text by error_prone_blanks spans (Unicode code-point safe)
   const quoteSegments = useMemo(() => {
@@ -125,19 +143,16 @@ export function DictationDrillCard({
     return segs;
   }, [drill.error_prone_blanks, quoteChars]);
 
-  const firstCharHints = useMemo(() => {
-    const clauses = drill.quote_text
-      .split(/[，。！？；：]/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    return clauses.map((c) => `${Array.from(c)[0]}______`).join('，');
-  }, [drill.quote_text]);
+  const firstCharHints = useMemo(
+    () => buildBlindDictationSlotsHint(drill.quote_text),
+    [drill.quote_text]
+  );
 
-  const handleTriggerHint = () => {
-    if (usedHint) return;
+  const handleTriggerHint = useCallback(() => {
+    if (hasSubmitted || usedHint) return;
     setUsedHint(true);
     onHintUsed();
-  };
+  }, [hasSubmitted, usedHint, onHintUsed]);
 
   const handleSelectTile = (opt: string) => {
     if (hasSubmitted) return;
@@ -155,7 +170,7 @@ export function DictationDrillCard({
     }
   };
 
-  const handleSubmitBlanks = () => {
+  const handleSubmitBlanks = useCallback(() => {
     if (hasSubmitted) return;
     let wrongCount = 0;
     drill.error_prone_blanks.forEach((blank, idx) => {
@@ -175,9 +190,9 @@ export function DictationDrillCard({
       rating: graded.rating,
       usedHint,
     });
-  };
+  }, [hasSubmitted, drill.error_prone_blanks, filledBlanks, usedHint, getElapsedMs, onSubmitGrade]);
 
-  const handleSubmitBlindWrite = () => {
+  const handleSubmitBlindWrite = useCallback(() => {
     if (hasSubmitted) return;
     const res = computeBlindWriteDiff({
       quoteText: drill.quote_text,
@@ -192,12 +207,30 @@ export function DictationDrillCard({
       rating: res.rating,
       usedHint,
     });
-  };
+  }, [hasSubmitted, drill.quote_text, drill.error_prone_blanks, userInput, usedHint, getElapsedMs, onSubmitGrade]);
 
   const activeBlank = drill.error_prone_blanks[activeBlankIdx];
   const allBlanksFilled =
     filledBlanks.length === drill.error_prone_blanks.length &&
     filledBlanks.every((x) => x !== null);
+
+  useEffect(() => {
+    if (submitRef) {
+      submitRef.current =
+        subMode === 'blank_tiles' ? handleSubmitBlanks : handleSubmitBlindWrite;
+    }
+  }, [submitRef, subMode, handleSubmitBlanks, handleSubmitBlindWrite]);
+
+  useEffect(() => {
+    if (hintRef) hintRef.current = handleTriggerHint;
+  }, [hintRef, handleTriggerHint]);
+
+  useEffect(() => {
+    const canSubmit =
+      !hasSubmitted && (subMode === 'blank_tiles' ? allBlanksFilled : userInput.trim().length > 0);
+    const label = subMode === 'blind_write' ? '提交默写核对 (Ctrl+Enter)' : '提交默写核对';
+    onSubmitMetaChange?.({ canSubmit, label });
+  }, [hasSubmitted, subMode, allBlanksFilled, userInput, onSubmitMetaChange]);
 
   return (
     <div className="space-y-3">
@@ -220,10 +253,10 @@ export function DictationDrillCard({
             type="button"
             disabled={hasSubmitted}
             onClick={() => onSubModeChange('blank_tiles')}
-            className={`px-2.5 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1 transition-all ${
+            className={`px-2.5 py-1 text-xs font-medium rounded-md border inline-flex items-center gap-1 transition-all ${
               subMode === 'blank_tiles'
-                ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] shadow-sm font-semibold'
-                : 'text-[var(--sd-text-secondary)]'
+                ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-primary)] shadow-sm font-semibold'
+                : 'border-transparent text-[var(--sd-text-secondary)]'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -233,10 +266,10 @@ export function DictationDrillCard({
             type="button"
             disabled={hasSubmitted}
             onClick={() => onSubModeChange('blind_write')}
-            className={`px-2.5 py-1 text-xs font-medium rounded-md inline-flex items-center gap-1 transition-all ${
+            className={`px-2.5 py-1 text-xs font-medium rounded-md border inline-flex items-center gap-1 transition-all ${
               subMode === 'blind_write'
-                ? 'bg-[var(--sd-surface)] text-[var(--sd-primary)] shadow-sm font-semibold'
-                : 'text-[var(--sd-text-secondary)]'
+                ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-primary)] shadow-sm font-semibold'
+                : 'border-transparent text-[var(--sd-text-secondary)]'
             }`}
           >
             <Keyboard className="w-3.5 h-3.5" />
@@ -319,7 +352,7 @@ export function DictationDrillCard({
 
                 {usedHint && (
                   <div className="px-3 py-2 text-xs bg-[var(--sd-info-bg)] text-[var(--sd-info)] rounded-lg">
-                    提示：{activeBlank.tip}
+                    提示：{maskSpoilerCharsFromTip(activeBlank.tip, [activeBlank.char])}
                   </div>
                 )}
 
@@ -350,24 +383,30 @@ export function DictationDrillCard({
         {/* Sub-Mode 5B: Full-sentence keyboard blind write */}
         {subMode === 'blind_write' && !hasSubmitted && (
           <div className="pt-2 border-t border-[var(--sd-divider)] space-y-2.5">
-            <div className="flex items-center justify-between text-xs text-[var(--sd-text-muted)]">
-              <span>全句盲写（自动忽略中英文标点与空格）</span>
+            <div className="flex items-center justify-between gap-2 text-xs text-[var(--sd-text-muted)]">
+              <span>全句盲写（忽略标点 · Ctrl/⌘+Enter 提交）</span>
               <button
                 type="button"
                 onClick={handleTriggerHint}
                 disabled={usedHint}
-                className="inline-flex items-center gap-1 text-xs text-[var(--sd-primary)] hover:underline disabled:opacity-50"
+                className="inline-flex items-center gap-1 text-xs text-[var(--sd-primary)] hover:underline disabled:opacity-50 shrink-0"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
-                {usedHint ? '已提示' : '首字/易错字提示'}
+                {usedHint ? '已看提示' : '句首/字数提示'}
               </button>
             </div>
 
             {usedHint && (
               <div className="px-3 py-2 text-xs bg-[var(--sd-info-bg)] text-[var(--sd-info)] rounded-lg space-y-1">
-                <div>首字提示：{firstCharHints}</div>
+                <div className="font-reading tracking-wide">句首字格：{firstCharHints}</div>
                 {drill.error_prone_blanks.map((b, idx) => (
-                  <div key={idx}>• 易错点 {idx + 1}：{b.tip}</div>
+                  <div key={idx}>
+                    • 易错点 {idx + 1}：
+                    {maskSpoilerCharsFromTip(
+                      b.tip,
+                      drill.error_prone_blanks.map((x) => x.char)
+                    )}
+                  </div>
                 ))}
               </div>
             )}
@@ -376,7 +415,13 @@ export function DictationDrillCard({
               rows={3}
               value={userInput}
               onChange={(e) => setUserInput(e.target.value)}
-              placeholder="在此输入完整默写名句…"
+              onKeyDown={(e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && userInput.trim().length > 0) {
+                  e.preventDefault();
+                  handleSubmitBlindWrite();
+                }
+              }}
+              placeholder="在此输入完整默写名句（Ctrl/⌘+Enter 提交核对）…"
               aria-label="全句默写输入框"
               className="w-full p-3 text-base font-reading bg-[var(--sd-surface-variant)]/60 border border-[var(--sd-border)] rounded-xl focus:outline-none focus:border-[var(--sd-primary)]"
             />
@@ -384,8 +429,8 @@ export function DictationDrillCard({
         )}
       </section>
 
-      {/* Pre-answer Submit */}
-      {!hasSubmitted && (
+      {/* Pre-answer Submit (hidden when StudyPage renders unified footer) */}
+      {!hasSubmitted && !hideInternalSubmit && (
         <button
           type="button"
           onClick={() =>
@@ -435,10 +480,11 @@ export function DictationDrillCard({
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
+                disabled={!hasPinyinData}
                 onClick={onTogglePinyin}
-                className="px-2 py-1 text-[11px] border border-[var(--sd-border)] bg-[var(--sd-surface)] rounded"
+                className="px-2.5 py-1 text-[11px] border border-[var(--sd-border)] bg-[var(--sd-surface)] rounded disabled:opacity-45"
               >
-                {showPinyin ? '隐注音' : '显注音'}
+                {!hasPinyinData ? '无生僻注音' : showPinyin ? '隐藏注音' : '显示注音'}
               </button>
               <button
                 type="button"
@@ -509,23 +555,23 @@ export function DictationDrillCard({
             </div>
           )}
 
-          {/* Canonical quote with optional selective ruby */}
-          <div className="p-2.5 rounded bg-[var(--sd-surface)] border border-[var(--sd-border)] text-base font-reading font-medium leading-loose">
-            {rubyTokens.map((t, i) => (
-              <span key={i} className="inline-flex flex-col items-center">
-                {showPinyin && t.pinyin && (
-                  <span className="text-[10px] leading-none text-[var(--sd-pinyin-text)]">
-                    {t.pinyin}
-                  </span>
-                )}
-                <span>{t.char}</span>
-              </span>
-            ))}
+          {/* Canonical quote with unified RubySentence */}
+          <div className="p-2.5 rounded bg-[var(--sd-surface)] border border-[var(--sd-border)] text-base font-medium leading-loose">
+            <RubySentence
+              text={drill.quote_text}
+              contextPinyin={drill.context_pinyin}
+              showPinyin={showPinyin}
+            />
           </div>
 
-          <p className="text-xs leading-relaxed text-[var(--sd-text-secondary)]">
-            译文：{drill.translation}
-          </p>
+          {(() => {
+            const tr = formatTranslationDisplay(drill.translation);
+            return (
+              <p className="text-xs leading-relaxed text-[var(--sd-text-secondary)]">
+                {tr.label}：{tr.displayText}
+              </p>
+            );
+          })()}
 
           {/* Error-prone tips */}
           <div className="space-y-1 pt-1 border-t border-[var(--sd-divider)]">

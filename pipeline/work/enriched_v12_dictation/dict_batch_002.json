@@ -1,0 +1,1670 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_002",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_sanxia_002",
+      "genre": "prose",
+      "scenario_prompt": "在《三峡》中，郦道元用“______，______”以夸张笔法侧面烘托夏季江水奔腾的极致流速。",
+      "quote_text": "虽乘奔御风，不以疾也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "御",
+          "distractors": [
+            "驭",
+            "遇",
+            "欲"
+          ],
+          "tip": "原文作“御风”，双人旁，勿误作“驭”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "疾",
+          "distractors": [
+            "急",
+            "极",
+            "即"
+          ],
+          "tip": "“疾”指快、迅速，勿写作“急”。"
+        }
+      ],
+      "translation": "即使骑着飞奔的骏马、驾着疾风，也不如这样快。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "奔",
+          "pinyin": "bēn",
+          "note": "飞奔的马"
+        }
+      ],
+      "tts_text": "虽乘奔御风，不以疾也。",
+      "audio_key": "d_dict_sanxia_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_sanxia_003",
+      "genre": "prose",
+      "scenario_prompt": "在《三峡》中，作者以“______，______”四字高度概括春冬季节水、树、山、草的生机盎然并抒发赏景之情。",
+      "quote_text": "清荣峻茂，良多趣味。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "峻",
+          "distractors": [
+            "俊",
+            "骏",
+            "竣"
+          ],
+          "tip": "“峻”指山高险，山字旁，勿误作“俊”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "茂",
+          "distractors": [
+            "贸",
+            "冒",
+            "袤"
+          ],
+          "tip": "“茂”指草木繁盛，草字头。"
+        }
+      ],
+      "translation": "水清树荣，山高草盛，实在有很多趣味。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "峻",
+          "pinyin": "jùn",
+          "note": "高而陡峭"
+        }
+      ],
+      "tts_text": "清荣峻茂，良多趣味。",
+      "audio_key": "d_dict_sanxia_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_sanxia_004",
+      "genre": "prose",
+      "scenario_prompt": "在《三峡》结尾，郦道元引用当地渔歌“______，______”，借猿啼的凄婉悲凉收束全文。",
+      "quote_text": "巴东三峡巫峡长，猿鸣三声泪沾裳。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "猿",
+          "distractors": [
+            "援",
+            "原",
+            "源"
+          ],
+          "tip": "“猿鸣”指猿猴啼叫，反犬旁。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "裳",
+          "distractors": [
+            "常",
+            "赏",
+            "尝"
+          ],
+          "tip": "“泪沾裳”下部为“衣”，读 cháng。"
+        }
+      ],
+      "translation": "巴东三峡之中巫峡最长，猿猴鸣叫几声就让人眼泪沾湿衣裳。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 14,
+          "char": "裳",
+          "pinyin": "cháng",
+          "note": "古代下衣，读 cháng"
+        }
+      ],
+      "tts_text": "巴东三峡巫峡长，猿鸣三声泪沾常。",
+      "audio_key": "d_dict_sanxia_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_daxiezhongshushu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《答谢中书书》中，陶弘景先仰观俯察，再平视两岸，以“______，______。______，______。”描摹山高水澈、石壁绚烂的奇景。",
+      "quote_text": "高峰入云，清流见底。两岸石壁，五色交辉。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "清",
+          "distractors": [
+            "青",
+            "轻",
+            "晴"
+          ],
+          "tip": "“清流”指水清澈，三点水旁。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "交",
+          "distractors": [
+            "娇",
+            "骄",
+            "郊"
+          ],
+          "tip": "“五色交辉”指色彩交错辉映。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "辉",
+          "distractors": [
+            "挥",
+            "晖",
+            "灰"
+          ],
+          "tip": "“辉”为光旁，勿误作日旁的“晖”。"
+        }
+      ],
+      "translation": "巍峨的山峰耸入云端，明净的溪流清澈见底。两岸的石壁色彩斑斓，交相辉映。",
+      "source": {
+        "work": "答谢中书书",
+        "author": "陶弘景",
+        "dynasty": "南朝齐梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "高峰入云，清流见底。两岸石壁，五色交辉。",
+      "audio_key": "d_dict_daxiezhongshushu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_daxiezhongshushu_002",
+      "genre": "prose",
+      "scenario_prompt": "在《答谢中书书》中，陶弘景用“______，______；______，______。”捕捉清晨薄雾消散与傍晚夕阳西沉时的动态生机。",
+      "quote_text": "晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "歇",
+          "distractors": [
+            "蝎",
+            "揭",
+            "泄"
+          ],
+          "tip": "“将歇”意为消散，右为“欠”，易误写。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "颓",
+          "distractors": [
+            "秃",
+            "退",
+            "腿"
+          ],
+          "tip": "“欲颓”指坠落，右为“页”，勿漏部首。"
+        },
+        {
+          "span": [
+            17,
+            18
+          ],
+          "char": "竞",
+          "distractors": [
+            "竟",
+            "镜",
+            "净"
+          ],
+          "tip": "“竞跃”指争相跳跃，无中间横，非“竟”。"
+        }
+      ],
+      "translation": "清晨的薄雾将要消散，猿猴和百鸟此起彼伏地啼叫；夕阳快要落山了，潜游在水中的鱼儿争相跳出水面。",
+      "source": {
+        "work": "答谢中书书",
+        "author": "陶弘景",
+        "dynasty": "南朝齐梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "颓",
+          "pinyin": "tuí",
+          "note": "坠落"
+        }
+      ],
+      "tts_text": "晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。",
+      "audio_key": "d_dict_daxiezhongshushu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jichengtiansiyeyou_001",
+      "genre": "prose",
+      "scenario_prompt": "在《记承天寺夜游》中，苏轼妙用比喻，以“______，______，______。”写尽院中月色澄澈如水、树影交错斑驳的空灵意境。",
+      "quote_text": "庭下如积水空明，水中藻、荇交横，盖竹柏影也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "藻",
+          "distractors": [
+            "澡",
+            "燥",
+            "噪"
+          ],
+          "tip": "“藻”指水藻，草字头，勿误作三点水。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "荇",
+          "distractors": [
+            "行",
+            "幸",
+            "杏"
+          ],
+          "tip": "“荇”指荇菜，草字头下“行”，易错。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "柏",
+          "distractors": [
+            "伯",
+            "泊",
+            "百"
+          ],
+          "tip": "“竹柏影”的“柏”从木，指柏树。"
+        }
+      ],
+      "translation": "庭院中的月光宛如积水那样清澈透明，水中好像有水藻、荇菜纵横交错，原来那是竹子和柏树的影子。",
+      "source": {
+        "work": "记承天寺夜游",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "荇",
+          "pinyin": "xìng",
+          "note": "荇菜，水生植物"
+        }
+      ],
+      "tts_text": "庭下如积水空明，水中藻、荇交横，盖竹柏影也。",
+      "audio_key": "d_dict_jichengtiansiyeyou_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jichengtiansiyeyou_002",
+      "genre": "prose",
+      "scenario_prompt": "在《记承天寺夜游》结尾，苏轼连发两问后慨叹“______？______？______。”，流露出贬谪中既自适又淡淡惆怅的复杂心绪。",
+      "quote_text": "何夜无月？何处无竹柏？但少闲人如吾两人者耳。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "但",
+          "distractors": [
+            "诞",
+            "淡",
+            "担"
+          ],
+          "tip": "“但”意为“只是”，文言高频词。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "闲",
+          "distractors": [
+            "贤",
+            "嫌",
+            "限"
+          ],
+          "tip": "“闲人”指清闲、不汲汲于名利之人。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "耳",
+          "distractors": [
+            "矣",
+            "也",
+            "而"
+          ],
+          "tip": "句末语气词“耳”表“罢了”，勿作“矣”。"
+        }
+      ],
+      "translation": "哪一个夜晚没有月亮？哪一个地方没有竹子和柏树呢？只是缺少像我俩这样清闲的人罢了。",
+      "source": {
+        "work": "记承天寺夜游",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "何夜无月？何处无竹柏？但少闲人如吾两人者耳。",
+      "audio_key": "d_dict_jichengtiansiyeyou_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yuzhuyuansishu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《与朱元思书》中，吴均开篇以“______，______。______，______。”勾勒天朗气清、江天一色的辽阔图景与乘舟漫游的惬意。",
+      "quote_text": "风烟俱净，天山共色。从流飘荡，任意东西。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "俱",
+          "distractors": [
+            "具",
+            "居",
+            "巨"
+          ],
+          "tip": "“俱净”意为全消散，单人旁，非“具”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "从",
+          "distractors": [
+            "纵",
+            "踪",
+            "松"
+          ],
+          "tip": "“从流”指随着江流，勿写作“纵”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "飘",
+          "distractors": [
+            "漂",
+            "瓢",
+            "飙"
+          ],
+          "tip": "教材作风旁的“飘荡”，勿写作“漂”。"
+        }
+      ],
+      "translation": "风尘和雾气全部消散了，天空和远山呈现出相同的颜色。乘船随着江流飘荡，任凭船随意向东或向西漂流。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "从",
+          "pinyin": "cóng",
+          "note": "跟、随"
+        }
+      ],
+      "tts_text": "风烟俱净，天山共色。从流飘荡，任意东西。",
+      "audio_key": "d_dict_yuzhuyuansishu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yuzhuyuansishu_002",
+      "genre": "prose",
+      "scenario_prompt": "在《与朱元思书》中，吴均以对偶句“______，______”传神刻画富春江水势汹涌、势不可挡的雄奇动态。",
+      "quote_text": "急湍甚箭，猛浪若奔。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "湍",
+          "distractors": [
+            "喘",
+            "端",
+            "揣"
+          ],
+          "tip": "“急湍”指急流，三点水旁，勿作“喘”。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "甚",
+          "distractors": [
+            "胜",
+            "神",
+            "身"
+          ],
+          "tip": "“甚箭”意为比箭还快，勿误作“胜”。"
+        }
+      ],
+      "translation": "湍急的水流比箭还快，凶猛的巨浪就像飞奔的骏马。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "湍",
+          "pinyin": "tuān",
+          "note": "急流"
+        }
+      ],
+      "tts_text": "急湍甚箭，猛浪若奔。",
+      "audio_key": "d_dict_yuzhuyuansishu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yuzhuyuansishu_003",
+      "genre": "prose",
+      "scenario_prompt": "在《与朱元思书》中，吴均借“______，______；______，______。”抒发面对奇山异水时厌弃尘俗名利、寄情山水的归隐之志。",
+      "quote_text": "鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "鸢",
+          "distractors": [
+            "鹰",
+            "乌",
+            "莺"
+          ],
+          "tip": "“鸢”为上弋下鸟，指老鹰，极易写错。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "戾",
+          "distractors": [
+            "泪",
+            "隶",
+            "历"
+          ],
+          "tip": "“戾天”指至天，户下犬，勿误作“泪”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "纶",
+          "distractors": [
+            "轮",
+            "论",
+            "伦"
+          ],
+          "tip": "“经纶”从绞丝旁，指筹划治理。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "反",
+          "distractors": [
+            "返",
+            "凡",
+            "泛"
+          ],
+          "tip": "通“返”，默写须写原字“反”，勿改“返”。"
+        }
+      ],
+      "translation": "那些极力追求名利的人，看到这些雄奇的山峰，就会平息名利之心；那些治理国家大事的人，看到这些幽美的山谷，就会流连忘返。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "鸢",
+          "pinyin": "yuān",
+          "note": "老鹰"
+        },
+        {
+          "index": 2,
+          "char": "戾",
+          "pinyin": "lì",
+          "note": "至、到达"
+        },
+        {
+          "index": 20,
+          "char": "反",
+          "pinyin": "fǎn",
+          "note": "同“返”，返回"
+        }
+      ],
+      "tts_text": "鸢飞戾天者，望峰息心；经纶世务者，窥谷忘返。",
+      "audio_key": "d_dict_yuzhuyuansishu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dedaoduozhushidaogua_001",
+      "genre": "prose",
+      "scenario_prompt": "在《得道多助，失道寡助》中，孟子开篇提出核心论点“______，______”，强调人心向背比自然条件更重要。",
+      "quote_text": "天时不如地利，地利不如人和。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "时",
+          "distractors": [
+            "实",
+            "势",
+            "事"
+          ],
+          "tip": "“天时”指有利的时令天气，勿作“势”。"
+        },
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "和",
+          "distractors": [
+            "合",
+            "荷",
+            "何"
+          ],
+          "tip": "“人和”指人心团结，勿误作“合”。"
+        }
+      ],
+      "translation": "有利于作战的天气、时令，比不上有利于作战的地理形势；有利于作战的地理形势，比不上作战中的人心所向、内部团结。",
+      "source": {
+        "work": "得道多助，失道寡助",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "天时不如地利，地利不如人和。",
+      "audio_key": "d_dict_dedaoduozhushidaogua_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dedaoduozhushidaogua_002",
+      "genre": "prose",
+      "scenario_prompt": "在《得道多助，失道寡助》中，孟子总结推行仁政与否的截然不同结果时写道：“______，______。”",
+      "quote_text": "得道者多助，失道者寡助。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "得",
+          "distractors": [
+            "德",
+            "的",
+            "地"
+          ],
+          "tip": "“得道”为获得、施行，双人旁。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "寡",
+          "distractors": [
+            "挂",
+            "刮",
+            "褂"
+          ],
+          "tip": "“寡”指少，下为分加力，易漏笔画。"
+        }
+      ],
+      "translation": "能行“仁政”的君主，支持帮助他的人就多；不行“仁政”的君主，支持帮助他的人就少。",
+      "source": {
+        "work": "得道多助，失道寡助",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "寡",
+          "pinyin": "guǎ",
+          "note": "少"
+        }
+      ],
+      "tts_text": "得道者多助，失道者寡助。",
+      "audio_key": "d_dict_dedaoduozhushidaogua_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_fuguibunengyin_001",
+      "genre": "prose",
+      "scenario_prompt": "在《富贵不能淫》中，孟子用排比句“______，______，______。”铿锵有力地概括了真正大丈夫的浩然气节。",
+      "quote_text": "富贵不能淫，贫贱不能移，威武不能屈。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "淫",
+          "distractors": [
+            "盈",
+            "引",
+            "隐"
+          ],
+          "tip": "“淫”指迷惑、放纵，三点水旁。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "贱",
+          "distractors": [
+            "浅",
+            "践",
+            "钱"
+          ],
+          "tip": "“贫贱”的“贱”从贝，表地位低下。"
+        },
+        {
+          "span": [
+            16,
+            17
+          ],
+          "char": "屈",
+          "distractors": [
+            "曲",
+            "去",
+            "躯"
+          ],
+          "tip": "“屈”指屈服，尸字头下出，非“曲”。"
+        }
+      ],
+      "translation": "富贵不能使他迷惑，贫贱不能使他动摇，威武不能使他屈服。",
+      "source": {
+        "work": "富贵不能淫",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "富贵不能淫，贫贱不能移，威武不能屈。",
+      "audio_key": "d_dict_fuguibunengyin_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shengyuyouhuansiyuan_001",
+      "genre": "prose",
+      "scenario_prompt": "在《生于忧患，死于安乐》中，孟子以“______，______，______，______，______，______”铺陈上天磨砺人才的种种艰辛考验。",
+      "quote_text": "故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行拂乱其所为",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "降",
+          "distractors": [
+            "将",
+            "讲",
+            "奖"
+          ],
+          "tip": "“降大任”指下达重大使命，左耳旁。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "筋",
+          "distractors": [
+            "斤",
+            "金",
+            "津"
+          ],
+          "tip": "“筋骨”从竹字头，勿误写为“斤”。"
+        },
+        {
+          "span": [
+            34,
+            35
+          ],
+          "char": "拂",
+          "distractors": [
+            "佛",
+            "弗",
+            "扶"
+          ],
+          "tip": "“行拂乱”的“拂”读 fú，提手旁。"
+        }
+      ],
+      "translation": "所以上天将要下达重大使命给这样的人，一定要先使他的内心痛苦，使他的筋骨劳累，使他经受饥饿之苦，使他身处贫困之中，使他做事不顺。",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 34,
+          "char": "拂",
+          "pinyin": "fú",
+          "note": "违背"
+        }
+      ],
+      "tts_text": "故天将降大任于是人也，必先苦其心志，劳其筋骨，饿其体肤，空乏其身，行拂乱其所为",
+      "audio_key": "d_dict_shengyuyouhuansiyuan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shengyuyouhuansiyuan_002",
+      "genre": "prose",
+      "scenario_prompt": "在《生于忧患，死于安乐》中，孟子从治国视角警示：若“______，______，______”，国家便难以避免走向灭亡。",
+      "quote_text": "入则无法家拂士，出则无敌国外患者，国恒亡。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "拂",
+          "distractors": [
+            "弼",
+            "佛",
+            "辅"
+          ],
+          "tip": "同“弼”，辅佐；默写须写原字“拂”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "患",
+          "distractors": [
+            "换",
+            "焕",
+            "唤"
+          ],
+          "tip": "“外患”指外部侵扰，上串下心。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "恒",
+          "distractors": [
+            "横",
+            "衡",
+            "恨"
+          ],
+          "tip": "“国恒亡”指常常灭亡，竖心旁。"
+        }
+      ],
+      "translation": "内部如果没有守法度的大臣和辅佐君王的贤士，外部如果没有能匹敌的邻国和外患的侵扰，这个国家往往就容易灭亡。",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "拂",
+          "pinyin": "bì",
+          "note": "同“弼”，辅佐"
+        }
+      ],
+      "tts_text": "入则无法家弼士，出则无敌国外患者，国恒亡。",
+      "audio_key": "d_dict_shengyuyouhuansiyuan_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shengyuyouhuansiyuan_003",
+      "genre": "prose",
+      "scenario_prompt": "在《生于忧患，死于安乐》结尾，孟子水到渠成地得出全文中心论点：“______。”",
+      "quote_text": "然后知生于忧患而死于安乐也。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "忧",
+          "distractors": [
+            "优",
+            "犹",
+            "尤"
+          ],
+          "tip": "“忧患”的“忧”中间为“一”，勿多撇。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "患",
+          "distractors": [
+            "换",
+            "幻",
+            "唤"
+          ],
+          "tip": "“忧患”指患害忧愁，下为心字底。"
+        }
+      ],
+      "translation": "这样以后才知道忧愁患害使人生存发展，安逸享乐使人萎靡死亡。",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "然后知生于忧患而死于安乐也。",
+      "audio_key": "d_dict_shengyuyouhuansiyuan_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_001",
+      "genre": "prose",
+      "scenario_prompt": "在《桃花源记》中，武陵渔人偶入桃花林时，看到两岸花草繁美、落花纷扬的句子是“______，______”。",
+      "quote_text": "芳草鲜美，落英缤纷。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "鲜",
+          "distractors": [
+            "纤",
+            "仙",
+            "先"
+          ],
+          "tip": "“鲜美”在此读 xiǎn，意为鲜艳美丽。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "缤",
+          "distractors": [
+            "宾",
+            "滨",
+            "鬓"
+          ],
+          "tip": "“缤纷”指繁多交杂，绞丝旁。"
+        }
+      ],
+      "translation": "花草鲜艳美丽，地上的落花繁多交杂。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "鲜",
+          "pinyin": "xiǎn",
+          "note": "鲜艳美丽，读 xiǎn"
+        }
+      ],
+      "tts_text": "芳草显美，落英缤纷。",
+      "audio_key": "d_dict_taohuayuanji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_002",
+      "genre": "prose",
+      "scenario_prompt": "在《桃花源记》中，渔人初入桃花源，用“______，______，______。”描摹出一派开阔整洁、物产丰饶的田园村舍图景。",
+      "quote_text": "土地平旷，屋舍俨然，有良田、美池、桑竹之属。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "旷",
+          "distractors": [
+            "矿",
+            "扩",
+            "狂"
+          ],
+          "tip": "“平旷”指平坦宽广，日字旁。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "俨",
+          "distractors": [
+            "严",
+            "眼",
+            "演"
+          ],
+          "tip": "“俨然”形容整齐，单人旁，易误作“严”。"
+        },
+        {
+          "span": [
+            20,
+            21
+          ],
+          "char": "属",
+          "distractors": [
+            "数",
+            "署",
+            "暑"
+          ],
+          "tip": "“之属”意为“之类”，读 shǔ。"
+        }
+      ],
+      "translation": "一片平坦宽广的土地，一排排房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树、竹林之类。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "舍",
+          "pinyin": "shè",
+          "note": "房屋"
+        },
+        {
+          "index": 7,
+          "char": "俨",
+          "pinyin": "yǎn",
+          "note": "整齐的样子"
+        },
+        {
+          "index": 20,
+          "char": "属",
+          "pinyin": "shǔ",
+          "note": "类"
+        }
+      ],
+      "tts_text": "土地平旷，屋舍俨然，有良田、美池、桑竹之属。",
+      "audio_key": "d_dict_taohuayuanji_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_003",
+      "genre": "prose",
+      "scenario_prompt": "在《桃花源记》中，陶渊明以“______，______”八字勾勒村落田间小路纵横交错、鸡鸣犬吠彼此相闻的安宁氛围。",
+      "quote_text": "阡陌交通，鸡犬相闻。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "阡",
+          "distractors": [
+            "迁",
+            "千",
+            "纤"
+          ],
+          "tip": "“阡”指田间南北小路，左耳旁。"
+        },
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "陌",
+          "distractors": [
+            "漠",
+            "默",
+            "墨"
+          ],
+          "tip": "“陌”指东西小路，左耳旁，右为百。"
+        }
+      ],
+      "translation": "田间小路交错相通，村落间能互相听见鸡鸣狗叫的声音。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "阡",
+          "pinyin": "qiān",
+          "note": "田间小路"
+        },
+        {
+          "index": 1,
+          "char": "陌",
+          "pinyin": "mò",
+          "note": "田间小路"
+        }
+      ],
+      "tts_text": "阡陌交通，鸡犬相闻。",
+      "audio_key": "d_dict_taohuayuanji_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_taohuayuanji_004",
+      "genre": "prose",
+      "scenario_prompt": "在《桃花源记》中，作者借“______，______”生动展现桃花源中老幼皆安、悠然自得的幸福生活。",
+      "quote_text": "黄发垂髫，并怡然自乐。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "髫",
+          "distractors": [
+            "条",
+            "调",
+            "挑"
+          ],
+          "tip": "“垂髫”指小孩垂发，上为髟，极易写错。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "怡",
+          "distractors": [
+            "贻",
+            "遗",
+            "宜"
+          ],
+          "tip": "“怡然”指安适愉快，竖心旁。"
+        }
+      ],
+      "translation": "老人和小孩，都安闲快乐。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "髫",
+          "pinyin": "tiáo",
+          "note": "古代小孩垂下的头发"
+        }
+      ],
+      "tts_text": "黄发垂髫，并怡然自乐。",
+      "audio_key": "d_dict_taohuayuanji_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_xiaoshitanji_001",
+      "genre": "prose",
+      "scenario_prompt": "在《小石潭记》中，柳宗元用“______，______，______。”三句四字短语描绘潭岸林木藤蔓交错缠绕、随风摇曳的幽美姿态。",
+      "quote_text": "青树翠蔓，蒙络摇缀，参差披拂。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "蔓",
+          "distractors": [
+            "漫",
+            "慢",
+            "曼"
+          ],
+          "tip": "“翠蔓”指碧绿藤蔓，草字头。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "缀",
+          "distractors": [
+            "辍",
+            "啜",
+            "拙"
+          ],
+          "tip": "“摇缀”指摇动连结，绞丝旁，非车旁。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "拂",
+          "distractors": [
+            "佛",
+            "幅",
+            "扶"
+          ],
+          "tip": "“披拂”指随风飘拂，提手旁。"
+        }
+      ],
+      "translation": "青翠的树木，碧绿的藤蔓，遮盖缠绕，摇动连结，参差不齐，随风飘拂。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "蔓",
+          "pinyin": "màn",
+          "note": "藤蔓"
+        },
+        {
+          "index": 10,
+          "char": "参",
+          "pinyin": "cēn",
+          "note": "参差，长短不一"
+        },
+        {
+          "index": 11,
+          "char": "差",
+          "pinyin": "cī",
+          "note": "参差，长短不一"
+        }
+      ],
+      "tts_text": "青树翠蔓，蒙络摇缀，参差披拂。",
+      "audio_key": "d_dict_xiaoshitanji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_xiaoshitanji_002",
+      "genre": "prose",
+      "scenario_prompt": "在《小石潭记》中，柳宗元未着一“清”字，却用“______，______，______，______。”通过游鱼与光影侧面写尽潭水澄澈。",
+      "quote_text": "潭中鱼可百许头，皆若空游无所依，日光下澈，影布石上。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            19,
+            20
+          ],
+          "char": "澈",
+          "distractors": [
+            "彻",
+            "撤",
+            "辙"
+          ],
+          "tip": "“下澈”指阳光穿透水底，三点水旁。"
+        },
+        {
+          "span": [
+            22,
+            23
+          ],
+          "char": "布",
+          "distractors": [
+            "步",
+            "部",
+            "怖"
+          ],
+          "tip": "“影布石上”意为映在石上，勿作“步”。"
+        }
+      ],
+      "translation": "潭中的鱼大约有一百来条，都好像在空中游动，什么依靠也没有。阳光直照到水底，鱼的影子映在石头上。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 19,
+          "char": "澈",
+          "pinyin": "chè",
+          "note": "穿透"
+        }
+      ],
+      "tts_text": "潭中鱼可百许头，皆若空游无所依，日光下澈，影布石上。",
+      "audio_key": "d_dict_xiaoshitanji_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_xiaoshitanji_003",
+      "genre": "prose",
+      "scenario_prompt": "在《小石潭记》中，柳宗元用“______，______”凝聚环境清寒幽寂带给自己的刺骨凉意与难以排遣的贬谪孤寂。",
+      "quote_text": "凄神寒骨，悄怆幽邃。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "悄",
+          "distractors": [
+            "俏",
+            "峭",
+            "巧"
+          ],
+          "tip": "“悄怆”在此读 qiǎo，竖心旁。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "怆",
+          "distractors": [
+            "创",
+            "疮",
+            "苍"
+          ],
+          "tip": "“怆”意为悲伤，竖心旁，易误作“创”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "邃",
+          "distractors": [
+            "隧",
+            "遂",
+            "穗"
+          ],
+          "tip": "“幽邃”指深远，走之底，勿误作“隧”。"
+        }
+      ],
+      "translation": "让人感到心神凄凉、寒气透骨，环境凄清幽深。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "悄",
+          "pinyin": "qiǎo",
+          "note": "忧伤"
+        },
+        {
+          "index": 6,
+          "char": "怆",
+          "pinyin": "chuàng",
+          "note": "悲伤"
+        },
+        {
+          "index": 8,
+          "char": "邃",
+          "pinyin": "suì",
+          "note": "深远"
+        }
+      ],
+      "tts_text": "凄神寒骨，悄怆幽邃。",
+      "audio_key": "d_dict_xiaoshitanji_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_beimingyouyu_001",
+      "genre": "prose",
+      "scenario_prompt": "在《北冥有鱼》中，庄子借《齐谐》之言，“______，______”以雄奇浪漫的想象写尽大鹏拍水而起、乘旋风盘旋升空的磅礴气势。",
+      "quote_text": "水击三千里，抟扶摇而上者九万里",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "击",
+          "distractors": [
+            "急",
+            "激",
+            "极"
+          ],
+          "tip": "“水击”指翅膀拍击水面，非“激”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "抟",
+          "distractors": [
+            "搏",
+            "转",
+            "团"
+          ],
+          "tip": "“抟”从提手旁下专，意为盘旋飞翔。"
+        }
+      ],
+      "translation": "翅膀拍击水面激起三千里的浪涛，乘着旋风盘旋飞上九万里的高空。",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "抟",
+          "pinyin": "tuán",
+          "note": "盘旋飞翔"
+        }
+      ],
+      "tts_text": "水击三千里，抟扶摇而上者九万里",
+      "audio_key": "d_dict_beimingyouyu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_suiyoujiayao_001",
+      "genre": "prose",
+      "scenario_prompt": "在《虽有嘉肴》中，作者以“______，______”揭示出学习与教人各有所悟、促使人自我反省与自勉的道理。",
+      "quote_text": "是故学然后知不足，教然后知困。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "故",
+          "distractors": [
+            "顾",
+            "固",
+            "古"
+          ],
+          "tip": "“是故”表“因此”，勿误作“固”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "困",
+          "distractors": [
+            "因",
+            "囚",
+            "捆"
+          ],
+          "tip": "“知困”指知道自身困惑，方框内“木”。"
+        }
+      ],
+      "translation": "因此，学习之后才知道自己的不足，教人之后才知道自己有困惑的地方。",
+      "source": {
+        "work": "虽有嘉肴",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "教",
+          "pinyin": "jiào",
+          "note": "教导，读 jiào"
+        }
+      ],
+      "tts_text": "是故学然后知不足，教然后知困。",
+      "audio_key": "d_dict_suiyoujiayao_001",
+      "verified": true
+    }
+  ]
+}

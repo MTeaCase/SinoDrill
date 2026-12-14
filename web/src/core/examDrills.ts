@@ -342,3 +342,51 @@ export function computeBlindWriteDiff(input: BlindWriteDiffInput): BlindWriteDif
     rating,
   };
 }
+
+/**
+ * Mode 4 progressive hint penalty (`QUIZ_ENGINE_SPEC §7.3` & `v1_2_1_ux_vectors`):
+ * First clue out of >=2 clues is a gentle nudge (no penalty); revealing >=2 clues
+ * (or the sole clue when `totalClues === 1`) applies Hard(2) cap penalty.
+ */
+export function shouldPenalizePunctuationHint(
+  totalClues: number,
+  revealedCount: number
+): boolean {
+  if (revealedCount <= 0) return false;
+  if (totalClues <= 1) return true;
+  return revealedCount >= 2;
+}
+
+const CLAUSE_BREAK_PUNCTUATION_RE = /^[，。！？；：,.!?;:]$/;
+const SKIP_WHITESPACE_RE = /^[\s\u3000]$/;
+
+/**
+ * Mode 5B non-spoiler blind-write clue (`QUIZ_ENGINE_SPEC §7.3`):
+ * Reveals only the first character of each clause + blank slots (`出 _ _ _ _ _ ， 濯 _ _ _ _ _ 。`),
+ * never exposing non-initial `error_prone_blanks[].char` characters.
+ */
+export function buildBlindDictationSlotsHint(quoteText: string): string {
+  const tokens: string[] = [];
+  let isClauseStart = true;
+
+  for (const ch of Array.from(quoteText)) {
+    if (SKIP_WHITESPACE_RE.test(ch)) continue;
+    if (CLAUSE_BREAK_PUNCTUATION_RE.test(ch)) {
+      tokens.push(ch);
+      isClauseStart = true;
+      continue;
+    }
+    if (/^[“”‘’《》〈〉（）()、]$/.test(ch)) {
+      tokens.push(ch);
+      continue;
+    }
+    if (isClauseStart) {
+      tokens.push(ch);
+      isClauseStart = false;
+    } else {
+      tokens.push('_');
+    }
+  }
+
+  return tokens.join(' ');
+}

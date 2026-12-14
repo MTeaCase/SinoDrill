@@ -241,3 +241,61 @@ Given a target's FSRS state (`lapses`) and its chronological `review_logs` (`rev
   2. Compute `rawDays = calendarDays(targetDate) - calendarDays(todayCst)`.
   3. Clamp `daysRemaining = max(0, rawDays)`.
   4. Resolve status: `rawDays > 0` → `"upcoming"`; `rawDays == 0` → `"today"`; `rawDays < 0` → `"passed"` (display label `"已开考/已结束"`).
+
+---
+
+## 7. v1.2.1 UX Polish, Anti-Spoiler & Cross-Platform Parity Rules
+
+All rules in this section apply **identically** to Web (`web/`) and Android (`android/`) and are verified via `public/schema/parity_test_vectors.json#v1_2_1_ux_vectors`.
+
+### 7.1 Queue Filtering Before Quota Truncation & Grammar Fallback
+- `buildDailySessionQueue(..., modeFilter)` **MUST filter candidate items by `modeFilter` BEFORE slicing by `remainingReviewBudget` and `remainingNewBudget`**.
+  - Specifically, when `modeFilter == "grammar_drill"`, skip `wordbook.entry_ids` senses completely so `dailyNewLimit` (e.g. 15) is spent exclusively on eligible `drill_ids`.
+  - When `modeFilter == "same_char_compare"`, filter to `compareEligible` senses before applying the daily quota slice.
+- **Empty-Grammar Wordbook Fallback**: If the user launches `grammar_drill` while the active wordbook has `drill_ids.length == 0` (e.g. a pure shici wordbook), the client MUST automatically resolve the first installed wordbook whose `drill_ids.length > 0` (preferring the matching stage `senior`/`junior`) and display a subtle top pill notice (`已自动切换至虚词与语法专项库`), instead of showing a misleading "本轮学习完成 (0 题)".
+
+### 7.2 One-Tap FSRS Advance Flow
+- After submitting an objective answer (`context_choice`, `same_char_compare`, `grammar_drill`, `punctuation_drill`, `dictation_drill`), immediately compute and pre-select the auto-mapped FSRS rating (`Again` / `Hard` / `Good` / `Easy`).
+- The primary footer CTA MUST immediately become **「下一题」** (Web also binds `Enter` / `Space`). Clicking it commits the currently selected rating and advances in **1 tap**.
+- The 4-option FSRS override bar renders as a compact single-row selector (pre-highlighting the recommended rating + next interval) so users can optionally tap to override before advancing, without forcing a 2-step workflow or occluding the explanation panel.
+
+### 7.3 Anti-Spoiler Progressive Hint Protocol
+- **Mode 1 (`context_choice`) — 「字源线索」**:
+  - **NEVER** reveal `sense.mnemonic_tip` before submission (it often states the modern gloss verbatim). Move `sense.mnemonic_tip` exclusively to the post-answer explanation block.
+  - Pre-answer hint MUST draw from non-spoiler cues in order: (1) radical / structural IDS description (`entry.radical`, formatted `entry.ids`) + textbook source work (`sentence.source.work`), (2) `entry.shuowen_raw` excerpt ONLY after masking any substring matching the correct `sense.gloss` or `choice` labels.
+- **Mode 4 (`punctuation_drill`) — Progressive 「思路提示」**:
+  - Each tap reveals **1** unrevealed item from `clue_spans` (`提示 1/N`, `提示 2/N`, ...).
+  - Revealing only the 1st clue is a gentle nudge (`hint_penalty = false` if `clue_spans.length >= 2`); revealing `>= 2` clues (or all clues when `clue_spans.length == 1`) sets `used_hint = true` (capping max rating to `Hard (2)`).
+- **Mode 5B (`dictation_drill` blind write) — Non-Spoiler 「句首/字数提示」**:
+  - Pre-answer hint MUST reveal only the first character of each clause plus blank character slots (`出 _ _ _ _ ， _ _ _ _ _`) and optional structural/radical note — **NEVER** leak the exact answer characters from `error_prone_blanks[].char`.
+
+### 7.4 Mode Guardrails, Pinyin Toggle & Post-Answer Contrast
+- **「太简单 · 斩」 Guardrail**: Display ONLY during standard wordbook vocabulary/grammar sessions (`context_choice`, `same_char_compare`, `grammar_drill`) when NOT in mistake-retest mode. **HIDE** in `mistakes`, `punctuation_drill`, and `dictation_drill`.
+- **Context-Aware Pinyin Toggle**: When `context_pinyin.length == 0` for the current prompt, hide the toggle or disable it with caption `无生僻注音`; never leave an interactive button that produces no visible change. Standardize active/inactive labels to **「隐藏注音 / 显示注音」** across all 5 modes (using proper ruby layout `<RubySentence />` on Web and `RubySentence` on Android).
+- **Retain Unselected Distractors**: After submitting `context_choice` or `grammar_drill`, keep unselected distractors visible in muted/collapsed read-only styling for post-answer comparison rather than deleting them from the DOM/tree.
+- **Reset Streak on Mode Switch**: Switching the top mode switcher (`刷词 / 断句 / 默写`) MUST reset `streakCount = 0`.
+- **Punctuation Hit Target**: In free-slash (`自由插 /`) mode, widen inter-character hit targets to `>= 26px` on Web (`>= 36dp` on Android) or allow tapping the right half of a character to toggle the `/` immediately following it.
+
+### 7.5 Unified Asia/Shanghai Statistics, Core Denominator & Bookmark Stratification
+- **Unified `Asia/Shanghai (UTC+8)` Calendar**: Both the 7-day review activity bar chart and the 04:00 study-day boundary MUST convert `reviewed_at` UTC timestamps to `Asia/Shanghai` (`UTC+08:00`) before bucketing, matching the Exam Countdown timezone. (FSRS-6 internal elapsed-day math remains standard UTC.)
+- **Core Curriculum Denominator Isolation**: Stats "已掌握义项" denominator MUST count ONLY senses belonging to curriculum wordbooks (`entry.wordbook_ids.length > 0`, e.g. `core-exam-v1`). Senses from `extra-shuowen-dict-v1` (`wordbook_ids == []`) MUST NEVER inflate the mastery denominator.
+- **Bookmark Stratification**: Partition saved vocabulary bookmarks (`target_type in ["entry", "sense"]`) into:
+  1. `playableCount`: bookmarks resolving to `>= 1` sense that has `>= 1` sentence (eligible for FSRS 「一键专项重练」). The CTA badge MUST display `playableCount`, NEVER raw total bookmarks.
+  2. `referenceOnlyCount`: non-curriculum / sentence-less bookmarks (e.g., Shuowen-only single chars). Display an explicit badge (`仅查阅 · 不入刷题队列` or lightweight flashcard flip self-check) instead of silently dropping them.
+
+### 7.6 Shared Product Terminology, Pack Subtitle, Annotation-Style Translations & IDS Formatting
+- **User-Facing Copy (De-Jargonized)**:
+  - `Sync Key` → **跨端同步口令**
+  - `Fuzz` → **复习时间随机微调**
+  - `Hard / Good / Easy / Lapses` → **困难 / 良好 / 简单 / 遗忘次数**
+  - `语义演化 DAG（tier 0 → 1）` → **本义 → 引申义演进图谱**
+  - `2×2 实时切换` → **外观主题设置** (only in Settings, removed from Packs bottom)
+  - Hardcoded `10,075 词` → Read dynamically from `registry.json` `counts_preview.entries` (fallback: `万余词条`)
+- **Pack Subtitle Formatter (`formatPackCountsSubtitle`)**: Dynamically join non-zero `counts_preview` fields:
+  - `entries > 0` → `"{entries} 词条"`
+  - `passages > 0` → `"{passages} 篇精读"`
+  - `punctuation_drills > 0` → `"{punctuation_drills} 道断句"`
+  - `dictation_drills > 0` → `"{dictation_drills} 道默写"`
+  - Joined by `" · "` (plus size label). Never render `"0 词条"` for exam/textbook packs.
+- **Annotation-Style Translation Labeling**: Until the 997 legacy textbook-note strings in `core-exam-v1` are rewritten via OTA, any `sentence.translation` matching `/^（[^）]+）/` MUST render its section label as **「课下注释参考」** (stripping the redundant leading `（篇名）` prefix) instead of 「白话译文」.
+- **IDS Structural Formatting**: Map Unicode Ideographic Description Characters (`⿰` 左右结构, `⿱` 上下结构, `⿲` 左中右结构, `⿳` 上中下结构, `⿴` 全包围结构, `⿵` 上三包围, `⿶` 下三包围, `⿷` 左三包围, `⿸` 左上包围, `⿹` 右上包围, `⿺` 左下包围, `⿻` 镶嵌结构) to readable Chinese descriptions (e.g. `⿰亻爱` → `左右结构：亻 + 爱`).

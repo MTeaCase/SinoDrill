@@ -1,0 +1,1601 @@
+{
+  "schema_version": 1,
+  "batch_id": "dict_batch_010",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_dict_wanghaichao_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《望海潮》上片，柳永用“______，______，______。”三句描绘钱塘江岸林木茂密、江潮澎湃如雪以及江面宽阔无边的壮阔气象。",
+      "quote_text": "云树绕堤沙，怒涛卷霜雪，天堑无涯。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "绕",
+          "distractors": [
+            "饶",
+            "娆",
+            "挠"
+          ],
+          "tip": "环绕，从纟；勿误作食字旁“饶”或提手旁“挠”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "涛",
+          "distractors": [
+            "滔",
+            "淘",
+            "逃"
+          ],
+          "tip": "指大波浪，从氵寿声；勿误作“滔”或“淘”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "堑",
+          "distractors": [
+            "渐",
+            "暂",
+            "欠"
+          ],
+          "tip": "天堑指天然壕沟，下为“土”，勿误作“暂”或“渐”。"
+        },
+        {
+          "span": [
+            15,
+            16
+          ],
+          "char": "涯",
+          "distractors": [
+            "崖",
+            "牙",
+            "雅"
+          ],
+          "tip": "指水边、边际，从氵；勿误作山字头的“崖”。"
+        }
+      ],
+      "translation": "高耸入云的树木环绕着堤岸沙路，汹涌的波涛卷起雪白浪花，天然险峻的钱塘江宽广无边。",
+      "source": {
+        "work": "望海潮",
+        "author": "柳永",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "堑",
+          "pinyin": "qiàn",
+          "note": "天堑，天然壕沟，读 qiàn"
+        }
+      ],
+      "tts_text": "云树绕堤沙，怒涛卷霜雪，天堑无涯。",
+      "audio_key": "d_dict_wanghaichao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wanghaichao_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《望海潮》下片开篇，柳永以“______，______，______。”三句总写西湖山水清丽以及金秋丹桂与盛夏芙蕖交映的迷人风光。",
+      "quote_text": "重湖叠巘清嘉，有三秋桂子，十里荷花。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "叠",
+          "distractors": [
+            "碟",
+            "谍",
+            "蝶"
+          ],
+          "tip": "重叠堆积，上为三个“又”，勿误作“蝶”或“碟”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "巘",
+          "distractors": [
+            "献",
+            "岳",
+            "岭"
+          ],
+          "tip": "指山峰，左为“山”右为“献”，注意字形勿写错。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "嘉",
+          "distractors": [
+            "佳",
+            "加",
+            "家"
+          ],
+          "tip": "清嘉意为清秀美好，勿同音误作“佳”或“家”。"
+        }
+      ],
+      "translation": "里外两湖与层层山峰清秀美好，秋天有满山桂花飘香，夏天有十里荷花盛开。",
+      "source": {
+        "work": "望海潮",
+        "author": "柳永",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "重",
+          "pinyin": "chóng",
+          "note": "重湖，读 chóng（不读 zhòng）"
+        },
+        {
+          "index": 3,
+          "char": "巘",
+          "pinyin": "yǎn",
+          "note": "山峰，读 yǎn"
+        }
+      ],
+      "tts_text": "虫湖叠演清嘉，有三秋桂子，十里荷花。",
+      "audio_key": "d_dict_wanghaichao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yangzhouman_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《扬州慢》上片，姜夔以“______，______，______。”三句借荒芜的园林与古树，侧面抒发劫后扬州人对金兵南侵战祸的痛恨与余悸。",
+      "quote_text": "自胡马窥江去后，废池乔木，犹厌言兵。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "窥",
+          "distractors": [
+            "归",
+            "规",
+            "奎"
+          ],
+          "tip": "指偷看、伺机侵犯，上为穴字头，勿误作“归”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "废",
+          "distractors": [
+            "费",
+            "肺",
+            "沸"
+          ],
+          "tip": "荒废、废弃，从广；勿同音误作“费”或“沸”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "厌",
+          "distractors": [
+            "咽",
+            "燕",
+            "宴"
+          ],
+          "tip": "意为厌恶，厂内为“犬”，谨防误写成“咽”。"
+        }
+      ],
+      "translation": "自从金兵南侵退走之后，荒废的池塘与高大的古树，至今还厌恶人们提起那场战争。",
+      "source": {
+        "work": "扬州慢",
+        "author": "姜夔",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "自胡马窥江去后，废池乔木，犹厌言兵。",
+      "audio_key": "d_dict_yangzhouman_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yangzhouman_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《扬州慢》下片，姜夔以“______，______。”两句写昔日名桥虽依旧存在，而水面摇荡、月色凄冷寂寥，强烈寄托昔盛今衰的悲哀。",
+      "quote_text": "二十四桥仍在，波心荡、冷月无声。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "仍",
+          "distractors": [
+            "扔",
+            "任",
+            "认"
+          ],
+          "tip": "意为“依旧、还”，从亻，切勿误作提手旁“扔”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "荡",
+          "distractors": [
+            "汤",
+            "烫",
+            "宕"
+          ],
+          "tip": "波心荡指水波晃动，上为艹，勿误作“汤”或“宕”。"
+        }
+      ],
+      "translation": "二十四桥依然还在，水波在桥下轻轻荡漾，凄冷的月亮却寂静无声。",
+      "source": {
+        "work": "扬州慢",
+        "author": "姜夔",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "二十四桥仍在，波心荡、冷月无声。",
+      "audio_key": "d_dict_yangzhouman_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guancanghai_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《观沧海》中，曹操以“______，______。”两句动静结合，勾勒出海水荡漾起伏、海中峰屿高高矗立的壮阔海景。",
+      "quote_text": "水何澹澹，山岛竦峙。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "澹",
+          "distractors": [
+            "淡",
+            "胆",
+            "担"
+          ],
+          "tip": "形容水波摇动，从氵詹声；勿简写为“淡”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "竦",
+          "distractors": [
+            "耸",
+            "悚",
+            "松"
+          ],
+          "tip": "意为高高地，从立束声；勿同音误作“耸”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "峙",
+          "distractors": [
+            "侍",
+            "持",
+            "特"
+          ],
+          "tip": "指高耸矗立，从山；勿误作“侍”或“持”。"
+        }
+      ],
+      "translation": "海水是多么浩荡摇漾啊，海中的山岛高高耸立在波涛之中。",
+      "source": {
+        "work": "观沧海",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "澹",
+          "pinyin": "dàn",
+          "note": "水波荡漾，读 dàn"
+        },
+        {
+          "index": 7,
+          "char": "竦",
+          "pinyin": "sǒng",
+          "note": "高耸，读 sǒng"
+        }
+      ],
+      "tts_text": "水何澹澹，山岛竦峙。",
+      "audio_key": "d_dict_guancanghai_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_guancanghai_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《观沧海》中，曹操借助奇特想象以“______，______；______，______。”四句写大海仿佛吞吐日、月与银河，展现博大胸襟和统一天下的雄心。",
+      "quote_text": "日月之行，若出其中；星汉灿烂，若出其里。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            12,
+            13
+          ],
+          "char": "灿",
+          "distractors": [
+            "彩",
+            "餐",
+            "惨"
+          ],
+          "tip": "光明耀眼，从火山声；勿误作“惨”或“彩”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "烂",
+          "distractors": [
+            "兰",
+            "蓝",
+            "栏"
+          ],
+          "tip": "从火兰声，表光彩鲜明；勿误作“兰”或“蓝”。"
+        }
+      ],
+      "translation": "太阳和月亮的运行，好像是从大海之中升起；璀璨的银河星光，仿佛是从大海里面涌现。",
+      "source": {
+        "work": "观沧海",
+        "author": "曹操",
+        "dynasty": "东汉末",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "日月之行，若出其中；星汉灿烂，若出其里。",
+      "audio_key": "d_dict_guancanghai_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wenwangchanglingzuoq_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《闻王昌龄左迁龙标遥有此寄》中，李白以“______，______。”两句赋予自然天体以深情，托其将忧思陪伴被贬友人直到遥远荒僻之地。",
+      "quote_text": "我寄愁心与明月，随君直到夜郎西。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "寄",
+          "distractors": [
+            "记",
+            "纪",
+            "既"
+          ],
+          "tip": "意为托付、传递，从宀奇声；勿误作“记”或“既”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "郎",
+          "distractors": [
+            "朗",
+            "狼",
+            "廊"
+          ],
+          "tip": "夜郎为古地名，从阝，切勿误作“朗”或“廊”。"
+        }
+      ],
+      "translation": "我把满腔愁思托付给明亮的月亮，让它伴随着你一直飞到遥远的夜郎以西。",
+      "source": {
+        "work": "闻王昌龄左迁龙标遥有此寄",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "我寄愁心与明月，随君直到夜郎西。",
+      "audio_key": "d_dict_wenwangchanglingzuoq_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_cibeigushanxia_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《次北固山下》颔联，王湾以“______，______。”两句写江水涨满、视野开阔、顺风行船的平野大江之景，气象恢宏。",
+      "quote_text": "潮平两岸阔，风正一帆悬。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "潮",
+          "distractors": [
+            "朝",
+            "嘲",
+            "巢"
+          ],
+          "tip": "指江潮，从氵；勿漏三点水写作“朝”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "阔",
+          "distractors": [
+            "扩",
+            "括",
+            "廓"
+          ],
+          "tip": "宽广，从门活声；勿误作“扩”或“廓”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "悬",
+          "distractors": [
+            "弦",
+            "玄",
+            "旋"
+          ],
+          "tip": "高挂，上为县下为心，切勿漏写下面的心字底。"
+        }
+      ],
+      "translation": "潮水涨平了江面，两岸显得更加宽阔；顺风吹拂，船上的白帆端端正正地高挂着。",
+      "source": {
+        "work": "次北固山下",
+        "author": "王湾",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "潮平两岸阔，风正一帆悬。",
+      "audio_key": "d_dict_cibeigushanxia_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_cibeigushanxia_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《次北固山下》颈联，王湾以“______，______。”两句在景物交替中蕴含新旧事物更迭的深刻哲理，给人乐观积极之感。",
+      "quote_text": "海日生残夜，江春入旧年。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "生",
+          "distractors": [
+            "升",
+            "声",
+            "胜"
+          ],
+          "tip": "指海面红日诞生，统编版作“生”，勿同音误作“升”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "残",
+          "distractors": [
+            "惨",
+            "浅",
+            "践"
+          ],
+          "tip": "残夜指将尽的黑夜，从歹戋声；勿误作“浅”。"
+        }
+      ],
+      "translation": "夜幕还未完全褪去，海上红日已经升起；旧年尚未结束，江上已提前迎来春意。",
+      "source": {
+        "work": "次北固山下",
+        "author": "王湾",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "海日生残夜，江春入旧年。",
+      "audio_key": "d_dict_cibeigushanxia_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_tianjingshaqiusi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《天净沙·秋思》开篇，马致远以“______，______，______。”三句连用九种意象，仅以名词叠加便勾勒出凄清萧瑟的深秋羁旅图。",
+      "quote_text": "枯藤老树昏鸦，小桥流水人家，古道西风瘦马。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "藤",
+          "distractors": [
+            "滕",
+            "腾",
+            "疼"
+          ],
+          "tip": "指枯藤植物，从艹；切勿误作“腾”或“疼”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "昏",
+          "distractors": [
+            "婚",
+            "浑",
+            "魂"
+          ],
+          "tip": "昏鸦指黄昏归巢的乌鸦，从氏日；勿误作“婚”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "鸦",
+          "distractors": [
+            "鸭",
+            "芽",
+            "牙"
+          ],
+          "tip": "鸟名，左牙右鸟；勿误作“鸭”或“芽”。"
+        },
+        {
+          "span": [
+            18,
+            19
+          ],
+          "char": "瘦",
+          "distractors": [
+            "搜",
+            "艘",
+            "受"
+          ],
+          "tip": "从疒叟声，指马瘦弱；勿误作“搜”或“艘”。"
+        }
+      ],
+      "translation": "枯萎的藤蔓缠绕着老树，黄昏时分栖息着乌鸦；小桥下流水潺潺，旁边有人家；古老的道路上西风呼啸，一匹瘦弱的马艰难前行。",
+      "source": {
+        "work": "天净沙·秋思",
+        "author": "马致远",
+        "dynasty": "元",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "枯藤老树昏鸦，小桥流水人家，古道西风瘦马。",
+      "audio_key": "d_dict_tianjingshaqiusi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_emeishanyuege_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《峨眉山月歌》后两句，李白以“______，______。”两句连缀三个地名，写出连夜行舟轻快疾速以及对故人、故乡的深深依恋。",
+      "quote_text": "夜发清溪向三峡，思君不见下渝州。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "溪",
+          "distractors": [
+            "蹊",
+            "西",
+            "稀"
+          ],
+          "tip": "清溪为地名，从氵；勿同音误作“西”或“稀”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "峡",
+          "distractors": [
+            "狭",
+            "侠",
+            "挟"
+          ],
+          "tip": "三峡指长江三峡，从山；勿误作“狭”或“侠”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "渝",
+          "distractors": [
+            "瑜",
+            "榆",
+            "愉"
+          ],
+          "tip": "渝州指今重庆一带，从氵；勿误作“榆”或“愉”。"
+        }
+      ],
+      "translation": "连夜从清溪出发驶向三峡，思念你却不能相见，只好顺流而下前往渝州。",
+      "source": {
+        "work": "峨眉山月歌",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "夜发清溪向三峡，思君不见下渝州。",
+      "audio_key": "d_dict_emeishanyuege_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiangnanfengliguinia_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《江南逢李龟年》后两句，杜甫以“______，______。”两句将个人晚年漂泊之叹与家国盛衰之痛融为一体，余韵深沉。",
+      "quote_text": "正是江南好风景，落花时节又逢君。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "逢",
+          "distractors": [
+            "峰",
+            "蜂",
+            "缝"
+          ],
+          "tip": "意为相遇、重逢，从辶；勿误作“峰”或“缝”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "君",
+          "distractors": [
+            "军",
+            "均",
+            "钧"
+          ],
+          "tip": "对友人的尊称，下为“口”，勿同音误作“军”。"
+        }
+      ],
+      "translation": "如今正值江南最美好的风景，没想到在这落花纷飞的时节又与你重逢。",
+      "source": {
+        "work": "江南逢李龟年",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "正是江南好风景，落花时节又逢君。",
+      "audio_key": "d_dict_jiangnanfengliguinia_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_yeyujibei_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《夜雨寄北》后两句，李商隐以“______，______。”两句设想未来团聚时共度良夜、追述今宵雨夜孤寂思念的温馨场景。",
+      "quote_text": "何当共剪西窗烛，却话巴山夜雨时。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "剪",
+          "distractors": [
+            "煎",
+            "践",
+            "见"
+          ],
+          "tip": "意为剪去灯芯，下为“刀”；勿误作火底的“煎”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "烛",
+          "distractors": [
+            "浊",
+            "筑",
+            "逐"
+          ],
+          "tip": "指蜡烛，从火虫声；勿同音误作“浊”或“筑”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "却",
+          "distractors": [
+            "雀",
+            "鹊",
+            "确"
+          ],
+          "tip": "此处意为“回头、再”，右为卩，勿误作“确”。"
+        }
+      ],
+      "translation": "什么时候才能与你一起在西窗下剪烛夜谈，再回味今天在巴山听着夜雨思念你的情景呢。",
+      "source": {
+        "work": "夜雨寄北",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "何当共剪西窗烛，却话巴山夜雨时。",
+      "audio_key": "d_dict_yeyujibei_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_qiuciqiyi_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《秋词（其一）》后两句，刘禹锡以“______，______。”两句借奋飞冲天的禽鸟意象，抒发诗人虽遭贬谪却昂扬豪迈、雅兴激荡的乐观胸襟。",
+      "quote_text": "晴空一鹤排云上，便引诗情到碧霄。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "晴",
+          "distractors": [
+            "情",
+            "清",
+            "青"
+          ],
+          "tip": "指天气晴朗，从日；勿同音误作“情”或“清”。"
+        },
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "鹤",
+          "distractors": [
+            "雀",
+            "贺",
+            "壑"
+          ],
+          "tip": "鸟名，右为“鸟”，切勿误写为“雀”或“贺”。"
+        },
+        {
+          "span": [
+            14,
+            15
+          ],
+          "char": "霄",
+          "distractors": [
+            "宵",
+            "销",
+            "消"
+          ],
+          "tip": "碧霄指蓝天高空，从雨；“宵”从宀，指夜晚。"
+        }
+      ],
+      "translation": "晴朗的天空中一只仙鹤冲破云层直上青天，顺势把诗人的满腔诗情也引向了高远的蓝天。",
+      "source": {
+        "work": "秋词（其一）",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "晴空一鹤排云上，便引诗情到碧霄。",
+      "audio_key": "d_dict_qiuciqiyi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_shiyiyuesirifengyuda_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《十一月四日风雨大作（其二）》后两句，陆游以“______，______。”两句写自己年老病卧闻窗外风雨而梦回沙场，展现了深沉炽热的爱国热忱。",
+      "quote_text": "夜阑卧听风吹雨，铁马冰河入梦来。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "阑",
+          "distractors": [
+            "栏",
+            "兰",
+            "蓝"
+          ],
+          "tip": "夜阑指夜将尽，从门；勿误作木旁的“栏”。"
+        },
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "卧",
+          "distractors": [
+            "握",
+            "沃",
+            "我"
+          ],
+          "tip": "意为躺卧，左臣右卜；勿误作“握”或“沃”。"
+        }
+      ],
+      "translation": "深夜我独自躺卧在床，听着窗外风雨呼啸，披甲的战马和冰封的河流都闯进了我的梦里。",
+      "source": {
+        "work": "十一月四日风雨大作（其二）",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "夜阑卧听风吹雨，铁马冰河入梦来。",
+      "audio_key": "d_dict_shiyiyuesirifengyuda_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_tongguan_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《潼关》后两句，谭嗣同以“______，______。”两句借奔腾不羁的河水与雄浑峻峭的群山，表达渴望冲破束缚、昂扬向上的少年豪情。",
+      "quote_text": "河流大野犹嫌束，山入潼关不解平。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "犹",
+          "distractors": [
+            "由",
+            "尤",
+            "油"
+          ],
+          "tip": "意为“还、仍然”，从犭；勿漏偏旁写作“尤”。"
+        },
+        {
+          "span": [
+            5,
+            6
+          ],
+          "char": "嫌",
+          "distractors": [
+            "谦",
+            "赚",
+            "廉"
+          ],
+          "tip": "嫌弃狭窄束缚，从女；勿误作“谦”或“廉”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "潼",
+          "distractors": [
+            "童",
+            "瞳",
+            "彤"
+          ],
+          "tip": "潼关为陕西东门要塞，从氵；勿误作“童”或“瞳”。"
+        }
+      ],
+      "translation": "黄河奔流在广阔的原野上还嫌受束缚，群山进入潼关一带仍不愿变得平缓。",
+      "source": {
+        "work": "潼关",
+        "author": "谭嗣同",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "河流大野犹嫌束，山入潼关不解平。",
+      "audio_key": "d_dict_tongguan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dengyouzhoutaige_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《登幽州台歌》末两句，陈子昂以“______，______！”两句直抒胸臆，表现诗人在浩瀚时空面前孤寂悲凉、怀才不遇的慷慨悲慨。",
+      "quote_text": "念天地之悠悠，独怆然而涕下！",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "悠",
+          "distractors": [
+            "幽",
+            "优",
+            "忧"
+          ],
+          "tip": "形容时间久远、空间辽阔，从心；勿误作“幽”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "怆",
+          "distractors": [
+            "苍",
+            "沧",
+            "疮"
+          ],
+          "tip": "怆然指悲伤的样子，从忄；勿误作“苍”或“疮”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "涕",
+          "distractors": [
+            "梯",
+            "剃",
+            "体"
+          ],
+          "tip": "此处指眼泪，从氵；勿误作“梯”或“体”。"
+        }
+      ],
+      "translation": "想到天地如此久远辽阔，我独自悲伤感叹，不禁热泪滚滚而下！",
+      "source": {
+        "work": "登幽州台歌",
+        "author": "陈子昂",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "怆",
+          "pinyin": "chuàng",
+          "note": "悲伤，读 chuàng"
+        }
+      ],
+      "tts_text": "念天地之悠悠，独怆然而涕下！",
+      "audio_key": "d_dict_dengyouzhoutaige_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wangyue_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《望岳》颔联，杜甫以“______，______。”两句赞叹泰山神奇秀丽，且因山势高峻遮蔽阳光而使山南山北呈现出明暗不同的晨昏之景。",
+      "quote_text": "造化钟神秀，阴阳割昏晓。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "钟",
+          "distractors": [
+            "衷",
+            "中",
+            "终"
+          ],
+          "tip": "意为“聚集”，统编版作金字旁的“钟”，勿误作“衷”。"
+        },
+        {
+          "span": [
+            8,
+            9
+          ],
+          "char": "割",
+          "distractors": [
+            "歌",
+            "哥",
+            "搁"
+          ],
+          "tip": "如刀割般划分明暗，右为“刂”，勿漏偏旁。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "昏",
+          "distractors": [
+            "婚",
+            "浑",
+            "混"
+          ],
+          "tip": "指黄昏与拂晓，从日；勿误作“婚”或“混”。"
+        }
+      ],
+      "translation": "大自然把所有神奇秀丽都聚集在泰山，山南山北被分割成黄昏与拂晓两种光景。",
+      "source": {
+        "work": "望岳",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "造化钟神秀，阴阳割昏晓。",
+      "audio_key": "d_dict_wangyue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_wangyue_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《望岳》尾联，杜甫以“______，______。”两句表达不畏艰险、勇攀高峰并俯视群伦的雄心壮志，千古传诵。",
+      "quote_text": "会当凌绝顶，一览众山小。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            2,
+            3
+          ],
+          "char": "凌",
+          "distractors": [
+            "陵",
+            "临",
+            "龄"
+          ],
+          "tip": "意为登上、越过，从冫；勿误作左耳旁“陵”或“临”。"
+        },
+        {
+          "span": [
+            7,
+            8
+          ],
+          "char": "览",
+          "distractors": [
+            "揽",
+            "缆",
+            "栏"
+          ],
+          "tip": "指纵目观看，下为“见”；勿误作提手旁的“揽”。"
+        }
+      ],
+      "translation": "我一定要登上泰山的最高峰，俯瞰周围的群山都会显得那么渺小。",
+      "source": {
+        "work": "望岳",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "会当凌绝顶，一览众山小。",
+      "audio_key": "d_dict_wangyue_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_dengfeilaifeng_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《登飞来峰》后两句，王安石以“______，______。”两句借登高望远之景阐明深刻哲理：站得高才能看得远，不被眼前表象或阻碍所迷惑。",
+      "quote_text": "不畏浮云遮望眼，自缘身在最高层。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            1,
+            2
+          ],
+          "char": "畏",
+          "distractors": [
+            "慰",
+            "为",
+            "未"
+          ],
+          "tip": "意为畏惧、害怕，上田下兀，勿漏画或误作“慰”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "遮",
+          "distractors": [
+            "折",
+            "者",
+            "哲"
+          ],
+          "tip": "遮挡视线，从辶；勿漏走之底写作“者”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "缘",
+          "distractors": [
+            "原",
+            "圆",
+            "源"
+          ],
+          "tip": "意为“因为”，统编版作绞丝旁的“缘”，勿误作“原”。"
+        }
+      ],
+      "translation": "不怕浮云遮挡住远望的目光，只因为我自己正站在最高的顶层。",
+      "source": {
+        "work": "登飞来峰",
+        "author": "王安石",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "不畏浮云遮望眼，自缘身在最高层。",
+      "audio_key": "d_dict_dengfeilaifeng_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_youshanxicun_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《游山西村》颔联，陆游以“______，______。”两句既写山间行路曲折陡然开朗之趣，又蕴含困境中往往孕育新希望的人生哲理。",
+      "quote_text": "山重水复疑无路，柳暗花明又一村。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            3,
+            4
+          ],
+          "char": "复",
+          "distractors": [
+            "覆",
+            "负",
+            "赴"
+          ],
+          "tip": "意为重复、曲折，无“覀”头，勿误写为“覆”。"
+        },
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "疑",
+          "distractors": [
+            "拟",
+            "凝",
+            "宜"
+          ],
+          "tip": "怀疑没有路，注意左部不是“矢”或“扌”。"
+        },
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "暗",
+          "distractors": [
+            "岸",
+            "案",
+            "按"
+          ],
+          "tip": "指柳荫浓密昏暗，从日；勿同音误作“岸”或“案”。"
+        }
+      ],
+      "translation": "山峦重叠、水流曲折，正怀疑前面没有了路，忽然柳荫浓密、鲜花明艳处又出现了一个村庄。",
+      "source": {
+        "work": "游山西村",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "重",
+          "pinyin": "chóng",
+          "note": "重叠，读 chóng（不读 zhòng）"
+        }
+      ],
+      "tts_text": "山虫水复疑无路，柳暗花明又一村。",
+      "audio_key": "d_dict_youshanxicun_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_youshanxicun_002",
+      "genre": "poetry",
+      "scenario_prompt": "在《游山西村》颈联，陆游以“______，______。”两句描绘南宋农村春祭前夕管乐喧闹、村民质朴淳厚的昔日民俗画卷。",
+      "quote_text": "箫鼓追随春社近，衣冠简朴古风存。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            0,
+            1
+          ],
+          "char": "箫",
+          "distractors": [
+            "萧",
+            "宵",
+            "消"
+          ],
+          "tip": "乐器名，从竹；切勿误作草字头的“萧”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "简",
+          "distractors": [
+            "俭",
+            "检",
+            "拣"
+          ],
+          "tip": "简朴指简洁朴素，从竹；勿误作“俭”或“检”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "朴",
+          "distractors": [
+            "扑",
+            "仆",
+            "普"
+          ],
+          "tip": "朴素，从木卜声；勿误作提手旁的“扑”。"
+        }
+      ],
+      "translation": "吹箫打鼓的队伍往来相随，春社祭日临近；村民衣着简洁朴素，依然保留着古代淳厚的风俗。",
+      "source": {
+        "work": "游山西村",
+        "author": "陆游",
+        "dynasty": "南宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "箫鼓追随春社近，衣冠简朴古风存。",
+      "audio_key": "d_dict_youshanxicun_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jihaizashiqiwu_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《己亥杂诗（其五）》后两句，龚自珍以“______，______。”两句借自然凋零物反哺新芽之理，表明自己虽辞官离京仍心系国家、甘于奉献的精神。",
+      "quote_text": "落红不是无情物，化作春泥更护花。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            9,
+            10
+          ],
+          "char": "作",
+          "distractors": [
+            "做",
+            "座",
+            "坐"
+          ],
+          "tip": "化作意为变成，从亻乍声；勿误作“做”或“坐”。"
+        },
+        {
+          "span": [
+            11,
+            12
+          ],
+          "char": "泥",
+          "distractors": [
+            "妮",
+            "拟",
+            "逆"
+          ],
+          "tip": "指春天的泥土，从氵；勿误作“拟”或“妮”。"
+        }
+      ],
+      "translation": "飘落的红花并不是冷酷无情之物，化作春天的泥土后还要继续滋养保护鲜花。",
+      "source": {
+        "work": "己亥杂诗（其五）",
+        "author": "龚自珍",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "落红不是无情物，化作春泥更护花。",
+      "audio_key": "d_dict_jihaizashiqiwu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_poqinhuai_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《泊秦淮》后两句，杜牧以“______，______。”两句表面责备歌女不解兴亡之悲，实则辛辣讽刺沉溺享乐、不顾国家安危的晚唐统治者。",
+      "quote_text": "商女不知亡国恨，隔江犹唱后庭花。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "亡",
+          "distractors": [
+            "忘",
+            "妄",
+            "王"
+          ],
+          "tip": "指国家灭亡，勿多写心字底误作“忘”。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "犹",
+          "distractors": [
+            "由",
+            "尤",
+            "油"
+          ],
+          "tip": "意为“还、仍然”，从犭；勿漏偏旁写作“尤”。"
+        },
+        {
+          "span": [
+            13,
+            14
+          ],
+          "char": "庭",
+          "distractors": [
+            "亭",
+            "停",
+            "廷"
+          ],
+          "tip": "《玉树后庭花》从广，切勿误作“廷”或“亭”。"
+        }
+      ],
+      "translation": "歌女们并不知道亡国的悲恨，隔着秦淮河水仍然在歌唱着亡国之曲《后庭花》。",
+      "source": {
+        "work": "泊秦淮",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "商女不知亡国恨，隔江犹唱后庭花。",
+      "audio_key": "d_dict_poqinhuai_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_dict_jiasheng_001",
+      "genre": "poetry",
+      "scenario_prompt": "在《贾生》后两句，李商隐以“______，______。”两句辛辣讽刺汉文帝虽半夜倾听贤臣之言，却只顾询问虚妄神鬼而忽视天下民生大计。",
+      "quote_text": "可怜夜半虚前席，不问苍生问鬼神。",
+      "error_prone_blanks": [
+        {
+          "span": [
+            4,
+            5
+          ],
+          "char": "虚",
+          "distractors": [
+            "须",
+            "需",
+            "徐"
+          ],
+          "tip": "虚前席指白白向前挪动坐席，勿误作“须”或“需”。"
+        },
+        {
+          "span": [
+            6,
+            7
+          ],
+          "char": "席",
+          "distractors": [
+            "习",
+            "夕",
+            "息"
+          ],
+          "tip": "指坐席，广下从廿从巾；谨防错写内部笔画。"
+        },
+        {
+          "span": [
+            10,
+            11
+          ],
+          "char": "苍",
+          "distractors": [
+            "沧",
+            "仓",
+            "创"
+          ],
+          "tip": "苍生指天下百姓，从艹；勿误作三点水的“沧”。"
+        }
+      ],
+      "translation": "可惜汉文帝半夜白白把坐席向前挪动，不询问天下百姓的疾苦，反而只顾询问鬼神之事。",
+      "source": {
+        "work": "贾生",
+        "author": "李商隐",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "可怜夜半虚前席，不问苍生问鬼神。",
+      "audio_key": "d_dict_jiasheng_001",
+      "verified": true
+    }
+  ]
+}

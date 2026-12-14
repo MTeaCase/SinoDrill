@@ -66,3 +66,56 @@ export function getTextbookShortLabel(volume: string | undefined | null): string
   if (!volume) return '';
   return TEXTBOOK_SHORT_LABELS[volume] ?? volume;
 }
+
+export interface PackCountsPreviewInput {
+  entries?: number;
+  passages?: number;
+  punctuation_drills?: number;
+  dictation_drills?: number;
+}
+
+/**
+ * Dynamically formats `registry.json` `counts_preview` fields into a readable Chinese summary,
+ * never emitting misleading "0 词条" subtitles for exam or textbook packs.
+ */
+export function formatPackCountsSubtitle(
+  countsPreview?: PackCountsPreviewInput | null
+): string {
+  if (!countsPreview) return '';
+  const parts: string[] = [];
+  if ((countsPreview.entries ?? 0) > 0) {
+    parts.push(`${Number(countsPreview.entries).toLocaleString('en-US')} 词条`);
+  }
+  if ((countsPreview.passages ?? 0) > 0) {
+    parts.push(`${Number(countsPreview.passages).toLocaleString('en-US')} 篇精读`);
+  }
+  if ((countsPreview.punctuation_drills ?? 0) > 0) {
+    parts.push(`${Number(countsPreview.punctuation_drills).toLocaleString('en-US')} 道断句`);
+  }
+  if ((countsPreview.dictation_drills ?? 0) > 0) {
+    parts.push(`${Number(countsPreview.dictation_drills).toLocaleString('en-US')} 道默写`);
+  }
+  return parts.join(' · ');
+}
+
+const ANNOTATION_STYLE_TRANSLATION_RE = /^（[^）]+）\s*/;
+
+export interface FormattedTranslationDisplay {
+  isAnnotationNote: boolean;
+  label: '课下注释参考' | '白话译文';
+  displayText: string;
+}
+
+/**
+ * Detects legacy annotation-style `（篇名）...` translation strings in core-exam-v1 and
+ * labels them accurately as textbook annotation references while stripping redundant prefixes.
+ */
+export function formatTranslationDisplay(translation: string): FormattedTranslationDisplay {
+  const trimmed = translation.trim();
+  const isAnnotationNote = ANNOTATION_STYLE_TRANSLATION_RE.test(trimmed);
+  return {
+    isAnnotationNote,
+    label: isAnnotationNote ? '课下注释参考' : '白话译文',
+    displayText: isAnnotationNote ? trimmed.replace(ANNOTATION_STYLE_TRANSLATION_RE, '').trim() : trimmed,
+  };
+}
