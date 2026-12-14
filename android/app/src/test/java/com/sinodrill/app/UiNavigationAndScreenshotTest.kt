@@ -877,8 +877,9 @@ class UiNavigationAndScreenshotTest {
         currentThemeStyle = ThemeStyle.MINIMAL
         currentColorMode = ColorMode.DARK
         activeScreen = "settings"
-        composeRule.onNodeWithText("跨端同步口令（24–128位）").assertIsDisplayed()
+        composeRule.onNodeWithText("外观主题设置").assertIsDisplayed()
         capturePng("09b_settings_minimal_dark.png")
+        composeRule.onNodeWithText("跨端同步口令（24–128位）").performScrollTo().assertIsDisplayed()
 
         currentThemeStyle = ThemeStyle.PAPER
         currentColorMode = ColorMode.LIGHT
