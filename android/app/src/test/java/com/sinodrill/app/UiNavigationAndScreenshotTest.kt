@@ -454,7 +454,7 @@ class UiNavigationAndScreenshotTest {
         activeThemeStyle = ThemeStyle.PAPER
         activeColorMode = ColorMode.LIGHT
         composeRule.onNodeWithTag("nav_tab_刷题").performClick()
-        composeRule.onNodeWithText("SinoDrill 文言精练").assertIsDisplayed()
+        composeRule.onNodeWithText("SinoDrill 文言精练").performScrollTo().assertIsDisplayed()
     }
 
     @Test

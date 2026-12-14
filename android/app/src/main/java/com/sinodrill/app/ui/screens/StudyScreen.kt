@@ -655,7 +655,7 @@ fun StudyScreenContent(
                 else -> {
                     val q = state.question
                     val scrollState = rememberScrollState()
-                    LaunchedEffect(state.cursor, state.hasSubmitted) {
+                    LaunchedEffect(state.cursor) {
                         scrollState.animateScrollTo(0)
                     }
 
