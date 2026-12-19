@@ -74,7 +74,7 @@ class QuizEngineAndPackTest {
         val registry = json.decodeFromString<PackRegistry>(
             packsDir.resolve("registry.json").readText(Charsets.UTF_8)
         )
-        assertEquals(14, registry.packs.size)
+        assertEquals(15, registry.packs.size)
 
         var coreEntries = 0
         var coreSenses = 0
@@ -85,6 +85,8 @@ class QuizEngineAndPackTest {
         var totalDrills = 0
         var totalPunctDrills = 0
         var totalDictDrills = 0
+        var totalTransDrills = 0
+        var totalCultDrills = 0
         var totalPassages = 0
         var totalAnnotations = 0
         var totalSeals = 0
@@ -111,7 +113,7 @@ class QuizEngineAndPackTest {
                 when (shard.kind) {
                     "wordbooks" -> {
                         val wb = json.decodeFromString<WordbooksShard>(raw)
-                        if (regItem.packId == "extra-shuowen-dict-v1" || regItem.packId == "extra-exam-v1") {
+                        if (regItem.packId == "extra-shuowen-dict-v1" || regItem.packId == "extra-exam-v1" || regItem.packId == "extra-exam-v2") {
                             assertTrue(wb.wordbooks.isEmpty())
                         } else {
                             assertTrue(wb.wordbooks.isNotEmpty())
@@ -215,6 +217,26 @@ class QuizEngineAndPackTest {
                             assertTrue("Empty path_d for $k", g.pathD.isNotBlank())
                         }
                     }
+                    "translation_drills" -> {
+                        val shardData = json.decodeFromString<com.sinodrill.app.core.model.TranslationDrillsShard>(raw)
+                        totalTransDrills += shardData.drills.size
+                        for (d in shardData.drills) {
+                            assertTrue("scoring_points invalid in ${d.drillId}", d.scoringPoints.size in 2..4)
+                            for (sp in d.scoringPoints) {
+                                val actual = UnicodeSpan.sliceByCodePoints(d.sourceText, sp.span).slice
+                                assertEquals("scoring_point mismatch in ${d.drillId}", sp.term, actual)
+                                assertEquals(3, sp.distractors.size)
+                            }
+                        }
+                    }
+                    "culture_drills" -> {
+                        val shardData = json.decodeFromString<com.sinodrill.app.core.model.CultureDrillsShard>(raw)
+                        totalCultDrills += shardData.drills.size
+                        for (d in shardData.drills) {
+                            assertEquals(4, d.options.size)
+                            assertEquals(1, d.options.count { it.isCorrect })
+                        }
+                    }
                 }
             }
         }
@@ -228,6 +250,8 @@ class QuizEngineAndPackTest {
         assertEquals(109, totalDrills)
         assertEquals(250, totalPunctDrills)
         assertEquals(300, totalDictDrills)
+        assertEquals(250, totalTransDrills)
+        assertEquals(250, totalCultDrills)
         assertEquals(101, totalPassages)
         assertEquals(5590, totalAnnotations)
         assertEquals(241, totalSeals)
