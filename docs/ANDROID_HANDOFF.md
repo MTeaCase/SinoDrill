@@ -272,3 +272,31 @@ Keep Android 100% behaviorally and visually aligned with Web per [QUIZ_ENGINE_SP
    - Prioritize exact-syllable pinyin matches in `LexiconViewModels.kt` / `StudyRepository.kt` and handle uninstalled/missing passage or entry IDs gracefully without infinite loading.
 5. **JUnit + Robolectric Verification**:
    - Assert 100% pass on `parity_test_vectors.json#v1_2_1_ux_vectors` and refresh Robolectric screenshot checks for dark `ThemeSwitcherCard`, `StudyScreen` compact footer, and `WordbooksScreen` `extra-exam-v1` subtitle.
+
+---
+
+## 11. v1.3.0 5-Tab Restructure, Room Migration, Learn Module, Privacy Consent & `extra-exam-v2`
+
+Bump `versionCode = 10300`, `versionName = "1.3.0"`. Follow [QUIZ_ENGINE_SPEC.md §8](./QUIZ_ENGINE_SPEC.md), [COPYWRITING_STYLE_GUIDE.md](./COPYWRITING_STYLE_GUIDE.md), `public/schema/fsrs_config.json`, `public/schema/badges_config.json`, and `public/legal/privacy_policy.json`.
+
+### 11.1 Non-Destructive Room Migration & Asset Sync
+- Bump `SinoDrillDatabase` with an explicit `Migration` (NEVER destructive) adding two content tables with no foreign keys from `drill_states`:
+  - `translation_drills` (`drillId`, `packId`, `sourceText`, `referenceTranslation`, `scoringPointsJson`, `sourceWork`, `sourceAuthor`, `sourceDynasty`, `textbookVolume`, `isTextbook`, `stageTagsJson`, `difficulty`, `contextPinyinJson`, `ttsText`, `audioKey`, `verified`)
+  - `culture_drills` (`drillId`, `packId`, `subtype`, `category`, `term`, `summary`, `prompt`, `contextSentence`, `highlightSpanJson`, `optionsJson`, `explanation`, `mnemonicTip`, `sourceWork`, `sourceAuthor`, `sourceDynasty`, `textbookVolume`, `isTextbook`, `stageTagsJson`, `difficulty`, `contextPinyinJson`, `ttsText`, `audioKey`, `verified`)
+- Extend Gradle asset sync to copy `../public/schema/badges_config.json` and `../public/legal/privacy_policy.json` into APK assets (do NOT bundle `extra-exam-v2`—it stays `bundled: false` on-demand via `PackDownloadWorker`).
+
+### 11.2 New 5-Tab Scaffold (`SinoDrillAppScaffold.kt`)
+Update bottom `NavigationBar` to **`练习 ｜ 学习 ｜ 词典 ｜ 统计 ｜ 我的`** (remove top-right settings gear on Practice Home):
+1. **练习 (`PracticeHomeScreen`)**: Top segmented toggle **「综合模式 ｜ 专项练习」**, yesterday-learned reminder banner, in-place **Quota ModalBottomSheet** (tapping daily quota tile or 「调配额」), switch-wordbook/shelf sheet/route, comprehensive module chips (default `vocab_core`, toggleable exam modules at `dailyMixedExamPerMode` each), and clean 2-column 专项练习 grid (remove duplicate Lexicon/Passage cards).
+2. **学习 (`LearnScreen`)**: Three sub-tabs — **文言字词** (5-word card learning → 「学会了，明天复习」 / 「已熟悉，跳过」 + optional 「趁热练 5 题」), **文化常识** (6-category directory + card learning), and **课文精读** (merges `PassagesScreen` seamlessly).
+3. **词典 (`LexiconScreen`)**: Existing lexicon + FTS5 Shuowen lookup + bookmarks entry.
+4. **统计 (`StatsScreen`)**: Beijing-time 7-day chart, mastery progress, **14 offline ancient-seal Learning Badges** (`badges_config.json` + unlock snackbar/toast), and mistake notebook.
+5. **我的 (`ProfileSettingsScreen`)**: Upgraded personal center housing Exam Goal, Appearance, Study & Review settings (`showFsrsRatingBar` default `false`), Wordbook & Offline Pack manager (`WordbooksScreen`), Bookmarks, Cloud Sync & SAF Backup, offline **《隐私协议》** viewer, Open-Source License, and Update checker.
+
+### 11.3 Daily FSRS, Study 5-Mode Bar, Privacy First-Launch Dialog & Copywriting Audit
+- Upgrade `FsrsEngine.kt` to `fsrs-6-v2-daily` (`enableShortTerm = false`, `>= 1` day intervals, zero `分钟/小时` previews, same-session retry on `Again (1)` without duplicate `review_logs`); hide the 4-button rating bar when `showFsrsRatingBar == false`.
+- Update `StudyScreen.kt` top bar to a **horizontally scrollable single-row 5-mode pill strip** (`字词 / 断句 / 默写 / 翻译 / 常识`) + **1 compact scope pill** (`高中 · 必修上 ▾`) opening a 2-level stage + volume/category `ModalBottomSheet`.
+- Implement `TranslationDrillCard` (6A blanks + 6B self-eval) and `CultureDrillCard` (`concept_choice` + `error_spot`), plus an inline **one-tap download card** when `extra-exam-v2` is uninstalled.
+- **First-Launch Privacy Consent Dialog (Android only)**: When `privacyAcceptedVersion < 1`, show a non-dismissible consent dialog on launch with summary from `privacy_policy.json`, expandable full text, 「同意并继续」 (persists `privacyAcceptedVersion = 1` in DataStore), and 「暂不同意并退出」 (`finishAffinity()`).
+- Full-app copywriting audit per `docs/COPYWRITING_STYLE_GUIDE.md` (zero developer jargon, zero AI-slop phrasing).
+- **JUnit + Robolectric**: Assert 100% pass on `parity_test_vectors.json#v1_3_0_vectors` and refresh Robolectric visual screenshot checks for the new 5-Tab scaffold, Learn card flow, Quota BottomSheet, Badges wall, and Privacy dialog.

@@ -1,0 +1,1288 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_003",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_exm_zhuangyuan",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "状元",
+      "summary": "古代科举制度中，殿试考取第一名的进士称为“状元”，又称“鼎元”或“殿元”。唐代称考中进士第一名为状元，明清时期殿试一甲第一名固定称状元。",
+      "prompt": "下列对古代科举常识“状元”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "明清时期科举殿试中取得一甲第一名的考生称“状元”。",
+          "is_correct": true,
+          "item_note": "正确。明清殿试一甲前三名依次为状元、榜眼、探花。"
+        },
+        {
+          "key": "B",
+          "text": "明清时期乡试考中第一名的举人通常被尊称为“状元”。",
+          "is_correct": false,
+          "item_note": "错误。乡试第一名称“解元”，而非“状元”。"
+        },
+        {
+          "key": "C",
+          "text": "明清时期会试考中第一名的贡士通常被尊称为“状元”。",
+          "is_correct": false,
+          "item_note": "错误。会试第一名称“会元”，而非“状元”。"
+        },
+        {
+          "key": "D",
+          "text": "古代所有科举考试都允许连续三次考取状元称“三元及第”。",
+          "is_correct": false,
+          "item_note": "错误。“连中三元”指乡试解元、会试会元、殿试状元。"
+        }
+      ],
+      "explanation": "明清科举分童试、乡试、会试、殿试四级，其中最高一级“殿试”一甲第一名称“状元”，第二名称“榜眼”，第三名称“探花”，合称“三鼎甲”。乡试第一称解元，会试第一称会元。",
+      "mnemonic_tip": "乡解会会殿状元，一甲三人称鼎甲。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "状元",
+      "audio_key": "d_cult_exm_zhuangyuan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_yuanri",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "元日",
+      "summary": "古代称农历正月初一为“元日”，又称“元旦”“元正”“岁首”。这一天标志着新的一年的开始，传统习俗有放爆竹、喝屠苏酒、贴春联、拜年等。",
+      "prompt": "下列对古代节日常识“元日”的解说，正确的一项是？",
+      "context_sentence": "爆竹声中一岁除，春风送暖入屠苏。",
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“元日”指农历正月十五，又称上元节，有赏灯习俗。",
+          "is_correct": false,
+          "item_note": "错误。农历正月十五是元宵节（上元节），不是元日。"
+        },
+        {
+          "key": "B",
+          "text": "“元日”指农历正月初一，是古代新的一年的第一天。",
+          "is_correct": true,
+          "item_note": "正确。正月初一为一年之始，古称元日、元旦、正旦。"
+        },
+        {
+          "key": "C",
+          "text": "“元日”指农历腊月三十，是古代辞旧迎新的岁末之夜。",
+          "is_correct": false,
+          "item_note": "错误。腊月最后一天（二十九或三十）的夜晚叫“除夕”。"
+        },
+        {
+          "key": "D",
+          "text": "“元日”专指公历一月一日，自汉代起便沿用这一名称。",
+          "is_correct": false,
+          "item_note": "错误。公历“元旦”是近代才确立的，古代元日指农历正月初一。"
+        }
+      ],
+      "explanation": "“元”有开始、第一之意，“元日”在古代就是农历正月初一，即今天的春节。王安石《元日》描写了宋代正月初一燃爆竹、饮屠苏酒、换桃符的热闹景象。",
+      "mnemonic_tip": "元日即正月初一，元旦古今日期不同。",
+      "source": {
+        "work": "元日",
+        "author": "王安石",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "爆竹声中一岁除，春风送暖入屠苏。",
+      "audio_key": "d_cult_cal_yuanri",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_sichouzhilu",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "丝绸之路",
+      "summary": "“丝绸之路”指古代连接中国与中亚、西亚、欧洲等地的陆上与海上贸易通道。陆上丝路辟于西汉汉武帝时期，以张骞出使西域为先导，起点通常为长安。",
+      "prompt": "下列对古代地理常识“丝绸之路”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "陆上丝绸之路开辟于秦朝，由蒙恬出使西域而正式打通。",
+          "is_correct": false,
+          "item_note": "错误。陆上丝路辟于西汉武帝时，功臣是张骞而非蒙恬。"
+        },
+        {
+          "key": "B",
+          "text": "陆上丝绸之路以洛阳为唯一出发点，只向南通往东南亚。",
+          "is_correct": false,
+          "item_note": "错误。汉代陆上丝路以长安为起点，经河西走廊通往中亚、欧洲。"
+        },
+        {
+          "key": "C",
+          "text": "西汉张骞两次出使西域，为陆上丝绸之路的开通奠定了基础。",
+          "is_correct": true,
+          "item_note": "正确。张骞“凿空”西域，打通了中原与西域的交通要道。"
+        },
+        {
+          "key": "D",
+          "text": "“丝绸之路”只运输中国丝绸，不涉及其他物产和文化交流。",
+          "is_correct": false,
+          "item_note": "错误。除了丝绸，还有瓷器、茶叶、葡萄、香料及宗教文化交流。"
+        }
+      ],
+      "explanation": "汉武帝时期，张骞奉命出使西域，加强了汉朝与西域各国的联系，此后汉朝的丝绸、漆器等物品经河西走廊传往中亚、西亚直至欧洲，形成了著名的陆上丝绸之路。",
+      "mnemonic_tip": "西汉张骞通西域，长安出发连欧亚。",
+      "source": {
+        "work": "汉书·张骞传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "丝绸之路",
+      "audio_key": "d_cult_geo_sichouzhilu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_sizhu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "丝竹",
+      "summary": "“丝”指弦乐器（古代多用蚕丝作弦，如琴、瑟），“竹”指管乐器（多用竹子制成，如箫、笛）。合称“丝竹”，泛指传统音乐或乐队演奏。",
+      "prompt": "下列对古代器物常识“丝竹”的解说，正确的一项是？",
+      "context_sentence": "无丝竹之乱耳，无案牍之劳形。",
+      "highlight_span": [1, 3],
+      "options": [
+        {
+          "key": "A",
+          "text": "“丝”指丝绸衣物，“竹”指竹简书籍，合指文人的日常用度。",
+          "is_correct": false,
+          "item_note": "错误。丝竹借代弦乐器与管乐器，不指衣物和书籍。"
+        },
+        {
+          "key": "B",
+          "text": "“丝”指打击乐器中的编钟，“竹”指铜铸的鼓乐，合指军乐。",
+          "is_correct": false,
+          "item_note": "错误。钟鼓才是“金石”之乐，丝竹指弦管乐器。"
+        },
+        {
+          "key": "C",
+          "text": "“丝”与“竹”合指古代女子刺绣和编织竹筐的手工技艺。",
+          "is_correct": false,
+          "item_note": "错误。在古诗文中丝竹是音乐的代称，并非手工技艺。"
+        },
+        {
+          "key": "D",
+          "text": "“丝”指弦乐器，“竹”指管乐器，在古诗文中常代指音乐。",
+          "is_correct": true,
+          "item_note": "正确。古人按制作材料分类乐器，丝为弦乐，竹为管乐。"
+        }
+      ],
+      "explanation": "古代乐器有“八音”之分（金、石、土、革、丝、木、匏、竹）。“丝”是琴、瑟等弦乐器，“竹”是笛、箫等管乐器。刘禹锡《陋室铭》“无丝竹之乱耳”中的“丝竹”即指世俗音乐。",
+      "mnemonic_tip": "丝是弦乐竹管乐，合称丝竹代音乐。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g7b"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "无丝竹之乱耳，无案牍之劳形。",
+      "audio_key": "d_cult_kin_sizhu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_chengxiang",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "丞相",
+      "summary": "古代最高行政长官，辅佐皇帝总领百官、处理全国政务。秦朝正式设立丞相，明太祖朱元璋废除丞相制度后，权分六部。",
+      "prompt": "下列对古代官职常识“丞相”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "丞相是古代辅佐皇帝处理全国政务的最高行政长官之一。",
+          "is_correct": true,
+          "item_note": "正确。秦汉丞相“掌丞天子，助理万机”，总领百官。"
+        },
+        {
+          "key": "B",
+          "text": "丞相主要负责掌管皇家祭祀、占卜与天文历法的编修事务。",
+          "is_correct": false,
+          "item_note": "错误。那是太常、太史等官职的职责，不是丞相。"
+        },
+        {
+          "key": "C",
+          "text": "丞相一职直到清朝灭亡时才被正式废除，历代从未中断。",
+          "is_correct": false,
+          "item_note": "错误。明太祖朱元璋时期已正式废除丞相制度。"
+        },
+        {
+          "key": "D",
+          "text": "丞相是专门派驻边疆统领地方驻军的武官统帅，不管民政。",
+          "is_correct": false,
+          "item_note": "错误。丞相属于中央最高文官，不是驻边武官。"
+        }
+      ],
+      "explanation": "秦始皇统一六国后在中央设立三公，其中“丞相”居百官之首，负责协助皇帝总揽全国政务。明初朱元璋以胡惟庸案为契机废除了丞相制度，使皇权进一步集中。",
+      "mnemonic_tip": "秦设丞相辅君王，明太祖时被废除。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "丞相",
+      "audio_key": "d_cult_off_chengxiang",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zhitianming",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "知天命",
+      "summary": "古代称五十岁为“知天命”，语出《论语·为政》“五十而知天命”。指人到了五十岁，明白了自然规律与人生际遇的道理，不再盲目怨天尤人。",
+      "prompt": "下列对古代年龄称谓“知天命”的解说，正确的一项是？",
+      "context_sentence": "五十而知天命，六十而耳顺。",
+      "highlight_span": [3, 6],
+      "options": [
+        {
+          "key": "A",
+          "text": "“知天命”在古代用来代指四十岁，又称“不惑之年”。",
+          "is_correct": false,
+          "item_note": "错误。四十岁叫“不惑”，五十岁才是“知天命”。"
+        },
+        {
+          "key": "B",
+          "text": "“知天命”在古代用来代指五十岁，语出《论语》中孔子自述。",
+          "is_correct": true,
+          "item_note": "正确。孔子说“五十而知天命”，后世以之指代五十岁。"
+        },
+        {
+          "key": "C",
+          "text": "“知天命”在古代用来代指六十岁，又称“花甲之年”。",
+          "is_correct": false,
+          "item_note": "错误。六十岁叫“耳顺”或“花甲”，不是知天命。"
+        },
+        {
+          "key": "D",
+          "text": "“知天命”在古代用来代指七十岁，又称“古稀之年”。",
+          "is_correct": false,
+          "item_note": "错误。七十岁叫“古稀”或“从心所欲不逾矩”。"
+        }
+      ],
+      "explanation": "《论语》中孔子回顾自己的人生阶段：“三十而立，四十而不惑，五十而知天命，六十而耳顺，七十而从心所欲，不逾矩。”因此“知天命”特指五十岁。",
+      "mnemonic_tip": "三十而立四十不惑，五十才是知天命。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g7a"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "五十而知天命，六十而耳顺。",
+      "audio_key": "d_cult_eti_zhitianming",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_bangyan",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "榜眼",
+      "summary": "古代科举殿试一甲第二名的称号。明清殿试后张榜公布，第一名称状元，第二、三名分列左右，如榜上之双目；后专以第二名为“榜眼”，第三名为“探花”。",
+      "prompt": "下列对古代科举常识“榜眼”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“榜眼”是科举殿试一甲第一名，即全国最高分的考生。",
+          "is_correct": false,
+          "item_note": "错误。殿试一甲第一名是状元，不是榜眼。"
+        },
+        {
+          "key": "B",
+          "text": "“榜眼”是科举乡试最后一名，用以鼓励考生的特别称号。",
+          "is_correct": false,
+          "item_note": "错误。榜眼是殿试第二名，并非乡试最后一名。"
+        },
+        {
+          "key": "C",
+          "text": "“榜眼”在明清科举中专指殿试一甲第二名的进士。",
+          "is_correct": true,
+          "item_note": "正确。明清殿试一甲第二名为榜眼，第三名为探花。"
+        },
+        {
+          "key": "D",
+          "text": "“榜眼”是古代负责在考场巡查监考的礼部官员的别称。",
+          "is_correct": false,
+          "item_note": "错误。榜眼是考中殿试的进士名次，不是监考官。"
+        }
+      ],
+      "explanation": "北宋初期殿试第二、三名都曾叫“榜眼”，意思是紧挨状元、分居榜单两侧的“眼睛”。南宋以后逐渐固定专指殿试一甲第二名，第三名则称“探花”。",
+      "mnemonic_tip": "状元第一榜眼二，探花排在第三位。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "榜眼",
+      "audio_key": "d_cult_exm_bangyan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_shangyuanjie",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "上元节",
+      "summary": "农历正月十五称为“上元节”，即“元宵节”，是新年第一个月圆之夜。传统习俗有赏花灯、猜灯谜、吃元宵（汤圆）等，与中元节、下元节合称“三元”。",
+      "prompt": "下列对古代节日常识“上元节”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "上元节在农历五月初五，主要习俗是赛龙舟和吃粽子。",
+          "is_correct": false,
+          "item_note": "错误。农历五月初五是端午节，不是上元节。"
+        },
+        {
+          "key": "B",
+          "text": "上元节在农历七月十五，主要习俗是祭祖和放河灯。",
+          "is_correct": false,
+          "item_note": "错误。农历七月十五是中元节，不是上元节。"
+        },
+        {
+          "key": "C",
+          "text": "上元节在农历十月十五，是古代秋季庆丰收的节日。",
+          "is_correct": false,
+          "item_note": "错误。农历十月十五是下元节，不是上元节。"
+        },
+        {
+          "key": "D",
+          "text": "上元节在农历正月十五，又称元宵节，有赏花灯等习俗。",
+          "is_correct": true,
+          "item_note": "正确。上元即元宵，正月十五夜又称“元夕”“灯节”。"
+        }
+      ],
+      "explanation": "道教以“三元”分一年：正月十五为上元节，七月十五为中元节，十月十五为下元节。上元节就是元宵节，也是古代灯火最盛、允许通宵夜游的传统佳节。",
+      "mnemonic_tip": "上元正月十五，中元七月半，下元十月半。",
+      "source": {
+        "work": "东京梦华录",
+        "author": "孟元老",
+        "dynasty": "南宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "上元节",
+      "audio_key": "d_cult_cal_shangyuanjie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_junxianzhi",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "郡县制",
+      "summary": "“郡县制”是古代中央垂直管理地方的行政制度，郡下设县，长官由朝廷直接任免且不得世袭。春秋战国时期逐渐萌芽，秦朝统一后在全国范围内全面推行。",
+      "prompt": "下列关于古代地方行政制度“郡县制”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "郡县长官由地方诸侯自行世袭产生，朝廷无权任免或调动。",
+          "is_correct": true,
+          "item_note": "错误！郡县长官由中央直接任免，严禁世袭，世袭的是分封制。"
+        },
+        {
+          "key": "B",
+          "text": "秦始皇统一六国后，在全国范围内废除分封制而推行郡县制。",
+          "is_correct": false,
+          "item_note": "正确。秦朝采纳李斯建议，在全国推行郡县制。"
+        },
+        {
+          "key": "C",
+          "text": "郡县制的推行加强了中央集权，有利于维护国家统一和稳定。",
+          "is_correct": false,
+          "item_note": "正确。中央垂直管辖地方，削弱了地方割据势力。"
+        },
+        {
+          "key": "D",
+          "text": "“郡县”并非始于秦朝，在春秋战国时期部分诸侯国已开始设置。",
+          "is_correct": false,
+          "item_note": "正确。春秋战国已有郡县，秦朝只是在全国推广定制。"
+        }
+      ],
+      "explanation": "郡县制与西周分封制最本质的区别在于：分封制下诸侯爵位和领地可以世袭，容易形成割据；郡县制下郡守、县令由皇帝和朝廷直接任免考核，不得世袭。A 项将两者混淆了。",
+      "mnemonic_tip": "分封世袭易割据，郡县任免归中央。",
+      "source": {
+        "work": "史记·秦始皇本纪",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "郡县制",
+      "audio_key": "d_cult_geo_junxianzhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_wuyin",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "五音",
+      "summary": "古代汉族传统音乐的五个基本音阶称为“五音”（又称“五声”），依次为宫、商、角、徵、羽，大致对应现代简谱中的 1、2、3、5、6。",
+      "prompt": "下列关于古代音乐常识“五音”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "我国古代传统的“五音”包括宫、商、角、徵、羽五个音阶。",
+          "is_correct": false,
+          "item_note": "正确。五音又称五声，按音高顺序正是宫商角徵羽。"
+        },
+        {
+          "key": "B",
+          "text": "“五音”中的“角”读作 jiǎo，“徵”字应按常用音读作 zhēng。",
+          "is_correct": true,
+          "item_note": "错误！作为五音之一，“角”读 jué，“徵”读 zhǐ。"
+        },
+        {
+          "key": "C",
+          "text": "“五音”大致相当于今天简谱中的 1（do）、2（re）、3（mi）、5（sol）、6（la）。",
+          "is_correct": false,
+          "item_note": "正确。五声音阶中没有相当于简谱 4 和 7 的音。"
+        },
+        {
+          "key": "D",
+          "text": "古人常将“五音”与“五色”“五味”并举，形容感官体验丰富。",
+          "is_correct": false,
+          "item_note": "正确。如“五色令人目盲，五音令人耳聋”。"
+        }
+      ],
+      "explanation": "古代“五音”为宫（gōng）、商（shāng）、角（jué）、徵（zhǐ）、羽（yǔ）。其中最易读错的是“角”和“徵”，在音律中必须读作 jué 和 zhǐ，而非日常读音 jiǎo、zhēng。",
+      "mnemonic_tip": "宫商角（jué）徵（zhǐ）羽，音阶读音记准。",
+      "source": {
+        "work": "礼记·乐记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "五音",
+      "audio_key": "d_cult_kin_wuyin",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_yushi",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "御史",
+      "summary": "古代负责监察百官、弹劾不法、纠察政务的官员。秦汉设御史大夫，掌图籍秘书并兼理监察，唐宋以后御史台与都察院成为专门监察机构。",
+      "prompt": "下列对古代官职常识“御史”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "御史专门负责为皇室编写家谱和保管宫廷金银财宝。",
+          "is_correct": false,
+          "item_note": "错误。御史主要职能是监察弹劾，不专管财宝。"
+        },
+        {
+          "key": "B",
+          "text": "御史是古代地方县级学校里专管教书育人的低级学官。",
+          "is_correct": false,
+          "item_note": "错误。县学学官称教谕、训导，不是御史。"
+        },
+        {
+          "key": "C",
+          "text": "御史主要承担监察百官、纠举不法、向朝廷进言弹劾的职责。",
+          "is_correct": true,
+          "item_note": "正确。御史历代均为核心监察官，负责风宪纠察。"
+        },
+        {
+          "key": "D",
+          "text": "御史是明清时期掌管全国水师和漕运船只的武职将领。",
+          "is_correct": false,
+          "item_note": "错误。御史是监察文官，不掌管水师武职。"
+        }
+      ],
+      "explanation": "秦汉以后，御史系统一直是古代封建王朝的“耳目”，负责监察文武百官是否贪腐失职、礼仪是否合乎法度，并有权直接向皇帝上疏弹劾，在古代政治制度中地位重要。",
+      "mnemonic_tip": "御史是古代纠察官，专管监察与弹劾。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "御史",
+      "audio_key": "d_cult_off_yushi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_ershun",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "耳顺",
+      "summary": "古代称六十岁为“耳顺”（又称“花甲”），语出《论语》“六十而耳顺”。意思是人到六十岁，阅历丰富，听进各种意见都能辨别是非、理解通达，不再轻易发怒。",
+      "prompt": "下列对古代年龄称谓“耳顺”的解说，正确的一项是？",
+      "context_sentence": "五十而知天命，六十而耳顺。",
+      "highlight_span": [10, 12],
+      "options": [
+        {
+          "key": "A",
+          "text": "“耳顺”指三十岁，形容青年时期虚心听取长辈的教导。",
+          "is_correct": false,
+          "item_note": "错误。三十岁叫“而立”，六十岁才是“耳顺”。"
+        },
+        {
+          "key": "B",
+          "text": "“耳顺”指四十岁，表示听力敏锐且善于分辨各种声音。",
+          "is_correct": false,
+          "item_note": "错误。四十岁叫“不惑”，也不是指生理听力。"
+        },
+        {
+          "key": "C",
+          "text": "“耳顺”指八十岁，表示年纪大了耳朵背、只听好听的话。",
+          "is_correct": false,
+          "item_note": "错误。八十岁称“耄”，耳顺指六十岁且非字面义。"
+        },
+        {
+          "key": "D",
+          "text": "“耳顺”指六十岁，形容阅历深厚、能通达理解他人话语。",
+          "is_correct": true,
+          "item_note": "正确。语出《论语》“六十而耳顺”，后代指六十岁。"
+        }
+      ],
+      "explanation": "“耳顺”与“花甲”都用来代指六十岁。孔子说“六十而耳顺”，是指到了六十岁，无论是顺耳还是逆耳的话，都能透过表面体会其中的道理，心平气和地接纳或辨析。",
+      "mnemonic_tip": "六十耳顺又花甲，心平气和能识人。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g7a"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "五十而知天命，六十而耳顺。",
+      "audio_key": "d_cult_eti_ershun",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_tanhua",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "探花",
+      "summary": "古代科举殿试一甲第三名的称号。唐宋时曾指新科进士宴会上由最年轻俊美的两名进士充任“探花使”，明清时期固定专指殿试一甲第三名进士。",
+      "prompt": "下列对古代科举常识“探花”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "明清时期科举殿试一甲第三名的进士称为“探花”。",
+          "is_correct": true,
+          "item_note": "正确。明清殿试一甲前三名为状元、榜眼、探花。"
+        },
+        {
+          "key": "B",
+          "text": "“探花”是指专门负责挑选科举考场花卉装饰的宫廷太监。",
+          "is_correct": false,
+          "item_note": "错误。探花是科举进士名次称号，不是宫廷太监。"
+        },
+        {
+          "key": "C",
+          "text": "“探花”在明清时期排在状元和榜眼之上，是殿试第一名。",
+          "is_correct": false,
+          "item_note": "错误。探花是第三名，第一名是状元，第二名是榜眼。"
+        },
+        {
+          "key": "D",
+          "text": "古代只有女考生参加科举取得好成绩时才能被称为“探花”。",
+          "is_correct": false,
+          "item_note": "错误。古代科举主要面向男性士子，探花不是女考官称号。"
+        }
+      ],
+      "explanation": "“探花”源于唐代新进士曲江杏园探花之宴，当时推选最年轻的进士折花献酒；到了明清科举定制后，“探花”正式成为殿试一甲第三名的专属称号。",
+      "mnemonic_tip": "殿试一甲三鼎甲：一状二榜三探花。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "探花",
+      "audio_key": "d_cult_exm_tanhua",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_hanshijie",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "寒食节",
+      "summary": "“寒食节”在清明节前一至二日，是古代重要的传统节日。主要习俗是禁烟火、吃冷食，相传是为了纪念春秋时期晋国的忠臣介子推。",
+      "prompt": "下列关于古代节日常识“寒食节”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "寒食节通常在清明节前一两天，历史上常与清明节连在一起。",
+          "is_correct": false,
+          "item_note": "正确。冬至后一百零五天为寒食，紧接清明节。"
+        },
+        {
+          "key": "B",
+          "text": "寒食节的主要习俗是禁烟冷食，相传是为纪念战国诗人屈原。",
+          "is_correct": true,
+          "item_note": "错误！寒食节纪念的是春秋晋国的介子推，纪念屈原的是端午。"
+        },
+        {
+          "key": "C",
+          "text": "唐代诗人韩翃曾写下“春城无处不飞花，寒食东风御柳斜”。",
+          "is_correct": false,
+          "item_note": "正确。这是描写唐代长安寒食节景象的名诗。"
+        },
+        {
+          "key": "D",
+          "text": "古代寒食节除禁火吃冷食外，还有祭扫坟墓、踏青荡秋千等习俗。",
+          "is_correct": false,
+          "item_note": "正确。后来扫墓踏青等习俗逐渐融入清明节。"
+        }
+      ],
+      "explanation": "寒食节在清明前一二日，核心习俗是禁烟火、吃冷食，传统说法是为了纪念跟随晋文公流亡却被焚于绵山的介子推；纪念屈原的则是农历五月初五的端午节。B 项张冠李戴了。",
+      "mnemonic_tip": "寒食禁火念介子推，端午竞渡念屈原。",
+      "source": {
+        "work": "荆楚岁时记",
+        "author": "宗懔",
+        "dynasty": "南朝梁",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "寒食节",
+      "audio_key": "d_cult_cal_hanshijie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_jingshi",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "京师",
+      "summary": "古代称国都、首都为“京师”，“京”指高大，“师”指众大，合指天子居住的庞大都城。古诗文中“国”“京华”“帝都”“长安”等也常用来指代京城。",
+      "prompt": "下列对古代地理称谓“京师”的解说，正确的一项是？",
+      "context_sentence": "去国怀乡，忧谗畏讥。",
+      "highlight_span": [1, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "“京师”专指古代派驻京城附近负责守卫皇宫的禁卫军队。",
+          "is_correct": false,
+          "item_note": "错误。京师指国都本身，不是指禁卫军队。"
+        },
+        {
+          "key": "B",
+          "text": "“京师”指古代在京城里专教皇子读书识字的皇家教师。",
+          "is_correct": false,
+          "item_note": "错误。教皇子的教师称太子太傅、太保等。"
+        },
+        {
+          "key": "C",
+          "text": "“京师”是古代对国都、首都的通称，在古文中也常单称“国”。",
+          "is_correct": true,
+          "item_note": "正确。如《岳阳楼记》“去国怀乡”的“国”即指京城。"
+        },
+        {
+          "key": "D",
+          "text": "“京师”特指今天的北京市，唐宋以前从来没有使用过此词。",
+          "is_correct": false,
+          "item_note": "错误。周代已有“京师”之称，历代均可指当朝国都。"
+        }
+      ],
+      "explanation": "“京师”在先秦典籍中就已用来指代周天子的都城，后世泛指各朝代的首都。文言文中“去国怀乡”的“国”、“京华”等词，也都是京师的代称。",
+      "mnemonic_tip": "京师即国都，古文单用“国”也指京城。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g9a"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "去国怀乡，忧谗畏讥。",
+      "audio_key": "d_cult_geo_jingshi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_gange",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "干戈",
+      "summary": "“干”是古代防身用的盾牌，“戈”是用于勾杀和啄击的长柄兵器。古人把“干”和“戈”并称，用来代指兵器或战争，如“化干戈为玉帛”“动干戈”。",
+      "prompt": "下列对古代器物常识“干戈”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“干”指盾牌，“戈”指战车，合指古代军队里的后勤辎重。",
+          "is_correct": false,
+          "item_note": "错误。“戈”是长柄兵器，不是战车。"
+        },
+        {
+          "key": "B",
+          "text": "“干”指木杆，“戈”指玉器，合指古代外交场合的馈赠礼品。",
+          "is_correct": false,
+          "item_note": "错误。“玉帛”才指外交礼品，“干戈”指战争。"
+        },
+        {
+          "key": "C",
+          "text": "“干”指天干，“戈”指地支，合指古代用于纪年的历法系统。",
+          "is_correct": false,
+          "item_note": "错误。古代纪年的是“干支”，不是“干戈”。"
+        },
+        {
+          "key": "D",
+          "text": "“干”指盾牌，“戈”指长柄兵器，合指古代兵器或战争。",
+          "is_correct": true,
+          "item_note": "正确。“化干戈为玉帛”即把战争化为和平友好。"
+        }
+      ],
+      "explanation": "“干”为盾牌，“戈”为长柄勾杀兵器，二者是古代战场上最基本的攻防装备，因此合称“干戈”借代战争。成语“化干戈为玉帛”就用来比喻化敌为友、化战争为和平。",
+      "mnemonic_tip": "干是盾牌戈是枪，干戈合称代战争。",
+      "source": {
+        "work": "论语",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "干戈",
+      "audio_key": "d_cult_kin_gange",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_buyi",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "布衣",
+      "summary": "古代称平民百姓为“布衣”。因为在古代丝绸帛锦多为贵族穿着，而普通百姓穿不起丝织品，只能穿麻、葛等织成的粗布衣裳，故以“布衣”借代平民。",
+      "prompt": "下列对古代社会阶层称谓“布衣”的解说，正确的一项是？",
+      "context_sentence": "臣本布衣，躬耕于南阳。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代平民多穿粗布衣服，因此“布衣”常用来借代普通百姓。",
+          "is_correct": true,
+          "item_note": "正确。诸葛亮《出师表》“臣本布衣”即指平民。"
+        },
+        {
+          "key": "B",
+          "text": "“布衣”专指古代专门负责织布制衣的宫廷女性工匠。",
+          "is_correct": false,
+          "item_note": "错误。布衣不是指某种工匠，而是借代平民百姓。"
+        },
+        {
+          "key": "C",
+          "text": "“布衣”在古代是对高官显贵退居山林后的尊称，相当于太傅。",
+          "is_correct": false,
+          "item_note": "错误。布衣指没有官爵的平民，与高官显贵相对。"
+        },
+        {
+          "key": "D",
+          "text": "“布衣”指古代专门穿着白衣去参加科举考试的进士及第者。",
+          "is_correct": false,
+          "item_note": "错误。进士及第已有功名，不称布衣；白衣、白丁也指平民。"
+        }
+      ],
+      "explanation": "古代服制区分等级，贵族穿绸缎丝帛（“纨绔”“朱紫”），平民穿麻布葛布（“布衣”“黔首”）。诸葛亮在《出师表》中说“臣本布衣”，是谦称自己原本只是一个普通平民。",
+      "mnemonic_tip": "贵族朱紫纨绔，平民布衣白丁。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g9b"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "臣本布衣，躬耕于南阳。",
+      "audio_key": "d_cult_off_buyi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_guxi",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "古稀",
+      "summary": "古代称七十岁为“古稀”，典出杜甫《曲江二首》“酒债寻常行处有，人生七十古来稀”。古代人均寿命较低，人活到七十岁实属难得。",
+      "prompt": "下列对古代年龄称谓“古稀”的解说，正确的一项是？",
+      "context_sentence": "酒债寻常行处有，人生七十古来稀。",
+      "highlight_span": [12, 15],
+      "options": [
+        {
+          "key": "A",
+          "text": "“古稀”用来代指六十岁，典出《论语》中的“花甲之年”。",
+          "is_correct": false,
+          "item_note": "错误。六十岁叫“花甲”或“耳顺”，七十岁才是“古稀”。"
+        },
+        {
+          "key": "B",
+          "text": "“古稀”用来代指七十岁，典出杜甫诗句“人生七十古来稀”。",
+          "is_correct": true,
+          "item_note": "正确。杜甫《曲江二首》名句，后世以“古稀”指七十岁。"
+        },
+        {
+          "key": "C",
+          "text": "“古稀”用来代指八十岁，与“耄耋”中的“耋”同义。",
+          "is_correct": false,
+          "item_note": "错误。“耄”指八九十岁，“古稀”特指七十岁。"
+        },
+        {
+          "key": "D",
+          "text": "“古稀”用来代指一百岁，又称“期颐之年”。",
+          "is_correct": false,
+          "item_note": "错误。一百岁叫“期颐”，不是“古稀”。"
+        }
+      ],
+      "explanation": "杜甫《曲江二首》中写道：“酒债寻常行处有，人生七十古来稀。”意思是人活到七十岁自古以来就很少见。从此“古稀”便固定成为七十岁的代称。",
+      "mnemonic_tip": "六十花甲七十古稀，八九十耄耋百期颐。",
+      "source": {
+        "work": "曲江二首",
+        "author": "杜甫",
+        "dynasty": "唐",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "酒债寻常行处有，人生七十古来稀。",
+      "audio_key": "d_cult_eti_guxi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_juren",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "举人",
+      "summary": "明清科举制度中，生员（秀才）参加省一级“乡试”考中者称为“举人”，又称“孝廉”。考中举人便取得了参加全国会试以及出任低级官职的资格。",
+      "prompt": "下列对古代科举常识“举人”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "明清时期童试考中进入府县学校学习的考生称为“举人”。",
+          "is_correct": false,
+          "item_note": "错误。童试考中者是秀才（生员），不是举人。"
+        },
+        {
+          "key": "B",
+          "text": "明清时期通过全国会试后取得殿试资格的考生称为“举人”。",
+          "is_correct": false,
+          "item_note": "错误。会试考中者称“贡士”，不是举人。"
+        },
+        {
+          "key": "C",
+          "text": "明清时期参加省级乡试考中的考生称为“举人”，第一名称解元。",
+          "is_correct": true,
+          "item_note": "正确。乡试三年一考，考中即举人，如《范进中举》。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期殿试考中后由皇帝亲自授予官职的考生称为“举人”。",
+          "is_correct": false,
+          "item_note": "错误。殿试考中者称“进士”，不是举人。"
+        }
+      ],
+      "explanation": "明清科举四级阶梯为：童试中“秀才”，乡试中“举人”，会试中“贡士”，殿试中“进士”。如《儒林外史》里的范进，就是考中了省级乡试后成为“举人”。",
+      "mnemonic_tip": "童试秀才，乡试举人，会试贡士，殿试进士。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "举人",
+      "audio_key": "d_cult_exm_juren",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_duanwujie",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "端午节",
+      "summary": "农历五月初五为“端午节”，又称“端阳”“重午”“龙舟节”。传统习俗有赛龙舟、吃粽子、插艾草菖蒲、饮雄黄酒、系五彩绳等，后世多与纪念屈原联系在一起。",
+      "prompt": "下列对古代节日常识“端午节”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "端午节在农历八月十五，核心习俗是赏月和吃月饼。",
+          "is_correct": false,
+          "item_note": "错误。农历八月十五是中秋节，不是端午节。"
+        },
+        {
+          "key": "B",
+          "text": "端午节在农历九月初九，核心习俗是登高、赏菊与插茱萸。",
+          "is_correct": false,
+          "item_note": "错误。农历九月初九是重阳节，不是端午节。"
+        },
+        {
+          "key": "C",
+          "text": "端午节的主要习俗是禁烟火吃冷食，纪念春秋晋国介子推。",
+          "is_correct": false,
+          "item_note": "错误。禁烟冷食纪念介子推的是寒食节，不是端午节。"
+        },
+        {
+          "key": "D",
+          "text": "端午节在农历五月初五，有赛龙舟、吃粽子、悬艾草等习俗。",
+          "is_correct": true,
+          "item_note": "正确。五月初五又称重午，习俗丰富，多纪念屈原。"
+        }
+      ],
+      "explanation": "“端”有初始之意，“午”指五月，农历五月初五为端午节（又称重午）。这一天既有赛龙舟、吃粽子纪念屈原的传统，也有挂艾草、喝雄黄酒驱邪避疫的习俗。",
+      "mnemonic_tip": "五月初五是端午，龙舟粽子艾草挂。",
+      "source": {
+        "work": "荆楚岁时记",
+        "author": "宗懔",
+        "dynasty": "南朝梁",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "端午节",
+      "audio_key": "d_cult_cal_duanwujie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_sanqin",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "三秦",
+      "summary": "秦亡后，项羽将秦国故地关中一分为三，分别封给三位秦朝降将章邯（雍王）、司马欣（塞王）、董翳（翟王），史称“三秦”。后世以“三秦”泛指陕西关中地区。",
+      "prompt": "下列关于古代地理名词“三秦”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“三秦”因秦朝把全国版图划分为三个大州而得名，专指今天山西。",
+          "is_correct": true,
+          "item_note": "错误！三秦是项羽将关中分封给三位秦将而得名，指陕西一带。"
+        },
+        {
+          "key": "B",
+          "text": "秦朝灭亡后，项羽将关中地区分封给章邯、司马欣、董翳三位降将。",
+          "is_correct": false,
+          "item_note": "正确。三人分别受封雍王、塞王、翟王，合称“三秦”。"
+        },
+        {
+          "key": "C",
+          "text": "王勃《送杜少府之任蜀州》“城阙辅三秦”中的“三秦”指长安附近。",
+          "is_correct": false,
+          "item_note": "正确。诗句描绘唐代都城长安周边三秦大地的雄伟地势。"
+        },
+        {
+          "key": "D",
+          "text": "在今天的文化称谓里，“三秦”常作为陕西省的别称使用。",
+          "is_correct": false,
+          "item_note": "正确。正如“三晋”指山西，“三秦”泛指陕西。"
+        }
+      ],
+      "explanation": "“三秦”源于楚汉之际项羽把关中分封给雍王章邯、塞王司马欣、翟王董翳三位秦将，后来演变为陕西（关中）地区的别称。山西的别称则是“三晋”（源于韩、赵、魏三家分晋）。A 项完全混淆了。",
+      "mnemonic_tip": "三秦指陕西关中，三晋才是山西地。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "三秦",
+      "audio_key": "d_cult_geo_sanqin",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_fenghuo",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "烽火",
+      "summary": "古代边防报警的烟火信号，在边疆高台（烽燧）上白天燃狼烟、夜间举火把，用以迅速传递敌情。古诗文中“烽火”也常直接借代战争。",
+      "prompt": "下列对古代军事器物常识“烽火”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“烽火”指古代文人书房里用来夜间读书照明的油灯。",
+          "is_correct": false,
+          "item_note": "错误。烽火是边防报警信号，不是书房照明灯具。"
+        },
+        {
+          "key": "B",
+          "text": "“烽火”是古代边防报警的烟火信号，诗文中常借代战争。",
+          "is_correct": true,
+          "item_note": "正确。如杜甫“烽火连三月”即用烽火代指战乱。"
+        },
+        {
+          "key": "C",
+          "text": "“烽火”指古代驿站专为皇帝运送荔枝时沿途点燃的路灯。",
+          "is_correct": false,
+          "item_note": "错误。烽火仅用于紧急军情报警，不可随意点燃。"
+        },
+        {
+          "key": "D",
+          "text": "“烽火”指古代节日庆典时在集市上燃放的彩色烟花爆竹。",
+          "is_correct": false,
+          "item_note": "错误。古代庆典烟花不是烽火，周幽王“烽火戏诸侯”足见严肃。"
+        }
+      ],
+      "explanation": "古代边疆每隔一段距离设烽火台（烽燧），一旦敌军来犯，白天燃烟（燧）、夜晚举火（烽）依次传递军情。杜甫诗句“烽火连三月，家书抵万金”中的“烽火”即借指战乱。",
+      "mnemonic_tip": "边防举火传军情，诗文烽火代战争。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "烽火",
+      "audio_key": "d_cult_kin_fenghuo",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_shuren",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "庶人",
+      "summary": "古代称没有官爵的普通平民百姓为“庶人”（又称“庶民”“黎民”“黔首”）。在西周宗法等级中，处于天子、诸侯、卿大夫、士之下，是社会最广大的底层群体。",
+      "prompt": "下列对古代社会阶层称谓“庶人”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“庶人”专指古代在宫廷中侍奉皇帝和后妃的贴身侍从。",
+          "is_correct": false,
+          "item_note": "错误。侍从宫廷者多为宦官或近臣，不是庶人。"
+        },
+        {
+          "key": "B",
+          "text": "“庶人”专指古代拥有封地、但没有实权的皇族远房亲戚。",
+          "is_correct": false,
+          "item_note": "错误。有封地的皇族仍属贵族阶层，不是庶人。"
+        },
+        {
+          "key": "C",
+          "text": "“庶人”指古代没有官爵的普通平民，处于士阶层之下。",
+          "is_correct": true,
+          "item_note": "正确。古代等级由高到低为天子、诸侯、卿大夫、士、庶人。"
+        },
+        {
+          "key": "D",
+          "text": "“庶人”是古代对读过书、已经考中举人的学子的统称。",
+          "is_correct": false,
+          "item_note": "错误。考中举人已有功名身份，不属于庶人。"
+        }
+      ],
+      "explanation": "古代“庶”有众多之意，没有官爵、不列于贵族的广大平民称为“庶人”或“庶民”。先秦文献常讲“礼不下庶人”，也反映了当时士大夫贵族与普通平民的等级区分。",
+      "mnemonic_tip": "士农工商各分层，无爵百姓称庶人。",
+      "source": {
+        "work": "唐雎不辱使命",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g9b"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "庶人",
+      "audio_key": "d_cult_off_shuren",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_junzi",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "君子",
+      "summary": "西周春秋前期，“君子”主要指贵族统治者；自孔子以后，“君子”逐渐转变为指代品德高尚、学识渊博、修养完善的人，与“小人”相对。",
+      "prompt": "下列对古代称谓“君子”的解说，正确的一项是？",
+      "context_sentence": "人不知而不愠，不亦君子乎？",
+      "highlight_span": [9, 11],
+      "options": [
+        {
+          "key": "A",
+          "text": "在《论语》中，“君子”仅用来专指拥有爵位的周朝国君。",
+          "is_correct": false,
+          "item_note": "错误。孔子已将“君子”赋予道德含义，不仅指国君。"
+        },
+        {
+          "key": "B",
+          "text": "“君子”与“小人”在古汉语中自始至终都仅指身材的高矮。",
+          "is_correct": false,
+          "item_note": "错误。二者常用来对比道德修养的高低或社会地位。"
+        },
+        {
+          "key": "C",
+          "text": "“君子”在古代是对所有未满二十岁年轻书生的统一敬称。",
+          "is_correct": false,
+          "item_note": "错误。未满二十岁男子称弱冠前少年，不是君子专指。"
+        },
+        {
+          "key": "D",
+          "text": "经孔子提倡后，“君子”多用来指有才德、修养高尚的人。",
+          "is_correct": true,
+          "item_note": "正确。如《论语》“人不知而不愠，不亦君子乎”。"
+        }
+      ],
+      "explanation": "“君子”本义为国君之子，早期多指奴隶主贵族；到了春秋末期，孔子赋予它全新的伦理内涵，用以称呼仁爱、诚信、好学、有道德修养的人，成为儒家理想人格的象征。",
+      "mnemonic_tip": "早指贵族子弟，儒家后指有德之人。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g7a"],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "愠",
+          "pinyin": "yùn"
+        }
+      ],
+      "tts_text": "人不知而不运，不亦君子乎？",
+      "audio_key": "d_cult_eti_junzi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_xiucai",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "秀才",
+      "summary": "汉代“秀才”是察举制推选优秀人才的科目之一；明清科举时期，民间习惯将通过县、府、院三级童试进入府州县学的生员统称为“秀才”。",
+      "prompt": "下列关于古代科举称谓“秀才”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "明清时期，读书人通过县、府、院三级童试后成为生员，俗称秀才。",
+          "is_correct": false,
+          "item_note": "正确。童试考中者正式名称为生员，俗称秀才。"
+        },
+        {
+          "key": "B",
+          "text": "汉代察举制中就已设有“秀才”科，用以选拔才能突出的士人。",
+          "is_correct": false,
+          "item_note": "正确。汉武帝时已有秀才科，东汉因避刘秀讳改称茂才。"
+        },
+        {
+          "key": "C",
+          "text": "在明清科举制度中，“秀才”是最高功名，地位高于举人和进士。",
+          "is_correct": true,
+          "item_note": "错误！秀才是入门级功名，地位低于举人、贡士和进士。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期考中秀才后，可免除部分徭役，并有资格参加省级乡试。",
+          "is_correct": false,
+          "item_note": "正确。成为生员即拥有参加乡试继续晋升的资格。"
+        }
+      ],
+      "explanation": "明清科举由低到高的功名顺序是：秀才（生员）→ 举人 → 贡士 → 进士。“秀才”只是考取功名的第一步，也是参加乡试的前提；“进士”才是科举最高功名。C 项把高低顺序说反了。",
+      "mnemonic_tip": "秀才入门举人升，进士才是最高名。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "秀才",
+      "audio_key": "d_cult_exm_xiucai",
+      "verified": true
+    }
+  ]
+}

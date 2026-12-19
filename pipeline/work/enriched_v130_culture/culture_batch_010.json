@@ -1,0 +1,1408 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_010",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_cal_shenshang",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "参商",
+      "summary": "“参”指参宿（西方），“商”指商星即心宿（东方）。二星此出彼没，永不相见，古诗文常用“参商”比喻亲友隔绝不能相见或彼此对立。",
+      "prompt": "下列关于古代天文常识“参商”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "参星与商星位置相邻，每晚都会同时升起。",
+          "is_correct": true,
+          "item_note": "错误！参星与商星东西相对，此出彼没永不相见。"
+        },
+        {
+          "key": "B",
+          "text": "“参”在此处作星宿名，应读作 shēn。",
+          "is_correct": false,
+          "item_note": "正确。指星宿“参宿”时固定读 shēn。"
+        },
+        {
+          "key": "C",
+          "text": "杜甫名句“动如参与商”即借此写难得相见。",
+          "is_correct": false,
+          "item_note": "正确。《赠卫八处士》以此比喻老友聚少离多。"
+        },
+        {
+          "key": "D",
+          "text": "商星又叫心宿，与参宿分属东方与西方星区。",
+          "is_correct": false,
+          "item_note": "正确。商属东方苍龙，参属西方白虎。"
+        }
+      ],
+      "explanation": "参宿在西方白虎七宿，商星（心宿）在东方青龙七宿，二者遥遥相对，一个从东方升起时另一个正从西方落下，永远不会同时出现在夜空。A 项把“此出彼没”说成“同时升起”，与事实相反。",
+      "mnemonic_tip": "参西商东永不见，亲友隔绝称参商。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "参",
+          "pinyin": "shēn",
+          "note": "星宿名，读 shēn，不读 cān"
+        }
+      ],
+      "tts_text": "申商",
+      "audio_key": "d_cult_cal_shenshang",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_huaizuo",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "淮左",
+      "summary": "古地理区域名，指淮河以东地区。古代地理方位习惯以东为左、以西为右（如“江左”即江东），故地处淮河东侧的扬州被称为“淮左名都”。",
+      "prompt": "下列关于古代地理常识“淮左”的表述，不正确的一项是？",
+      "context_sentence": "淮左名都，竹西佳处。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "姜夔《扬州慢》“淮左名都”所指正是扬州。",
+          "is_correct": false,
+          "item_note": "正确。扬州地处淮水以东，自古为繁华名都。"
+        },
+        {
+          "key": "B",
+          "text": "古代地理方位习惯以西为左，淮左即淮河以西。",
+          "is_correct": true,
+          "item_note": "错误！古代地理以东为左，淮左指淮河以东。"
+        },
+        {
+          "key": "C",
+          "text": "古文中常见的“江左”同样指长江下游以东。",
+          "is_correct": false,
+          "item_note": "正确。江左即江东，如《世说新语》常提及。"
+        },
+        {
+          "key": "D",
+          "text": "“左东右西”源于古人坐北朝南观察的方向。",
+          "is_correct": false,
+          "item_note": "正确。面向南方站立时，左手为东、右手为西。"
+        }
+      ],
+      "explanation": "我国古代方位术语常以面朝南方为基准，左手是东方，右手是西方，因此地理上的“左”多指东（如江左=江东、淮左=淮东、山左=山东），“右”多指西（如江右=江西、山右=山西）。",
+      "mnemonic_tip": "面南背北定方位，淮左江左皆指东。",
+      "source": {
+        "work": "扬州慢",
+        "author": "姜夔",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "淮左名都，竹西佳处。",
+      "audio_key": "d_cult_geo_huaizuo",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_liuchu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "六畜",
+      "summary": "古代指人们长期驯养的六种主要家畜：马、牛、羊、猪（豕）、狗（犬）、鸡，常与“五谷”并称，用来反映传统农耕社会的丰饶与安定。",
+      "prompt": "下列对古代生活常识“六畜”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代神话中守护天宫的六种祥瑞神兽。",
+          "is_correct": false,
+          "item_note": "错误。六畜是常见家畜，并非神话神兽。"
+        },
+        {
+          "key": "B",
+          "text": "指古代祭祀天地时必须献上的六种粮食。",
+          "is_correct": false,
+          "item_note": "错误。主要粮食统称“五谷”，不是六畜。"
+        },
+        {
+          "key": "C",
+          "text": "指马、牛、羊、猪、狗、鸡六种主要家畜。",
+          "is_correct": true,
+          "item_note": "正确。传统农耕社会多以“六畜兴旺”祈福。"
+        },
+        {
+          "key": "D",
+          "text": "指古代贵族出行驾车时套在马匹上的器具。",
+          "is_correct": false,
+          "item_note": "错误。六畜指家畜本身，而非马车器具。"
+        }
+      ],
+      "explanation": "“六畜”即马、牛、羊、鸡、犬、豕（猪），是我国传统农耕家庭最常见的六种驯养动物。《三字经》中有“马牛羊，鸡犬豕，此六畜，人所饲”，后世常以“六畜兴旺”祝愿家业丰足。",
+      "mnemonic_tip": "马牛羊鸡犬豕，这六畜人所饲。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "六畜",
+      "audio_key": "d_cult_kin_liuchu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_dingyou",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "丁忧",
+      "summary": "古代礼制与官制规定，官员如遇父母去世（称“丁父忧”“丁母忧”），必须辞去现任官职，回家守丧三年（实为二十七个月），不得从政。",
+      "prompt": "下列关于古代官制常识“丁忧”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "官员遭遇父母丧事，古代称为“丁忧”或“丁艰”。",
+          "is_correct": false,
+          "item_note": "正确。父丧叫丁父忧（外艰），母丧叫丁母忧。"
+        },
+        {
+          "key": "B",
+          "text": "按古礼规定，官员丁忧一般需回家守丧三年。",
+          "is_correct": false,
+          "item_note": "正确。制度上称三年之丧，实际为二十七个月。"
+        },
+        {
+          "key": "C",
+          "text": "如遇国家急需，朝廷可特旨命其提前“夺情”。",
+          "is_correct": false,
+          "item_note": "正确。夺情即免去守丧或提前召回任职。"
+        },
+        {
+          "key": "D",
+          "text": "丁忧只需居家停职三天，之后便可照常上朝。",
+          "is_correct": true,
+          "item_note": "错误！丁忧须离职回乡守丧约二十七个月。"
+        }
+      ],
+      "explanation": "汉代以后，朝廷以“孝治天下”，官员遇父母丧事必须去职回乡守孝三年（实际约二十七个月），史称“丁忧”。D 项说只需停职三天完全违背古代礼制。",
+      "mnemonic_tip": "丁忧就是父母丧，离职守孝满三年。",
+      "source": {
+        "work": "明史·礼志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "丁忧",
+      "audio_key": "d_cult_off_dingyou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zaibai",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "再拜",
+      "summary": "古代表示隆重敬意的礼节，“再”指两次，“再拜”即先后行两次拜礼（拱手拜或跪拜），常用于拜见尊长、答谢宾客或献礼场合。",
+      "prompt": "下列对古代礼俗常识“再拜”的解说，正确的一项是？",
+      "context_sentence": "谨使臣良奉白璧一双，再拜献大王足下。",
+      "highlight_span": [10, 12],
+      "options": [
+        {
+          "key": "A",
+          "text": "指先后行礼两次，是古代表示郑重敬意之礼。",
+          "is_correct": true,
+          "item_note": "正确。文言中“再”多指“两次”，而非“又”。"
+        },
+        {
+          "key": "B",
+          "text": "指古代大臣离开朝廷后再次上书请求复职。",
+          "is_correct": false,
+          "item_note": "错误。复职叫“起复”，与礼仪“再拜”无关。"
+        },
+        {
+          "key": "C",
+          "text": "指双方在道别时反复叮嘱对方以后再相见。",
+          "is_correct": false,
+          "item_note": "错误。再拜是正式敬礼，不是口头告别语。"
+        },
+        {
+          "key": "D",
+          "text": "指古代官员向皇帝连续三次磕头谢恩的礼节。",
+          "is_correct": false,
+          "item_note": "错误。“再”是两次而非三次，三叩才是三次。"
+        }
+      ],
+      "explanation": "古汉语中“再”常表示数词“两次”（如“一鼓作气，再而衰，三而竭”）。《鸿门宴》中张良代刘邦向项羽献白璧“再拜”，就是行两次大礼，以表达极度恭敬和谦卑。",
+      "mnemonic_tip": "古语再是两次意，再拜就是行两礼。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "谨使臣良奉白璧一双，再拜献大王足下。",
+      "audio_key": "d_cult_eti_zaibai",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_liuyijingzhuan",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "六艺经传",
+      "summary": "《师说》中的“六艺”指儒家六经：《诗》《书》《礼》《易》《乐》《春秋》。“经”是原典，“传”是解释经书的著作（读 zhuàn）。",
+      "prompt": "下列关于《师说》中“六艺经传”的表述，不正确的一项是？",
+      "context_sentence": "六艺经传皆通习之，不拘于时，学于余。",
+      "highlight_span": [0, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "“经”指儒家六经原典，“传”指阐释经书的书。",
+          "is_correct": false,
+          "item_note": "正确。如《春秋》是经，《左传》是传。"
+        },
+        {
+          "key": "B",
+          "text": "此处“六艺”专指礼、乐、射、御、书、数技艺。",
+          "is_correct": true,
+          "item_note": "错误！此处“六艺”指儒家六经，并非六种技艺。"
+        },
+        {
+          "key": "C",
+          "text": "“传”在这里作名词，读作 zhuàn 而不读 chuán。",
+          "is_correct": false,
+          "item_note": "正确。指解释经文的著作或传记时读 zhuàn。"
+        },
+        {
+          "key": "D",
+          "text": "六经中《乐》后来失传，汉代通行的是《五经》。",
+          "is_correct": false,
+          "item_note": "正确。故后世常并称《诗》《书》《礼》《易》《春秋》。"
+        }
+      ],
+      "explanation": "古代“六艺”有两个常见义项：一是周代教育培养的六种技能（礼、乐、射、御、书、数）；二是儒家六部经典（诗、书、礼、易、乐、春秋）。《师说》“六艺经传”明确指后者，且“传”读 zhuàn。",
+      "mnemonic_tip": "师说六艺指六经，经为原典传解释。",
+      "source": {
+        "work": "师说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "传",
+          "pinyin": "zhuàn",
+          "note": "解释经书的著作，读 zhuàn"
+        }
+      ],
+      "tts_text": "六艺经篆皆通习之，不拘于时，学于余。",
+      "audio_key": "d_cult_exm_liuyijingzhuan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_douniu",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "斗牛",
+      "summary": "古代星宿名，指二十八宿中的“斗宿”和“牛宿”，同属北方玄武七宿。在星占分野中对应吴越一带，常见于《赤壁赋》等诗文。",
+      "prompt": "下列对古代天文常识“斗牛”的解说，正确的一项是？",
+      "context_sentence": "月出于东山之上，徘徊于斗牛之间。",
+      "highlight_span": [11, 13],
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代秋收之后举办的斗牛祈福民间竞赛。",
+          "is_correct": false,
+          "item_note": "错误。在《赤壁赋》语境中是天上星宿，非竞赛。"
+        },
+        {
+          "key": "B",
+          "text": "指太阳和月亮在夏至夜空交汇的两个时刻。",
+          "is_correct": false,
+          "item_note": "错误。斗和牛是固定星宿区域，并非时刻名称。"
+        },
+        {
+          "key": "C",
+          "text": "指二十八宿中的斗宿与牛宿，属北方玄武。",
+          "is_correct": true,
+          "item_note": "正确。斗、牛二宿位置相邻，故常合称斗牛。"
+        },
+        {
+          "key": "D",
+          "text": "指古代农夫耕田时用来衡量耕地的两种工具。",
+          "is_correct": false,
+          "item_note": "错误。斗牛是星宿合称，并非农耕工具。"
+        }
+      ],
+      "explanation": "“斗牛”是古代二十八宿中斗宿（南斗）与牛宿（牵牛）的合称，都在北方玄武七宿范围内。《赤壁赋》“徘徊于斗牛之间”描写明月缓缓移动在这两片星宿之间，营造出阔大清幽的夜景。",
+      "mnemonic_tip": "斗宿牛宿合斗牛，北方玄武记心头。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "月出于东山之上，徘徊于斗牛之间。",
+      "audio_key": "d_cult_cal_douniu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_xunyang",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "浔阳",
+      "summary": "古地名，位于今江西九江一带，濒临长江南岸，因古代在浔水之北（水北为阳）而得名。唐代白居易曾贬官为江州司马，居此写下《琵琶行》。",
+      "prompt": "下列对古代地理常识“浔阳”的解说，正确的一项是？",
+      "context_sentence": "浔阳江头夜送客，枫叶荻花秋瑟瑟。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "位于今陕西咸阳一带，曾是秦朝都城所在。",
+          "is_correct": false,
+          "item_note": "错误。秦都咸阳在渭水之北，并非浔阳。"
+        },
+        {
+          "key": "B",
+          "text": "位于今河南洛阳一带，是东汉时期的故都。",
+          "is_correct": false,
+          "item_note": "错误。洛阳在洛水之北，与浔阳相距甚远。"
+        },
+        {
+          "key": "C",
+          "text": "位于今安徽芜湖一带，因临近青弋江得名。",
+          "is_correct": false,
+          "item_note": "错误。浔阳在今江西九江，不是安徽芜湖。"
+        },
+        {
+          "key": "D",
+          "text": "位于今江西九江一带，是白居易贬谪之地。",
+          "is_correct": true,
+          "item_note": "正确。白居易在此任江州司马，作《琵琶行》。"
+        }
+      ],
+      "explanation": "浔阳位于今江西九江市一带，古属江州。因地处浔水之北（古代山南水北为“阳”），故称浔阳。《琵琶行》开篇“浔阳江头夜送客”中的浔阳江，就是流经九江北侧的一段长江。",
+      "mnemonic_tip": "浔阳就是今九江，水北为阳在浔北。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "浔阳江头夜送客，枫叶荻花秋瑟瑟。",
+      "audio_key": "d_cult_geo_xunyang",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_liulv",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "六律",
+      "summary": "中国古代乐律术语。古人用十二根不同长度的竹管定音，称为十二律，其中六个奇数阳律合称“六律”（黄钟、太簇、姑洗、蕤宾、夷则、无射）。",
+      "prompt": "下列对古代音乐常识“六律”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代十二音律中的六个阳律，用以校准音高。",
+          "is_correct": true,
+          "item_note": "正确。六律（阳）配六吕（阴），合称律吕。"
+        },
+        {
+          "key": "B",
+          "text": "古代刑法中规定的六种最严厉的死刑条款。",
+          "is_correct": false,
+          "item_note": "错误。此处“律”指音律，并非法律条文。"
+        },
+        {
+          "key": "C",
+          "text": "唐代科举要求考生必背的六种律诗格律体。",
+          "is_correct": false,
+          "item_note": "错误。律诗格律叫平仄粘对，不是“六律”。"
+        },
+        {
+          "key": "D",
+          "text": "先秦军队中用来约束士兵行动的六条军纪。",
+          "is_correct": false,
+          "item_note": "错误。六律属古代乐律范畴，与军纪无关。"
+        }
+      ],
+      "explanation": "古代乐律把一个八度分为十二律，奇数位的六个阳律叫“六律”，偶数位的六个阴律叫“六吕”，合称“律吕”或“十二律”。成语“不以六律，不能正五音”说的正是音高标准。",
+      "mnemonic_tip": "六律是阳六吕阴，合称律吕定音高。",
+      "source": {
+        "work": "吕氏春秋",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "六律",
+      "audio_key": "d_cult_kin_liulv",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_qifu",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "起复",
+      "summary": "古代任官术语。本指官员因父母丧事丁忧守孝期满（或奉特旨未满期提前召回）而恢复原职或重新授官，后也泛指罢官后再次被起用。",
+      "prompt": "下列关于古代官职常识“起复”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "本指官员丁忧守丧期满后重新恢复任职。",
+          "is_correct": false,
+          "item_note": "正确。起复原义与“服阕起用”紧密相连。"
+        },
+        {
+          "key": "B",
+          "text": "专指平民第一次参加科举考中并授予官职。",
+          "is_correct": true,
+          "item_note": "错误！初次做官叫“释褐”，并非“起复”。"
+        },
+        {
+          "key": "C",
+          "text": "宋明史书中也常泛指被罢免官员重新启用。",
+          "is_correct": false,
+          "item_note": "正确。词义后来由守丧复职扩展到罢官再起。"
+        },
+        {
+          "key": "D",
+          "text": "国家危急时未满丧期即命起复者称“夺情起复”。",
+          "is_correct": false,
+          "item_note": "正确。如南宋、明末常见战时夺情起复重臣。"
+        }
+      ],
+      "explanation": "“起”是重新起用，“复”是恢复官职。官员本须在父母丧期满后才可“起复”，若朝廷遇战事等紧急情况强令提前复职，则叫“夺情起复”。平民首次得官叫“释褐”“登第”，绝非起复。",
+      "mnemonic_tip": "起复是守丧罢官再起用，初仕叫释褐。",
+      "source": {
+        "work": "宋史",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "起复",
+      "audio_key": "d_cult_off_qifu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_ji",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "跽",
+      "summary": "古代席地跪坐时的姿势变化。古人平常坐着臀部压在脚跟上；遇到警觉、紧张或示敬时，挺直腰身、双膝着地、臀部离脚跟，称为“跽”（长跪）。",
+      "prompt": "下列对古代礼俗姿势“跽”的解说，正确的一项是？",
+      "context_sentence": "项王按剑而跽曰：“客何为者？”",
+      "highlight_span": [5, 6],
+      "options": [
+        {
+          "key": "A",
+          "text": "古人饭后斜倚矮几上悠闲打盹的放松姿势。",
+          "is_correct": false,
+          "item_note": "错误。跽是挺身戒备或恭敬，并非悠闲打盹。"
+        },
+        {
+          "key": "B",
+          "text": "古人双腿盘曲完全平坐在地上的休闲坐姿。",
+          "is_correct": false,
+          "item_note": "错误。盘腿而坐叫“箕踞”，是不礼貌的坐姿。"
+        },
+        {
+          "key": "C",
+          "text": "双膝着地、臀部离开脚跟并挺直腰身长跪。",
+          "is_correct": true,
+          "item_note": "正确。表示紧张戒备或严肃庄重的敬意。"
+        },
+        {
+          "key": "D",
+          "text": "古人站在厅堂台阶下低头抱拳行礼的姿势。",
+          "is_correct": false,
+          "item_note": "错误。跽是跪坐姿势的变化，必须双膝着地。"
+        }
+      ],
+      "explanation": "古人席地而坐时双膝着地、臀部坐在脚后跟上。一旦遇到紧急情况需要警觉起身，就把上身挺直、臀部抬离脚跟，这个动作叫“跽”（长跪）。《鸿门宴》“按剑而跽”生动写出项羽瞬间警备。",
+      "mnemonic_tip": "跽读 jì 是长跪，挺身离踵表戒备。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "跽",
+          "pinyin": "jì",
+          "note": "长跪姿势，读 jì"
+        }
+      ],
+      "tts_text": "项王按剑而技曰：“客何为者？”",
+      "audio_key": "d_cult_eti_ji",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_judou",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "句读",
+      "summary": "古人阅读没有标点的典籍时用来划分停顿的术语。文意完整、语气完结处称“句”（相当于句号），句中需要短暂停顿处称“读”（音 dòu，相当于逗号）。",
+      "prompt": "下列关于古代阅读常识“句读”的表述，不正确的一项是？",
+      "context_sentence": "彼童子之师，授之书而习其句读者。",
+      "highlight_span": [12, 14],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代文章无标点，学者须靠自己分析停顿。",
+          "is_correct": false,
+          "item_note": "正确。断句、明句读是古代启蒙基本功。"
+        },
+        {
+          "key": "B",
+          "text": "文意完整需要较长停顿的地方称为“句”。",
+          "is_correct": false,
+          "item_note": "正确。“句”相当于现代汉语里的句号停顿。"
+        },
+        {
+          "key": "C",
+          "text": "句子中间需要短暂换气停顿处称为“读”。",
+          "is_correct": false,
+          "item_note": "正确。“读”相当于现代逗号，故俗称“句逗”。"
+        },
+        {
+          "key": "D",
+          "text": "“读”在此读作 dú，专指大声朗读整篇文章。",
+          "is_correct": true,
+          "item_note": "错误！此处“读”固定读作 dòu，指句中停顿。"
+        }
+      ],
+      "explanation": "“句读”的“读”在大陆普通话及统编版教材中固定审定为 dòu（同“逗”），指一句话尚未说完、中间需要略作停顿的地方。D 项把读音和含义都搞错了。",
+      "mnemonic_tip": "句读读 jù dòu，句是句号读是逗号。",
+      "source": {
+        "work": "师说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "读",
+          "pinyin": "dòu",
+          "note": "句中停顿处，读 dòu，不读 dú"
+        }
+      ],
+      "tts_text": "彼童子之师，授之书而习其句逗者。",
+      "audio_key": "d_cult_exm_judou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_beidou",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "北斗",
+      "summary": "即北斗七星，位于北天极附近，排列形似古代舀酒的斗勺。古人常通过其勺口两星寻找北极星，并依斗柄黄昏所指方向判断春夏秋冬。",
+      "prompt": "下列对古代天文常识“北斗”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指形如斗勺的七颗星，古人据此辨方向定季节。",
+          "is_correct": true,
+          "item_note": "正确。“斗柄东指，天下皆春”即源于此。"
+        },
+        {
+          "key": "B",
+          "text": "指黄道正南方的七颗亮星，只在冬季夜间出现。",
+          "is_correct": false,
+          "item_note": "错误。北斗位于北天极附近，并非正南方。"
+        },
+        {
+          "key": "C",
+          "text": "指古代天子祭天时使用的圆形青铜计量器具。",
+          "is_correct": false,
+          "item_note": "错误。北斗是天上星群，并非祭天铜器。"
+        },
+        {
+          "key": "D",
+          "text": "指古代朝廷为掌管北疆防务而设立的最高官职。",
+          "is_correct": false,
+          "item_note": "错误。北斗是著名星官，不是军事官职。"
+        }
+      ],
+      "explanation": "北斗七星（天枢、天璇、天玑、天权、玉衡、开阳、摇光）因连线形似古代长柄酒勺而得名。黄昏时斗柄东指为春、南指为夏、西指为秋、北指为冬，是古代重要的授时与导航标志。",
+      "mnemonic_tip": "北斗七星如勺柄，东南西北定四季。",
+      "source": {
+        "work": "史记·天官书",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "北斗",
+      "audio_key": "d_cult_cal_beidou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_chibi",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "赤壁",
+      "summary": "古地名辨析重点：苏轼写《赤壁赋》《念奴娇》所游的是湖北黄冈的“东坡赤壁”（原名赤鼻矶），而三国赤壁之战古战场通常认在湖北赤壁市（蒲圻）。",
+      "prompt": "下列关于文化地理常识“赤壁”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "苏轼贬居黄州时游览的赤壁实际是赤鼻矶。",
+          "is_correct": false,
+          "item_note": "正确。位于今湖北黄冈，因山石赤色而俗称赤壁。"
+        },
+        {
+          "key": "B",
+          "text": "苏轼写《赤壁赋》处正是三国赤壁之战战场。",
+          "is_correct": true,
+          "item_note": "错误！黄冈赤壁与三国古战场并非同一地点。"
+        },
+        {
+          "key": "C",
+          "text": "三国赤壁之战古战场一般认为在今湖北赤壁市。",
+          "is_correct": false,
+          "item_note": "正确。古称蒲圻赤壁，位于黄冈上游长江南岸。"
+        },
+        {
+          "key": "D",
+          "text": "苏轼借黄州赤壁抒发怀古情思，故云“人道是”。",
+          "is_correct": false,
+          "item_note": "正确。“人道是，三国周郎赤壁”点明是传说。"
+        }
+      ],
+      "explanation": "湖北境内有多处叫“赤壁”的地方。苏轼游览的“文赤壁”在黄冈（赤鼻矶），他自己也在词中谨慎写下“人道是，三国周郎赤壁”，借景抒怀；三国“武赤壁”则在今湖北赤壁市。",
+      "mnemonic_tip": "黄冈苏轼文赤壁，赤壁市乃武战场。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "赤壁",
+      "audio_key": "d_cult_geo_chibi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_bayin",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "八音",
+      "summary": "中国古代最早的乐器分类法，按制作材料分为“金、石、丝、竹、匏、土、革、木”八类，如编钟属金、编磬属石、琴瑟属丝、箫笛属竹。",
+      "prompt": "下列对古代音乐常识“八音”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代声乐演唱时必须掌握的八种高低声部。",
+          "is_correct": false,
+          "item_note": "错误。音阶叫“五音”“七音”，八音指乐器材质。"
+        },
+        {
+          "key": "B",
+          "text": "指古代宫廷祭祀舞蹈中规定的八种步伐节奏。",
+          "is_correct": false,
+          "item_note": "错误。舞蹈行列称“八佾”，不是“八音”。"
+        },
+        {
+          "key": "C",
+          "text": "指按金石丝竹匏土革木分类的八类古代乐器。",
+          "is_correct": true,
+          "item_note": "正确。成语“八音迭奏”即形容多种乐器齐奏。"
+        },
+        {
+          "key": "D",
+          "text": "指古代地方戏曲根据方言划分的八种唱腔名。",
+          "is_correct": false,
+          "item_note": "错误。八音早在先秦确立，并非指戏曲唱腔。"
+        }
+      ],
+      "explanation": "我国早在周代就按制作材质把乐器分成“八音”：金（钟镈）、石（磬）、丝（琴瑟）、竹（箫笛）、匏（笙竽）、土（埙）、革（鼓）、木（柷敔）。注意不要把“八音”和“五音（宫商角徵羽）”混淆。",
+      "mnemonic_tip": "金石丝竹匏土革木，八音专分乐器材。",
+      "source": {
+        "work": "周礼",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "八音",
+      "audio_key": "d_cult_kin_bayin",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_yinbu",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "荫补",
+      "summary": "古代选官制度之一，又称“恩荫”。指高级官员、勋臣的子孙亲属凭借先辈的功勋或官位，免经科举考试而直接获得补官或入学资格。",
+      "prompt": "下列对古代选官制度“荫补”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指边远地区官员因政绩突出而获朝廷破格提拔。",
+          "is_correct": false,
+          "item_note": "错误。破格提拔称“擢升”“超迁”，并非荫补。"
+        },
+        {
+          "key": "B",
+          "text": "指科举考生通过乡试后等待进京参加会试。",
+          "is_correct": false,
+          "item_note": "错误。荫补是靠先辈余荫免试入仕，不走科举。"
+        },
+        {
+          "key": "C",
+          "text": "指朝廷每年定期拨款修补被毁地方官衙房屋。",
+          "is_correct": false,
+          "item_note": "错误。荫补的“荫”指先辈庇荫，与修房无关。"
+        },
+        {
+          "key": "D",
+          "text": "指官宦子孙凭先辈功位直接获得做官资格。",
+          "is_correct": true,
+          "item_note": "正确。这一制度在宋代尤为普遍，称“恩荫”。"
+        }
+      ],
+      "explanation": "“荫”比喻树荫庇护，“荫补”即子孙仰赖父祖的功勋或官位余荫，不经科举考试直接由朝廷补授官职（如“以父荫补官”）。这种制度在汉、唐、宋、明、清都长期存在。",
+      "mnemonic_tip": "荫补靠父祖余荫，免试直接补官职。",
+      "source": {
+        "work": "宋史·选举志",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "荫补",
+      "audio_key": "d_cult_off_yinbu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zuocizunbei",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "座次尊卑",
+      "summary": "古代室内宴饮座次一般以坐西朝东（东向）为最尊，其次是坐北朝南（南向），再次是坐南朝北（北向），坐东朝西（西向）最卑。",
+      "prompt": "下列关于古代礼俗“座次尊卑”的表述，不正确的一项是？",
+      "context_sentence": "项王、项伯东向坐；亚父南向坐。",
+      "highlight_span": [5, 8],
+      "options": [
+        {
+          "key": "A",
+          "text": "《鸿门宴》室内宴饮以西向坐最尊、东向坐最卑。",
+          "is_correct": true,
+          "item_note": "错误！室内座次以东向坐为最尊，西向坐最卑。"
+        },
+        {
+          "key": "B",
+          "text": "项王与项伯东向而坐，表明二人居于最尊席位。",
+          "is_correct": false,
+          "item_note": "正确。项羽为主帅居首位，礼敬叔父项伯同坐。"
+        },
+        {
+          "key": "C",
+          "text": "范增南向而坐，在尊卑次序上仅次于东向席位。",
+          "is_correct": false,
+          "item_note": "正确。室内排位为东向＞南向＞北向＞西向。"
+        },
+        {
+          "key": "D",
+          "text": "张良西向侍立陪坐，体现出其地位在席间最卑。",
+          "is_correct": false,
+          "item_note": "正确。刘邦北向坐居宾位，张良西向侍陪末席。"
+        }
+      ],
+      "explanation": "古代“朝堂”上皇帝坐北朝南（南向最尊）；但“室内宴饮”则以坐西面东（东向）为最尊，依次为南向、北向、西向。《鸿门宴》中项王东向、范增南向、刘邦北向、张良西向，层层写明主次尊卑。",
+      "mnemonic_tip": "宴饮座次记顺序：东向＞南向＞北向＞西向。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "项王、项伯东向坐；亚父南向坐。",
+      "audio_key": "d_cult_eti_zuocizunbei",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_jidi",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "及第",
+      "summary": "古代科举术语，指参加科举考试合格被录取（中榜），如“进士及第”“状元及第”。与之相对的落选则称为“落第”或“下第”。",
+      "prompt": "下列对古代科举常识“及第”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代文人落榜后在家闭门苦读准备再考。",
+          "is_correct": false,
+          "item_note": "错误。落榜称“落第”或“下第”，并非及第。"
+        },
+        {
+          "key": "B",
+          "text": "指科举考试合格而被录取，与“落第”相对。",
+          "is_correct": true,
+          "item_note": "正确。如明清殿试一甲前三名称“进士及第”。"
+        },
+        {
+          "key": "C",
+          "text": "指朝廷按家族门第高低直接分配高官职位。",
+          "is_correct": false,
+          "item_note": "错误。及第是通过科举考中，不等于门第世袭。"
+        },
+        {
+          "key": "D",
+          "text": "指古代官员辞官返乡后在本地建造的新宅第。",
+          "is_correct": false,
+          "item_note": "错误。及第的“第”指等第名次，并非住宅。"
+        }
+      ],
+      "explanation": "“及”是达到，“第”指科举等第。科举考试放榜被录取称为“及第”（如唐代进士及第、明清殿试一甲三人赐“进士及第”），未考中则是“落第”“不第”或“下第”。",
+      "mnemonic_tip": "及第就是考上榜，没考上叫落第下第。",
+      "source": {
+        "work": "新唐书·选举志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "及第",
+      "audio_key": "d_cult_exm_jidi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_sanyuansixiang",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "三垣四象",
+      "summary": "中国古代星官体系核心划分：“三垣”指紫微垣、太微垣、天市垣三大中天星区；“四象”指按四方划分的东方青龙、西方白虎、南方朱雀、北方玄武。",
+      "prompt": "下列关于古代天文常识“三垣四象”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“三垣”包括紫微垣、太微垣与天市垣三区。",
+          "is_correct": false,
+          "item_note": "正确。三垣环绕北极与中天，象征天庭政权。"
+        },
+        {
+          "key": "B",
+          "text": "“四象”各由二十八宿中的七个星宿组成。",
+          "is_correct": false,
+          "item_note": "正确。四象乘以每象七宿，正好二十八宿。"
+        },
+        {
+          "key": "C",
+          "text": "“四象”方位为东方白虎、西方青龙、南朱雀。",
+          "is_correct": true,
+          "item_note": "错误！正确对应是东方青龙、西方白虎。"
+        },
+        {
+          "key": "D",
+          "text": "“垣”原意是矮墙，引申为围成区域的星区。",
+          "is_correct": false,
+          "item_note": "正确。读作 yuán，古人以此象征天上宫阙墙垣。"
+        }
+      ],
+      "explanation": "古代“三垣四象”构成了完整的星空版图，其中四象方位与五行五色严格对应：东属木色青为青龙，西属金色白为白虎，南属火色红为朱雀，北属水色黑为玄武。C 项将青龙、白虎方位颠倒了。",
+      "mnemonic_tip": "东青龙来西白虎，南朱雀配北玄武。",
+      "source": {
+        "work": "史记·天官书",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "垣",
+          "pinyin": "yuán",
+          "note": "古天文学星区名，读 yuán"
+        }
+      ],
+      "tts_text": "三元四象",
+      "audio_key": "d_cult_cal_sanyuansixiang",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_wuhu",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "五湖",
+      "summary": "古代对长江中下游大湖的泛称或合称。先秦古籍有时专指太湖，后世多泛指江南大湖，现代常用来合称鄱阳湖、洞庭湖、太湖、洪泽湖、巢湖。",
+      "prompt": "下列对古代地理常识“五湖”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "专指位于西北高原上的五个咸水内陆湖泊。",
+          "is_correct": false,
+          "item_note": "错误。五湖位于长江中下游平原，为淡水湖。"
+        },
+        {
+          "key": "B",
+          "text": "指古代神话中王母娘娘居住的五个瑶池湖。",
+          "is_correct": false,
+          "item_note": "错误。五湖是真实地理概念，并非神话瑶池。"
+        },
+        {
+          "key": "C",
+          "text": "指环绕北京城的五处皇家园林人工景观湖。",
+          "is_correct": false,
+          "item_note": "错误。京城皇家湖泊称北海中海等，非五湖。"
+        },
+        {
+          "key": "D",
+          "text": "古籍多泛指太湖等江南大湖，今常指五大淡水湖。",
+          "is_correct": true,
+          "item_note": "正确。常与“四海”合称“五湖四海”，泛指各地。"
+        }
+      ],
+      "explanation": "“五湖”在古代文献中所指不一，春秋《国语》等常专指太湖（如范蠡“泛舟五湖”），后世泛指长江中下游五大湖（现代多指鄱阳湖、洞庭湖、太湖、洪泽湖、巢湖），“五湖四海”则泛指全国各地。",
+      "mnemonic_tip": "五湖古多指太湖，今指长江五大湖。",
+      "source": {
+        "work": "国语",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "五湖",
+      "audio_key": "d_cult_geo_wuhu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_mianfu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "冕服",
+      "summary": "中国古代等级最高的礼服。头戴带板垂旒的“冕”，身穿玄衣纁裳，上绘刺绣纹章，专用于帝王、诸侯等在祭祀、大朝会等最庄重场合穿着。",
+      "prompt": "下列对古代服饰礼制“冕服”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代等级最高的礼服，多用于帝王祭祀大典。",
+          "is_correct": true,
+          "item_note": "正确。冕顶有板垂旒，服装按身份定纹章数。"
+        },
+        {
+          "key": "B",
+          "text": "古代普通士兵出征打仗时穿着的轻便皮甲。",
+          "is_correct": false,
+          "item_note": "错误。军用铠甲并非冕服，冕服属至高礼服。"
+        },
+        {
+          "key": "C",
+          "text": "古代寒门书生参加乡试时统一穿着的布衫。",
+          "is_correct": false,
+          "item_note": "错误。书生常服是青衫襕衫，不可僭越穿冕服。"
+        },
+        {
+          "key": "D",
+          "text": "古代民间百姓操办丧事时穿戴的白色孝服。",
+          "is_correct": false,
+          "item_note": "错误。丧服叫衰绖、麻衣，与礼制冕服相反。"
+        }
+      ],
+      "explanation": "“冕”是古代帝王、诸侯与大夫最尊贵的礼帽，顶上有平板（延），前后垂有玉串（旒），“冕服”即与之配套的礼服，按等级严分章纹多少（如天子十二旒、十二章），用于祭天地宗庙等大典。",
+      "mnemonic_tip": "冕服最尊礼服顶，帝王祭祀才穿戴。",
+      "source": {
+        "work": "周礼",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "冕",
+          "pinyin": "miǎn",
+          "note": "帝王礼帽名，读 miǎn"
+        }
+      ],
+      "tts_text": "免服",
+      "audio_key": "d_cult_kin_mianfu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_shangji",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "上计",
+      "summary": "战国至秦汉时期考核地方官吏的重要制度。每年岁末，郡县将户口、田亩、赋税、治安等账册汇总成“计簿”，派官吏送往朝廷呈报核查，称为“上计”。",
+      "prompt": "下列对古代官制考核制度“上计”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指谋士在军营里向主帅献上奇谋巧计的举动。",
+          "is_correct": false,
+          "item_note": "错误。此义是“献计”，并非官制中的“上计”。"
+        },
+        {
+          "key": "B",
+          "text": "指地方官年终将户口赋税等账簿呈报朝廷。",
+          "is_correct": true,
+          "item_note": "正确。朝廷据此评估地方政绩并赏罚升降。"
+        },
+        {
+          "key": "C",
+          "text": "指皇帝每年亲自到太学检查学生的学业成绩。",
+          "is_correct": false,
+          "item_note": "错误。上计是中央考核地方官，与太学无关。"
+        },
+        {
+          "key": "D",
+          "text": "指古代商人每年底汇总账目向官府申请歇业。",
+          "is_correct": false,
+          "item_note": "错误。上计是地方郡县长官的法定义务考核。"
+        }
+      ],
+      "explanation": "阅读《史记》《汉书》时，常看到“上计”“上计吏”。这里的“计”指统计账簿。郡县每年底把户口增减、粮食收入、盗贼案件等记录成册，派上计吏送交中央考核，作为升迁罢免的重要依据。",
+      "mnemonic_tip": "上计不是献奇计，年终报账考政绩。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "上计",
+      "audio_key": "d_cult_off_shangji",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_bixi",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "避席",
+      "summary": "古代席地而坐时的重要礼节。“避席”指离开自己原本所坐的草席站起身（或稍向后退），以此向尊长或宾客表示恭敬、领教或致歉。",
+      "prompt": "下列对古代礼俗常识“避席”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指官员为了躲避政敌而故意缺席朝廷宴会。",
+          "is_correct": false,
+          "item_note": "错误。避席是席间主动起立示敬，并非缺席。"
+        },
+        {
+          "key": "B",
+          "text": "指古代宾客嫌饭菜冷淡而中途愤怒离席而去。",
+          "is_correct": false,
+          "item_note": "错误。愤怒离去叫“拂袖而去”，不是避席。"
+        },
+        {
+          "key": "C",
+          "text": "指离开自己坐席起身，以示恭敬、听训或歉意。",
+          "is_correct": true,
+          "item_note": "正确。如曾子“避席曰”表达对孔子的极度尊敬。"
+        },
+        {
+          "key": "D",
+          "text": "指古代官员审理亲属案件时依律申请回避。",
+          "is_correct": false,
+          "item_note": "错误。司法亲属回避称“回避”制度，非避席。"
+        }
+      ],
+      "explanation": "在古代，人们席地而坐，每个人有自己的坐席。当尊长问话、教诲或发生严肃对话时，晚辈起身离开坐席回答（如《孝经》中“曾子避席曰”），被称为“避席”，表达谦恭郑重的态度。",
+      "mnemonic_tip": "避席离席站起来，谦恭听训表敬意。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "避席",
+      "audio_key": "d_cult_eti_bixi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_jinbangtiming",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "金榜题名",
+      "summary": "科举殿试揭晓时，朝廷用黄纸书写录取进士的名单张贴公布，称为“金榜”（又名“黄榜”）。考生姓名列在金榜上叫“金榜题名”，指科举考中。",
+      "prompt": "下列对古代科举常识“金榜题名”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代富商花重金在庙宇石碑上刻下自己名字。",
+          "is_correct": false,
+          "item_note": "错误。金榜是科举黄纸榜单，并非庙宇石碑。"
+        },
+        {
+          "key": "B",
+          "text": "指古代将领战功显赫后画像挂入麒麟阁纪念。",
+          "is_correct": false,
+          "item_note": "错误。功臣画像入阁并非科举“金榜题名”。"
+        },
+        {
+          "key": "C",
+          "text": "指古代书生考中最低级的秀才并入地方县学。",
+          "is_correct": false,
+          "item_note": "错误。中秀才叫“进学”，殿试榜单才是金榜。"
+        },
+        {
+          "key": "D",
+          "text": "指殿试录取后姓名写在黄纸金榜上，即考中。",
+          "is_correct": true,
+          "item_note": "正确。古人称此为人生四大喜事之一。"
+        }
+      ],
+      "explanation": "明清科举的最高考试“殿试”揭晓时，礼部将录取的进士名单用黄纸书写（古以黄为贵，故称“金榜”或“黄榜”）张贴在宫门外。“金榜题名时”因此成为科举高中、光宗耀祖的代名词。",
+      "mnemonic_tip": "黄纸金榜张宫门，殿试考中题金名。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "金榜题名",
+      "audio_key": "d_cult_exm_jinbangtiming",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_suixing",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "岁星",
+      "summary": "中国古代对“木星”的称呼。因木星绕太阳公转一周约十二年，古人便将周天分为十二次，每年运行一次，用作古代“岁星纪年法”的依据。",
+      "prompt": "下列对古代天文历法常识“岁星”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "即木星，公转周期约十二年，用于古代纪年。",
+          "is_correct": true,
+          "item_note": "正确。古人借岁星位置创设岁星纪年法。"
+        },
+        {
+          "key": "B",
+          "text": "即北极星，因终年位置几乎不变而用以定北。",
+          "is_correct": false,
+          "item_note": "错误。北极星古称北辰或勾陈，不是岁星。"
+        },
+        {
+          "key": "C",
+          "text": "即金星，黎明前出现在东方称为“启明星”。",
+          "is_correct": false,
+          "item_note": "错误。金星古称太白、启明、长庚，非岁星。"
+        },
+        {
+          "key": "D",
+          "text": "即火星，古人常视其为战乱与灾祸的象征星。",
+          "is_correct": false,
+          "item_note": "错误。火星古称荧惑，并非用来纪年的岁星。"
+        }
+      ],
+      "explanation": "古代“五星”各有别称：水星叫辰星，金星叫太白（启明/长庚），火星叫荧惑，木星叫岁星，土星叫镇星（填星）。因木星每十二年绕天一周，每年走一个星次，故古人称它为“岁星”。",
+      "mnemonic_tip": "木星岁星十二年，金太白来火荧惑。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "岁星",
+      "audio_key": "d_cult_cal_suixing",
+      "verified": true
+    }
+  ]
+}

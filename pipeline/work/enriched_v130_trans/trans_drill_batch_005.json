@@ -1,0 +1,1993 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_005",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_trans_jiantaizongshisishu_002",
+      "source_text": "虽董之以严刑，振之以威怒，终苟免而不怀仁，貌恭而不心服。",
+      "reference_translation": "即使用严酷的刑罚来督责他们，用威严的怒气来震慑他们，（人们）最终也只是苟且免于刑罚却不怀念（皇上的）仁德，表面恭敬而内心并不诚服。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            1,
+            2
+          ],
+          "term": "董",
+          "point_type": "shici",
+          "correct_translation": "督察、责罚",
+          "distractors": [
+            "懂事",
+            "统领",
+            "安抚"
+          ],
+          "note": "“董”在这里作动词，意为督察、督责，不能按现代义理解为“董事”或“懂”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "振",
+          "point_type": "tongjia",
+          "correct_translation": "威吓、震慑",
+          "distractors": [
+            "振作",
+            "拯救",
+            "摇动"
+          ],
+          "note": "“振”同“震”，意为震慑、威吓，切忌误译为“振奋”或“振作”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            19
+          ],
+          "term": "怀",
+          "point_type": "shici",
+          "correct_translation": "怀念、感念",
+          "distractors": [
+            "怀抱",
+            "怀疑",
+            "宽容"
+          ],
+          "note": "“怀仁”指感念、怀念皇上的仁德，不可按现代字面译作“怀抱”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            21,
+            22
+          ],
+          "term": "貌",
+          "point_type": "huoyong",
+          "correct_translation": "在表面上",
+          "distractors": [
+            "容貌",
+            "貌似",
+            "礼貌"
+          ],
+          "note": "名词作状语修饰“恭”，译为“在表面上”，突出与“心”相对。"
+        }
+      ],
+      "source": {
+        "work": "谏太宗十思疏",
+        "author": "魏征",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "虽董之以严刑，振之以威怒，终苟免而不怀仁，貌恭而不心服。",
+      "audio_key": "d_trans_jiantaizongshisishu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_epanggongfu_002",
+      "source_text": "雷霆乍惊，宫车过也；辘辘远听，杳不知其所之也。",
+      "reference_translation": "雷霆般的声音忽然惊起，是宫车驶过；车声辘辘，越听越远，杳无踪影，不知道它驶到哪里去了。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "乍",
+          "point_type": "shici",
+          "correct_translation": "忽然、突然",
+          "distractors": [
+            "刚刚",
+            "首次",
+            "大声"
+          ],
+          "note": "“乍”在句中形容宫车驶过的声音突然响起，意为“忽然”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            16
+          ],
+          "term": "杳",
+          "point_type": "shici",
+          "correct_translation": "远得看不见踪影",
+          "distractors": [
+            "昏暗",
+            "寂静",
+            "模糊"
+          ],
+          "note": "“杳”指幽远而看不见踪影，强调宫车远去无踪。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            20,
+            21
+          ],
+          "term": "之",
+          "point_type": "shici",
+          "correct_translation": "到、往",
+          "distractors": [
+            "的",
+            "它",
+            "这"
+          ],
+          "note": "“所之”的“之”作动词，意为“到、去往”，不要误判为助词“的”。"
+        }
+      ],
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "雷霆乍惊，宫车过也；辘辘远听，杳不知其所之也。",
+      "audio_key": "d_trans_epanggongfu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_003",
+      "source_text": "曾子曰：“士不可以不弘毅，任重而道远。仁以为己任，不亦重乎？死而后已，不亦远乎？”",
+      "reference_translation": "曾子说：“士人不可以不志向远大、意志坚强，因为他肩负的责任重大，路程又很遥远。把实现仁德作为自己的责任，难道不重大吗？到死才停止，难道不遥远吗？”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            10,
+            12
+          ],
+          "term": "弘毅",
+          "point_type": "shici",
+          "correct_translation": "志向远大、意志坚强",
+          "distractors": [
+            "宽宏大度",
+            "刚毅果断",
+            "沉着冷静"
+          ],
+          "note": "“弘”指抱负远大，“毅”指意志坚强，须两字合译到位。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            20,
+            22
+          ],
+          "term": "以为",
+          "point_type": "jushi",
+          "correct_translation": "把……作为",
+          "distractors": [
+            "认为",
+            "凭借",
+            "因为"
+          ],
+          "note": "实为“以（之）为”的省略与倒装，“仁以为己任”即“以仁为己任”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            33,
+            34
+          ],
+          "term": "已",
+          "point_type": "shici",
+          "correct_translation": "停止",
+          "distractors": [
+            "已经",
+            "治愈",
+            "罢了"
+          ],
+          "note": "“死而后已”的“已”作动词，意为“停止”，不可译作“已经”。"
+        }
+      ],
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "曾子曰：“士不可以不弘毅，任重而道远。仁以为己任，不亦重乎？死而后已，不亦远乎？”",
+      "audio_key": "d_trans_lunyushierzhang_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_jianai_001",
+      "source_text": "必知乱之所自起，焉能治之；不知乱之所自起，则弗能治。",
+      "reference_translation": "必须知道混乱从哪里产生，才能治理它；不知道混乱从哪里产生，就不能治理。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            7
+          ],
+          "term": "所自起",
+          "point_type": "jushi",
+          "correct_translation": "产生的地方、起因",
+          "distractors": [
+            "自己开始的地方",
+            "自然兴起",
+            "为何起来"
+          ],
+          "note": "“自”意为“从”，“所自起”指“（混乱）从哪里产生”，注意语序。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            8,
+            9
+          ],
+          "term": "焉",
+          "point_type": "xuci",
+          "correct_translation": "才、于是",
+          "distractors": [
+            "怎么",
+            "在哪里",
+            "兼词“于之”"
+          ],
+          "note": "“焉”在此作连词，承接前句条件，译为“才、于是”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            22,
+            23
+          ],
+          "term": "弗",
+          "point_type": "xuci",
+          "correct_translation": "不",
+          "distractors": [
+            "不能",
+            "没有",
+            "未必"
+          ],
+          "note": "“弗”是常见否定副词，意为“不”，常用于及物动词前。"
+        }
+      ],
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "必知乱之所自起，焉能治之；不知乱之所自起，则弗能治。",
+      "audio_key": "d_trans_jianai_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_daxuezhidao_001",
+      "source_text": "知止而后有定，定而后能静，静而后能安，安而后能虑，虑而后能得。",
+      "reference_translation": "知道要达到的“至善”境界，然后才能志向坚定；志向坚定，然后才能心不妄动；心不妄动，然后才能性情安和；性情安和，然后才能思虑周详；思虑周详，然后才能有所收获。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            1,
+            2
+          ],
+          "term": "止",
+          "point_type": "shici",
+          "correct_translation": "要达到的“至善”境界",
+          "distractors": [
+            "停止",
+            "截止",
+            "止步"
+          ],
+          "note": "承接前文“止于至善”，这里的“止”指道德的最高境界，而非简单“停止”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            11,
+            12
+          ],
+          "term": "静",
+          "point_type": "shici",
+          "correct_translation": "心不妄动、宁静",
+          "distractors": [
+            "安静无声",
+            "静止不动",
+            "冷静"
+          ],
+          "note": "指内心不受外界干扰、不妄动，偏重修养层面的宁静。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            23,
+            24
+          ],
+          "term": "虑",
+          "point_type": "shici",
+          "correct_translation": "思虑周详",
+          "distractors": [
+            "忧虑",
+            "焦虑",
+            "打算"
+          ],
+          "note": "指处事时能够周密思考、思虑周详，不要误译为“忧虑”。"
+        }
+      ],
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "知止而后有定，定而后能静，静而后能安，安而后能虑，虑而后能得。",
+      "audio_key": "d_trans_daxuezhidao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_001",
+      "source_text": "其在道也，曰余食赘行，物或恶之，故有道者不处。",
+      "reference_translation": "从“道”的角度来看，这些行为叫做剩饭赘瘤，人们大都厌恶它们，所以有道的人不居于其中。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            8,
+            10
+          ],
+          "term": "赘行",
+          "point_type": "shici",
+          "correct_translation": "多余的丑态、赘瘤",
+          "distractors": [
+            "多余的步行",
+            "繁琐的礼节",
+            "高尚的德行"
+          ],
+          "note": "“赘”指多余的肉瘤，“行”指形貌或行为，比喻多余而丑陋的行为。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            12,
+            13
+          ],
+          "term": "或",
+          "point_type": "xuci",
+          "correct_translation": "大多、或许",
+          "distractors": [
+            "或者",
+            "有时",
+            "有的人"
+          ],
+          "note": "“物或恶之”的“或”表或许、往往，不可误译为选择连词“或者”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            13,
+            14
+          ],
+          "term": "恶",
+          "point_type": "shici",
+          "correct_translation": "厌恶",
+          "distractors": [
+            "凶恶",
+            "罪恶",
+            "怎么"
+          ],
+          "note": "此处“恶”读 wù，作动词，意为“厌恶、讨厌”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            21,
+            22
+          ],
+          "term": "处",
+          "point_type": "shici",
+          "correct_translation": "居于、处于",
+          "distractors": [
+            "处理",
+            "惩罚",
+            "处所"
+          ],
+          "note": "“不处”指不居于、不采取这种行为，不要按现代义译为“处理”。"
+        }
+      ],
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 13,
+          "char": "恶",
+          "pinyin": "wù",
+          "note": "podu:恶（厌恶，读 wù）"
+        }
+      ],
+      "tts_text": "其在道也，曰余食赘行，物或务之，故有道者不处。",
+      "audio_key": "d_trans_laozisizhang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_004",
+      "source_text": "子曰：“克己复礼为仁。一日克己复礼，天下归仁焉。为仁由己，而由人乎哉？”",
+      "reference_translation": "孔子说：“约束自己，使言行归复于礼，就是仁。一旦做到了约束自己而归复于礼，天下的人就会称许你有仁德。实行仁德在于自己，难道在于别人吗？”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            6
+          ],
+          "term": "克己",
+          "point_type": "shici",
+          "correct_translation": "约束自己",
+          "distractors": [
+            "克服困难",
+            "战胜自己",
+            "克扣自己"
+          ],
+          "note": "“克”是约束、克制，“克己”指约束自己的言行欲望，符合礼的规范。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            11,
+            13
+          ],
+          "term": "一日",
+          "point_type": "gujin",
+          "correct_translation": "一旦",
+          "distractors": [
+            "一天",
+            "有一天",
+            "整天"
+          ],
+          "note": "古今异义词，此处指假设“一旦”做到，并非现代“一天”之意。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            20,
+            21
+          ],
+          "term": "归",
+          "point_type": "shici",
+          "correct_translation": "称许、归附",
+          "distractors": [
+            "返回",
+            "归还",
+            "女子出嫁"
+          ],
+          "note": "“天下归仁”指天下人称许你有仁德，不要直译成“归来”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            29,
+            30
+          ],
+          "term": "而",
+          "point_type": "xuci",
+          "correct_translation": "难道（表反问）",
+          "distractors": [
+            "而且",
+            "却",
+            "如果"
+          ],
+          "note": "“而由人乎哉”的“而”与句末“乎哉”呼应，加强反问语气。"
+        }
+      ],
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "子曰：“克己复礼为仁。一日克己复礼，天下归仁焉。为仁由己，而由人乎哉？”",
+      "audio_key": "d_trans_lunyushierzhang_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_jianai_002",
+      "source_text": "圣人以治天下为事者也，不可不察乱之所自起。",
+      "reference_translation": "圣人是以治理天下为职业的人，不可不考察混乱从哪里产生。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "把",
+          "distractors": [
+            "因为",
+            "凭借",
+            "用来"
+          ],
+          "note": "“以治天下为事”是“以……为……”结构，此处“以”译为“把”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "事",
+          "point_type": "shici",
+          "correct_translation": "职业、事务",
+          "distractors": [
+            "事情",
+            "侍奉",
+            "事故"
+          ],
+          "note": "“为事”指当作自己的职责或职业，结合圣人身份更精准。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            14,
+            15
+          ],
+          "term": "察",
+          "point_type": "shici",
+          "correct_translation": "考察、审察",
+          "distractors": [
+            "看",
+            "察觉",
+            "明白"
+          ],
+          "note": "“察”在墨子议论文中强调细致的考察、审察根源。"
+        }
+      ],
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "圣人以治天下为事者也，不可不察乱之所自起。",
+      "audio_key": "d_trans_jianai_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_daxuezhidao_002",
+      "source_text": "自天子以至于庶人，壹是皆以修身为本。",
+      "reference_translation": "从天子直到平民百姓，一律都要把修养品性作为根本。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            6,
+            8
+          ],
+          "term": "庶人",
+          "point_type": "shici",
+          "correct_translation": "平民百姓",
+          "distractors": [
+            "许多人",
+            "外人",
+            "下人"
+          ],
+          "note": "古代指没有官爵的普通平民，与“天子”相对。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            9,
+            11
+          ],
+          "term": "壹是",
+          "point_type": "shici",
+          "correct_translation": "一律、一概",
+          "distractors": [
+            "一个是",
+            "全部是",
+            "第一件事"
+          ],
+          "note": "“壹是”是固定副词，意为“一律、一概”，不可拆开字面翻译。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            13,
+            15
+          ],
+          "term": "修身",
+          "point_type": "shici",
+          "correct_translation": "修养品性",
+          "distractors": [
+            "修饰仪表",
+            "锻炼身体",
+            "修理自身"
+          ],
+          "note": "儒家核心概念，指修养德行与品性，并非现代“健身”。"
+        }
+      ],
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "自天子以至于庶人，壹是皆以修身为本。",
+      "audio_key": "d_trans_daxuezhidao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_002",
+      "source_text": "故有之以为利，无之以为用。",
+      "reference_translation": "因此，“有”带给人便利，“无”发挥了作用。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "故",
+          "point_type": "xuci",
+          "correct_translation": "因此、所以",
+          "distractors": [
+            "过去",
+            "缘故",
+            "故意"
+          ],
+          "note": "句首总结连词，承接前文车、器、室三例，译为“因此、所以”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            3,
+            5
+          ],
+          "term": "以为",
+          "point_type": "jushi",
+          "correct_translation": "把……作为、带来",
+          "distractors": [
+            "认为",
+            "凭借",
+            "变成"
+          ],
+          "note": "“以（之）为利”即“把有（器物本身）作为便利”，省略宾语“之”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            11,
+            12
+          ],
+          "term": "用",
+          "point_type": "shici",
+          "correct_translation": "作用、功用",
+          "distractors": [
+            "使用",
+            "花费",
+            "任用"
+          ],
+          "note": "“以为用”指“发挥作用”，是名词义，与“利”对举。"
+        }
+      ],
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "故有之以为利，无之以为用。",
+      "audio_key": "d_trans_laozisizhang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_005",
+      "source_text": "子曰：“质胜文则野，文胜质则史。文质彬彬，然后君子。”",
+      "reference_translation": "孔子说：“质朴超过文采就会粗野鄙陋，文采超过质朴就会虚饰浮夸。文采和质朴配合适当，这样之后才能成为君子。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            8,
+            9
+          ],
+          "term": "野",
+          "point_type": "shici",
+          "correct_translation": "粗野鄙陋",
+          "distractors": [
+            "荒野",
+            "野外",
+            "放肆"
+          ],
+          "note": "与下句“史”相对，指缺乏文饰修饰而显得粗野鄙陋。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            14,
+            15
+          ],
+          "term": "史",
+          "point_type": "shici",
+          "correct_translation": "虚饰浮夸",
+          "distractors": [
+            "历史",
+            "史官",
+            "史书"
+          ],
+          "note": "借指史官文辞繁冗，这里引申为“虚饰浮夸、流于形式”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            20
+          ],
+          "term": "彬彬",
+          "point_type": "shici",
+          "correct_translation": "配合适当的样子",
+          "distractors": [
+            "文雅有礼",
+            "整齐有序",
+            "绚丽多彩"
+          ],
+          "note": "“文质彬彬”原指文采和质朴配合得恰到好处，不要仅译成“有礼貌”。"
+        }
+      ],
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "子曰：“质胜文则野，文胜质则史。文质彬彬，然后君子。”",
+      "audio_key": "d_trans_lunyushierzhang_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_jianai_003",
+      "source_text": "故圣人以治天下为事者，恶得不禁恶而劝爱？",
+      "reference_translation": "所以圣人是以治理天下为职业的人，怎么能不禁止互相憎恶而鼓励相爱呢？",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            11,
+            12
+          ],
+          "term": "恶",
+          "point_type": "shici",
+          "correct_translation": "怎么",
+          "distractors": [
+            "厌恶",
+            "凶恶",
+            "邪恶"
+          ],
+          "note": "此处“恶”读 wū，作疑问副词，意为“怎么、哪里”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            16
+          ],
+          "term": "恶",
+          "point_type": "shici",
+          "correct_translation": "憎恶、仇恨",
+          "distractors": [
+            "怎么",
+            "坏人",
+            "恶行"
+          ],
+          "note": "此处“恶”读 wù，与后文“爱”相对，指互相憎恶。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            17,
+            18
+          ],
+          "term": "劝",
+          "point_type": "gujin",
+          "correct_translation": "鼓励、劝勉",
+          "distractors": [
+            "劝阻",
+            "劝说",
+            "规劝"
+          ],
+          "note": "古义“劝”指“鼓励、勉励”，与现代“劝说/劝阻”不同。"
+        }
+      ],
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "恶",
+          "pinyin": "wū",
+          "note": "podu:恶（疑问副词“怎么”，读 wū）"
+        },
+        {
+          "index": 15,
+          "char": "恶",
+          "pinyin": "wù",
+          "note": "podu:恶（动词“憎恶”，读 wù）"
+        }
+      ],
+      "tts_text": "故圣人以治天下为事者，乌得不禁务而劝爱？",
+      "audio_key": "d_trans_jianai_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_daxuezhidao_003",
+      "source_text": "大学之道，在明明德，在亲民，在止于至善。",
+      "reference_translation": "大学的宗旨，在于彰明美好的品德，在于亲近爱抚民众，在于使人达到道德的最高境界。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            4
+          ],
+          "term": "道",
+          "point_type": "shici",
+          "correct_translation": "宗旨、法则",
+          "distractors": [
+            "道路",
+            "说话",
+            "学说"
+          ],
+          "note": "“大学之道”指大学的宗旨、根本原则，不要误译成“道路”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            6,
+            7
+          ],
+          "term": "明",
+          "point_type": "huoyong",
+          "correct_translation": "彰明、弘扬",
+          "distractors": [
+            "明亮",
+            "明白",
+            "明智"
+          ],
+          "note": "前一个“明”作动词，意为“彰明、发扬”，修饰后文“明德”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            11,
+            12
+          ],
+          "term": "亲",
+          "point_type": "shici",
+          "correct_translation": "亲近爱抚",
+          "distractors": [
+            "亲人",
+            "亲自",
+            "亲切"
+          ],
+          "note": "“亲民”作动词短语，指亲近并爱抚民众。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            15,
+            19
+          ],
+          "term": "止于至善",
+          "point_type": "shici",
+          "correct_translation": "达到道德的最高境界",
+          "distractors": [
+            "停在好地方",
+            "只追求善良",
+            "安于现状"
+          ],
+          "note": "“止”指达到并停留在，“至善”指道德修养的最高境界。"
+        }
+      ],
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "大学之道，在明明德，在亲民，在止于至善。",
+      "audio_key": "d_trans_daxuezhidao_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_003",
+      "source_text": "是以圣人无为，故无败；无执，故无失。",
+      "reference_translation": "因此圣人顺应自然而不妄为，所以不会招致失败；不强行把持，所以不会失去。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            2
+          ],
+          "term": "是以",
+          "point_type": "jushi",
+          "correct_translation": "因此",
+          "distractors": [
+            "是用",
+            "这就是",
+            "用来"
+          ],
+          "note": "固定词组，“以是”的倒装，表示因果关系，译为“因此”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            4,
+            6
+          ],
+          "term": "无为",
+          "point_type": "shici",
+          "correct_translation": "顺应自然而不妄为",
+          "distractors": [
+            "无所作为",
+            "消极怠工",
+            "没有作为"
+          ],
+          "note": "道家核心思想，指不违背自然规律而强行妄为，并非“消极不做事”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            12,
+            13
+          ],
+          "term": "执",
+          "point_type": "shici",
+          "correct_translation": "强行把持、执着",
+          "distractors": [
+            "握住",
+            "执行",
+            "固执"
+          ],
+          "note": "“无执”指不强行占有和把持外物，与“无失”形成因果对照。"
+        }
+      ],
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "是以圣人无为，故无败；无执，故无失。",
+      "audio_key": "d_trans_laozisizhang_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_006",
+      "source_text": "子曰：“非礼勿视，非礼勿听，非礼勿言，非礼勿动。”",
+      "reference_translation": "孔子说：“不合礼的东西不要看，不合礼的话不要听，不合礼的话不要说，不合礼的事不要做。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            6
+          ],
+          "term": "非礼",
+          "point_type": "shici",
+          "correct_translation": "不合礼的东西",
+          "distractors": [
+            "无礼貌",
+            "不礼貌的人",
+            "冒犯他人"
+          ],
+          "note": "这里指不符合周礼规范的事物或行为，范围比现代“无礼”更广。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            6,
+            7
+          ],
+          "term": "勿",
+          "point_type": "xuci",
+          "correct_translation": "不要",
+          "distractors": [
+            "没有",
+            "不是",
+            "不能"
+          ],
+          "note": "否定副词，用于祈使句，表示劝戒或禁止，译为“不要”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            22,
+            23
+          ],
+          "term": "动",
+          "point_type": "shici",
+          "correct_translation": "行动、做事",
+          "distractors": [
+            "移动",
+            "改变",
+            "启动"
+          ],
+          "note": "与“视、听、言”并列，泛指举止行动或做事。"
+        }
+      ],
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "子曰：“非礼勿视，非礼勿听，非礼勿言，非礼勿动。”",
+      "audio_key": "d_trans_lunyushierzhang_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_jianai_004",
+      "source_text": "若使天下兼相爱，爱人若爱其身，犹有不孝者乎？",
+      "reference_translation": "假使天下的人都普遍相爱，爱别人就像爱自己一样，还会有不孝顺的人吗？",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            2
+          ],
+          "term": "若使",
+          "point_type": "xuci",
+          "correct_translation": "假使、如果",
+          "distractors": [
+            "好像让",
+            "如同使",
+            "如果派"
+          ],
+          "note": "假设连词，引出下文假设条件，译为“假使、如果”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            4,
+            5
+          ],
+          "term": "兼",
+          "point_type": "shici",
+          "correct_translation": "普遍、平等地",
+          "distractors": [
+            "兼并",
+            "同时",
+            "兼顾"
+          ],
+          "note": "墨家核心主张，“兼相爱”指普遍、平等地互相关爱。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            15,
+            16
+          ],
+          "term": "犹",
+          "point_type": "xuci",
+          "correct_translation": "还、仍然",
+          "distractors": [
+            "好像",
+            "如同",
+            "尤其"
+          ],
+          "note": "“犹有不孝者乎”的“犹”作副词，意为“还、仍然”。"
+        }
+      ],
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "若使天下兼相爱，爱人若爱其身，犹有不孝者乎？",
+      "audio_key": "d_trans_jianai_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_004",
+      "source_text": "其安易持，其未兆易谋；其脆易泮，其微易散。",
+      "reference_translation": "事物安稳的时候容易持守，事变还没有征兆的时候容易图谋；事物脆弱的时候容易分解，事物细微的时候容易消散。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            7,
+            8
+          ],
+          "term": "兆",
+          "point_type": "shici",
+          "correct_translation": "征兆、迹象",
+          "distractors": [
+            "兆头",
+            "一百万",
+            "预言"
+          ],
+          "note": "“未兆”指事变尚未显露出征兆迹象，作动词化理解。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            9,
+            10
+          ],
+          "term": "谋",
+          "point_type": "shici",
+          "correct_translation": "图谋、解决",
+          "distractors": [
+            "谋划计策",
+            "谋生",
+            "谋求"
+          ],
+          "note": "这里指在问题未显现时就容易设法解决、处置。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            14,
+            15
+          ],
+          "term": "泮",
+          "point_type": "tongjia",
+          "correct_translation": "分解、消融",
+          "distractors": [
+            "河畔",
+            "水池",
+            "背叛"
+          ],
+          "note": "“泮”通“判”，意为“分开、分解”，不要误解为“河畔”。"
+        }
+      ],
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 14,
+          "char": "泮",
+          "pinyin": "pàn",
+          "note": "tongjia:泮→判（分解）"
+        }
+      ],
+      "tts_text": "其安易持，其未兆易谋；其脆易判，其微易散。",
+      "audio_key": "d_trans_laozisizhang_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_007",
+      "source_text": "子曰：“其恕乎！己所不欲，勿施于人。”",
+      "reference_translation": "孔子说：“那大概就是‘恕’吧！自己不愿意的事情，不要强加给别人。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            5
+          ],
+          "term": "其",
+          "point_type": "xuci",
+          "correct_translation": "大概、或许",
+          "distractors": [
+            "他的",
+            "难道",
+            "其中"
+          ],
+          "note": "“其恕乎”中“其”表推测语气，与“乎”呼应，译为“大概”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            11,
+            12
+          ],
+          "term": "欲",
+          "point_type": "shici",
+          "correct_translation": "想要、愿意",
+          "distractors": [
+            "欲望",
+            "将要",
+            "贪婪"
+          ],
+          "note": "“己所不欲”的“欲”作动词，意为“想要、愿意”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            14,
+            17
+          ],
+          "term": "施于人",
+          "point_type": "jushi",
+          "correct_translation": "强加给别人",
+          "distractors": [
+            "施舍给别人",
+            "在别人身上实行",
+            "被别人施舍"
+          ],
+          "note": "介宾短语“于人”后置，译为“强加给别人”，突出推己及人。"
+        }
+      ],
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "子曰：“其恕乎！己所不欲，勿施于人。”",
+      "audio_key": "d_trans_lunyushierzhang_007",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_001",
+      "source_text": "原庄宗之所以得天下，与其所以失之者，可以知之矣。",
+      "reference_translation": "推究庄宗得到天下和失去天下的原因，就可以明白这个道理了。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "原",
+          "point_type": "shici",
+          "correct_translation": "推究、追查",
+          "distractors": [
+            "原来",
+            "原本",
+            "原谅"
+          ],
+          "note": "句首“原”作动词，意为“推究（根本原因）”，不可译为“原来”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            4,
+            6
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因",
+          "distractors": [
+            "因此",
+            "用来",
+            "于是"
+          ],
+          "note": "古今异义，与现代表示结果的“所以”不同，此处指原因。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            10,
+            11
+          ],
+          "term": "与",
+          "point_type": "xuci",
+          "correct_translation": "和、同",
+          "distractors": [
+            "给予",
+            "赞同",
+            "参与"
+          ],
+          "note": "并列连词，连接“得天下”和“失之者”两方面。"
+        }
+      ],
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "原庄宗之所以得天下，与其所以失之者，可以知之矣。",
+      "audio_key": "d_trans_wudaishilingguanchua_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_001",
+      "source_text": "及见贾生吊之，又怪屈原以彼其材游诸侯，何国不容，而自令若是。",
+      "reference_translation": "等到看见贾谊凭吊屈原的文章，又责怪屈原凭着那样出众的才能去游说诸侯，哪个国家容不下他呢，却让自己落得这样的结局。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            5
+          ],
+          "term": "吊",
+          "point_type": "shici",
+          "correct_translation": "凭吊",
+          "distractors": [
+            "悬挂",
+            "吊唁去世",
+            "吊念"
+          ],
+          "note": "指贾谊写《吊屈原赋》来凭吊屈原，体现文人追思。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            8,
+            9
+          ],
+          "term": "怪",
+          "point_type": "shici",
+          "correct_translation": "责怪、感到奇怪",
+          "distractors": [
+            "妖怪",
+            "怪异",
+            "很"
+          ],
+          "note": "此处指司马迁对屈原的行为感到不解、甚至略有责怪之意。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            11,
+            12
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "凭着",
+          "distractors": [
+            "因为",
+            "把",
+            "用来"
+          ],
+          "note": "介词，引出才能这一凭借条件，译为“凭着”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            27,
+            29
+          ],
+          "term": "若是",
+          "point_type": "shici",
+          "correct_translation": "像这样",
+          "distractors": [
+            "如果是",
+            "如果这样",
+            "像什么"
+          ],
+          "note": "“若”意为“像”，“是”指代上文结局，合译为“像这样”。"
+        }
+      ],
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "及见贾生吊之，又怪屈原以彼其材游诸侯，何国不容，而自令若是。",
+      "audio_key": "d_trans_quyuanliezhuan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_001",
+      "source_text": "左伊秩訾曰：“即谋单于，何以复加？宜皆降之。”",
+      "reference_translation": "左伊秩訾说：“（他们）如果是谋杀单于，又该用什么更重的处罚呢？应当都让他们投降。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            7,
+            8
+          ],
+          "term": "即",
+          "point_type": "xuci",
+          "correct_translation": "如果、假使",
+          "distractors": [
+            "就是",
+            "立刻",
+            "接近"
+          ],
+          "note": "“即谋单于”的“即”作假设连词，译为“如果、假使”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            12,
+            14
+          ],
+          "term": "何以",
+          "point_type": "jushi",
+          "correct_translation": "用什么",
+          "distractors": [
+            "为什么",
+            "怎么",
+            "何必"
+          ],
+          "note": "宾语前置句，正常语序为“以何”，译为“用什么”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            19,
+            20
+          ],
+          "term": "降",
+          "point_type": "huoyong",
+          "correct_translation": "使……投降",
+          "distractors": [
+            "投降",
+            "降低",
+            "降临"
+          ],
+          "note": "使动用法，“降之”即“使他们投降”，不可译作“向他们投降”。"
+        }
+      ],
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 10,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text": "左伊秩訾曰：“即谋蝉于，何以复加？宜皆降之。”",
+      "audio_key": "d_trans_suwuchuan_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_guoqinlun_001",
+      "source_text": "然后践华为城，因河为池，据亿丈之城，临不测之渊，以为固。",
+      "reference_translation": "此后，凭借华山当作城墙，凭借黄河当作护城河，占据亿丈高的城墙，下临深不可测的深渊，把这些作为险固的屏障。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "践",
+          "point_type": "shici",
+          "correct_translation": "凭借、踏着",
+          "distractors": [
+            "实践",
+            "践行",
+            "践踏"
+          ],
+          "note": "“践华”指凭依、据守华山，体现关中地势险要。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "因",
+          "point_type": "xuci",
+          "correct_translation": "凭借、依托",
+          "distractors": [
+            "因为",
+            "于是",
+            "沿袭"
+          ],
+          "note": "介词，“因河为池”即“凭借黄河作为护城河”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            10,
+            11
+          ],
+          "term": "池",
+          "point_type": "gujin",
+          "correct_translation": "护城河",
+          "distractors": [
+            "池塘",
+            "水池",
+            "城池"
+          ],
+          "note": "古义“池”指护城河，与“城”（城墙）相对，不是普通池塘。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            26,
+            27
+          ],
+          "term": "固",
+          "point_type": "huoyong",
+          "correct_translation": "险固的屏障",
+          "distractors": [
+            "巩固",
+            "坚固",
+            "本来"
+          ],
+          "note": "形容词作名词，“以为固”即“把这些当作险固的屏障”。"
+        }
+      ],
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "华",
+          "pinyin": "huà",
+          "note": "专名“华山”读 huà"
+        }
+      ],
+      "tts_text": "然后践话为城，因河为池，据亿丈之城，临不测之渊，以为固。",
+      "audio_key": "d_trans_guoqinlun_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_002",
+      "source_text": "夫祸患常积于忽微，而智勇多困于所溺，岂独伶人也哉！",
+      "reference_translation": "祸患常常是从细微的小事积累起来的，而智勇双全的人又大多被所沉溺的人或事物困扰，难道仅仅是伶人（才如此）吗！",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            6,
+            8
+          ],
+          "term": "忽微",
+          "point_type": "shici",
+          "correct_translation": "细微的小事",
+          "distractors": [
+            "忽然之间",
+            "微风",
+            "忽略细节"
+          ],
+          "note": "“忽”“微”本为极小的长度单位，这里指微小的事。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            13,
+            17
+          ],
+          "term": "困于所溺",
+          "point_type": "jushi",
+          "correct_translation": "被所沉溺的人或事困扰",
+          "distractors": [
+            "困在溺水的地方",
+            "因溺爱而受困",
+            "困扰自己喜欢的人"
+          ],
+          "note": "被动句，“于”表被动，译为“被……困扰”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            20
+          ],
+          "term": "岂独",
+          "point_type": "xuci",
+          "correct_translation": "难道仅仅",
+          "distractors": [
+            "岂不是",
+            "难道独自",
+            "怎会单独"
+          ],
+          "note": "“岂”表反问，“独”意为“仅、只”，加强警醒语气。"
+        }
+      ],
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "夫",
+          "pinyin": "fú",
+          "note": "句首发语词读 fú"
+        }
+      ],
+      "tts_text": "扶祸患常积于忽微，而智勇多困于所溺，岂独伶人也哉！",
+      "audio_key": "d_trans_wudaishilingguanchua_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_002",
+      "source_text": "濯淖污泥之中，蝉蜕于浊秽，以浮游尘埃之外，不获世之滋垢，皭然泥而不滓者也。",
+      "reference_translation": "他虽身处污泥浊水之中，却像蝉脱壳那样摆脱污秽，浮游于尘埃之外，不沾染尘世的污垢，皎洁得不曾被污泥染黑、不被浊世玷辱。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            4
+          ],
+          "term": "泥",
+          "point_type": "tongjia",
+          "correct_translation": "染黑、污浊",
+          "distractors": [
+            "泥土",
+            "烂泥",
+            "拘泥"
+          ],
+          "note": "“泥”通“涅”，读 niè，作动词，意为“染黑”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            9
+          ],
+          "term": "蝉蜕",
+          "point_type": "huoyong",
+          "correct_translation": "像蝉脱壳一样摆脱",
+          "distractors": [
+            "蝉的外壳",
+            "变成蝉",
+            "像蝉一样叫"
+          ],
+          "note": "名词作状语，“蝉蜕于浊秽”形容屈原高洁地摆脱污秽环境。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            22,
+            23
+          ],
+          "term": "获",
+          "point_type": "shici",
+          "correct_translation": "沾染、蒙受",
+          "distractors": [
+            "获得",
+            "捕获",
+            "收获"
+          ],
+          "note": "“不获世之滋垢”指不沾染、不蒙受世俗的污垢。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            33,
+            34
+          ],
+          "term": "滓",
+          "point_type": "shici",
+          "correct_translation": "玷污、染污",
+          "distractors": [
+            "渣滓",
+            "沉淀",
+            "泥渣"
+          ],
+          "note": "“不滓”指不被污秽玷辱，形容屈原品格高洁。"
+        }
+      ],
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 30,
+          "char": "泥",
+          "pinyin": "niè",
+          "note": "tongjia:泥→涅（染黑，读 niè）"
+        }
+      ],
+      "tts_text": "濯淖污泥之中，蝉蜕于浊秽，以浮游尘埃之外，不获世之滋垢，皭然涅而不滓者也。",
+      "audio_key": "d_trans_quyuanliezhuan_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_002",
+      "source_text": "武帝嘉其义，乃遣武以中郎将使持节送匈奴使留在汉者，因厚赂单于，答其善意。",
+      "reference_translation": "汉武帝赞许他这种合乎情理的做法，于是派苏武以中郎将的身份出使，持节护送扣留在汉朝的匈奴使者回国，趁机送给单于丰厚的礼物，答谢他的好意。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "嘉",
+          "point_type": "shici",
+          "correct_translation": "赞许、嘉奖",
+          "distractors": [
+            "美好",
+            "高兴",
+            "庆贺"
+          ],
+          "note": "“嘉其义”的“嘉”作动词，意为“赞许、肯定”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            25,
+            26
+          ],
+          "term": "因",
+          "point_type": "xuci",
+          "correct_translation": "趁机、顺便",
+          "distractors": [
+            "因为",
+            "依靠",
+            "于是"
+          ],
+          "note": "“因厚赂单于”指护送使者时顺便、趁机送礼。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            27,
+            28
+          ],
+          "term": "赂",
+          "point_type": "gujin",
+          "correct_translation": "赠送财物",
+          "distractors": [
+            "贿赂",
+            "收买",
+            "敲诈"
+          ],
+          "note": "古义“赂”是中性词，指赠送财物，没有现代“贿赂”的贬义。"
+        }
+      ],
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 28,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 29,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text": "武帝嘉其义，乃遣武以中郎将使持节送匈奴使留在汉者，因厚赂蝉于，答其善意。",
+      "audio_key": "d_trans_suwuchuan_002",
+      "verified": true
+    }
+  ]
+}

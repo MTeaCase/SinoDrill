@@ -1,0 +1,1317 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_004",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_cal_qixijie",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "七夕节",
+      "summary": "农历七月初七为“七夕节”，又称“乞巧节”“女儿节”。源于牛郎织女鹊桥相会的神话传说，古代女子多在这天穿针引线、向织女乞求灵巧智慧。",
+      "prompt": "下列对古代节日常识“七夕节”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "七夕节在农历七月初七，又称“乞巧节”，与牛郎织女传说有关。",
+          "is_correct": true,
+          "item_note": "正确。古代女子在七夕对月穿针乞巧，故又称乞巧节。"
+        },
+        {
+          "key": "B",
+          "text": "七夕节在农历七月十五，又称“中元节”，主要习俗是放河灯。",
+          "is_correct": false,
+          "item_note": "错误。农历七月十五是中元节，七月初七才是七夕节。"
+        },
+        {
+          "key": "C",
+          "text": "七夕节在农历九月初九，又称“重阳节”，主要习俗是登高赏菊。",
+          "is_correct": false,
+          "item_note": "错误。农历九月初九是重阳节，不是七夕节。"
+        },
+        {
+          "key": "D",
+          "text": "七夕节起源于唐代科举放榜日，是专门庆祝新科进士的节日。",
+          "is_correct": false,
+          "item_note": "错误。七夕节在汉代已见记载，源自天象崇拜与牛郎织女传说。"
+        }
+      ],
+      "explanation": "七夕节在农历七月初七之夜，古人将牵牛星、织女星拟人化，演变成牛郎织女鹊桥相会的动人传说。传统习俗有对月穿针、陈设瓜果向织女“乞巧”，故又名“乞巧节”。",
+      "mnemonic_tip": "七月初七叫七夕，穿针乞巧念牛女。",
+      "source": {
+        "work": "荆楚岁时记",
+        "author": "宗懔",
+        "dynasty": "南朝梁",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "七夕节",
+      "audio_key": "d_cult_cal_qixijie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_bashu",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "巴蜀",
+      "summary": "“巴”与“蜀”分别是先秦时期四川盆地的两个古国（巴国在东、蜀国在西）。秦灭巴蜀后置巴郡、蜀郡，后世便以“巴蜀”合称四川及重庆一带地区。",
+      "prompt": "下列对古代地理称谓“巴蜀”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“巴蜀”是指今天的山东和河北一带，因齐鲁两国得名。",
+          "is_correct": false,
+          "item_note": "错误。山东一带古称齐鲁，河北一带多称燕赵。"
+        },
+        {
+          "key": "B",
+          "text": "“巴蜀”源于巴国与蜀国，后世用来泛指今四川、重庆一带。",
+          "is_correct": true,
+          "item_note": "正确。古巴国在今川东重庆一带，古蜀国在今成都平原。"
+        },
+        {
+          "key": "C",
+          "text": "“巴蜀”是指今天的陕西关中地区，又称“三秦大地”。",
+          "is_correct": false,
+          "item_note": "错误。陕西关中称“三秦”，巴蜀在其西南方向。"
+        },
+        {
+          "key": "D",
+          "text": "“巴蜀”是指今天的江苏、浙江一带，即古代的吴越地区。",
+          "is_correct": false,
+          "item_note": "错误。江浙一带古称吴越，而非巴蜀。"
+        }
+      ],
+      "explanation": "先秦时期，四川盆地东部有巴国，西部成都平原有蜀国，秦惠文王灭巴蜀后分别设立巴郡、蜀郡。此后“巴蜀”就成为四川、重庆地区的经典地理代称。",
+      "mnemonic_tip": "巴东蜀西在川渝，天府之国称巴蜀。",
+      "source": {
+        "work": "华阳国志",
+        "author": "常璩",
+        "dynasty": "东晋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "巴蜀",
+      "audio_key": "d_cult_geo_bashu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_dizhangzijichengzhi",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "嫡长子继承制",
+      "summary": "西周宗法制的核心原则是“嫡长子继承制”，即正妻所生的长子（嫡长子）优先继承父亲的王位、爵位和宗族大宗地位；其余诸子（庶子）分封为小宗。",
+      "prompt": "下列关于古代宗法制度“嫡长子继承制”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“嫡长子”指正妻所生的长子，在宗法继承中享有最高优先权。",
+          "is_correct": false,
+          "item_note": "正确。古代奉行“立嫡以长不以贤，立子以贵不以长”。"
+        },
+        {
+          "key": "B",
+          "text": "嫡长子继承制确立于西周时期，旨在减少王位与财产争夺。",
+          "is_correct": false,
+          "item_note": "正确。该制度用血缘秩序稳定贵族内部的权力传承。"
+        },
+        {
+          "key": "C",
+          "text": "只要年龄最长，即使是由妾室所生的庶子也优先于嫡子继承。",
+          "is_correct": true,
+          "item_note": "错误！嫡庶优先于长幼，正妻所生的嫡子优先级高于庶长子。"
+        },
+        {
+          "key": "D",
+          "text": "未继承大宗地位的其他诸子可受封降一等，在其封地内为小宗。",
+          "is_correct": false,
+          "item_note": "正确。大宗小宗是相对的，周天子为天下永远的大宗。"
+        }
+      ],
+      "explanation": "西周宗法制的核心口诀是“立嫡以长不以贤，立子以贵不以长”。所谓“嫡”是指正妻所生之子，“庶”是妾室所生之子。即便妾室之子年龄更大，只要正妻有子，也由正妻之子优先继承。C 项将嫡庶原则说反了。",
+      "mnemonic_tip": "立嫡以长不以贤，正妻长子继承先。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["senior", "senior_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "嫡长子继承制",
+      "audio_key": "d_cult_kin_dizhangzijichengzhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_fujie",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "符节",
+      "summary": "“符”与“节”是古代皇帝授予使臣、将领调兵或出使的信物。“符”多为虎形等金属对牌，双方各执一半，合符方能调兵；“节”多为竹柄缀牦牛尾毛的节杖，代表皇帝权威。",
+      "prompt": "下列关于古代信物常识“符节”的表述，不正确的一项是？",
+      "context_sentence": "于是上乃使使持节诏将军。",
+      "highlight_span": [7, 8],
+      "options": [
+        {
+          "key": "A",
+          "text": "汉代使臣“持节”代表奉皇帝之命行事，如汉文帝派人持节诏周亚夫。",
+          "is_correct": false,
+          "item_note": "正确。语出《周亚夫军细柳》“于是上乃使使持节诏将军”。"
+        },
+        {
+          "key": "B",
+          "text": "调兵用的“虎符”一分为二，朝廷与将领各执一半，验合无误方可发兵。",
+          "is_correct": false,
+          "item_note": "正确。如《史记》“信陵君窃符救赵”就是盗取兵符调兵。"
+        },
+        {
+          "key": "C",
+          "text": "《汉书》中苏武出使匈奴被扣留十九年，仍紧持汉朝的“节”不失气节。",
+          "is_correct": false,
+          "item_note": "正确。“杖汉节牧羊，卧起操持，节旄尽落”成为忠贞象征。"
+        },
+        {
+          "key": "D",
+          "text": "“符”和“节”是古代民间商人自由买卖使用的一般纸质收据。",
+          "is_correct": true,
+          "item_note": "错误！符节是代表国家皇权与军令的官方信物，绝非民间收据。"
+        }
+      ],
+      "explanation": "“符”和“节”都是古代极其严肃的国家政治与军事信物：兵符（如虎符）用于核验调兵，使节（节杖）代表皇帝派遣与授权。民间绝不可能将其当作普通商业收据使用。D 项明显错误。",
+      "mnemonic_tip": "虎符调兵使节出，均属皇权大信物。",
+      "source": {
+        "work": "周亚夫军细柳",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g8a"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "于是上乃使使持节诏将军。",
+      "audio_key": "d_cult_off_fujie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_qing",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "卿",
+      "summary": "“卿”在古代既是高级官爵名称（如公、卿、大夫），也是第二人称称谓：多用于君主称臣子、长辈称晚辈，或夫妻、挚友之间的亲切称呼。",
+      "prompt": "下列关于古代称谓常识“卿”的表述，不正确的一项是？",
+      "context_sentence": "卿今当涂掌事，不可不学！",
+      "highlight_span": [0, 1],
+      "options": [
+        {
+          "key": "A",
+          "text": "“卿”在古代是臣子在朝堂上对皇帝表达极端敬畏的专用尊称。",
+          "is_correct": true,
+          "item_note": "错误！君主才称臣子为“卿”，臣子称皇帝须用“陛下”“圣上”。"
+        },
+        {
+          "key": "B",
+          "text": "《孙权劝学》中孙权称吕蒙为“卿”，体现了君主对重臣的亲近与赏识。",
+          "is_correct": false,
+          "item_note": "正确。孙权对吕蒙说“卿今当涂掌事，不可不学”。"
+        },
+        {
+          "key": "C",
+          "text": "古代夫妻或关系亲密的朋友之间，也常互称“卿”以示亲昵。",
+          "is_correct": false,
+          "item_note": "正确。如《世说新语》中王安丰妇常呼丈夫为“卿”。"
+        },
+        {
+          "key": "D",
+          "text": "在先秦与汉代官制中，“卿”也可作为高级官职名，如“九卿”“上卿”。",
+          "is_correct": false,
+          "item_note": "正确。如蔺相如因完璧归赵被封为上卿。"
+        }
+      ],
+      "explanation": "“卿”作第二人称代词时，使用方向是“由上对下”或“平辈亲密之间”，即君称臣、长称幼、夫称妻（或妻称夫），绝不能由臣子用来称呼皇帝。A 项把尊卑方向弄反了。",
+      "mnemonic_tip": "君称臣爱称卿，臣呼君必称陛下。",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g7b"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "卿今当涂掌事，不可不学！",
+      "audio_key": "d_cult_eti_qing",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_sishu_2",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "私塾",
+      "summary": "古代由个人、家庭或宗族设立的民间启蒙教学场所，一般由一位塾师教导若干蒙童识字、习字并诵读《三字经》《百家姓》《千字文》及四书五经。",
+      "prompt": "下列对古代教育机构“私塾”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“私塾”是朝廷在京城设立的最高官方学府，只招收皇亲国戚。",
+          "is_correct": false,
+          "item_note": "错误。京城最高官方学府是太学或国子监，不是私塾。"
+        },
+        {
+          "key": "B",
+          "text": "“私塾”是古代民间个人或家族兴办的基础启蒙教育场所。",
+          "is_correct": true,
+          "item_note": "正确。私塾又称馆塾、家塾，主要进行童蒙识字与经书启蒙。"
+        },
+        {
+          "key": "C",
+          "text": "“私塾”专指古代在军营里训练士兵武艺与兵法的武学堂。",
+          "is_correct": false,
+          "item_note": "错误。私塾传授文化启蒙与儒家经典，不训练士兵武艺。"
+        },
+        {
+          "key": "D",
+          "text": "“私塾”毕业生可直接免试授予进士功名，并由吏部立即分派知县。",
+          "is_correct": false,
+          "item_note": "错误。私塾只是启蒙学习，考取功名必须经过各级科举考试。"
+        }
+      ],
+      "explanation": "古代学校分为官学（如国子监、府县学）和私学（如私塾、书院）两大系统。“私塾”是最基层的民间私学，多由宗族或先生个人开设，承担儿童启蒙识字和背诵经典的任务。",
+      "mnemonic_tip": "官学国子监，民间启蒙靠私塾。",
+      "source": {
+        "work": "清史稿",
+        "author": "赵尔巽等",
+        "dynasty": "近代",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "私塾",
+      "audio_key": "d_cult_exm_sishu_2",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_zhongqiujie",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "中秋节",
+      "summary": "农历八月十五为“中秋节”，因居秋季三月之正中而得名，又称“月夕”“仲秋节”“团圆节”。主要习俗有祭月、赏月、吃月饼、饮桂花酒等。",
+      "prompt": "下列对古代节日常识“中秋节”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "中秋节在农历七月十五，因时值孟秋而被称为“中元节”。",
+          "is_correct": false,
+          "item_note": "错误。农历七月十五是中元节，八月十五才是中秋节。"
+        },
+        {
+          "key": "B",
+          "text": "中秋节在农历九月十五，古代主要习俗是插茱萸和饮菊花酒。",
+          "is_correct": false,
+          "item_note": "错误。插茱萸、饮菊花酒是九月初九重阳节的习俗。"
+        },
+        {
+          "key": "C",
+          "text": "中秋节在农历八月十五，因居秋季之中得名，寄托团圆之思。",
+          "is_correct": true,
+          "item_note": "正确。八月十五月圆人团圆，又称团圆节、仲秋节。"
+        },
+        {
+          "key": "D",
+          "text": "中秋节又称“上元节”，以挂花灯、猜灯谜为最具代表性的习俗。",
+          "is_correct": false,
+          "item_note": "错误。上元节是农历正月十五元宵节，不是中秋节。"
+        }
+      ],
+      "explanation": "古代将秋季分为孟秋（七月）、仲秋（八月）、季秋（九月），农历八月十五正值三秋之半、月圆之夜，故称“中秋节”。苏轼《水调歌头》“但愿人长久，千里共婵娟”即咏中秋。",
+      "mnemonic_tip": "八月十五正中秋，赏月饼圆思团圆。",
+      "source": {
+        "work": "东京梦华录",
+        "author": "孟元老",
+        "dynasty": "南宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "中秋节",
+      "audio_key": "d_cult_cal_zhongqiujie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_sihai",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "四海",
+      "summary": "古人认为中国疆域四周环海，称东海、南海、西海、北海为“四海”。后世常用“四海”指代全国、天下或世界各地，如“四海之内皆兄弟”“五湖四海”。",
+      "prompt": "下列对古代地理称谓“四海”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“四海”专指今天地理学上中国的渤海、黄海、东海和南海。",
+          "is_correct": false,
+          "item_note": "错误。古代四海是环绕天下的泛称，并非现代四大近海划分。"
+        },
+        {
+          "key": "B",
+          "text": "“四海”专指唐代设置在西域边境的四个重要军事水师基地。",
+          "is_correct": false,
+          "item_note": "错误。西域内陆并无水师基地，四海指代天下各地。"
+        },
+        {
+          "key": "C",
+          "text": "“四海”在古代仅用来指代黄河、长江、淮河与济水四条河流。",
+          "is_correct": false,
+          "item_note": "错误。江、河、淮、济合称“四渎”，不是“四海”。"
+        },
+        {
+          "key": "D",
+          "text": "古人以为天下四周环海，故常用“四海”指代全国或天下各地。",
+          "is_correct": true,
+          "item_note": "正确。如《论语》“四海之内皆兄弟也”即指天下。"
+        }
+      ],
+      "explanation": "古代地理观念中，中原大地四周有东海、西海、南海、北海环绕，因此“四海”常用来泛指全国、天下乃至全世界。而长江、黄河、淮河、济水四条大河合称“四渎”，注意区分。",
+      "mnemonic_tip": "四海泛指天下地，江河淮济称四渎。",
+      "source": {
+        "work": "孟子",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "四海",
+      "audio_key": "d_cult_geo_sihai",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_wufu",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "五服",
+      "summary": "“五服”在古代宗法礼制中指五种丧服等级，由重到轻依次为斩衰、齐衰、大功、小功、缌麻，用以区分与死者血缘关系的亲疏远近（另也指古代王畿外的五等区域）。",
+      "prompt": "下列关于古代礼制常识“五服”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "在丧服制度中，“缌麻”等级最重，“斩衰”等级最轻，依亲疏递减。",
+          "is_correct": true,
+          "item_note": "错误！恰恰相反，斩衰最重（如父丧），缌麻最轻（如远亲）。"
+        },
+        {
+          "key": "B",
+          "text": "古代五种丧服依次为斩衰、齐衰、大功、小功、缌麻，服期各不相同。",
+          "is_correct": false,
+          "item_note": "正确。斩衰服期三年，逐级递减至缌麻三月。"
+        },
+        {
+          "key": "C",
+          "text": "古人常用“五服之内”或“五服之外”来形容宗族亲属关系的亲疏远近。",
+          "is_correct": false,
+          "item_note": "正确。五服之外即表示血缘较远，已无须穿丧服。"
+        },
+        {
+          "key": "D",
+          "text": "在古代地理制度中，“五服”也曾指从王畿向外逐层延伸的五等区域。",
+          "is_correct": false,
+          "item_note": "正确。如《尚书》记载侯、甸、绥、要、荒五服。"
+        }
+      ],
+      "explanation": "古代丧服“五服”按由重到轻排序为：斩衰（cuī）→ 齐（zī）衰 → 大功 → 小功 → 缌（sī）麻。布料越粗、服期越长代表亲情越近（如斩衰服三年）。A 项把最重与最轻彻底说反了。",
+      "mnemonic_tip": "斩衰最重服三年，齐大功小功缌麻轻。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": ["senior", "senior_core", "hs_opt3"],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "五服",
+      "audio_key": "d_cult_kin_wufu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_zhengpi",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "征辟",
+      "summary": "两汉时期选拔官吏的重要制度，“征”指皇帝直接征召知名士人入朝任职，“辟”指三公或地方高官（如刺史、太守）自行聘请属僚。",
+      "prompt": "下列关于汉代选官制度“征辟”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“征辟”是两汉时期自上而下直接征召和聘任人才的选官方式。",
+          "is_correct": false,
+          "item_note": "正确。与地方自下而上推举的“察举制”相辅相成。"
+        },
+        {
+          "key": "B",
+          "text": "“征”指地方郡县长官私下聘请幕僚，“辟”指皇帝亲自颁诏召见。",
+          "is_correct": true,
+          "item_note": "错误！刚好说反了：皇帝征召称“征”，高官聘请属僚称“辟”。"
+        },
+        {
+          "key": "C",
+          "text": "《张衡传》中“大将军邓骘奇其才，累召不应”，就反映了征辟现象。",
+          "is_correct": false,
+          "item_note": "正确。东汉名臣公卿常辟召名士担任幕僚。"
+        },
+        {
+          "key": "D",
+          "text": "相比于后来的科举考试，汉代征辟制更看重个人声望与官员评价。",
+          "is_correct": false,
+          "item_note": "正确。征辟不通过统一笔试，容易形成门生故吏的依附关系。"
+        }
+      ],
+      "explanation": "汉代“征辟”包括两部分：皇帝亲自发诏聘请有名望的隐士或学者入朝，称为“征”（征召）；中央三公及地方刺史、郡守自行聘请人才为府中属吏，称为“辟”（辟除）。B 项将二者含义弄反了。",
+      "mnemonic_tip": "天子召用叫征，公卿自聘叫辟。",
+      "source": {
+        "work": "后汉书",
+        "author": "范晔",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "征辟",
+      "audio_key": "d_cult_off_zhengpi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_gu",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "孤",
+      "summary": "古代王侯、诸侯或割据政权首领的谦称。如《孙权劝学》中孙权自称“孤”。原义是孤立、失德少助，王侯以此表示谦逊自警。",
+      "prompt": "下列对古代谦称“孤”的解说，正确的一项是？",
+      "context_sentence": "孤岂欲卿治经为博士邪！",
+      "highlight_span": [0, 1],
+      "options": [
+        {
+          "key": "A",
+          "text": "“孤”是古代平民百姓向官府递交诉状时常用的自称。",
+          "is_correct": false,
+          "item_note": "错误。平民自称常为“民”“小人”“草民”，不用“孤”。"
+        },
+        {
+          "key": "B",
+          "text": "“孤”是古代大臣在朝堂上尊称皇帝时使用的专属敬称。",
+          "is_correct": false,
+          "item_note": "错误。称皇帝用“陛下”“圣上”，“孤”是自称而非尊称他人。"
+        },
+        {
+          "key": "C",
+          "text": "“孤”是古代王侯或割据君主使用的谦称，如孙权自称“孤”。",
+          "is_correct": true,
+          "item_note": "正确。先秦两汉王侯常自称“孤”“寡人”以示谦逊。"
+        },
+        {
+          "key": "D",
+          "text": "“孤”在古代专指没有子女的老人，从不用作政治人物的称谓。",
+          "is_correct": false,
+          "item_note": "错误。无子女的老人称“独”，幼年丧父称“孤”，王侯也谦称“孤”。"
+        }
+      ],
+      "explanation": "古代王侯自称“孤”“寡人”“不谷”，都是借表示“失德、少助”的词来自谦。三国时期孙权在《孙权劝学》中说“孤岂欲卿治经为博士邪”，正是王侯对臣子说话时的典型自称。",
+      "mnemonic_tip": "王侯自称孤与寡，朕自秦始专天子。",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g7b"],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "邪",
+          "pinyin": "yé"
+        }
+      ],
+      "tts_text": "孤岂欲卿治经为博士耶！",
+      "audio_key": "d_cult_eti_gu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_shuxiu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "束脩",
+      "summary": "古代学生拜师求学时送给老师的见面礼（十条干肉为一束，合称“束脩”）。语出《论语·述而》“自行束脩以上，吾未尝无诲焉”，后世泛指拜师礼或教师的酬金。",
+      "prompt": "下列对古代教育礼俗“束脩”的解说，正确的一项是？",
+      "context_sentence": "自行束脩以上，吾未尝无诲焉。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "“束脩”指古代学生因违背学规而遭受老师体罚的竹条。",
+          "is_correct": false,
+          "item_note": "错误。那是“戒尺”“夏楚”，不是束脩。"
+        },
+        {
+          "key": "B",
+          "text": "“束脩”指古代学子考中进士后朝廷统一颁发的蓝色官袍。",
+          "is_correct": false,
+          "item_note": "错误。束脩是拜师礼，不是官袍。"
+        },
+        {
+          "key": "C",
+          "text": "“束脩”指古代官府用于记录学生每日考勤情况的竹简名册。",
+          "is_correct": false,
+          "item_note": "错误。束脩原义是十条捆成一束的干肉，并非考勤册。"
+        },
+        {
+          "key": "D",
+          "text": "“束脩”原指十条干肉作为拜师薄礼，后泛指学生的学费或师酬。",
+          "is_correct": true,
+          "item_note": "正确。孔子收徒不挑富贵，只要带束脩之礼即可受教。"
+        }
+      ],
+      "explanation": "古代“束”指十条，“脩”指干肉。“束脩”就是捆成一束的十条干肉，是极微薄的拜师见面礼。孔子以此强调自己“有教无类”，无论贫富，只要诚心求学他都乐意教导。",
+      "mnemonic_tip": "束脩十条干肉礼，有教无类作师酬。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g7a"],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "脩",
+          "pinyin": "xiū"
+        }
+      ],
+      "tts_text": "自行束修以上，吾未尝无诲焉。",
+      "audio_key": "d_cult_exm_shuxiu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_chongyangjie",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "重阳节",
+      "summary": "农历九月初九为“重阳节”。古人以九为阳数，九月九日两阳相重，故称“重阳”或“重九”。传统习俗有登高、赏菊、饮菊花酒、插茱萸、吃重阳糕等。",
+      "prompt": "下列对古代节日常识“重阳节”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "重阳节在农历九月初九，传统习俗有登高、赏菊、插茱萸等。",
+          "is_correct": true,
+          "item_note": "正确。九九谐音“久久”，后又被赋予尊老敬老的内涵。"
+        },
+        {
+          "key": "B",
+          "text": "重阳节在农历五月初五，古人以为两五相重故称“重阳节”。",
+          "is_correct": false,
+          "item_note": "错误。农历五月初五是端午节，又称“重午”。"
+        },
+        {
+          "key": "C",
+          "text": "重阳节在农历正月初一，传统习俗是放爆竹和喝屠苏酒。",
+          "is_correct": false,
+          "item_note": "错误。农历正月初一是元日（春节），不是重阳节。"
+        },
+        {
+          "key": "D",
+          "text": "重阳节在农历八月十五，传统习俗是全家围坐赏月吃月饼。",
+          "is_correct": false,
+          "item_note": "错误。农历八月十五是中秋节，不是重阳节。"
+        }
+      ],
+      "explanation": "在《易经》观念中，“九”为阳数，九月初九日月并阳，故称“重阳”。王维《九月九日忆山东兄弟》中“遥知兄弟登高处，遍插茱萸少一人”，生动写出了重阳登高插茱萸的习俗。",
+      "mnemonic_tip": "九九重阳登高望，赏菊饮酒插茱萸。",
+      "source": {
+        "work": "荆楚岁时记",
+        "author": "宗懔",
+        "dynasty": "南朝梁",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "重阳节",
+      "audio_key": "d_cult_cal_chongyangjie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_shandonggudili",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "山东（古地理）",
+      "summary": "先秦至汉唐的古地理名词“山东”，是指崤山（或太行山）以东的广大地区，范围涵盖今河南、山东、河北等东方六国故地，并非今天的山东省。",
+      "prompt": "下列关于古地理名词“山东”的表述，不正确的一项是？",
+      "context_sentence": "沛公居山东时，贪于财货，好美姬。",
+      "highlight_span": [3, 5],
+      "options": [
+        {
+          "key": "A",
+          "text": "《鸿门宴》“沛公居山东时”的“山东”，指崤山以东地区。",
+          "is_correct": false,
+          "item_note": "正确。指秦汉之际函谷关、崤山以东的广阔区域。"
+        },
+        {
+          "key": "B",
+          "text": "秦汉古籍中提到的“山东”，其范围与今天的山东省完全重合。",
+          "is_correct": true,
+          "item_note": "错误！古“山东”指崤山或太行山以东，范围远大于今山东省。"
+        },
+        {
+          "key": "C",
+          "text": "王维《九月九日忆山东兄弟》中的“山东”，指华山以东故乡。",
+          "is_correct": false,
+          "item_note": "正确。王维家在河东蒲州（今山西永济），在华山之东。"
+        },
+        {
+          "key": "D",
+          "text": "读古诗文时遇到“山东”“江东”“河内”等词，不能以今释古。",
+          "is_correct": false,
+          "item_note": "正确。古代地理名词的所指范围常随朝代变迁而改变。"
+        }
+      ],
+      "explanation": "古代“山东”通常指崤山以东（如战国“山东六国”），有时也指华山以东或太行山以东。直到金、元以后，“山东”才逐步演变为今天的山东省行政区划名。B 项犯了以今律古的错误。",
+      "mnemonic_tip": "古之山东崤山（华山）东，莫与今省混为一。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": ["senior", "senior_core", "hs_req2"],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "好",
+          "pinyin": "hào"
+        }
+      ],
+      "tts_text": "沛公居山东时，贪于财货，号美姬。",
+      "audio_key": "d_cult_geo_shandonggudili",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_qigong",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "期功",
+      "summary": "“期”（读 jī）指穿一周年丧服（齐衰期年）的近亲，“功”指穿大功（九月）、小功（五月）丧服的亲属。合称“期功”，借指血缘较近的亲戚，如《陈情表》“外无期功强近之亲”。",
+      "prompt": "下列对古代宗法丧服常识“期功”的解说，正确的一项是？",
+      "context_sentence": "外无期功强近之亲，内无应门五尺之僮。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "“期功”是指古代官员任职满一年后向朝廷汇报政绩的制度。",
+          "is_correct": false,
+          "item_note": "错误。那是“考课”“上计”，与丧服亲属称谓无关。"
+        },
+        {
+          "key": "B",
+          "text": "“期功”是指古代科举考试中按期交卷并取得优异成绩的考生。",
+          "is_correct": false,
+          "item_note": "错误。期功出自五服丧礼，不是科举考试术语。"
+        },
+        {
+          "key": "C",
+          "text": "“期”指服丧一年的亲属，“功”指服大功、小功之亲，合指近亲。",
+          "is_correct": true,
+          "item_note": "正确。注意“期”在此处读 jī，意为一周年。"
+        },
+        {
+          "key": "D",
+          "text": "“期功”特指古代战场上面临决战却按兵不动、贻误战机的将领。",
+          "is_correct": false,
+          "item_note": "错误。期功是礼制中的丧服亲属名称，非军事概念。"
+        }
+      ],
+      "explanation": "《陈情表》“外无期功强近之亲”里的“期”读 jī，指服丧一年的近亲（如伯叔、兄弟等）；“功”指大功（服九月）、小功（服五月）的亲属。李密用“期功”说明家中孤苦无依、无人照料祖母。",
+      "mnemonic_tip": "期（jī）年一年功九五，期功合称指近亲。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": ["senior", "senior_core", "hs_opt3"],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "期",
+          "pinyin": "jī"
+        },
+        {
+          "index": 4,
+          "char": "强",
+          "pinyin": "qiǎng"
+        }
+      ],
+      "tts_text": "外无基功抢近之亲，内无应门五尺之僮。",
+      "audio_key": "d_cult_kin_qigong",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_sangong",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "三公",
+      "summary": "古代地位最高的三个官职的合称，不同朝代所指略有差异。秦与西汉初以丞相、太尉、御史大夫为三公；东汉以后太尉、司徒、司空合称三公。",
+      "prompt": "下列关于古代官制常识“三公”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "秦朝中央实行的“三公”指丞相、太尉和御史大夫三个最高官职。",
+          "is_correct": false,
+          "item_note": "正确。三公分别掌管行政、军事与监察事务。"
+        },
+        {
+          "key": "B",
+          "text": "在秦汉三公之中，太尉掌管全国军事，御史大夫负责监察百官。",
+          "is_correct": false,
+          "item_note": "正确。丞相总领政务，三者互相牵制，军权归于皇帝。"
+        },
+        {
+          "key": "C",
+          "text": "东汉时期常以太尉、司徒、司空为“三公”，合掌朝中枢要事务。",
+          "is_correct": false,
+          "item_note": "正确。东汉三公名称有所调整，但仍居百官之首。"
+        },
+        {
+          "key": "D",
+          "text": "“三公”在唐宋以后完全等同于吏部、户部、礼部三个中央部门。",
+          "is_correct": true,
+          "item_note": "错误！吏户礼是隋唐“六部”中的三个部门，并不是“三公”。"
+        }
+      ],
+      "explanation": "“三公”是古代最高辅政重臣的合称：秦汉为丞相、太尉、御史大夫，东汉为太尉、司徒、司空，唐宋则以太师、太傅、太保为三公（多为尊荣虚衔）。吏、户、礼是“六部”中的部门，并非三公。D 项混淆了制度。",
+      "mnemonic_tip": "秦三公丞相太尉御史，唐六部吏户礼兵刑工。",
+      "source": {
+        "work": "汉书·百官公卿表",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["senior", "senior_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "三公",
+      "audio_key": "d_cult_off_sangong",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_guaren",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "寡人",
+      "summary": "古代君主、诸侯王的自称，意为“寡德之人”（道德薄弱的人），表示谦逊。秦始皇统一六国后规定皇帝自称“朕”，但后世王侯与个别皇帝有时仍自称“寡人”。",
+      "prompt": "下列对古代称谓“寡人”的解说，正确的一项是？",
+      "context_sentence": "寡人欲以五百里之地易安陵。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "“寡人”意为“寡德之人”，是古代国君或诸侯王的谦称。",
+          "is_correct": true,
+          "item_note": "正确。如《唐雎不辱使命》中秦王自称“寡人”。"
+        },
+        {
+          "key": "B",
+          "text": "“寡人”特指古代失去丈夫的妇女，属于女性专属的谦称。",
+          "is_correct": false,
+          "item_note": "错误。丧夫女子称“寡妇”“未亡人”，不是“寡人”。"
+        },
+        {
+          "key": "C",
+          "text": "“寡人”是古代大臣之间互称对方表示轻蔑与不满的贬称。",
+          "is_correct": false,
+          "item_note": "错误。“寡人”是国君自谦之称，不能用来贬称他人。"
+        },
+        {
+          "key": "D",
+          "text": "“寡人”是先秦时期普通农民在朝廷官员面前的固定自称。",
+          "is_correct": false,
+          "item_note": "错误。平民不能自称“寡人”，只有国君或诸侯才使用。"
+        }
+      ],
+      "explanation": "“寡”是少，“寡人”即“寡德之人”，是先秦诸侯王与国君用来表示自我谦虚的称谓。千万不要按现代汉语“寡妇”的含义望文生义，将其误解为丧夫妇女。",
+      "mnemonic_tip": "寡人即寡德之人，先秦国君常自称。",
+      "source": {
+        "work": "唐雎不辱使命",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g9b"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "寡人欲以五百里之地易安陵。",
+      "audio_key": "d_cult_eti_guaren",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_guozijian",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "国子监",
+      "summary": "隋唐以后古代中国的最高学府和国家教育管理机构。隋文帝设国子寺，隋炀帝改称“国子监”，唐宋元明清沿袭，至清末光绪三十一年（1905年）废除。",
+      "prompt": "下列关于古代最高学府“国子监”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“国子监”始设于隋代，是唐宋元明清时期的最高学府与教育管理机构。",
+          "is_correct": false,
+          "item_note": "正确。隋炀帝时定名国子监，沿用一千余年。"
+        },
+        {
+          "key": "B",
+          "text": "“国子监”的“监”字应读作 jiān，主要职能是关押和审理犯罪官员。",
+          "is_correct": true,
+          "item_note": "错误！“监”读 jiàn（古代官署名），国子监是最高学府不是监狱。"
+        },
+        {
+          "key": "C",
+          "text": "国子监的最高长官称为“国子监祭酒”，副长官称为“司业”。",
+          "is_correct": false,
+          "item_note": "正确。韩愈就曾担任过唐朝的国子监祭酒。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期在国子监读书的学生被称为“监生”，其中包含部分贡生。",
+          "is_correct": false,
+          "item_note": "正确。入监读书者统称监生，有岁贡、恩贡、荫监等类别。"
+        }
+      ],
+      "explanation": "“国子监”中的“监”作古代中央官署名称时读 jiàn（如钦天监、太监、国子监），绝不是关押犯人的监狱（jiān）。国子监既是培养高级人才的最高学府，也是朝廷管理全国教育事务的机关。B 项读音与职能均错。",
+      "mnemonic_tip": "国子监（jiàn）是太学府，长官叫做祭酒。",
+      "source": {
+        "work": "新唐书·百官志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["senior", "senior_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "国子监",
+      "audio_key": "d_cult_exm_guozijian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_chuxi",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "除夕",
+      "summary": "农历一年最后一天的夜晚称为“除夕”（大月为腊月三十，小月为腊月二十九）。“除”有去除、更替之意，传统习俗有吃年夜饭、守岁、贴春联、放鞭炮等。",
+      "prompt": "下列对古代节日常识“除夕”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“除夕”是指农历正月初一的夜晚，标志着新年的正式开始。",
+          "is_correct": false,
+          "item_note": "错误。正月初一叫元日或春节，不是除夕。"
+        },
+        {
+          "key": "B",
+          "text": "“除夕”是指公历十二月三十一日，与古代农历历法无关。",
+          "is_correct": false,
+          "item_note": "错误。除夕属于中国农历岁末节日，并非公历跨年夜。"
+        },
+        {
+          "key": "C",
+          "text": "“除夕”是指农历岁末最后一天之夜，有守岁、吃团圆饭等习俗。",
+          "is_correct": true,
+          "item_note": "正确。岁除之夜辞旧迎新，故称除夕或大年三十夜。"
+        },
+        {
+          "key": "D",
+          "text": "“除夕”又称“元夕”，古代民间习惯在当晚赏花灯、猜灯谜。",
+          "is_correct": false,
+          "item_note": "错误。“元夕”指农历正月十五元宵节之夜，不是除夕。"
+        }
+      ],
+      "explanation": "“除”是去旧迎新，“夕”是夜晚。“除夕”就是农历一年最后一天的夜晚（又称“岁除”），家人团聚吃年夜饭、通宵“守岁”，迎接第二天正月初一（元日）的到来。",
+      "mnemonic_tip": "岁末除夕守旧岁，正月十五才是元夕。",
+      "source": {
+        "work": "东京梦华录",
+        "author": "孟元老",
+        "dynasty": "南宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["junior", "zhongkao_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "除夕",
+      "audio_key": "d_cult_cal_chuxi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_guanzhong",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "关中",
+      "summary": "古代地理区域名，一般指东起函谷关、西至大散关、南至武关、北至萧关的四关之内地区（大致相当于今陕西渭河平原），因地势险要、土地肥沃而成为秦汉唐建都之地。",
+      "prompt": "下列对古代地理称谓“关中”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“关中”是指山海关与嘉峪关之间的整个长江中下游平原。",
+          "is_correct": false,
+          "item_note": "错误。山海关与嘉峪关是明长城两端，不是关中所指。"
+        },
+        {
+          "key": "B",
+          "text": "“关中”专指古代江南苏杭一带水网密布的丝绸之乡。",
+          "is_correct": false,
+          "item_note": "错误。江南水乡称“江左”“吴越”，不是关中。"
+        },
+        {
+          "key": "C",
+          "text": "“关中”特指今天的东北三省地区，古称“白山黑水”。",
+          "is_correct": false,
+          "item_note": "错误。东北地区明清以后常称“关东”（山海关以东）。"
+        },
+        {
+          "key": "D",
+          "text": "“关中”大致指函谷关以西的陕西渭河平原，是秦汉唐的核心腹地。",
+          "is_correct": true,
+          "item_note": "正确。关中土地肥沃、四关险固，被称为“四塞之地”。"
+        }
+      ],
+      "explanation": "“关中”因东有函谷关、南有武关、西有大散关、北有萧关而得名，大致相当于今陕西中部渭河流域。秦统一六国以及西汉、隋、唐等王朝，都曾在此定都长安（咸阳）。",
+      "mnemonic_tip": "函谷关西称关中，陕西腹地帝王州。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": ["senior", "senior_core", "hs_opt2"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "关中",
+      "audio_key": "d_cult_geo_guanzhong",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_dazongyuxiaozong",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "大宗与小宗",
+      "summary": "西周宗法制的重要概念。凡嫡长子世袭承继本宗族的称为“大宗”，庶子分立出去的支系称为“小宗”。大宗与小宗的关系是相对的，唯有周天子是天下永远的大宗。",
+      "prompt": "下列关于西周宗法制“大宗与小宗”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "大宗与小宗的身份是绝对固定的，诸侯在自己的封国内永远只是小宗。",
+          "is_correct": true,
+          "item_note": "错误！诸侯相对于天子是小宗，但在封国内相对于卿大夫是大宗。"
+        },
+        {
+          "key": "B",
+          "text": "周天子以嫡长子世代相承，在宗法体系中是天下永远的“大宗”。",
+          "is_correct": false,
+          "item_note": "正确。除周天子外，其他各级贵族的大宗小宗均具有相对性。"
+        },
+        {
+          "key": "C",
+          "text": "小宗必须服从大宗，大宗则在政治与经济上享有更高的地位与权利。",
+          "is_correct": false,
+          "item_note": "正确。宗法制与分封制互为表里，形成严格的等级秩序。"
+        },
+        {
+          "key": "D",
+          "text": "大宗和小宗之间既是家族内的血缘兄弟关系，也是政治上的君臣关系。",
+          "is_correct": false,
+          "item_note": "正确。西周政治特点之一就是血缘关系与政治隶属紧密结合。"
+        }
+      ],
+      "explanation": "西周宗法制中，“大宗”与“小宗”具有相对性：诸侯相对于周天子是小宗，但在自己的诸侯国内，相对于被分封的卿大夫则是大宗；卿大夫相对于士亦然。唯有周天子始终是大宗。A 项将其说成绝对固定，是典型错误。",
+      "mnemonic_tip": "大宗小宗是相对，唯有天子永大宗。",
+      "source": {
+        "work": "礼记·大传",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["senior", "senior_core"],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "大宗与小宗",
+      "audio_key": "d_cult_kin_dazongyuxiaozong",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_liubu",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "六部",
+      "summary": "隋唐以后中央最高行政执行机构，隶属于尚书省（明太祖废中书省后直属皇帝），包括吏、户、礼、兵、刑、工六部，各部长官为“尚书”，副职为“侍郎”。",
+      "prompt": "下列关于古代中央行政机构“六部”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "隋唐时期的“六部”分别指吏、户、礼、兵、刑、工六个部门。",
+          "is_correct": false,
+          "item_note": "正确。六部分工明确，负责具体政务的执行与管理。"
+        },
+        {
+          "key": "B",
+          "text": "在“六部”职能中，礼部主要负责全国赋税征收与户口土地统计。",
+          "is_correct": true,
+          "item_note": "错误！掌管户口、土地与财政赋税的是“户部”，礼部管礼仪科举。"
+        },
+        {
+          "key": "C",
+          "text": "吏部负责官吏的任免、考核与升降，兵部负责军事行政与武官选授。",
+          "is_correct": false,
+          "item_note": "正确。吏部居六部之首，地位尤为显赫。"
+        },
+        {
+          "key": "D",
+          "text": "刑部掌管全国刑狱律法，工部负责各项国家工程建设与水利修筑。",
+          "is_correct": false,
+          "item_note": "正确。刑、工两部的职能划分准确无误。"
+        }
+      ],
+      "explanation": "隋唐定制的“六部”职能十分清晰：吏部管官吏任免考核，户部管户口田赋财政，礼部管礼仪祭祀与科举，兵部管军政武选，刑部管司法刑狱，工部管营造水利。B 项把户部和礼部的职责张冠李戴了。",
+      "mnemonic_tip": "吏官户财礼科举，兵军刑法工工程。",
+      "source": {
+        "work": "唐六典",
+        "author": "李林甫等",
+        "dynasty": "唐",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["senior", "senior_core"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "六部",
+      "audio_key": "d_cult_off_liubu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_bixia",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "陛下",
+      "summary": "古代臣民对皇帝的敬称。“陛”指宫殿高高的台阶，“下”指台阶之下。臣子不敢直呼皇帝，于是对台阶下的近侍说话并请其转达，后来“陛下”就成为皇帝的专称。",
+      "prompt": "下列关于古代敬称“陛下”的表述，不正确的一项是？",
+      "context_sentence": "愿陛下托臣以讨贼兴复之效。",
+      "highlight_span": [1, 3],
+      "options": [
+        {
+          "key": "A",
+          "text": "“陛”指宫殿的台阶，臣子不便直呼皇帝，故托台阶下近侍转达。",
+          "is_correct": false,
+          "item_note": "正确。这种避直称而借方位代指的用法体现了古代礼仪敬畏。"
+        },
+        {
+          "key": "B",
+          "text": "“陛下”在秦汉以后逐渐固定为臣民对在位皇帝的专用敬称。",
+          "is_correct": false,
+          "item_note": "正确。诸葛亮《出师表》中即多次称后主刘禅为“陛下”。"
+        },
+        {
+          "key": "C",
+          "text": "古代大臣为了表达对皇帝的敬重，常把皇帝的母亲也尊称为“陛下”。",
+          "is_correct": true,
+          "item_note": "错误！皇帝之母尊称为“皇太后”，太子称“殿下”，不称“陛下”。"
+        },
+        {
+          "key": "D",
+          "text": "类似的委婉敬称还有“殿下”“阁下”“足下”，多用于尊称对方。",
+          "is_correct": false,
+          "item_note": "正确。这些词原本都指对方所处的下方位置以示尊敬。"
+        }
+      ],
+      "explanation": "古代称谓讲究等级分明：“陛下”专用于称呼皇帝；“殿下”用于称呼皇太子或亲王；皇帝的母亲尊称为“皇太后”。C 项将皇帝专称混用于皇太后，违反古代礼制常识。",
+      "mnemonic_tip": "陛下专称皇帝尊，太子亲王称殿下。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": ["junior", "zhongkao_core", "g9b"],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "愿陛下托臣以讨贼兴复之效。",
+      "audio_key": "d_cult_eti_bixia",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_jijiu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "祭酒",
+      "summary": "古代学官名，即国子监（最高学府）的最高长官，掌管教育行政与太学教学。原指古代宴飨时由德高望重者率先举酒祭神的礼节，后引申为学术界或官署领袖。",
+      "prompt": "下列对古代官职常识“祭酒”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“祭酒”是古代宫廷厨房里专管酿造和品鉴御酒的工匠头目。",
+          "is_correct": false,
+          "item_note": "错误。祭酒虽含“酒”字，但绝非酿酒工匠，而是最高学官。"
+        },
+        {
+          "key": "B",
+          "text": "“祭酒”是古代负责在边疆主持军营誓师饮酒仪式的武官统帅。",
+          "is_correct": false,
+          "item_note": "错误。祭酒是文官系统中的最高教育长官。"
+        },
+        {
+          "key": "C",
+          "text": "“祭酒”是指明清时期在地方私塾里刚入学的低年级启蒙学童。",
+          "is_correct": false,
+          "item_note": "错误。低年级启蒙学童称“蒙童”，不是“祭酒”。"
+        },
+        {
+          "key": "D",
+          "text": "“祭酒”是隋唐以后国子监的最高长官，掌管最高学府政务。",
+          "is_correct": true,
+          "item_note": "正确。相当于今天的国立大学校长兼高层教育长官。"
+        }
+      ],
+      "explanation": "古代祭祀宴会上，通常由在座中最年长、最德高望重的人先举杯洒酒祭神，称为“祭酒”。汉代开始设“博士祭酒”，隋唐以后“国子监祭酒”正式成为最高学府的一把手，如韩愈就曾任此职。",
+      "mnemonic_tip": "国子监里一把手，祭酒本是德高尊。",
+      "source": {
+        "work": "新唐书·百官志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": ["senior", "senior_core"],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "祭酒",
+      "audio_key": "d_cult_exm_jijiu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_jiwang",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "既望",
+      "summary": "古代农历月相纪日法中，称每月初一为“朔”，十五为“望”（大月有时在十六），十六为“既望”（意为过了望日），月末最后一天为“晦”。",
+      "prompt": "下列关于古代农历月相纪日“既望”的表述，不正确的一项是？",
+      "context_sentence": "壬戌之秋，七月既望，苏子与客泛舟游于赤壁之下。",
+      "highlight_span": [7, 9],
+      "options": [
+        {
+          "key": "A",
+          "text": "苏轼《赤壁赋》中“七月既望”，指农历七月十六这一天。",
+          "is_correct": false,
+          "item_note": "正确。望为十五，既望即望日已过，通常指农历十六。"
+        },
+        {
+          "key": "B",
+          "text": "古代农历月相纪日里，每月初一叫“朔”，十五叫“望”。",
+          "is_correct": false,
+          "item_note": "正确。如《逍遥游》“朝菌不知晦朔”的“朔”即初一。"
+        },
+        {
+          "key": "C",
+          "text": "“既望”指农历每月最后一天，与“晦日”表示完全相同的日期。",
+          "is_correct": true,
+          "item_note": "错误！月末最后一天叫“晦”，“既望”是过了望日的十六。"
+        },
+        {
+          "key": "D",
+          "text": "除“朔、望、既望、晦”外，古人还称农历每月初三为“朏”。",
+          "is_correct": false,
+          "item_note": "正确。朏（fěi）指月初新月开始微露光辉之时。"
+        }
+      ],
+      "explanation": "古代农历记日常用四个关键节点：初一为“朔”，十五为“望”，十六为“既望”（“既”即已经，表示已过望日），月末最后一天为“晦”。C 项把“既望”和“晦”混为一谈了。",
+      "mnemonic_tip": "初一朔十五望，十六既望月末晦。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": ["senior", "senior_core", "hs_req1"],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "戌",
+          "pinyin": "xū"
+        }
+      ],
+      "tts_text": "壬须之秋，七月既望，苏子与客泛舟游于赤壁之下。",
+      "audio_key": "d_cult_cal_jiwang",
+      "verified": true
+    }
+  ]
+}

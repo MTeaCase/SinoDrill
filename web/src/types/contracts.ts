@@ -41,7 +41,33 @@ export type ExerciseMode =
   | 'same_char_compare'
   | 'grammar_drill'
   | 'punctuation_drill'
-  | 'dictation_drill';
+  | 'dictation_drill'
+  | 'translation_drill'
+  | 'culture_drill';
+
+export type ReviewLogExerciseMode = ExerciseMode | 'study_learn';
+
+export type MixedSessionModule =
+  | 'vocab_core'
+  | 'punctuation_drill'
+  | 'dictation_drill'
+  | 'translation_drill'
+  | 'culture_drill';
+
+export type ExamScopeStage = 'auto' | 'all' | 'junior' | 'senior';
+
+export interface ExamScopePref {
+  stage: ExamScopeStage;
+  scope: string;
+  genre?: 'all' | 'prose' | 'poetry';
+}
+
+export interface ExamScopesMap {
+  punctuation_drill?: ExamScopePref;
+  dictation_drill?: ExamScopePref;
+  translation_drill?: ExamScopePref;
+  culture_drill?: ExamScopePref;
+}
 
 export type ExamType = 'zhongkao' | 'gaokao' | 'custom';
 
@@ -74,6 +100,8 @@ export interface RegistryPackItem {
     passages?: number;
     punctuation_drills?: number;
     dictation_drills?: number;
+    translation_drills?: number;
+    culture_drills?: number;
     audio_clips?: number;
   };
 }
@@ -96,6 +124,8 @@ export interface ShardDescriptor {
     | 'glyphs_seal'
     | 'punctuation_drills'
     | 'dictation_drills'
+    | 'translation_drills'
+    | 'culture_drills'
     | 'audio_index'
     | 'audio_bundle';
   file: string;
@@ -126,6 +156,8 @@ export interface PackManifest {
     seal_glyphs: number;
     punctuation_drills?: number;
     dictation_drills?: number;
+    translation_drills?: number;
+    culture_drills?: number;
     audio_clips?: number;
   };
   shards: ShardDescriptor[];
@@ -318,6 +350,77 @@ export interface DictationDrill {
   verified: boolean;
 }
 
+export type PointType =
+  | 'shici'
+  | 'xuci'
+  | 'huoyong'
+  | 'jushi'
+  | 'gujin'
+  | 'tongjia'
+  | 'pianyi';
+
+export interface ScoringPoint {
+  point_id: string;
+  span: [number, number];
+  term: string;
+  point_type: PointType;
+  correct_translation: string;
+  distractors: string[];
+  note: string;
+}
+
+export interface TranslationDrill {
+  drill_id: string;
+  pack_id: string;
+  source_text: string;
+  reference_translation: string;
+  scoring_points: ScoringPoint[];
+  source: SentenceSource;
+  stage_tags: StageTag[];
+  difficulty: 1 | 2 | 3;
+  context_pinyin: ContextPinyinItem[];
+  tts_text: string;
+  audio_key: string;
+  verified: boolean;
+}
+
+export type CultureCategory =
+  | 'official'
+  | 'etiquette'
+  | 'exam'
+  | 'calendar'
+  | 'geography'
+  | 'kinship';
+
+export interface CultureOption {
+  key: 'A' | 'B' | 'C' | 'D';
+  text: string;
+  is_correct: boolean;
+  item_note: string;
+}
+
+export interface CultureDrill {
+  drill_id: string;
+  pack_id: string;
+  subtype: 'concept_choice' | 'error_spot';
+  category: CultureCategory;
+  term: string;
+  summary: string;
+  prompt: string;
+  context_sentence: string | null;
+  highlight_span?: [number, number] | null;
+  options: CultureOption[];
+  explanation: string;
+  mnemonic_tip: string;
+  source: SentenceSource;
+  stage_tags: StageTag[];
+  difficulty: 1 | 2 | 3;
+  context_pinyin: ContextPinyinItem[];
+  tts_text: string;
+  audio_key: string;
+  verified: boolean;
+}
+
 export interface PassageAnnotation {
   span: [number, number];
   surface: string;
@@ -423,7 +526,7 @@ export interface ReviewLogRecord {
   log_id: string;
   target_type: 'sense' | 'drill';
   target_id: string;
-  exercise_mode: ExerciseMode;
+  exercise_mode: ReviewLogExerciseMode;
   sentence_id?: string | null;
   rating: 1 | 2 | 3 | 4;
   state_before: FsrsStateString;
@@ -456,6 +559,11 @@ export interface UserSettings {
   enableFuzz: boolean;
   autoPlayTts: boolean;
   examGoal?: ExamGoal | null;
+  showFsrsRatingBar?: boolean;
+  dailyMixedExamPerMode?: number;
+  mixedSessionModules?: MixedSessionModule[];
+  examScopes?: ExamScopesMap;
+  privacyAcceptedVersion?: number;
 }
 
 export interface BackupSettingsPayload {
@@ -468,6 +576,11 @@ export interface BackupSettingsPayload {
   enableFuzz?: boolean;
   autoPlayTts?: boolean;
   examGoal?: ExamGoal | null;
+  showFsrsRatingBar?: boolean;
+  dailyMixedExamPerMode?: number;
+  mixedSessionModules?: MixedSessionModule[];
+  examScopes?: ExamScopesMap;
+  privacyAcceptedVersion?: number;
 }
 
 export interface BackupV1 {

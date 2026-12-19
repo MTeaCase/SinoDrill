@@ -1,0 +1,3363 @@
+{
+  "schema_version": 1,
+  "curriculum_standard": "CN-TongBian-2024",
+  "description": "250 authentic Mainland China middle & high school TongBian ancient cultural knowledge items (古代文化常识) for extra-exam-v2.",
+  "summary": {
+    "total_items": 250,
+    "by_stage": {
+      "junior": 90,
+      "senior": 160
+    },
+    "by_category": {
+      "official": 42,
+      "etiquette": 42,
+      "exam": 42,
+      "calendar": 42,
+      "geography": 41,
+      "kinship": 41
+    },
+    "by_subtype": {
+      "error_spot": 85,
+      "concept_choice": 165
+    },
+    "textbook_linked": 85,
+    "general_classic": 165
+  },
+  "items": [
+    {
+      "drill_id": "d_cult_off_zuoqian",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "左迁",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "闻王昌龄左迁龙标遥有此寄",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_zhe",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "谪",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "岳阳楼记",
+      "textbook_volume": "g9a"
+    },
+    {
+      "drill_id": "d_cult_off_taishou",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "太守",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "醉翁亭记",
+      "textbook_volume": "g9a"
+    },
+    {
+      "drill_id": "d_cult_off_shilang",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "侍郎",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "suggested_work": "出师表",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_off_shangshu",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "尚书",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "木兰诗",
+      "textbook_volume": "g7b"
+    },
+    {
+      "drill_id": "d_cult_off_zhishi",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "致仕",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_bai",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "拜",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "周亚夫军细柳",
+      "textbook_volume": "g8a"
+    },
+    {
+      "drill_id": "d_cult_off_qian",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "迁",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_zhifa",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "陟罚",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "suggested_work": "出师表",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_off_chengxiang",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "丞相",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_yushi",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "御史",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_buyi",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "布衣",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "出师表",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_off_shuren",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "庶人",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "唐雎不辱使命",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_off_fujie",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "符节",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "suggested_work": "周亚夫军细柳",
+      "textbook_volume": "g8a"
+    },
+    {
+      "drill_id": "d_cult_off_zhengpi",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "征辟",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "后汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_sangong",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "三公",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书·百官公卿表",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_liubu",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "六部",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "唐六典",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_sanshengliubuzhi",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "三省六部制",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·百官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_sima",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "司马",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "琵琶行",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_off_zuosima",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "左司马",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_off_langzhong",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "郎中",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_cishi",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "刺史",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "陈情表",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_off_taiwei",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "太尉",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书·百官公卿表",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_zhongshuling",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "中书令",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·百官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_shumishi",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "枢密使",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "宋史·职官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_jiedushi",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "节度使",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·兵志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_tingwei",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "廷尉",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_dalisi",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "大理寺",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·百官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_hanlinyuan",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "翰林院",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·职官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_chu",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "除",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "陈情表",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_off_zhuo",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "擢",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_chu_2",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "黜",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "屈原列传",
+      "textbook_volume": "hs_opt2"
+    },
+    {
+      "drill_id": "d_cult_off_xi",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "徙",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_she",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "摄",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_jian",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "兼",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_quan",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "权",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "宋史",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_jiadailiguanzhi",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "假（代理官职）",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_qihaigu",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "乞骸骨",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_dingyou",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "丁忧",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·礼志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_qifu",
+      "category": "official",
+      "subtype": "error_spot",
+      "term": "起复",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "宋史",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_yinbu",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "荫补",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "宋史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_off_shangji",
+      "category": "official",
+      "subtype": "concept_choice",
+      "term": "上计",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_zunjun",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "尊君",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "陈太丘与友期行",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_eti_jiajun",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "家君",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "陈太丘与友期行",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_eti_chuitiao",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "垂髫",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "桃花源记",
+      "textbook_volume": "g8b"
+    },
+    {
+      "drill_id": "d_cult_eti_huangfa",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "黄发",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "桃花源记",
+      "textbook_volume": "g8b"
+    },
+    {
+      "drill_id": "d_cult_eti_zongjiao",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "总角",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "诗经",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_ruoguan",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "弱冠",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "送东阳马生序",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_eti_sangzi",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "桑梓",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "诗经",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_erli",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "而立",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "《论语》十二章",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_eti_buhuo",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "不惑",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "《论语》十二章",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_eti_zhitianming",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "知天命",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "《论语》十二章",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_eti_ershun",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "耳顺",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "《论语》十二章",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_eti_guxi",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "古稀",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "曲江二首",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_junzi",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "君子",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "《论语》十二章",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_eti_qing",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "卿",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "孙权劝学",
+      "textbook_volume": "g7b"
+    },
+    {
+      "drill_id": "d_cult_eti_gu",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "孤",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "孙权劝学",
+      "textbook_volume": "g7b"
+    },
+    {
+      "drill_id": "d_cult_eti_guaren",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "寡人",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "唐雎不辱使命",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_eti_bixia",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "陛下",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "出师表",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_eti_zuxia",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "足下",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_shufa",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "束发",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_jiji",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "及笄",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_doukou",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "豆蔻",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "赠别",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_huajia",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "花甲",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_maodie",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "耄耋",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_qiyi",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "期颐",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_mingyuzi",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "名与字",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_hao",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "号",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "suggested_work": "赤壁赋",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_eti_shihao",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "谥号",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_miaohao",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "庙号",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_nianhao",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "年号",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "兰亭集序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_eti_bihui",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "避讳",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_zhen",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "朕",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "离骚（节选）",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_eti_zhishi",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "执事",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "烛之武退秦师",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_eti_zuoyou",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "左右",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "战国策",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_pu",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "仆",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "答司马谏议书",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_eti_buning",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "不佞",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_biren",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "鄙人",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_qishou",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "稽首",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_dunshou",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "顿首",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_eti_zaibai",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "再拜",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_eti_ji",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "跽",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_eti_zuocizunbei",
+      "category": "etiquette",
+      "subtype": "error_spot",
+      "term": "座次尊卑",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_eti_bixi",
+      "category": "etiquette",
+      "subtype": "concept_choice",
+      "term": "避席",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_boshi",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "博士",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孙权劝学",
+      "textbook_volume": "g7b"
+    },
+    {
+      "drill_id": "d_cult_exm_taixue",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "太学",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "送东阳马生序",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_exm_sishu",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "四书",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "《论语》十二章",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_exm_wujing",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "五经",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_liuyi",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "六艺",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "周礼",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_xiangshi",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "乡试",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_huishi",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "会试",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_dianshi",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "殿试",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_zhuangyuan",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "状元",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_bangyan",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "榜眼",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_tanhua",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "探花",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_juren",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "举人",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_xiucai",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "秀才",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_sishu_2",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "私塾",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "清史稿",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_shuxiu",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "束脩",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "suggested_work": "《论语》十二章",
+      "textbook_volume": "g7a"
+    },
+    {
+      "drill_id": "d_cult_exm_guozijian",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "国子监",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·百官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_jijiu",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "祭酒",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·百官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_siye",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "司业",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·百官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_xuezheng",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "学政",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "清史稿·职官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_jiaoyu",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "教谕",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "明史·职官志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_yuanshi",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "院试",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_jieyuan",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "解元",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_huiyuan",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "会元",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_lianzhongsanyuan",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "连中三元",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_gongshi",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "贡士",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_jinshi",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "进士",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_chuanlu",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "传胪",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_shujishi",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "庶吉士",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_baguwen",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "八股文",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_humingtenglu",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "糊名誊录",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "宋史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_chajuzhi",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "察举制",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "陈情表",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_exm_xiaolian",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "孝廉",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "陈情表",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_exm_jiupinzhongzhengzhi",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "九品中正制",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "晋书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_xiangxu",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "庠序",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "齐桓晋文之事",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_exm_piyong",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "辟雍",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_shuyuan",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "书院",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "宋史",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_jingshiziji",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "经史子集",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "隋书·经籍志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_shisanjing",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "十三经",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "宋史·艺文志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_liuyijingzhuan",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "六艺经传",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "师说",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_exm_judou",
+      "category": "exam",
+      "subtype": "error_spot",
+      "term": "句读",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "师说",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_exm_jidi",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "及第",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_exm_jinbangtiming",
+      "category": "exam",
+      "subtype": "concept_choice",
+      "term": "金榜题名",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·选举志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_ganzhijinian",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "干支纪年",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "核舟记",
+      "textbook_volume": "g8b"
+    },
+    {
+      "drill_id": "d_cult_cal_shiershichen",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "十二时辰",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "汉书·律历志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_gengding",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "更定",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "湖心亭看雪",
+      "textbook_volume": "g9a"
+    },
+    {
+      "drill_id": "d_cult_cal_wugeng",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "五更",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "宋史",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_ershisijieqi",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "二十四节气",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "淮南子",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_shuo",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "朔",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "说文解字",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_wang",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "望",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "说文解字",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_hui",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "晦",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "说文解字",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_yuanri",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "元日",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "元日",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_shangyuanjie",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "上元节",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "东京梦华录",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_hanshijie",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "寒食节",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "荆楚岁时记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_duanwujie",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "端午节",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "荆楚岁时记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_qixijie",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "七夕节",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "荆楚岁时记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_zhongqiujie",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "中秋节",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "东京梦华录",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_chongyangjie",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "重阳节",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "荆楚岁时记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_chuxi",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "除夕",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "东京梦华录",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_jiwang",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "既望",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "赤壁赋",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_cal_shangxianyuxiaxian",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "上弦与下弦",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书·律历志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_ganzhijiri",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "干支纪日",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "登泰山记",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_cal_mengzhongji",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "孟仲季",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记·月令",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_runyue",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "闰月",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "尚书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_shangsijie",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "上巳节",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "兰亭集序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_xiuxi",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "修禊",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "兰亭集序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_dongzhi",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "冬至",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_sheri",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "社日",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_lari",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "腊日",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "荆楚岁时记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_yeban",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "夜半",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孔雀东南飞并序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_jiming",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "鸡鸣",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孔雀东南飞并序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_pingdan",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "平旦",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_huanghun",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "黄昏",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孔雀东南飞并序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_rending",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "人定",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孔雀东南飞并序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_chuyangsui",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "初阳岁",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "suggested_work": "孔雀东南飞并序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_sanfu",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "三伏",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_guibiao",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "圭表",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "周礼",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_huntianyi",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "浑天仪",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "后汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_ershibaxiu",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "二十八宿",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "赤壁赋",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_cal_fenye",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "分野",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "suggested_work": "蜀道难",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_cal_shenshang",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "参商",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_douniu",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "斗牛",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "赤壁赋",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_cal_beidou",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "北斗",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记·天官书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_sanyuansixiang",
+      "category": "calendar",
+      "subtype": "error_spot",
+      "term": "三垣四象",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "史记·天官书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_cal_suixing",
+      "category": "calendar",
+      "subtype": "concept_choice",
+      "term": "岁星",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_yinyangdilifangwei",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "阴阳（地理方位）",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "愚公移山",
+      "textbook_volume": "g8a"
+    },
+    {
+      "drill_id": "d_cult_geo_jianghe",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "江河",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "水经注",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_jiuzhou",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "九州",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "尚书·禹贡",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_wuyue",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "五岳",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "尔雅",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_zhongyuan",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "中原",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "出师表",
+      "textbook_volume": "g9b"
+    },
+    {
+      "drill_id": "d_cult_geo_jiangnan",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "江南",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_saiwai",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "塞外",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_xiyu",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "西域",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "汉书·西域传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_sichouzhilu",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "丝绸之路",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "汉书·张骞传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_junxianzhi",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "郡县制",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记·秦始皇本纪",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_jingshi",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "京师",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "suggested_work": "岳阳楼记",
+      "textbook_volume": "g9a"
+    },
+    {
+      "drill_id": "d_cult_geo_sanqin",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "三秦",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_bashu",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "巴蜀",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "华阳国志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_sihai",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "四海",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "孟子",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_shandonggudili",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "山东（古地理）",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_geo_guanzhong",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "关中",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "过秦论",
+      "textbook_volume": "hs_opt2"
+    },
+    {
+      "drill_id": "d_cult_geo_jiangzuo",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "江左",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "世说新语",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_jiangbiao",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "江表",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "三国志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_hexi",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "河西",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_heshuo",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "河朔",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "资治通鉴",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_lingnan",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "岭南",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "新唐书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_baiyue",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "百越",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "过秦论",
+      "textbook_volume": "hs_opt2"
+    },
+    {
+      "drill_id": "d_cult_geo_liuhe",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "六合",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "过秦论",
+      "textbook_volume": "hs_opt2"
+    },
+    {
+      "drill_id": "d_cult_geo_bahuang",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "八荒",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "过秦论",
+      "textbook_volume": "hs_opt2"
+    },
+    {
+      "drill_id": "d_cult_geo_zhongguogudili",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "中国（古地理）",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "齐桓晋文之事",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_geo_sanfu",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "三辅",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "汉书·地理志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_chixianshenzhou",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "赤县神州",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_xingshengzhi",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "行省制",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "元史·地理志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_daoyulu",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "道与路",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "宋史·地理志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_fuzhouxian",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "府州县",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "明史·地理志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_yiyubi",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "邑与鄙",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "烛之武退秦师",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_geo_guanai",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "关隘",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "过秦论",
+      "textbook_volume": "hs_opt2"
+    },
+    {
+      "drill_id": "d_cult_geo_yangguanyuyumenguan",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "阳关与玉门关",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "汉书·西域传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_jinling",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "金陵",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "桂枝香·金陵怀古",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_geo_changan",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "长安",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_linan",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "临安",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "宋史",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_geo_jingkou",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "京口",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "永遇乐·京口北固亭怀古",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_geo_huaizuo",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "淮左",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "suggested_work": "扬州慢",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_geo_xunyang",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "浔阳",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "琵琶行",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_geo_chibi",
+      "category": "geography",
+      "subtype": "error_spot",
+      "term": "赤壁",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "suggested_work": "赤壁赋",
+      "textbook_volume": "hs_req1"
+    },
+    {
+      "drill_id": "d_cult_geo_wuhu",
+      "category": "geography",
+      "subtype": "concept_choice",
+      "term": "五湖",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "国语",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_zongfazhi",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "宗法制",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_sheji",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "社稷",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "孟子",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_zongmiao",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "宗庙",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_tailaoyushaolao",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "太牢与少牢",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_ding",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "鼎",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_zhongmingdingshi",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "钟鸣鼎食",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_chisu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "尺素",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "饮马长城窟行",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_jiandu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "简牍",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "汉书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_sizhu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "丝竹",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "suggested_work": "陋室铭",
+      "textbook_volume": "g7b"
+    },
+    {
+      "drill_id": "d_cult_kin_wuyin",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "五音",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记·乐记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_gange",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "干戈",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "论语",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_fenghuo",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "烽火",
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_dizhangzijichengzhi",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "嫡长子继承制",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_wufu",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "五服",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "suggested_work": "陈情表",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_kin_qigong",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "期功",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "suggested_work": "陈情表",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_kin_dazongyuxiaozong",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "大宗与小宗",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "礼记·大传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_zhaomu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "昭穆",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_jiuzu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "九族",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "尚书",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_sangangwuchang",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "三纲五常",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "白虎通义",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_liuli",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "六礼",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孔雀东南飞并序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_kin_jiefa",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "结发",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孔雀东南飞并序",
+      "textbook_volume": "hs_opt3"
+    },
+    {
+      "drill_id": "d_cult_kin_hejin",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "合卺",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记·昏义",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_qichusanbuqu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "七出三不去",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "大戴礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_hongyuzu",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "薨与卒",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记·曲礼",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_guibi",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "圭璧",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "周礼",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_yujue",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "玉玦",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_kin_hufu",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "虎符",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "史记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_jingjie",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "旌节",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "苏武传",
+      "textbook_volume": "hs_opt2"
+    },
+    {
+      "drill_id": "d_cult_kin_chengbingchedanwei",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "乘（兵车单位）",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "子路、曾皙、冉有、公西华侍坐",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_kin_cancheng",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "骖乘",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_kin_jueyugong",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "爵与觥",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "礼记",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_zudou",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "俎豆",
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "suggested_work": "鸿门宴",
+      "textbook_volume": "hs_req2"
+    },
+    {
+      "drill_id": "d_cult_kin_douyuhu",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "斗与斛",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "汉书·律历志",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_xunyuren",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "寻与仞",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "说文解字",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_zhichi",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "咫尺",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_tuibisanshe",
+      "category": "kinship",
+      "subtype": "error_spot",
+      "term": "退避三舍",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_wugu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "五谷",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "孟子",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_liuchu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "六畜",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "suggested_work": "左传",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_liulv",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "六律",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "吕氏春秋",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_bayin",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "八音",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "周礼",
+      "textbook_volume": null
+    },
+    {
+      "drill_id": "d_cult_kin_mianfu",
+      "category": "kinship",
+      "subtype": "concept_choice",
+      "term": "冕服",
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "suggested_work": "周礼",
+      "textbook_volume": null
+    }
+  ]
+}

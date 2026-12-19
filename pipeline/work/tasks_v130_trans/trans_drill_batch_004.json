@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_004",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_004.json",
+  "drill_count": 25,
+  "textbook_count": 25,
+  "extracurricular_count": 0,
+  "items": [
+    {
+      "drill_id": "d_trans_shishuo_002",
+      "source_text": "彼童子之师，授之书而习其句读者，非吾所谓传其道解其惑者也。",
+      "reference_translation_hint": "那些孩子的老师，是教他们读书并帮助他们学习书中文句的，不是我所说的能传授道理、解答疑难问题的人。不通晓句读，不能解决疑惑，有的向书本学习，有的向老师学习，小的方面倒要学习，大的方面却放弃了，我没看出那种人是明智的。巫医、乐师和各种工匠这些人，不以互相学习为耻。",
+      "source": {
+        "work": "师说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "彼童子之师，授之书而习其句读者，非吾所谓传其道解其惑者也。",
+      "audio_key": "d_trans_shishuo_002"
+    },
+    {
+      "drill_id": "d_trans_dengtaishanji_002",
+      "source_text": "余始循以入，道少半，越中岭，复循西谷，遂至其巅。",
+      "reference_translation_hint": "我起初顺着中谷进去，路走了一小半，翻过中岭，再顺着西谷走，就到了山顶。",
+      "source": {
+        "work": "登泰山记",
+        "author": "姚鼐",
+        "dynasty": "清",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "余始循以入，道少半，越中岭，复循西谷，遂至其巅。",
+      "audio_key": "d_trans_dengtaishanji_002"
+    },
+    {
+      "drill_id": "d_trans_chibifu_002",
+      "source_text": "苏子愀然，正襟危坐，而问客曰：“何为其然也？”",
+      "reference_translation_hint": "我不禁感伤起来，整好衣襟端坐，问客人道：“曲调为什么这样悲凉呢？”",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "苏子愀然，正襟危坐，而问客曰：“何为其然也？”",
+      "audio_key": "d_trans_chibifu_002"
+    },
+    {
+      "drill_id": "d_trans_quanxue_003",
+      "source_text": "蟹六跪而二螯，非蛇鳝之穴无可寄托者，用心躁也。",
+      "reference_translation_hint": "螃蟹有六条腿和两只大钳，然而没有蛇鳝的洞穴就无处容身，因为它用心浮躁。",
+      "source": {
+        "work": "劝学",
+        "author": "荀子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "蟹六跪而二螯，非蛇鳝之穴无可寄托者，用心躁也。",
+      "audio_key": "d_trans_quanxue_003"
+    },
+    {
+      "drill_id": "d_trans_shishuo_003",
+      "source_text": "爱其子，择师而教之；于其身也，则耻师焉，惑矣。",
+      "reference_translation_hint": "人们爱自己的孩子，就选择老师来教他；对于他们自己呢，却以跟从老师学习为耻，真是糊涂啊！那些孩子的老师，是教他们读书并帮助他们学习书中文句的，不是我所说的能传授道理、解答疑难问题的人。不通晓句读，不能解决疑惑，有的向书本学习，有的向老师学习，小的方面倒要学习，大的方面却放弃了，我没看出那种人是明智的。",
+      "source": {
+        "work": "师说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "爱其子，择师而教之；于其身也，则耻师焉，惑矣。",
+      "audio_key": "d_trans_shishuo_003"
+    },
+    {
+      "drill_id": "d_trans_dengtaishanji_003",
+      "source_text": "回视日观以西峰，或得日或否，绛皓驳色，而皆若偻。",
+      "reference_translation_hint": "回头看日观峰以西的山峰，有的被阳光照着，有的没有照着，红白错杂，却都像弯着腰的样子。",
+      "source": {
+        "work": "登泰山记",
+        "author": "姚鼐",
+        "dynasty": "清",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "回视日观以西峰，或得日或否，绛皓驳色，而皆若偻。",
+      "audio_key": "d_trans_dengtaishanji_003"
+    },
+    {
+      "drill_id": "d_trans_chibifu_003",
+      "source_text": "其声呜呜然，如怨如慕，如泣如诉，余音袅袅，不绝如缕。",
+      "reference_translation_hint": "这时候，喝着酒，快乐极了，敲着船舷唱起歌来。歌中唱道：“桂木做的棹啊木兰做的桨，拍打着澄澈的江水啊，迎着流动的波光。多么深沉啊我的情怀，遥望我思慕的美人啊，她远在天那一边。”客人中有会吹洞箫的，依照歌曲的声调和节拍伴奏。那箫声呜呜咽咽，像怨恨，像思慕，像哭泣，像倾诉，吹完后余音婉转悠长，像细丝一样连绵不断。能使深渊里的蛟龙起舞，能使孤舟上的寡妇哭泣。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其声呜呜然，如怨如慕，如泣如诉，余音袅袅，不绝如缕。",
+      "audio_key": "d_trans_chibifu_003"
+    },
+    {
+      "drill_id": "d_trans_quanxue_004",
+      "source_text": "登高而招，臂非加长也，而见者远；顺风而呼，声非加疾也，而闻者彰。",
+      "reference_translation_hint": "我曾经整日思索，却不如片刻学习的收获大；我曾经踮起脚后跟远望，却不如登上高处见得广。登上高处招手，手臂并没有加长，但远处的人也能看见；顺着风呼喊，声音并没有更加劲疾，但听的人却听得清楚。借助车马的人，不是脚走得快，却能到达千里之外；借助船只的人，不是自己会游泳，却能横渡江河。君子的天性禀赋同一般人没有差别，只是善于借助外物罢了。",
+      "source": {
+        "work": "劝学",
+        "author": "荀子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "登高而招，臂非加长也，而见者远；顺风而呼，声非加疾也，而闻者彰。",
+      "audio_key": "d_trans_quanxue_004"
+    },
+    {
+      "drill_id": "d_trans_shishuo_004",
+      "source_text": "句读之不知，惑之不解，或师焉，或不焉，小学而大遗，吾未见其明也。",
+      "reference_translation_hint": "不通晓句读，不能解决疑惑，有的向书本学习，有的向老师学习，小的方面倒要学习，大的方面却放弃了，我没看出那种人是明智的。巫医、乐师和各种工匠这些人，不以互相学习为耻。士大夫这类人，一听到有人称“老师”称“弟子”的，就成群地聚在一起讥笑人家。",
+      "source": {
+        "work": "师说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [
+        {
+          "index": 23,
+          "char": "遗",
+          "pinyin": "wèi",
+          "note": "podu:遗"
+        }
+      ],
+      "tts_text_hint": "句读之不知，惑之不解，或师焉，或不焉，小学而大卫，吾未见其明也。",
+      "audio_key": "d_trans_shishuo_004"
+    },
+    {
+      "drill_id": "d_trans_dengtaishanji_004",
+      "source_text": "今所经中岭及山巅，崖限当道者，世皆谓之天门云。",
+      "reference_translation_hint": "现在经过的中岭和山顶，像门槛一样挡在路上的山崖，世人都叫它天门。",
+      "source": {
+        "work": "登泰山记",
+        "author": "姚鼐",
+        "dynasty": "清",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今所经中岭及山巅，崖限当道者，世皆谓之天门云。",
+      "audio_key": "d_trans_dengtaishanji_004"
+    },
+    {
+      "drill_id": "d_trans_chibifu_004",
+      "source_text": "少焉，月出于东山之上，徘徊于斗牛之间。",
+      "reference_translation_hint": "壬戌年秋天，七月十六日，我和客人荡着船在赤壁下游玩。清风缓缓吹来，江面没有波浪。我举起酒杯向客人敬酒，吟诵《诗经·月出》中吟咏“窈窕”的篇章。一会儿，月亮从东山上升起，在斗宿和牛宿之间徘徊。白茫茫的水气横贯江面，水光连接天际。任凭小船漂去，越过那万顷茫茫的江面。浩浩荡荡地像凌空驾风而行，却不知到哪里才停息；飘飘悠悠地像脱离人世飞升，升入仙境。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "少焉，月出于东山之上，徘徊于斗牛之间。",
+      "audio_key": "d_trans_chibifu_004"
+    },
+    {
+      "drill_id": "d_trans_liuguolun_001",
+      "source_text": "后秦击赵者再，李牧连却之；洎牧以谗诛，邯郸为郡，惜其用武而不终也。",
+      "reference_translation_hint": "后来秦国两次攻打赵国，李牧连续打退（了秦军）；等到李牧因受谗言（被诬陷）而被杀，（赵国都城）邯郸变成（秦国的一个）郡，可惜赵国用武力（抗秦）却没能坚持到底。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "后秦击赵者再，李牧连却之；洎牧以谗诛，邯郸为郡，惜其用武而不终也。",
+      "audio_key": "d_trans_liuguolun_001"
+    },
+    {
+      "drill_id": "d_trans_zilucengxiranyougong_001",
+      "source_text": "宗庙之事，如会同，端章甫，愿为小相焉。",
+      "reference_translation_hint": "（公西华）回答说：\"我不敢说能做到什么，只是愿意学习。宗庙祭祀的事务，或者诸侯会盟、朝见天子，我愿意穿着礼服，戴着礼帽，做一个小小的司仪。\"",
+      "source": {
+        "work": "子路、曾皙、冉有、公西华侍坐",
+        "author": "孔子及弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "宗庙之事，如会同，端章甫，愿为小相焉。",
+      "audio_key": "d_trans_zilucengxiranyougong_001"
+    },
+    {
+      "drill_id": "d_trans_paodingjieniu_001",
+      "source_text": "今臣之刀十九年矣，所解数千牛矣，而刀刃若新发于硎。",
+      "reference_translation_hint": "好的厨师每年换一把刀，（因为他们）用刀割断筋肉；普通的厨师每月换一把刀，（因为他们）用刀砍断骨头。如今我的刀用了十九年，所宰的牛有几千头了，可刀刃还像刚从磨刀石上磨出来的一样锋利。牛的骨节之间有空隙，而刀刃却薄得没有厚度；用没有厚度的刀刃进入有空隙的骨节，那就会宽绰有余，运转刀刃当然还有回旋的余地。",
+      "source": {
+        "work": "庖丁解牛",
+        "author": "庄子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今臣之刀十九年矣，所解数千牛矣，而刀刃若新发于硎。",
+      "audio_key": "d_trans_paodingjieniu_001"
+    },
+    {
+      "drill_id": "d_trans_zhuzhiwutuiqinshi_001",
+      "source_text": "若舍郑以为东道主，行李之往来，共其乏困，君亦无所害。",
+      "reference_translation_hint": "邻国的实力雄厚了，您秦国的实力也就相对削弱了。如果放弃围攻郑国而把它作为东方道路上（接待过客）的主人，秦国使者往来（经过郑国时），（郑国可以）供给他们缺少（的资粮），这对您（秦国）也没有什么害处。况且您曾经给予晋惠公恩惠，（晋惠公）答应把焦、瑕两座城池给您（作为报答），然而（他）早晨渡过河回国，晚上就修筑防御工事，这些您是知道的。",
+      "source": {
+        "work": "烛之武退秦师",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若舍郑以为东道主，行李之往来，共其乏困，君亦无所害。",
+      "audio_key": "d_trans_zhuzhiwutuiqinshi_001"
+    },
+    {
+      "drill_id": "d_trans_dasimajianyishu_001",
+      "source_text": "今君实所以见教者，以为侵官、生事、征利、拒谏，以致天下怨谤也。",
+      "reference_translation_hint": "如今您用来指教我的，认为（我推行新法是）侵犯官员职权、生事扰民、搜求财利、拒绝劝谏，因而招致天下人的怨恨和诽谤。",
+      "source": {
+        "work": "答司马谏议书",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今君实所以见教者，以为侵官、生事、征利、拒谏，以致天下怨谤也。",
+      "audio_key": "d_trans_dasimajianyishu_001"
+    },
+    {
+      "drill_id": "d_trans_jiantaizongshisishu_001",
+      "source_text": "不念居安思危，戒奢以俭，德不处其厚，情不胜其欲，斯亦伐根以求木茂，塞源而欲流长者也。",
+      "reference_translation_hint": "如果不在安逸的环境中想到（可能有的）危难，用节俭（的品德）戒除奢侈，德行不能保持深厚，性情不能战胜私欲，这也（如同）砍断树根来求得树木茂盛，堵住泉源而想要水流长远啊。",
+      "source": {
+        "work": "谏太宗十思疏",
+        "author": "魏征",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "不念居安思危，戒奢以俭，德不处其厚，情不胜其欲，斯亦伐根以求木茂，塞源而欲流长者也。",
+      "audio_key": "d_trans_jiantaizongshisishu_001"
+    },
+    {
+      "drill_id": "d_trans_epanggongfu_001",
+      "source_text": "秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。",
+      "reference_translation_hint": "秦人来不及为自己哀叹，只好让后世的人为他们哀叹；后世的人哀叹（秦人）却不引以为鉴，也会使（更）后世的人再哀叹（这）后世的人啊。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。",
+      "audio_key": "d_trans_epanggongfu_001"
+    },
+    {
+      "drill_id": "d_trans_hongmenyan_001",
+      "source_text": "所以遣将守关者，备他盗之出入与非常也。",
+      "reference_translation_hint": "之所以派遣将士把守函谷关，是为了防备其他盗贼进出和意外的变故。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "所以遣将守关者，备他盗之出入与非常也。",
+      "audio_key": "d_trans_hongmenyan_001"
+    },
+    {
+      "drill_id": "d_trans_qihuanjinwenzhishi_001",
+      "source_text": "古之人所以大过人者，无他焉，善推其所为而已矣。",
+      "reference_translation_hint": "古代的圣贤之所以远远超过一般人，没有别的缘故，只是善于推广他们的善行罢了。",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": "孟子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "古之人所以大过人者，无他焉，善推其所为而已矣。",
+      "audio_key": "d_trans_qihuanjinwenzhishi_001"
+    },
+    {
+      "drill_id": "d_trans_liuguolun_002",
+      "source_text": "然则诸侯之地有限，暴秦之欲无厌，奉之弥繁，侵之愈急。",
+      "reference_translation_hint": "既然这样，那么诸侯的土地有限，强暴的秦国的欲望没有满足，（诸侯）送给秦国（的土地）越多，秦国（对诸侯）的侵犯就越急迫。",
+      "source": {
+        "work": "六国论",
+        "author": "苏洵",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然则诸侯之地有限，暴秦之欲无厌，奉之弥繁，侵之愈急。",
+      "audio_key": "d_trans_liuguolun_002"
+    },
+    {
+      "drill_id": "d_trans_zilucengxiranyougong_002",
+      "source_text": "赤也为之小，孰能为之大？",
+      "reference_translation_hint": "\"宗庙祭祀、诸侯会盟和朝见天子，这不是诸侯（的大事）又是什么呢？如果公西华只能给诸侯做一个小相，那么谁又能做大相呢？\"",
+      "source": {
+        "work": "子路、曾皙、冉有、公西华侍坐",
+        "author": "孔子及弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "赤也为之小，孰能为之大？",
+      "audio_key": "d_trans_zilucengxiranyougong_002"
+    },
+    {
+      "drill_id": "d_trans_paodingjieniu_002",
+      "source_text": "依乎天理，批大郤，导大窾，因其固然，技经肯綮之未尝，而况大軱乎！",
+      "reference_translation_hint": "到了现在，我只用心神去接触（牛体）而不用眼睛去看，感官的作用停止了而只靠精神活动在运行。依照牛体的自然结构，击入（筋骨相接的）大缝隙，顺着（骨节间的）空处进刀，依照牛体本来的结构（运刀），（脉络相连、筋骨相接的地方）从来没有拿刀去碰过，何况是大骨头呢！好的厨师每年换一把刀，（因为他们）用刀割断筋肉；普通的厨师每月换一把刀，（因为他们）用刀砍断骨头。",
+      "source": {
+        "work": "庖丁解牛",
+        "author": "庄子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "依乎天理，批大郤，导大窾，因其固然，技经肯綮之未尝，而况大軱乎！",
+      "audio_key": "d_trans_paodingjieniu_002"
+    },
+    {
+      "drill_id": "d_trans_zhuzhiwutuiqinshi_002",
+      "source_text": "因人之力而敝之，不仁；失其所与，不知；以乱易整，不武。",
+      "reference_translation_hint": "子犯请求袭击秦军。晋文公说：\"如果没有那个人的力量，我不会到今天这个地位。依靠别人的力量（做了国君）反过来损害他，这是不仁道；失掉自己的同盟者，这是不明智；用混乱相攻取代联合一致，这是不勇武。我们还是回去吧。\"（晋军）也离开了郑国。",
+      "source": {
+        "work": "烛之武退秦师",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "因人之力而敝之，不仁；失其所与，不知；以乱易整，不武。",
+      "audio_key": "d_trans_zhuzhiwutuiqinshi_002"
+    },
+    {
+      "drill_id": "d_trans_dasimajianyishu_002",
+      "source_text": "重念蒙君实视遇厚，于反覆不宜卤莽，故今具道所以，冀君实或见恕也。",
+      "reference_translation_hint": "又想到您看待我、对待我很优厚，在书信往来上不应该粗鲁草率，所以现在详细地说出我这样做的理由，希望您或许能够宽恕我。",
+      "source": {
+        "work": "答司马谏议书",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "重念蒙君实视遇厚，于反覆不宜卤莽，故今具道所以，冀君实或见恕也。",
+      "audio_key": "d_trans_dasimajianyishu_002"
+    }
+  ]
+}

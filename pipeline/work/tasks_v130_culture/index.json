@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task_type": "culture_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_dir_expected": "pipeline/work/enriched_v130_culture/",
+  "summary": {
+    "total_drills": 250,
+    "batch_size": 25,
+    "batch_count": 10,
+    "junior_total": 90,
+    "senior_total": 160,
+    "by_category": {
+      "official": 42,
+      "etiquette": 42,
+      "exam": 42,
+      "calendar": 42,
+      "geography": 41,
+      "kinship": 41
+    },
+    "by_subtype": {
+      "error_spot": 85,
+      "concept_choice": 165
+    }
+  },
+  "batches": [
+    {
+      "batch_id": "culture_batch_001",
+      "file": "culture_batch_001.json",
+      "drill_count": 25,
+      "junior_count": 25,
+      "senior_count": 0,
+      "concept_choice_count": 14,
+      "error_spot_count": 11
+    },
+    {
+      "batch_id": "culture_batch_002",
+      "file": "culture_batch_002.json",
+      "drill_count": 25,
+      "junior_count": 25,
+      "senior_count": 0,
+      "concept_choice_count": 16,
+      "error_spot_count": 9
+    },
+    {
+      "batch_id": "culture_batch_003",
+      "file": "culture_batch_003.json",
+      "drill_count": 25,
+      "junior_count": 25,
+      "senior_count": 0,
+      "concept_choice_count": 20,
+      "error_spot_count": 5
+    },
+    {
+      "batch_id": "culture_batch_004",
+      "file": "culture_batch_004.json",
+      "drill_count": 25,
+      "junior_count": 14,
+      "senior_count": 11,
+      "concept_choice_count": 13,
+      "error_spot_count": 12
+    },
+    {
+      "batch_id": "culture_batch_005",
+      "file": "culture_batch_005.json",
+      "drill_count": 25,
+      "junior_count": 1,
+      "senior_count": 24,
+      "concept_choice_count": 17,
+      "error_spot_count": 8
+    },
+    {
+      "batch_id": "culture_batch_006",
+      "file": "culture_batch_006.json",
+      "drill_count": 25,
+      "junior_count": 0,
+      "senior_count": 25,
+      "concept_choice_count": 19,
+      "error_spot_count": 6
+    },
+    {
+      "batch_id": "culture_batch_007",
+      "file": "culture_batch_007.json",
+      "drill_count": 25,
+      "junior_count": 0,
+      "senior_count": 25,
+      "concept_choice_count": 14,
+      "error_spot_count": 11
+    },
+    {
+      "batch_id": "culture_batch_008",
+      "file": "culture_batch_008.json",
+      "drill_count": 25,
+      "junior_count": 0,
+      "senior_count": 25,
+      "concept_choice_count": 18,
+      "error_spot_count": 7
+    },
+    {
+      "batch_id": "culture_batch_009",
+      "file": "culture_batch_009.json",
+      "drill_count": 25,
+      "junior_count": 0,
+      "senior_count": 25,
+      "concept_choice_count": 18,
+      "error_spot_count": 7
+    },
+    {
+      "batch_id": "culture_batch_010",
+      "file": "culture_batch_010.json",
+      "drill_count": 25,
+      "junior_count": 0,
+      "senior_count": 25,
+      "concept_choice_count": 16,
+      "error_spot_count": 9
+    }
+  ]
+}

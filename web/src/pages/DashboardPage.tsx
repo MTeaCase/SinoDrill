@@ -1,31 +1,43 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
-  BookMarked,
+  BookOpen,
   CalendarClock,
+  Check,
   ChevronRight,
+  Download,
   Flame,
-  GitFork,
   History,
+  Landmark,
+  Languages,
   Layers,
+  Library,
   PenLine,
   Scissors,
-  Settings,
-  Sparkles,
+  SlidersHorizontal,
   WifiOff,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
-import { isMastered } from '@/core/fsrs';
+import { ExamScopePopover } from '@/components/ExamScopePopover';
+import { QuotaModal } from '@/components/QuotaModal';
+import { formatExamScopeLabel } from '@/core/examScope';
 import { computeExamCountdown } from '@/core/mistakesAndCountdown';
-import { db } from '@/db/schema';
+import { db, ensureDefaultSettings } from '@/db/schema';
 import {
+  countYesterdayLearnedDueItems,
   getWordbookSummaries,
-  loadExamDrillQueue,
+  loadAllExamModeStats,
   loadMistakeNotebookData,
   loadSessionQueue,
 } from '@/db/queries';
+import { EXTRA_EXAM_V2_PACK_ID } from '@/packs/packManager';
+import { usePackBootstrap } from '@/packs/PackBootstrapContext';
+import type { ExamScopePref, MixedSessionModule } from '@/types/contracts';
+
+type PracticeTab = 'comprehensive' | 'special';
+type ExamModeKey = 'punctuation_drill' | 'dictation_drill' | 'translation_drill' | 'culture_drill';
 
 function readResumeStudySnapshot(): {
   cursor: number;
@@ -68,8 +80,22 @@ function readResumeStudySnapshot(): {
   }
 }
 
+const MIXED_MODULE_OPTIONS: Array<{ id: MixedSessionModule; label: string; needsV2?: boolean }> = [
+  { id: 'vocab_core', label: '词书核心' },
+  { id: 'punctuation_drill', label: '断句' },
+  { id: 'dictation_drill', label: '默写' },
+  { id: 'translation_drill', label: '翻译', needsV2: true },
+  { id: 'culture_drill', label: '常识', needsV2: true },
+];
+
 export function DashboardPage() {
   const navigate = useNavigate();
+  const { registry, installPack } = usePackBootstrap();
+  const [practiceTab, setPracticeTab] = useState<PracticeTab>('comprehensive');
+  const [quotaOpen, setQuotaOpen] = useState(false);
+  const [scopeEditingMode, setScopeEditingMode] = useState<ExamModeKey | null>(null);
+  const [downloadingV2, setDownloadingV2] = useState(false);
+  const [v2Error, setV2Error] = useState<string | null>(null);
 
   const settings = useLiveQuery(() => db.settings.get('user'), []);
   const summaries = useLiveQuery(() => getWordbookSummaries(), []);
@@ -81,24 +107,28 @@ export function DashboardPage() {
     }
   }, [settings?.activeWordbookId, settings?.dailyNewLimit, settings?.dailyReviewLimit]);
 
-  const installedPassagesCount = useLiveQuery(() => db.passages.count(), []);
-  const coreEntriesCount = useLiveQuery(
-    () => db.entries.filter((e) => e.wordbook_ids.length > 0).count(),
-    []
-  );
   const totalReviewLogs = useLiveQuery(() => db.review_logs.count(), []);
-  const punctCount = useLiveQuery(() => db.punctuation_drills.count(), []);
-  const dictCount = useLiveQuery(() => db.dictation_drills.count(), []);
-  const drillStates = useLiveQuery(() => db.drill_states.toArray(), []);
-  const punctQueue = useLiveQuery(
-    () => loadExamDrillQueue({ mode: 'punctuation_drill' }),
-    [punctCount, totalReviewLogs]
+  const yesterdayDueCount = useLiveQuery(
+    () => countYesterdayLearnedDueItems(),
+    [totalReviewLogs]
   );
-  const dictQueue = useLiveQuery(
-    () => loadExamDrillQueue({ mode: 'dictation_drill' }),
-    [dictCount, totalReviewLogs]
+  const mistakeSummary = useLiveQuery(() => loadMistakeNotebookData(), [totalReviewLogs]);
+
+  const activeSummary = useMemo(() => {
+    if (!summaries?.length) return undefined;
+    return (
+      summaries.find((s) => s.wordbook.wordbook_id === settings?.activeWordbookId) ??
+      summaries[0]
+    );
+  }, [summaries, settings?.activeWordbookId]);
+
+  const activeStage = activeSummary?.wordbook.stage ?? 'senior';
+
+  const examStats = useLiveQuery(
+    () => loadAllExamModeStats(activeStage, settings?.examScopes as Record<string, ExamScopePref | undefined>),
+    [activeStage, settings?.examScopes, totalReviewLogs]
   );
-  const mistakeSummary = useLiveQuery(() => loadMistakeNotebookData(), []);
+
   const resumeSession = useMemo(() => readResumeStudySnapshot(), []);
 
   const examCountdown = useMemo(() => {
@@ -110,422 +140,564 @@ export function DashboardPage() {
     };
   }, [settings?.examGoal]);
 
-  const activeSummary = useMemo(() => {
-    if (!summaries?.length) return undefined;
-    return (
-      summaries.find((s) => s.wordbook.wordbook_id === settings?.activeWordbookId) ??
-      summaries[0]
-    );
-  }, [summaries, settings?.activeWordbookId]);
+  const mixedModules: MixedSessionModule[] = settings?.mixedSessionModules ?? ['vocab_core'];
+  const dailyMixedPerMode = settings?.dailyMixedExamPerMode ?? 3;
+  const v2Installed = examStats?.extraExamV2Installed ?? false;
+  const v2RegistryItem = registry?.packs.find((p) => p.pack_id === EXTRA_EXAM_V2_PACK_ID);
 
-  const { punctMastered, dictMastered } = useMemo(() => {
-    let pMastered = 0;
-    let dMastered = 0;
-    for (const st of drillStates ?? []) {
-      if (!isMastered(st.state, st.stability)) continue;
-      if (st.drill_id.startsWith('d_punct_')) pMastered += 1;
-      else if (st.drill_id.startsWith('d_dict_')) dMastered += 1;
+  const handleSaveQuota = async (values: {
+    dailyNewLimit: number;
+    dailyReviewLimit: number;
+    dailyMixedExamPerMode: number;
+  }) => {
+    const cur = await ensureDefaultSettings(db);
+    await db.settings.put({ ...cur, ...values });
+  };
+
+  const handleToggleMixedModule = async (mod: MixedSessionModule) => {
+    if ((mod === 'translation_drill' || mod === 'culture_drill') && !v2Installed) {
+      await handleInstallV2();
+      return;
     }
-    return { punctMastered: pMastered, dictMastered: dMastered };
-  }, [drillStates]);
+    const cur = await ensureDefaultSettings(db);
+    const prev = cur.mixedSessionModules ?? ['vocab_core'];
+    let next: MixedSessionModule[];
+    if (prev.includes(mod)) {
+      if (prev.length === 1) return; // Always keep at least 1 module selected
+      next = prev.filter((m) => m !== mod);
+    } else {
+      next = [...prev, mod];
+    }
+    await db.settings.put({ ...cur, mixedSessionModules: next });
+  };
 
-  const isDashboardLoading =
-    settings === undefined || summaries === undefined || queueData === undefined;
+  const handleUpdateScope = async (mode: ExamModeKey, pref: ExamScopePref) => {
+    const cur = await ensureDefaultSettings(db);
+    await db.settings.put({
+      ...cur,
+      examScopes: {
+        ...(cur.examScopes ?? {}),
+        [mode]: pref,
+      },
+    });
+  };
 
-  const pct =
-    activeSummary && activeSummary.totalTargets > 0
-      ? Math.round((activeSummary.masteredCount / activeSummary.totalTargets) * 100)
-      : 0;
+  const handleInstallV2 = async () => {
+    if (!v2RegistryItem || downloadingV2) return;
+    setDownloadingV2(true);
+    setV2Error(null);
+    try {
+      await installPack(v2RegistryItem);
+    } catch (err) {
+      setV2Error(err instanceof Error ? err.message : String(err));
+    } finally {
+      setDownloadingV2(false);
+    }
+  };
 
-  const dueCount = (queueData?.stats.dueLearning ?? 0) + (queueData?.stats.dueReview ?? 0);
-  const newCount = queueData?.stats.newRemaining ?? 0;
-  const totalSessionCount = queueData?.stats.queue.length ?? 0;
-  const punctDueToday = punctQueue?.stats.queue.length ?? 0;
-  const dictDueToday = dictQueue?.stats.queue.length ?? 0;
-  const hasGrammarInActive = (activeSummary?.wordbook.drill_ids.length ?? 0) > 0;
+  const isLoading = settings === undefined || summaries === undefined || queueData === undefined;
+
+  const progressRatio = activeSummary?.totalTargets
+    ? Math.min(100, Math.round((activeSummary.masteredCount / activeSummary.totalTargets) * 100))
+    : 0;
+
+  const activeScopePref: ExamScopePref = scopeEditingMode
+    ? settings?.examScopes?.[scopeEditingMode] ?? { stage: 'auto', scope: 'all' }
+    : { stage: 'auto', scope: 'all' };
 
   return (
     <AppShell wideDesktop>
-      {/* Top Bar */}
-      <header className="px-4 pt-4 pb-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div
-            className="w-8 h-8 flex items-center justify-center bg-[var(--sd-primary)] text-[var(--sd-on-primary)] font-reading font-bold text-base shrink-0 lg:hidden"
-            style={{ borderRadius: 'var(--sd-radius-sm)' }}
-          >
-            文
-          </div>
+      <div className="px-4 sm:px-6 pt-5 pb-6 space-y-5">
+        {/* Top Header */}
+        <header className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-lg font-semibold tracking-tight leading-tight truncate">
-              SinoDrill 文言精练
+            <h1 className="text-xl sm:text-2xl font-bold font-reading tracking-tight">
+              练习
             </h1>
-            <p className="text-[11px] sm:text-xs text-[var(--sd-text-muted)] whitespace-nowrap">
-              初高中一体化 · FSRS-6 记忆
+            <p className="text-xs text-[var(--sd-text-muted)] mt-0.5 truncate">
+              {activeSummary?.wordbook.title ?? '正在读取当前词书…'}
             </p>
           </div>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span
-            className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-[var(--sd-success-bg)] text-[var(--sd-success)] border border-[var(--sd-success)]/20 whitespace-nowrap"
-            style={{ borderRadius: 'var(--sd-radius-sm)' }}
-          >
-            <WifiOff className="w-3.5 h-3.5 shrink-0" />
-            离线可用
-          </span>
-          <Link
-            to="/settings"
-            aria-label="设置与备份"
-            className="lg:hidden w-10 h-10 flex items-center justify-center border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)] shrink-0"
-            style={{ borderRadius: 'var(--sd-radius-md)' }}
-          >
-            <Settings className="w-4 h-4" />
-          </Link>
-        </div>
-      </header>
-
-      <main className="px-4 pt-2 space-y-4">
-        {resumeSession && (
-          <Link
-            to={resumeSession.href}
-            className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[var(--sd-info-bg)] text-[var(--sd-info)] border border-[var(--sd-info)]/25 text-xs hover:opacity-90"
-            style={{ borderRadius: 'var(--sd-radius-md)' }}
-          >
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <History className="w-4 h-4 shrink-0" />
-              继续上次中断的练习（当前进度第 {resumeSession.cursor + 1} / {resumeSession.total} 题）
+          <div className="flex items-center gap-2 shrink-0">
+            <span
+              className="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-[11px] bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border border-[var(--sd-divider)] whitespace-nowrap"
+              style={{ borderRadius: 'var(--sd-radius-sm)' }}
+            >
+              <WifiOff className="w-3 h-3" />
+              离线可用
             </span>
-            <ChevronRight className="w-4 h-4 shrink-0" />
+            <Link
+              to="/packs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--sd-surface)] border border-[var(--sd-border)] text-[var(--sd-text-secondary)] hover:border-[var(--sd-primary)] hover:text-[var(--sd-primary)] whitespace-nowrap"
+              style={{ borderRadius: 'var(--sd-radius-md)' }}
+            >
+              <Library className="w-3.5 h-3.5" />
+              <span>切换词书 / 专项书架</span>
+            </Link>
+          </div>
+        </header>
+
+        {/* Top Segmented Toggle: 综合模式 | 专项练习 */}
+        <div
+          className="grid grid-cols-2 p-1 bg-[var(--sd-surface-variant)] border border-[var(--sd-divider)]"
+          style={{ borderRadius: 'var(--sd-radius-md)' }}
+          role="tablist"
+          aria-label="练习模式切换"
+        >
+          {(
+            [
+              { id: 'comprehensive', label: '综合模式' },
+              { id: 'special', label: '专项练习' },
+            ] as const
+          ).map((tab) => {
+            const active = practiceTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setPracticeTab(tab.id)}
+                className={`py-2 text-sm transition-all ${
+                  active
+                    ? 'bg-[var(--sd-surface-elevated)] border border-[var(--sd-border)] text-[var(--sd-text-primary)] font-semibold'
+                    : 'border border-transparent text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'
+                }`}
+                style={{ borderRadius: 'var(--sd-radius-sm)' }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Countdown Banner */}
+        {examCountdown && (
+          <Link
+            to="/me"
+            className="flex items-center justify-between px-3.5 py-2.5 bg-[var(--sd-primary-container)]/50 border border-[var(--sd-primary)]/30 text-xs"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <CalendarClock className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
+              <span className="font-semibold text-[var(--sd-text-primary)] truncate">
+                距离{examCountdown.goal.label}
+              </span>
+            </div>
+            <span className="font-bold text-[var(--sd-primary)] tabular-nums shrink-0">
+              {examCountdown.countdown.status === 'upcoming'
+                ? `还有 ${examCountdown.countdown.daysRemaining} 天`
+                : examCountdown.countdown.statusLabel}
+            </span>
           </Link>
         )}
 
-        {/* Desktop 2-Column Workbench (>= 1024px) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* Left Column: Active Wordbook Task + Core Wordbook Drills */}
-          <div className="lg:col-span-7 space-y-4">
-            {/* Active Wordbook Hero Card with loading skeleton */}
-            {isDashboardLoading ? (
-              <section
-                className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-5 space-y-4 animate-pulse"
-                style={{ borderRadius: 'var(--sd-radius-lg)' }}
-                aria-label="正在加载当前词书"
-              >
-                <div className="h-4 bg-[var(--sd-surface-variant)] rounded w-1/3" />
-                <div className="h-7 bg-[var(--sd-surface-variant)] rounded w-2/3" />
-                <div className="h-2 bg-[var(--sd-surface-variant)] rounded-full w-full" />
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="h-14 bg-[var(--sd-surface-variant)] rounded-lg" />
-                  <div className="h-14 bg-[var(--sd-surface-variant)] rounded-lg" />
-                  <div className="h-14 bg-[var(--sd-surface-variant)] rounded-lg" />
-                </div>
-                <div className="h-12 bg-[var(--sd-surface-variant)] rounded-lg" />
-              </section>
-            ) : (
-              <section
-                className="relative bg-[var(--sd-surface)] border border-[var(--sd-border)] p-5 overflow-hidden"
-                style={{ borderRadius: 'var(--sd-radius-lg)', boxShadow: 'var(--sd-shadow-md)' }}
-              >
-                <div className="absolute left-0 top-4 bottom-4 w-1 bg-[var(--sd-primary)] rounded-r-full" />
-                <div className="pl-2 space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[var(--sd-text-secondary)]">
-                      当前学习词书
-                    </span>
-                    <Link
-                      to="/packs"
-                      className="text-xs font-medium text-[var(--sd-primary)] inline-flex items-center gap-0.5 hover:underline"
-                    >
-                      切换词书
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-
-                  <div>
-                    <h2 className="text-xl font-bold font-reading tracking-tight text-[var(--sd-text-primary)]">
-                      {activeSummary?.wordbook.title ?? '未选择词书'}
-                    </h2>
-                    <p className="text-xs text-[var(--sd-text-muted)] mt-1 line-clamp-2">
-                      {activeSummary?.wordbook.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex items-baseline justify-between text-xs">
-                      <span className="text-[var(--sd-text-secondary)]">
-                        已掌握{' '}
-                        <strong className="tabular-nums text-[var(--sd-text-primary)]">
-                          {activeSummary?.masteredCount ?? 0}
-                        </strong>{' '}
-                        / <span className="tabular-nums">{activeSummary?.totalTargets ?? 0}</span> 义项
-                      </span>
-                      <span className="tabular-nums font-semibold text-[var(--sd-secondary)]">
-                        {pct}%
-                      </span>
-                    </div>
-                    <div className="w-full h-2 bg-[var(--sd-surface-variant)] rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-[var(--sd-secondary)] rounded-full transition-all duration-300"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2 pt-1">
-                    <div
-                      className="bg-[var(--sd-surface-variant)]/70 p-2.5 text-center"
-                      style={{ borderRadius: 'var(--sd-radius-md)' }}
-                    >
-                      <div className="text-lg font-bold tabular-nums text-[var(--sd-primary)]">
-                        {dueCount}
-                      </div>
-                      <div className="text-[11px] text-[var(--sd-text-muted)]">今日待复习</div>
-                    </div>
-                    <div
-                      className="bg-[var(--sd-surface-variant)]/70 p-2.5 text-center"
-                      style={{ borderRadius: 'var(--sd-radius-md)' }}
-                    >
-                      <div className="text-lg font-bold tabular-nums text-[var(--sd-secondary)]">
-                        {newCount}
-                      </div>
-                      <div className="text-[11px] text-[var(--sd-text-muted)]">今日新学配额</div>
-                    </div>
-                    <div
-                      className="bg-[var(--sd-surface-variant)]/70 p-2.5 text-center"
-                      style={{ borderRadius: 'var(--sd-radius-md)' }}
-                    >
-                      <div className="text-lg font-bold tabular-nums text-[var(--sd-text-primary)]">
-                        {(queueData?.stats.todayNewDone ?? 0) + (queueData?.stats.todayReviewDone ?? 0)}
-                      </div>
-                      <div className="text-[11px] text-[var(--sd-text-muted)]">今日已完成</div>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => navigate('/study')}
-                    disabled={totalSessionCount === 0}
-                    className="w-full min-h-[48px] px-4 py-3 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-all disabled:opacity-50"
-                    style={{ borderRadius: 'var(--sd-radius-md)' }}
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    <span>
-                      {totalSessionCount > 0
-                        ? `开始今日混合刷题（${totalSessionCount} 题）`
-                        : '今日复习配额已全部完成'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </section>
-            )}
-
-            {/* Section 1: Core Wordbook Practice Modes */}
-            <section className="space-y-2.5">
-              <div className="flex items-center justify-between px-0.5">
-                <h3 className="text-sm font-semibold text-[var(--sd-text-secondary)]">
-                  词书核心刷题
-                </h3>
-                <span className="text-[11px] text-[var(--sd-text-muted)]">
-                  {activeSummary ? `围绕《${activeSummary.wordbook.title}》` : '按词书配额调度'}
-                </span>
+        {/* Resume Unfinished Session Banner */}
+        {resumeSession && (
+          <button
+            type="button"
+            onClick={() => navigate(resumeSession.href)}
+            className="w-full flex items-center justify-between px-4 py-3 bg-[var(--sd-surface)] border border-[var(--sd-border)] hover:border-[var(--sd-primary)] text-left"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <History className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
+              <div className="text-xs sm:text-sm font-medium truncate">
+                继续上次中断的练习（已完成 {resumeSession.cursor}/{resumeSession.total} 题）
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => navigate('/study?mode=context_choice')}
-                  className="text-left bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 hover:border-[var(--sd-primary)] transition-all"
-                  style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-semibold px-2 py-0.5 bg-[var(--sd-primary-container)] text-[var(--sd-on-primary-container)] rounded">
-                      题型一
-                    </span>
-                    <BookMarked className="w-4 h-4 text-[var(--sd-primary)]" />
-                  </div>
-                  <div className="font-semibold text-sm">语境四选一</div>
-                  <div className="text-xs text-[var(--sd-text-muted)] mt-1">
-                    同词异义陷阱 + 近3次例句防重复轮换
-                  </div>
-                </button>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
+          </button>
+        )}
 
-                <button
-                  type="button"
-                  onClick={() => navigate('/study?mode=same_char_compare')}
-                  className="text-left bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 hover:border-[var(--sd-primary)] transition-all"
-                  style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-semibold px-2 py-0.5 bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] rounded">
-                      题型二
-                    </span>
-                    <Layers className="w-4 h-4 text-[var(--sd-secondary)]" />
-                  </div>
-                  <div className="font-semibold text-sm">同字异句辨析</div>
-                  <div className="text-xs text-[var(--sd-text-muted)] mt-1">
-                    动态合成「1 课内 + 1 课外」高考对照题
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigate('/study?mode=grammar_drill')}
-                  className="text-left bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 hover:border-[var(--sd-primary)] transition-all"
-                  style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-semibold px-2 py-0.5 bg-[var(--sd-grammar-tag-bg)] text-[var(--sd-grammar-tag-text)] rounded">
-                      题型三
-                    </span>
-                    <Flame className="w-4 h-4 text-[var(--sd-accent-seal)]" />
-                  </div>
-                  <div className="font-semibold text-sm">虚词与特殊句式</div>
-                  <div className="text-xs text-[var(--sd-text-muted)] mt-1">
-                    {hasGrammarInActive
-                      ? '当前词书虚词、倒装判断被动与词类活用'
-                      : '自动切至虚词与语法专项库出题'}
-                  </div>
-                </button>
-              </div>
-            </section>
+        {v2Error && (
+          <div
+            className="px-3.5 py-2.5 text-xs bg-[var(--sd-error)]/10 border border-[var(--sd-error)]/40 text-[var(--sd-error)]"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            下载失败：{v2Error}
           </div>
+        )}
 
-          {/* Right Column: Exam Countdown, Exam Drills, Mistakes, Quick Resources */}
-          <div className="lg:col-span-5 space-y-4">
-            {/* Compact Exam Countdown Badge (UTC+8) */}
-            {examCountdown && (
-              <Link
-                to="/settings#exam-goal"
-                className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[var(--sd-primary-container)]/75 border border-[var(--sd-primary)]/25 text-xs hover:border-[var(--sd-primary)] transition-all"
+        {isLoading ? (
+          <div className="space-y-3 animate-pulse">
+            <div
+              className="h-44 bg-[var(--sd-surface-variant)]"
+              style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            />
+            <div
+              className="h-24 bg-[var(--sd-surface-variant)]"
+              style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            />
+          </div>
+        ) : practiceTab === 'comprehensive' ? (
+          <div className="space-y-4">
+            {/* Yesterday Learned Highlight Banner */}
+            {(yesterdayDueCount ?? 0) > 0 && (
+              <button
+                type="button"
+                onClick={() => navigate('/study?mode=comprehensive')}
+                className="w-full flex items-center justify-between px-4 py-3 bg-[var(--sd-accent-seal)]/10 border border-[var(--sd-accent-seal)]/35 text-left"
                 style={{ borderRadius: 'var(--sd-radius-md)' }}
               >
-                <div className="flex items-center gap-2 min-w-0">
-                  <CalendarClock className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
-                  <span className="font-semibold text-[var(--sd-primary)] truncate">
-                    {examCountdown.goal.label || '考试目标'}
-                  </span>
-                  <span className="text-[var(--sd-text-muted)] hidden sm:inline">
-                    ({examCountdown.goal.targetDate} 北京时间)
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Flame className="w-4 h-4 text-[var(--sd-accent-seal)] shrink-0" />
+                  <span className="text-sm font-semibold text-[var(--sd-text-primary)]">
+                    昨天新学了 {yesterdayDueCount} 个内容，今天来巩固一下
                   </span>
                 </div>
-                <span className="font-bold tabular-nums text-[var(--sd-accent-seal)] shrink-0">
-                  {examCountdown.countdown.status === 'upcoming'
-                    ? `倒计时 ${examCountdown.countdown.daysRemaining} 天`
-                    : examCountdown.countdown.statusLabel}
-                </span>
-              </Link>
+                <ChevronRight className="w-4 h-4 text-[var(--sd-accent-seal)] shrink-0" />
+              </button>
             )}
 
-            {/* Section 2: Zhongkao & Gaokao Specialized Exam Drills (Independent Quota) */}
-            <section className="space-y-2.5">
-              <div className="flex items-center justify-between px-0.5">
-                <h3 className="text-sm font-semibold text-[var(--sd-text-secondary)]">
-                  中高考专项突破
-                </h3>
-                <span className="text-[11px] text-[var(--sd-text-muted)]">独立每日配额</span>
-              </div>
-              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+            {/* Active Wordbook Hero Card */}
+            <section
+              className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-5 space-y-4"
+              style={{ borderRadius: 'var(--sd-radius-lg)', boxShadow: 'var(--sd-shadow-card)' }}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-xs text-[var(--sd-text-muted)]">当前词书</div>
+                  <h2 className="text-lg font-bold font-reading mt-0.5 truncate">
+                    {activeSummary?.wordbook.title ?? '暂未选择词书'}
+                  </h2>
+                </div>
                 <button
                   type="button"
-                  onClick={() => navigate('/study?mode=punctuation_drill')}
-                  className="text-left bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 hover:border-[var(--sd-primary)] transition-all space-y-1.5"
-                  style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
+                  onClick={() => setQuotaOpen(true)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-[var(--sd-surface-variant)]/70 border border-[var(--sd-divider)] text-[var(--sd-text-secondary)] hover:border-[var(--sd-primary)] hover:text-[var(--sd-primary)] shrink-0"
+                  style={{ borderRadius: 'var(--sd-radius-sm)' }}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[var(--sd-primary)]">
-                      题型四 · 自由插 / &amp; A–H 涂卡
-                    </span>
-                    <Scissors className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
-                  </div>
-                  <div className="font-semibold text-sm">文言断句专项</div>
-                  <div className="text-xs text-[var(--sd-text-muted)] tabular-nums">
-                    今日待练 <strong className="text-[var(--sd-primary)]">{punctDueToday}</strong> 题 · 已掌握 {punctMastered}/{punctCount ?? 0}
-                  </div>
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  调配额
                 </button>
+              </div>
 
+              {/* 3 Stat Tiles */}
+              <div className="grid grid-cols-3 gap-2.5">
+                <div
+                  className="p-3 bg-[var(--sd-background)] border border-[var(--sd-divider)]"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                >
+                  <div className="text-[11px] text-[var(--sd-text-muted)]">待复习</div>
+                  <div className="text-xl font-bold tabular-nums text-[var(--sd-primary)] mt-0.5">
+                    {(queueData?.stats.dueLearning ?? 0) + (queueData?.stats.dueReview ?? 0)}
+                  </div>
+                </div>
                 <button
                   type="button"
-                  onClick={() => navigate('/study?mode=dictation_drill')}
-                  className="text-left bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 hover:border-[var(--sd-primary)] transition-all space-y-1.5"
-                  style={{ borderRadius: 'var(--sd-radius-md)', boxShadow: 'var(--sd-shadow-sm)' }}
+                  onClick={() => setQuotaOpen(true)}
+                  className="p-3 bg-[var(--sd-background)] border border-[var(--sd-divider)] hover:border-[var(--sd-primary)] text-left transition-colors"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[var(--sd-secondary)]">
-                      题型五 · 易错挖空 &amp; 全句盲写
-                    </span>
-                    <PenLine className="w-4 h-4 text-[var(--sd-secondary)] shrink-0" />
-                  </div>
-                  <div className="font-semibold text-sm">名句情景默写</div>
-                  <div className="text-xs text-[var(--sd-text-muted)] tabular-nums">
-                    今日待练 <strong className="text-[var(--sd-secondary)]">{dictDueToday}</strong> 题 · 已掌握 {dictMastered}/{dictCount ?? 0}
+                  <div className="text-[11px] text-[var(--sd-text-muted)]">今日新学配额</div>
+                  <div className="text-xl font-bold tabular-nums mt-0.5 flex items-baseline gap-1">
+                    <span>{settings?.dailyNewLimit ?? 15}</span>
+                    <span className="text-[10px] font-normal text-[var(--sd-text-muted)]">可调</span>
                   </div>
                 </button>
+                <div
+                  className="p-3 bg-[var(--sd-background)] border border-[var(--sd-divider)]"
+                  style={{ borderRadius: 'var(--sd-radius-md)' }}
+                >
+                  <div className="text-[11px] text-[var(--sd-text-muted)]">已掌握</div>
+                  <div className="text-xl font-bold tabular-nums text-[var(--sd-secondary)] mt-0.5">
+                    {activeSummary?.masteredCount ?? 0}
+                    <span className="text-xs font-normal text-[var(--sd-text-muted)]">
+                      /{activeSummary?.totalTargets ?? 0}
+                    </span>
+                  </div>
+                </div>
               </div>
+
+              {/* Progress Bar */}
+              <div className="space-y-1">
+                <div className="flex justify-between text-[11px] text-[var(--sd-text-muted)]">
+                  <span>词书掌握进度</span>
+                  <span className="tabular-nums">{progressRatio}%</span>
+                </div>
+                <div
+                  className="h-2 bg-[var(--sd-surface-variant)] overflow-hidden"
+                  style={{ borderRadius: '999px' }}
+                >
+                  <div
+                    className="h-full bg-[var(--sd-primary)] transition-all"
+                    style={{ width: `${progressRatio}%`, borderRadius: '999px' }}
+                  />
+                </div>
+              </div>
+
+              {/* Mixed Session Module Checkboxes */}
+              <div className="space-y-2 pt-1 border-t border-[var(--sd-divider)]">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[var(--sd-text-secondary)]">
+                    本轮综合包含内容
+                  </span>
+                  <span className="text-[11px] text-[var(--sd-text-muted)]">
+                    大题每项穿插 {dailyMixedPerMode} 题
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {MIXED_MODULE_OPTIONS.map((opt) => {
+                    const checked = mixedModules.includes(opt.id);
+                    const needsDownload = Boolean(opt.needsV2 && !v2Installed);
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => void handleToggleMixedModule(opt.id)}
+                        disabled={needsDownload && downloadingV2}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs transition-colors ${
+                          checked && !needsDownload
+                            ? 'bg-[var(--sd-primary-container)] text-[var(--sd-on-primary-container)] border border-[var(--sd-primary)]/40 font-semibold'
+                            : 'bg-[var(--sd-surface-variant)]/50 text-[var(--sd-text-secondary)] border border-[var(--sd-divider)] hover:border-[var(--sd-border)]'
+                        }`}
+                        style={{ borderRadius: 'var(--sd-radius-md)' }}
+                      >
+                        {needsDownload ? (
+                          <Download className="w-3 h-3" />
+                        ) : checked ? (
+                          <Check className="w-3 h-3" />
+                        ) : null}
+                        <span>{opt.label}</span>
+                        {needsDownload && (
+                          <span className="text-[10px] opacity-80">
+                            {downloadingV2 ? '下载中…' : '待下载'}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigate('/study?mode=comprehensive')}
+                className="w-full py-3 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:opacity-95"
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                <span>开始今天的练习</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </section>
 
+            {/* Quick Mistake Retest Strip */}
             {(mistakeSummary?.diagnosis.activeCount ?? 0) > 0 && (
               <Link
-                to="/stats#mistakes"
-                className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--sd-error-bg)]/55 border border-[var(--sd-error)]/30 text-xs hover:border-[var(--sd-error)]"
+                to="/study?mode=mistakes"
+                className="flex items-center justify-between px-4 py-3 bg-[var(--sd-surface)] border border-[var(--sd-border)] hover:border-[var(--sd-primary)]"
                 style={{ borderRadius: 'var(--sd-radius-md)' }}
               >
-                <span className="font-medium text-[var(--sd-error)]">
-                  统一错题本中有 {mistakeSummary?.diagnosis.activeCount} 道待消除错题
-                </span>
-                <span className="font-semibold text-[var(--sd-primary)] inline-flex items-center gap-0.5 shrink-0">
-                  错因诊断与重练
+                <div className="text-sm font-medium">
+                  错题本有{' '}
+                  <span className="font-bold text-[var(--sd-error)] tabular-nums">
+                    {mistakeSummary?.diagnosis.activeCount}
+                  </span>{' '}
+                  道待重练错题
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sd-primary)]">
+                  去重练
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
             )}
+          </div>
+        ) : (
+          /* Special Practice Tab: Clean 2-Column Grid */
+          <div className="space-y-5">
+            {/* Upper 3: Wordbook single modes */}
+            <section className="space-y-2.5">
+              <div className="text-xs font-semibold text-[var(--sd-text-muted)]">
+                词书单题型（3 项）
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  {
+                    mode: 'context_choice',
+                    title: '语境选义',
+                    desc: '结合例句选出正确释义，自动更换课内外例句',
+                    icon: BookOpen,
+                  },
+                  {
+                    mode: 'same_char_compare',
+                    title: '同字辨析',
+                    desc: '对比两句中的同一个字，辨别意思是否相同',
+                    icon: Layers,
+                  },
+                  {
+                    mode: 'grammar_drill',
+                    title: '虚词与句式',
+                    desc: '虚词用法、词类活用与常见特殊句式练习',
+                    icon: SlidersHorizontal,
+                  },
+                ].map(({ mode, title, desc, icon: Icon }) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => navigate(`/study?mode=${mode}`)}
+                    className="p-4 bg-[var(--sd-surface)] border border-[var(--sd-border)] hover:border-[var(--sd-primary)] text-left flex flex-col gap-2 transition-colors"
+                    style={{ borderRadius: 'var(--sd-radius-lg)' }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <div
+                          className="w-8 h-8 flex items-center justify-center bg-[var(--sd-primary-container)] text-[var(--sd-on-primary-container)]"
+                          style={{ borderRadius: 'var(--sd-radius-sm)' }}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="font-bold text-sm">{title}</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[var(--sd-text-muted)]" />
+                    </div>
+                    <p className="text-xs text-[var(--sd-text-secondary)] leading-relaxed">{desc}</p>
+                  </button>
+                ))}
+              </div>
+            </section>
 
-            {/* Quick Links: Etymology & Textbook Reader */}
-            <section className="grid grid-cols-2 gap-2.5">
-              <Link
-                to="/lexicon"
-                className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 flex items-center gap-3 hover:border-[var(--sd-primary)] transition-all"
-                style={{ borderRadius: 'var(--sd-radius-md)' }}
-              >
-                <div
-                  className="w-9 h-9 shrink-0 flex items-center justify-center bg-[var(--sd-primary-container)] text-[var(--sd-primary)]"
-                  style={{ borderRadius: 'var(--sd-radius-sm)' }}
-                >
-                  <GitFork className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold truncate">说文小篆字源库</div>
-                  <div className="text-xs text-[var(--sd-text-muted)] truncate tabular-nums">
-                    {coreEntriesCount ?? 0} 考纲核心词
-                  </div>
-                </div>
-              </Link>
+            {/* Lower 4: Exam Special Modes */}
+            <section className="space-y-2.5">
+              <div className="text-xs font-semibold text-[var(--sd-text-muted)]">
+                中高考专项（4 项）
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(
+                  [
+                    {
+                      mode: 'punctuation_drill',
+                      title: '文言断句',
+                      desc: '点击字缝断句，或切换新高考涂卡题型',
+                      icon: Scissors,
+                      stat: examStats?.punctuation_drill,
+                      needsV2: false,
+                    },
+                    {
+                      mode: 'dictation_drill',
+                      title: '名句默写',
+                      desc: '易错字选填与整句默写双练习方式',
+                      icon: PenLine,
+                      stat: examStats?.dictation_drill,
+                      needsV2: false,
+                    },
+                    {
+                      mode: 'translation_drill',
+                      title: '句子翻译',
+                      desc: '采分点选译与整句自译核对',
+                      icon: Languages,
+                      stat: examStats?.translation_drill,
+                      needsV2: true,
+                    },
+                    {
+                      mode: 'culture_drill',
+                      title: '文化常识',
+                      desc: '官职、礼俗、科举、历法等六大专题',
+                      icon: Landmark,
+                      stat: examStats?.culture_drill,
+                      needsV2: true,
+                    },
+                  ] as const
+                ).map(({ mode, title, desc, icon: Icon, stat, needsV2 }) => {
+                  const notInstalled = needsV2 && !v2Installed;
+                  const scopeLabel = formatExamScopeLabel(
+                    settings?.examScopes?.[mode],
+                    activeStage
+                  );
+                  return (
+                    <div
+                      key={mode}
+                      className="p-4 bg-[var(--sd-surface)] border border-[var(--sd-border)] flex flex-col gap-3"
+                      style={{ borderRadius: 'var(--sd-radius-lg)' }}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div
+                            className="w-8 h-8 flex items-center justify-center bg-[var(--sd-secondary)]/15 text-[var(--sd-secondary)] shrink-0"
+                            style={{ borderRadius: 'var(--sd-radius-sm)' }}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="font-bold text-sm truncate">{title}</div>
+                            <div className="text-[11px] text-[var(--sd-text-muted)] tabular-nums">
+                              {notInstalled
+                                ? '待下载扩展包'
+                                : `待复习 ${stat?.dueToday ?? 0} · 已掌握 ${stat?.mastered ?? 0}/${stat?.total ?? 0}`}
+                            </div>
+                          </div>
+                        </div>
+                        {!notInstalled && (
+                          <button
+                            type="button"
+                            onClick={() => setScopeEditingMode(mode)}
+                            className="px-2 py-1 text-[11px] bg-[var(--sd-surface-variant)]/70 border border-[var(--sd-divider)] text-[var(--sd-text-secondary)] hover:border-[var(--sd-primary)] whitespace-nowrap shrink-0"
+                            style={{ borderRadius: 'var(--sd-radius-sm)' }}
+                          >
+                            {scopeLabel} ▾
+                          </button>
+                        )}
+                      </div>
 
-              <Link
-                to="/passages"
-                className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-3.5 flex items-center gap-3 hover:border-[var(--sd-primary)] transition-all"
-                style={{ borderRadius: 'var(--sd-radius-md)' }}
-              >
-                <div
-                  className="w-9 h-9 shrink-0 flex items-center justify-center bg-[var(--sd-secondary-container)] text-[var(--sd-secondary)]"
-                  style={{ borderRadius: 'var(--sd-radius-sm)' }}
-                >
-                  <BookMarked className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold truncate">统编版课文精读</div>
-                  <div className="text-xs text-[var(--sd-text-muted)] truncate tabular-nums">
-                    已装 {installedPassagesCount ?? 0} 篇
-                  </div>
-                </div>
-              </Link>
+                      <p className="text-xs text-[var(--sd-text-secondary)] leading-relaxed">
+                        {desc}
+                      </p>
+
+                      {notInstalled ? (
+                        <button
+                          type="button"
+                          onClick={() => void handleInstallV2()}
+                          disabled={downloadingV2 || !v2RegistryItem}
+                          className="mt-auto w-full py-2 bg-[var(--sd-primary-container)] text-[var(--sd-on-primary-container)] border border-[var(--sd-primary)]/30 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                          style={{ borderRadius: 'var(--sd-radius-md)' }}
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>
+                            {downloadingV2
+                              ? '正在下载扩展包…'
+                              : v2RegistryItem
+                                ? `下载专项包（${(v2RegistryItem.total_size_bytes / 1024).toFixed(0)} KB）`
+                                : '暂未找到扩展包'}
+                          </span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/study?mode=${mode}`)}
+                          className="mt-auto w-full py-2 bg-[var(--sd-surface-variant)]/70 hover:bg-[var(--sd-primary)] hover:text-[var(--sd-on-primary)] text-xs font-semibold transition-colors"
+                          style={{ borderRadius: 'var(--sd-radius-md)' }}
+                        >
+                          开始练习
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </section>
           </div>
-        </div>
-
-        {(totalReviewLogs ?? 0) > 0 && (
-          <div className="text-center text-xs text-[var(--sd-text-muted)] py-1">
-            累计已记录 <span className="tabular-nums font-semibold">{totalReviewLogs}</span> 次记忆复习日志
-          </div>
         )}
-      </main>
+      </div>
+
+      <QuotaModal
+        open={quotaOpen}
+        dailyNewLimit={settings?.dailyNewLimit ?? 15}
+        dailyReviewLimit={settings?.dailyReviewLimit ?? 80}
+        dailyMixedExamPerMode={dailyMixedPerMode}
+        onSave={(vals) => void handleSaveQuota(vals)}
+        onClose={() => setQuotaOpen(false)}
+      />
+
+      <ExamScopePopover
+        open={Boolean(scopeEditingMode)}
+        mode={scopeEditingMode ?? 'punctuation_drill'}
+        value={activeScopePref}
+        activeWordbookStage={activeStage}
+        onChange={(next) => {
+          if (scopeEditingMode) void handleUpdateScope(scopeEditingMode, next);
+        }}
+        onClose={() => setScopeEditingMode(null)}
+      />
     </AppShell>
   );
 }

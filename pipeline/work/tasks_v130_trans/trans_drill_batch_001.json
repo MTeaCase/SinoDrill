@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_001",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_001.json",
+  "drill_count": 25,
+  "textbook_count": 25,
+  "extracurricular_count": 0,
+  "items": [
+    {
+      "drill_id": "d_trans_lunyushierzhang_001",
+      "source_text": "子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。”",
+      "reference_translation_hint": "孔子说：“几个人一起走路，其中必定有可以做我老师的人。我选择他的优点来学习，如果看到他有缺点就对照自己改正。”",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。”",
+      "audio_key": "d_trans_lunyushierzhang_001"
+    },
+    {
+      "drill_id": "d_trans_yongxue_001",
+      "source_text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”",
+      "reference_translation_hint": "谢安在寒冷的下雪天把家里人聚集在一起，跟小辈们谈论文章的义理。不久雪下得急了，太傅高兴地说：“这纷纷扬扬的大雪像什么呢？”他哥哥的儿子胡儿说：“把盐撒在空中大体可以相比。”他哥哥的女儿道韫说：“不如比作柳絮乘风满天飞舞。”太傅高兴得大笑起来。她就是谢安大哥谢无奕的女儿，左将军王凝之的妻子。",
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”",
+      "audio_key": "d_trans_yongxue_001"
+    },
+    {
+      "drill_id": "d_trans_qirenyoutian_001",
+      "source_text": "晓之者曰：“日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。”",
+      "reference_translation_hint": "开导他的人说：“太阳、月亮和星辰，也不过是积聚的气体中发光的东西，即使掉下来，也不可能伤害到谁。”",
+      "source": {
+        "work": "杞人忧天",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "晓之者曰：“日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。”",
+      "audio_key": "d_trans_qirenyoutian_001"
+    },
+    {
+      "drill_id": "d_trans_lang_001",
+      "source_text": "方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。",
+      "reference_translation_hint": "屠夫正准备离开，转身看柴草堆后面，只见另一只狼正在柴草堆里打洞，打算从通道钻进去从后面攻击屠夫。",
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。",
+      "audio_key": "d_trans_lang_001"
+    },
+    {
+      "drill_id": "d_trans_chuanjingdeyiren_001",
+      "source_text": "宋君令人问之于丁氏，丁氏对曰：“得一人之使，非得一人于井中也。”",
+      "reference_translation_hint": "宋君派人向丁氏询问这件事，丁氏回答说：“是得到了一个人的劳力，并不是在井里挖出了一个人。”",
+      "source": {
+        "work": "穿井得一人",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "宋君令人问之于丁氏，丁氏对曰：“得一人之使，非得一人于井中也。”",
+      "audio_key": "d_trans_chuanjingdeyiren_001"
+    },
+    {
+      "drill_id": "d_trans_jiezishu_001",
+      "source_text": "夫学须静也，才须学也，非学无以广才，非志无以成学。",
+      "reference_translation_hint": "学习必须静心专一，才干来自学习，不学习就无法增长才干，没有志向就无法在学业上有所成就。",
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫学须静也，才须学也，非学无以广才，非志无以成学。",
+      "audio_key": "d_trans_jiezishu_001"
+    },
+    {
+      "drill_id": "d_trans_chentaiqiuyuyouqixin_001",
+      "source_text": "友人便怒曰：“非人哉！与人期行，相委而去。”",
+      "reference_translation_hint": "友人便生气地说：“真不是人啊！跟别人相约同行，却丢下我走了。”",
+      "source": {
+        "work": "陈太丘与友期行",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "友人便怒曰：“非人哉！与人期行，相委而去。”",
+      "audio_key": "d_trans_chentaiqiuyuyouqixin_001"
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_002",
+      "source_text": "子曰：“学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？”",
+      "reference_translation_hint": "孔子说：“学习了知识然后按时温习，不是很愉快吗？有志同道合的朋友从远方来，不是很快乐吗？人家不了解我，我却不恼怒，不也是有才德的人吗？”",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [
+        {
+          "index": 12,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        }
+      ],
+      "tts_text_hint": "子曰：“学而时习之，不亦悦乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？”",
+      "audio_key": "d_trans_lunyushierzhang_002"
+    },
+    {
+      "drill_id": "d_trans_yongxue_002",
+      "source_text": "即公大兄无奕女，左将军王凝之妻也。",
+      "reference_translation_hint": "谢安在寒冷的下雪天把家里人聚集在一起，跟小辈们谈论文章的义理。不久雪下得急了，太傅高兴地说：“这纷纷扬扬的大雪像什么呢？”他哥哥的儿子胡儿说：“把盐撒在空中大体可以相比。”他哥哥的女儿道韫说：“不如比作柳絮乘风满天飞舞。”太傅高兴得大笑起来。她就是谢安大哥谢无奕的女儿，左将军王凝之的妻子。",
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "即公大兄无奕女，左将军王凝之妻也。",
+      "audio_key": "d_trans_yongxue_002"
+    },
+    {
+      "drill_id": "d_trans_qirenyoutian_002",
+      "source_text": "晓之者曰：“地，积块耳，充塞四虚，亡处亡块。若躇步跐蹈，终日在地上行止，奈何忧其坏？”",
+      "reference_translation_hint": "开导他的人说：“地不过是堆积的土块罢了，填满了四面八方，没有哪个地方没有土块。你整天在地上行走踩踏，为什么还担心它会陷下去呢？”",
+      "source": {
+        "work": "杞人忧天",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "晓之者曰：“地，积块耳，充塞四虚，亡处亡块。若躇步跐蹈，终日在地上行止，奈何忧其坏？”",
+      "audio_key": "d_trans_qirenyoutian_002"
+    },
+    {
+      "drill_id": "d_trans_lang_002",
+      "source_text": "狼亦黠矣，而顷刻两毙，禽兽之变诈几何哉？",
+      "reference_translation_hint": "狼也算狡猾了，可是一会儿两只狼都被杀死了，禽兽的诡诈手段能有多少呢？只是增加笑料罢了。",
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "狼亦黠矣，而顷刻两毙，禽兽之变诈几何哉？",
+      "audio_key": "d_trans_lang_002"
+    },
+    {
+      "drill_id": "d_trans_chuanjingdeyiren_002",
+      "source_text": "宋之丁氏，家无井而出溉汲，常一人居外。",
+      "reference_translation_hint": "宋国有一户姓丁的人家，家里没有水井，需要出门去打水浇田，经常要有一个人专门在外面住。",
+      "source": {
+        "work": "穿井得一人",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "宋之丁氏，家无井而出溉汲，常一人居外。",
+      "audio_key": "d_trans_chuanjingdeyiren_002"
+    },
+    {
+      "drill_id": "d_trans_maiyouweng_001",
+      "source_text": "乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。",
+      "reference_translation_hint": "康肃公问道：“你也懂得射箭吗？我的射箭技艺难道不精湛吗？”老翁说：“没有别的奥妙，只是手熟罢了。”康肃公气愤地说：“你怎么敢轻视我的射箭本领！”老翁说：“凭我倒油的经验知道这个道理。”于是拿出一个葫芦放在地上，用铜钱盖住它的口，慢慢地用勺子舀油滴入葫芦，油从铜钱的方孔注入，而铜钱却没有沾湿。接着说：“我也没有别的奥妙，只是手熟罢了。”康肃公笑着打发他走了。",
+      "source": {
+        "work": "卖油翁",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。",
+      "audio_key": "d_trans_maiyouweng_001"
+    },
+    {
+      "drill_id": "d_trans_sunquanquanxue_001",
+      "source_text": "蒙曰：“士别三日，即更刮目相待，大兄何见事之晚乎！”",
+      "reference_translation_hint": "吕蒙说：“有志之士分别几天，就应该重新用新的眼光来看待，长兄怎么认清事物这么晚呢！”",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "蒙曰：“士别三日，即更刮目相待，大兄何见事之晚乎！”",
+      "audio_key": "d_trans_sunquanquanxue_001"
+    },
+    {
+      "drill_id": "d_trans_hezhongshishou_001",
+      "source_text": "然则天下之事，但知其一，不知其二者多矣，可据理臆断欤？",
+      "reference_translation_hint": "既然这样，那么天下的事情，只了解表面的一方面，不了解内在的另一方面的情况太多了，难道可以根据某个道理就主观地作出判断吗？",
+      "source": {
+        "work": "河中石兽",
+        "author": "纪昀",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然则天下之事，但知其一，不知其二者多矣，可据理臆断欤？",
+      "audio_key": "d_trans_hezhongshishou_001"
+    },
+    {
+      "drill_id": "d_trans_huoban_001",
+      "source_text": "每一字皆有数印，如“之”“也”等字，每字有二十余印，以备一板内有重复者。",
+      "reference_translation_hint": "每一个字都备有好几个字印，像“之”“也”等常用字，每个字有二十多个印模，用来防备同一版内有重复使用的字。",
+      "source": {
+        "work": "活板",
+        "author": "沈括",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "每一字皆有数印，如“之”“也”等字，每字有二十余印，以备一板内有重复者。",
+      "audio_key": "d_trans_huoban_001"
+    },
+    {
+      "drill_id": "d_trans_ailianshuo_001",
+      "source_text": "予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。",
+      "reference_translation_hint": "我认为，菊花是花中的隐士；牡丹是花中的富贵者；莲花是花中的君子。唉！对于菊花的喜爱，陶渊明之后就很少听到了。对于莲花的喜爱，像我一样的还有什么人呢？对于牡丹的喜爱，人应该是很多的了！",
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。",
+      "audio_key": "d_trans_ailianshuo_001"
+    },
+    {
+      "drill_id": "d_trans_loushiming_001",
+      "source_text": "无丝竹之乱耳，无案牍之劳形。",
+      "reference_translation_hint": "可以弹奏不加装饰的琴，阅读珍贵的佛经。没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "无丝竹之乱耳，无案牍之劳形。",
+      "audio_key": "d_trans_loushiming_001"
+    },
+    {
+      "drill_id": "d_trans_maiyouweng_002",
+      "source_text": "尝射于家圃，有卖油翁释担而立，睨之久而不去。",
+      "reference_translation_hint": "陈康肃公擅长射箭，当时世上没有第二个人能相比，他也因此自夸。曾经在自家的园子里射箭，有个卖油的老翁放下担子站着，斜着眼看他，很久都不离开。看见他射出箭十支能射中八九支，只是微微点头赞许。",
+      "source": {
+        "work": "卖油翁",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "尝射于家圃，有卖油翁释担而立，睨之久而不去。",
+      "audio_key": "d_trans_maiyouweng_002"
+    },
+    {
+      "drill_id": "d_trans_sunquanquanxue_002",
+      "source_text": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "reference_translation_hint": "等到鲁肃经过寻阳，和吕蒙谈论议事，非常吃惊地说：“你现在的才干和谋略，不再是过去那个吴县的阿蒙了！”",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "audio_key": "d_trans_sunquanquanxue_002"
+    },
+    {
+      "drill_id": "d_trans_hezhongshishou_002",
+      "source_text": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "reference_translation_hint": "沧州南面有一座寺庙靠近河岸，寺庙的大门倒塌在河里，门口的两只石兽一起沉入水中。过了十多年，和尚们募集钱财重修寺庙，在河水中寻找那两只石兽，竟然找不到，便认为石兽顺着水流冲到下游去了。于是划着几只小船，拖着铁耙，向下游寻找了十多里，没有一点踪迹。",
+      "source": {
+        "work": "河中石兽",
+        "author": "纪昀",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "audio_key": "d_trans_hezhongshishou_002"
+    },
+    {
+      "drill_id": "d_trans_huoban_002",
+      "source_text": "若止印三二本，未为简易；若印数十百千本，则极为神速。",
+      "reference_translation_hint": "如果只印两三本，不算简便；如果印几十乃至成百上千本，那就极为神速了。",
+      "source": {
+        "work": "活板",
+        "author": "沈括",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若止印三二本，未为简易；若印数十百千本，则极为神速。",
+      "audio_key": "d_trans_huoban_002"
+    },
+    {
+      "drill_id": "d_trans_ailianshuo_002",
+      "source_text": "水陆草木之花，可爱者甚蕃。",
+      "reference_translation_hint": "水上和陆地上各种草本木本的花，值得喜爱的非常多。晋代的陶渊明唯独喜爱菊花。从唐朝以来，世上的人们非常喜爱牡丹。我唯独喜爱莲花从淤泥里长出来却不被沾染，经过清水的洗涤却不显得妖艳，它的茎内空外直，不生蔓不长枝，香气传得越远越显得清芬，笔直洁净地立在水中，只可以从远处观赏，却不可以靠近去轻慢地玩弄它啊。",
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "水陆草木之花，可爱者甚蕃。",
+      "audio_key": "d_trans_ailianshuo_002"
+    },
+    {
+      "drill_id": "d_trans_loushiming_002",
+      "source_text": "南阳诸葛庐，西蜀子云亭。",
+      "reference_translation_hint": "没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。孔子说：“有什么简陋的呢？”",
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "南阳诸葛庐，西蜀子云亭。",
+      "audio_key": "d_trans_loushiming_002"
+    },
+    {
+      "drill_id": "d_trans_sanxia_001",
+      "source_text": "或王命急宣，有时朝发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+      "reference_translation_hint": "到了夏天江水漫上山陵的时候，下行和上行的航道都被阻断了。有时皇帝的命令要紧急传达，早晨从白帝城出发，傍晚就到了江陵，这中间相距一千二百里，即使骑着飞奔的骏马、驾着疾风，也不如这样快。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [
+        {
+          "index": 8,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "podu:朝"
+        }
+      ],
+      "tts_text_hint": "或王命急宣，有时招发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+      "audio_key": "d_trans_sanxia_001"
+    }
+  ]
+}

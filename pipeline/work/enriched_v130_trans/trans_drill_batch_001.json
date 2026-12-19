@@ -1,0 +1,2148 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_001",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_trans_lunyushierzhang_001",
+      "source_text": "子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。”",
+      "reference_translation": "孔子说：“几个人一起走路，其中必定有可以做我老师的人。我选择他的优点来学习，如果看到他有缺点就对照自己改正。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            5
+          ],
+          "term": "三",
+          "point_type": "shici",
+          "correct_translation": "几（个），表虚指",
+          "distractors": [
+            "三个",
+            "三次",
+            "第三"
+          ],
+          "note": "“三”在古文中常作虚数，表示“几、多”，不实指数字三。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            12,
+            13
+          ],
+          "term": "焉",
+          "point_type": "xuci",
+          "correct_translation": "在其中（兼词）",
+          "distractors": [
+            "哪里",
+            "吗（疑问词）",
+            "呢（语气词）"
+          ],
+          "note": "“焉”在此作兼词，相当于“于之”，译为“在其中”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            16,
+            18
+          ],
+          "term": "善者",
+          "point_type": "shici",
+          "correct_translation": "优点、好的方面",
+          "distractors": [
+            "善良的人",
+            "擅长的人",
+            "善意的话"
+          ],
+          "note": "结合语境指他人的优点长处，不要狭隘译为“善良的人”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            19,
+            20
+          ],
+          "term": "从",
+          "point_type": "shici",
+          "correct_translation": "学习、跟从",
+          "distractors": [
+            "顺从",
+            "听从",
+            "从事"
+          ],
+          "note": "“从之”指以对方为榜样去学习他的优点。"
+        }
+      ],
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。”",
+      "audio_key": "d_trans_lunyushierzhang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_yongxue_001",
+      "source_text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”",
+      "reference_translation": "不久雪下得急了，太傅高兴地说：“这纷纷扬扬的大雪像什么呢？”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            2
+          ],
+          "term": "俄而",
+          "point_type": "shici",
+          "correct_translation": "不久、一会儿",
+          "distractors": [
+            "突然",
+            "渐渐",
+            "刚才"
+          ],
+          "note": "“俄而”是常见时间副词，表示“不久、一会儿”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            3,
+            4
+          ],
+          "term": "骤",
+          "point_type": "shici",
+          "correct_translation": "急、紧",
+          "distractors": [
+            "停下",
+            "融化",
+            "飘落"
+          ],
+          "note": "形容雪下得又大又急，不要误译成“突然”或“融化”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            6,
+            8
+          ],
+          "term": "欣然",
+          "point_type": "shici",
+          "correct_translation": "高兴的样子",
+          "distractors": [
+            "惊讶的样子",
+            "安然的样子",
+            "淡淡地"
+          ],
+          "note": "“欣”意为高兴，“然”为“……的样子”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            15,
+            18
+          ],
+          "term": "何所似",
+          "point_type": "jushi",
+          "correct_translation": "像什么（宾语前置）",
+          "distractors": [
+            "似曾相识",
+            "有什么相似",
+            "像什么地方"
+          ],
+          "note": "疑问代词“何”作“似”的宾语前置，应调序译为“像什么”。"
+        }
+      ],
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "俄而雪骤，公欣然曰：“白雪纷纷何所似？”",
+      "audio_key": "d_trans_yongxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_qirenyoutian_001",
+      "source_text": "晓之者曰：“日月星宿，亦积气中之有光耀者，只使坠，亦不能有所中伤。”",
+      "reference_translation": "开导他的人说：“太阳、月亮和星辰，也不过是积聚的气体中发光的东西，即使掉下来，也不可能伤害到谁。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "晓",
+          "point_type": "shici",
+          "correct_translation": "告知、开导",
+          "distractors": [
+            "天亮",
+            "知晓",
+            "清晨"
+          ],
+          "note": "此处作动词，意思是“告知、开导”，不是“天亮”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            8,
+            10
+          ],
+          "term": "星宿",
+          "point_type": "shici",
+          "correct_translation": "星辰、星宿",
+          "distractors": [
+            "星座",
+            "住宿之地",
+            "流星"
+          ],
+          "note": "“宿”读xiù，指天空中的星辰。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            21,
+            23
+          ],
+          "term": "只使",
+          "point_type": "xuci",
+          "correct_translation": "纵使、即使",
+          "distractors": [
+            "只是",
+            "只管",
+            "只好"
+          ],
+          "note": "“只使”是假设连词，表示“纵使、即使”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            30,
+            32
+          ],
+          "term": "中伤",
+          "point_type": "gujin",
+          "correct_translation": "伤害、击伤",
+          "distractors": [
+            "恶意诽谤",
+            "内部受伤",
+            "心中伤感"
+          ],
+          "note": "古今异义词，古义指物体坠落“伤害”到人，非现代“诽谤”义。"
+        }
+      ],
+      "source": {
+        "work": "杞人忧天",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "宿",
+          "pinyin": "xiù",
+          "note": "星辰读xiù"
+        },
+        {
+          "index": 30,
+          "char": "中",
+          "pinyin": "zhòng",
+          "note": "击中、伤害读zhòng"
+        }
+      ],
+      "tts_text": "晓之者曰：“日月星秀，亦积气中之有光耀者，只使坠，亦不能有所仲伤。”",
+      "audio_key": "d_trans_qirenyoutian_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lang_001",
+      "source_text": "方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。",
+      "reference_translation": "正要离开，转身看柴草堆后面，只见另一只狼正在柴草堆里打洞，打算从通道钻进去来攻击他的背后。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "方",
+          "point_type": "shici",
+          "correct_translation": "正、将要",
+          "distractors": [
+            "方向",
+            "才、于是",
+            "方法"
+          ],
+          "note": "“方”作时间副词，意为“正、将要”，切忌译为“方向”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            12,
+            13
+          ],
+          "term": "洞",
+          "point_type": "huoyong",
+          "correct_translation": "打洞、挖洞",
+          "distractors": [
+            "洞穴",
+            "透彻了解",
+            "躲进洞里"
+          ],
+          "note": "名词作动词，后接“其中”表示“打洞”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            19
+          ],
+          "term": "隧",
+          "point_type": "huoyong",
+          "correct_translation": "从通道（钻进去）",
+          "distractors": [
+            "隧道",
+            "偷偷地",
+            "迅速地"
+          ],
+          "note": "名词作状语修饰“入”，译为“从通道”。"
+        }
+      ],
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。",
+      "audio_key": "d_trans_lang_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_chuanjingdeyiren_001",
+      "source_text": "宋君令人问之于丁氏，丁氏对曰：“得一人之使，非得一人于井中也。”",
+      "reference_translation": "宋国国君派人向丁氏询问这件事，丁氏回答说：“是得到了一个人的劳力，并不是在井里挖出了一个人。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "令",
+          "point_type": "shici",
+          "correct_translation": "派、命令",
+          "distractors": [
+            "让……告诉",
+            "使令、奴仆",
+            "时令"
+          ],
+          "note": "此处作动词，意为“派、派遣”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            5,
+            9
+          ],
+          "term": "之于丁氏",
+          "point_type": "jushi",
+          "correct_translation": "向丁氏（询问）此事",
+          "distractors": [
+            "从丁氏那里",
+            "对丁氏的",
+            "因为丁氏"
+          ],
+          "note": "介词结构后置，正常语序为“于丁氏问之”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            12,
+            13
+          ],
+          "term": "对",
+          "point_type": "shici",
+          "correct_translation": "回答",
+          "distractors": [
+            "面对",
+            "正确",
+            "核对"
+          ],
+          "note": "古文中“对曰”固定表示“回答说”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            20,
+            21
+          ],
+          "term": "使",
+          "point_type": "huoyong",
+          "correct_translation": "使唤、劳力",
+          "distractors": [
+            "出使",
+            "派遣",
+            "让、使"
+          ],
+          "note": "动词作名词，指“一个人的劳力、使唤”。"
+        }
+      ],
+      "source": {
+        "work": "穿井得一人",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "宋君令人问之于丁氏，丁氏对曰：“得一人之使，非得一人于井中也。”",
+      "audio_key": "d_trans_chuanjingdeyiren_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_jiezishu_001",
+      "source_text": "夫学须静也，才须学也，非学无以广才，非志无以成学。",
+      "reference_translation": "学习必须静心专一，才干来自学习，不学习就无法增长才干，没有志向就无法在学业上有所成就。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "夫",
+          "point_type": "xuci",
+          "correct_translation": "句首发语词（不译）",
+          "distractors": [
+            "大丈夫",
+            "那个人",
+            "夫君"
+          ],
+          "note": "“夫”读fú，用于句首引出议论，无实义。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            16
+          ],
+          "term": "广",
+          "point_type": "huoyong",
+          "correct_translation": "增长、扩充",
+          "distractors": [
+            "宽广",
+            "广泛",
+            "推广"
+          ],
+          "note": "形容词的使动用法，译为“使……增长”或“增长”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            20,
+            22
+          ],
+          "term": "无以",
+          "point_type": "jushi",
+          "correct_translation": "没有什么可以拿来",
+          "distractors": [
+            "无所谓",
+            "不因为",
+            "没有办法去"
+          ],
+          "note": "固定句式，意为“无法、没有什么可以拿来”。"
+        }
+      ],
+      "source": {
+        "work": "诫子书",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "夫",
+          "pinyin": "fú",
+          "note": "句首发语词读fú"
+        }
+      ],
+      "tts_text": "扶学须静也，才须学也，非学无以广才，非志无以成学。",
+      "audio_key": "d_trans_jiezishu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_chentaiqiuyuyouqixin_001",
+      "source_text": "友人便怒曰：“非人哉！与人期行，相委而去。”",
+      "reference_translation": "友人便生气地说：“真不是人啊！跟别人相约同行，却丢下我走了。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            13,
+            14
+          ],
+          "term": "期",
+          "point_type": "shici",
+          "correct_translation": "约定",
+          "distractors": [
+            "期待",
+            "期限",
+            "星期"
+          ],
+          "note": "“期行”意为“相约同行”，“期”作动词“约定”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            16,
+            17
+          ],
+          "term": "相",
+          "point_type": "xuci",
+          "correct_translation": "偏指一方（我）",
+          "distractors": [
+            "互相",
+            "看、观察",
+            "辅佐"
+          ],
+          "note": "“相”在动词前常偏指动作一方，此处指“我”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            17,
+            18
+          ],
+          "term": "委",
+          "point_type": "shici",
+          "correct_translation": "舍弃、丢下",
+          "distractors": [
+            "委托",
+            "委屈",
+            "委派"
+          ],
+          "note": "“委”在此表示“丢下、舍弃”，不要误用今义“委托”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            19,
+            20
+          ],
+          "term": "去",
+          "point_type": "gujin",
+          "correct_translation": "离开",
+          "distractors": [
+            "前往",
+            "除去",
+            "过去"
+          ],
+          "note": "古今异义词，古义为“离开”，今义多指“前往”。"
+        }
+      ],
+      "source": {
+        "work": "陈太丘与友期行",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "友人便怒曰：“非人哉！与人期行，相委而去。”",
+      "audio_key": "d_trans_chentaiqiuyuyouqixin_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_002",
+      "source_text": "子曰：“学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？”",
+      "reference_translation": "孔子说：“学习了知识然后按时温习，不是很愉快吗？有志同道合的朋友从远方来，不是很快乐吗？人家不了解我，我却不恼怒，不也是有才德的人吗？”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            12,
+            13
+          ],
+          "term": "说",
+          "point_type": "tongjia",
+          "correct_translation": "愉快、高兴",
+          "distractors": [
+            "说话",
+            "劝说",
+            "学说"
+          ],
+          "note": "通假字，同“悦”，读yuè，意为“愉快”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            16,
+            17
+          ],
+          "term": "朋",
+          "point_type": "shici",
+          "correct_translation": "志同道合的人",
+          "distractors": [
+            "普通朋友",
+            "亲朋好友",
+            "同事"
+          ],
+          "note": "古代“朋”特指志同道合、一同求学的人。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            32,
+            33
+          ],
+          "term": "愠",
+          "point_type": "shici",
+          "correct_translation": "生气、恼怒",
+          "distractors": [
+            "遗憾",
+            "忧郁",
+            "羞愧"
+          ],
+          "note": "“愠”读yùn，意为“生气、恼怒”。"
+        }
+      ],
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 12,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        },
+        {
+          "index": 32,
+          "char": "愠",
+          "pinyin": "yùn",
+          "note": "生气、恼怒读yùn"
+        }
+      ],
+      "tts_text": "子曰：“学而时习之，不亦悦乎？有朋自远方来，不亦乐乎？人不知而不运，不亦君子乎？”",
+      "audio_key": "d_trans_lunyushierzhang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_yongxue_002",
+      "source_text": "即公大兄无奕女，左将军王凝之妻也。",
+      "reference_translation": "她就是谢安大哥谢无奕的女儿，左将军王凝之的妻子。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "即",
+          "point_type": "shici",
+          "correct_translation": "就是",
+          "distractors": [
+            "立即",
+            "即使",
+            "靠近"
+          ],
+          "note": "此处作判断副词，译为“就是”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            2,
+            4
+          ],
+          "term": "大兄",
+          "point_type": "shici",
+          "correct_translation": "长兄、大哥",
+          "distractors": [
+            "尊称他人",
+            "表哥",
+            "大徒弟"
+          ],
+          "note": "指谢安的大哥谢无奕。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            15,
+            16
+          ],
+          "term": "也",
+          "point_type": "jushi",
+          "correct_translation": "判断句（……是……）",
+          "distractors": [
+            "感叹语气",
+            "反问语气",
+            "被动标志"
+          ],
+          "note": "句末“也”表判断，译出“……是……”。"
+        }
+      ],
+      "source": {
+        "work": "咏雪",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "即公大兄无奕女，左将军王凝之妻也。",
+      "audio_key": "d_trans_yongxue_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_qirenyoutian_002",
+      "source_text": "晓之者曰：“地，积块耳，充塞四虚，亡处亡块。若躇步跐蹈，终日在地上行止，奈何忧其坏？”",
+      "reference_translation": "开导他的人说：“地不过是堆积的土块罢了，填满了四面八方，没有哪个地方没有土块。你整天在地上行走踩踏，为什么还担心它会陷下去呢？”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            17,
+            18
+          ],
+          "term": "亡",
+          "point_type": "tongjia",
+          "correct_translation": "没有",
+          "distractors": [
+            "逃亡",
+            "灭亡",
+            "死亡"
+          ],
+          "note": "通假字，同“无”，读wú，意为“没有”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            22,
+            23
+          ],
+          "term": "若",
+          "point_type": "xuci",
+          "correct_translation": "你",
+          "distractors": [
+            "如果",
+            "好像",
+            "比得上"
+          ],
+          "note": "此处作第二人称代词，译为“你”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            33,
+            35
+          ],
+          "term": "行止",
+          "point_type": "gujin",
+          "correct_translation": "行动、活动",
+          "distractors": [
+            "举止风度",
+            "停下来",
+            "出行规定"
+          ],
+          "note": "古义指“行动、活动”，今义多指“举止行为”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            36,
+            38
+          ],
+          "term": "奈何",
+          "point_type": "shici",
+          "correct_translation": "为何、为什么",
+          "distractors": [
+            "怎么办",
+            "无奈",
+            "怎么对付"
+          ],
+          "note": "此处用于反问，意为“为什么、为何”。"
+        }
+      ],
+      "source": {
+        "work": "杞人忧天",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "亡",
+          "pinyin": "wú",
+          "note": "tongjia:亡→无"
+        },
+        {
+          "index": 19,
+          "char": "亡",
+          "pinyin": "wú",
+          "note": "tongjia:亡→无"
+        },
+        {
+          "index": 25,
+          "char": "跐",
+          "pinyin": "cǐ",
+          "note": "踩、踏读cǐ"
+        }
+      ],
+      "tts_text": "晓之者曰：“地，积块耳，充塞四虚，无处无块。若躇步此蹈，终日在地上行止，奈何忧其坏？”",
+      "audio_key": "d_trans_qirenyoutian_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lang_002",
+      "source_text": "狼亦黠矣，而顷刻两毙，禽兽之变诈几何哉？",
+      "reference_translation": "狼也算狡猾了，可是一会儿两只狼都被杀死了，禽兽的诡诈手段能有多少呢？",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "黠",
+          "point_type": "shici",
+          "correct_translation": "狡猾",
+          "distractors": [
+            "凶残",
+            "聪明",
+            "敏捷"
+          ],
+          "note": "“黠”读xiá，意为“狡猾”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            6,
+            8
+          ],
+          "term": "顷刻",
+          "point_type": "shici",
+          "correct_translation": "一会儿",
+          "distractors": [
+            "立刻",
+            "片刻不停",
+            "突然"
+          ],
+          "note": "时间副词，表示“一会儿、片刻”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            14,
+            16
+          ],
+          "term": "变诈",
+          "point_type": "shici",
+          "correct_translation": "巧变诡诈",
+          "distractors": [
+            "变幻莫测",
+            "欺骗手段",
+            "反复无常"
+          ],
+          "note": "此处形容狼的诡诈手段。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            16,
+            18
+          ],
+          "term": "几何",
+          "point_type": "gujin",
+          "correct_translation": "多少",
+          "distractors": [
+            "数学学科",
+            "如何",
+            "何时"
+          ],
+          "note": "古今异义词，古义问数量，译为“多少”。"
+        }
+      ],
+      "source": {
+        "work": "狼",
+        "author": "蒲松龄",
+        "dynasty": "清",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "黠",
+          "pinyin": "xiá",
+          "note": "狡猾读xiá"
+        }
+      ],
+      "tts_text": "狼亦霞矣，而顷刻两毙，禽兽之变诈几何哉？",
+      "audio_key": "d_trans_lang_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_chuanjingdeyiren_002",
+      "source_text": "宋之丁氏，家无井而出溉汲，常一人居外。",
+      "reference_translation": "宋国有一户姓丁的人家，家里没有水井，需要出门去打水浇田，经常要有一个人专门在外面住。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            1,
+            2
+          ],
+          "term": "之",
+          "point_type": "xuci",
+          "correct_translation": "的（结构助词）",
+          "distractors": [
+            "代词，他",
+            "到、往",
+            "取消句子独立性"
+          ],
+          "note": "用于定语“宋”和中心语“丁氏”之间，译为“的”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            10,
+            11
+          ],
+          "term": "溉",
+          "point_type": "shici",
+          "correct_translation": "浇灌、灌溉",
+          "distractors": [
+            "感慨",
+            "大致",
+            "气概"
+          ],
+          "note": "动词，指挑水浇灌田地。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            11,
+            12
+          ],
+          "term": "汲",
+          "point_type": "shici",
+          "correct_translation": "从井里打水",
+          "distractors": [
+            "吸取",
+            "急切",
+            "汲取教训"
+          ],
+          "note": "本义为从井中或河中打水。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            16,
+            17
+          ],
+          "term": "居",
+          "point_type": "shici",
+          "correct_translation": "居住、待在",
+          "distractors": [
+            "居然",
+            "平时",
+            "停留、存放"
+          ],
+          "note": "此处指常年居住、留在外面打水浇田。"
+        }
+      ],
+      "source": {
+        "work": "穿井得一人",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "宋之丁氏，家无井而出溉汲，常一人居外。",
+      "audio_key": "d_trans_chuanjingdeyiren_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_maiyouweng_001",
+      "source_text": "乃取一葫芦置于地，以钱覆其口，徐以杓酌油沥之，自钱孔入，而钱不湿。",
+      "reference_translation": "于是拿出一个葫芦放在地上，用铜钱盖住它的口，慢慢地用勺子舀油滴入葫芦，油从铜钱的方孔注入，而铜钱却没有沾湿。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            11,
+            12
+          ],
+          "term": "覆",
+          "point_type": "shici",
+          "correct_translation": "盖",
+          "distractors": [
+            "倾覆",
+            "翻倒",
+            "答复"
+          ],
+          "note": "“以钱覆其口”意为“用铜钱盖住葫芦口”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            16
+          ],
+          "term": "徐",
+          "point_type": "shici",
+          "correct_translation": "慢慢地",
+          "distractors": [
+            "迅速地",
+            "渐渐地",
+            "轻轻地"
+          ],
+          "note": "“徐”作状语，表示动作“慢慢地”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            17,
+            18
+          ],
+          "term": "杓",
+          "point_type": "tongjia",
+          "correct_translation": "勺子",
+          "distractors": [
+            "木标",
+            "舀水",
+            "酌情"
+          ],
+          "note": "通假字，同“勺”，读sháo，指盛油的勺子。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            20,
+            21
+          ],
+          "term": "沥",
+          "point_type": "shici",
+          "correct_translation": "滴、注入",
+          "distractors": [
+            "过滤",
+            "倾倒",
+            "泼洒"
+          ],
+          "note": "指一滴滴地往下注入葫芦。"
+        }
+      ],
+      "source": {
+        "work": "卖油翁",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "杓",
+          "pinyin": "sháo",
+          "note": "tongjia:杓→勺"
+        }
+      ],
+      "tts_text": "乃取一葫芦置于地，以钱覆其口，徐以勺酌油沥之，自钱孔入，而钱不湿。",
+      "audio_key": "d_trans_maiyouweng_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_sunquanquanxue_001",
+      "source_text": "蒙曰：“士别三日，即更刮目相待，大兄何见事之晚乎！”",
+      "reference_translation": "吕蒙说：“有志之士分别几天，就应该重新用新的眼光来看待，长兄怎么认清事物这么晚呢！”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            10,
+            11
+          ],
+          "term": "更",
+          "point_type": "shici",
+          "correct_translation": "另、另外（重新）",
+          "distractors": [
+            "更加",
+            "改变",
+            "更替"
+          ],
+          "note": "副词，读gēng，意为“另、重新”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            11,
+            15
+          ],
+          "term": "刮目相待",
+          "point_type": "shici",
+          "correct_translation": "擦亮眼睛重新看待",
+          "distractors": [
+            "互相刮目",
+            "另眼相看嘲笑",
+            "仔细打量"
+          ],
+          "note": "指去掉旧看法，用新的眼光看待对方。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            19,
+            21
+          ],
+          "term": "见事",
+          "point_type": "shici",
+          "correct_translation": "认清事物",
+          "distractors": [
+            "看见事情",
+            "处理事务",
+            "经历世事"
+          ],
+          "note": "指对别人变化、进步的认识判断。"
+        }
+      ],
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "更",
+          "pinyin": "gēng",
+          "note": "podu:更，重新"
+        }
+      ],
+      "tts_text": "蒙曰：“士别三日，即耕刮目相待，大兄何见事之晚乎！”",
+      "audio_key": "d_trans_sunquanquanxue_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_hezhongshishou_001",
+      "source_text": "然则天下之事，但知其一，不知其二者多矣，可据理臆断欤？",
+      "reference_translation": "既然这样，那么天下的事情，只了解表面的一方面，不了解内在的另一方面的情况太多了，难道可以根据某个道理就主观地作出判断吗？",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            2
+          ],
+          "term": "然则",
+          "point_type": "xuci",
+          "correct_translation": "既然这样，那么",
+          "distractors": [
+            "然而",
+            "虽然如此",
+            "那么"
+          ],
+          "note": "古汉语连词“然”+“则”，译为“既然这样，那么”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "但",
+          "point_type": "shici",
+          "correct_translation": "只",
+          "distractors": [
+            "但是",
+            "却",
+            "不过"
+          ],
+          "note": "古今异义词，古文中“但”常作副词“只”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            23,
+            25
+          ],
+          "term": "臆断",
+          "point_type": "shici",
+          "correct_translation": "主观地判断",
+          "distractors": [
+            "随意猜测",
+            "断定事实",
+            "胡乱推理"
+          ],
+          "note": "“臆”指主观臆测，“臆断”即主观判断。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            25,
+            26
+          ],
+          "term": "欤",
+          "point_type": "xuci",
+          "correct_translation": "吗（反问语气）",
+          "distractors": [
+            "呢（感叹）",
+            "吧（推测）",
+            "啊（赞叹）"
+          ],
+          "note": "句末语气词，配合“可”构成反问语气。"
+        }
+      ],
+      "source": {
+        "work": "河中石兽",
+        "author": "纪昀",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 25,
+          "char": "欤",
+          "pinyin": "yú",
+          "note": "句末语气词读yú"
+        }
+      ],
+      "tts_text": "然则天下之事，但知其一，不知其二者多矣，可据理臆断于？",
+      "audio_key": "d_trans_hezhongshishou_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_huoban_001",
+      "source_text": "每一字皆有数印，如“之”“也”等字，每字有二十余印，以备一板内有重复者。",
+      "reference_translation": "每一个字都备有好几个字印，像“之”“也”等常用字，每个字有二十多个印模，用来防备同一版内有重复使用的字。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            5,
+            6
+          ],
+          "term": "数",
+          "point_type": "shici",
+          "correct_translation": "几个、好几个",
+          "distractors": [
+            "计算",
+            "屡次",
+            "数目"
+          ],
+          "note": "“数印”中“数”读shù，意为“几个”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            26,
+            27
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "用来",
+          "distractors": [
+            "因为",
+            "按照",
+            "凭借"
+          ],
+          "note": "表示目的的连词，译为“用来”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            27,
+            28
+          ],
+          "term": "备",
+          "point_type": "shici",
+          "correct_translation": "防备",
+          "distractors": [
+            "准备",
+            "完备",
+            "具备"
+          ],
+          "note": "“以备……有重复者”指用来防备重复用字。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            29,
+            30
+          ],
+          "term": "板",
+          "point_type": "tongjia",
+          "correct_translation": "印版",
+          "distractors": [
+            "木板",
+            "铁板",
+            "平板"
+          ],
+          "note": "通假字，同“版”，指活字排版。"
+        }
+      ],
+      "source": {
+        "work": "活板",
+        "author": "沈括",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "每一字皆有数印，如“之”“也”等字，每字有二十余印，以备一板内有重复者。",
+      "audio_key": "d_trans_huoban_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_ailianshuo_001",
+      "source_text": "予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。",
+      "reference_translation": "我认为，菊花是花中的隐士；牡丹是花中的富贵者；莲花是花中的君子。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "予",
+          "point_type": "xuci",
+          "correct_translation": "我",
+          "distractors": [
+            "给予",
+            "赞许",
+            "你"
+          ],
+          "note": "第一人称代词，相当于“我”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            1,
+            2
+          ],
+          "term": "谓",
+          "point_type": "shici",
+          "correct_translation": "认为",
+          "distractors": [
+            "称呼",
+            "告诉",
+            "说"
+          ],
+          "note": "此处表示发表观点，译为“认为”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            8,
+            10
+          ],
+          "term": "者也",
+          "point_type": "jushi",
+          "correct_translation": "判断句（……是……）",
+          "distractors": [
+            "省略句",
+            "倒装句",
+            "被动句"
+          ],
+          "note": "句末“者也”表判断，应译出“是”。"
+        }
+      ],
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "予谓菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也。",
+      "audio_key": "d_trans_ailianshuo_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_loushiming_001",
+      "source_text": "无丝竹之乱耳，无案牍之劳形。",
+      "reference_translation": "没有世俗的乐曲扰乱双耳，没有官府的公文使身体劳累。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            1,
+            3
+          ],
+          "term": "丝竹",
+          "point_type": "shici",
+          "correct_translation": "代指世俗乐曲",
+          "distractors": [
+            "丝线与竹子",
+            "竹笛乐器",
+            "琴弦与箫管"
+          ],
+          "note": "借代修辞，“丝”指弦乐、“竹”指管乐，代指乐曲。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            4,
+            5
+          ],
+          "term": "乱",
+          "point_type": "huoyong",
+          "correct_translation": "使……扰乱",
+          "distractors": [
+            "混乱",
+            "杂乱",
+            "违背"
+          ],
+          "note": "形容词的使动用法，译为“使……扰乱”或“扰乱”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            8,
+            10
+          ],
+          "term": "案牍",
+          "point_type": "shici",
+          "correct_translation": "官府的公文",
+          "distractors": [
+            "桌案书卷",
+            "审判文书",
+            "书信"
+          ],
+          "note": "指官府办公用的文书。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            11,
+            13
+          ],
+          "term": "劳形",
+          "point_type": "huoyong",
+          "correct_translation": "使身体劳累",
+          "distractors": [
+            "劳累的身形",
+            "体力劳动",
+            "形状丑陋"
+          ],
+          "note": "“劳”使动，“形”指身体、形体。"
+        }
+      ],
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "无丝竹之乱耳，无案牍之劳形。",
+      "audio_key": "d_trans_loushiming_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_maiyouweng_002",
+      "source_text": "尝射于家圃，有卖油翁释担而立，睨之久而不去。",
+      "reference_translation": "（他）曾经在自家的园子里射箭，有个卖油的老翁放下担子站着，斜着眼看他，很久都不离开。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "尝",
+          "point_type": "shici",
+          "correct_translation": "曾经",
+          "distractors": [
+            "品尝",
+            "尝试",
+            "经常"
+          ],
+          "note": "时间副词，古文中常表示“曾经”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            10,
+            11
+          ],
+          "term": "释",
+          "point_type": "shici",
+          "correct_translation": "放下",
+          "distractors": [
+            "解释",
+            "释放",
+            "消除"
+          ],
+          "note": "“释担”即“放下担子”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            15,
+            16
+          ],
+          "term": "睨",
+          "point_type": "shici",
+          "correct_translation": "斜着眼看",
+          "distractors": [
+            "瞪眼看",
+            "偷偷看",
+            "仔细看"
+          ],
+          "note": "“睨”读nì，神态动词，意为“斜着眼看”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            20,
+            21
+          ],
+          "term": "去",
+          "point_type": "gujin",
+          "correct_translation": "离开",
+          "distractors": [
+            "前往",
+            "除去",
+            "走开去办"
+          ],
+          "note": "古今异义词，古义为“离开”。"
+        }
+      ],
+      "source": {
+        "work": "卖油翁",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 15,
+          "char": "睨",
+          "pinyin": "nì",
+          "note": "斜着眼看读nì"
+        }
+      ],
+      "tts_text": "尝射于家圃，有卖油翁释担而立，逆之久而不去。",
+      "audio_key": "d_trans_maiyouweng_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_sunquanquanxue_002",
+      "source_text": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "reference_translation": "等到鲁肃经过寻阳，和吕蒙谈论议事，非常吃惊地说：“你现在的才干和谋略，不再是过去那个吴县的阿蒙了！”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "及",
+          "point_type": "shici",
+          "correct_translation": "等到",
+          "distractors": [
+            "涉及",
+            "比得上",
+            "以及"
+          ],
+          "note": "此处作时间连词，表示“等到”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            17,
+            18
+          ],
+          "term": "卿",
+          "point_type": "shici",
+          "correct_translation": "你（古代平辈间称呼）",
+          "distractors": [
+            "宰相",
+            "爱卿（专指臣）",
+            "先生"
+          ],
+          "note": "古代君对臣或朋友间的亲切称呼，译为“你”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            23,
+            25
+          ],
+          "term": "非复",
+          "point_type": "shici",
+          "correct_translation": "不再是",
+          "distractors": [
+            "不像",
+            "不是",
+            "没有回复"
+          ],
+          "note": "“复”意为“再”，“非复”即“不再是”。"
+        }
+      ],
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "及鲁肃过寻阳，与蒙论议，大惊曰：“卿今者才略，非复吴下阿蒙！”",
+      "audio_key": "d_trans_sunquanquanxue_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_hezhongshishou_002",
+      "source_text": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "reference_translation": "过了十多年，和尚们募集钱财重修寺庙，在河水中寻找那两只石兽，竟然找不到，便认为石兽顺着水流冲到下游去了。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "阅",
+          "point_type": "shici",
+          "correct_translation": "经过、经历",
+          "distractors": [
+            "阅读",
+            "检阅",
+            "翻看"
+          ],
+          "note": "“阅十余岁”指“经过十多年”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            18
+          ],
+          "term": "于水中",
+          "point_type": "jushi",
+          "correct_translation": "在水中（状语后置）",
+          "distractors": [
+            "向水中",
+            "比水中",
+            "从水中出来"
+          ],
+          "note": "介词结构后置，正常语序为“于水中求二石兽”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            19,
+            20
+          ],
+          "term": "竟",
+          "point_type": "shici",
+          "correct_translation": "终究、竟然",
+          "distractors": [
+            "完成",
+            "毕竟",
+            "竟然能"
+          ],
+          "note": "副词，在此表“终究、终于”或“竟然”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            24,
+            26
+          ],
+          "term": "以为",
+          "point_type": "gujin",
+          "correct_translation": "认为",
+          "distractors": [
+            "自以为是",
+            "把……当作",
+            "因为"
+          ],
+          "note": "此处省去宾语，意思是“认为（石兽）……”。"
+        }
+      ],
+      "source": {
+        "work": "河中石兽",
+        "author": "纪昀",
+        "dynasty": "清",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "阅十余岁，僧募金重修，求二石兽于水中，竟不可得，以为顺流下矣。",
+      "audio_key": "d_trans_hezhongshishou_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_huoban_002",
+      "source_text": "若止印三二本，未为简易；若印数十百千本，则极为神速。",
+      "reference_translation": "如果只印两三本，不算简便；如果印几十乃至成百上千本，那就极为神速了。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "若",
+          "point_type": "xuci",
+          "correct_translation": "如果",
+          "distractors": [
+            "好像",
+            "你",
+            "比得上"
+          ],
+          "note": "假设连词，引出条件，译为“如果”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            1,
+            2
+          ],
+          "term": "止",
+          "point_type": "tongjia",
+          "correct_translation": "只、仅仅",
+          "distractors": [
+            "停止",
+            "制止",
+            "停留在"
+          ],
+          "note": "通假字，同“只”，表示范围“仅、只”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            8,
+            9
+          ],
+          "term": "为",
+          "point_type": "shici",
+          "correct_translation": "算是",
+          "distractors": [
+            "做",
+            "成为",
+            "为了"
+          ],
+          "note": "“未为简易”意为“不算简便”。"
+        }
+      ],
+      "source": {
+        "work": "活板",
+        "author": "沈括",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "若止印三二本，未为简易；若印数十百千本，则极为神速。",
+      "audio_key": "d_trans_huoban_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_ailianshuo_002",
+      "source_text": "水陆草木之花，可爱者甚蕃。",
+      "reference_translation": "水上和陆地上各种草本木本的花，值得喜爱的非常多。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            5
+          ],
+          "term": "之",
+          "point_type": "xuci",
+          "correct_translation": "的（结构助词）",
+          "distractors": [
+            "代词，它",
+            "往、到",
+            "取消句子独立性"
+          ],
+          "note": "连接定语与中心语，译为“的”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            9
+          ],
+          "term": "可爱",
+          "point_type": "gujin",
+          "correct_translation": "值得喜爱的",
+          "distractors": [
+            "讨人喜欢的",
+            "模样娇小的",
+            "容易爱上的"
+          ],
+          "note": "古文中“可爱”是双音节短语，指“值得喜爱的”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            11,
+            12
+          ],
+          "term": "蕃",
+          "point_type": "shici",
+          "correct_translation": "多",
+          "distractors": [
+            "繁茂",
+            "外国",
+            "翻倍"
+          ],
+          "note": "“蕃”读fán，形容词，意为“多”。"
+        }
+      ],
+      "source": {
+        "work": "爱莲说",
+        "author": "周敦颐",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "蕃",
+          "pinyin": "fán",
+          "note": "多读fán"
+        }
+      ],
+      "tts_text": "水陆草木之花，可爱者甚凡。",
+      "audio_key": "d_trans_ailianshuo_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_loushiming_002",
+      "source_text": "南阳诸葛庐，西蜀子云亭。",
+      "reference_translation": "（这简陋的居室）就像南阳诸葛亮的草庐、西蜀扬子云的玄亭一样。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            2
+          ],
+          "term": "南阳",
+          "point_type": "shici",
+          "correct_translation": "古地名，诸葛亮隐居处",
+          "distractors": [
+            "向南的阳光",
+            "南京附近",
+            "山南水北"
+          ],
+          "note": "此处指古南阳郡，诸葛亮曾在此隐居。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            4,
+            5
+          ],
+          "term": "庐",
+          "point_type": "shici",
+          "correct_translation": "草庐、简陋的居室",
+          "distractors": [
+            "宫殿",
+            "客栈",
+            "书院"
+          ],
+          "note": "诸葛亮躬耕时的茅屋，作者借以自况陋室。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            8,
+            10
+          ],
+          "term": "子云",
+          "point_type": "shici",
+          "correct_translation": "西汉文学家扬雄",
+          "distractors": [
+            "紫色的云",
+            "蜀地仙人",
+            "唐代诗人"
+          ],
+          "note": "“子云”是西汉扬雄的字，非实指云彩。"
+        }
+      ],
+      "source": {
+        "work": "陋室铭",
+        "author": "刘禹锡",
+        "dynasty": "唐",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "南阳诸葛庐，西蜀子云亭。",
+      "audio_key": "d_trans_loushiming_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_sanxia_001",
+      "source_text": "或王命急宣，有时朝发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+      "reference_translation": "有时皇帝的命令要紧急传达，早晨从白帝城出发，傍晚就到了江陵，这中间相距一千二百里，即使骑着飞奔的骏马、驾着疾风，也不如这样快。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "或",
+          "point_type": "shici",
+          "correct_translation": "有时",
+          "distractors": [
+            "或者",
+            "或许",
+            "有的人"
+          ],
+          "note": "“或”在时间语境下常译为“有时”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            25,
+            26
+          ],
+          "term": "虽",
+          "point_type": "xuci",
+          "correct_translation": "即使",
+          "distractors": [
+            "虽然",
+            "纵然",
+            "尽管"
+          ],
+          "note": "古文中“虽”多表假设，译为“即使”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            27,
+            28
+          ],
+          "term": "奔",
+          "point_type": "huoyong",
+          "correct_translation": "飞奔的马",
+          "distractors": [
+            "奔跑",
+            "逃跑",
+            "疾驰"
+          ],
+          "note": "动词作名词，指“飞奔的骏马”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            33,
+            34
+          ],
+          "term": "疾",
+          "point_type": "shici",
+          "correct_translation": "快",
+          "distractors": [
+            "疾病",
+            "痛恨",
+            "猛烈"
+          ],
+          "note": "“不以疾也”意为“不如这样快”。"
+        }
+      ],
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 8,
+          "char": "朝",
+          "pinyin": "zhāo",
+          "note": "podu:朝"
+        }
+      ],
+      "tts_text": "或王命急宣，有时招发白帝，暮到江陵，其间千二百里，虽乘奔御风，不以疾也。",
+      "audio_key": "d_trans_sanxia_001",
+      "verified": true
+    }
+  ]
+}

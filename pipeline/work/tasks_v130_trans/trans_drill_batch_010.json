@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_010",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_010.json",
+  "drill_count": 25,
+  "textbook_count": 0,
+  "extracurricular_count": 25,
+  "items": [
+    {
+      "drill_id": "d_trans_zhanguoce_007",
+      "source_text": "是公之所以外者仪而已，其实犹之不失秦也。",
+      "reference_translation_hint": "这样您疏远的不过是张蚁罢了，而实际上仍没有失去秦国的邦交。",
+      "source": {
+        "work": "战国策·韩二",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "是公之所以外者仪而已，其实犹之不失秦也。",
+      "audio_key": "d_trans_zhanguoce_007"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_014",
+      "source_text": "复叙有为之教，栖神导气之术以观之，彼犹如前，凝瞩不转。",
+      "reference_translation_hint": "阮籍又另外说到儒家的德教主张，道家凝神导气的方法，来看他的反应，他还是像原先那样，目不转睛地凝视着。",
+      "source": {
+        "work": "世说新语·栖逸",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "复叙有为之教，栖神导气之术以观之，彼犹如前，凝瞩不转。",
+      "audio_key": "d_trans_shishuoxinyu_014"
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_007",
+      "source_text": "今所以外扬此声者，谲其行人，疑之于我，我之不克，冀其折节事己耳。",
+      "reference_translation_hint": "如今所以向外宣扬出兵救辽，不过是欺骗辽东来使，使我们产生疑惧，一旦我们不能攻克，希望公孙渊向他臣服而已。",
+      "source": {
+        "work": "资治通鉴·魏纪六",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今所以外扬此声者，谲其行人，疑之于我，我之不克，冀其折节事己耳。",
+      "audio_key": "d_trans_zizhitongjian_007"
+    },
+    {
+      "drill_id": "d_trans_mengzi_013",
+      "source_text": "所以谓人皆有不忍人之心者，今人乍见孺子将入于井，皆有怵惕恻隐之心。",
+      "reference_translation_hint": "之所以说每个人都有怜悯体恤别人的心，是因为，如果今天有人突然看见一个小孩要掉进井里面去了，都会有担忧恐惧的恻隐之心。",
+      "source": {
+        "work": "孟子·公孙丑上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "所以谓人皆有不忍人之心者，今人乍见孺子将入于井，皆有怵惕恻隐之心。",
+      "audio_key": "d_trans_mengzi_013"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_013",
+      "source_text": "则汤、武之所以王，齐晋之所以立，非必以其君也，彼得之而后以君处之也。",
+      "reference_translation_hint": "那么成汤、武王之所以称王天下，田氏和三晋中的赵氏之所以立国，原因不一定在他们原来的君主身上，而是成汤他们得到民众拥护以后才当上君主的。",
+      "source": {
+        "work": "韩非子·难四",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "则汤、武之所以王，齐晋之所以立，非必以其君也，彼得之而后以君处之也。",
+      "audio_key": "d_trans_hanfeizi_013"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_013",
+      "source_text": "人亦然，诚有之则神应乎人矣，言岂足以谕之哉？",
+      "reference_translation_hint": "人也是如此，确实具备了，精神就能使别人感知了，言语哪能完全使人相信呢？",
+      "source": {
+        "work": "吕氏春秋·士容论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人亦然，诚有之则神应乎人矣，言岂足以谕之哉？",
+      "audio_key": "d_trans_lvshichunqiu_013"
+    },
+    {
+      "drill_id": "d_trans_shiji_008",
+      "source_text": "庞涓既事魏，得为惠王将军，而自以为能不及孙膑，乃阴使召孙膑。",
+      "reference_translation_hint": "庞涓奉事魏国以后，当上了魏惠王的将军，却知道自己的才能比不上孙膑。就秘密地把孙膑找来。",
+      "source": {
+        "work": "史记·孙子吴起列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庞涓既事魏，得为惠王将军，而自以为能不及孙膑，乃阴使召孙膑。",
+      "audio_key": "d_trans_shiji_008"
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_008",
+      "source_text": "群臣将传遽以告寡君，比其复也，君无乃勤。为仆人之未次，请除馆于舟道。",
+      "reference_translation_hint": "等到他们报告回来，君王未免太劳累了。由于仆人没有准备好宾馆，请在舟道暂设行馆。",
+      "source": {
+        "work": "左传·哀公二十一年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "群臣将传遽以告寡君，比其复也，君无乃勤。为仆人之未次，请除馆于舟道。",
+      "audio_key": "d_trans_zuozhuan_008"
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_008",
+      "source_text": "昔者先君襄主与代交地，城境封之，名曰无穷之门，所以昭后而期远也。",
+      "reference_translation_hint": "从前先君襄主的边境与代国接壤，就在边境筑城表示封疆的范围，名叫无穷之门，这是用来昭示后代希望他们开拓远地的意思。",
+      "source": {
+        "work": "战国策·赵二",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "昔者先君襄主与代交地，城境封之，名曰无穷之门，所以昭后而期远也。",
+      "audio_key": "d_trans_zhanguoce_008"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_015",
+      "source_text": "若鬼神有知，不受邪佞之诉；若其无知，诉之何益？",
+      "reference_translation_hint": "如果鬼神有知觉，就不会接受那种邪恶谄佞的祷告；如果鬼神没有知觉，向它祷告又有什么好处！",
+      "source": {
+        "work": "世说新语·贤媛",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若鬼神有知，不受邪佞之诉；若其无知，诉之何益？",
+      "audio_key": "d_trans_shishuoxinyu_015"
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_008",
+      "source_text": "今中兴之始，万姓喁喁以观陛下之政；而先王后族，非所以广德美于天下也。",
+      "reference_translation_hint": "现在中兴刚刚开始，黎民百姓无不钦慕向往，观看陛下如何治理这个国家。而陛下却首先追赠皇后的父亲为王，这不是用来在全国扩大陛下贤德的办法。",
+      "source": {
+        "work": "资治通鉴·唐纪二十四",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今中兴之始，万姓喁喁以观陛下之政；而先王后族，非所以广德美于天下也。",
+      "audio_key": "d_trans_zizhitongjian_008"
+    },
+    {
+      "drill_id": "d_trans_mengzi_014",
+      "source_text": "不知者以为为肉也。其知者以为为无礼也。",
+      "reference_translation_hint": "不知者以为孔子是为了一块祭祀的肉，知道内情的人则认为这祭祀不符合社会行为规范。",
+      "source": {
+        "work": "孟子·告子下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "不知者以为为肉也。其知者以为为无礼也。",
+      "audio_key": "d_trans_mengzi_014"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_014",
+      "source_text": "然所以废先王之教，而行贱臣之所取者，窍以为立法术，设度数，所以利民萌便众庶之道也。",
+      "reference_translation_hint": "但之所以要废除先王的礼治，而实行我的法治主张，是由于我抱定了这样的主张，即立法术、设规章，是有利于广大民众的做法。",
+      "source": {
+        "work": "韩非子·问田",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然所以废先王之教，而行贱臣之所取者，窍以为立法术，设度数，所以利民萌便众庶之道也。",
+      "audio_key": "d_trans_hanfeizi_014"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_014",
+      "source_text": "蹇叔非不能为内史廖之所为也，其义不行也。",
+      "reference_translation_hint": "蹇叔并不是不能做内史廖做的事，而是他所遵守的道义不允许这洋做。",
+      "source": {
+        "work": "吕氏春秋·不苟论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "蹇叔非不能为内史廖之所为也，其义不行也。",
+      "audio_key": "d_trans_lvshichunqiu_014"
+    },
+    {
+      "drill_id": "d_trans_shiji_009",
+      "source_text": "至秦，会庄襄王卒，李斯乃求为秦相文信侯吕不韦舍人；不韦贤之，任以为郎。",
+      "reference_translation_hint": "李斯到秦国之后，正赶上秦庄襄王去世，李斯就请求充当秦相国文信侯吕不韦的家臣；吕不韦很赏识他，任命他为郎官。",
+      "source": {
+        "work": "史记·李斯列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "至秦，会庄襄王卒，李斯乃求为秦相文信侯吕不韦舍人；不韦贤之，任以为郎。",
+      "audio_key": "d_trans_shiji_009"
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_009",
+      "source_text": "夫大国之人，令于小国，而皆获其求，将何以给之？",
+      "reference_translation_hint": "大国命令小国，如果一切要求都得到满足，将要用什么来不断地供给他们？",
+      "source": {
+        "work": "左传·昭公十六年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫大国之人，令于小国，而皆获其求，将何以给之？",
+      "audio_key": "d_trans_zuozhuan_009"
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_009",
+      "source_text": "夫国之所以不可恃者多，其变不可胜数也。",
+      "reference_translation_hint": "对别的国家不可依靠的原因是多方面的，其中的变故不可胜数。",
+      "source": {
+        "work": "战国策·魏四",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [
+        {
+          "index": 15,
+          "char": "胜",
+          "pinyin": "shēng",
+          "note": "podu:胜"
+        }
+      ],
+      "tts_text_hint": "夫国之所以不可恃者多，其变不可生数也。",
+      "audio_key": "d_trans_zhanguoce_009"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_016",
+      "source_text": "晋明帝以英武之才，犹相猜惮，乃箸戎服，骑巴賨马，赍一金马鞭，阴察军形势。",
+      "reference_translation_hint": "晋明帝纵有文才武略，也还疑惧他，于是就穿上军装，骑着良马，拿着一条金马鞭，去暗中察看王敦军队的情况。",
+      "source": {
+        "work": "世说新语·假谲",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "晋明帝以英武之才，犹相猜惮，乃箸戎服，骑巴賨马，赍一金马鞭，阴察军形势。",
+      "audio_key": "d_trans_shishuoxinyu_016"
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_009",
+      "source_text": "昔仲叔于奚有功于卫，辞邑而请繁缨，孔子以为不如多与之邑。",
+      "reference_translation_hint": "当年仲叔于奚为卫国家立了大功，他谢绝了赏赐的封地，却请求允许他享用贵族才应有的马饰。",
+      "source": {
+        "work": "资治通鉴·周纪一",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "昔仲叔于奚有功于卫，辞邑而请繁缨，孔子以为不如多与之邑。",
+      "audio_key": "d_trans_zizhitongjian_009"
+    },
+    {
+      "drill_id": "d_trans_mengzi_015",
+      "source_text": "今鲁方百里者五，子以为有王者作，则鲁在所损乎？",
+      "reference_translation_hint": "如今鲁国已经有五个方圆百里了，你以为有王者兴起，是使鲁国的封地有所减损呢？",
+      "source": {
+        "work": "孟子·告子下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今鲁方百里者五，子以为有王者作，则鲁在所损乎？",
+      "audio_key": "d_trans_mengzi_015"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_015",
+      "source_text": "以衰美之妇人事好色之丈夫，则身见疏贱，而子疑不为后，此后妃夫人之所以冀其君之死者也。",
+      "reference_translation_hint": "用色衰的妇女侍奉好色的男子，自己就会被疏远卑视，而怀疑儿子不能成为继承人，这正是后妃夫人盼望君主早死的原因。",
+      "source": {
+        "work": "韩非子·备内",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "以衰美之妇人事好色之丈夫，则身见疏贱，而子疑不为后，此后妃夫人之所以冀其君之死者也。",
+      "audio_key": "d_trans_hanfeizi_015"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_015",
+      "source_text": "于是出而为之张朝，百姓皆见之，三日而后更葬。",
+      "reference_translation_hint": "于是就把棺木挖出，给它设置帷幕，举行朝会，百姓都来谒见，三天以后才改葬。",
+      "source": {
+        "work": "吕氏春秋·开春论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "于是出而为之张朝，百姓皆见之，三日而后更葬。",
+      "audio_key": "d_trans_lvshichunqiu_015"
+    },
+    {
+      "drill_id": "d_trans_shiji_010",
+      "source_text": "须贾知之，大怒，以为雎持魏国阴事告齐，故得此馈，令雎受其牛酒，还其金。",
+      "reference_translation_hint": "须贾知道了这件事，大为恼火，认为范雎必是把他知道的魏国的秘密出卖给齐国了，所以才得到这种馈赠，于是他让范雎收下牛肉美酒之类的食品，将黄金退还回去。",
+      "source": {
+        "work": "史记·范雎蔡泽列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "须贾知之，大怒，以为雎持魏国阴事告齐，故得此馈，令雎受其牛酒，还其金。",
+      "audio_key": "d_trans_shiji_010"
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_010",
+      "source_text": "自文以来，世有衰德而暴灭宗周，以宣示其侈，诸侯之贰，不亦宜乎？",
+      "reference_translation_hint": "从文公以来，每一代都是德行衰减，而且损害、轻视王室，用来宣扬它的骄横，诸侯有三心二意，不也是应该的吗？",
+      "source": {
+        "work": "左传·昭公九年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自文以来，世有衰德而暴灭宗周，以宣示其侈，诸侯之贰，不亦宜乎？",
+      "audio_key": "d_trans_zuozhuan_010"
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_010",
+      "source_text": "至来年而王独不取于秦，王之所以事秦者，必在韩、魏之后也。",
+      "reference_translation_hint": "假如到了明年大王偏偏不能取得秦王的欢心，那么大王所用来事奉秦国的礼仪，一定是落在了韩国、魏国的后面。",
+      "source": {
+        "work": "战国策·赵三",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "至来年而王独不取于秦，王之所以事秦者，必在韩、魏之后也。",
+      "audio_key": "d_trans_zhanguoce_010"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import {
 import { normalizeDisplayCjk } from '@/core/unicode';
 import type { SinoDrillDB } from '@/db/schema';
 import type {
+  CultureDrill,
   DictationDrill,
   Entry,
   GrammarDrill,
@@ -20,11 +21,13 @@ import type {
   SealGlyph,
   Sense,
   Sentence,
+  TranslationDrill,
   Wordbook,
 } from '@/types/contracts';
 
 export const EXTRA_DICT_PACK_ID = 'extra-shuowen-dict-v1';
 export const EXTRA_EXAM_PACK_ID = 'extra-exam-v1';
+export const EXTRA_EXAM_V2_PACK_ID = 'extra-exam-v2';
 export const DEFAULT_PACK_CDN_BASE_URL = 'https://sinodrill-cdn.mteacase.dpdns.org/packs';
 const LARGE_PACK_BYTES_THRESHOLD = 8 * 1024 * 1024;
 
@@ -267,7 +270,7 @@ export async function installOrUpdatePack(
     const installedSet = new Set(installed.map((p) => p.pack_id));
     for (const dep of manifest.dependencies) {
       if (!installedSet.has(dep)) {
-        throw new Error(`请先安装前置依赖包：${dep}`);
+        throw new Error('请先下载安装基础词库后再安装此扩展包');
       }
     }
   }
@@ -362,6 +365,8 @@ export async function installOrUpdatePack(
       database.seal_glyphs,
       database.punctuation_drills,
       database.dictation_drills,
+      database.translation_drills,
+      database.culture_drills,
       database.lexicon_index,
       database.installed_packs,
       database.installed_shards,
@@ -405,6 +410,12 @@ export async function installOrUpdatePack(
       }
       if (kindsChanged.has('dictation_drills')) {
         await database.dictation_drills.where('pack_id').equals(packId).delete();
+      }
+      if (kindsChanged.has('translation_drills')) {
+        await database.translation_drills.where('pack_id').equals(packId).delete();
+      }
+      if (kindsChanged.has('culture_drills')) {
+        await database.culture_drills.where('pack_id').equals(packId).delete();
       }
 
       for (const { shard, parsed } of downloadedPayloads) {
@@ -473,6 +484,16 @@ export async function installOrUpdatePack(
           await database.dictation_drills.bulkPut(
             data.drills.map((d) => ({ ...d, pack_id: packId }))
           );
+        } else if (shard.kind === 'translation_drills') {
+          const data = parsed as { drills: Array<Omit<TranslationDrill, 'pack_id'>> };
+          await database.translation_drills.bulkPut(
+            data.drills.map((d) => ({ ...d, pack_id: packId }))
+          );
+        } else if (shard.kind === 'culture_drills') {
+          const data = parsed as { drills: Array<Omit<CultureDrill, 'pack_id'>> };
+          await database.culture_drills.bulkPut(
+            data.drills.map((d) => ({ ...d, pack_id: packId }))
+          );
         }
       }
 
@@ -496,7 +517,7 @@ export async function installOrUpdatePack(
 
 export async function uninstallPack(database: SinoDrillDB, packId: string): Promise<void> {
   if (packId === 'core-exam-v1') {
-    throw new Error('核心离线包 core-exam-v1 不可卸载');
+    throw new Error('核心词库不可卸载');
   }
 
   await database.transaction(
@@ -511,6 +532,8 @@ export async function uninstallPack(database: SinoDrillDB, packId: string): Prom
       database.seal_glyphs,
       database.punctuation_drills,
       database.dictation_drills,
+      database.translation_drills,
+      database.culture_drills,
       database.lexicon_index,
       database.installed_packs,
       database.installed_shards,
@@ -526,6 +549,8 @@ export async function uninstallPack(database: SinoDrillDB, packId: string): Prom
         database.seal_glyphs.where('pack_id').equals(packId).delete(),
         database.punctuation_drills.where('pack_id').equals(packId).delete(),
         database.dictation_drills.where('pack_id').equals(packId).delete(),
+        database.translation_drills.where('pack_id').equals(packId).delete(),
+        database.culture_drills.where('pack_id').equals(packId).delete(),
         database.lexicon_index.where('pack_id').equals(packId).delete(),
         database.installed_shards.where('pack_id').equals(packId).delete(),
         database.installed_packs.delete(packId),

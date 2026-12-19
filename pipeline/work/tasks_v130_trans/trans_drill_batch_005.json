@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_005",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_005.json",
+  "drill_count": 25,
+  "textbook_count": 25,
+  "extracurricular_count": 0,
+  "items": [
+    {
+      "drill_id": "d_trans_jiantaizongshisishu_002",
+      "source_text": "虽董之以严刑，振之以威怒，终苟免而不怀仁，貌恭而不心服。",
+      "reference_translation_hint": "即使用严酷的刑罚来督责（他们），用威风怒气来震慑（他们），（人们）最终只是苟且免于刑罚却不怀念（皇上的）仁德，表面恭敬而内心并不悦服。",
+      "source": {
+        "work": "谏太宗十思疏",
+        "author": "魏征",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "虽董之以严刑，振之以威怒，终苟免而不怀仁，貌恭而不心服。",
+      "audio_key": "d_trans_jiantaizongshisishu_002"
+    },
+    {
+      "drill_id": "d_trans_epanggongfu_002",
+      "source_text": "雷霆乍惊，宫车过也；辘辘远听，杳不知其所之也。",
+      "reference_translation_hint": "（她们）像明星闪亮，是（她们）拉开了梳妆的镜子；像绿云缭绕纷乱，是（她们）早晨在梳理发鬟；渭水涨起（一层）油腻，是（她们）泼掉的含有脂粉的洗脸水；烟斜雾横，是（她们）在焚烧椒兰等香料。雷霆般的声音忽然惊起，是宫车驶过；车声辘辘，越听越远，杳无踪影，不知道它驶到哪里去了。（宫人们）任何一小块肌肤、任何一种容貌，都娇美到了极点，久久地伫立着向远处眺望，盼望着皇帝（到来）宠幸；（有的宫人）三十六年没能见到（皇帝）。",
+      "source": {
+        "work": "阿房宫赋",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "雷霆乍惊，宫车过也；辘辘远听，杳不知其所之也。",
+      "audio_key": "d_trans_epanggongfu_002"
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_003",
+      "source_text": "曾子曰：“士不可以不弘毅，任重而道远。仁以为己任，不亦重乎？死而后已，不亦远乎？”",
+      "reference_translation_hint": "曾子说：“士人不可以不志向远大、意志坚强，因为他肩负的责任重大，路程又很遥远。把实现仁德作为自己的责任，难道不重大吗？到死才停止，难道不遥远吗？”（《泰伯》）",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "曾子曰：“士不可以不弘毅，任重而道远。仁以为己任，不亦重乎？死而后已，不亦远乎？”",
+      "audio_key": "d_trans_lunyushierzhang_003"
+    },
+    {
+      "drill_id": "d_trans_jianai_001",
+      "source_text": "必知乱之所自起，焉能治之；不知乱之所自起，则弗能治。",
+      "reference_translation_hint": "圣人是以治理天下为职业的人，必须知道混乱从哪里产生，才能治理它；不知道混乱从哪里产生，就不能治理。这就好比医生医治人的疾病一样：必须知道疾病从哪里产生，才能医治它；不知道疾病从哪里产生，就不能医治。治理混乱又何尝不是这样？必须知道混乱从哪里产生，才能治理它；不知道混乱从哪里产生，就不能治理。",
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "必知乱之所自起，焉能治之；不知乱之所自起，则弗能治。",
+      "audio_key": "d_trans_jianai_001"
+    },
+    {
+      "drill_id": "d_trans_daxuezhidao_001",
+      "source_text": "知止而后有定，定而后能静，静而后能安，安而后能虑，虑而后能得。",
+      "reference_translation_hint": "大学的宗旨，在于彰明美好的品德，在于亲近爱抚民众，在于使人达到道德的最高境界。知道要达到的“至善”境界，然后才能志向坚定；志向坚定，然后才能心不妄动；心不妄动，然后才能性情安和；性情安和，然后才能思虑周详；思虑周详，然后才能有所收获。万物都有根本和枝末，万事都有开端和终结。知道了事物的先后次序，就接近大学所讲的道理了。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "知止而后有定，定而后能静，静而后能安，安而后能虑，虑而后能得。",
+      "audio_key": "d_trans_daxuezhidao_001"
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_001",
+      "source_text": "其在道也，曰余食赘行，物或恶之，故有道者不处。",
+      "reference_translation_hint": "踮起脚跟的人反而站不稳，跨着大步的人反而走不远。自我显露的人反而不能显明，自以为是的人反而不能彰显，自我夸耀的人反而没有功劳，自高自大的人反而不能长久。从“道”的角度来看，这些急躁炫耀的行为，可以说是剩饭赘瘤，人们大都厌恶它们，所以有道的人不居于其中。（《二十四章》）",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其在道也，曰余食赘行，物或恶之，故有道者不处。",
+      "audio_key": "d_trans_laozisizhang_001"
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_004",
+      "source_text": "子曰：“克己复礼为仁。一日克己复礼，天下归仁焉。为仁由己，而由人乎哉？”",
+      "reference_translation_hint": "颜渊请教什么是仁。孔子说：“约束自己，使言行归复于礼，就是仁。一旦做到了约束自己而归复于礼，天下的人就会称许你有仁德。实行仁德在于自己，难道在于别人吗？”颜渊说：“请问实行仁德的具体条目。”孔子说：“不合礼的东西不要看，不合礼的话不要听，不合礼的话不要说，不合礼的事不要做。”颜渊说：“我虽然不聪敏，也一定遵照您这些话去实行。”（《颜渊》）",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "子曰：“克己复礼为仁。一日克己复礼，天下归仁焉。为仁由己，而由人乎哉？”",
+      "audio_key": "d_trans_lunyushierzhang_004"
+    },
+    {
+      "drill_id": "d_trans_jianai_002",
+      "source_text": "圣人以治天下为事者也，不可不察乱之所自起。",
+      "reference_translation_hint": "圣人是以治理天下为职业的人，不可不考察混乱从哪里产生。",
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "圣人以治天下为事者也，不可不察乱之所自起。",
+      "audio_key": "d_trans_jianai_002"
+    },
+    {
+      "drill_id": "d_trans_daxuezhidao_002",
+      "source_text": "自天子以至于庶人，壹是皆以修身为本。",
+      "reference_translation_hint": "从天子直到平民百姓，一律都要把修养品性作为根本。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自天子以至于庶人，壹是皆以修身为本。",
+      "audio_key": "d_trans_daxuezhidao_002"
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_002",
+      "source_text": "故有之以为利，无之以为用。",
+      "reference_translation_hint": "三十根辐条汇集到一根毂中，正因为毂中间是空的，所以车才能起作用。揉和黏土制作器皿，正因为器皿中间是空的，所以器皿才能起作用。开凿门窗建造房屋，正因为房屋中间是空的，所以房屋才能起作用。因此，“有”带给人便利，“无”发挥了作用。（《十一章》）",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故有之以为利，无之以为用。",
+      "audio_key": "d_trans_laozisizhang_002"
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_005",
+      "source_text": "子曰：“质胜文则野，文胜质则史。文质彬彬，然后君子。”",
+      "reference_translation_hint": "孔子说：“质朴超过文采就会粗野鄙陋，文采超过质朴就会虚饰浮夸。文采和质朴配合适当，这样之后才能成为君子。”（《雍也》）",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "子曰：“质胜文则野，文胜质则史。文质彬彬，然后君子。”",
+      "audio_key": "d_trans_lunyushierzhang_005"
+    },
+    {
+      "drill_id": "d_trans_jianai_003",
+      "source_text": "故圣人以治天下为事者，恶得不禁恶而劝爱？",
+      "reference_translation_hint": "所以圣人是以治理天下为职业的人，怎么能不禁止互相憎恶而鼓励相爱呢？所以天下的人普遍相爱就安定，互相憎恶就混乱。所以墨子说：“不能不鼓励爱别人（的道理），就在于此。”",
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故圣人以治天下为事者，恶得不禁恶而劝爱？",
+      "audio_key": "d_trans_jianai_003"
+    },
+    {
+      "drill_id": "d_trans_daxuezhidao_003",
+      "source_text": "大学之道，在明明德，在亲民，在止于至善。",
+      "reference_translation_hint": "大学的宗旨，在于彰明美好的品德，在于亲近爱抚民众，在于使人达到道德的最高境界。知道要达到的“至善”境界，然后才能志向坚定；志向坚定，然后才能心不妄动；心不妄动，然后才能性情安和；性情安和，然后才能思虑周详；思虑周详，然后才能有所收获。万物都有根本和枝末，万事都有开端和终结。知道了事物的先后次序，就接近大学所讲的道理了。",
+      "source": {
+        "work": "大学之道",
+        "author": "《礼记》",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "大学之道，在明明德，在亲民，在止于至善。",
+      "audio_key": "d_trans_daxuezhidao_003"
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_003",
+      "source_text": "是以圣人无为，故无败；无执，故无失。",
+      "reference_translation_hint": "因此圣人顺应自然而不妄为，所以不会招致失败；不强行把持，所以不会失去。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "是以圣人无为，故无败；无执，故无失。",
+      "audio_key": "d_trans_laozisizhang_003"
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_006",
+      "source_text": "子曰：“非礼勿视，非礼勿听，非礼勿言，非礼勿动。”",
+      "reference_translation_hint": "颜渊请教什么是仁。孔子说：“约束自己，使言行归复于礼，就是仁。一旦做到了约束自己而归复于礼，天下的人就会称许你有仁德。实行仁德在于自己，难道在于别人吗？”颜渊说：“请问实行仁德的具体条目。”孔子说：“不合礼的东西不要看，不合礼的话不要听，不合礼的话不要说，不合礼的事不要做。”颜渊说：“我虽然不聪敏，也一定遵照您这些话去实行。”（《颜渊》）",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "子曰：“非礼勿视，非礼勿听，非礼勿言，非礼勿动。”",
+      "audio_key": "d_trans_lunyushierzhang_006"
+    },
+    {
+      "drill_id": "d_trans_jianai_004",
+      "source_text": "若使天下兼相爱，爱人若爱其身，犹有不孝者乎？",
+      "reference_translation_hint": "假使天下的人都普遍相爱，爱别人就像爱自己一样，还会有不孝顺的人吗？",
+      "source": {
+        "work": "兼爱",
+        "author": "墨子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若使天下兼相爱，爱人若爱其身，犹有不孝者乎？",
+      "audio_key": "d_trans_jianai_004"
+    },
+    {
+      "drill_id": "d_trans_laozisizhang_004",
+      "source_text": "其安易持，其未兆易谋；其脆易泮，其微易散。",
+      "reference_translation_hint": "事物安稳的时候容易持守，事变还没有征兆的时候容易图谋；事物脆弱的时候容易分解，事物细微的时候容易消散。",
+      "source": {
+        "work": "老子四章",
+        "author": "老子及道家后学",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其安易持，其未兆易谋；其脆易泮，其微易散。",
+      "audio_key": "d_trans_laozisizhang_004"
+    },
+    {
+      "drill_id": "d_trans_lunyushierzhang_007",
+      "source_text": "子曰：“其恕乎！己所不欲，勿施于人。”",
+      "reference_translation_hint": "子贡问道：“有没有一个字可以终身奉行的？”孔子说：“那大概就是‘恕’吧！自己不愿意的事情，不要强加给别人。”（《卫灵公》）",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_opt1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt1"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "子曰：“其恕乎！己所不欲，勿施于人。”",
+      "audio_key": "d_trans_lunyushierzhang_007"
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_001",
+      "source_text": "原庄宗之所以得天下，与其所以失之者，可以知之矣。",
+      "reference_translation_hint": "唉！国家兴盛与衰亡的道理，虽然说是天命，难道不也是人为的吗！推究庄宗得到天下和失去天下的原因，就可以明白这个道理了。",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "原庄宗之所以得天下，与其所以失之者，可以知之矣。",
+      "audio_key": "d_trans_wudaishilingguanchua_001"
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_001",
+      "source_text": "及见贾生吊之，又怪屈原以彼其材游诸侯，何国不容，而自令若是。",
+      "reference_translation_hint": "太史公说：我读《离骚》《天问》《招魂》《哀郢》，为屈原的志向不能实现而悲伤。到长沙，经过屈原自沉的深渊，未尝不流下眼泪，追想他的为人。等到看见贾谊凭吊屈原的文章，又责怪屈原凭着那样出众的才能去游说诸侯，哪个国家容不下他呢，却让自己落得这样的结局。（后来）读了《鵩鸟赋》，（看到贾谊）把生和死同等看待，把弃官和任职看得很轻，我又茫然若有所失了。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "及见贾生吊之，又怪屈原以彼其材游诸侯，何国不容，而自令若是。",
+      "audio_key": "d_trans_quyuanliezhuan_001"
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_001",
+      "source_text": "左伊秩訾曰：“即谋单于，何以复加？宜皆降之。”",
+      "reference_translation_hint": "单于派卫律审理这个案件。张胜听到这个消息，担心以前（与虞常）说的话泄露，把情况告诉了苏武。苏武说：“事情到了这个地步，一定会牵连到我。受到侮辱才死，更加对不起国家！”想要自杀，张胜、常惠一起制止了他。虞常果然供出了张胜。单于大怒，召集贵族们商议，想杀掉汉朝使者。左伊秩訾说：“（他们）如果是谋杀单于，又该用什么更重的处罚呢？应当都让他们投降。”",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [
+        {
+          "index": 9,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 10,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text_hint": "左伊秩訾曰：“即谋蝉于，何以复加？宜皆降之。”",
+      "audio_key": "d_trans_suwuchuan_001"
+    },
+    {
+      "drill_id": "d_trans_guoqinlun_001",
+      "source_text": "然后践华为城，因河为池，据亿丈之城，临不测之渊，以为固。",
+      "reference_translation_hint": "此后，凭借华山当作城墙，凭借黄河当作护城河，占据亿丈高的城墙，下临深不可测的护城河，把这些作为险固（的屏障）。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然后践华为城，因河为池，据亿丈之城，临不测之渊，以为固。",
+      "audio_key": "d_trans_guoqinlun_001"
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_002",
+      "source_text": "夫祸患常积于忽微，而智勇多困于所溺，岂独伶人也哉！",
+      "reference_translation_hint": "正当他强盛的时候，全天下的豪杰，没有谁能同他争锋；等到他衰败的时候，几十个伶人围困他，（他）就身死国灭，被天下人耻笑。祸患常常是从细微的小事积累起来的，而智勇双全的人又大多被所沉溺的人（或事物）困扰，难道仅仅是伶人（才如此）吗！",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫祸患常积于忽微，而智勇多困于所溺，岂独伶人也哉！",
+      "audio_key": "d_trans_wudaishilingguanchua_002"
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_002",
+      "source_text": "濯淖污泥之中，蝉蜕于浊秽，以浮游尘埃之外，不获世之滋垢，皭然泥而不滓者也。",
+      "reference_translation_hint": "他虽身处污泥浊水之中，却像蝉脱壳那样摆脱污秽，浮游于尘埃之外，不沾染尘世的污垢，皎洁得不曾被污泥染黑、不被浊世玷辱。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "濯淖污泥之中，蝉蜕于浊秽，以浮游尘埃之外，不获世之滋垢，皭然泥而不滓者也。",
+      "audio_key": "d_trans_quyuanliezhuan_002"
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_002",
+      "source_text": "武帝嘉其义，乃遣武以中郎将使持节送匈奴使留在汉者，因厚赂单于，答其善意。",
+      "reference_translation_hint": "汉武帝赞许他这种合乎情理的做法，于是派苏武以中郎将的身份出使，持节护送扣留在汉朝的匈奴使者回国，趁机送给单于丰厚的礼物，答谢他的好意。",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [
+        {
+          "index": 28,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 29,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text_hint": "武帝嘉其义，乃遣武以中郎将使持节送匈奴使留在汉者，因厚赂蝉于，答其善意。",
+      "audio_key": "d_trans_suwuchuan_002"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 const JUNIOR_VOLUMES = ['g7a', 'g7b', 'g8a', 'g8b', 'g9a', 'g9b'] as const;
 const SENIOR_VOLUMES = ['hs_req1', 'hs_req2', 'hs_opt1', 'hs_opt2', 'hs_opt3'] as const;
 
-export function PassagesPage() {
+export function PassagesPage({ embedded = false }: { embedded?: boolean } = {}) {
   const { registry, installPack, progress } = usePackBootstrap();
   const [stageTab, setStageTab] = useState<'all' | 'junior' | 'senior'>('all');
   const [volumeFilter, setVolumeFilter] = useState<string>('all');
@@ -98,26 +98,28 @@ export function PassagesPage() {
     }
   };
 
-  return (
-    <AppShell wideDesktop>
-      <header className="sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm px-4 pt-4 pb-3 space-y-2.5 border-b border-[var(--sd-divider)]">
-        <div className="flex items-center justify-between gap-2">
-          <h1 className="text-base sm:text-lg font-bold font-reading whitespace-nowrap">
-            统编版初高中课文精读
-          </h1>
-          <div className="flex items-center gap-2 shrink-0">
-            <Link
-              to="/bookmarks"
-              className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1 whitespace-nowrap"
-            >
-              <Bookmark className="w-3 h-3" />
-              收藏夹（{bookmarksCount ?? 0}）
-            </Link>
-            <span className="text-xs text-[var(--sd-text-muted)] tabular-nums hidden sm:inline whitespace-nowrap">
-              已安装 {passages?.length ?? 0} 篇
-            </span>
+  const content = (
+    <>
+      <header className={`${embedded ? 'px-4 sm:px-6 pt-3 pb-3 space-y-2.5 border-b border-[var(--sd-divider)]' : 'sticky top-0 z-30 bg-[var(--sd-background)]/95 backdrop-blur-sm px-4 pt-4 pb-3 space-y-2.5 border-b border-[var(--sd-divider)]'}`}>
+        {!embedded && (
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="text-base sm:text-lg font-bold font-reading whitespace-nowrap">
+              课文精读
+            </h1>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                to="/bookmarks"
+                className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full inline-flex items-center gap-1 whitespace-nowrap"
+              >
+                <Bookmark className="w-3 h-3" />
+                收藏夹（{bookmarksCount ?? 0}）
+              </Link>
+              <span className="text-xs text-[var(--sd-text-muted)] tabular-nums hidden sm:inline whitespace-nowrap">
+                已安装 {passages?.length ?? 0} 篇
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Passage Search */}
         <div className="relative">
@@ -312,6 +314,9 @@ export function PassagesPage() {
           </section>
         )}
       </main>
-    </AppShell>
+    </>
   );
+
+  if (embedded) return content;
+  return <AppShell wideDesktop>{content}</AppShell>;
 }

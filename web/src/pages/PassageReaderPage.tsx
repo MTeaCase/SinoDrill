@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { recordReadPassage } from '@/core/badges';
 import { getGrammarTagLabel, getTextbookFullLabel } from '@/core/labels';
 import {
   getSavedReaderFontSize,
@@ -93,6 +94,12 @@ export function PassageReaderPage() {
   const { passageId } = useParams<{ passageId: string }>();
   const navigate = useNavigate();
   const { registry } = usePackBootstrap();
+
+  useEffect(() => {
+    if (passageId) {
+      recordReadPassage(passageId);
+    }
+  }, [passageId]);
 
   const passageQuery = useLiveQuery(async () => {
     if (!passageId) return { status: 'missing' as const, passage: null };

@@ -2,12 +2,10 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   BarChart3,
-  Bookmark,
   BookOpen,
-  FileText,
-  GitFork,
-  Library,
-  Settings,
+  GraduationCap,
+  Search,
+  User,
 } from 'lucide-react';
 
 interface AppShellProps {
@@ -18,16 +16,11 @@ interface AppShellProps {
 }
 
 const NAV_ITEMS = [
-  { to: '/', label: '刷题', desktopLabel: '刷题看板', icon: BookOpen, end: true },
-  { to: '/lexicon', label: '字源', desktopLabel: '说文字源库', icon: GitFork, end: false },
-  { to: '/passages', label: '课文', desktopLabel: '课文精读', icon: FileText, end: false },
-  { to: '/packs', label: '词书', desktopLabel: '词书与分册', icon: Library, end: false },
-  { to: '/stats', label: '统计', desktopLabel: '统计与错题', icon: BarChart3, end: false },
-];
-
-const SECONDARY_DESKTOP_NAV = [
-  { to: '/bookmarks', desktopLabel: '生词收藏夹', icon: Bookmark, end: false },
-  { to: '/settings', desktopLabel: '设置与云同步', icon: Settings, end: false },
+  { to: '/', label: '练习', desktopLabel: '练习', icon: BookOpen, end: true },
+  { to: '/learn', label: '学习', desktopLabel: '学习', icon: GraduationCap, end: false },
+  { to: '/lexicon', label: '词典', desktopLabel: '词典', icon: Search, end: false },
+  { to: '/stats', label: '统计', desktopLabel: '统计', icon: BarChart3, end: false },
+  { to: '/me', label: '我的', desktopLabel: '我的', icon: User, end: false },
 ];
 
 export function AppShell({
@@ -63,7 +56,7 @@ export function AppShell({
               <div className="min-w-0">
                 <div className="text-sm font-bold tracking-tight truncate">SinoDrill 文言精练</div>
                 <div className="text-[11px] text-[var(--sd-text-muted)] truncate">
-                  初高中一体化工作台
+                  初高中文言学习
                 </div>
               </div>
             </div>
@@ -90,29 +83,11 @@ export function AppShell({
             </nav>
           </div>
 
-          <nav
-            className="pt-4 border-t border-[var(--sd-divider)] space-y-1"
-            aria-label="桌面工具导航"
-          >
-            {SECONDARY_DESKTOP_NAV.map(({ to, desktopLabel, icon: Icon, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2 text-xs font-medium transition-all ${
-                    isActive
-                      ? 'bg-[var(--sd-primary-container)] text-[var(--sd-on-primary-container)] font-semibold'
-                      : 'text-[var(--sd-text-secondary)] hover:bg-[var(--sd-surface-variant)]/70 hover:text-[var(--sd-text-primary)]'
-                  }`
-                }
-                style={{ borderRadius: 'var(--sd-radius-md)' }}
-              >
-                <Icon className="w-4 h-4 shrink-0" strokeWidth={1.8} />
-                <span>{desktopLabel}</span>
-              </NavLink>
-            ))}
-          </nav>
+          <div className="px-3 pt-4 border-t border-[var(--sd-divider)] text-[11px] text-[var(--sd-text-muted)] leading-relaxed">
+            离线优先 · 零广告
+            <br />
+            数据默认仅保存在本机
+          </div>
         </aside>
       )}
 

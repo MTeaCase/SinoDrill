@@ -123,7 +123,9 @@
         "seal_glyphs": { "type": "integer", "minimum": 0 },
         "audio_clips": { "type": "integer", "minimum": 0 },
         "punctuation_drills": { "type": "integer", "minimum": 0 },
-        "dictation_drills": { "type": "integer", "minimum": 0 }
+        "dictation_drills": { "type": "integer", "minimum": 0 },
+        "translation_drills": { "type": "integer", "minimum": 0 },
+        "culture_drills": { "type": "integer", "minimum": 0 }
       }
     },
     "shards": {
@@ -167,7 +169,9 @@
             "audio_index",
             "audio_bundle",
             "punctuation_drills",
-            "dictation_drills"
+            "dictation_drills",
+            "translation_drills",
+            "culture_drills"
           ]
         },
         "file": {

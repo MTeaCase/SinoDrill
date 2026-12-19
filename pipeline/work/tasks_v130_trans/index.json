@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_dir_expected": "pipeline/work/enriched_v130_trans/",
+  "summary": {
+    "total_drills": 250,
+    "batch_size": 25,
+    "batch_count": 10,
+    "textbook_total": 150,
+    "textbook_junior": 70,
+    "textbook_senior": 80,
+    "extracurricular_total": 100,
+    "extracurricular_junior_accessible": 25,
+    "extracurricular_senior": 75,
+    "textbook_by_volume": {
+      "g7a": 12,
+      "g7b": 12,
+      "g8a": 12,
+      "g8b": 12,
+      "g9a": 10,
+      "g9b": 12,
+      "hs_opt1": 16,
+      "hs_opt2": 16,
+      "hs_opt3": 16,
+      "hs_req1": 16,
+      "hs_req2": 16
+    },
+    "extracurricular_by_book": {
+      "世说新语": 16,
+      "韩非子": 15,
+      "吕氏春秋": 15,
+      "孟子": 15,
+      "史记": 10,
+      "左传": 10,
+      "战国策": 10,
+      "资治通鉴": 9
+    }
+  },
+  "batches": [
+    {
+      "batch_id": "trans_drill_batch_001",
+      "file": "trans_drill_batch_001.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "trans_drill_batch_002",
+      "file": "trans_drill_batch_002.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "trans_drill_batch_003",
+      "file": "trans_drill_batch_003.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "trans_drill_batch_004",
+      "file": "trans_drill_batch_004.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "trans_drill_batch_005",
+      "file": "trans_drill_batch_005.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "trans_drill_batch_006",
+      "file": "trans_drill_batch_006.json",
+      "drill_count": 25,
+      "textbook_count": 25,
+      "extracurricular_count": 0
+    },
+    {
+      "batch_id": "trans_drill_batch_007",
+      "file": "trans_drill_batch_007.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    },
+    {
+      "batch_id": "trans_drill_batch_008",
+      "file": "trans_drill_batch_008.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    },
+    {
+      "batch_id": "trans_drill_batch_009",
+      "file": "trans_drill_batch_009.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    },
+    {
+      "batch_id": "trans_drill_batch_010",
+      "file": "trans_drill_batch_010.json",
+      "drill_count": 25,
+      "textbook_count": 0,
+      "extracurricular_count": 25
+    }
+  ]
+}

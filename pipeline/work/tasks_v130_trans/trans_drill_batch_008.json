@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_008",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_008.json",
+  "drill_count": 25,
+  "textbook_count": 0,
+  "extracurricular_count": 25,
+  "items": [
+    {
+      "drill_id": "d_trans_shiji_001",
+      "source_text": "夫燕之所以不犯寇被甲兵者，以赵之为蔽其南也。",
+      "reference_translation_hint": "燕国之所以不遭受敌人的侵犯，是因为赵国是燕国在南方的屏障。",
+      "source": {
+        "work": "史记·苏秦列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫燕之所以不犯寇被甲兵者，以赵之为蔽其南也。",
+      "audio_key": "d_trans_shiji_001"
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_001",
+      "source_text": "以礼防民，犹或逾之。今大夫曰，死而弃之，是弃礼也。其何以为诸侯主？",
+      "reference_translation_hint": "用礼仪来防止百姓，还恐怕有所逾越，现在您说 死了就丢弃他 ，这是丢掉礼仪，还怎么能当诸侯的盟主？",
+      "source": {
+        "work": "左传·哀公十五年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "以礼防民，犹或逾之。今大夫曰，死而弃之，是弃礼也。其何以为诸侯主？",
+      "audio_key": "d_trans_zuozhuan_001"
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_001",
+      "source_text": "今君以所事善平原君者，为恶于秦也；而善平原君乃所以恶于秦也。",
+      "reference_translation_hint": "如今您所以对平原君很好，是因为您被秦国憎恨；而亲近平原君才是您被秦国憎恨的原因，希望您仔细考虑这件事。",
+      "source": {
+        "work": "战国策·韩三",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今君以所事善平原君者，为恶于秦也；而善平原君乃所以恶于秦也。",
+      "audio_key": "d_trans_zhanguoce_001"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_008",
+      "source_text": "吾所以积年不告汝者，王氏门强，汝兄弟尚幼，不欲使此声著，盖以避祸耳！",
+      "reference_translation_hint": "我这么多年没告诉你们，是因为王家人势力强盛，你们哥俩又还小。我不想把这事张扬开来，是为躲避祸患罢了。",
+      "source": {
+        "work": "世说新语·仇隙",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "吾所以积年不告汝者，王氏门强，汝兄弟尚幼，不欲使此声著，盖以避祸耳！",
+      "audio_key": "d_trans_shishuoxinyu_008"
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_001",
+      "source_text": "若今制遂行，富人之赀自倍，贫者弥增其困，惧非所以使之均壹也。",
+      "reference_translation_hint": "如果我们实行这个以一个大钱当二个小钱花的办法，富人的财物自然会成倍增加，贫苦百姓则会更加贫困起来，这样做恐怕并不是我们要使社会达到贫富均衡的好办法。",
+      "source": {
+        "work": "资治通鉴·宋纪七",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "若今制遂行，富人之赀自倍，贫者弥增其困，惧非所以使之均壹也。",
+      "audio_key": "d_trans_zizhitongjian_001"
+    },
+    {
+      "drill_id": "d_trans_mengzi_007",
+      "source_text": "不以舜之所以事尧事君，不敬其君者也；不以尧之所以治民，贼其民者也。",
+      "reference_translation_hint": "不以舜之所以侍奉尧的作为来侍奉君主，就是不尊敬自己的国君；不以尧之所以治理民众的作为来治理百姓，就是残害自己的百姓。",
+      "source": {
+        "work": "孟子·离娄上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "不以舜之所以事尧事君，不敬其君者也；不以尧之所以治民，贼其民者也。",
+      "audio_key": "d_trans_mengzi_007"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_007",
+      "source_text": "夫虎之所以能服狗者，爪牙也。使虎释其爪牙而使狗用之，则虎反服于狗矣。",
+      "reference_translation_hint": "老虎能制服狗，靠的是爪牙；假使老虎去掉它的爪牙而让狗使用，那么老虎反而会被狗所制服。",
+      "source": {
+        "work": "韩非子·二柄",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫虎之所以能服狗者，爪牙也。使虎释其爪牙而使狗用之，则虎反服于狗矣。",
+      "audio_key": "d_trans_hanfeizi_007"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_007",
+      "source_text": "亡国之音不得至于庙，亡国之社不得见于天，亡国之器陈于廷，所以为戒。",
+      "reference_translation_hint": "亡国的音乐不准进入宗庙，它的神社不准见到天日，它的重器被摆放在朝廷，这些都是用来警戒后人的。",
+      "source": {
+        "work": "吕氏春秋·贵直论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "亡国之音不得至于庙，亡国之社不得见于天，亡国之器陈于廷，所以为戒。",
+      "audio_key": "d_trans_lvshichunqiu_007"
+    },
+    {
+      "drill_id": "d_trans_shiji_002",
+      "source_text": "於是释之言秦汉之间事，秦所以失而汉所以兴者久之。",
+      "reference_translation_hint": "于是，张释之又谈起秦汉之际的事，谈了很长时间关于秦朝灭亡和汉朝兴盛的原因。",
+      "source": {
+        "work": "史记·张释之冯唐列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "於是释之言秦汉之间事，秦所以失而汉所以兴者久之。",
+      "audio_key": "d_trans_shiji_002"
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_002",
+      "source_text": "其弟期，大叔疾之从孙甥也，少畜于公，以为司徒。",
+      "reference_translation_hint": "她的弟弟期，是太叔疾的从外孙，小时候养在卫出公的宫中，卫出公让他做司徒。",
+      "source": {
+        "work": "左传·哀公二十五年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其弟期，大叔疾之从孙甥也，少畜于公，以为司徒。",
+      "audio_key": "d_trans_zuozhuan_002"
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_002",
+      "source_text": "今国莫强于赵，而并齐、秦，王贤而有声者相之，所以为腹心之疾者，赵也。",
+      "reference_translation_hint": "现在诸侯中没有比赵国更强，而能与齐、秦并驾齐驱的，赵王既贤明又得到有声望的人辅佐，所以秦国的心腹之患就是赵国。",
+      "source": {
+        "work": "战国策·魏三",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今国莫强于赵，而并齐、秦，王贤而有声者相之，所以为腹心之疾者，赵也。",
+      "audio_key": "d_trans_zhanguoce_002"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_009",
+      "source_text": "既召见而惜之。但名字已去，不欲中改，于是遂行。",
+      "reference_translation_hint": "召见以后又很舍不得她，但是名字已经告诉了匈奴，不想中途更改，于是昭君终于去了匈奴。",
+      "source": {
+        "work": "世说新语·贤媛",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "既召见而惜之。但名字已去，不欲中改，于是遂行。",
+      "audio_key": "d_trans_shishuoxinyu_009"
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_002",
+      "source_text": "不如择王族之贤者，奉以为主而伐之，庶有济也。",
+      "reference_translation_hint": "不如选择王族中贤能之人，拥护他继承王位，然后再去出兵讨伐，或许还有希望。",
+      "source": {
+        "work": "资治通鉴·宋纪四",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "不如择王族之贤者，奉以为主而伐之，庶有济也。",
+      "audio_key": "d_trans_zizhitongjian_002"
+    },
+    {
+      "drill_id": "d_trans_mengzi_008",
+      "source_text": "禹思天下有溺者，由己溺之也；稷思天下有饥者，由己饥之也，是以如是其急也。",
+      "reference_translation_hint": "大禹想到天下有遭遇洪水的人，就像自己也被水淹了一样。后稷想到天下还有挨饿的人，就像自己也挨饿一样。所以他们才那样急迫。",
+      "source": {
+        "work": "孟子·离娄下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "禹思天下有溺者，由己溺之也；稷思天下有饥者，由己饥之也，是以如是其急也。",
+      "audio_key": "d_trans_mengzi_008"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_008",
+      "source_text": "所以贵无为无思为虚者，谓其意无所制也。夫无术者，故以无为无思为虚也。",
+      "reference_translation_hint": "推崇无为、无思作为虚的原因，是说人的心意不受任何牵制，那种不懂道术的人，故意用无为、无思来表现虚。",
+      "source": {
+        "work": "韩非子·解老",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "所以贵无为无思为虚者，谓其意无所制也。夫无术者，故以无为无思为虚也。",
+      "audio_key": "d_trans_hanfeizi_008"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_008",
+      "source_text": "今葬有日矣，而雪甚，及牛目，难以行。太子为及日之故，得无嫌于欲亟葬乎？",
+      "reference_translation_hint": "现在安葬的日期已经临近，但雪大得几乎埋住牛的眼睛，路难以行走，太子您为了赶上既定日期的缘故坚持要安葬，恐怕有想快点安葬了事之嫌吧?",
+      "source": {
+        "work": "吕氏春秋·开春论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今葬有日矣，而雪甚，及牛目，难以行。太子为及日之故，得无嫌于欲亟葬乎？",
+      "audio_key": "d_trans_lvshichunqiu_008"
+    },
+    {
+      "drill_id": "d_trans_shiji_003",
+      "source_text": "告以纣所以亡者以淫于酒，酒之失，妇人是用，故纣之乱自此始。",
+      "reference_translation_hint": "又告诫康叔纣灭亡的原因在于他饮酒无度，一味作乐，沉溺于女色之中，所以纣王时的混乱正从这里开始。",
+      "source": {
+        "work": "史记·卫康叔世家",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "告以纣所以亡者以淫于酒，酒之失，妇人是用，故纣之乱自此始。",
+      "audio_key": "d_trans_shiji_003"
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_003",
+      "source_text": "上所不为而民或为之，是以加刑罚焉，而莫敢不惩。",
+      "reference_translation_hint": "上面所不做的，百姓有人做了，因此加以惩罚就没有人敢于不警戒。",
+      "source": {
+        "work": "左传·襄公二十一年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "上所不为而民或为之，是以加刑罚焉，而莫敢不惩。",
+      "audio_key": "d_trans_zuozhuan_003"
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_003",
+      "source_text": "燕、赵之所以国全兵劲，而地不并乎诸侯者，以其能忍难而重出地也。",
+      "reference_translation_hint": "燕国、赵国之所以保全了国家、搠有强有力的军队而土地没有并入其它诸侯，是因为它们能够忍受艰难而重视土地的外流。",
+      "source": {
+        "work": "战国策·魏三",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "燕、赵之所以国全兵劲，而地不并乎诸侯者，以其能忍难而重出地也。",
+      "audio_key": "d_trans_zhanguoce_003"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_010",
+      "source_text": "武子以其父不答拜，不成礼，恐非夫妇；不为之拜，谓为颜妾。",
+      "reference_translation_hint": "王武子认为自己父亲不答拜，就等于婚礼未成，恐怕不算夫妻，也就不拜后母，只称她为颜妾。",
+      "source": {
+        "work": "世说新语·尤悔",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "武子以其父不答拜，不成礼，恐非夫妇；不为之拜，谓为颜妾。",
+      "audio_key": "d_trans_shishuoxinyu_010"
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_003",
+      "source_text": "所以不答国事者，是其智可及，其愚不可及也。",
+      "reference_translation_hint": "所以不回答国家大事，是由于他的智慧我们可以赶得上，他的故作愚昧我们却赶不上。",
+      "source": {
+        "work": "资治通鉴·汉纪四十七",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "所以不答国事者，是其智可及，其愚不可及也。",
+      "audio_key": "d_trans_zizhitongjian_003"
+    },
+    {
+      "drill_id": "d_trans_mengzi_009",
+      "source_text": "非所以内交于孺子之父母也，非所以要誉于乡党朋友也，非恶其声而然也。",
+      "reference_translation_hint": "这不是为了跟小孩的父母攀交情，不是为了在邻里朋友间有好名声，也不是因为厌恶孩子的哭叫声才产生这种的心理。",
+      "source": {
+        "work": "孟子·公孙丑上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "非所以内交于孺子之父母也，非所以要誉于乡党朋友也，非恶其声而然也。",
+      "audio_key": "d_trans_mengzi_009"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_009",
+      "source_text": "夫利者，所以得民也；威者，所以行令也；名者，上下之所同道也。",
+      "reference_translation_hint": "利禄是用来赢得民众的，威利是用来推行政令的，名称是君臣共同遵行的准则。",
+      "source": {
+        "work": "韩非子·诡使",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫利者，所以得民也；威者，所以行令也；名者，上下之所同道也。",
+      "audio_key": "d_trans_hanfeizi_009"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_009",
+      "source_text": "今以众地者，公作则迟，有所匿其力也；分地则速，无所匿迟也。",
+      "reference_translation_hint": "现在用许多人耕种土地，共同耕作就缓慢，这是因为人们有办法藏匿自己的力气，分开耕作就迅速，这是因为人们无法藏匿力气，无法缓慢耕作。",
+      "source": {
+        "work": "吕氏春秋·审分览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今以众地者，公作则迟，有所匿其力也；分地则速，无所匿迟也。",
+      "audio_key": "d_trans_lvshichunqiu_009"
+    },
+    {
+      "drill_id": "d_trans_shiji_004",
+      "source_text": "略闻夏殷欲卜者，乃取蓍龟，已则弃去之，以为龟藏则不灵，蓍久则不神。",
+      "reference_translation_hint": "我略有所闻：夏、殷时期，临到要卜筮时，才找来蓍龟，占卜完就丢弃它们，因为他们认为，龟甲蓍草，收藏起来就不灵验了。",
+      "source": {
+        "work": "史记·龟策列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "略闻夏殷欲卜者，乃取蓍龟，已则弃去之，以为龟藏则不灵，蓍久则不神。",
+      "audio_key": "d_trans_shiji_004"
+    }
+  ]
+}

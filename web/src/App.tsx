@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { PackBootstrapProvider, usePackBootstrap } from '@/packs/PackBootstrapContext';
 import { DashboardPage } from '@/pages/DashboardPage';
+import { LearnPage } from '@/pages/LearnPage';
 import { StudyPage } from '@/pages/StudyPage';
 import { LexiconPage } from '@/pages/LexiconPage';
 import { EntryDetailPage } from '@/pages/EntryDetailPage';
@@ -11,6 +12,7 @@ import { WordbooksPacksPage } from '@/pages/WordbooksPacksPage';
 import { StatsPage } from '@/pages/StatsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { BookmarksPage } from '@/pages/BookmarksPage';
+import { PrivacyPage } from '@/pages/PrivacyPage';
 
 function AppRoutes() {
   const { ready, seeding, error, progress } = usePackBootstrap();
@@ -52,6 +54,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<DashboardPage />} />
+      <Route path="/learn" element={<LearnPage />} />
       <Route path="/study" element={<StudyPage />} />
       <Route path="/lexicon" element={<LexiconPage />} />
       <Route path="/lexicon/:entryId" element={<EntryDetailPage />} />
@@ -60,7 +63,9 @@ function AppRoutes() {
       <Route path="/packs" element={<WordbooksPacksPage />} />
       <Route path="/stats" element={<StatsPage />} />
       <Route path="/bookmarks" element={<BookmarksPage />} />
+      <Route path="/me" element={<SettingsPage />} />
       <Route path="/settings" element={<SettingsPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

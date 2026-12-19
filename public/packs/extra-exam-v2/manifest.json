@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "pack_id": "extra-exam-v2",
+  "pack_type": "extra",
+  "title": "中高考采分点翻译与古代文化常识专项包",
+  "description": "按需下载中高考进阶专项包：收录 250 道文言采分点句子翻译（支持采分点点选与整句自测双模式）与 250 道古代文化常识（覆盖官职任免、称谓礼俗、科举教育、天文历法、地理疆域与宗法器物六大专题）。",
+  "version": "1.0.0",
+  "min_app_version": "1.3.0",
+  "curriculum_standard": "CN-TongBian-2024",
+  "built_at": "2026-12-18T23:50:55Z",
+  "stage_coverage": [
+    "junior",
+    "senior",
+    "zhongkao_core",
+    "senior_core"
+  ],
+  "counts": {
+    "wordbooks": 0,
+    "entries": 0,
+    "senses": 0,
+    "sentences": 0,
+    "grammar_drills": 0,
+    "passages": 0,
+    "seal_glyphs": 0,
+    "translation_drills": 250,
+    "culture_drills": 250
+  },
+  "shards": [
+    {
+      "kind": "wordbooks",
+      "file": "wordbooks.json",
+      "sha256": "b94ff9c1593c9f0355a5c2c3847c879edb41696b77e32489a5c2fa28ea4d2c58",
+      "size_bytes": 45,
+      "item_count": 0
+    },
+    {
+      "kind": "translation_drills",
+      "file": "translation_drills.json",
+      "sha256": "28122b8c5a0fedee289b9cc7a1760c5a266b05fbd4f0bc2adbe943f25701ae99",
+      "size_bytes": 403044,
+      "item_count": 250
+    },
+    {
+      "kind": "culture_drills",
+      "file": "culture_drills.json",
+      "sha256": "232e5211ef4db80cf6a840a87483b4c20727a4ea2aaed34cbe063d149c0eb313",
+      "size_bytes": 459815,
+      "item_count": 250
+    }
+  ],
+  "dependencies": [
+    "core-exam-v1"
+  ]
+}

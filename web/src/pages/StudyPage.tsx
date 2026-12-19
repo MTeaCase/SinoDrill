@@ -12,16 +12,26 @@ import {
   XCircle,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { CultureDrillCard } from '@/components/CultureDrillCard';
 import {
   DictationDrillCard,
   type DictationSubMode,
 } from '@/components/DictationDrillCard';
+import { ExamScopePopover } from '@/components/ExamScopePopover';
 import {
   PunctuationDrillCard,
   type ExternalDrillSubmitMeta,
   type PunctuationSubMode,
 } from '@/components/PunctuationDrillCard';
 import { RubySentence } from '@/components/RubySentence';
+import {
+  TranslationDrillCard,
+  type TranslationSubMode,
+} from '@/components/TranslationDrillCard';
+import {
+  evaluateSessionRetryDecision,
+  formatExamScopeLabel,
+} from '@/core/examScope';
 import {
   mapResponseToRating,
   previewAllRatings,
@@ -38,18 +48,20 @@ import {
   buildQuestionForQueuedItem,
   commitReview,
   loadBookmarkReviewQueue,
+  loadComprehensiveSessionQueue,
   loadExamDrillQueue,
   loadMistakeRetestQueue,
   loadSessionQueue,
   toggleBookmark,
   type MistakeFilterCategory,
 } from '@/db/queries';
-import { db } from '@/db/schema';
-import { EXTRA_EXAM_PACK_ID } from '@/packs/packManager';
+import { db, ensureDefaultSettings } from '@/db/schema';
+import { EXTRA_EXAM_PACK_ID, EXTRA_EXAM_V2_PACK_ID } from '@/packs/packManager';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
-import type { ExerciseMode, Wordbook } from '@/types/contracts';
+import type { ExamScopePref, ExerciseMode, Wordbook } from '@/types/contracts';
 
-type StudyRouteMode = 'mixed' | ExerciseMode | 'mistakes' | 'bookmarks';
+type StudyRouteMode = 'mixed' | 'comprehensive' | ExerciseMode | 'mistakes' | 'bookmarks';
+type ExamScopedMode = 'punctuation_drill' | 'dictation_drill' | 'translation_drill' | 'culture_drill';
 
 const STUDY_SESSION_STORAGE_KEY = 'sinodrill-study-session-v1';
 const STUDY_SESSION_TTL_MS = 4 * 60 * 60 * 1000;
@@ -120,6 +132,8 @@ function questionHasPinyinData(question: BuiltQuestion | null): boolean {
       return (question.drill.context_pinyin?.length ?? 0) > 0;
     case 'punctuation_drill':
     case 'dictation_drill':
+    case 'translation_drill':
+    case 'culture_drill':
       return (question.drill.context_pinyin?.length ?? 0) > 0;
   }
 }
@@ -143,13 +157,22 @@ export function StudyPage() {
   const [sessionDoneCount, setSessionDoneCount] = useState(0);
   const [autoSwitchedToGrammar, setAutoSwitchedToGrammar] = useState(false);
 
-  // v1.2 sub-mode & genre preferences
+  // v1.2 / v1.3 sub-mode, scope & genre preferences
   const [punctSubMode, setPunctSubMode] = useState<PunctuationSubMode>('free');
   const [dictationSubMode, setDictationSubMode] = useState<DictationSubMode>('blank_tiles');
+  const [transSubMode, setTransSubMode] = useState<TranslationSubMode>('blanks');
   const [dictationGenre, setDictationGenre] = useState<'all' | 'prose' | 'poetry'>('all');
+  const [scopePopoverOpen, setScopePopoverOpen] = useState(false);
   const [examTotalAvailable, setExamTotalAvailable] = useState<number | null>(null);
   const [reloadingExamPack, setReloadingExamPack] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [retryToast, setRetryToast] = useState(false);
+
+  const activeWordbookStage = useLiveQuery(async () => {
+    if (!settings?.activeWordbookId) return 'senior' as const;
+    const wb = await db.wordbooks.get(settings.activeWordbookId);
+    return wb?.stage ?? ('senior' as const);
+  }, [settings?.activeWordbookId]);
 
   // Unified drill footer & shortcut refs
   const drillSubmitRef = useRef<(() => void) | null>(null);
@@ -180,8 +203,11 @@ export function StudyPage() {
   const [elapsedSecondsDisplay, setElapsedSecondsDisplay] = useState(0);
 
   const scopeKey = useMemo(
-    () => `${modeParam}|${wbParam ?? '_active'}|${mistakeFilter}|${dictationGenre}`,
-    [modeParam, wbParam, mistakeFilter, dictationGenre]
+    () =>
+      `${modeParam}|${wbParam ?? '_active'}|${mistakeFilter}|${dictationGenre}|${JSON.stringify(
+        settings?.examScopes ?? {}
+      )}`,
+    [modeParam, wbParam, mistakeFilter, dictationGenre, settings?.examScopes]
   );
 
   const currentItem = queue[cursor] ?? null;
@@ -212,7 +238,12 @@ export function StudyPage() {
     }
 
     const load = async () => {
-      if (modeParam === 'punctuation_drill' || modeParam === 'dictation_drill') {
+      if (
+        modeParam === 'punctuation_drill' ||
+        modeParam === 'dictation_drill' ||
+        modeParam === 'translation_drill' ||
+        modeParam === 'culture_drill'
+      ) {
         const res = await loadExamDrillQueue({
           mode: modeParam,
           genre: modeParam === 'dictation_drill' ? dictationGenre : undefined,
@@ -221,6 +252,17 @@ export function StudyPage() {
         setWordbook(null);
         setExamTotalAvailable(res.totalAvailable);
         setQueue(res.stats.queue);
+        setCursor(0);
+        setSessionDoneCount(0);
+        setLoading(false);
+        return;
+      }
+
+      if (modeParam === 'comprehensive') {
+        const comp = await loadComprehensiveSessionQueue({ wordbookId: wbParam });
+        if (cancelled) return;
+        setWordbook(comp.wordbook);
+        setQueue(comp.stats.queue);
         setCursor(0);
         setSessionDoneCount(0);
         setLoading(false);
@@ -330,7 +372,9 @@ export function StudyPage() {
         const bmTarget =
           q.mode === 'grammar_drill' ||
           q.mode === 'punctuation_drill' ||
-          q.mode === 'dictation_drill'
+          q.mode === 'dictation_drill' ||
+          q.mode === 'translation_drill' ||
+          q.mode === 'culture_drill'
             ? (['drill', q.drill.drill_id] as const)
             : (['entry', q.entry.entry_id] as const);
         const existingBm = await db.bookmarks.get([bmTarget[0], bmTarget[1]]);
@@ -481,19 +525,34 @@ export function StudyPage() {
               : question.sentenceA.sentence_id
             : null;
 
-      await commitReview({
-        targetType: currentItem.targetType,
-        targetId: currentItem.targetId,
-        exerciseMode: currentItem.mode,
-        sentenceId,
-        rating: chosenRating,
-        responseMs: elapsedMs,
-        usedHint,
-        isCorrect,
-        enableFuzz: settings?.enableFuzz ?? false,
-      });
+      const retryDecision = evaluateSessionRetryDecision(
+        chosenRating,
+        Boolean(currentItem.isRetry)
+      );
 
-      setSessionDoneCount((c) => c + 1);
+      if (retryDecision.shouldWriteReviewLog) {
+        await commitReview({
+          targetType: currentItem.targetType,
+          targetId: currentItem.targetId,
+          exerciseMode: currentItem.mode,
+          sentenceId,
+          rating: chosenRating,
+          responseMs: elapsedMs,
+          usedHint,
+          isCorrect,
+          enableFuzz: settings?.enableFuzz ?? false,
+        });
+      }
+
+      if (retryDecision.shouldAppendSessionRetry) {
+        setQueue((prev) => [...prev, { ...currentItem, isRetry: true }]);
+        setRetryToast(true);
+        window.setTimeout(() => setRetryToast(false), 2200);
+      }
+
+      if (!currentItem.isRetry) {
+        setSessionDoneCount((c) => c + 1);
+      }
       setCursor((idx) => idx + 1);
     } finally {
       advanceLockRef.current = false;
@@ -505,7 +564,9 @@ export function StudyPage() {
     const [type, id] =
       question.mode === 'grammar_drill' ||
       question.mode === 'punctuation_drill' ||
-      question.mode === 'dictation_drill'
+      question.mode === 'dictation_drill' ||
+      question.mode === 'translation_drill' ||
+      question.mode === 'culture_drill'
         ? (['drill', question.drill.drill_id] as const)
         : (['entry', question.entry.entry_id] as const);
     const next = await toggleBookmark(type, id);
@@ -529,6 +590,14 @@ export function StudyPage() {
       handlePlayTts(question.drill.raw_text, question.drill.tts_text, question.drill.audio_key);
     } else if (question.mode === 'dictation_drill') {
       handlePlayTts(question.drill.quote_text, question.drill.tts_text, question.drill.audio_key);
+    } else if (question.mode === 'translation_drill') {
+      handlePlayTts(question.drill.source_text, question.drill.tts_text, question.drill.audio_key);
+    } else if (question.mode === 'culture_drill') {
+      handlePlayTts(
+        question.drill.context_sentence ?? question.drill.term,
+        question.drill.tts_text,
+        question.drill.audio_key
+      );
     }
   }, [question, handlePlayTts]);
 
@@ -650,11 +719,11 @@ export function StudyPage() {
     handleToggleBookmark,
   ]);
 
-  const handleInstallExamPackFallback = async () => {
+  const handleInstallExamPackFallback = async (packId = EXTRA_EXAM_PACK_ID) => {
     setReloadingExamPack(true);
     try {
       await refreshRegistry();
-      const target = (registry?.packs ?? []).find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
+      const target = (registry?.packs ?? []).find((p) => p.pack_id === packId);
       if (target) {
         await installPack(target);
       }
@@ -664,23 +733,39 @@ export function StudyPage() {
     }
   };
 
-  const activeTopTab: 'vocab' | 'punctuation' | 'dictation' =
-    modeParam === 'punctuation_drill'
-      ? 'punctuation'
-      : modeParam === 'dictation_drill'
-        ? 'dictation'
-        : 'vocab';
+  const activeTopTab: 'vocab' | ExamScopedMode =
+    modeParam === 'punctuation_drill' ||
+    modeParam === 'dictation_drill' ||
+    modeParam === 'translation_drill' ||
+    modeParam === 'culture_drill'
+      ? modeParam
+      : 'vocab';
 
-  const switchTopStudyTab = (tab: 'vocab' | 'punctuation' | 'dictation') => {
+  const switchTopStudyTab = (tab: 'vocab' | ExamScopedMode) => {
     setStreakCount(0);
     writePersistedStudySession(null);
     if (tab === 'vocab') {
       navigate(wbParam ? `/study?wordbook=${wbParam}` : '/study');
-    } else if (tab === 'punctuation') {
-      navigate('/study?mode=punctuation_drill');
     } else {
-      navigate('/study?mode=dictation_drill');
+      navigate(`/study?mode=${tab}`);
     }
+  };
+
+  const handleSaveScopePref = async (next: ExamScopePref) => {
+    if (activeTopTab === 'vocab') return;
+    const cur = await ensureDefaultSettings(db);
+    await db.settings.put({
+      ...cur,
+      examScopes: {
+        ...(cur.examScopes ?? {}),
+        [activeTopTab]: next,
+      },
+    });
+    if (activeTopTab === 'dictation_drill' && next.genre) {
+      setDictationGenre(next.genre);
+    }
+    writePersistedStudySession(null);
+    setReloadNonce((n) => n + 1);
   };
 
   const switchVocabSubFilter = (nextMode: 'mixed' | 'context_choice' | 'same_char_compare' | 'grammar_drill') => {
@@ -694,22 +779,35 @@ export function StudyPage() {
     navigate(qs ? `/study?${qs}` : '/study');
   };
 
+  const showFsrsRatingBar = settings?.showFsrsRatingBar ?? false;
+  const activeScopePref: ExamScopePref =
+    activeTopTab !== 'vocab'
+      ? settings?.examScopes?.[activeTopTab] ?? { stage: 'auto', scope: 'all' }
+      : { stage: 'auto', scope: 'all' };
+
   const renderTopModeBar = () => (
     <div className="shrink-0 px-4 pb-2 space-y-1.5 border-b border-[var(--sd-divider)]">
-      <div className="flex items-center justify-between gap-2 flex-wrap">
+      <div className="flex items-center justify-between gap-2">
+        {/* Horizontally scrollable single-row 5-mode pill strip */}
         <div
-          className="inline-flex bg-[var(--sd-surface-variant)] p-0.5 rounded-lg border border-[var(--sd-border)]"
+          className="flex items-center gap-1 overflow-x-auto no-scrollbar bg-[var(--sd-surface-variant)] p-0.5 rounded-lg border border-[var(--sd-border)] shrink min-w-0"
           role="tablist"
-          aria-label="学习模式切换"
+          aria-label="练习题型切换"
         >
           {(
             [
-              { key: 'vocab', label: '刷词' },
-              { key: 'punctuation', label: '断句' },
-              { key: 'dictation', label: '默写' },
+              { key: 'vocab', label: '字词' },
+              { key: 'punctuation_drill', label: '断句' },
+              { key: 'dictation_drill', label: '默写' },
+              { key: 'translation_drill', label: '翻译' },
+              { key: 'culture_drill', label: '常识' },
             ] as const
           ).map((tab) => {
-            const active = activeTopTab === tab.key && modeParam !== 'mistakes' && modeParam !== 'bookmarks';
+            const active =
+              activeTopTab === tab.key &&
+              modeParam !== 'mistakes' &&
+              modeParam !== 'bookmarks' &&
+              modeParam !== 'comprehensive';
             return (
               <button
                 key={tab.key}
@@ -717,7 +815,7 @@ export function StudyPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => switchTopStudyTab(tab.key)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-md border transition-all ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md border whitespace-nowrap shrink-0 transition-all ${
                   active
                     ? 'bg-[var(--sd-surface-elevated)] border-[var(--sd-border)] text-[var(--sd-primary)] shadow-sm'
                     : 'border-transparent text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'
@@ -729,78 +827,86 @@ export function StudyPage() {
           })}
         </div>
 
-        {modeParam === 'mistakes' && (
-          <span className="px-2.5 py-1 text-xs font-semibold bg-[var(--sd-error-bg)] text-[var(--sd-error)] rounded-full">
-            错题重练队列
-          </span>
-        )}
-
-        {modeParam === 'bookmarks' && (
-          <span className="px-2.5 py-1 text-xs font-semibold bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full">
-            生词收藏专练
-          </span>
-        )}
-
-        {autoSwitchedToGrammar && modeParam === 'grammar_drill' && (
-          <span className="px-2.5 py-1 text-[11px] font-medium bg-[var(--sd-info-bg)] text-[var(--sd-info)] rounded-full">
-            已自动切换至虚词与语法专项库
-          </span>
-        )}
-
-        {modeParam === 'dictation_drill' && (
-          <div className="flex items-center gap-1">
-            {(
-              [
-                { key: 'all', label: '全部' },
-                { key: 'prose', label: '文言文' },
-                { key: 'poetry', label: '古诗词' },
-              ] as const
-            ).map((g) => (
-              <button
-                key={g.key}
-                type="button"
-                onClick={() => setDictationGenre(g.key)}
-                className={`px-2.5 py-1 text-xs rounded-full border ${
-                  dictationGenre === g.key
-                    ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/40 font-semibold'
-                    : 'bg-[var(--sd-surface)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
-                }`}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
+        {/* 1 Compact Scope Pill for exam modes */}
+        {activeTopTab !== 'vocab' && (
+          <button
+            type="button"
+            onClick={() => setScopePopoverOpen(true)}
+            className="px-2.5 py-1.5 text-[11px] font-medium bg-[var(--sd-surface)] border border-[var(--sd-border)] text-[var(--sd-text-secondary)] hover:border-[var(--sd-primary)] rounded-lg whitespace-nowrap shrink-0"
+          >
+            {formatExamScopeLabel(activeScopePref, activeWordbookStage ?? 'senior')} ▾
+          </button>
         )}
       </div>
 
-      {activeTopTab === 'vocab' && modeParam !== 'mistakes' && modeParam !== 'bookmarks' && (
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          {(
-            [
-              { key: 'mixed', label: '智能混合' },
-              { key: 'context_choice', label: '语境四选一' },
-              { key: 'same_char_compare', label: '同字异句' },
-              { key: 'grammar_drill', label: '虚词语法' },
-            ] as const
-          ).map((sub) => {
-            const active = modeParam === sub.key;
-            return (
-              <button
-                key={sub.key}
-                type="button"
-                onClick={() => switchVocabSubFilter(sub.key)}
-                className={`px-2.5 py-0.5 text-[11px] rounded-full border shrink-0 transition-all ${
-                  active
-                    ? 'bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] border-[var(--sd-secondary)]/40 font-semibold'
-                    : 'bg-[var(--sd-surface)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
-                }`}
-              >
-                {sub.label}
-              </button>
-            );
-          })}
+      {modeParam === 'comprehensive' && (
+        <div className="flex items-center gap-2 text-[11px] text-[var(--sd-text-secondary)]">
+          <span className="px-2 py-0.5 bg-[var(--sd-primary-container)] text-[var(--sd-on-primary-container)] rounded font-medium">
+            综合模式
+          </span>
+          {currentItem?.isRetry && (
+            <span className="px-2 py-0.5 bg-[var(--sd-accent-seal)]/15 text-[var(--sd-accent-seal)] rounded font-medium">
+              本轮再练一次
+            </span>
+          )}
         </div>
       )}
+
+      {modeParam === 'mistakes' && (
+        <span className="inline-block px-2.5 py-0.5 text-xs font-semibold bg-[var(--sd-error-bg)] text-[var(--sd-error)] rounded-full">
+          错题重练
+        </span>
+      )}
+
+      {modeParam === 'bookmarks' && (
+        <span className="inline-block px-2.5 py-0.5 text-xs font-semibold bg-[var(--sd-primary-container)] text-[var(--sd-primary)] rounded-full">
+          生词收藏专练
+        </span>
+      )}
+
+      {autoSwitchedToGrammar && modeParam === 'grammar_drill' && (
+        <span className="inline-block px-2.5 py-0.5 text-[11px] font-medium bg-[var(--sd-info-bg)] text-[var(--sd-info)] rounded-full">
+          已自动切换至虚词与语法专项库
+        </span>
+      )}
+
+      {retryToast && (
+        <div className="text-[11px] text-[var(--sd-accent-seal)] font-medium">
+          已安排明天复习，本轮末尾会再练一次加深印象
+        </div>
+      )}
+
+      {activeTopTab === 'vocab' &&
+        modeParam !== 'mistakes' &&
+        modeParam !== 'bookmarks' &&
+        modeParam !== 'comprehensive' && (
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            {(
+              [
+                { key: 'mixed', label: '智能混合' },
+                { key: 'context_choice', label: '语境选义' },
+                { key: 'same_char_compare', label: '同字辨析' },
+                { key: 'grammar_drill', label: '虚词与句式' },
+              ] as const
+            ).map((sub) => {
+              const active = modeParam === sub.key;
+              return (
+                <button
+                  key={sub.key}
+                  type="button"
+                  onClick={() => switchVocabSubFilter(sub.key)}
+                  className={`px-2.5 py-0.5 text-[11px] rounded-full border shrink-0 transition-all ${
+                    active
+                      ? 'bg-[var(--sd-secondary-container)] text-[var(--sd-on-secondary-container)] border-[var(--sd-secondary)]/40 font-semibold'
+                      : 'bg-[var(--sd-surface)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
     </div>
   );
 
@@ -822,13 +928,16 @@ export function StudyPage() {
             <div className="h-12 bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-xl" />
             <div className="h-12 bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-xl" />
           </div>
-          <span className="text-xs text-[var(--sd-text-muted)]">正在准备题目与 FSRS-6 记忆队列…</span>
+          <span className="text-xs text-[var(--sd-text-muted)]">正在准备今日练习内容…</span>
         </div>
       </AppShell>
     );
   }
 
   if (!currentItem || !question) {
+    const isV2Missing =
+      (modeParam === 'translation_drill' || modeParam === 'culture_drill') &&
+      examTotalAvailable === 0;
     const isExamEmptyWithoutPack =
       (modeParam === 'punctuation_drill' || modeParam === 'dictation_drill') &&
       examTotalAvailable === 0;
@@ -844,7 +953,7 @@ export function StudyPage() {
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <span className="text-sm font-semibold">学习中心</span>
+          <span className="text-sm font-semibold">练习</span>
           <div className="w-10" />
         </header>
         {renderTopModeBar()}
@@ -855,13 +964,27 @@ export function StudyPage() {
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <h2 className="text-xl font-bold font-reading">
-            {isExamEmptyWithoutPack ? '专项题库尚未同步到本地' : '本轮学习完成！'}
+            {isV2Missing
+              ? '翻译与文化常识扩展包尚未下载'
+              : isExamEmptyWithoutPack
+                ? '断句与默写题库尚未下载'
+                : '本轮练习已完成'}
           </h2>
+          {isV2Missing ? (
+            <button
+              type="button"
+              disabled={reloadingExamPack}
+              onClick={() => void handleInstallExamPackFallback(EXTRA_EXAM_V2_PACK_ID)}
+              className="px-5 py-2.5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl disabled:opacity-50"
+            >
+              {reloadingExamPack ? '正在下载…' : '一键下载扩展包（约 843 KB）'}
+            </button>
+          ) : null}
           <p className="text-sm text-[var(--sd-text-secondary)] max-w-sm">
             {isExamEmptyWithoutPack
-              ? '未能检测到 extra-exam-v1（文言断句与名句默写包），可点击下方重试加载或前往词包页确认安装。'
+              ? '断句与默写扩展包尚未下载，可点击下方下载或前往词书与离线包管理页查看。'
               : sessionDoneCount > 0
-                ? `本次共完成 ${sessionDoneCount} 题，FSRS-6 记忆调度已同步保存至本地数据库。`
+                ? `本次共完成 ${sessionDoneCount} 题，复习安排已保存至本机。`
                 : modeParam === 'mistakes'
                   ? '太棒了！当前筛选范围内已没有未消除的活跃错题。'
                   : modeParam === 'bookmarks'
@@ -1201,7 +1324,7 @@ export function StudyPage() {
                 className="px-2.5 py-1 text-xs font-medium bg-[var(--sd-primary-container)] text-[var(--sd-primary)]"
                 style={{ borderRadius: 'var(--sd-radius-sm)' }}
               >
-                同字异句辨析 · 高考王牌题
+                同字辨析 · 课内外对照题
               </span>
               <span className="text-xs text-[var(--sd-text-muted)]">课内教材 × 课外迁移</span>
             </div>
@@ -1641,13 +1764,65 @@ export function StudyPage() {
             }}
           />
         )}
+        {/* MODE 6: Scoring-Point Sentence Translation */}
+        {question.mode === 'translation_drill' && (
+          <TranslationDrillCard
+            drill={question.drill}
+            subMode={transSubMode}
+            onSubModeChange={setTransSubMode}
+            showPinyin={showPinyin}
+            onTogglePinyin={() => setShowPinyin((v) => !v)}
+            onSpeak={triggerCurrentTts}
+            ttsUnavailable={ttsFallbackNotice}
+            bookmarked={bookmarked}
+            onToggleBookmark={() => void handleToggleBookmark()}
+            hideInternalSubmit
+            submitRef={drillSubmitRef}
+            hintRef={drillHintRef}
+            onSubmitMetaChange={(meta) =>
+              setDrillSubmitMeta({ canSubmit: !meta.disabled, label: meta.label })
+            }
+            onSubmit={(res) => {
+              setUsedHint(res.usedHint);
+              setIsCorrect(res.isCorrect);
+              setRecommendedRating(res.rating);
+              setChosenRating(res.rating);
+              setHasSubmitted(true);
+              setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+            }}
+          />
+        )}
+
+        {/* MODE 7: Ancient Cultural Knowledge */}
+        {question.mode === 'culture_drill' && (
+          <CultureDrillCard
+            drill={question.drill}
+            showPinyin={showPinyin}
+            onTogglePinyin={() => setShowPinyin((v) => !v)}
+            onSpeak={triggerCurrentTts}
+            ttsUnavailable={ttsFallbackNotice}
+            bookmarked={bookmarked}
+            onToggleBookmark={() => void handleToggleBookmark()}
+            hintRef={drillHintRef}
+            onSubmit={(res) => {
+              setUsedHint(res.usedHint);
+              setIsCorrect(res.isCorrect);
+              setRecommendedRating(res.rating);
+              setChosenRating(res.rating);
+              setHasSubmitted(true);
+              setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+            }}
+          />
+        )}
       </main>
 
-      {/* Non-occluding Flex Footer: merged submit / quick-easy OR 1-tap FSRS Advance */}
+      {/* Non-occluding Flex Footer: merged submit / quick-easy OR clean Advance */}
       <footer className="shrink-0 bg-[var(--sd-surface)]/95 backdrop-blur-sm border-t border-[var(--sd-border)]">
         <div className="max-w-[640px] mx-auto px-4 py-2.5">
           {!hasSubmitted ? (
-            question.mode === 'punctuation_drill' || question.mode === 'dictation_drill' ? (
+            question.mode === 'punctuation_drill' ||
+            question.mode === 'dictation_drill' ||
+            question.mode === 'translation_drill' ? (
               <div className="flex items-center gap-3">
                 <span className="hidden sm:inline text-xs text-[var(--sd-text-muted)] truncate max-w-[180px]">
                   《{question.drill.source.work}》
@@ -1660,6 +1835,10 @@ export function StudyPage() {
                 >
                   {drillSubmitMeta.label}
                 </button>
+              </div>
+            ) : question.mode === 'culture_drill' ? (
+              <div className="text-xs text-[var(--sd-text-muted)] text-center py-1">
+                选择一项后立即显示解析
               </div>
             ) : (
               <div className="flex items-center gap-3">
@@ -1705,38 +1884,40 @@ export function StudyPage() {
             )
           ) : (
             <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-              <div className="flex-1 grid grid-cols-4 gap-1 p-1 bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded-lg">
-                {([1, 2, 3, 4] as NumericRating[]).map((r) => {
-                  const p = ratingPreviews[r];
-                  const active = chosenRating === r;
-                  const isRecommended = recommendedRating === r;
-                  return (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setChosenRating(r)}
-                      className={`py-1 px-1 text-center rounded-md border transition-all ${
-                        active
-                          ? 'bg-[var(--sd-surface-elevated)] text-[var(--sd-primary)] border-[var(--sd-border)] font-bold shadow-xs'
-                          : 'border-transparent text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'
-                      }`}
-                    >
-                      <div className="text-[11px] leading-tight whitespace-nowrap">
-                        {p.label}
-                        {isRecommended ? '·荐' : ''}
-                      </div>
-                      <div className="text-[10px] tabular-nums text-[var(--sd-text-muted)] leading-tight whitespace-nowrap">
-                        {p.intervalLabel}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              {showFsrsRatingBar && (
+                <div className="flex-1 grid grid-cols-4 gap-1 p-1 bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded-lg">
+                  {([1, 2, 3, 4] as NumericRating[]).map((r) => {
+                    const p = ratingPreviews[r];
+                    const active = chosenRating === r;
+                    const isRecommended = recommendedRating === r;
+                    return (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setChosenRating(r)}
+                        className={`py-1 px-1 text-center rounded-md border transition-all ${
+                          active
+                            ? 'bg-[var(--sd-surface-elevated)] text-[var(--sd-primary)] border-[var(--sd-border)] font-bold shadow-xs'
+                            : 'border-transparent text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'
+                        }`}
+                      >
+                        <div className="text-[11px] leading-tight whitespace-nowrap">
+                          {p.label}
+                          {isRecommended ? '·荐' : ''}
+                        </div>
+                        <div className="text-[10px] tabular-nums text-[var(--sd-text-muted)] leading-tight whitespace-nowrap">
+                          {p.intervalLabel}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               <button
                 type="button"
                 onClick={() => void handleAdvanceNext()}
-                className="w-full sm:w-auto shrink-0 min-h-[44px] px-4 sm:px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 whitespace-nowrap"
+                className={`${showFsrsRatingBar ? 'w-full sm:w-auto' : 'w-full'} shrink-0 min-h-[44px] px-4 sm:px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 whitespace-nowrap`}
               >
                 下一题<span className="hidden sm:inline text-xs font-normal opacity-90 ml-1">(Enter / Space)</span>
               </button>
@@ -1744,6 +1925,14 @@ export function StudyPage() {
           )}
         </div>
       </footer>
+      <ExamScopePopover
+        open={scopePopoverOpen}
+        mode={activeTopTab === 'vocab' ? 'punctuation_drill' : activeTopTab}
+        value={activeScopePref}
+        activeWordbookStage={activeWordbookStage ?? 'senior'}
+        onChange={(next) => void handleSaveScopePref(next)}
+        onClose={() => setScopePopoverOpen(false)}
+      />
     </AppShell>
   );
 }

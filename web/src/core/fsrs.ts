@@ -12,6 +12,82 @@ import type { DrillFsrsState, FsrsStateString, SenseFsrsState } from '@/types/co
 
 export const FSRS_CONFIG_VERSION = fsrsConfig.fsrs_config_version;
 export const MASTERY_MIN_STABILITY_DAYS = fsrsConfig.mastery_threshold.min_stability_days;
+export const MIN_INTERVAL_DAYS = fsrsConfig.min_interval_days ?? 1;
+export const SESSION_REQUEUE_ON_AGAIN = fsrsConfig.session_requeue_on_again ?? true;
+
+const DAY_MS = 86400000;
+const CST_OFFSET_MS = 8 * 60 * 60 * 1000;
+const STUDY_DAY_ROLLOVER_HOUR_CST = 4;
+
+/**
+ * Returns the next `Asia/Shanghai (UTC+08:00)` 04:00 study-day boundary strictly after `now`.
+ * - At 2026-12-18 23:30 CST (15:30Z) -> 2026-12-19 04:00 CST (2026-12-18T20:00:00.000Z)
+ * - At 2026-12-19 01:00 CST (17:00Z) -> 2026-12-19 04:00 CST (2026-12-18T20:00:00.000Z)
+ */
+export function getNextShanghaiStudyDay0400(now: Date, addExtraDays = 0): Date {
+  const cstMs = now.getTime() + CST_OFFSET_MS;
+  const cstDate = new Date(cstMs);
+  const year = cstDate.getUTCFullYear();
+  const month = cstDate.getUTCMonth();
+  const day = cstDate.getUTCDate();
+  const hour = cstDate.getUTCHours();
+
+  // Today's 04:00 CST represented as UTC ms
+  const today0400UtcMs = Date.UTC(year, month, day, STUDY_DAY_ROLLOVER_HOUR_CST, 0, 0, 0) - CST_OFFSET_MS;
+  const baseNextMs =
+    hour < STUDY_DAY_ROLLOVER_HOUR_CST ? today0400UtcMs : today0400UtcMs + DAY_MS;
+  return new Date(baseNextMs + Math.max(0, addExtraDays) * DAY_MS);
+}
+
+/**
+ * Returns the current `Asia/Shanghai (UTC+08:00)` study-day start (04:00 CST) as a `Date`.
+ */
+export function getShanghaiStudyDayStart(now: Date): Date {
+  return new Date(getNextShanghaiStudyDay0400(now).getTime() - DAY_MS);
+}
+
+/**
+ * Returns the `Asia/Shanghai` study-day label `YYYY-MM-DD` for a given UTC timestamp.
+ * Hours 00:00..03:59 CST belong to the previous calendar day.
+ */
+export function getShanghaiStudyDayKey(date: Date): string {
+  const shiftedMs = date.getTime() + CST_OFFSET_MS - STUDY_DAY_ROLLOVER_HOUR_CST * 3600000;
+  return new Date(shiftedMs).toISOString().slice(0, 10);
+}
+
+export function computeStudyLearnSchedule(
+  now: Date,
+  action: 'learn_tomorrow' | 'skip_familiar'
+): {
+  state: FsrsStateString;
+  reps: number;
+  stability: number;
+  difficulty: number;
+  scheduled_days: number;
+  due: string;
+} {
+  const cfg = fsrsConfig.study_learn_initial_card;
+  if (action === 'skip_familiar') {
+    const days = cfg.skip_familiar_scheduled_days ?? 7;
+    return {
+      state: 'Review',
+      reps: 1,
+      stability: cfg.skip_familiar_stability_days ?? 7.0,
+      difficulty: cfg.difficulty ?? 5.0,
+      scheduled_days: days,
+      due: getNextShanghaiStudyDay0400(now, days - 1).toISOString(),
+    };
+  }
+  const days = cfg.scheduled_days ?? 1;
+  return {
+    state: 'Review',
+    reps: cfg.reps ?? 1,
+    stability: cfg.stability_days ?? 1.0,
+    difficulty: cfg.difficulty ?? 5.0,
+    scheduled_days: days,
+    due: getNextShanghaiStudyDay0400(now, days - 1).toISOString(),
+  };
+}
 
 export type NumericRating = 1 | 2 | 3 | 4;
 
@@ -158,26 +234,39 @@ export interface RatingPreview {
   card: Card;
 }
 
+/**
+ * Pure day-level interval formatting (v1.3.0 `fsrs-6-v2-daily`):
+ * NEVER outputs "分钟" or "小时". Minimum interval is 1 day ("明天复习").
+ */
 export function formatIntervalChinese(due: Date, now: Date): string {
   const diffMs = Math.max(0, due.getTime() - now.getTime());
-  const minutes = Math.round(diffMs / 60000);
-  if (minutes < 60) {
-    return `${Math.max(1, minutes)}分钟`;
+  const rawDays = Math.round(diffMs / DAY_MS);
+  const days = Math.max(MIN_INTERVAL_DAYS, rawDays);
+  if (days === 1) {
+    return '明天复习';
   }
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) {
-    return `${hours}小时`;
-  }
-  const days = Math.round(diffMs / 86400000);
   if (days < 30) {
-    return `${Math.max(1, days)}天`;
+    return `${days} 天后`;
   }
   const months = Math.round(days / 30);
   if (months < 12) {
-    return `${months}个月`;
+    return `${months} 个月后`;
   }
   const years = (days / 365).toFixed(1).replace(/\.0$/, '');
-  return `${years}年`;
+  return `${years} 年后`;
+}
+
+function clampDailyCard(card: Card, now: Date): Card {
+  const minDueMs = now.getTime() + MIN_INTERVAL_DAYS * DAY_MS;
+  const scheduledDays = Math.max(MIN_INTERVAL_DAYS, Math.round(card.scheduled_days || 0));
+  const clampedDue =
+    card.due.getTime() < minDueMs ? new Date(minDueMs) : card.due;
+  return {
+    ...card,
+    state: card.state === State.New ? State.Review : card.state,
+    due: clampedDue,
+    scheduled_days: scheduledDays,
+  };
 }
 
 export function previewAllRatings(
@@ -196,34 +285,21 @@ export function previewAllRatings(
     4: '简单',
   };
 
+  const buildPreview = (rating: NumericRating, rawCard: Card): RatingPreview => {
+    const safeCard = clampDailyCard(rawCard, now);
+    return {
+      rating,
+      label: labels[rating],
+      intervalLabel: formatIntervalChinese(safeCard.due, now),
+      nextDue: safeCard.due.toISOString(),
+      card: safeCard,
+    };
+  };
+
   return {
-    1: {
-      rating: 1,
-      label: labels[1],
-      intervalLabel: formatIntervalChinese(recordLog[Rating.Again].card.due, now),
-      nextDue: recordLog[Rating.Again].card.due.toISOString(),
-      card: recordLog[Rating.Again].card,
-    },
-    2: {
-      rating: 2,
-      label: labels[2],
-      intervalLabel: formatIntervalChinese(recordLog[Rating.Hard].card.due, now),
-      nextDue: recordLog[Rating.Hard].card.due.toISOString(),
-      card: recordLog[Rating.Hard].card,
-    },
-    3: {
-      rating: 3,
-      label: labels[3],
-      intervalLabel: formatIntervalChinese(recordLog[Rating.Good].card.due, now),
-      nextDue: recordLog[Rating.Good].card.due.toISOString(),
-      card: recordLog[Rating.Good].card,
-    },
-    4: {
-      rating: 4,
-      label: labels[4],
-      intervalLabel: formatIntervalChinese(recordLog[Rating.Easy].card.due, now),
-      nextDue: recordLog[Rating.Easy].card.due.toISOString(),
-      card: recordLog[Rating.Easy].card,
-    },
+    1: buildPreview(1, recordLog[Rating.Again].card),
+    2: buildPreview(2, recordLog[Rating.Hard].card),
+    3: buildPreview(3, recordLog[Rating.Good].card),
+    4: buildPreview(4, recordLog[Rating.Easy].card),
   };
 }

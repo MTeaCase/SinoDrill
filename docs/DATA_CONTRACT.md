@@ -173,3 +173,15 @@ All v1.2 additions are **strictly backwards-compatible** with `schema_version: 1
   ```
   `targetDate` is formatted as `YYYY-MM-DD` and evaluated against the Asia/Shanghai (`UTC+08:00`) calendar date. Pre-v1.2 backups omitting `examGoal` remain 100% schema-valid.
 - **Passage Vocabulary Bookmarks**: Reuses existing `backup_v1.schema.json` `bookmarks[]` (`target_type: "entry" | "sense" | "sentence" | "drill" | "passage"`), requiring zero breaking schema changes; optional `note` stores source passage context if desired.
+
+---
+
+## 9. v1.3.0 Contract Additions (`extra-exam-v2`, Daily FSRS, Badges & Legal)
+
+- **New On-Demand Pack (`extra-exam-v2`)**: `pack_type: "extra"`, `bundled: false`, `min_app_version: "1.3.0"`, containing:
+  - `translation_drills.json` (`kind: "translation_drills"`, validated by `public/schema/translation_drills.schema.json`, 250 drills: 150 TongBian 11-vol textbook + 100 MIT `NiuTrans` classical prose)
+  - `culture_drills.json` (`kind: "culture_drills"`, validated by `public/schema/culture_drills.schema.json`, 250 drills/cards across 6 categories: `official`, `etiquette`, `exam`, `calendar`, `geography`, `kinship`; 90 junior / 160 senior; ~65% `concept_choice` + ~35% `error_spot`)
+- **Daily FSRS-6 Config (`public/schema/fsrs_config.json`)**: Upgraded to `fsrs_config_version: "fsrs-6-v2-daily"` (`enable_short_term: false`, empty minute steps, `min_interval_days: 1`, `session_requeue_on_again: true`, `study_learn_initial_card`). `backup_v1.schema.json` accepts both `"fsrs-6-v1"` and `"fsrs-6-v2-daily"` seamlessly.
+- **Deterministic Badges Config (`public/schema/badges_config.json`)**: Canonical definition of 14 offline learning badges shared identically by Web and Android.
+- **Offline Privacy Policy (`public/legal/privacy_policy.json` & `docs/PRIVACY_POLICY.md`)**: Single source of truth bundled into both Web and Android so privacy policy viewing requires zero network access.
+- **Copywriting Style Guide (`docs/COPYWRITING_STYLE_GUIDE.md`)**: Mandatory anti-jargon & anti-AI-slop rules enforced across all user-facing strings on both platforms.

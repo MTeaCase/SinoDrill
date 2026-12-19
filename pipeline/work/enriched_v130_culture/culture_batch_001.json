@@ -1,0 +1,1427 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_001",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_off_zuoqian",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "左迁",
+      "summary": "古代称官员降职或贬官为“左迁”。汉代以后官场大多以右为尊、以左为卑，因此调往低级官职或偏远地区叫“左迁”，升官则称“右迁”。",
+      "prompt": "下列关于古代官职变动常识“左迁”的表述，不正确的一项是？",
+      "context_sentence": "闻王昌龄左迁龙标遥有此寄。",
+      "highlight_span": [4, 6],
+      "options": [
+        {
+          "key": "A",
+          "text": "“左迁”指官员被降职或贬往偏远地方任职。",
+          "is_correct": false,
+          "item_note": "正确。左迁即贬官降职，如王昌龄被贬为龙标尉。"
+        },
+        {
+          "key": "B",
+          "text": "汉唐时期以左为尊、以右为卑，因此升官称为“左迁”。",
+          "is_correct": true,
+          "item_note": "错误。汉唐多以右为尊、以左为卑，左迁是降职而非升官。"
+        },
+        {
+          "key": "C",
+          "text": "古诗文中“谪”“贬”“放”也常用来表示降职流放。",
+          "is_correct": false,
+          "item_note": "正确。如《岳阳楼记》“滕子京谪守巴陵郡”即指贬官。"
+        },
+        {
+          "key": "D",
+          "text": "与“左迁”相对，古代有时把官员升职称为“右迁”。",
+          "is_correct": false,
+          "item_note": "正确。右尊左卑，故“右迁”表示官员升迁。"
+        }
+      ],
+      "explanation": "我国汉唐官制通行“尚右”传统，以右为尊、以左为卑，所以降低官职称为“左迁”，升职才称“右迁”。B项把尊卑方向和升降含义正好说反了。",
+      "mnemonic_tip": "右尊左卑记心间：左迁是贬官，右迁是升官。",
+      "source": {
+        "work": "闻王昌龄左迁龙标遥有此寄",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "闻王昌龄左迁龙标遥有此寄。",
+      "audio_key": "d_cult_off_zuoqian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zunjun",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "尊君",
+      "summary": "古代称呼对方父亲的敬辞，意思是“您的父亲”，也可说“令尊”。与之相对，在别人面前称呼自己父亲则用谦辞“家君”或“家父”。",
+      "prompt": "下列关于古代称谓常识“尊君”的表述，不正确的一项是？",
+      "context_sentence": "尊君在不？",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "“尊君”是古代用来尊称对方父亲的敬辞。",
+          "is_correct": false,
+          "item_note": "正确。“尊君”常用于当面敬称对方的父亲。"
+        },
+        {
+          "key": "B",
+          "text": "《陈太丘与友期行》中“尊君在不”的“尊君”指陈元方的父亲。",
+          "is_correct": false,
+          "item_note": "正确。友人问陈元方“尊君在不”，即问他父亲在不在。"
+        },
+        {
+          "key": "C",
+          "text": "向别人介绍自己的父亲时，应礼貌地称呼为“尊君”。",
+          "is_correct": true,
+          "item_note": "错误。称自己父亲应用谦辞“家君”“家父”，不能用“尊君”。"
+        },
+        {
+          "key": "D",
+          "text": "古代与“尊君”用法相近的敬称还有“令尊”等。",
+          "is_correct": false,
+          "item_note": "正确。“令”字多用于敬称对方的亲属，如令尊、令堂。"
+        }
+      ],
+      "explanation": "古人交际讲究敬谦分明：称对方父亲用敬辞“尊君”“令尊”，称自己父亲用谦辞“家君”“家父”。C项混用了敬辞与谦辞。",
+      "mnemonic_tip": "尊君令尊指别人爹，家君家父指自己爹。",
+      "source": {
+        "work": "陈太丘与友期行",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "不",
+          "pinyin": "fǒu",
+          "note": "通“否”，表示疑问"
+        }
+      ],
+      "tts_text": "尊君在否？",
+      "audio_key": "d_cult_eti_zunjun",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_boshi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "博士",
+      "summary": "古代“博士”最初指专掌经学传授的学官，而非现代意义上的最高学位。汉武帝设五经博士后，博士负责教授经书、培养人才。",
+      "prompt": "下列关于古代文化常识“博士”的表述，不正确的一项是？",
+      "context_sentence": "孤岂欲卿治经为博士邪！",
+      "highlight_span": [7, 9],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代的“博士”和现代一样，是大学颁发的最高学位称号。",
+          "is_correct": true,
+          "item_note": "错误。古代“博士”是专掌经学传授的学官，不是学位。"
+        },
+        {
+          "key": "B",
+          "text": "汉武帝时期曾设置五经博士，专门讲授儒家经典。",
+          "is_correct": false,
+          "item_note": "正确。汉武帝罢黜百家后，设立了专授五经的博士。"
+        },
+        {
+          "key": "C",
+          "text": "《孙权劝学》中“博士”指当时专门掌管经学传授的学官。",
+          "is_correct": false,
+          "item_note": "正确。孙权意为不是要吕蒙研究儒经去当学官。"
+        },
+        {
+          "key": "D",
+          "text": "在古今词义演变中，“博士”属于典型的古今异义词。",
+          "is_correct": false,
+          "item_note": "正确。古义为官职或某种行业艺人，今义多指最高学位。"
+        }
+      ],
+      "explanation": "古代“博士”最早是官名，汉代主要指专掌经学传授的学官；后来也用来称呼精通某门技艺的人（如茶博士）。A项犯了以今律古的错误，把古代官职误说成现代学位。",
+      "mnemonic_tip": "古代博士是教书官，现代博士是高学位。",
+      "source": {
+        "work": "孙权劝学",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "邪",
+          "pinyin": "yé",
+          "note": "通“耶”，疑问语气词"
+        }
+      ],
+      "tts_text": "孤岂欲卿治经为博士耶！",
+      "audio_key": "d_cult_exm_boshi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_ganzhijinian",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "干支纪年",
+      "summary": "干支纪年法是用十天干和十二地支两两相配来纪年的传统方法，如甲子、乙丑、壬戌等。每六十年循环一周，俗称“一甲子”。",
+      "prompt": "下列关于古代历法常识“干支纪年”的表述，不正确的一项是？",
+      "context_sentence": "天启壬戌秋日，虞山王毅叔远甫刻。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "十天干是甲、乙、丙、丁、戊、己、庚、辛、壬、癸。",
+          "is_correct": false,
+          "item_note": "正确。十天干顺序为甲乙丙丁戊己庚辛壬癸。"
+        },
+        {
+          "key": "B",
+          "text": "干支按顺序两两相配，每六十年循环一次，称为“一甲子”。",
+          "is_correct": false,
+          "item_note": "正确。10与12的最小公倍数是60，故六十岁也称花甲。"
+        },
+        {
+          "key": "C",
+          "text": "《核舟记》中“天启壬戌秋日”的“壬戌”属于干支纪年。",
+          "is_correct": false,
+          "item_note": "正确。“天启”是年号，“壬戌”是干支，合用纪年。"
+        },
+        {
+          "key": "D",
+          "text": "干支组合共有十天干乘以十二地支，计一百二十个不同名称。",
+          "is_correct": true,
+          "item_note": "错误。天干地支只按阳配阳、阴配阴组合，共六十组。"
+        }
+      ],
+      "explanation": "干支纪年按十天干与十二地支依次配对，因为10和12的最大公约数是2，所以只会产生60种不重复组合（阳干配阳支，阴干配阴支），每六十年循环一周，并非120个。",
+      "mnemonic_tip": "十干十二支，阳配阳阴配阴，六十年一循环。",
+      "source": {
+        "work": "核舟记",
+        "author": "魏学洢",
+        "dynasty": "明",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "天启壬戌秋日，虞山王毅叔远甫刻。",
+      "audio_key": "d_cult_cal_ganzhijinian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_yinyangdilifangwei",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "阴阳（地理方位）",
+      "summary": "我国位于北半球，古代地理以向阳处为“阳”、背阴处为“阴”。因此“山南水北为阳，山北水南为阴”，如汉阴指汉水南岸，洛阳指洛水北岸。",
+      "prompt": "下列关于古代地理方位“阴阳”的表述，不正确的一项是？",
+      "context_sentence": "指通豫南，达于汉阴。",
+      "highlight_span": [7, 9],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代地理方位中，一般规定山南水北为“阳”，山北水南为“阴”。",
+          "is_correct": false,
+          "item_note": "正确。因太阳多照南坡，山南水北易见阳光而称阳。"
+        },
+        {
+          "key": "B",
+          "text": "《愚公移山》中“达于汉阴”的“汉阴”是指汉水的北岸。",
+          "is_correct": true,
+          "item_note": "错误。水南为阴，所以“汉阴”是指汉水的南岸。"
+        },
+        {
+          "key": "C",
+          "text": "地名“衡阳”位于衡山之南，“洛阳”位于洛水之北。",
+          "is_correct": false,
+          "item_note": "正确。山南为阳、水北为阳，两者都符合命名规律。"
+        },
+        {
+          "key": "D",
+          "text": "“江阴”因处在长江南岸得名，“华阴”因处在华山北面得名。",
+          "is_correct": false,
+          "item_note": "正确。水南为阴、山北为阴，江阴与华阴都符合规律。"
+        }
+      ],
+      "explanation": "古人依据日照方向确定山水阴阳：山南面阳光充足称“阳”，北面背光称“阴”；河流北岸向阳称“阳”，南岸背光称“阴”。《愚公移山》“汉阴”指汉水南岸，B项说成北岸是错误的。",
+      "mnemonic_tip": "山南水北为阳，山北水南为阴。",
+      "source": {
+        "work": "愚公移山",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "指通豫南，达于汉阴。",
+      "audio_key": "d_cult_geo_yinyangdilifangwei",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_zongfazhi",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "宗法制",
+      "summary": "西周时期实行的以父系血缘关系为纽带的政治与继承制度，核心是嫡长子继承制，并严格区分大宗与小宗，用以维护贵族等级秩序。",
+      "prompt": "下列关于古代制度常识“宗法制”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "宗法制的核心原则是“嫡长子继承制”，即正妻所生的长子优先继承。",
+          "is_correct": false,
+          "item_note": "正确。立嫡以长不以贤，立子以贵不以长。"
+        },
+        {
+          "key": "B",
+          "text": "在宗法体系下，大宗与小宗之间既有血缘亲疏，也有政治隶属关系。",
+          "is_correct": false,
+          "item_note": "正确。大宗率小宗，小宗须服从并尊崇大宗。"
+        },
+        {
+          "key": "C",
+          "text": "宗法制最早由秦始皇推行，目的是取代分封制并加强中央集权。",
+          "is_correct": true,
+          "item_note": "错误。宗法制确立于西周，秦朝推行的是郡县制。"
+        },
+        {
+          "key": "D",
+          "text": "宗法制通过区分嫡庶与长幼，有助于减少贵族内部的继承纷争。",
+          "is_correct": false,
+          "item_note": "正确。明确继承顺位能稳定统治集团内部秩序。"
+        }
+      ],
+      "explanation": "宗法制确立于西周，它与分封制互为表里，以血缘关系维系周王室和诸侯贵族的等级秩序，核心是嫡长子继承制。秦始皇废除分封、推行郡县制，并非宗法制的开创者。",
+      "mnemonic_tip": "西周宗法靠血缘，核心嫡长子继承。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "宗法制",
+      "audio_key": "d_cult_kin_zongfazhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_zhe",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "谪",
+      "summary": "“谪”在古代官制中主要指官员因过错被降职并外放偏远地区做官，即“贬谪”。如《岳阳楼记》中“滕子京谪守巴陵郡”就是被贬出京任太守。",
+      "prompt": "下列对古代文化常识“谪”的解说，正确的一项是？",
+      "context_sentence": "滕子京谪守巴陵郡。",
+      "highlight_span": [3, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代专指官员因过错被降职并远调外地任职，即贬官。",
+          "is_correct": true,
+          "item_note": "正确。“谪”常见于古文，表示降职贬官远放。"
+        },
+        {
+          "key": "B",
+          "text": "古代指官员政绩突出而破格提拔到京城担任中央高官。",
+          "is_correct": false,
+          "item_note": "错误。升职加官常用“擢”“陟”“迁”等词。"
+        },
+        {
+          "key": "C",
+          "text": "古代指官员年老体弱、主动向朝廷申请退休回乡养老。",
+          "is_correct": false,
+          "item_note": "错误。古代官员退休通常称为“致仕”或“乞骸骨”。"
+        },
+        {
+          "key": "D",
+          "text": "古代指朝廷临时派大臣到地方代替自己巡视察看民情。",
+          "is_correct": false,
+          "item_note": "错误。临时派人出使或巡查不是“谪”的含义。"
+        }
+      ],
+      "explanation": "“谪”本义是责罚，在官职任免中专指官员因罪过被降职、贬到远方去。如“滕子京谪守巴陵郡”“予出官二年”中的处境都属于贬谪，而非升迁或退休。",
+      "mnemonic_tip": "看到“谪”字想贬官，滕子京就是被谪守。",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "滕子京谪守巴陵郡。",
+      "audio_key": "d_cult_off_zhe",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_jiajun",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "家君",
+      "summary": "古代在别人面前称呼自己父亲的谦辞，与“家父”“家严”同义。若要称呼对方的父亲，则应改用敬辞“尊君”或“令尊”。",
+      "prompt": "下列关于古代称谓常识“家君”的表述，不正确的一项是？",
+      "context_sentence": "君与家君期日中。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "“家君”是古代对别人称呼自己父亲时常用的谦辞。",
+          "is_correct": false,
+          "item_note": "正确。古人用“家”字谦称自己比自己年长的亲属。"
+        },
+        {
+          "key": "B",
+          "text": "《陈太丘与友期行》中“家君”指的是陈元方自己的父亲。",
+          "is_correct": false,
+          "item_note": "正确。陈元方对友人说话，称自己父亲为“家君”。"
+        },
+        {
+          "key": "C",
+          "text": "与“家君”用法相近的谦称还有“家父”“家严”等。",
+          "is_correct": false,
+          "item_note": "正确。这些都是对人谦称自己父亲的常见说法。"
+        },
+        {
+          "key": "D",
+          "text": "古代与朋友通信时，为了表示尊敬应称对方父亲为“家君”。",
+          "is_correct": true,
+          "item_note": "错误。称对方父亲应用敬辞“尊君”或“令尊”。"
+        }
+      ],
+      "explanation": "古代“家大舍小令外人”是称谓铁律：“家”字辈谦称自己家中的长辈，如家君、家母；“令”或“尊”才用来敬称对方的亲属。D项把谦辞误用为敬辞。",
+      "mnemonic_tip": "家大舍小令外人，家君只称自己爹。",
+      "source": {
+        "work": "陈太丘与友期行",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "君与家君期日中。",
+      "audio_key": "d_cult_eti_jiajun",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_taixue",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "太学",
+      "summary": "古代中国由中央朝廷设立的最高学府。汉武帝时正式设立太学，教授儒家五经；后世如宋明时期常与国子监并称或合并，是培养高级人才的地方。",
+      "prompt": "下列对古代教育常识“太学”的解说，正确的一项是？",
+      "context_sentence": "今诸生学于太学。",
+      "highlight_span": [5, 7],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代由民间学者私下兴办、专供寒门子弟寄宿的私塾。",
+          "is_correct": false,
+          "item_note": "错误。民间办学属于私学或书院，不是太学。"
+        },
+        {
+          "key": "B",
+          "text": "古代由中央朝廷设立的最高学府，主要用来教授儒家经典。",
+          "is_correct": true,
+          "item_note": "正确。太学自汉代起就是官方设立的中央最高学府。"
+        },
+        {
+          "key": "C",
+          "text": "古代专门训练皇室禁军武艺与兵法的最高军事学校。",
+          "is_correct": false,
+          "item_note": "错误。太学是以儒家经学教育为主的官学，非武学。"
+        },
+        {
+          "key": "D",
+          "text": "古代地方县衙开设、只招收八岁以下启蒙儿童的蒙学。",
+          "is_correct": false,
+          "item_note": "错误。地方启蒙学校叫蒙学或社学，级别远低于太学。"
+        }
+      ],
+      "explanation": "太学是古代中央官方设立的最高学府，相当于国立大学。汉武帝采纳董仲舒建议设太学，由五经博士执教，历代沿袭并常与国子监相关联，直到清末才逐渐被新式学堂取代。",
+      "mnemonic_tip": "太学就是古代“国家最高大学”。",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "今诸生学于太学。",
+      "audio_key": "d_cult_exm_taixue",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_shiershichen",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "十二时辰",
+      "summary": "古人把一昼夜划分为十二个时段，用十二地支（子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥）依次命名，每个时辰相当于今天的两个小时。",
+      "prompt": "下列对古代计时常识“十二时辰”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古人把一昼夜分为十个时辰，每个时辰相当于今天的两个半小时。",
+          "is_correct": false,
+          "item_note": "错误。一昼夜是十二时辰，每时辰等于两小时。"
+        },
+        {
+          "key": "B",
+          "text": "“子时”指正午十一点到下午一点，“午时”指半夜十一点到凌晨一点。",
+          "is_correct": false,
+          "item_note": "错误。说反了：子时是夜里23点至1点，午时是11点至13点。"
+        },
+        {
+          "key": "C",
+          "text": "十二时辰用十二地支依次命名，每个时辰相当于今天的两个小时。",
+          "is_correct": true,
+          "item_note": "正确。子丑寅卯等十二地支计十二时辰，每时辰两小时。"
+        },
+        {
+          "key": "D",
+          "text": "十二时辰只用来计算白天时间，夜间必须全部改用更鼓来计时。",
+          "is_correct": false,
+          "item_note": "错误。十二时辰覆盖全天24小时，五更才是夜间计时。"
+        }
+      ],
+      "explanation": "十二时辰以十二地支命名，从“子时”（23:00—1:00）开始，到“亥时”（21:00—23:00）结束，涵盖一昼夜24小时，每个时辰折合现代2小时。",
+      "mnemonic_tip": "子夜23到1点，午时11到13点，一时辰两小时。",
+      "source": {
+        "work": "汉书·律历志",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "十二时辰",
+      "audio_key": "d_cult_cal_shiershichen",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_jianghe",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "江河",
+      "summary": "古籍中的“江”和“河”最初是专有名词：“江”专指长江，“河”专指黄河。后来随着语言演变，才泛指一般的河流。",
+      "prompt": "下列关于古代地理常识“江河”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "先秦两汉古籍里的“江”和“河”，自古以来就泛指一切大大小小的河流。",
+          "is_correct": true,
+          "item_note": "错误。先秦两汉时“江”专指长江，“河”专指黄河。"
+        },
+        {
+          "key": "B",
+          "text": "古代“江东”地区大致指长江中下游以南、以东的吴越一带。",
+          "is_correct": false,
+          "item_note": "正确。因长江自西向东偏北流过芜湖至南京段，其东称江东。"
+        },
+        {
+          "key": "C",
+          "text": "古代地理中的“河南”“河东”多是相对于黄河的方位来命名的。",
+          "is_correct": false,
+          "item_note": "正确。这些区域名称中的“河”最初均指黄河。"
+        },
+        {
+          "key": "D",
+          "text": "从词义范围看，“江”“河”属于古义范围小、今义范围扩大的词。",
+          "is_correct": false,
+          "item_note": "正确。由专指长江、黄河扩展到泛指一般河流。"
+        }
+      ],
+      "explanation": "在古代典籍中，“江”往往专指长江，“河”往往专指黄河，例如《孟子》“若决江河”、《岳阳楼记》“长烟一空”相关语境及“河东”“江南”等地名。A项说自古以来就泛指一切河流，不符合词义演变史实。",
+      "mnemonic_tip": "古籍读江想到长江，读河想到黄河。",
+      "source": {
+        "work": "水经注",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "江河",
+      "audio_key": "d_cult_geo_jianghe",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_sheji",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "社稷",
+      "summary": "古代礼制中，“社”是土神，“稷”是谷神。因为古代以农业立国，土地和粮食至关重要，所以人们常合称“社稷”来代指国家。",
+      "prompt": "下列关于古代文化常识“社稷”的表述，不正确的一项是？",
+      "context_sentence": "民为贵，社稷次之，君为轻。",
+      "highlight_span": [4, 6],
+      "options": [
+        {
+          "key": "A",
+          "text": "“社”指土神，“稷”指谷神，都是古代农业社会最看重的神灵。",
+          "is_correct": false,
+          "item_note": "正确。古代重农，土地神与五谷神是立国之本。"
+        },
+        {
+          "key": "B",
+          "text": "在古诗文中，“社稷”常用来借指或代称整个国家政权。",
+          "is_correct": false,
+          "item_note": "正确。如“江山社稷”“以安社稷”中的社稷即国家。"
+        },
+        {
+          "key": "C",
+          "text": "《孟子》“民为贵，社稷次之，君为轻”体现了民本思想。",
+          "is_correct": false,
+          "item_note": "正确。孟子把百姓放在第一位，国家其次，君主在后。"
+        },
+        {
+          "key": "D",
+          "text": "“社”指水神，“稷”指山神，古人常合称“社稷”代指山川河流。",
+          "is_correct": true,
+          "item_note": "错误。“社”是土神，“稷”是谷神，合称代指国家。"
+        }
+      ],
+      "explanation": "我国古代是农耕文明，国家仰赖土地与粮食生存，因此天子和诸侯都要祭祀土神（社）和谷神（稷），久而久之“社稷”便成了国家的代称。D项把神灵含义和代指对象都弄错了。",
+      "mnemonic_tip": "社是土神稷谷神，合称社稷代国家。",
+      "source": {
+        "work": "孟子",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "民为贵，社稷次之，君为轻。",
+      "audio_key": "d_cult_kin_sheji",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_taishou",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "太守",
+      "summary": "古代一郡的最高行政长官。战国称郡守，汉景帝时改名为“太守”；唐宋以后正式官名多改称刺史或知州，但文人仍习惯沿用“太守”作雅称。",
+      "prompt": "下列对古代官职常识“太守”的解说，正确的一项是？",
+      "context_sentence": "太守与客来饮于此。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代在皇帝身边负责起草诏书、管理图书的宫廷内侍。",
+          "is_correct": false,
+          "item_note": "错误。太守是地方长官，不是宫廷近侍。"
+        },
+        {
+          "key": "B",
+          "text": "古代一郡的最高行政长官，宋代文人也常用来雅称知州。",
+          "is_correct": true,
+          "item_note": "正确。汉改郡守为太守，后世常作地方郡州长官的雅称。"
+        },
+        {
+          "key": "C",
+          "text": "古代专门负责统帅全国水军并镇守海防的最高武官。",
+          "is_correct": false,
+          "item_note": "错误。太守主要掌管一郡行政，不是全国水军统帅。"
+        },
+        {
+          "key": "D",
+          "text": "古代地方州县里负责管理监狱、看守犯人的基层小吏。",
+          "is_correct": false,
+          "item_note": "错误。看守犯人的是狱卒，太守是一郡之长。"
+        }
+      ],
+      "explanation": "秦代在郡设郡守，汉景帝时期更名为太守，掌管一郡政务。唐宋时期一州最高长官多称刺史、知州，欧阳修在《醉翁亭记》中自称“太守”，是沿用古称。",
+      "mnemonic_tip": "太守是一郡老大，宋代也用来雅称知州。",
+      "source": {
+        "work": "醉翁亭记",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "太守与客来饮于此。",
+      "audio_key": "d_cult_off_taishou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_chuitiao",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "垂髫",
+      "summary": "古代用来指代小孩。古时儿童未行冠礼或笄礼，头发下垂不加束扎，“髫”就是儿童垂下来的头发，因此“垂髫”泛指幼童或童年。",
+      "prompt": "下列对古代年龄称谓“垂髫”的解说，正确的一项是？",
+      "context_sentence": "黄发垂髫，并怡然自乐。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "指年满二十岁、刚刚行过冠礼的年轻男子。",
+          "is_correct": false,
+          "item_note": "错误。男子二十岁称“弱冠”。"
+        },
+        {
+          "key": "B",
+          "text": "指年过七十、头发花白稀少的年迈老人。",
+          "is_correct": false,
+          "item_note": "错误。老人常用“黄发”“耄耋”“期颐”指代。"
+        },
+        {
+          "key": "C",
+          "text": "指头发自然下垂、尚未束发的幼年儿童。",
+          "is_correct": true,
+          "item_note": "正确。“髫”即儿童下垂的头发，垂髫代指小孩。"
+        },
+        {
+          "key": "D",
+          "text": "指年满四十、做事不再迷惑的中年文人。",
+          "is_correct": false,
+          "item_note": "错误。四十岁称“不惑”。"
+        }
+      ],
+      "explanation": "古代男女幼年时不束发，头发自然垂落，叫做“垂髫”。《桃花源记》“黄发垂髫，并怡然自乐”中，“黄发”指老人，“垂髫”指小孩，形象描绘出老少皆乐的画面。",
+      "mnemonic_tip": "黄发老人垂髫娃，一老一小记清楚。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "髫",
+          "pinyin": "tiáo",
+          "note": "儿童垂下来的头发"
+        }
+      ],
+      "tts_text": "黄发垂条，并怡然自乐。",
+      "audio_key": "d_cult_eti_chuitiao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_sishu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "四书",
+      "summary": "儒家四部核心经典的总称，包括《大学》《中庸》《论语》《孟子》。南宋学者朱熹将它们合编并作注，明清时期成为科举考试最重要的必读教材。",
+      "prompt": "下列对古代文化常识“四书”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指南宋朱熹合编并作注的《大学》《中庸》《论语》《孟子》。",
+          "is_correct": true,
+          "item_note": "正确。朱熹撰《四书章句集注》，奠定“四书”合称。"
+        },
+        {
+          "key": "B",
+          "text": "指古代最著名的四部史书《史记》《汉书》《后汉书》《三国志》。",
+          "is_correct": false,
+          "item_note": "错误。这四部史书合称“前四史”，不是“四书”。"
+        },
+        {
+          "key": "C",
+          "text": "指先秦时期的《诗经》《尚书》《礼记》《周易》四部经典。",
+          "is_correct": false,
+          "item_note": "错误。这四部加上《春秋》合称“五经”。"
+        },
+        {
+          "key": "D",
+          "text": "指唐宋以来流传最广的四部长篇白话章回体古典小说。",
+          "is_correct": false,
+          "item_note": "错误。那是后世评出的“四大名著”，非儒家“四书”。"
+        }
+      ],
+      "explanation": "“四书”是指《大学》《中庸》《论语》《孟子》，由南宋理学家朱熹把《礼记》中的《大学》《中庸》抽出，与《论语》《孟子》合并注释而成。注意不要与“五经”或“前四史”混淆。",
+      "mnemonic_tip": "四书：大学中庸论语孟子，南宋朱熹编。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "四书",
+      "audio_key": "d_cult_exm_sishu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_gengding",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "更定",
+      "summary": "指初更刚过，大致相当于晚上八点左右。古代夜间分为五更，每更约两小时，“更定”常指晚间打更开始、夜深人静的时刻。",
+      "prompt": "下列对古代计时常识“更定”的解说，正确的一项是？",
+      "context_sentence": "是日更定矣。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "指天刚蒙蒙亮、太阳即将升起的清晨五点左右。",
+          "is_correct": false,
+          "item_note": "错误。黎明将亮多是五更天，并非更定。"
+        },
+        {
+          "key": "B",
+          "text": "指太阳正当头顶、一天中最炎热的正午十二点。",
+          "is_correct": false,
+          "item_note": "错误。正午是午时，更只用于夜间计时。"
+        },
+        {
+          "key": "C",
+          "text": "指子夜过后、人们熟睡已久的凌晨三点左右。",
+          "is_correct": false,
+          "item_note": "错误。凌晨一点到三点通常是四更天。"
+        },
+        {
+          "key": "D",
+          "text": "指初更刚过、大约晚上八点左右的夜间时刻。",
+          "is_correct": true,
+          "item_note": "正确。更定即初更时分，约晚上八点左右。"
+        }
+      ],
+      "explanation": "古代夜间从戌时（19:00）起开始计更，一更即19:00—21:00，“更定”指初更刚敲定、大约晚上八点左右。张岱《湖心亭看雪》写自己“是日更定矣”出发，正突出寒夜游湖的孤寂兴致。",
+      "mnemonic_tip": "更定就是晚上八点左右，初更刚起。",
+      "source": {
+        "work": "湖心亭看雪",
+        "author": "张岱",
+        "dynasty": "明末清初",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "更",
+          "pinyin": "gēng",
+          "note": "古代夜间计时单位"
+        }
+      ],
+      "tts_text": "是日耕定矣。",
+      "audio_key": "d_cult_cal_gengding",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_jiuzhou",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "九州",
+      "summary": "相传大禹治水后将天下划分为九个区域，称为“九州”。后来不同古籍所列州名略有差异，“九州”也逐渐成为古诗文中代指整个中国的常见称谓。",
+      "prompt": "下列对古代地理常识“九州”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代专门指秦始皇在长城以外新设立的九个边防郡县。",
+          "is_correct": false,
+          "item_note": "错误。九州说源于先秦，泛指天下而非长城外郡县。"
+        },
+        {
+          "key": "B",
+          "text": "相传大禹治水后分天下为九州，后世常用来泛指中国。",
+          "is_correct": true,
+          "item_note": "正确。如陆游“但悲不见九州同”中的九州即中国。"
+        },
+        {
+          "key": "C",
+          "text": "古代仅指黄河中下游两岸的九座重要军事渡口与城池。",
+          "is_correct": false,
+          "item_note": "错误。九州覆盖范围广，并非九座渡口城池。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期江南地区九个商业最发达的州府总称。",
+          "is_correct": false,
+          "item_note": "错误。九州概念远早于明清，也不限于江南。"
+        }
+      ],
+      "explanation": "据《尚书·禹贡》等古籍记载，大禹平水土后分天下为冀、兖、青、徐、扬、荆、豫、梁、雍九州。虽然后世区划不断变化，但“九州”作为中国的代称一直沿用至今。",
+      "mnemonic_tip": "九州源于大禹，诗里常代指中国。",
+      "source": {
+        "work": "尚书·禹贡",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "九州",
+      "audio_key": "d_cult_geo_jiuzhou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_zongmiao",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "宗庙",
+      "summary": "古代天子、诸侯或贵族用来供奉和祭祀祖先神位的场所。在宗法社会中，宗庙象征着家族血脉与政权正统，因此常与“社稷”并举代指国家。",
+      "prompt": "下列对古代礼制常识“宗庙”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代皇帝在京城郊外专门用来观星测候的天文台。",
+          "is_correct": false,
+          "item_note": "错误。观测天象的地方叫观星台或灵台，非宗庙。"
+        },
+        {
+          "key": "B",
+          "text": "古代民间百姓聚会演戏、进行集市交易的公共戏台。",
+          "is_correct": false,
+          "item_note": "错误。宗庙是庄严的祭祖礼制建筑，不是集市戏台。"
+        },
+        {
+          "key": "C",
+          "text": "古代帝王或贵族供奉、祭祀祖先的场所，常象征政权与国家。",
+          "is_correct": true,
+          "item_note": "正确。宗庙祭祀祖先，故“宗庙社稷”常用来代指国家。"
+        },
+        {
+          "key": "D",
+          "text": "古代科举考生赴京参加殿试前集中住宿的官方驿馆。",
+          "is_correct": false,
+          "item_note": "错误。官员或考生住宿的官方馆舍叫驿馆或会馆。"
+        }
+      ],
+      "explanation": "古代“左祖右社”：宫殿左侧设宗庙（祖庙）祭祀祖先，右侧设社稷坛祭祀土神谷神。宗庙不仅用于祭祖，还用于举行重大军国典礼，因此常与“社稷”合指国家。",
+      "mnemonic_tip": "宗庙祭祖宗，社稷祭土谷，合指国家。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "宗庙",
+      "audio_key": "d_cult_kin_zongmiao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_shilang",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "侍郎",
+      "summary": "古代中央官名。汉代初指宫廷宿卫近侍；隋唐推行三省六部制后，侍郎成为尚书省各部的副长官，辅助尚书处理政务，这一制度延续至清末。",
+      "prompt": "下列对古代官职常识“侍郎”的解说，正确的一项是？",
+      "context_sentence": "侍中、侍郎郭攸之、费祎、董允等。",
+      "highlight_span": [3, 5],
+      "options": [
+        {
+          "key": "A",
+          "text": "汉代指皇帝身边的近侍官，隋唐后成为六部的副长官。",
+          "is_correct": true,
+          "item_note": "正确。侍郎职能随朝代演变，唐宋明清为六部副职。"
+        },
+        {
+          "key": "B",
+          "text": "古代地方各州府中专门掌管水利与修筑城墙的工匠。",
+          "is_correct": false,
+          "item_note": "错误。侍郎是中央官员，不是地方工匠。"
+        },
+        {
+          "key": "C",
+          "text": "古代专指科举考试中连中三元的状元所获封的爵位。",
+          "is_correct": false,
+          "item_note": "错误。侍郎是实职官名，不是状元爵位。"
+        },
+        {
+          "key": "D",
+          "text": "古代掌管全国兵马调动、地位高于宰相的最高统帅。",
+          "is_correct": false,
+          "item_note": "错误。侍郎为副职官员，地位低于宰相及各部尚书。"
+        }
+      ],
+      "explanation": "“侍郎”一词职掌有明显演变：秦汉及三国时期多为宫廷近侍（如《出师表》中的郭攸之、费祎、董允）；隋唐以后确立六部制度，各部以尚书为正长官、侍郎为副长官。",
+      "mnemonic_tip": "汉近侍、唐后六部副手，尚书之下是侍郎。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "祎",
+          "pinyin": "yī",
+          "note": "人名用字"
+        }
+      ],
+      "tts_text": "侍中、侍郎郭攸之、费衣、董允等。",
+      "audio_key": "d_cult_off_shilang",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_huangfa",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "黄发",
+      "summary": "古代用来指代高寿老人。古人认为人到极老之时，白发会渐渐转为淡淡的枯黄色，故以“黄发”借指长寿的老年人，常与“垂髫”对举。",
+      "prompt": "下列对古代年龄称谓“黄发”的解说，正确的一项是？",
+      "context_sentence": "黄发垂髫，并怡然自乐。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "指刚刚出生、尚未满月的婴儿。",
+          "is_correct": false,
+          "item_note": "错误。婴儿常用“襁褓”“赤子”指代。"
+        },
+        {
+          "key": "B",
+          "text": "指年满十五岁、初具成人礼仪的少女。",
+          "is_correct": false,
+          "item_note": "错误。女子十五岁称“及笄”。"
+        },
+        {
+          "key": "C",
+          "text": "指年约三十岁、正处于事业起步期的青年。",
+          "is_correct": false,
+          "item_note": "错误。三十岁称“而立”。"
+        },
+        {
+          "key": "D",
+          "text": "指因年事已高、头发渐呈枯黄色的老人。",
+          "is_correct": true,
+          "item_note": "正确。古人认为高寿者发白转黄，故称黄发。"
+        }
+      ],
+      "explanation": "古诗文中“黄发”不是现代说的染黄发，而是形容人极老时白发褪为枯黄，用以代指老人。在《桃花源记》“黄发垂髫”里，它与代指小孩的“垂髫”正好构成老年与童年的对照。",
+      "mnemonic_tip": "黄发是老人，垂髫是小孩。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "髫",
+          "pinyin": "tiáo",
+          "note": "儿童垂下来的头发"
+        }
+      ],
+      "tts_text": "黄发垂条，并怡然自乐。",
+      "audio_key": "d_cult_eti_huangfa",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_wujing",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "五经",
+      "summary": "儒家五部核心典籍的总称，即《诗经》《尚书》《礼记》《周易》《春秋》。简称《诗》《书》《礼》《易》《春秋》，汉武帝时被立为官学必修经典。",
+      "prompt": "下列对古代文化常识“五经”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指《大学》《中庸》《论语》《孟子》《孝经》五部著作。",
+          "is_correct": false,
+          "item_note": "错误。前四部属于“四书”，不是“五经”。"
+        },
+        {
+          "key": "B",
+          "text": "指《诗经》《尚书》《礼记》《周易》《春秋》五部儒家经典。",
+          "is_correct": true,
+          "item_note": "正确。简称诗、书、礼、易、春秋，汉代定为五经。"
+        },
+        {
+          "key": "C",
+          "text": "指古代记载历法、医学、农学、算术和兵法的五部科技书。",
+          "is_correct": false,
+          "item_note": "错误。五经是儒家经典，不是专门科技著作。"
+        },
+        {
+          "key": "D",
+          "text": "指道家和法家学者共同编纂的五部治国方略汇编。",
+          "is_correct": false,
+          "item_note": "错误。五经是儒家核心经典，并非道家法家著作。"
+        }
+      ],
+      "explanation": "汉武帝独尊儒术，设立五经博士，从此“五经”特指《诗经》《尚书》《礼记》《周易》《春秋》（简记为“诗书礼易春秋”）。解题时注意把“五经”与南宋朱熹所定的“四书”严格区分开。",
+      "mnemonic_tip": "五经：诗、书、礼、易、春秋。",
+      "source": {
+        "work": "汉书",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "五经",
+      "audio_key": "d_cult_exm_wujing",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_wugeng",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "五更",
+      "summary": "古人把一夜（约19点至次日5点）平均分为五个时段，称一更至五更，每更约两小时。“五更”指凌晨三点到五点，天色将亮未亮之际。",
+      "prompt": "下列对古代计时常识“五更”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指傍晚七点到九点之间、夜幕刚刚降临的时刻。",
+          "is_correct": false,
+          "item_note": "错误。19点到21点是“一更”（初更），不是五更。"
+        },
+        {
+          "key": "B",
+          "text": "指夜里十一点到凌晨一点之间、最深沉的半夜。",
+          "is_correct": false,
+          "item_note": "错误。23点到1点是“三更”，即俗话说的三更半夜。"
+        },
+        {
+          "key": "C",
+          "text": "指凌晨三点到五点之间、天色将亮未亮的黎明前夕。",
+          "is_correct": true,
+          "item_note": "正确。五更约对应寅时，即凌晨3点至5点。"
+        },
+        {
+          "key": "D",
+          "text": "指清晨七点到九点之间、百姓早起劳作的时段。",
+          "is_correct": false,
+          "item_note": "错误。7点到9点已是白天辰时，不再计更。"
+        }
+      ],
+      "explanation": "古代夜间从19:00起每两小时为一更：一更（19-21）、二更（21-23）、三更（23-1）、四更（1-3）、五更（3-5）。因此“五更”正是黎明前的寅时，常见如“五更鸡啼”。",
+      "mnemonic_tip": "一更晚七三更子，五更凌晨三到五。",
+      "source": {
+        "work": "宋史",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "五更",
+      "audio_key": "d_cult_cal_wugeng",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_wuyue",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "五岳",
+      "summary": "中国古代五大名山的总称：东岳泰山、西岳华山、南岳衡山、北岳恒山、中岳嵩山。古代帝王常去五岳（尤其是泰山）举行祭祀和封禅大典。",
+      "prompt": "下列关于古代地理常识“五岳”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“五岳”中东岳是黄山，西岳是庐山，中岳是武当山。",
+          "is_correct": true,
+          "item_note": "错误。东岳泰山、西岳华山、中岳嵩山，都不是黄山庐山。"
+        },
+        {
+          "key": "B",
+          "text": "南岳衡山位于今湖南省，北岳恒山位于今山西省。",
+          "is_correct": false,
+          "item_note": "正确。现代通行的南岳衡山在湖南，北岳恒山在山西。"
+        },
+        {
+          "key": "C",
+          "text": "东岳泰山居五岳之首，历代帝王多在此举行封禅大典。",
+          "is_correct": false,
+          "item_note": "正确。泰山被尊为“五岳独尊”，封禅多在泰山进行。"
+        },
+        {
+          "key": "D",
+          "text": "成语“三山五岳”常用来泛指中国各地的著名山川。",
+          "is_correct": false,
+          "item_note": "正确。五岳指五大名山，三山指传说或现实中的名山。"
+        }
+      ],
+      "explanation": "中国“五岳”是东岳泰山（山东）、西岳华山（陕西）、南岳衡山（湖南）、北岳恒山（山西）、中岳嵩山（河南）。黄山、庐山、武当山虽也很有名，但并不属于“五岳”。",
+      "mnemonic_tip": "东泰西华，南衡北恒，中岳嵩山。",
+      "source": {
+        "work": "尔雅",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "五岳",
+      "audio_key": "d_cult_geo_wuyue",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_tailaoyushaolao",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "太牢与少牢",
+      "summary": "古代祭祀或宴享时对所用牺牲（牲畜）等级的称谓。“太牢”指牛、羊、猪三牲齐全，规格最高；“少牢”指只有羊和猪二牲，规格次之。",
+      "prompt": "下列关于古代礼制常识“太牢与少牢”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代祭祀中，“太牢”是指牛、羊、猪三种牲畜齐全的最高规格。",
+          "is_correct": false,
+          "item_note": "正确。三牲具备即为太牢，用于最隆重的祭礼。"
+        },
+        {
+          "key": "B",
+          "text": "“少牢”一般指只用羊、猪两种牲畜，规格低于“太牢”。",
+          "is_correct": false,
+          "item_note": "正确。少了牛，只备羊和猪二牲，故名少牢。"
+        },
+        {
+          "key": "C",
+          "text": "在等级森严的礼制中，太牢与少牢的使用有严格身份规定。",
+          "is_correct": false,
+          "item_note": "正确。不同爵位的人按礼制使用不同规格的祭牲。"
+        },
+        {
+          "key": "D",
+          "text": "“太牢”和“少牢”原本分别指古代京城里大监狱和小监狱。",
+          "is_correct": true,
+          "item_note": "错误。此处的“牢”指祭祀用的牲畜，不是监狱。"
+        }
+      ],
+      "explanation": "古代“牢”最初指圈养牲畜的栏圈，引申为祭祀用的牺牲。“太牢”牛羊猪齐全，“少牢”只有羊和猪。D项望文生义，把“牢”误解成关押犯人的监狱。",
+      "mnemonic_tip": "太牢牛羊猪齐全，少牢缺牛只有羊猪。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "少",
+          "pinyin": "shào",
+          "note": "此处读去声，指少牢（羊、猪二牲）"
+        }
+      ],
+      "tts_text": "太牢与绍牢",
+      "audio_key": "d_cult_kin_tailaoyushaolao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_shangshu",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "尚书",
+      "summary": "古代中央重要官名。战国秦汉时主管殿内文书奏章；隋唐确立三省六部制后，尚书成为中央六部（吏、户、礼、兵、刑、工）的最高长官。",
+      "prompt": "下列对古代官职常识“尚书”的解说，正确的一项是？",
+      "context_sentence": "可汗问所欲，木兰不用尚书郎。",
+      "highlight_span": [10, 12],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代地方各县专门负责抄写户籍账本的低级小吏。",
+          "is_correct": false,
+          "item_note": "错误。尚书是中央要职，并非县衙小吏。"
+        },
+        {
+          "key": "B",
+          "text": "秦汉时主管文书奏章，隋唐后成为中央六部的最高长官。",
+          "is_correct": true,
+          "item_note": "正确。隋唐至清，六部尚书均为中央核心高官。"
+        },
+        {
+          "key": "C",
+          "text": "古代专门在皇宫中教导年幼皇子读书识字的乳母。",
+          "is_correct": false,
+          "item_note": "错误。教皇子读书的官员称太子太傅或侍读等。"
+        },
+        {
+          "key": "D",
+          "text": "古代专门管理各地茶馆酒肆税收的商业行会首领。",
+          "is_correct": false,
+          "item_note": "错误。尚书是朝廷官职，不是民间行会首领。"
+        }
+      ],
+      "explanation": "“尚书”起初是掌管殿内文书的官职，汉代权势渐重；隋唐实行三省六部制后，尚书省分设六部，各部最高长官就叫“尚书”，如吏部尚书、兵部尚书，副长官才是“侍郎”。",
+      "mnemonic_tip": "尚书掌六部为正，侍郎为副，别混了。",
+      "source": {
+        "work": "木兰诗",
+        "author": "佚名",
+        "dynasty": "南北朝",
+        "textbook_volume": "g7b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "可汗",
+          "pinyin": "kè hán",
+          "note": "统编版注音 kè hán"
+        }
+      ],
+      "tts_text": "克寒问所欲，木兰不用尚书郎。",
+      "audio_key": "d_cult_off_shangshu",
+      "verified": true
+    }
+  ]
+}

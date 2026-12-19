@@ -1,0 +1,1383 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_002",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_eti_zongjiao",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "总角",
+      "summary": "古代指代儿童或少年时期。古时未成年男女把头发向上聚拢扎成两股，形状像头顶的两只小角，因此叫“总角”，成语有“总角之交”。",
+      "prompt": "下列对古代年龄称谓“总角”的解说，正确的一项是？",
+      "context_sentence": "总角之宴，言笑晏晏。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "指幼年或少年时期，因古时孩童把头发扎成两只小角而得名。",
+          "is_correct": true,
+          "item_note": "正确。“总”即束起，“角”指两股发髻，代指童年。"
+        },
+        {
+          "key": "B",
+          "text": "指男子年满二十岁、行完冠礼正式步入成年的阶段。",
+          "is_correct": false,
+          "item_note": "错误。男子二十岁称“弱冠”。"
+        },
+        {
+          "key": "C",
+          "text": "指女子出嫁以后、头发全部挽起插上发簪的少妇。",
+          "is_correct": false,
+          "item_note": "错误。女子十五岁插簪成年称“及笄”。"
+        },
+        {
+          "key": "D",
+          "text": "指年逾花甲、已经退休回乡养老的高龄老人。",
+          "is_correct": false,
+          "item_note": "错误。六十岁称“花甲”，与总角年龄相差甚远。"
+        }
+      ],
+      "explanation": "古时八九岁至十三四岁的儿童常把头发左右分开扎成两个髻，形似羊角，叫做“总角”。成语“总角之交”就是指从小一起长大的好朋友。",
+      "mnemonic_tip": "总角扎成两小角，代指童年好朋友。",
+      "source": {
+        "work": "诗经",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "总角之宴，言笑晏晏。",
+      "audio_key": "d_cult_eti_zongjiao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_liuyi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "六艺",
+      "summary": "古代“六艺”有两种常见含义：一是指周代贵族子弟必学的六种技能（礼、乐、射、御、书、数）；二是指儒家六部经典（诗、书、礼、易、乐、春秋）。",
+      "prompt": "下列关于古代文化常识“六艺”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指技能时，“六艺”包括礼、乐、射、御、书、数六项本领。",
+          "is_correct": false,
+          "item_note": "正确。这是周代官学培养人才的六门基本技能。"
+        },
+        {
+          "key": "B",
+          "text": "“六艺”里的“御”是指驾驭战车或马车的技术。",
+          "is_correct": false,
+          "item_note": "正确。射指射箭，御指驾车，二者偏重军事技能。"
+        },
+        {
+          "key": "C",
+          "text": "指儒家经典时，“六艺”是指《大学》《中庸》等六部宋代著作。",
+          "is_correct": true,
+          "item_note": "错误。六艺作经典解时指诗、书、礼、易、乐、春秋。"
+        },
+        {
+          "key": "D",
+          "text": "经典意义上的“六艺”后来因《乐》失传，通常并称为“五经”。",
+          "is_correct": false,
+          "item_note": "正确。西汉以后《乐经》亡佚，剩下五部即五经。"
+        }
+      ],
+      "explanation": "“六艺”有两解：技能指礼、乐、射、御、书、数；经典指《诗》《书》《礼》《易》《乐》《春秋》六经。《大学》《中庸》是“四书”中的篇章，不是经典“六艺”。",
+      "mnemonic_tip": "技能六艺：礼乐射御书数；经典六艺即六经。",
+      "source": {
+        "work": "周礼",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "六艺",
+      "audio_key": "d_cult_exm_liuyi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_ershisijieqi",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "二十四节气",
+      "summary": "我国古代农耕文明创造的历法补充体系，依据太阳在黄道上的位置划分一年为二十四个节气，用来反映季节、物候和气候变化，指导农业生产。",
+      "prompt": "下列关于古代历法常识“二十四节气”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "立春、立夏、立秋、立冬分别标志着四个季节的开始。",
+          "is_correct": false,
+          "item_note": "正确。“四立”划分了春、夏、秋、冬四季的起点。"
+        },
+        {
+          "key": "B",
+          "text": "二十四节气完全根据月亮的圆缺变化来划分，与太阳运行无关。",
+          "is_correct": true,
+          "item_note": "错误。二十四节气是按太阳周年视运动位置划分的。"
+        },
+        {
+          "key": "C",
+          "text": "清明、谷雨、芒种等节气能直接反映农事活动和物候变化。",
+          "is_correct": false,
+          "item_note": "正确。节气体系的重要作用就是指导农耕播种收获。"
+        },
+        {
+          "key": "D",
+          "text": "春分和秋分这两天，太阳直射赤道，全球各地昼夜几乎等长。",
+          "is_correct": false,
+          "item_note": "正确。二分日昼夜平分，夏至白昼最长、冬至最短。"
+        }
+      ],
+      "explanation": "二十四节气反映的是地球绕太阳公转（太阳在黄道上运行）的规律，属于太阳历成分，而不是按月亮圆缺划分的。这也是为什么节气在公历上的日期基本固定的原因。",
+      "mnemonic_tip": "节气看太阳，朔望看月亮，公历日期很固定。",
+      "source": {
+        "work": "淮南子",
+        "author": "刘安等",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "二十四节气",
+      "audio_key": "d_cult_cal_ershisijieqi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_zhongyuan",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "中原",
+      "summary": "原指黄河中下游地区，大致涵盖今河南大部及山东、山西、陕西、河北一带。古代常把中原看作政治经济与华夏文化的中心地带，成语有“逐鹿中原”。",
+      "prompt": "下列对古代地理常识“中原”的解说，正确的一项是？",
+      "context_sentence": "当奖率三军，北定中原。",
+      "highlight_span": [8, 10],
+      "options": [
+        {
+          "key": "A",
+          "text": "专指青藏高原东南部地形最平坦的高寒盆地地区。",
+          "is_correct": false,
+          "item_note": "错误。中原位于东部季风区的黄河中下游。"
+        },
+        {
+          "key": "B",
+          "text": "专指秦岭、淮河以南气候湿润的江浙水乡地带。",
+          "is_correct": false,
+          "item_note": "错误。那主要是“江南”一带，不是中原。"
+        },
+        {
+          "key": "C",
+          "text": "专指长城以北由游牧民族活动的辽阔草原地带。",
+          "is_correct": false,
+          "item_note": "错误。长城以北常称为“塞外”或“漠北”。"
+        },
+        {
+          "key": "D",
+          "text": "通常指黄河中下游一带，古代常视为政治与文化中心。",
+          "is_correct": true,
+          "item_note": "正确。窄义指河南附近，广义指黄河中下游地区。"
+        }
+      ],
+      "explanation": "“中原”又称中土、中州，地理上指黄河中下游平原，狭义上以今河南为核心。诸葛亮《出师表》“北定中原”就是指北伐收复北方核心地区。",
+      "mnemonic_tip": "中原在黄河中下游，古代常作中心地带。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "当奖率三军，北定中原。",
+      "audio_key": "d_cult_geo_zhongyuan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_ding",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "鼎",
+      "summary": "古代最重要的青铜器物之一，最初用于烹煮食物或祭祀盛肉，后来演变为象征王权、地位与国家政权的礼器，成语有“问鼎中原”“一言九鼎”。",
+      "prompt": "下列对古代器物常识“鼎”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "原是炊具和祭祀器皿，后成为象征国家政权与等级的礼器。",
+          "is_correct": true,
+          "item_note": "正确。如“问鼎中原”的“鼎”即代指最高政权。"
+        },
+        {
+          "key": "B",
+          "text": "古代军队出征时用来传递撤退信号的唯一金属乐器。",
+          "is_correct": false,
+          "item_note": "错误。古代退兵敲的是“金”（钲或锣），不是鼎。"
+        },
+        {
+          "key": "C",
+          "text": "古代文人书房里专门用来研磨徽墨和盛放砚水的文具。",
+          "is_correct": false,
+          "item_note": "错误。那是砚台和水盂，并非青铜鼎。"
+        },
+        {
+          "key": "D",
+          "text": "古代专门用来测量每日正午太阳影子长度的计时仪器。",
+          "is_correct": false,
+          "item_note": "错误。测日影的仪器叫圭表或日晷。"
+        }
+      ],
+      "explanation": "“鼎”一般为三足两耳（也有四足方鼎）。它从日常炊具演变为宗庙祭祀重器，相传大禹铸九鼎象征九州，从此“鼎”便成为王权与国家的象征，如“问鼎”“定鼎”。",
+      "mnemonic_tip": "鼎从炊具变礼器，象征王权和地位。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "鼎",
+      "audio_key": "d_cult_kin_ding",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_zhishi",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "致仕",
+      "summary": "古代称官员因年老或体弱而辞去官职、退休养老为“致仕”，意思是将官职交还给君主。类似说法还有“乞骸骨”“告老还乡”。",
+      "prompt": "下列关于古代官制常识“致仕”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“致仕”指古代官员交还官职、退休回家养老。",
+          "is_correct": false,
+          "item_note": "正确。“致”是交还，“仕”是官职，即辞官退休。"
+        },
+        {
+          "key": "B",
+          "text": "古代一般规定官员到了七十岁左右可以申请致仕。",
+          "is_correct": false,
+          "item_note": "正确。传统礼制常以七十岁为“致仕”之年。"
+        },
+        {
+          "key": "C",
+          "text": "与“致仕”意思相近的古文常见表达还有“乞骸骨”。",
+          "is_correct": false,
+          "item_note": "正确。“乞骸骨”意为请求把身体带回家安葬，即请退。"
+        },
+        {
+          "key": "D",
+          "text": "“致仕”是古代专指读书人通过科举考试后初次授官入仕。",
+          "is_correct": true,
+          "item_note": "错误。初次做官叫“释褐”或“出仕”，不是致仕。"
+        }
+      ],
+      "explanation": "“致仕”源于《礼记》“大夫七十而致事”，“致”是送还，“仕”指官位，合起来是把官职还给朝廷，即退休。D项望文生义，把它误说成初次入仕做官。",
+      "mnemonic_tip": "致仕就是退休（交还官职），别看成入仕。",
+      "source": {
+        "work": "汉书",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "致仕",
+      "audio_key": "d_cult_off_zhishi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_ruoguan",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "弱冠",
+      "summary": "古代指男子二十岁。古时男子二十岁要举行加冠礼（戴上成人的帽子），表示已成年，但因体格尚弱，故称“弱冠”。",
+      "prompt": "下列关于古代年龄称谓“弱冠”的表述，不正确的一项是？",
+      "context_sentence": "既加冠，益慕圣贤之道。",
+      "highlight_span": [1, 3],
+      "options": [
+        {
+          "key": "A",
+          "text": "“弱冠”指古代男子年满二十岁，已经举行了加冠之礼。",
+          "is_correct": false,
+          "item_note": "正确。男子二十岁行冠礼，开始进入成年阶段。"
+        },
+        {
+          "key": "B",
+          "text": "“弱冠”专门用来称呼古代年满十五岁、初插发簪的少女。",
+          "is_correct": true,
+          "item_note": "错误。女子十五岁插簪成年叫“及笄”，不叫弱冠。"
+        },
+        {
+          "key": "C",
+          "text": "《送东阳马生序》中“既加冠”表明宋濂当时已满二十岁。",
+          "is_correct": false,
+          "item_note": "正确。宋濂自述加冠之后更加仰慕圣贤之道。"
+        },
+        {
+          "key": "D",
+          "text": "古人行冠礼后，往往还会为年轻人取一个平时称呼的“字”。",
+          "is_correct": false,
+          "item_note": "正确。男子二十冠而字，自此正式以成年人身份社交。"
+        }
+      ],
+      "explanation": "古代成人礼男女有别：男子二十岁行冠礼称“弱冠”，女子十五岁行笄礼称“及笄”。B项混淆了男女和年龄界限。",
+      "mnemonic_tip": "男二十弱冠，女十五及笄。",
+      "source": {
+        "work": "送东阳马生序",
+        "author": "宋濂",
+        "dynasty": "明",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "冠",
+          "pinyin": "guān",
+          "note": "帽子；加冠指行冠礼"
+        }
+      ],
+      "tts_text": "既加关，益慕圣贤之道。",
+      "audio_key": "d_cult_eti_ruoguan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_xiangshi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "乡试",
+      "summary": "明清科举考试中在各省省城举行的考试，每三年一次，考期在农历八月，又称“秋闱”。考中者称“举人”，第一名称“解元”。",
+      "prompt": "下列关于明清科举制度“乡试”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "乡试一般在各省省城举行，考期在秋季，所以又称“秋闱”。",
+          "is_correct": false,
+          "item_note": "正确。乡试农历八月举行，又称秋闱或大比。"
+        },
+        {
+          "key": "B",
+          "text": "通过乡试的人称为“举人”，已经具备参加京城会试的资格。",
+          "is_correct": false,
+          "item_note": "正确。如范进中举，就是通过了乡试这一关。"
+        },
+        {
+          "key": "C",
+          "text": "乡试考取的第一名称为“会元”，之后可直接进宫参加殿试。",
+          "is_correct": true,
+          "item_note": "错误。乡试第一名称“解元”，会试第一名才是“会元”。"
+        },
+        {
+          "key": "D",
+          "text": "明清正式科举序列中，乡试位于会试和殿试之前。",
+          "is_correct": false,
+          "item_note": "正确。三级顺序依次为乡试（举人）、会试、殿试。"
+        }
+      ],
+      "explanation": "明清科举乡试在各省省城举行，考中称“举人”，第一名称“解元”；次年春季在京城举行的会试考中称“贡士”，第一名才是“会元”。C项把第一名称号和考试环节弄混了。",
+      "mnemonic_tip": "乡试秋闱中举人，第一名叫解元。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "乡试",
+      "audio_key": "d_cult_exm_xiangshi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_shuo",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "朔",
+      "summary": "我国古代农历纪日术语，“朔”专指农历每月初一。这一天月球位于太阳和地球之间，在地球上看不到月亮光亮的一面，称新月。",
+      "prompt": "下列关于古代历法常识“朔”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“朔”指农历每月的十五日，当晚月亮最圆最明亮。",
+          "is_correct": true,
+          "item_note": "错误。农历十五叫“望”，“朔”指农历每月初一。"
+        },
+        {
+          "key": "B",
+          "text": "农历每月初一称为“朔日”，这一天通常看不见月光。",
+          "is_correct": false,
+          "item_note": "正确。朔日为新月，月亮几乎完全被阴影遮住。"
+        },
+        {
+          "key": "C",
+          "text": "古代常用“朔望”合指农历每月的初一和十五。",
+          "is_correct": false,
+          "item_note": "正确。朔是初一，望是十五（大月有时十六）。"
+        },
+        {
+          "key": "D",
+          "text": "在地理方位词中，“朔”也常用来指代北方，如“朔风”。",
+          "is_correct": false,
+          "item_note": "正确。“朔风”即北风，“朔方”即北方边塞。"
+        }
+      ],
+      "explanation": "古代农历月相纪日必须牢记四个关键节点：初一叫“朔”，十五叫“望”，十六叫“既望”，月末最后一天叫“晦”。A项把“朔”和“望”正好说反了。",
+      "mnemonic_tip": "初一朔，十五望，十六既望，月底晦。",
+      "source": {
+        "work": "说文解字",
+        "author": "许慎",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "朔",
+      "audio_key": "d_cult_cal_shuo",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_jiangnan",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "江南",
+      "summary": "字面意思是长江以南，历史上其范围随朝代推移有所变化，汉代多指长江中游以南地区，唐宋以后主要指长江下游以南的苏南、浙北及上海一带。",
+      "prompt": "下列对古代地理常识“江南”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "自先秦至今一直严格限定在海南岛和广东省南部沿海。",
+          "is_correct": false,
+          "item_note": "错误。那属于“岭南”一带，并非江南。"
+        },
+        {
+          "key": "B",
+          "text": "原指长江以南，唐宋以后多指长江下游以南的富庶地区。",
+          "is_correct": true,
+          "item_note": "正确。江南范围随历史演变，唐宋后多指江浙一带。"
+        },
+        {
+          "key": "C",
+          "text": "古代专指黄河下游以南、太行山以东的平原农业区。",
+          "is_correct": false,
+          "item_note": "错误。这里的“江”指长江，不是黄河。"
+        },
+        {
+          "key": "D",
+          "text": "指陕西秦岭以北、黄土高原东部的关中平原地带。",
+          "is_correct": false,
+          "item_note": "错误。那是“关中”地区，与江南相距甚远。"
+        }
+      ],
+      "explanation": "古籍中的“江”专指长江，故“江南”即长江以南。随着经济重心南移，唐宋以来“江南”逐渐特指苏南、浙北等水乡富庶地带，诗文里常见如“日出江花红胜火，春来江水绿如蓝”。",
+      "mnemonic_tip": "江南看长江，唐宋后多指苏南浙北。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "江南",
+      "audio_key": "d_cult_geo_jiangnan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_zhongmingdingshi",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "钟鸣鼎食",
+      "summary": "古代形容豪门贵族生活极其奢华排场的成语。意思是吃饭时敲击编钟奏乐，列鼎而食（摆出许多盛放肉食的鼎），排场宏大。",
+      "prompt": "下列对古代文化常识“钟鸣鼎食”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "形容古代边境士兵听到警钟后匆忙停饭奔赴战场的紧张场景。",
+          "is_correct": false,
+          "item_note": "错误。钟鸣是指吃饭时奏乐，不是战争警报。"
+        },
+        {
+          "key": "B",
+          "text": "形容古代寺庙僧人每天早晚敲钟诵经、吃斋念佛的清苦生活。",
+          "is_correct": false,
+          "item_note": "错误。列鼎而食排场极盛，与清苦无关。"
+        },
+        {
+          "key": "C",
+          "text": "形容古代铸造工匠敲击青铜钟鼎检验器物音色的劳动场面。",
+          "is_correct": false,
+          "item_note": "错误。此词形容贵族生活，不是工匠作业。"
+        },
+        {
+          "key": "D",
+          "text": "形容古代王公贵族用餐时击钟奏乐、列鼎而食的奢华生活。",
+          "is_correct": true,
+          "item_note": "正确。如《滕王阁序》“钟鸣鼎食之家”即指豪门。"
+        }
+      ],
+      "explanation": "古代贵族按礼制等级享有奏乐（编钟等）和用鼎的数量规格。“钟鸣鼎食”指开饭时击钟奏乐、面前陈列着很多装满佳肴的鼎，后泛指显赫豪门奢华排场的生活。",
+      "mnemonic_tip": "敲钟奏乐摆鼎吃饭，形容豪门极富贵。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "钟鸣鼎食",
+      "audio_key": "d_cult_kin_zhongmingdingshi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_bai",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "拜",
+      "summary": "在古代官职任免用语中，“拜”指用一定的礼节授予官职。例如“拜相”“拜亚夫为中尉”，多指正式任命较高官职。",
+      "prompt": "下列对古代官职变动词“拜”的解说，正确的一项是？",
+      "context_sentence": "乃拜亚夫为中尉。",
+      "highlight_span": [1, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代专指官员因贪赃枉法被革职查办并赶出京城。",
+          "is_correct": false,
+          "item_note": "错误。免职罢官常用“罢”“免”“黜”等词。"
+        },
+        {
+          "key": "B",
+          "text": "古代专指大臣因年纪已老而主动请求退休归田。",
+          "is_correct": false,
+          "item_note": "错误。请求退休是“致仕”或“乞骸骨”。"
+        },
+        {
+          "key": "C",
+          "text": "古代官职任免中，指用一定的礼节正式授予官职。",
+          "is_correct": true,
+          "item_note": "正确。如《周亚夫军细柳》“乃拜亚夫为中尉”。"
+        },
+        {
+          "key": "D",
+          "text": "古代专指朝廷把死去的忠臣追封为更高的爵位。",
+          "is_correct": false,
+          "item_note": "错误。给死者追封称号一般叫“追赠”或“谥”。"
+        }
+      ],
+      "explanation": "古汉语中表授官的动词很丰富，如“拜”“除”“授”“封”。“拜”强调按正式礼仪授官，往往用于任命重要职位，如“拜亚夫为中尉”“拜为上卿”。",
+      "mnemonic_tip": "授官词记住拜、除、授，“拜”是按礼正式任命。",
+      "source": {
+        "work": "周亚夫军细柳",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "乃拜亚夫为中尉。",
+      "audio_key": "d_cult_off_bai",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_sangzi",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "桑梓",
+      "summary": "古代常用来代指家乡或故乡。古人习惯在住宅四周栽种桑树和梓树，以供养蚕和制作器物，久而久之，“桑梓”就成了故乡的代称。",
+      "prompt": "下列对古代文化常识“桑梓”的解说，正确的一项是？",
+      "context_sentence": "维桑与梓，必恭敬止。",
+      "highlight_span": [1, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "古人常在房前屋后种桑树与梓树，后用来代指故乡。",
+          "is_correct": true,
+          "item_note": "正确。故诗文中常用“桑梓”表达思乡之情。"
+        },
+        {
+          "key": "B",
+          "text": "指古代用来记录皇帝每天言行起居的两种官方史书。",
+          "is_correct": false,
+          "item_note": "错误。记录皇帝言行的史书叫起居注，不是桑梓。"
+        },
+        {
+          "key": "C",
+          "text": "指古代新婚夫妇在洞房中举行合卺礼时使用的酒杯。",
+          "is_correct": false,
+          "item_note": "错误。那种酒杯叫“卺”，不是桑梓。"
+        },
+        {
+          "key": "D",
+          "text": "指古代科举考场中考生用来分别书写诗赋的两种纸张。",
+          "is_correct": false,
+          "item_note": "错误。桑梓源自树木，不是考场专用纸张。"
+        }
+      ],
+      "explanation": "《诗经》中有“维桑与梓，必恭敬止”，意思是对父母在屋旁手植的桑树和梓树也应当心怀敬意。后世遂用“桑梓”代指父母之邦、故乡，如“敬恭桑梓”“桑梓之情”。",
+      "mnemonic_tip": "屋前桑树与梓树，看见桑梓想故乡。",
+      "source": {
+        "work": "诗经",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "维桑与梓，必恭敬止。",
+      "audio_key": "d_cult_eti_sangzi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_huishi",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "会试",
+      "summary": "明清科举考试的全国性考试，由礼部在京城主持，每三年一次，在乡试的次年春季举行，又称“春闱”。考中者称“贡士”，第一名称“会元”。",
+      "prompt": "下列对明清科举制度“会试”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "在各县县城每年举行一次，考中者称为“秀才”。",
+          "is_correct": false,
+          "item_note": "错误。那是童生参加的院试，不是会试。"
+        },
+        {
+          "key": "B",
+          "text": "在京城由礼部主持的全国考试，春季举行，考中称“贡士”。",
+          "is_correct": true,
+          "item_note": "正确。会试又称春闱、礼闱，第一名称会元。"
+        },
+        {
+          "key": "C",
+          "text": "由皇帝在皇宫亲自主持，考中第一名者直接封为“解元”。",
+          "is_correct": false,
+          "item_note": "错误。皇帝亲自主持的是殿试，第一名是状元。"
+        },
+        {
+          "key": "D",
+          "text": "只允许皇室子弟参加，专门用来考核骑射和兵法。",
+          "is_correct": false,
+          "item_note": "错误。会试面向全国举人，是文科举核心考试。"
+        }
+      ],
+      "explanation": "明清正式科举分三级：乡试（省城、秋闱、举人、解元）→会试（京城、春闱、贡士、会元）→殿试（皇宫、进士、状元）。会试因在农历二月或三月春季举行，又称“春闱”。",
+      "mnemonic_tip": "会试春闱考贡士，第一名叫会元。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "会试",
+      "audio_key": "d_cult_exm_huishi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_wang",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "望",
+      "summary": "古代农历纪日术语，“望”通常指农历每月十五日（大月有时在十六）。这一天日月遥遥相对，地球上看到的是圆满的满月，故称“望日”。",
+      "prompt": "下列对古代历法常识“望”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "专指农历每月初一，这一天夜晚天空中完全看不到月亮。",
+          "is_correct": false,
+          "item_note": "错误。农历初一叫“朔”，不是望。"
+        },
+        {
+          "key": "B",
+          "text": "专指农历每月的最后一天，通常记为二十九或三十。",
+          "is_correct": false,
+          "item_note": "错误。农历月末最后一天叫“晦”。"
+        },
+        {
+          "key": "C",
+          "text": "专指一年中白昼最短、黑夜最长的冬至那一天。",
+          "is_correct": false,
+          "item_note": "错误。冬至是二十四节气之一，不是月相纪日。"
+        },
+        {
+          "key": "D",
+          "text": "通常指农历每月十五日，当晚日月相对，月亮最为圆满。",
+          "is_correct": true,
+          "item_note": "正确。望日即满月之日，十六则称为“既望”。"
+        }
+      ],
+      "explanation": "“望”的本义就是日月相望，出现在农历每月十五日（偶尔十六日），此时月亮圆满明亮，也叫满月。苏轼《赤壁赋》中“七月既望”的“既望”就是指十五过了，即十六日。",
+      "mnemonic_tip": "十五望日看满月，十六既望已过望。",
+      "source": {
+        "work": "说文解字",
+        "author": "许慎",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "望",
+      "audio_key": "d_cult_cal_wang",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_saiwai",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "塞外",
+      "summary": "古代地理概念，指长城以及玉门关、阳关等重要边关隘口以外的北方或西北地区。古诗文中的边塞诗常描写塞外苍凉雄浑的自然风光与戍边生活。",
+      "prompt": "下列对古代地理常识“塞外”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指秦岭和淮河以南、气候温和多雨的江南水乡地区。",
+          "is_correct": false,
+          "item_note": "错误。那是江南，塞外在北方与西北边疆之外。"
+        },
+        {
+          "key": "B",
+          "text": "指长江入海口附近的沿海平原和渔业富庶港口。",
+          "is_correct": false,
+          "item_note": "错误。塞外与长江入海口毫不相干。"
+        },
+        {
+          "key": "C",
+          "text": "指长城及北方重要边塞关隘以外的广大地区。",
+          "is_correct": true,
+          "item_note": "正确。塞外又称塞北，多见于边塞诗词中。"
+        },
+        {
+          "key": "D",
+          "text": "指古代皇宫紫禁城城墙以外的京城繁华集市。",
+          "is_correct": false,
+          "item_note": "错误。此“塞”指边关要塞，不是宫城城墙。"
+        }
+      ],
+      "explanation": "“塞”指边关要塞，尤以万里长城沿线及西北诸关为代表。长城以外即称“塞外”或“塞北”，这里多为高原、草原与戈壁，如《使至塞上》“大漠孤烟直”写的就是塞外风光。",
+      "mnemonic_tip": "长城边关以外，就是苍凉辽阔的塞外。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "塞外",
+      "audio_key": "d_cult_geo_saiwai",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_chisu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "尺素",
+      "summary": "古代书信的代称。“素”是指白色的生绢，古人在纸张普及以前，常在一尺左右长的白绢上写信，因此用“尺素”借指书信，类似“尺牍”“雁书”。",
+      "prompt": "下列对古代文化常识“尺素”的解说，正确的一项是？",
+      "context_sentence": "中有尺素书。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "代指古代书信，源自古人在约一尺长的白绢上写信的习惯。",
+          "is_correct": true,
+          "item_note": "正确。汉乐府《饮马长城窟行》“中有尺素书”即信件。"
+        },
+        {
+          "key": "B",
+          "text": "指古代裁缝测量衣料长短时使用的竹制一尺量具。",
+          "is_correct": false,
+          "item_note": "错误。尺素是写信用的白绢，后代指书信。"
+        },
+        {
+          "key": "C",
+          "text": "指古代文人冬天戴在头上的白色素布保暖头巾。",
+          "is_correct": false,
+          "item_note": "错误。尺素不是头巾服饰，而是书信代称。"
+        },
+        {
+          "key": "D",
+          "text": "指古代科举考试时规定文章不得超过一尺的字数上限。",
+          "is_correct": false,
+          "item_note": "错误。与科举字数规定毫无关系。"
+        }
+      ],
+      "explanation": "“素”在古汉语中可指白色的丝绢。古人在绢帛上写信，长度通常在一尺上下，故称“尺素”。后世无论是否用绢，文人仍常以“尺素”雅称书信。",
+      "mnemonic_tip": "素是白绢，一尺白绢写成信叫尺素。",
+      "source": {
+        "work": "饮马长城窟行",
+        "author": "佚名",
+        "dynasty": "汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "中有尺素书。",
+      "audio_key": "d_cult_kin_chisu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_qian",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "迁",
+      "summary": "古代官职变动中，“迁”泛指调动官职。多数情况下偏指升职（如“迁客”除外），若明确指降职或贬官，常说“左迁”；平级调动则称“迁调”或“徙”。",
+      "prompt": "下列关于古代官职变动词“迁”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“迁”在古代官制中泛指调动官职，多数语境下偏指升迁。",
+          "is_correct": false,
+          "item_note": "正确。但必须结合上下文和方位词判断升降。"
+        },
+        {
+          "key": "B",
+          "text": "“迁”字在古代官场里只能表示升职，绝对不可能与降职有关。",
+          "is_correct": true,
+          "item_note": "错误。加上“左”字的“左迁”以及“迁客”就指贬官。"
+        },
+        {
+          "key": "C",
+          "text": "《岳阳楼记》中“迁客骚人”的“迁客”指被降职外放的官吏。",
+          "is_correct": false,
+          "item_note": "正确。“迁客”在这里特指遭到贬谪远调的人。"
+        },
+        {
+          "key": "D",
+          "text": "“左迁”在汉唐官场通常指降低官职或贬往偏远地方。",
+          "is_correct": false,
+          "item_note": "正确。右尊左卑，故“左迁”即贬官降职。"
+        }
+      ],
+      "explanation": "“迁”的本义是变动、转移，用在官场既可以升官，也可以平调，还可以指贬谪（如“左迁”“迁客”“迁谪”）。B项说“绝对不可能与降职有关”，表述过于绝对且违背史实。",
+      "mnemonic_tip": "迁是调动：多数升，左迁贬，迁客也是贬官。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "迁",
+      "audio_key": "d_cult_off_qian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_erli",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "而立",
+      "summary": "古代指代三十岁。出自《论语·为政》孔子自述“三十而立”，意思是人到三十岁应能确立自己做人处世的原则、独立承担责任。",
+      "prompt": "下列对古代年龄称谓“而立”的解说，正确的一项是？",
+      "context_sentence": "三十而立，四十而不惑。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "指男子十五岁，志向初步确立的少年时期。",
+          "is_correct": false,
+          "item_note": "错误。孔子说“十五而志于学”，不是而立。"
+        },
+        {
+          "key": "B",
+          "text": "指人到四十岁，遇事明理不再迷惑的阶段。",
+          "is_correct": false,
+          "item_note": "错误。四十岁称为“不惑”。"
+        },
+        {
+          "key": "C",
+          "text": "指人到五十岁，懂得天地自然规律的阶段。",
+          "is_correct": false,
+          "item_note": "错误。五十岁称为“知天命”。"
+        },
+        {
+          "key": "D",
+          "text": "指人到三十岁，立身处世能够独立的年龄。",
+          "is_correct": true,
+          "item_note": "正确。源自《论语》“三十而立”，故称而立之年。"
+        }
+      ],
+      "explanation": "《论语·为政》记载孔子人生各阶段：十五志于学，三十而立，四十而不惑，五十而知天命，六十而耳顺，七十而从心所欲。因此“而立之年”专指三十岁。",
+      "mnemonic_tip": "三十而立，四十不惑，五十知天命。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "三十而立，四十而不惑。",
+      "audio_key": "d_cult_eti_erli",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_dianshi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "殿试",
+      "summary": "明清科举的最高一级考试，在会试之后由皇帝亲自主持（或钦派大臣阅卷），在宫殿举行，称“廷试”。考中者统称“进士”，一甲三名分别为状元、榜眼、探花。",
+      "prompt": "下列关于明清科举制度“殿试”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "殿试是明清科举最高一级的考试，一般由皇帝亲自主持策问。",
+          "is_correct": false,
+          "item_note": "正确。又称“廷试”，决定进士名次高下。"
+        },
+        {
+          "key": "B",
+          "text": "殿试一甲录取三名，依次称为状元、榜眼、探花。",
+          "is_correct": false,
+          "item_note": "正确。一甲赐进士及第，即大家常说的前三名。"
+        },
+        {
+          "key": "C",
+          "text": "凡在乡试中考中举人的人，都可以直接进入皇宫参加殿试。",
+          "is_correct": true,
+          "item_note": "错误。举人必须先通过会试成为贡士，才能参加殿试。"
+        },
+        {
+          "key": "D",
+          "text": "通过殿试录取的所有考生，统称为“进士”。",
+          "is_correct": false,
+          "item_note": "正确。分一甲、二甲、三甲，均拥有进士身份。"
+        }
+      ],
+      "explanation": "明清科举层层递进：先过乡试成举人，再过会试成贡士，最后才能进入殿试定名次、称进士。C项跳过了全国性的会试环节，表述有误。",
+      "mnemonic_tip": "殿试皇帝亲自考，前三名状元榜眼探花。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "殿试",
+      "audio_key": "d_cult_exm_dianshi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_hui",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "晦",
+      "summary": "古代农历纪日术语，“晦”专指农历每月的最后一天（大月三十日、小月二十九日）。这一天夜晚天空暗淡无月光，故字面含“昏暗”之意。",
+      "prompt": "下列关于古代历法常识“晦”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“晦”是指农历每月的十五日，此时月色格外明亮皎洁。",
+          "is_correct": true,
+          "item_note": "错误。十五日是“望”，“晦”是农历月末最后一天。"
+        },
+        {
+          "key": "B",
+          "text": "农历大月三十日、小月二十九日，在古文中都称为“晦”。",
+          "is_correct": false,
+          "item_note": "正确。晦是每月的终结日，次日即为新月“朔”。"
+        },
+        {
+          "key": "C",
+          "text": "成语“风雨如晦”原意是刮风下雨、天色像晦日一样昏暗。",
+          "is_correct": false,
+          "item_note": "正确。“晦”有昏暗之义，后常比喻社会局势黑暗。"
+        },
+        {
+          "key": "D",
+          "text": "古代“晦朔”连用，分别指农历每月的最后一天和初一。",
+          "is_correct": false,
+          "item_note": "正确。如《逍遥游》“朝菌不知晦朔”，即不知一月。"
+        }
+      ],
+      "explanation": "“晦”在农历月相中专指月末最后一天，此时月亮几乎不可见，天色昏暗，因此引申出“昏暗”“隐蔽”（如韬光养晦）的含义。A项混淆了“晦”和“望”。",
+      "mnemonic_tip": "晦是月底天最黑，朔是初一，望是十五。",
+      "source": {
+        "work": "说文解字",
+        "author": "许慎",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "晦",
+      "audio_key": "d_cult_cal_hui",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_xiyu",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "西域",
+      "summary": "汉代以后指玉门关、阳关以西的广大地区，狭义指今新疆一带，广义还可涵盖中亚甚至更远的西部区域。丝绸之路的开通加强了中原与西域的联系。",
+      "prompt": "下列对古代地理常识“西域”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代专指四川盆地以及长江三峡以东的两湖平原。",
+          "is_correct": false,
+          "item_note": "错误。那是西南或华中地区，不在玉门关以西。"
+        },
+        {
+          "key": "B",
+          "text": "汉代以后指玉门关、阳关以西，包括今新疆及中亚等地。",
+          "is_correct": true,
+          "item_note": "正确。张骞出使西域开辟了著名的丝绸之路。"
+        },
+        {
+          "key": "C",
+          "text": "古代专指山东半岛以及渤海湾沿岸的齐鲁旧地。",
+          "is_correct": false,
+          "item_note": "错误。齐鲁位于东方沿海，不是西域。"
+        },
+        {
+          "key": "D",
+          "text": "古代专指东北长白山脉以北的寒冷林海地区。",
+          "is_correct": false,
+          "item_note": "错误。那是东北地区，方位与西域相反。"
+        }
+      ],
+      "explanation": "汉朝时期以敦煌附近的玉门关、阳关为界，关外以西统称“西域”。狭义指今新疆天山南北，广义延伸到葱岭（帕米尔高原）以西的中亚等地。",
+      "mnemonic_tip": "玉门关阳关以西，新疆及中亚叫西域。",
+      "source": {
+        "work": "汉书·西域传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "西域",
+      "audio_key": "d_cult_geo_xiyu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_jiandu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "简牍",
+      "summary": "古代纸张普及之前广泛使用的书写材料。“简”是用竹子削成的狭长竹片，“牍”是用木头制成的木片；把多枚竹简用绳索编连起来就是“册”。",
+      "prompt": "下列对古代器物常识“简牍”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代帝王在祭祀大典上用于盛放肉食的青铜礼器。",
+          "is_correct": false,
+          "item_note": "错误。祭祀盛肉多用鼎、俎等青铜或木制礼器。"
+        },
+        {
+          "key": "B",
+          "text": "指古代将士骑马作战时随身携带的皮质箭头袋子。",
+          "is_correct": false,
+          "item_note": "错误。装箭的袋子叫“鞬”或“矢箙”。"
+        },
+        {
+          "key": "C",
+          "text": "指古代天文官用来观察北极星和太阳高度的铜仪器。",
+          "is_correct": false,
+          "item_note": "错误。天文仪器如浑天仪、圭表，非简牍。"
+        },
+        {
+          "key": "D",
+          "text": "指纸张普及前用以书写的竹片（简）和木片（牍）。",
+          "is_correct": true,
+          "item_note": "正确。竹简木牍是先秦汉代最主要的书写载体。"
+        }
+      ],
+      "explanation": "我国在东汉蔡伦改进造纸术并逐渐普及之前，主要靠竹简（简）和木片（牍）记录文字。成语“汗牛充栋”“韦编三绝”都与早期竹简书籍的笨重和编连方式有关。",
+      "mnemonic_tip": "竹片叫简，木片叫牍，纸前主要用简牍。",
+      "source": {
+        "work": "汉书",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "简牍",
+      "audio_key": "d_cult_kin_jiandu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_zhifa",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "陟罚",
+      "summary": "古代官场赏罚制度用语。“陟”指提升、奖励，“罚”指降职、惩罚。诸葛亮在《出师表》中说“陟罚臧否，不宜异同”，意为赏罚善恶标准应公平统一。",
+      "prompt": "下列对古代文化常识“陟罚”的解说，正确的一项是？",
+      "context_sentence": "陟罚臧否，不宜异同。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "专指古代地方县衙每年秋季按户收取的田地赋税。",
+          "is_correct": false,
+          "item_note": "错误。收税叫赋敛或征税，不是陟罚。"
+        },
+        {
+          "key": "B",
+          "text": "专指古代科举考试阅卷时给试卷评定优劣的等级。",
+          "is_correct": false,
+          "item_note": "错误。陟罚针对官员政绩与过失，不是考卷等级。"
+        },
+        {
+          "key": "C",
+          "text": "“陟”指提升奖励，“罚”指惩罚，合指朝廷的赏罚。",
+          "is_correct": true,
+          "item_note": "正确。“陟”读 zhì，即升迁奖励，与“罚”相对。"
+        },
+        {
+          "key": "D",
+          "text": "专指古代皇帝派遣使臣到边疆部落进行安抚和赏赐。",
+          "is_correct": false,
+          "item_note": "错误。这叫和亲或宣抚，不是陟罚。"
+        }
+      ],
+      "explanation": "“陟”本义是登高，引申为提拔升官、奖励；“罚”即处罚。在《出师表》“陟罚臧否，不宜异同”中，“陟罚”指奖惩，“臧否”（zāng pǐ）指善恶，强调宫中与府中执法标准要完全一致。",
+      "mnemonic_tip": "陟（zhì）是升迁奖励，陟罚即奖惩。",
+      "source": {
+        "work": "出师表",
+        "author": "诸葛亮",
+        "dynasty": "三国蜀汉",
+        "textbook_volume": "g9b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9b"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "陟",
+          "pinyin": "zhì",
+          "note": "提升、奖励"
+        },
+        {
+          "index": 3,
+          "char": "否",
+          "pinyin": "pǐ",
+          "note": "坏、恶；臧否指善恶"
+        }
+      ],
+      "tts_text": "志罚臧匹，不宜异同。",
+      "audio_key": "d_cult_off_zhifa",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_buhuo",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "不惑",
+      "summary": "古代指代四十岁。出自《论语·为政》孔子自述“四十而不惑”，意为人到了四十岁，经历丰富、明辨事理，不再轻易迷惑动摇。",
+      "prompt": "下列对古代年龄称谓“不惑”的解说，正确的一项是？",
+      "context_sentence": "三十而立，四十而不惑。",
+      "highlight_span": [8, 10],
+      "options": [
+        {
+          "key": "A",
+          "text": "指人到四十岁，能够明辨是非不再迷惑的年龄。",
+          "is_correct": true,
+          "item_note": "正确。源自《论语》“四十而不惑”，又称不惑之年。"
+        },
+        {
+          "key": "B",
+          "text": "指女子十五岁，行过笄礼开始谈婚论嫁的年龄。",
+          "is_correct": false,
+          "item_note": "错误。女子十五岁称“及笄”。"
+        },
+        {
+          "key": "C",
+          "text": "指人到六十岁，历经一甲子岁月循环的老年阶段。",
+          "is_correct": false,
+          "item_note": "错误。六十岁称“耳顺”或“花甲”。"
+        },
+        {
+          "key": "D",
+          "text": "指人到八九十岁，需要别人搀扶行走的高寿老人。",
+          "is_correct": false,
+          "item_note": "错误。八九十岁称“耄耋”。"
+        }
+      ],
+      "explanation": "“不惑之年”源自孔子自述“四十而不惑”，指四十岁的人经历过世事考验，看待问题更加清醒理性，不再轻易困惑。初中阶段常与“而立（30）”“耳顺（60）”“花甲（60）”一起考查。",
+      "mnemonic_tip": "三十而立四十不惑，五十天命六十耳顺。",
+      "source": {
+        "work": "《论语》十二章",
+        "author": "孔子及其弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "g7a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g7a"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "三十而立，四十而不惑。",
+      "audio_key": "d_cult_eti_buhuo",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_007",
+  "task_type": "culture_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_culture/culture_batch_007.json",
+  "drill_count": 25,
+  "junior_count": 0,
+  "senior_count": 25,
+  "concept_choice_count": 14,
+  "error_spot_count": 11,
+  "items": [
+    {
+      "drill_id": "d_cult_off_jiedushi",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "节度使",
+      "source": {
+        "work": "新唐书·兵志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "节度使",
+      "audio_key": "d_cult_off_jiedushi"
+    },
+    {
+      "drill_id": "d_cult_eti_hao",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "号",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "号",
+      "audio_key": "d_cult_eti_hao"
+    },
+    {
+      "drill_id": "d_cult_exm_jinshi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "进士",
+      "source": {
+        "work": "新唐书·选举志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "进士",
+      "audio_key": "d_cult_exm_jinshi"
+    },
+    {
+      "drill_id": "d_cult_cal_lari",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "腊日",
+      "source": {
+        "work": "荆楚岁时记",
+        "author": "宗懔",
+        "dynasty": "南朝梁",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "腊日",
+      "audio_key": "d_cult_cal_lari"
+    },
+    {
+      "drill_id": "d_cult_geo_sanfu",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "三辅",
+      "source": {
+        "work": "汉书·地理志",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "三辅",
+      "audio_key": "d_cult_geo_sanfu"
+    },
+    {
+      "drill_id": "d_cult_kin_yujue",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "玉玦",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "玉玦",
+      "audio_key": "d_cult_kin_yujue"
+    },
+    {
+      "drill_id": "d_cult_off_tingwei",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "廷尉",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "廷尉",
+      "audio_key": "d_cult_off_tingwei"
+    },
+    {
+      "drill_id": "d_cult_eti_shihao",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "谥号",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "谥号",
+      "audio_key": "d_cult_eti_shihao"
+    },
+    {
+      "drill_id": "d_cult_exm_chuanlu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "传胪",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "传胪",
+      "audio_key": "d_cult_exm_chuanlu"
+    },
+    {
+      "drill_id": "d_cult_cal_yeban",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "夜半",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夜半",
+      "audio_key": "d_cult_cal_yeban"
+    },
+    {
+      "drill_id": "d_cult_geo_chixianshenzhou",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "赤县神州",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "赤县神州",
+      "audio_key": "d_cult_geo_chixianshenzhou"
+    },
+    {
+      "drill_id": "d_cult_kin_hufu",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "虎符",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "虎符",
+      "audio_key": "d_cult_kin_hufu"
+    },
+    {
+      "drill_id": "d_cult_off_dalisi",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "大理寺",
+      "source": {
+        "work": "新唐书·百官志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "大理寺",
+      "audio_key": "d_cult_off_dalisi"
+    },
+    {
+      "drill_id": "d_cult_eti_miaohao",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "庙号",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庙号",
+      "audio_key": "d_cult_eti_miaohao"
+    },
+    {
+      "drill_id": "d_cult_exm_shujishi",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "庶吉士",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庶吉士",
+      "audio_key": "d_cult_exm_shujishi"
+    },
+    {
+      "drill_id": "d_cult_cal_jiming",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "鸡鸣",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "鸡鸣",
+      "audio_key": "d_cult_cal_jiming"
+    },
+    {
+      "drill_id": "d_cult_geo_xingshengzhi",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "行省制",
+      "source": {
+        "work": "元史·地理志",
+        "author": "宋濂等",
+        "dynasty": "明",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "行省制",
+      "audio_key": "d_cult_geo_xingshengzhi"
+    },
+    {
+      "drill_id": "d_cult_kin_jingjie",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "旌节",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "旌节",
+      "audio_key": "d_cult_kin_jingjie"
+    },
+    {
+      "drill_id": "d_cult_off_hanlinyuan",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "翰林院",
+      "source": {
+        "work": "明史·职官志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "翰林院",
+      "audio_key": "d_cult_off_hanlinyuan"
+    },
+    {
+      "drill_id": "d_cult_eti_nianhao",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "年号",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "年号",
+      "audio_key": "d_cult_eti_nianhao"
+    },
+    {
+      "drill_id": "d_cult_exm_baguwen",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "八股文",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "八股文",
+      "audio_key": "d_cult_exm_baguwen"
+    },
+    {
+      "drill_id": "d_cult_cal_pingdan",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "平旦",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "平旦",
+      "audio_key": "d_cult_cal_pingdan"
+    },
+    {
+      "drill_id": "d_cult_geo_daoyulu",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "道与路",
+      "source": {
+        "work": "宋史·地理志",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "道与路",
+      "audio_key": "d_cult_geo_daoyulu"
+    },
+    {
+      "drill_id": "d_cult_kin_chengbingchedanwei",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "乘（兵车单位）",
+      "source": {
+        "work": "子路、曾皙、冉有、公西华侍坐",
+        "author": "孔子及弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乘（兵车单位）",
+      "audio_key": "d_cult_kin_chengbingchedanwei"
+    },
+    {
+      "drill_id": "d_cult_off_chu",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "除",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "除",
+      "audio_key": "d_cult_off_chu"
+    }
+  ]
+}

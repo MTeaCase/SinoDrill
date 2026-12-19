@@ -1,0 +1,1395 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_007",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_off_jiedushi",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "节度使",
+      "summary": "唐代在边境及要地设置的地方军政长官，因受赐旌节、调度军马而得名。最初专掌军事防御，后兼管辖区民政与财政，形成藩镇割据势力，宋初被逐步削夺兵权。",
+      "prompt": "下列关于古代官制常识“节度使”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "节度使是宋代创设的中央财政官员，专司朝廷赋税征收。",
+          "is_correct": true,
+          "item_note": "错误！节度使始设于唐代，属地方军政长官，非宋代中央财官。"
+        },
+        {
+          "key": "B",
+          "text": "节度使因朝廷赐予旌节、得以专制军事调度而得名。",
+          "is_correct": false,
+          "item_note": "正确。古代出使或统兵常持节为信，受赐旌节故称节度使。"
+        },
+        {
+          "key": "C",
+          "text": "安史之乱后，节度使常兼管辖区民政与财政，形成藩镇。",
+          "is_correct": false,
+          "item_note": "正确。节度使集军、政、财大权于一身，造成唐中后期藩镇割据。"
+        },
+        {
+          "key": "D",
+          "text": "北宋初年通过杯酒释兵权等措施，逐步削弱了节度使实权。",
+          "is_correct": false,
+          "item_note": "正确。宋太祖收回藩镇兵权、财权，节度使后来渐成虚衔。"
+        }
+      ],
+      "explanation": "节度使始设于唐代，是镇守边疆及要冲的地方军政长官，因受赐旌节而得名。安史之乱后其权力膨胀，兼掌军、民、财，造成藩镇割据。A 项把设立朝代、层级和职能全都说错了。",
+      "mnemonic_tip": "唐设节度镇边关，集权成藩宋削权。",
+      "source": {
+        "work": "新唐书·兵志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "节度使",
+      "audio_key": "d_cult_off_jiedushi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_hao",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "号",
+      "summary": "“号”又称别号、自号，是古人在名、字之外自取或他人赠予的称号，多用来寄托志趣、心境、居住地或平生经历，如苏轼自号“东坡居士”。",
+      "prompt": "下列对古代称谓常识“号”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“号”必须由父母在婴儿出生满三个月时正式命名。",
+          "is_correct": false,
+          "item_note": "错误。出生三月由父母命名的是“名”，不是“号”。"
+        },
+        {
+          "key": "B",
+          "text": "“号”多为文人自取或他人赠予，用以寄托志趣或居住地。",
+          "is_correct": true,
+          "item_note": "正确。如苏轼号东坡居士、陶渊明自号五柳先生。"
+        },
+        {
+          "key": "C",
+          "text": "“号”专指男子二十岁行冠礼时由师长所赐的正式称号。",
+          "is_correct": false,
+          "item_note": "错误。男子二十岁加冠所取的是“字”，不是“号”。"
+        },
+        {
+          "key": "D",
+          "text": "每人一生只能有一个“号”，且必须由朝廷礼部审核批准。",
+          "is_correct": false,
+          "item_note": "错误。文人可以同时有多个别号，无需朝廷审核批准。"
+        }
+      ],
+      "explanation": "古人称谓中，名由长辈幼时所取，字在成年礼时取且与名意义相关，而“号”（别号）较为自由，可自取也可他赠，数量不限，常反映作者志趣、居所或雅好，如青莲居士、六一居士。",
+      "mnemonic_tip": "名自长辈字冠礼，别号自由寄情志。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "号",
+      "audio_key": "d_cult_eti_hao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_jinshi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "进士",
+      "summary": "古代科举考试通过最高一级考试（殿试或会试）的考生称为“进士”。隋代始设进士科，唐宋重视进士科，明清殿试录取者分一、二、三甲，统称进士。",
+      "prompt": "下列关于古代科举常识“进士”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "隋代设立进士科，常被视作科举制度正式形成的重要标志。",
+          "is_correct": false,
+          "item_note": "正确。隋炀帝时期设进士科，标志着科举制确立。"
+        },
+        {
+          "key": "B",
+          "text": "明清时期，通过殿试被录取的考生分为三甲，统称“进士”。",
+          "is_correct": false,
+          "item_note": "正确。一甲赐进士及第，二甲赐进士出身，三甲赐同进士出身。"
+        },
+        {
+          "key": "C",
+          "text": "明清科举中，考生只要通过省级乡试即可直接称为“进士”。",
+          "is_correct": true,
+          "item_note": "错误！通过乡试者称为“举人”，通过殿试者才称“进士”。"
+        },
+        {
+          "key": "D",
+          "text": "唐代进士科录取极严，社会地位很高，诗人常以登第为荣。",
+          "is_correct": false,
+          "item_note": "正确。唐代有“三十老明经，五十少进士”的说法。"
+        }
+      ],
+      "explanation": "明清科举由低到高为童试（秀才）、乡试（举人）、会试（贡士）、殿试（进士）。通过乡试称举人，第一名为解元；只有通过最高级殿试并被分甲录取的考生，才称“进士”。C 项混淆了举人与进士。",
+      "mnemonic_tip": "乡试举人会试贡，殿试录取才进士。",
+      "source": {
+        "work": "新唐书·选举志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "进士",
+      "audio_key": "d_cult_exm_jinshi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_lari",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "腊日",
+      "summary": "古代岁末祭祀百神、祖先的节日。汉代以后常在冬至后第三个戌日举行“腊祭”，南北朝后多固定在农历十二月初八，即后来“腊八节”的源头。",
+      "prompt": "下列对古代历法礼俗“腊日”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "农历五月初五，民间习惯赛龙舟、插艾草以驱邪避瘟。",
+          "is_correct": false,
+          "item_note": "错误。五月初五是端午节，并非腊日。"
+        },
+        {
+          "key": "B",
+          "text": "农历正月初七，古人称之为“人日”，有登高赏花之俗。",
+          "is_correct": false,
+          "item_note": "错误。正月初七是人日，不是岁末的腊日。"
+        },
+        {
+          "key": "C",
+          "text": "农历九月初九，又称重阳，民间盛行饮菊花酒和插茱萸。",
+          "is_correct": false,
+          "item_note": "错误。九月初九是重阳节，与腊日无关。"
+        },
+        {
+          "key": "D",
+          "text": "岁末祭祀祖先和百神之日，后渐固定于农历十二月初八。",
+          "is_correct": true,
+          "item_note": "正确。腊祭是年终大祭，后来演变为腊八节。"
+        }
+      ],
+      "explanation": "“腊”本指岁末祭祀百神与祖先的“腊祭”。汉代以冬至后第三个戌日为腊日，后来逐渐固定在农历十二月初八，并把十二月称为“腊月”，这一天也演变成今天的“腊八节”。",
+      "mnemonic_tip": "腊日岁末祭百神，渐定农历腊月初八。",
+      "source": {
+        "work": "荆楚岁时记",
+        "author": "宗懔",
+        "dynasty": "南朝梁",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "腊日",
+      "audio_key": "d_cult_cal_lari",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_sanfu",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "三辅",
+      "summary": "西汉时管辖京城长安及周边地区的三个行政区——京兆尹、左冯翊、右扶风的合称，也泛指汉代京畿关中一带。",
+      "prompt": "下列对古代地理常识“三辅”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "西汉治理京城长安及周边关中地区的三个政区合称。",
+          "is_correct": true,
+          "item_note": "正确。即京兆尹、左冯翊、右扶风三地。"
+        },
+        {
+          "key": "B",
+          "text": "唐代长安城内专司外交礼宾的三个核心衙署合称。",
+          "is_correct": false,
+          "item_note": "错误。三辅是西汉京畿政区，不是唐代礼宾衙署。"
+        },
+        {
+          "key": "C",
+          "text": "古代皇帝出巡时负责前导护卫的三支禁军部队合称。",
+          "is_correct": false,
+          "item_note": "错误。三辅指行政区划而非军队编制。"
+        },
+        {
+          "key": "D",
+          "text": "宋代设置在江南一带的三个主要漕运粮食转运中心。",
+          "is_correct": false,
+          "item_note": "错误。三辅位于陕西关中长安周边，不在江南。"
+        }
+      ],
+      "explanation": "汉武帝时将京师长安及其周围关中地区划分为京兆尹、左冯翊、右扶风三个行政区，因拱卫辅佐京师而合称“三辅”，后来诗文中也常用“三辅”泛指长安一带。",
+      "mnemonic_tip": "三辅拱卫汉长安：京兆、冯翊与扶风。",
+      "source": {
+        "work": "汉书·地理志",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "三辅",
+      "audio_key": "d_cult_geo_sanfu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_yujue",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "玉玦",
+      "summary": "古人佩戴的一种环形但有缺口的玉器。因“玦”与“决”谐音，古代常借赠送或展示玉玦来表示果断决绝、劝人速下决断之意。",
+      "prompt": "下列对古代器物常识“玉玦”的解说，正确的一项是？",
+      "context_sentence": "范增数目项王，举所佩玉玦以示之者三。",
+      "highlight_span": [10, 12],
+      "options": [
+        {
+          "key": "A",
+          "text": "呈完整圆形的玉璧，象征君臣上下和谐圆满、永不分离。",
+          "is_correct": false,
+          "item_note": "错误。玉玦是有缺口的玉环，不是完整无缺的玉璧。"
+        },
+        {
+          "key": "B",
+          "text": "有缺口的环形玉器，因谐音“决”，常用来暗示果断决绝。",
+          "is_correct": true,
+          "item_note": "正确。范增举玉玦就是催促项羽下定决心杀刘邦。"
+        },
+        {
+          "key": "C",
+          "text": "古代皇帝调动边关大军时所用的兵符，通常一分为二。",
+          "is_correct": false,
+          "item_note": "错误。调兵信物是虎符，玉玦是佩玉器物。"
+        },
+        {
+          "key": "D",
+          "text": "古人举行祭祀大典时用来盛放酒水的贵重玉制礼器。",
+          "is_correct": false,
+          "item_note": "错误。玉玦是佩饰，不是盛酒礼器。"
+        }
+      ],
+      "explanation": "玉玦是形似环而有一道缺口的佩玉。“玦”与“决”谐音，故古人常用它传递“决断”“绝交”等信号。《鸿门宴》中范增三次举起玉玦，就是催促项羽下决心除去刘邦。",
+      "mnemonic_tip": "玉玦有缺谐音决，暗示果断下决心。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "玦",
+          "pinyin": "jué"
+        }
+      ],
+      "tts_text": "范增数目项王，举所佩玉决以示之者三。",
+      "audio_key": "d_cult_kin_yujue",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_tingwei",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "廷尉",
+      "summary": "秦汉时期九卿之一，是朝廷最高司法长官，掌管刑狱诉讼与审理重大案件。北齐以后逐步改称大理寺卿，成为中央最高审判机构长官。",
+      "prompt": "下列对古代官职常识“廷尉”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "秦汉时期掌管国家财政税收与粮食储运的户部尚书。",
+          "is_correct": false,
+          "item_note": "错误。秦汉掌财政的是治粟内史或大司农，非廷尉。"
+        },
+        {
+          "key": "B",
+          "text": "秦汉时期负责侍卫皇帝宫廷安全的宿卫将领。",
+          "is_correct": false,
+          "item_note": "错误。宫门守卫由卫尉、郎中令等掌管，不是廷尉。"
+        },
+        {
+          "key": "C",
+          "text": "秦汉时期掌管刑罚狱讼、审理重大案件的最高司法官。",
+          "is_correct": true,
+          "item_note": "正确。廷尉为秦汉九卿之一，如名臣张释之曾任廷尉。"
+        },
+        {
+          "key": "D",
+          "text": "唐宋时期负责修撰国史与起草皇帝诏令的文学侍臣。",
+          "is_correct": false,
+          "item_note": "错误。起草诏令属翰林学士、中书舍人职责。"
+        }
+      ],
+      "explanation": "廷尉设于秦代，沿用于汉代，位列九卿，主管全国司法刑狱，审理皇帝交办及地方疑难大案，相当于后世的大理寺卿。",
+      "mnemonic_tip": "秦汉廷尉掌刑狱，九卿之中司司法。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "廷尉",
+      "audio_key": "d_cult_off_tingwei",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_shihao",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "谥号",
+      "summary": "古代君主、大臣、学者等死后，朝廷或门人根据其生平功过评定授予的称号，如“文”“武”“忠”“厉”。谥号分为褒义、贬义与同情三类。",
+      "prompt": "下列关于古代称谓常识“谥号”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "谥号是古人去世后根据其生平言行与功过评定的称号。",
+          "is_correct": false,
+          "item_note": "正确。先死后定谥，具有盖棺定论的评价性质。"
+        },
+        {
+          "key": "B",
+          "text": "谥号多有褒贬倾向，如“文”“忠”表赞美，“厉”“炀”带贬义。",
+          "is_correct": false,
+          "item_note": "正确。谥法有美谥、恶谥与平谥之分，如周厉王为恶谥。"
+        },
+        {
+          "key": "C",
+          "text": "“欧阳文忠公”中的“文忠”是欧阳修去世后获得的谥号。",
+          "is_correct": false,
+          "item_note": "正确。宋廷追赠欧阳修谥号“文忠”，范仲淹谥“文正”。"
+        },
+        {
+          "key": "D",
+          "text": "谥号通常由皇帝在即位当年亲手赐予，用来纪年并随改元更换。",
+          "is_correct": true,
+          "item_note": "错误！即位纪年并可更换的是“年号”，谥号是死后追赠的。"
+        }
+      ],
+      "explanation": "谥号是人死后按其生平功过所加的称号，有美谥（如文、武）、恶谥（如厉、幽）和平谥（如哀、愍）。用来纪年且可随改元更换的是“年号”，D 项混淆了年号与谥号。",
+      "mnemonic_tip": "死后定谥分褒贬，纪年改元是年号。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "谥",
+          "pinyin": "shì"
+        }
+      ],
+      "tts_text": "是号",
+      "audio_key": "d_cult_eti_shihao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_chuanlu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "传胪",
+      "summary": "明清殿试后皇帝在殿上宣唱新进士名次的隆重仪式，称为“传胪”。此外，科举中也特指二甲第一名（即全榜第四名）进士为“传胪”。",
+      "prompt": "下列对古代科举常识“传胪”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "殿试后宣唱进士名次的典礼，也可指二甲第一名进士。",
+          "is_correct": true,
+          "item_note": "正确。殿试发榜行传胪礼，二甲首名俗称传胪。"
+        },
+        {
+          "key": "B",
+          "text": "乡试放榜后，各地官员为新举人举办的鹿鸣宴庆典。",
+          "is_correct": false,
+          "item_note": "错误。乡试庆宴是鹿鸣宴，传胪是殿试宣榜仪式。"
+        },
+        {
+          "key": "C",
+          "text": "科举考试中专负责誊抄考生试卷以防考官认出笔迹的差役。",
+          "is_correct": false,
+          "item_note": "错误。誊抄试卷的制度叫誊录，不是传胪。"
+        },
+        {
+          "key": "D",
+          "text": "童试中连续多次落榜后获准进入县学就读的年老儒生。",
+          "is_correct": false,
+          "item_note": "错误。传胪与殿试发榜相关，并非落榜童生。"
+        }
+      ],
+      "explanation": "明清殿试结束后，朝廷举行隆重的“传胪”大典，由鸿胪寺官员依次高声唱出新科进士姓名。同时，人们常把二甲第一名（殿试第四名）进士也称为“传胪”。",
+      "mnemonic_tip": "传胪殿试唱金榜，亦称二甲第一名。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "胪",
+          "pinyin": "lú"
+        }
+      ],
+      "tts_text": "传卢",
+      "audio_key": "d_cult_exm_chuanlu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_yeban",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "夜半",
+      "summary": "古代十二时辰之一，又称“子夜”“中夜”，对应十二地支中的子时，相当于现代时间的23时至次日1时，也是一昼夜的开始。",
+      "prompt": "下列对古代时辰常识“夜半”对应时间的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "对应丑时，即现代时间的凌晨1时至3时。",
+          "is_correct": false,
+          "item_note": "错误。凌晨1时至3时是丑时，古称“鸡鸣”。"
+        },
+        {
+          "key": "B",
+          "text": "对应子时，即现代时间的23时至次日1时。",
+          "is_correct": true,
+          "item_note": "正确。夜半即子夜，十二时辰之首，跨零点前后各一小时。"
+        },
+        {
+          "key": "C",
+          "text": "对应亥时，即现代时间的晚间21时至23时。",
+          "is_correct": false,
+          "item_note": "错误。21时至23时是亥时，古称“人定”。"
+        },
+        {
+          "key": "D",
+          "text": "对应寅时，即现代时间的凌晨3时至5时。",
+          "is_correct": false,
+          "item_note": "错误。凌晨3时至5时是寅时，古称“平旦”。"
+        }
+      ],
+      "explanation": "古代将一昼夜均分为十二时辰，每个时辰合今两小时。顺序为：夜半（子，23—1时）、鸡鸣（丑，1—3时）、平旦（寅，3—5时）……黄昏（戌，19—21时）、人定（亥，21—23时）。",
+      "mnemonic_tip": "黄昏戌人定亥，夜半子时跨零点。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "夜半",
+      "audio_key": "d_cult_cal_yeban",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_chixianshenzhou",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "赤县神州",
+      "summary": "战国阴阳家邹衍认为世界有九大洲，中国只是其中之一，名曰“赤县神州”。后世遂常用“赤县神州”或“神州”作为中国的代称。",
+      "prompt": "下列对古代地理称谓“赤县神州”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "秦汉时期专指黄河以南河南地区的行政区划名。",
+          "is_correct": false,
+          "item_note": "错误。并非专指河南，而是代指整个中国。"
+        },
+        {
+          "key": "B",
+          "text": "古代对西域丝绸之路沿线绿洲诸国的统称。",
+          "is_correct": false,
+          "item_note": "错误。西域诸国不称赤县神州。"
+        },
+        {
+          "key": "C",
+          "text": "战国邹衍提出的大州名称，后世常用来代指中国。",
+          "is_correct": true,
+          "item_note": "正确。语出《史记》载邹衍“大九州”之说，后代称中国。"
+        },
+        {
+          "key": "D",
+          "text": "唐宋时期对京城洛阳及其周边皇家园林的雅称。",
+          "is_correct": false,
+          "item_note": "错误。它指中国全境，不是洛阳城雅称。"
+        }
+      ],
+      "explanation": "据《史记·孟子荀卿列传》，战国邹衍提出天下有“大九州”，其中中国名为“赤县神州”。后来“赤县神州”及简称“神州”成为中国的常见别称。",
+      "mnemonic_tip": "邹衍九州赤县名，后世神州代中国。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "赤县神州",
+      "audio_key": "d_cult_geo_chixianshenzhou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_hufu",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "虎符",
+      "summary": "古代皇帝发兵调将的信物，多用青铜铸成伏虎形，从中间分为左右两半：右半留存朝廷，左半发给统兵将领，调兵时必须两半相合方能生效。",
+      "prompt": "下列关于古代器物常识“虎符”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "虎符多以青铜铸成伏虎形状，背刻铭文以明确调兵权限。",
+          "is_correct": false,
+          "item_note": "正确。如著名的秦杜虎符、阳陵虎符均为青铜铸造。"
+        },
+        {
+          "key": "B",
+          "text": "虎符一分为二，左半交由统兵将领保管，右半留于朝廷。",
+          "is_correct": false,
+          "item_note": "正确。使者持右半符赴军中合符，两半吻合才能调兵。"
+        },
+        {
+          "key": "C",
+          "text": "成语“符合”的本义就源于古代两半虎符相互吻合的制度。",
+          "is_correct": false,
+          "item_note": "正确。古人验明真伪看符契是否相合，引申为“符合”。"
+        },
+        {
+          "key": "D",
+          "text": "虎符主要用于文官赴任时向地方官府证明科举功名与籍贯。",
+          "is_correct": true,
+          "item_note": "错误！虎符是调兵遣将的军令信物，非文官身份凭证。"
+        }
+      ],
+      "explanation": "虎符是古代君主调发军队的凭证，分为左右两半，左给将领、右留朝廷。只有朝廷使者持右半符与将领左半符完全吻合（“符合”），才能调动军队。D 项把军事信物说成文官科举凭证。",
+      "mnemonic_tip": "左将右君分两半，青铜虎符专调兵。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "虎符",
+      "audio_key": "d_cult_kin_hufu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_dalisi",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "大理寺",
+      "summary": "北齐至清代朝廷的最高审判复核机关，由秦汉廷尉演变而来。明清时期与刑部、都察院合称“三法司”，共同审理全国重大刑事案件。",
+      "prompt": "下列对古代机构常识“大理寺”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "中央最高审判机关之一，明清与刑部、都察院合称三法司。",
+          "is_correct": true,
+          "item_note": "正确。大理寺主复核审判，与刑部、都察院共称三法司。"
+        },
+        {
+          "key": "B",
+          "text": "唐宋时期专管皇家祭祀典仪和宗庙乐舞的礼制衙门。",
+          "is_correct": false,
+          "item_note": "错误。掌皇家祭祀礼乐的是太常寺，非大理寺。"
+        },
+        {
+          "key": "C",
+          "text": "朝廷负责饲养战马、管理全国驿站与车马的军事机构。",
+          "is_correct": false,
+          "item_note": "错误。掌皇家车马牧政的是太仆寺，不是大理寺。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期专司翻译少数民族及外国来使文书的外交机构。",
+          "is_correct": false,
+          "item_note": "错误。掌外交宾礼的是鸿胪寺、四译馆，不是大理寺。"
+        }
+      ],
+      "explanation": "大理寺由秦汉廷尉发展而来，是古代中央最高审判机关，负责复核死刑与重案。明清时期与刑部、都察院并称“三法司”。注意区分太常寺（祭祀）、太仆寺（马政）、鸿胪寺（朝会礼仪）。",
+      "mnemonic_tip": "大理审判三法司，太常祭祀太仆马。",
+      "source": {
+        "work": "新唐书·百官志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "大理寺",
+      "audio_key": "d_cult_off_dalisi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_miaohao",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "庙号",
+      "summary": "皇帝去世后，在太庙立室奉祀时所起的特定名号，多称“祖”或“宗”。开国皇帝常称“太祖”或“高祖”，后继皇帝多称“太宗”“玄宗”等。",
+      "prompt": "下列关于古代称谓常识“庙号”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "庙号是皇帝死后入太庙祭祀时所尊奉的称号，多含“祖”“宗”。",
+          "is_correct": false,
+          "item_note": "正确。庙号如汉高祖、唐太宗、宋仁宗，专为祭祀而设。"
+        },
+        {
+          "key": "B",
+          "text": "唐代和宋代史书中，人们常常用庙号来称呼历代皇帝。",
+          "is_correct": false,
+          "item_note": "正确。如唐太宗、唐玄宗、宋太祖、宋神宗都是庙号。"
+        },
+        {
+          "key": "C",
+          "text": "通常认为开国之君多称“祖”，守成或继统之君多称“宗”。",
+          "is_correct": false,
+          "item_note": "正确。传统有“祖有功而宗有德”的说法，故开国多称祖。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期的“康熙”“乾隆”“嘉靖”等称呼都属于皇帝的庙号。",
+          "is_correct": true,
+          "item_note": "错误！康熙、乾隆、嘉靖是年号，而非皇帝死后的庙号。"
+        }
+      ],
+      "explanation": "明清时期一帝一元，人们习惯用年号称呼皇帝，如康熙（庙号圣祖）、乾隆（庙号高宗）、嘉靖（庙号世宗）。D 项把年号误说成庙号。",
+      "mnemonic_tip": "庙号祖宗入太庙，康熙乾隆是年号。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "庙号",
+      "audio_key": "d_cult_eti_miaohao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_shujishi",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "庶吉士",
+      "summary": "明清时期从新科进士中挑选文学优长者，进入翰林院深造学习三年，称“庶吉士”。考核优异者留院授编修、检讨，是朝廷储备高官的重要渠道。",
+      "prompt": "下列对古代科举常识“庶吉士”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "乡试落榜后留在县学担任助教的资深生员。",
+          "is_correct": false,
+          "item_note": "错误。庶吉士须为新科进士，不是乡试落榜生。"
+        },
+        {
+          "key": "B",
+          "text": "专门负责维持殿试考场秩序与搜检夹带的武官。",
+          "is_correct": false,
+          "item_note": "错误。庶吉士是文职进修人员，不负责考场警卫。"
+        },
+        {
+          "key": "C",
+          "text": "从新科进士中选入翰林院深造的储备文官。",
+          "is_correct": true,
+          "item_note": "正确。学成考核叫“散馆”，优异者留任翰林院。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期地方州县衙门中掌管文案的幕僚师爷。",
+          "is_correct": false,
+          "item_note": "错误。庶吉士由朝廷选入翰林院，不是地方师爷。"
+        }
+      ],
+      "explanation": "明清时，除一甲三名直接入翰林院外，朝廷会从二、三甲进士中挑选文笔优异者入翰林院习业，称为“庶吉士”（俗称“点翰林”）。三年散馆考核后多授实职，清代有“非翰林不入内阁”之说。",
+      "mnemonic_tip": "新科进士选吉士，翰林深造储重臣。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "庶",
+          "pinyin": "shù"
+        }
+      ],
+      "tts_text": "树吉士",
+      "audio_key": "d_cult_exm_shujishi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_jiming",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "鸡鸣",
+      "summary": "古代十二时辰之一，又名“荒鸡”，对应十二地支中的丑时，相当于现代时间的凌晨1时至3时。此时夜深将尽，雄鸡开始啼鸣。",
+      "prompt": "下列对古代时辰常识“鸡鸣”对应时间的解说，正确的一项是？",
+      "context_sentence": "鸡鸣外欲曙，新妇起严妆。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "对应辰时，即现代时间的上午7时至9时。",
+          "is_correct": false,
+          "item_note": "错误。上午7时至9时是辰时，古称“食时”。"
+        },
+        {
+          "key": "B",
+          "text": "对应卯时，即现代时间的清晨5时至7时。",
+          "is_correct": false,
+          "item_note": "错误。清晨5时至7时是卯时，古称“日出”。"
+        },
+        {
+          "key": "C",
+          "text": "对应子时，即现代时间的深夜23时至次日1时。",
+          "is_correct": false,
+          "item_note": "错误。子时古称“夜半”，不是“鸡鸣”。"
+        },
+        {
+          "key": "D",
+          "text": "对应丑时，即现代时间的凌晨1时至3时。",
+          "is_correct": true,
+          "item_note": "正确。丑时称鸡鸣，排在夜半（子）之后、平旦（寅）之前。"
+        }
+      ],
+      "explanation": "古代十二时辰顺序中，夜半为子时（23—1时），鸡鸣为丑时（1—3时），平旦为寅时（3—5时），日出为卯时（5—7时）。《孔雀东南飞》“鸡鸣外欲曙”正是指凌晨丑时天将亮未亮之际。",
+      "mnemonic_tip": "夜半子后鸡鸣丑，凌晨一点到三点。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "鸡鸣外欲曙，新妇起严妆。",
+      "audio_key": "d_cult_cal_jiming",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_xingshengzhi",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "行省制",
+      "summary": "元代创立的地方行政制度，“行省”即“行中书省”的简称，意为中央中书省派驻地方的机构。它加强了中央集权，是中国现代省制的开端。",
+      "prompt": "下列关于古代地方制度“行省制”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "行省制首创于唐代初年，是对秦汉郡县制的首次全面废除。",
+          "is_correct": true,
+          "item_note": "错误！行省制创立于元代，唐代地方一级政区是“道”。"
+        },
+        {
+          "key": "B",
+          "text": "“行省”全称为“行中书省”，本是中央中书省的派出机构。",
+          "is_correct": false,
+          "item_note": "正确。元代中央设中书省，地方设行中书省以统筹军政。"
+        },
+        {
+          "key": "C",
+          "text": "行省制度加强了中央对辽阔疆域的管理，巩固了国家统一。",
+          "is_correct": false,
+          "item_note": "正确。行省兼管民政与军事，但重大决策须呈报中央批准。"
+        },
+        {
+          "key": "D",
+          "text": "明清沿用省制并加以调整，成为我国现代省级区划的源头。",
+          "is_correct": false,
+          "item_note": "正确。我国今天的省制正是由元代创立的行省演变而来。"
+        }
+      ],
+      "explanation": "行省制创立于元朝，“行省”是“行中书省”的简称，是我国古代地方行政制度的重大变革，也是今天“省”一级的开端。唐代地方行政区划以“道”为主，宋代以“路”为主，A 项说错朝代。",
+      "mnemonic_tip": "唐道宋路元行省，现代省制自元始。",
+      "source": {
+        "work": "元史·地理志",
+        "author": "宋濂等",
+        "dynasty": "明",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "行省制",
+      "audio_key": "d_cult_geo_xingshengzhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_jingjie",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "旌节",
+      "summary": "古代使臣出使、大将统兵或地方大员出镇时朝廷授予的信物，常以竹杖为柄，上饰牦牛尾，象征天子权威。苏武出使匈奴即持汉旌节十九年不辱使命。",
+      "prompt": "下列对古代器物常识“旌节”的解说，正确的一项是？",
+      "context_sentence": "杖汉节牧羊，卧起操持，节旄尽落。",
+      "highlight_span": [2, 3],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代军队在夜间行军时用来照明的火把与灯笼。",
+          "is_correct": false,
+          "item_note": "错误。旌节是象征王命的信物，非照明用具。"
+        },
+        {
+          "key": "B",
+          "text": "古代使者或将帅所持的代表朝廷权威的凭证信物。",
+          "is_correct": true,
+          "item_note": "正确。苏武牧羊持汉节，正代表大汉使者的身份与气节。"
+        },
+        {
+          "key": "C",
+          "text": "古代文人雅集时用来行酒令、记次数的竹制筹码。",
+          "is_correct": false,
+          "item_note": "错误。酒筹用于饮酒游戏，不是朝廷所授旌节。"
+        },
+        {
+          "key": "D",
+          "text": "古代宗庙大祭时乐师用来指挥奏乐节拍的击乐器。",
+          "is_correct": false,
+          "item_note": "错误。旌节是外交与军事信物，非指挥乐器。"
+        }
+      ],
+      "explanation": "旌节是古代皇帝授予使臣或统兵将帅的凭证，常在竹竿上缀以牦牛尾（节旄）。《苏武传》中“杖汉节牧羊，卧起操持，节旄尽落”，表现了苏武宁死捍卫国家尊严的崇高气节。",
+      "mnemonic_tip": "旌节竹竿缀牦尾，使臣受命象征君。",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "杖汉节牧羊，卧起操持，节旄尽落。",
+      "audio_key": "d_cult_kin_jingjie",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_hanlinyuan",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "翰林院",
+      "summary": "唐代始设、历代沿用的中央文学侍从与学术机构。明清时期多选拔优秀进士入翰林院，掌管修史、撰拟诏诰、充任经筵讲官及科举主考，地位极为清贵。",
+      "prompt": "下列对古代机构常识“翰林院”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "负责京城治安巡逻、缉捕盗贼的军事卫戍机构。",
+          "is_correct": false,
+          "item_note": "错误。京城巡防属金吾卫、五城兵马司等。"
+        },
+        {
+          "key": "B",
+          "text": "掌管全国水利工程、修筑堤防与河道疏浚的衙署。",
+          "is_correct": false,
+          "item_note": "错误。水利工程由工部及河道总督等掌管。"
+        },
+        {
+          "key": "C",
+          "text": "掌管修史、撰拟诏令与侍讲经书的中央文学机构。",
+          "is_correct": true,
+          "item_note": "正确。翰林院号称“清贵之地”，多出宰辅大臣。"
+        },
+        {
+          "key": "D",
+          "text": "专门核查地方州县官吏钱粮账目的财政审计衙门。",
+          "is_correct": false,
+          "item_note": "错误。财政账目归户部及度支司等审核。"
+        }
+      ],
+      "explanation": "翰林院起源于唐玄宗时期，明清成为正式的中央文学与储备人才机构，主要职责包括修撰国史、起草制诰、侍读经筵和担任科举考官，被称为“玉堂”，入翰林视为仕途清贵起点。",
+      "mnemonic_tip": "翰林院里聚才俊，修史草诏备卿相。",
+      "source": {
+        "work": "明史·职官志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "翰林院",
+      "audio_key": "d_cult_off_hanlinyuan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_nianhao",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "年号",
+      "summary": "古代皇帝用以纪年的名号，始创于汉武帝（首个年号“建元”）。新君即位常改元换年号；汉至元代一帝多改元，明清时期大多实行“一帝一元”制。",
+      "prompt": "下列关于古代纪年常识“年号”的表述，不正确的一项是？",
+      "context_sentence": "永和九年，岁在癸丑。",
+      "highlight_span": [0, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "年号纪年法始于汉武帝时期，他的第一个年号是“建元”。",
+          "is_correct": false,
+          "item_note": "正确。公元前140年汉武帝首创“建元”年号纪年。"
+        },
+        {
+          "key": "B",
+          "text": "《兰亭集序》中的“永和九年”，是用东晋穆帝年号纪年。",
+          "is_correct": false,
+          "item_note": "正确。“永和”是东晋穆帝司马聃的年号，此为公元353年。"
+        },
+        {
+          "key": "C",
+          "text": "明清时期多行“一帝一元”，后人常以年号直接代称皇帝。",
+          "is_correct": false,
+          "item_note": "正确。如明成祖称永乐帝，清圣祖称康熙帝。"
+        },
+        {
+          "key": "D",
+          "text": "中国古代每个皇帝在位期间，绝对禁止中途更改年号。",
+          "is_correct": true,
+          "item_note": "错误！明清以前皇帝常常改元，如汉武帝在位曾用十一个年号。"
+        }
+      ],
+      "explanation": "汉武帝首创年号纪年（建元）。明清之前很多皇帝在位期间会因祥瑞、灾异或政治需要多次更改年号（称“改元”），如唐高宗、武则天等。直到明清才基本实行一帝一元制。D 项说法过于绝对且不符合史实。",
+      "mnemonic_tip": "武帝建元首年号，明清方定一帝元。",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "永和九年，岁在癸丑。",
+      "audio_key": "d_cult_eti_nianhao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_baguwen",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "八股文",
+      "summary": "明清科举考试规定的特殊文体，又名“制义”“时文”。文章须从《四书》《五经》中命题，代圣人立言，结构严格分为破题、承题、起讲等八部分，讲究对偶。",
+      "prompt": "下列关于古代科举常识“八股文”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "八股文鼓励考生自由发挥政见，不拘泥于四书五经与格式。",
+          "is_correct": true,
+          "item_note": "错误！八股文严格限定从经书命题，格式呆板，禁自由议政。"
+        },
+        {
+          "key": "B",
+          "text": "八股文又称“制义”“时文”，是明清科举乡会试的必考文体。",
+          "is_correct": false,
+          "item_note": "正确。明清科考以八股文为主，是士子入仕必经之路。"
+        },
+        {
+          "key": "C",
+          "text": "文章结构严密，通常由破题、承题、起讲、四股及结语组成。",
+          "is_correct": false,
+          "item_note": "正确。因主体起股、中股、后股、束股四部分两两对偶而得名。"
+        },
+        {
+          "key": "D",
+          "text": "八股文虽规范了评卷标准，但也严重束缚了士人的思想创新。",
+          "is_correct": false,
+          "item_note": "正确。这是明清科举取士的显著局限，清末光绪年间废除。"
+        }
+      ],
+      "explanation": "八股文是明清科举的定制文体，必须取题于四书五经，并“代圣人立言”，不得违背程朱理学注疏；结构上严格分成八部分，中后四股须两两对偶。A 项“鼓励自由发挥政见”恰好说反。",
+      "mnemonic_tip": "明清八股代圣言，严限格式束思想。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "八股文",
+      "audio_key": "d_cult_exm_baguwen",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_pingdan",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "平旦",
+      "summary": "古代十二时辰之一，又称“黎明”“早晨”，对应十二地支中的寅时，相当于现代时间的凌晨3时至5时，是黑夜与白昼交替的时刻。",
+      "prompt": "下列对古代时辰常识“平旦”对应时间的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "对应丑时，即现代时间的凌晨1时至3时。",
+          "is_correct": false,
+          "item_note": "错误。凌晨1时至3时是丑时，古称“鸡鸣”。"
+        },
+        {
+          "key": "B",
+          "text": "对应寅时，即现代时间的凌晨3时至5时。",
+          "is_correct": true,
+          "item_note": "正确。平旦即天刚破晓之时，对应十二地支寅时。"
+        },
+        {
+          "key": "C",
+          "text": "对应卯时，即现代时间的清晨5时至7时。",
+          "is_correct": false,
+          "item_note": "错误。清晨5时至7时是卯时，古称“日出”。"
+        },
+        {
+          "key": "D",
+          "text": "对应午时，即现代时间的正午11时至13时。",
+          "is_correct": false,
+          "item_note": "错误。正午11时至13时是午时，古称“日中”。"
+        }
+      ],
+      "explanation": "“平旦”指天亮、破晓之际，即夜与日的交替时段，对应寅时（凌晨3时至5时）。其前为鸡鸣（丑时，1—3时），其后为日出（卯时，5—7时）。",
+      "mnemonic_tip": "鸡鸣丑后平旦寅，凌晨三点到五点。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "平旦",
+      "audio_key": "d_cult_cal_pingdan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_daoyulu",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "道与路",
+      "summary": "唐宋时期地方最高一级监察或行政区划名称。唐太宗将天下分十道（后增至十五道），宋代沿用类似区划改称“路”，其下再辖府、州、军、监。",
+      "prompt": "下列关于古代地理政区“道与路”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "唐代按山川形便划分若干“道”，作为监察和后来的行政区划。",
+          "is_correct": false,
+          "item_note": "正确。唐贞观时分天下为十道，如江南道、剑南道等。"
+        },
+        {
+          "key": "B",
+          "text": "宋代在全国设若干“路”，如两浙路、京东路，下辖府州县。",
+          "is_correct": false,
+          "item_note": "正确。宋代地方最高层级为“路”，与元代“行省”相承。"
+        },
+        {
+          "key": "C",
+          "text": "“道”和“路”在唐宋时期专指驿站商道，与地方行政无关。",
+          "is_correct": true,
+          "item_note": "错误！唐“道”与宋“路”都是地方最高一级监察或行政区划。"
+        },
+        {
+          "key": "D",
+          "text": "从唐代“道”到宋代“路”，再到元代“行省”，脉络清晰。",
+          "is_correct": false,
+          "item_note": "正确。这正是我国古代一级地方政区的典型演变序列。"
+        }
+      ],
+      "explanation": "唐代之“道”（如关内道、河南道）最初为监察区，后渐成一级行政区；宋代之“路”（如江南东路、四川诸路）是最高一级地方政区，设转运使等分权管理。C 项把政区误解为交通道路。",
+      "mnemonic_tip": "唐道宋路是政区，并非商旅驿站路。",
+      "source": {
+        "work": "宋史·地理志",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "道与路",
+      "audio_key": "d_cult_geo_daoyulu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_chengbingchedanwei",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "乘（兵车单位）",
+      "summary": "先秦计量兵车的单位，读 shèng。古时一车四马为一乘（每乘另配甲士三人、步卒七十二人）。春秋战国时常以兵车数量衡量国家实力，如“千乘之国”“万乘之国”。",
+      "prompt": "下列关于古代计量常识“乘（兵车单位）”的表述，不正确的一项是？",
+      "context_sentence": "千乘之国，摄乎大国之间。",
+      "highlight_span": [1, 2],
+      "options": [
+        {
+          "key": "A",
+          "text": "“乘”作兵车计量单位时，现代普通话标准读音为 shèng。",
+          "is_correct": false,
+          "item_note": "正确。作动词“搭乘”读 chéng，作兵车量词读 shèng。"
+        },
+        {
+          "key": "B",
+          "text": "先秦通常以一辆兵车配四匹马拉车，合称一“乘”。",
+          "is_correct": false,
+          "item_note": "正确。成语“一言既出，驷马难追”的“驷”即四马一车。"
+        },
+        {
+          "key": "C",
+          "text": "“千乘之国”一般指拥有千辆兵车的中等诸侯国。",
+          "is_correct": false,
+          "item_note": "正确。春秋时诸侯国多称千乘，天子之国常称万乘。"
+        },
+        {
+          "key": "D",
+          "text": "先秦典籍中“一乘”专指骑兵一人一马，不含战车与步卒。",
+          "is_correct": true,
+          "item_note": "错误！一乘是指一车四马及所配步卒甲士，并非单人单马。"
+        }
+      ],
+      "explanation": "先秦战车编制中，一车四马称为一“乘”（读 shèng），每乘还配有车上甲士与车下步卒。春秋战国常以拥有兵车数量衡量国力强弱，天子为万乘，中等诸侯为千乘。D 项把车兵单位误说成单人骑兵。",
+      "mnemonic_tip": "兵车一乘四匹马，音读 shèng 表国力。",
+      "source": {
+        "work": "子路、曾皙、冉有、公西华侍坐",
+        "author": "孔子及弟子",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "乘",
+          "pinyin": "shèng"
+        }
+      ],
+      "tts_text": "千胜之国，摄乎大国之间。",
+      "audio_key": "d_cult_kin_chengbingchedanwei",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_chu",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "除",
+      "summary": "古代官职任免术语，指“除旧官、授新职”，即任命、授职。如《陈情表》“除臣洗马”，意为朝廷任命李密为太子洗马。并非现代汉语中的“开除”。",
+      "prompt": "下列关于古代官职变动术语“除”的表述，不正确的一项是？",
+      "context_sentence": "除臣洗马。",
+      "highlight_span": [0, 1],
+      "options": [
+        {
+          "key": "A",
+          "text": "古代官场中的“除”是指革职开除，把官员永远逐出官场。",
+          "is_correct": true,
+          "item_note": "错误！“除”指拜官授职，即免去旧官、担任新职。"
+        },
+        {
+          "key": "B",
+          "text": "“除”本义含有“除旧布新”之意，故引申为授予新官职。",
+          "is_correct": false,
+          "item_note": "正确。在文言传记中，除、拜、授多表任命授官。"
+        },
+        {
+          "key": "C",
+          "text": "《陈情表》“除臣洗马”是指朝廷任命李密担任太子洗马。",
+          "is_correct": false,
+          "item_note": "正确。这里的“除”正是授职任命之意，而非罢免。"
+        },
+        {
+          "key": "D",
+          "text": "与“除”不同，古文中表示罢免官职常常用“罢”“免”“黜”。",
+          "is_correct": false,
+          "item_note": "正确。如“黜陟”中黜为贬退，陟为升迁。"
+        }
+      ],
+      "explanation": "“除”在官职任免中是高频陷阱词，切忌望文生义理解为“开除”。其原义是“除旧官，授新职”，即任命、拜官，如“除臣洗马”。真正表示罢免降职的常用词是“罢、免、黜、贬、左迁”。",
+      "mnemonic_tip": "文言除官是授职，除旧布新非开除。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "除臣洗马。",
+      "audio_key": "d_cult_off_chu",
+      "verified": true
+    }
+  ]
+}

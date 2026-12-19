@@ -299,3 +299,88 @@ All rules in this section apply **identically** to Web (`web/`) and Android (`an
   - Joined by `" · "` (plus size label). Never render `"0 词条"` for exam/textbook packs.
 - **Annotation-Style Translation Labeling**: Until the 997 legacy textbook-note strings in `core-exam-v1` are rewritten via OTA, any `sentence.translation` matching `/^（[^）]+）/` MUST render its section label as **「课下注释参考」** (stripping the redundant leading `（篇名）` prefix) instead of 「白话译文」.
 - **IDS Structural Formatting**: Map Unicode Ideographic Description Characters (`⿰` 左右结构, `⿱` 上下结构, `⿲` 左中右结构, `⿳` 上中下结构, `⿴` 全包围结构, `⿵` 上三包围, `⿶` 下三包围, `⿷` 左三包围, `⿸` 左上包围, `⿹` 右上包围, `⿺` 左下包围, `⿻` 镶嵌结构) to readable Chinese descriptions (e.g. `⿰亻爱` → `左右结构：亻 + 爱`).
+
+---
+
+## 8. v1.3.0 Daily FSRS, Learn→Practice Bridge, Exam Scoping, Translation & Culture Modes, and Learning Badges
+
+All v1.3.0 rules apply **identically** to Web (`web/`) and Android (`android/`) and are pinned in `public/schema/parity_test_vectors.json#v1_3_0_vectors`.
+
+### 8.1 Daily-Granularity FSRS-6 (`fsrs-6-v2-daily`), Same-Session Retry & Rating-Bar Toggle
+- **No Intra-Day Minute Steps**: `fsrs_config.json` sets `enable_short_term = false`, `learning_steps_minutes = []`, `relearning_steps_minutes = []`, `min_interval_days = 1`.
+  - Every scheduled interval MUST be clamped to `>= 1` day (`due` aligned to at least `+1` calendar day; UI interval previews NEVER display `分钟` or `小时`, rendering `明天复习` for 1 day and `{N} 天后` for `N >= 2`).
+- **Same-Session Retry on `Again (1)` (`session_requeue_on_again = true`)**:
+  - When a non-retry card is graded `Again (1)` during a session, commit **1** normal FSRS review (setting `due` to tomorrow / `+1 day`) and append a single retry copy (`isRetry = true`) to the tail of the current session queue.
+  - Answering the retry card gives immediate reinforcement feedback without writing a duplicate `review_logs` row or altering the already-scheduled tomorrow `due` date. If missed again on retry, re-append until passed once (or user exits).
+- **Manual Rating Bar Toggle (`settings.showFsrsRatingBar`, default `false`)**:
+  - When `false` (default): submitting an objective answer immediately commits the auto-mapped FSRS rating and displays ONLY the explanation panel + a clean primary **「下一题」** CTA (no 4-button rating override strip).
+  - When `true`: renders the compact single-row 4-button override strip (showing day-level previews only) above 「下一题」.
+
+### 8.2 Learn → Practice Next-Day Bridge (`study_learn`)
+In the new **「学习」** tab (`文言字词` & `文化常识` cards):
+- **「学会了，明天复习」**:
+  1. Upsert card state (`sense_states` for a sense or `drill_states` for a `culture_drill`) to `state = "Review"`, `reps = 1`, `stability = 1.0`, `difficulty = 5.0`, `scheduled_days = 1`, `due = nextShanghaiStudyDay0400(now)` (next 04:00 `Asia/Shanghai` boundary after `now`).
+  2. Append a `review_logs` row with `exercise_mode = "study_learn"`, `rating = 3`, `is_correct = true`, `state_before = "New"`, `scheduled_days = 1`. Note: `study_learn` logs count toward daily streak & badges, **do NOT distort quiz accuracy %, and do NOT consume today's Practice queue**.
+- **「已熟悉，跳过」**: Same upsert with `stability = 7.0`, `scheduled_days = 7`, `due = +7 study days 04:00 CST` (immediately mastered, skips tomorrow's review).
+- **Group Finish Optional Warm-Up**: Learning proceeds in groups of **5 items**. After finishing a group, offer an optional **「趁热练 5 题」** quick-check CTA (practice-only reinforcement; does not cancel tomorrow's scheduled review).
+- **Next-Day Practice Banner**: On opening the **「练习」** tab, count distinct targets whose latest `study_learn` log occurred in the **previous** `Asia/Shanghai` study day AND whose current state is now due (`due <= now`). When `count > 0`, show the highlight banner: **「昨天新学了 {count} 个内容，今天来巩固一下」**.
+
+### 8.3 Exam Scope Filtering & Comprehensive Mode Mixing
+- **Per-Mode Scope Resolution (`ExamScopePref`)**:
+  - Applies to `punctuation_drill`, `dictation_drill`, `translation_drill`, `culture_drill`.
+  - Resolve effective stage: if `pref.stage == "auto"`, inherit the active wordbook's stage (`"junior"` or `"senior"`); otherwise use `pref.stage` (`"junior"`, `"senior"`, or `"all"`).
+  - Filter candidates:
+    1. Stage match: if `effectiveStage != "all"`, require `effectiveStage in drill.stage_tags`.
+    2. Scope match:
+       - `"all"`: accept all stage-matched drills.
+       - `"textbook_all"`: require `drill.source.is_textbook == true`.
+       - `"extracurricular"`: require `drill.source.is_textbook == false`.
+       - Volume (`g7a..hs_opt3`): require `drill.source.textbook_volume == scope`.
+       - Culture category (`cat:<category>`): require `drill.category == <category>`.
+    3. For `dictation_drill`, additionally apply `pref.genre` (`"all" | "prose" | "poetry"`).
+- **Comprehensive Mode Queue Mixing (`mixedSessionModules` & `dailyMixedExamPerMode`)**:
+  - `"vocab_core"` uses the standard wordbook daily queue (`dailyNewLimit`, `dailyReviewLimit`).
+  - Each additional enabled exam module (`punctuation_drill`, `dictation_drill`, `translation_drill`, `culture_drill`, only if its pack is installed) contributes up to `dailyMixedExamPerMode` (default `3`, range `1–15`, prioritizing due reviews before new drills within its resolved `ExamScopePref`), interleaved smoothly after priority reviews.
+
+### 8.4 Mode 6: Scoring-Point Sentence Translation (`translation_drill` / 句子翻译)
+- **Sub-Mode 6A — Interactive Scoring-Point Selection (`采分点选译`, default)**:
+  - Render `source_text` with each `scoring_points[i].span` highlighted and numbered.
+  - For each point, present 4 deterministically shuffled choices (`correct_translation` + `distractors[3]`).
+  - **Anti-Spoiler Hint**: Reveals only the `point_type` label (e.g. `词类活用` / `特殊句式`) of 1 unanswered point; NEVER leaks the translation.
+  - **Grading**: Let `total = scoring_points.length`, `wrong = count(selected != correct_translation)`:
+    - `wrong == 0 && !used_hint && elapsed_ms <= 25000` → `is_correct = true`, `Easy (4)`
+    - `wrong == 0 && !used_hint && elapsed_ms > 25000` → `is_correct = true`, `Good (3)`
+    - `wrong == 0 && used_hint` → `is_correct = true`, `Hard (2)`
+    - `wrong == 1 && total >= 3 && !used_hint` → `is_correct = false`, `Hard (2)`
+    - Otherwise → `is_correct = false`, `Again (1)`
+- **Sub-Mode 6B — Full-Sentence Self-Evaluation (`整句自译核对`, advanced)**:
+  - Hide `reference_translation`; learner mentally translates or types a full translation, then taps 「核对采分点」.
+  - Display `reference_translation` and a checklist of `M = scoring_points.length + 1` items (every scoring point + 「句意通顺」). Let `ratio = checked / M`:
+    - `ratio == 1.0 && !used_hint && elapsed_ms <= 30000` → `is_correct = true`, `Easy (4)`
+    - `ratio == 1.0 && !used_hint` → `is_correct = true`, `Good (3)`
+    - `(ratio == 1.0 && used_hint) || (0.70 <= ratio < 1.0)` → `is_correct = (ratio == 1.0)`, `Hard (2)`
+    - `ratio < 0.70` → `is_correct = false`, `Again (1)`
+- Hide 「太简单 · 斩」 in `translation_drill`.
+
+### 8.5 Mode 7: Ancient Cultural Knowledge (`culture_drill` / 文化常识)
+- Supports `subtype = "concept_choice"` (choose the correct explanation) and `subtype = "error_spot"` (choose the incorrect statement).
+- **Anti-Spoiler Hint**: Before submission, reveal only the `category` label and `source.work` citation (NEVER `mnemonic_tip` or `explanation`, which appear only post-answer).
+- **Grading**:
+  - Correct option selected: `!used_hint && elapsed_ms <= 12000` → `Easy (4)`; `!used_hint` → `Good (3)`; `used_hint` → `Hard (2)`.
+  - Wrong option selected → `Again (1)`.
+- Post-answer card displays `explanation`, `mnemonic_tip`, and each option's `item_note` for complete comparison. Hide 「太简单 · 斩」 in `culture_drill`.
+
+### 8.6 Deterministic Offline Learning Badges (`public/schema/badges_config.json`)
+Compute all 14 badges purely from local state (`Asia/Shanghai` dates for streak):
+- `max_streak_days`: longest consecutive `Asia/Shanghai` calendar-day streak across all `review_logs` (including `study_learn`).
+- `mastered_core_senses`: count of core curriculum senses (`wordbook_ids.length > 0`) with `state == "Review" && stability >= 7.0`.
+- `engaged_passages`: distinct passages marked read or bookmarked (`target_type == "passage"` or passage reading history).
+- `resolved_mistakes`: count of items whose unified mistake status (§6.3) is `"resolved"`.
+- `mastered_punctuation_drills` / `mastered_dictation_drills` / `mastered_translation_and_culture_drills`: mastered `drill_states` (`state == "Review" && stability >= 7.0`) partitioned by `drill_id` prefix (`d_punct_`, `d_dict_`, `d_trans_` + `d_cult_`).
+- A badge is unlocked iff `metricValue >= threshold`; `progress = min(1.0, metricValue / threshold)`.
+
+### 8.7 Pack Subtitle Formatting Update (`extra-exam-v2`)
+Extend `formatPackCountsSubtitle` (§7.6) with:
+- `translation_drills > 0` → `"{translation_drills} 道翻译"`
+- `culture_drills > 0` → `"{culture_drills} 道常识"`
+Example for `extra-exam-v2`: `"250 道翻译 · 250 道常识"`.

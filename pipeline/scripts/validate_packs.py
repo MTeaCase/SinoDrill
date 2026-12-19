@@ -44,6 +44,8 @@ KIND_TO_SCHEMA = {
     "grammar_drills": "grammar_drills.schema.json",
     "punctuation_drills": "punctuation_drills.schema.json",
     "dictation_drills": "dictation_drills.schema.json",
+    "translation_drills": "translation_drills.schema.json",
+    "culture_drills": "culture_drills.schema.json",
     "passages": "passages.schema.json",
     "glyphs_seal": "glyphs_seal.schema.json",
 }
@@ -95,13 +97,17 @@ def validate_all() -> List[str]:
     def err(msg: str) -> None:
         errors.append(msg)
 
-    # Load schemas
+    # Load schemas and meta-validate every *.schema.json in public/schema/
     validators: Dict[str, Draft202012Validator] = {
         "registry": load_validator("registry.schema.json"),
         "manifest": load_validator("manifest.schema.json"),
     }
     for kind, sname in KIND_TO_SCHEMA.items():
         validators[kind] = load_validator(sname)
+    loaded_schema_names = {"registry.schema.json", "manifest.schema.json", *KIND_TO_SCHEMA.values()}
+    for sp in sorted(SCHEMA_DIR.glob("*.schema.json")):
+        if sp.name not in loaded_schema_names:
+            load_validator(sp.name)
 
     # Load Taiwan vs Mainland pronunciation guards
     overrides = json.loads(OVERRIDES_MAINLAND.read_text(encoding="utf-8"))
@@ -175,6 +181,8 @@ def validate_all() -> List[str]:
         pack_drills: List[Dict[str, Any]] = []
         pack_punct_drills: List[Dict[str, Any]] = []
         pack_dict_drills: List[Dict[str, Any]] = []
+        pack_trans_drills: List[Dict[str, Any]] = []
+        pack_culture_drills: List[Dict[str, Any]] = []
         pack_passages: List[Dict[str, Any]] = []
         pack_glyphs: Dict[str, Dict[str, Any]] = {}
 
@@ -207,6 +215,10 @@ def validate_all() -> List[str]:
                     pack_punct_drills.extend(data.get("drills", []))
                 elif kind == "dictation_drills":
                     pack_dict_drills.extend(data.get("drills", []))
+                elif kind == "translation_drills":
+                    pack_trans_drills.extend(data.get("drills", []))
+                elif kind == "culture_drills":
+                    pack_culture_drills.extend(data.get("drills", []))
                 elif kind == "passages":
                     pack_passages.extend(data.get("passages", []))
                 elif kind == "glyphs_seal":
@@ -232,6 +244,8 @@ def validate_all() -> List[str]:
         for opt_ck, opt_cv in (
             ("punctuation_drills", len(pack_punct_drills)),
             ("dictation_drills", len(pack_dict_drills)),
+            ("translation_drills", len(pack_trans_drills)),
+            ("culture_drills", len(pack_culture_drills)),
         ):
             if opt_ck in counts or opt_cv > 0:
                 if counts.get(opt_ck, 0) != opt_cv:
@@ -442,6 +456,85 @@ def validate_all() -> List[str]:
                 err(f"[Invariant 7] {did}: empty tts_text")
             if not ctx_py and tts != qtxt:
                 err(f"[Invariant 7] {did}: context_pinyin empty but tts_text ({tts!r}) != quote_text ({qtxt!r})")
+
+        # Validate translation_drills (v1.3.0)
+        for td in pack_trans_drills:
+            did = td["drill_id"]
+            if did in core_drills_by_id:
+                err(f"[Invariant 3] Duplicate drill_id: {did}")
+            core_drills_by_id[did] = td
+            stxt = td["source_text"]
+            prev_end = -1
+            seen_pids: Set[str] = set()
+            for pt in td.get("scoring_points", []):
+                pt_id = pt["point_id"]
+                if pt_id in seen_pids:
+                    err(f"[Invariant 3] {did}: duplicate scoring_point point_id {pt_id!r}")
+                seen_pids.add(pt_id)
+                st, en = pt["span"]
+                if not (0 <= st < en <= len(stxt)):
+                    err(f"[Invariant 2] {did}/{pt_id}: span {[st, en]} out of bounds for source_text len={len(stxt)}")
+                elif stxt[st:en] != pt["term"]:
+                    err(f"[Invariant 2] {did}/{pt_id}: source_text[{st}:{en}]={stxt[st:en]!r} != term={pt['term']!r}")
+                if st < prev_end:
+                    err(f"[Invariant 2] {did}: scoring_points must be sorted and non-overlapping")
+                prev_end = en
+                dists = pt.get("distractors", [])
+                if len(set(dists)) != 3:
+                    err(f"[Invariant 5] {did}/{pt_id}: expected 3 unique distractors, got {dists!r}")
+                if pt["correct_translation"] in dists:
+                    err(f"[Invariant 7] {did}/{pt_id}: distractor collides with correct_translation {pt['correct_translation']!r}")
+            ctx_py = td.get("context_pinyin", [])
+            for item in ctx_py:
+                idx = item["index"]
+                ch = item["char"]
+                if idx < 0 or idx + len(ch) > len(stxt) or stxt[idx : idx + len(ch)] != ch:
+                    err(f"[Invariant 2] {did}: context_pinyin mismatch at {idx}")
+                check_forbidden_pinyin(stxt, item["pinyin"], f"translation_drill {did}")
+            tts = td.get("tts_text", "")
+            if not tts:
+                err(f"[Invariant 7] {did}: empty tts_text")
+            if not ctx_py and tts != stxt:
+                err(f"[Invariant 7] {did}: context_pinyin empty but tts_text ({tts!r}) != source_text ({stxt!r})")
+
+        # Validate culture_drills (v1.3.0)
+        for cd in pack_culture_drills:
+            did = cd["drill_id"]
+            if did in core_drills_by_id:
+                err(f"[Invariant 3] Duplicate drill_id: {did}")
+            core_drills_by_id[did] = cd
+            ctx_sent = cd.get("context_sentence")
+            hl_span = cd.get("highlight_span")
+            if hl_span is not None:
+                if not ctx_sent:
+                    err(f"[Invariant 2] {did}: highlight_span set while context_sentence is null")
+                else:
+                    st, en = hl_span
+                    if not (0 <= st < en <= len(ctx_sent)):
+                        err(f"[Invariant 2] {did}: highlight_span {[st, en]} out of bounds for context_sentence len={len(ctx_sent)}")
+            opts = cd.get("options", [])
+            o_keys = [o["key"] for o in opts]
+            o_texts = [o["text"] for o in opts]
+            n_correct = sum(1 for o in opts if o["is_correct"])
+            if o_keys != ["A", "B", "C", "D"]:
+                err(f"[Invariant 5] {did}: option keys {o_keys} != ['A','B','C','D']")
+            if len(set(o_texts)) != 4:
+                err(f"[Invariant 5] {did}: duplicate option texts {o_texts}")
+            if n_correct != 1:
+                err(f"[Invariant 5] {did}: expected 1 is_correct=true, got {n_correct}")
+            ref_txt = ctx_sent if ctx_sent else cd["term"]
+            ctx_py = cd.get("context_pinyin", [])
+            for item in ctx_py:
+                idx = item["index"]
+                ch = item["char"]
+                if idx < 0 or idx + len(ch) > len(ref_txt) or ref_txt[idx : idx + len(ch)] != ch:
+                    err(f"[Invariant 2] {did}: context_pinyin mismatch at {idx}")
+                check_forbidden_pinyin(ref_txt, item["pinyin"], f"culture_drill {did}")
+            tts = cd.get("tts_text", "")
+            if not tts:
+                err(f"[Invariant 7] {did}: empty tts_text")
+            if not ctx_py and tts != ref_txt:
+                err(f"[Invariant 7] {did}: context_pinyin empty but tts_text ({tts!r}) != ref_txt ({ref_txt!r})")
 
         # Validate passages & annotations
         for p in pack_passages:

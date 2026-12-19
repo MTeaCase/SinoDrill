@@ -263,3 +263,35 @@ See [WEB_UX_AUDIT.md](./WEB_UX_AUDIT.md) and [QUIZ_ENGINE_SPEC.md §7](./QUIZ_EN
 - **Desktop Sidebar + 2-Column Dashboard (`AppShell.tsx`, `DashboardPage.tsx`)**: At `>= 1024px`, switch from mobile bottom bar to a left sidebar (`232px`, including explicit Settings & Bookmarks links) + `max-w-[1120px]` 2-column dashboard cleanly separating **「词书核心刷题」** and **「中高考专项突破」** (with live per-mode due/mastered counts).
 - **Lexicon & Passage Polish**: Switch `/lexicon` search input to `type="text"` (removes native double `×`), sync `q/scope/category/limit` to URL query params, prioritize exact-syllable pinyin matches, clarify scope counts when Shuowen is uninstalled; wrap `/passages` volume pills on desktop (`flex-wrap`), align desktop word-lookup drawer to content width/side panel, add prev/next passage navigation, format IDS structurally (`unicode.ts`), label legacy `（篇名）...` translations as 「课下注释参考」, and fix all `390×844` wrapping truncations.
 - **Vitest**: Assert 100% pass on `parity_test_vectors.json#v1_2_1_ux_vectors`.
+
+---
+
+## 11. v1.3.0 5-Tab Restructure, Learn Module, Daily FSRS & `extra-exam-v2`
+
+Follow [QUIZ_ENGINE_SPEC.md §8](./QUIZ_ENGINE_SPEC.md), [COPYWRITING_STYLE_GUIDE.md](./COPYWRITING_STYLE_GUIDE.md), `public/schema/fsrs_config.json` (`fsrs-6-v2-daily`), `public/schema/badges_config.json`, and `public/legal/privacy_policy.json`.
+
+### 11.1 Dexie Additive Upgrade (v3)
+Add two pack-owned tables in `web/src/db/schema.ts` without touching user state tables:
+```ts
+this.version(3).stores({
+  translation_drills: 'drill_id, pack_id, difficulty, *stage_tags',
+  culture_drills: 'drill_id, pack_id, category, subtype, difficulty, *stage_tags',
+});
+```
+Extend `packManager.ts` to support `kind: "translation_drills"` and `kind: "culture_drills"` (SHA-256 verified, atomic Dexie transaction; uninstall deletes by `pack_id` without touching `drill_states`).
+
+### 11.2 New 5-Tab Navigation (`AppShell.tsx`)
+Replace bottom bar and desktop left sidebar (`>= 1024px`) with the canonical 5 tabs:
+1. **练习** (`/`): Practice Home with top segmented toggle **「综合模式 ｜ 专项练习」**, yesterday-learned reminder banner, in-place quota adjustment modal (triggered by tapping the daily quota tile or 「调配额」), switch-wordbook/shelf link, and clean 2-column mode grid in 专项练习 (remove redundant Lexicon/Passage bottom cards and top-right settings gear).
+2. **学习** (`/learn`): Three sub-tabs — **文言字词** (5-word card learning flow → 「学会了，明天复习」 / 「已熟悉，跳过」 + optional 「趁热练 5 题」), **文化常识** (6-category directory + card learning flow using `culture_drills`), and **课文精读** (merges existing `/passages` cleanly).
+3. **词典** (`/lexicon`): Existing lexicon + Shuowen lookup + bookmarks shortcut.
+4. **统计** (`/stats`): Beijing-time 7-day chart, mastery progress, **14 offline ancient-seal Learning Badges** (`badges_config.json` + unlock toast), and mistake notebook.
+5. **我的** (`/me` or `/settings`): Upgraded personal center housing Exam Goal, Appearance, Study & Review settings (including `showFsrsRatingBar` default `false`), Wordbook & Offline Pack downloads (`/packs`), Bookmarks, Cloud Sync & Backup, offline **《隐私协议》** (`public/legal/privacy_policy.json`), Open-Source License, and Update check.
+
+### 11.3 Study Flow (`StudyPage.tsx`), Daily FSRS & Exam Scoping
+- Upgrade `ts-fsrs` integration to `fsrs-6-v2-daily` (`enable_short_term: false`, `>= 1` day intervals, no `分钟/小时` previews, same-session retry copy on `Again (1)` without duplicate `review_logs`).
+- Respect `settings.showFsrsRatingBar` (default `false`): hide the 4-button rating strip when off and auto-commit on answer submit.
+- Replace top 3-tab switcher with a **horizontally scrollable single-row 5-mode pill strip** (`字词 / 断句 / 默写 / 翻译 / 常识`) + **1 compact scope pill** (`高中 · 必修上 ▾`) opening a 2-level stage + volume/category Popover.
+- Implement `TranslationDrillCard` (6A scoring-point blanks + 6B full-sentence self-eval) and `CultureDrillCard` (`concept_choice` + `error_spot`), plus an inline **one-tap download card** when `extra-exam-v2` is not yet installed.
+- Full-app copywriting audit per `docs/COPYWRITING_STYLE_GUIDE.md` (zero developer jargon, zero AI-slop phrasing).
+- **Vitest**: Assert 100% pass on `parity_test_vectors.json#v1_3_0_vectors`.

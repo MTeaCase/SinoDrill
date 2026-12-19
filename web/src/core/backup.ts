@@ -12,7 +12,12 @@ import { FSRS_CONFIG_VERSION } from './fsrs';
 
 export type BackupImportMode = 'smart_merge' | 'replace_all';
 
-const ACCEPTED_FSRS_VERSIONS = new Set([FSRS_CONFIG_VERSION, 'fsrs-6-default-v1']);
+const ACCEPTED_FSRS_VERSIONS = new Set([
+  FSRS_CONFIG_VERSION,
+  'fsrs-6-v1',
+  'fsrs-6-v2-daily',
+  'fsrs-6-default-v1',
+]);
 
 export interface ParsedBackupResult {
   backup: BackupV1;
@@ -23,20 +28,20 @@ export interface ParsedBackupResult {
 
 export function validateAndNormalizeBackup(raw: unknown): ParsedBackupResult {
   if (!raw || typeof raw !== 'object') {
-    throw new Error('备份文件格式无效：根节点必须是 JSON 对象');
+    throw new Error('备份文件格式无效，请选择正确的备份文件');
   }
   const data = raw as Partial<BackupV1>;
   if (data.schema_version !== 1) {
-    throw new Error(`不支持的备份版本：${String(data.schema_version)}`);
+    throw new Error(`不支持的备份文件版本：${String(data.schema_version)}`);
   }
   if (!data.fsrs_config_version || !ACCEPTED_FSRS_VERSIONS.has(data.fsrs_config_version)) {
-    throw new Error(`不兼容的 FSRS 配置版本：${String(data.fsrs_config_version)}`);
+    throw new Error(`不兼容的复习计划配置版本：${String(data.fsrs_config_version)}`);
   }
   if (!data.settings || typeof data.settings !== 'object') {
-    throw new Error('备份缺少 settings 字段');
+    throw new Error('备份文件缺少设置信息');
   }
   if (!Array.isArray(data.sense_states) || !Array.isArray(data.drill_states) || !Array.isArray(data.review_logs)) {
-    throw new Error('备份缺少学习状态数组（sense_states / drill_states / review_logs）');
+    throw new Error('备份文件缺少学习进度记录');
   }
 
   const fallbackCreatedAt = data.exported_at || new Date().toISOString();
@@ -119,7 +124,7 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
     schema_version: 1,
     exported_at: new Date().toISOString(),
     client_platform: 'web',
-    client_version: '1.2.0',
+    client_version: '1.3.0',
     fsrs_config_version: FSRS_CONFIG_VERSION,
     settings: {
       themeStyle: settings.themeStyle,
@@ -131,6 +136,19 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
       enableFuzz: settings.enableFuzz,
       autoPlayTts: settings.autoPlayTts,
       ...(settings.examGoal !== undefined ? { examGoal: settings.examGoal } : {}),
+      ...(settings.showFsrsRatingBar !== undefined
+        ? { showFsrsRatingBar: settings.showFsrsRatingBar }
+        : {}),
+      ...(settings.dailyMixedExamPerMode !== undefined
+        ? { dailyMixedExamPerMode: settings.dailyMixedExamPerMode }
+        : {}),
+      ...(settings.mixedSessionModules !== undefined
+        ? { mixedSessionModules: settings.mixedSessionModules }
+        : {}),
+      ...(settings.examScopes !== undefined ? { examScopes: settings.examScopes } : {}),
+      ...(settings.privacyAcceptedVersion !== undefined
+        ? { privacyAcceptedVersion: settings.privacyAcceptedVersion }
+        : {}),
     },
     sense_states,
     drill_states,
@@ -268,6 +286,18 @@ export async function importBackup(
             : currentSettings.examGoal !== undefined
               ? { examGoal: currentSettings.examGoal }
               : {}),
+          showFsrsRatingBar:
+            backup.settings.showFsrsRatingBar ?? currentSettings.showFsrsRatingBar ?? false,
+          dailyMixedExamPerMode:
+            backup.settings.dailyMixedExamPerMode ?? currentSettings.dailyMixedExamPerMode ?? 3,
+          mixedSessionModules:
+            backup.settings.mixedSessionModules ??
+            currentSettings.mixedSessionModules ?? ['vocab_core'],
+          examScopes: backup.settings.examScopes ?? currentSettings.examScopes ?? {},
+          privacyAcceptedVersion:
+            backup.settings.privacyAcceptedVersion ??
+            currentSettings.privacyAcceptedVersion ??
+            0,
         };
         await database.settings.put(nextSettings);
       } else {

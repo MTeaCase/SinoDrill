@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "curriculum_standard": "CN-TongBian-2024",
-  "updated_at": "2026-12-14T14:41:28Z",
+  "updated_at": "2026-12-18T23:50:55Z",
   "packs": [
     {
       "pack_id": "core-exam-v1",
@@ -383,6 +383,36 @@
         "passages": 0,
         "punctuation_drills": 250,
         "dictation_drills": 300
+      }
+    },
+    {
+      "pack_id": "extra-exam-v2",
+      "pack_type": "extra",
+      "title": "中高考采分点翻译与古代文化常识专项包",
+      "description": "按需下载中高考进阶专项包：收录 250 道文言采分点句子翻译（支持采分点点选与整句自测双模式）与 250 道古代文化常识（覆盖官职任免、称谓礼俗、科举教育、天文历法、地理疆域与宗法器物六大专题）。",
+      "version": "1.0.0",
+      "min_app_version": "1.3.0",
+      "bundled": false,
+      "stage_coverage": [
+        "junior",
+        "senior",
+        "zhongkao_core",
+        "senior_core"
+      ],
+      "manifest_url": "extra-exam-v2/manifest.json",
+      "manifest_sha256": "76cfbcb8e4392de27b18d9c12910082dd117b79fc73726a01737a94f959465ea",
+      "total_size_bytes": 862904,
+      "dependencies": [
+        "core-exam-v1"
+      ],
+      "counts_preview": {
+        "entries": 0,
+        "senses": 0,
+        "sentences": 0,
+        "grammar_drills": 0,
+        "passages": 0,
+        "translation_drills": 250,
+        "culture_drills": 250
       }
     }
   ]

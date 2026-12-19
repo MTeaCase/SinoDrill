@@ -8,13 +8,13 @@ import {
   ChevronRight,
   Clock,
   Play,
-  Settings,
   TrendingUp,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { BadgesWallSection } from '@/components/BadgesWallSection';
 import { formatBookmarkDisplay } from '@/core/bookmarkDisplay';
 import { isMastered } from '@/core/fsrs';
-import { getGrammarTagLabel } from '@/core/labels';
+import { getExerciseModeLabel, getGrammarTagLabel } from '@/core/labels';
 import { computeShanghai7DayActivity } from '@/core/mistakesAndCountdown';
 import {
   loadMistakeNotebookData,
@@ -25,11 +25,13 @@ import { db } from '@/db/schema';
 import type { ExerciseMode } from '@/types/contracts';
 
 const MODE_DISPLAY_LABELS: Record<ExerciseMode, string> = {
-  context_choice: '语境四选一',
+  context_choice: '语境选义',
   same_char_compare: '同字辨析',
-  grammar_drill: '虚词语法',
+  grammar_drill: '虚词与句式',
   punctuation_drill: '文言断句',
   dictation_drill: '名句默写',
+  translation_drill: '句子翻译',
+  culture_drill: '文化常识',
 };
 
 export function StatsPage() {
@@ -52,6 +54,8 @@ export function StatsPage() {
   const grammarDrills = useLiveQuery(() => db.grammar_drills.toArray(), []);
   const punctDrills = useLiveQuery(() => db.punctuation_drills.toArray(), []);
   const dictDrills = useLiveQuery(() => db.dictation_drills.toArray(), []);
+  const transDrills = useLiveQuery(() => db.translation_drills.toArray(), []);
+  const cultDrills = useLiveQuery(() => db.culture_drills.toArray(), []);
   const mistakeData = useLiveQuery(() => loadMistakeNotebookData(), []);
 
   const coreEntryIds = useMemo(
@@ -72,8 +76,10 @@ export function StatsPage() {
       grammarMap: new Map((grammarDrills ?? []).map((d) => [d.drill_id, d])),
       punctMap: new Map((punctDrills ?? []).map((d) => [d.drill_id, d])),
       dictMap: new Map((dictDrills ?? []).map((d) => [d.drill_id, d])),
+      transMap: new Map((transDrills ?? []).map((d) => [d.drill_id, d])),
+      cultMap: new Map((cultDrills ?? []).map((d) => [d.drill_id, d])),
     }),
-    [allEntries, allSenses, passages, grammarDrills, punctDrills, dictDrills]
+    [allEntries, allSenses, passages, grammarDrills, punctDrills, dictDrills, transDrills, cultDrills]
   );
 
   const stats = useMemo(() => {
@@ -95,10 +101,16 @@ export function StatsPage() {
     const punctMastered = countMasteredDrills((punctDrills ?? []).map((d) => d.drill_id));
     const dictTotal = dictDrills?.length ?? 0;
     const dictMastered = countMasteredDrills((dictDrills ?? []).map((d) => d.drill_id));
+    const transTotal = transDrills?.length ?? 0;
+    const transMastered = countMasteredDrills((transDrills ?? []).map((d) => d.drill_id));
+    const cultTotal = cultDrills?.length ?? 0;
+    const cultMastered = countMasteredDrills((cultDrills ?? []).map((d) => d.drill_id));
 
     const logs = reviewLogs ?? [];
-    const correctCount = logs.filter((l) => l.is_correct).length;
-    const accuracy = logs.length > 0 ? Math.round((correctCount / logs.length) * 100) : 0;
+    // study_learn logs count for streak & badges, but must NOT distort quiz accuracy %
+    const quizLogs = logs.filter((l) => l.exercise_mode !== 'study_learn');
+    const correctCount = quizLogs.filter((l) => l.is_correct).length;
+    const accuracy = quizLogs.length > 0 ? Math.round((correctCount / quizLogs.length) * 100) : 0;
 
     // Unified Asia/Shanghai (UTC+8) 7-day activity count
     const activity = computeShanghai7DayActivity(logs.map((l) => l.reviewed_at));
@@ -113,12 +125,16 @@ export function StatsPage() {
       punctTotal,
       dictMastered,
       dictTotal,
+      transMastered,
+      transTotal,
+      cultMastered,
+      cultTotal,
       totalLogs: logs.length,
       accuracy,
       days: activity.days,
       maxCount,
     };
-  }, [coreSenses, senseStates, drillStates, reviewLogs, grammarDrills, punctDrills, dictDrills]);
+  }, [coreSenses, senseStates, drillStates, reviewLogs, grammarDrills, punctDrills, dictDrills, transDrills, cultDrills]);
 
   const filteredMistakes = useMemo(() => {
     return (mistakeData?.items ?? []).filter((item) => {
@@ -139,15 +155,8 @@ export function StatsPage() {
   return (
     <AppShell wideDesktop>
       <header className="px-4 pt-4 pb-3 flex items-center justify-between border-b border-[var(--sd-divider)]">
-        <h1 className="text-lg font-bold font-reading">学习统计与错题诊断</h1>
-        <Link
-          to="/settings"
-          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-text-secondary)]"
-          style={{ borderRadius: 'var(--sd-radius-md)' }}
-        >
-          <Settings className="w-3.5 h-3.5" />
-          设置 / 备份
-        </Link>
+        <h1 className="text-lg font-bold font-reading">统计</h1>
+        <span className="text-xs text-[var(--sd-text-muted)]">北京时间统计</span>
       </header>
 
       <main className="px-4 py-4 space-y-5">
@@ -194,41 +203,53 @@ export function StatsPage() {
           </div>
         </section>
 
-        {/* Five-Mode Mastery Breakdown */}
+        {/* Seven-Mode Mastery Breakdown */}
         <section
           className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
           style={{ borderRadius: 'var(--sd-radius-lg)' }}
-          aria-label="五大题型掌握度分布"
+          aria-label="七大题型掌握度分布"
         >
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold">五大题型掌握度分布</h2>
-            <span className="text-[11px] text-[var(--sd-text-muted)]">仅统计考纲词库与专项题库</span>
+            <h2 className="text-sm font-semibold">题型掌握进度</h2>
+            <span className="text-[11px] text-[var(--sd-text-muted)]">仅统计考纲词库与已安装专项</span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {[
               {
-                label: '实词与辨析义项',
+                label: '语境选义与同字辨析',
                 done: stats.masteredSenses,
                 total: stats.coreTotalSenses,
                 barCls: 'bg-[var(--sd-success)]',
               },
               {
-                label: '虚词与特殊句式',
+                label: getExerciseModeLabel('grammar_drill'),
                 done: stats.grammarMastered,
                 total: stats.grammarTotal,
                 barCls: 'bg-[var(--sd-secondary)]',
               },
               {
-                label: '文言断句专项',
+                label: getExerciseModeLabel('punctuation_drill'),
                 done: stats.punctMastered,
                 total: stats.punctTotal,
                 barCls: 'bg-[var(--sd-primary)]',
               },
               {
-                label: '名句情景默写',
+                label: getExerciseModeLabel('dictation_drill'),
                 done: stats.dictMastered,
                 total: stats.dictTotal,
                 barCls: 'bg-[var(--sd-accent-seal)]',
+              },
+              {
+                label: getExerciseModeLabel('translation_drill'),
+                done: stats.transMastered,
+                total: stats.transTotal,
+                barCls: 'bg-[var(--sd-primary)]',
+              },
+              {
+                label: getExerciseModeLabel('culture_drill'),
+                done: stats.cultMastered,
+                total: stats.cultTotal,
+                barCls: 'bg-[var(--sd-secondary)]',
               },
             ].map((item) => {
               const itemPct = item.total > 0 ? Math.round((item.done / item.total) * 100) : 0;
@@ -242,14 +263,22 @@ export function StatsPage() {
                   </div>
                   <div className="flex items-baseline justify-between tabular-nums">
                     <span className="text-sm font-bold text-[var(--sd-text-primary)]">
-                      {item.done}
-                      <span className="text-[11px] font-normal text-[var(--sd-text-muted)]">
-                        /{item.total}
+                      {item.total > 0 ? (
+                        <>
+                          {item.done}
+                          <span className="text-[11px] font-normal text-[var(--sd-text-muted)]">
+                            /{item.total}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-xs font-normal text-[var(--sd-text-muted)]">未下载</span>
+                      )}
+                    </span>
+                    {item.total > 0 && (
+                      <span className="text-[11px] font-medium text-[var(--sd-text-muted)]">
+                        {itemPct}%
                       </span>
-                    </span>
-                    <span className="text-[11px] font-medium text-[var(--sd-text-muted)]">
-                      {itemPct}%
-                    </span>
+                    )}
                   </div>
                   <div className="w-full h-1.5 bg-[var(--sd-surface-variant)] rounded-full overflow-hidden">
                     <div
@@ -262,6 +291,9 @@ export function StatsPage() {
             })}
           </div>
         </section>
+
+        {/* 14 Offline Ancient-Seal Learning Badges */}
+        <BadgesWallSection />
 
         {/* 7-day Bar Chart */}
         <section
@@ -410,10 +442,12 @@ export function StatsPage() {
               {(
                 [
                   { key: 'all', label: '全部' },
-                  { key: 'vocab', label: '实词' },
-                  { key: 'grammar', label: '虚词语法' },
+                  { key: 'vocab', label: '字词' },
+                  { key: 'grammar', label: '虚词与句式' },
                   { key: 'punctuation', label: '断句' },
                   { key: 'dictation', label: '默写' },
+                  { key: 'translation', label: '翻译' },
+                  { key: 'culture', label: '常识' },
                 ] as const
               ).map((f) => (
                 <button

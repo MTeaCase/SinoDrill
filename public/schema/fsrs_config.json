@@ -1,11 +1,13 @@
 {
   "schema_version": 1,
-  "fsrs_config_version": "fsrs-6-v1",
+  "fsrs_config_version": "fsrs-6-v2-daily",
   "algorithm": "FSRS-6",
-  "description": "Canonical FSRS-6 scheduling configuration shared identically by ts-fsrs (Web) and FSRS-Kotlin (Android).",
+  "description": "Canonical daily-granularity FSRS-6 scheduling configuration (v1.3.0) shared identically by ts-fsrs (Web) and FSRS-Kotlin (Android). Disables intra-day minute steps (10m/20m) in favor of >=1-day intervals plus same-session retry on Again.",
   "request_retention": 0.90,
   "maximum_interval": 365,
-  "enable_short_term": true,
+  "min_interval_days": 1,
+  "enable_short_term": false,
+  "session_requeue_on_again": true,
   "enable_fuzz": false,
   "enable_fuzz_ui_overridable": true,
   "w": [
@@ -31,8 +33,18 @@
     0.0658,
     0.1542
   ],
-  "learning_steps_minutes": [1, 10],
-  "relearning_steps_minutes": [10],
+  "learning_steps_minutes": [],
+  "relearning_steps_minutes": [],
+  "study_learn_initial_card": {
+    "state": "Review",
+    "reps": 1,
+    "stability_days": 1.0,
+    "difficulty": 5.0,
+    "scheduled_days": 1,
+    "due_policy": "next_shanghai_study_day_0400",
+    "skip_familiar_stability_days": 7.0,
+    "skip_familiar_scheduled_days": 7
+  },
   "ratings": {
     "Again": 1,
     "Hard": 2,
@@ -52,6 +64,8 @@
   },
   "default_limits": {
     "daily_new_limit": 15,
-    "daily_review_limit": 80
+    "daily_review_limit": 80,
+    "daily_mixed_exam_per_mode": 3,
+    "show_fsrs_rating_bar": false
   }
 }

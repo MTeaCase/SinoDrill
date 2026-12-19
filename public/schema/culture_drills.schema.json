@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinodrill.dev/schema/culture_drills.schema.json",
+  "title": "SinoDrill Ancient Cultural Knowledge Drills & Learning Cards Shard",
+  "description": "Schema for culture_drills.json serving both the Learn tab (文化常识学习) and Practice tab (古代文化常识专项: concept_choice + error_spot).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "drills"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "shard_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "drills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CultureDrill"
+      }
+    }
+  },
+  "$defs": {
+    "StageTag": {
+      "type": "string",
+      "enum": [
+        "junior",
+        "senior",
+        "junior_core",
+        "senior_core",
+        "zhongkao_core",
+        "gaokao_120",
+        "xuci_18",
+        "g7a",
+        "g7b",
+        "g8a",
+        "g8b",
+        "g9a",
+        "g9b",
+        "hs_req1",
+        "hs_req2",
+        "hs_opt1",
+        "hs_opt2",
+        "hs_opt3"
+      ]
+    },
+    "CultureCategory": {
+      "type": "string",
+      "enum": [
+        "official",
+        "etiquette",
+        "exam",
+        "calendar",
+        "geography",
+        "kinship"
+      ],
+      "description": "official(官职任免), etiquette(称谓礼俗), exam(科举教育), calendar(天文历法), geography(地理疆域), kinship(宗法器物)."
+    },
+    "DrillSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["work", "is_textbook"],
+      "properties": {
+        "work": { "type": "string", "minLength": 1 },
+        "author": { "type": ["string", "null"] },
+        "dynasty": { "type": ["string", "null"] },
+        "textbook_volume": {
+          "type": ["string", "null"],
+          "enum": [
+            "g7a", "g7b", "g8a", "g8b", "g9a", "g9b",
+            "hs_req1", "hs_req2", "hs_opt1", "hs_opt2", "hs_opt3",
+            null
+          ]
+        },
+        "is_textbook": { "type": "boolean" }
+      }
+    },
+    "ContextPinyinItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "char", "pinyin"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "char": { "type": "string", "minLength": 1, "maxLength": 2 },
+        "pinyin": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      }
+    },
+    "CultureOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "text", "is_correct", "item_note"],
+      "properties": {
+        "key": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "text": { "type": "string", "minLength": 1 },
+        "is_correct": { "type": "boolean" },
+        "item_note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short factual note explaining why this option is right or wrong."
+        }
+      }
+    },
+    "CultureDrill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drill_id",
+        "subtype",
+        "category",
+        "term",
+        "summary",
+        "prompt",
+        "context_sentence",
+        "options",
+        "explanation",
+        "mnemonic_tip",
+        "source",
+        "stage_tags",
+        "difficulty",
+        "context_pinyin",
+        "tts_text",
+        "audio_key",
+        "verified"
+      ],
+      "properties": {
+        "drill_id": {
+          "type": "string",
+          "pattern": "^d_cult_[a-z0-9_]+$"
+        },
+        "subtype": {
+          "type": "string",
+          "enum": ["concept_choice", "error_spot"],
+          "description": "concept_choice: pick the right explanation for term; error_spot: pick the incorrect cultural statement."
+        },
+        "category": { "$ref": "#/$defs/CultureCategory" },
+        "term": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Core cultural headword/topic shown on Learn cards and directory."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "description": "Concise 1-2 sentence study card definition for the Learn tab (文化常识学习)."
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 4
+        },
+        "context_sentence": {
+          "type": ["string", "null"],
+          "description": "Optional textbook/classical citation illustrating the term in context."
+        },
+        "highlight_span": {
+          "oneOf": [
+            {
+              "type": "array",
+              "prefixItems": [
+                { "type": "integer", "minimum": 0 },
+                { "type": "integer", "minimum": 1 }
+              ],
+              "minItems": 2,
+              "maxItems": 2,
+              "items": false
+            },
+            { "type": "null" }
+          ]
+        },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/CultureOption" }
+        },
+        "explanation": { "type": "string", "minLength": 4 },
+        "mnemonic_tip": { "type": "string", "minLength": 2 },
+        "source": { "$ref": "#/$defs/DrillSource" },
+        "stage_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/StageTag" }
+        },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "context_pinyin": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ContextPinyinItem" }
+        },
+        "tts_text": { "type": "string", "minLength": 1 },
+        "audio_key": { "type": "string", "pattern": "^[a-z0-9_/-]+$" },
+        "verified": { "type": "boolean" }
+      }
+    }
+  }
+}

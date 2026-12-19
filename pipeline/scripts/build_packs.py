@@ -2182,6 +2182,13 @@ def build_all() -> Dict[str, Any]:
     except Exception as exc:
         print(f"  [warn] skipped build_extra_exam_pack hook: {exc}")
 
+    # Also build/preserve extra-exam-v2 in registry.json when v1.3.0 enriched batches exist
+    try:
+        from build_extra_exam_v2 import build_extra_exam_v2_pack
+        build_extra_exam_v2_pack()
+    except Exception as exc:
+        print(f"  [warn] skipped build_extra_exam_v2_pack hook: {exc}")
+
     summary = {
         "entries": len(entries),
         "senses": total_senses,

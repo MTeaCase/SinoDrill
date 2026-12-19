@@ -1,11 +1,18 @@
 import { db, ensureDefaultSettings, type SinoDrillDB } from './schema';
 import {
+  computeStudyLearnSchedule,
   fromTsFsrsCard,
+  getShanghaiStudyDayKey,
   isMastered,
   previewAllRatings,
   toTsFsrsCard,
   type NumericRating,
 } from '@/core/fsrs';
+import {
+  computeBadgeMetricsFromState,
+  type BadgeMetrics,
+} from '@/core/badgeLoader';
+import { filterDrillsByScope } from '@/core/examScope';
 import { isAsciiPinyinQuery, tokenizePinyin } from '@/core/pinyin';
 import {
   evaluateMistakeStatus,
@@ -27,10 +34,15 @@ import {
 import { normalizeDisplayCjk } from '@/core/unicode';
 import type {
   BookmarkRecord,
+  CultureCategory,
+  CultureDrill,
   DrillFsrsState,
   Entry,
+  ExamScopePref,
   ExerciseMode,
   LexiconIndexRecord,
+  MixedSessionModule,
+  ReviewLogExerciseMode,
   ReviewLogRecord,
   Sense,
   SenseFsrsState,
@@ -259,6 +271,14 @@ export async function buildQuestionForQueuedItem(
       const drill = await database.dictation_drills.get(item.targetId);
       return drill ? { mode: 'dictation_drill', drill } : null;
     }
+    if (item.mode === 'translation_drill' || item.targetId.startsWith('d_trans_')) {
+      const drill = await database.translation_drills.get(item.targetId);
+      return drill ? { mode: 'translation_drill', drill } : null;
+    }
+    if (item.mode === 'culture_drill' || item.targetId.startsWith('d_cult_')) {
+      const drill = await database.culture_drills.get(item.targetId);
+      return drill ? { mode: 'culture_drill', drill } : null;
+    }
     const drill = await database.grammar_drills.get(item.targetId);
     if (!drill) return null;
     return buildGrammarDrillQuestion(drill);
@@ -324,7 +344,7 @@ export async function buildQuestionForQueuedItem(
 export async function commitReview(params: {
   targetType: 'sense' | 'drill';
   targetId: string;
-  exerciseMode: ExerciseMode;
+  exerciseMode: ReviewLogExerciseMode;
   sentenceId?: string | null;
   rating: NumericRating;
   responseMs: number;
@@ -635,8 +655,10 @@ export async function getWordbookPreviewEntries(
 }
 
 export async function loadExamDrillQueue(options: {
-  mode: 'punctuation_drill' | 'dictation_drill';
+  mode: 'punctuation_drill' | 'dictation_drill' | 'translation_drill' | 'culture_drill';
   genre?: 'all' | 'prose' | 'poetry';
+  scopePref?: ExamScopePref;
+  activeWordbookStage?: 'junior' | 'senior' | 'all';
   database?: SinoDrillDB;
 }): Promise<{ totalAvailable: number; stats: QueueStats }> {
   const database = options.database ?? db;
@@ -644,22 +666,47 @@ export async function loadExamDrillQueue(options: {
   const now = new Date();
   const dayStartIso = getStudyDayStart(now).toISOString();
 
-  const [drillIds, drillStates, recentLogs] = await Promise.all([
+  let activeStage = options.activeWordbookStage;
+  if (!activeStage) {
+    const wb = await database.wordbooks.get(settings.activeWordbookId);
+    activeStage = wb?.stage ?? 'all';
+  }
+  const storedPref = settings.examScopes?.[options.mode];
+  const effectivePref: ExamScopePref | undefined = options.scopePref
+    ? options.scopePref
+    : options.genre
+      ? { stage: storedPref?.stage ?? 'auto', scope: storedPref?.scope ?? 'all', genre: options.genre }
+      : storedPref;
+
+  const [rawDrills, drillStates, recentLogs] = await Promise.all([
     options.mode === 'punctuation_drill'
-      ? database.punctuation_drills.toArray().then((arr) => arr.map((d) => d.drill_id))
-      : database.dictation_drills.toArray().then((arr) =>
-          arr
-            .filter((d) => !options.genre || options.genre === 'all' || d.genre === options.genre)
-            .map((d) => d.drill_id)
-        ),
+      ? database.punctuation_drills.toArray()
+      : options.mode === 'dictation_drill'
+        ? database.dictation_drills.toArray()
+        : options.mode === 'translation_drill'
+          ? database.translation_drills.toArray()
+          : database.culture_drills.toArray(),
     database.drill_states.toArray(),
     database.review_logs.where('reviewed_at').aboveOrEqual(dayStartIso).toArray(),
   ]);
 
+  const candidates = rawDrills.map((d) => ({
+    drill_id: d.drill_id,
+    stage_tags: d.stage_tags,
+    is_textbook: d.source.is_textbook,
+    textbook_volume: d.source.textbook_volume ?? null,
+    category: 'category' in d ? d.category : undefined,
+    genre: 'genre' in d ? d.genre : undefined,
+  }));
+
+  const matchedIds = filterDrillsByScope(candidates, effectivePref, activeStage).map(
+    (d) => d.drill_id
+  );
+
   const drillStatesById = new Map(drillStates.map((d) => [d.drill_id, d]));
   const stats = buildExamDrillSessionQueue({
     mode: options.mode,
-    drillIds,
+    drillIds: matchedIds,
     drillStatesById,
     reviewLogs: recentLogs,
     dailyNewLimit: settings.dailyNewLimit,
@@ -667,10 +714,81 @@ export async function loadExamDrillQueue(options: {
     now,
   });
 
-  return { totalAvailable: drillIds.length, stats };
+  return { totalAvailable: matchedIds.length, stats };
 }
 
-export type MistakeFilterCategory = 'all' | 'vocab' | 'grammar' | 'punctuation' | 'dictation';
+export async function loadComprehensiveSessionQueue(options?: {
+  wordbookId?: string;
+  modules?: MixedSessionModule[];
+  perModeLimit?: number;
+  database?: SinoDrillDB;
+}): Promise<{
+  wordbook: Wordbook;
+  stats: QueueStats;
+  mixedCounts: Record<string, number>;
+}> {
+  const database = options?.database ?? db;
+  const settings = await ensureDefaultSettings(database);
+  const modules: MixedSessionModule[] =
+    options?.modules ?? settings.mixedSessionModules ?? ['vocab_core'];
+  const perModeLimit = Math.max(
+    1,
+    Math.min(15, options?.perModeLimit ?? settings.dailyMixedExamPerMode ?? 3)
+  );
+
+  const vocabRes = await loadSessionQueue({
+    wordbookId: options?.wordbookId,
+    modeFilter: 'mixed',
+    database,
+  });
+
+  const mixedCounts: Record<string, number> = {
+    vocab_core: modules.includes('vocab_core') ? vocabRes.stats.queue.length : 0,
+  };
+
+  const baseQueue = modules.includes('vocab_core') ? [...vocabRes.stats.queue] : [];
+  const examItems: QueuedStudyItem[] = [];
+
+  for (const mod of modules) {
+    if (mod === 'vocab_core') continue;
+    const res = await loadExamDrillQueue({
+      mode: mod,
+      activeWordbookStage: vocabRes.wordbook.stage,
+      database,
+    });
+    const picked = res.stats.queue.slice(0, perModeLimit);
+    mixedCounts[mod] = picked.length;
+    examItems.push(...picked);
+  }
+
+  // Smoothly interleave exam drills after priority reviews
+  const priorityReviews = baseQueue.filter((i) => i.bucket !== 'new');
+  const newVocab = baseQueue.filter((i) => i.bucket === 'new');
+  const interleavedTail: QueuedStudyItem[] = [];
+  const maxLen = Math.max(newVocab.length, examItems.length);
+  for (let i = 0; i < maxLen; i += 1) {
+    if (i < newVocab.length) interleavedTail.push(newVocab[i]);
+    if (i < examItems.length) interleavedTail.push(examItems[i]);
+  }
+
+  return {
+    wordbook: vocabRes.wordbook,
+    stats: {
+      ...vocabRes.stats,
+      queue: [...priorityReviews, ...interleavedTail],
+    },
+    mixedCounts,
+  };
+}
+
+export type MistakeFilterCategory =
+  | 'all'
+  | 'vocab'
+  | 'grammar'
+  | 'punctuation'
+  | 'dictation'
+  | 'translation'
+  | 'culture';
 
 export interface MistakeNotebookEntry {
   targetType: 'sense' | 'drill';
@@ -702,12 +820,25 @@ export interface MistakeNotebookData {
 function inferDrillMode(
   drillId: string,
   logs: ReviewLogRecord[]
-): 'grammar_drill' | 'punctuation_drill' | 'dictation_drill' {
+):
+  | 'grammar_drill'
+  | 'punctuation_drill'
+  | 'dictation_drill'
+  | 'translation_drill'
+  | 'culture_drill' {
   if (drillId.startsWith('d_punct_')) return 'punctuation_drill';
   if (drillId.startsWith('d_dict_')) return 'dictation_drill';
+  if (drillId.startsWith('d_trans_')) return 'translation_drill';
+  if (drillId.startsWith('d_cult_')) return 'culture_drill';
   for (let i = logs.length - 1; i >= 0; i -= 1) {
     const m = logs[i].exercise_mode;
-    if (m === 'punctuation_drill' || m === 'dictation_drill' || m === 'grammar_drill') {
+    if (
+      m === 'punctuation_drill' ||
+      m === 'dictation_drill' ||
+      m === 'translation_drill' ||
+      m === 'culture_drill' ||
+      m === 'grammar_drill'
+    ) {
       return m;
     }
   }
@@ -723,6 +854,8 @@ export function matchesMistakeCategory(
   if (filter === 'grammar') return mode === 'grammar_drill';
   if (filter === 'punctuation') return mode === 'punctuation_drill';
   if (filter === 'dictation') return mode === 'dictation_drill';
+  if (filter === 'translation') return mode === 'translation_drill';
+  if (filter === 'culture') return mode === 'culture_drill';
   return true;
 }
 
@@ -738,6 +871,8 @@ export async function loadMistakeNotebookData(
     grammarDrills,
     punctDrills,
     dictDrills,
+    transDrills,
+    cultDrills,
     sentences,
   ] = await Promise.all([
     database.sense_states.toArray(),
@@ -748,6 +883,8 @@ export async function loadMistakeNotebookData(
     database.grammar_drills.toArray(),
     database.punctuation_drills.toArray(),
     database.dictation_drills.toArray(),
+    database.translation_drills.toArray(),
+    database.culture_drills.toArray(),
     database.sentences.toArray(),
   ]);
 
@@ -758,10 +895,13 @@ export async function loadMistakeNotebookData(
   const grammarMap = new Map(grammarDrills.map((d) => [d.drill_id, d]));
   const punctMap = new Map(punctDrills.map((d) => [d.drill_id, d]));
   const dictMap = new Map(dictDrills.map((d) => [d.drill_id, d]));
+  const transMap = new Map(transDrills.map((d) => [d.drill_id, d]));
+  const cultMap = new Map(cultDrills.map((d) => [d.drill_id, d]));
   const sentenceMap = new Map(sentences.map((s) => [s.sentence_id, s]));
 
   const logsByTargetKey = new Map<string, ReviewLogRecord[]>();
   for (const log of reviewLogs) {
+    if (log.exercise_mode === 'study_learn') continue;
     const key = `${log.target_type}:${log.target_id}`;
     const arr = logsByTargetKey.get(key) ?? [];
     arr.push(log);
@@ -783,6 +923,8 @@ export async function loadMistakeNotebookData(
     grammar_drill: 0,
     punctuation_drill: 0,
     dictation_drill: 0,
+    translation_drill: 0,
+    culture_drill: 0,
   };
   const grammarTagCounter = new Map<string, number>();
   const blankCounter = new Map<string, { char: string; tip: string; work: string; count: number }>();
@@ -822,23 +964,31 @@ export async function loadMistakeNotebookData(
       const sense = senseMap.get(targetId);
       const entry = sense ? entryMap.get(sense.entry_id) : undefined;
       entryId = entry?.entry_id;
-      title = entry ? `「${entry.char}」[${sense?.pos ?? ''}] ${sense?.gloss ?? ''}` : targetId;
-      subtitle = sense ? `${sense.pinyin}${sense.mnemonic_tip ? ` · ${sense.mnemonic_tip}` : ''}` : '离线词条未加载（已保护孤立进度）';
+      title = entry ? `「${entry.char}」[${sense?.pos ?? ''}] ${sense?.gloss ?? ''}` : '已学义项（离线词库未安装）';
+      subtitle = sense ? `${sense.pinyin}${sense.mnemonic_tip ? ` · ${sense.mnemonic_tip}` : ''}` : '安装对应词库后即可查看释义';
     } else {
       exerciseMode = inferDrillMode(targetId, sortedLogs);
       if (exerciseMode === 'punctuation_drill') {
         const d = punctMap.get(targetId);
-        title = d ? d.punctuated_text : targetId;
-        subtitle = d ? `《${d.source.work}》 · 断句训练` : '专项包未加载';
+        title = d ? d.punctuated_text : '已练断句题（专项包未安装）';
+        subtitle = d ? `《${d.source.work}》 · 文言断句` : '下载断句与默写包后可查看';
       } else if (exerciseMode === 'dictation_drill') {
         const d = dictMap.get(targetId);
-        title = d ? d.quote_text : targetId;
-        subtitle = d ? `《${d.source.work}》 · 名句默写` : '专项包未加载';
+        title = d ? d.quote_text : '已练默写题（专项包未安装）';
+        subtitle = d ? `《${d.source.work}》 · 名句默写` : '下载断句与默写包后可查看';
+      } else if (exerciseMode === 'translation_drill') {
+        const d = transMap.get(targetId);
+        title = d ? d.source_text : '已练翻译题（专项包未安装）';
+        subtitle = d ? `《${d.source.work}》 · 句子翻译` : '下载翻译与常识包后可查看';
+      } else if (exerciseMode === 'culture_drill') {
+        const d = cultMap.get(targetId);
+        title = d ? d.term : '已练文化常识（专项包未安装）';
+        subtitle = d ? `${d.summary}` : '下载翻译与常识包后可查看';
       } else {
         const d = grammarMap.get(targetId);
         entryId = d?.entry_id ?? undefined;
-        title = d ? `${d.prompt_sentence}` : targetId;
-        subtitle = d ? `《${d.source_work}》 · ${d.question}` : '语法专项包未加载';
+        title = d ? `${d.prompt_sentence}` : '已练语法题';
+        subtitle = d ? `《${d.source_work}》 · ${d.question}` : '安装基础词库后可查看';
       }
     }
 
@@ -964,7 +1114,11 @@ export async function loadMistakeRetestQueue(options?: {
           ? Boolean(await database.punctuation_drills.get(item.targetId))
           : item.exerciseMode === 'dictation_drill'
             ? Boolean(await database.dictation_drills.get(item.targetId))
-            : Boolean(await database.grammar_drills.get(item.targetId));
+            : item.exerciseMode === 'translation_drill'
+              ? Boolean(await database.translation_drills.get(item.targetId))
+              : item.exerciseMode === 'culture_drill'
+                ? Boolean(await database.culture_drills.get(item.targetId))
+                : Boolean(await database.grammar_drills.get(item.targetId));
       if (!exists) continue;
       queue.push({
         targetType: 'drill',
@@ -1040,6 +1194,22 @@ export async function loadBookmarkReviewQueue(
           targetId: bm.target_id,
           bucket: 'review',
           mode: 'dictation_drill',
+        });
+      } else if (bm.target_id.startsWith('d_trans_') && (await database.translation_drills.get(bm.target_id))) {
+        seenKeys.add(key);
+        queue.push({
+          targetType: 'drill',
+          targetId: bm.target_id,
+          bucket: 'review',
+          mode: 'translation_drill',
+        });
+      } else if (bm.target_id.startsWith('d_cult_') && (await database.culture_drills.get(bm.target_id))) {
+        seenKeys.add(key);
+        queue.push({
+          targetType: 'drill',
+          targetId: bm.target_id,
+          bucket: 'review',
+          mode: 'culture_drill',
         });
       } else {
         const gd = await database.grammar_drills.get(bm.target_id);
@@ -1118,7 +1288,11 @@ export async function getBookmarkStratification(
         ? Boolean(await database.punctuation_drills.get(bm.target_id))
         : bm.target_id.startsWith('d_dict_')
           ? Boolean(await database.dictation_drills.get(bm.target_id))
-          : Boolean(await database.grammar_drills.get(bm.target_id));
+          : bm.target_id.startsWith('d_trans_')
+            ? Boolean(await database.translation_drills.get(bm.target_id))
+            : bm.target_id.startsWith('d_cult_')
+              ? Boolean(await database.culture_drills.get(bm.target_id))
+              : Boolean(await database.grammar_drills.get(bm.target_id));
       if (exists) {
         drillPlayableCount += 1;
       }
@@ -1133,4 +1307,332 @@ export async function getBookmarkStratification(
     drillPlayableCount,
     referenceOnlyKeys,
   };
+}
+
+/**
+ * Commits a v1.3.0 Learn-tab card action (`study_learn` bridge):
+ * - `learn_tomorrow`: Review(reps=1, stability=1.0, scheduled_days=1, due=next 04:00 CST)
+ * - `skip_familiar`: Review(reps=1, stability=7.0, scheduled_days=7, due=+7 study days 04:00 CST)
+ */
+export async function commitStudyLearnAction(params: {
+  targetType: 'sense' | 'drill';
+  targetId: string;
+  action: 'learn_tomorrow' | 'skip_familiar';
+  now?: Date;
+  database?: SinoDrillDB;
+}): Promise<void> {
+  const database = params.database ?? db;
+  const now = params.now ?? new Date();
+  const nowIso = now.toISOString();
+  const sched = computeStudyLearnSchedule(now, params.action);
+
+  await database.transaction(
+    'rw',
+    [database.sense_states, database.drill_states, database.review_logs],
+    async () => {
+      if (params.targetType === 'sense') {
+        const existing = await database.sense_states.get(params.targetId);
+        await database.sense_states.put({
+          sense_id: params.targetId,
+          state: sched.state,
+          due: sched.due,
+          stability: sched.stability,
+          difficulty: sched.difficulty,
+          elapsed_days: 0,
+          scheduled_days: sched.scheduled_days,
+          learning_steps: 0,
+          reps: Math.max(existing?.reps ?? 0, sched.reps),
+          lapses: existing?.lapses ?? 0,
+          last_review: nowIso,
+          recent_sentence_ids: existing?.recent_sentence_ids ?? [],
+        });
+      } else {
+        const existing = await database.drill_states.get(params.targetId);
+        await database.drill_states.put({
+          drill_id: params.targetId,
+          state: sched.state,
+          due: sched.due,
+          stability: sched.stability,
+          difficulty: sched.difficulty,
+          elapsed_days: 0,
+          scheduled_days: sched.scheduled_days,
+          learning_steps: 0,
+          reps: Math.max(existing?.reps ?? 0, sched.reps),
+          lapses: existing?.lapses ?? 0,
+          last_review: nowIso,
+        });
+      }
+
+      const log: ReviewLogRecord = {
+        log_id: `log_learn_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        target_type: params.targetType,
+        target_id: params.targetId,
+        exercise_mode: 'study_learn',
+        sentence_id: null,
+        rating: 3,
+        state_before: 'New',
+        due_before: nowIso,
+        stability_before: 0,
+        difficulty_before: 0,
+        elapsed_days: 0,
+        scheduled_days: sched.scheduled_days,
+        response_ms: 0,
+        used_hint: false,
+        is_correct: true,
+        reviewed_at: nowIso,
+      };
+      await database.review_logs.put(log);
+    }
+  );
+}
+
+/**
+ * Counts distinct targets whose latest `study_learn` log occurred in the previous
+ * `Asia/Shanghai` study day (04:00 rollover) AND whose current state is now due (`due <= now`).
+ */
+export async function countYesterdayLearnedDueItems(
+  database: SinoDrillDB = db,
+  now: Date = new Date()
+): Promise<number> {
+  const todayKey = getShanghaiStudyDayKey(now);
+  const yesterdayRef = new Date(now.getTime() - 24 * 3600000);
+  const yesterdayKey = getShanghaiStudyDayKey(yesterdayRef);
+  const nowMs = now.getTime();
+
+  const [logs, senseStates, drillStates] = await Promise.all([
+    database.review_logs.toArray(),
+    database.sense_states.toArray(),
+    database.drill_states.toArray(),
+  ]);
+
+  const latestLearnByKey = new Map<string, string>();
+  for (const log of logs) {
+    if (log.exercise_mode !== 'study_learn') continue;
+    const key = `${log.target_type}:${log.target_id}`;
+    const prev = latestLearnByKey.get(key);
+    if (!prev || new Date(log.reviewed_at).getTime() > new Date(prev).getTime()) {
+      latestLearnByKey.set(key, log.reviewed_at);
+    }
+  }
+
+  const senseMap = new Map(senseStates.map((s) => [s.sense_id, s]));
+  const drillMap = new Map(drillStates.map((d) => [d.drill_id, d]));
+
+  let count = 0;
+  for (const [key, reviewedAt] of latestLearnByKey.entries()) {
+    const dayKey = getShanghaiStudyDayKey(new Date(reviewedAt));
+    if (dayKey !== yesterdayKey || dayKey === todayKey) continue;
+    const [targetType, targetId] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
+    const state =
+      targetType === 'sense' ? senseMap.get(targetId) : drillMap.get(targetId);
+    if (state && new Date(state.due).getTime() <= nowMs) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+export interface LearnWordCard {
+  entry: Entry;
+  senses: Sense[];
+  sentences: Sentence[];
+  sealPathD?: string | null;
+}
+
+/**
+ * Loads up to `groupSize` unlearned word cards for the `/learn` tab (`文言字词`).
+ */
+export async function loadLearnWordCards(options: {
+  wordbookId?: string;
+  groupSize?: number;
+  excludeEntryIds?: string[];
+  database?: SinoDrillDB;
+}): Promise<{
+  wordbook: Wordbook | null;
+  cards: LearnWordCard[];
+  unlearnedTotal: number;
+  totalEntries: number;
+}> {
+  const database = options.database ?? db;
+  const settings = await ensureDefaultSettings(database);
+  const targetWbId = options.wordbookId || settings.activeWordbookId;
+  const wordbooks = await database.wordbooks.orderBy('order').toArray();
+  const wordbook =
+    wordbooks.find((w) => w.wordbook_id === targetWbId && w.entry_ids.length > 0) ??
+    wordbooks.find((w) => w.entry_ids.length > 0) ??
+    null;
+
+  if (!wordbook) {
+    return { wordbook: null, cards: [], unlearnedTotal: 0, totalEntries: 0 };
+  }
+
+  const groupSize = options.groupSize ?? 5;
+  const excludeSet = new Set(options.excludeEntryIds ?? []);
+
+  const [entries, senses, sentences, senseStates, glyphs] = await Promise.all([
+    database.entries.where('entry_id').anyOf(wordbook.entry_ids).toArray(),
+    database.senses.where('entry_id').anyOf(wordbook.entry_ids).toArray(),
+    database.sentences.where('entry_id').anyOf(wordbook.entry_ids).toArray(),
+    database.sense_states.toArray(),
+    database.seal_glyphs.toArray(),
+  ]);
+
+  const entryMap = new Map(entries.map((e) => [e.entry_id, e]));
+  const sensesByEntry = new Map<string, Sense[]>();
+  for (const s of senses) {
+    const arr = sensesByEntry.get(s.entry_id) ?? [];
+    arr.push(s);
+    sensesByEntry.set(s.entry_id, arr);
+  }
+  const sentsByEntry = new Map<string, Sentence[]>();
+  for (const sent of sentences) {
+    const arr = sentsByEntry.get(sent.entry_id) ?? [];
+    arr.push(sent);
+    sentsByEntry.set(sent.entry_id, arr);
+  }
+  const stateMap = new Map(senseStates.map((st) => [st.sense_id, st]));
+  const glyphMap = new Map(glyphs.map((g) => [g.glyph_key, g.path_d]));
+
+  const unlearned: LearnWordCard[] = [];
+  for (const entryId of wordbook.entry_ids) {
+    const entry = entryMap.get(entryId);
+    if (!entry || entry.wordbook_ids.length === 0) continue;
+    const entrySenses = sensesByEntry.get(entryId) ?? [];
+    const hasUnlearnedSense = entrySenses.some((s) => {
+      const st = stateMap.get(s.sense_id);
+      return !st || st.state === 'New';
+    });
+    if (!hasUnlearnedSense || excludeSet.has(entryId)) continue;
+    const sealKey = entry.etymology_branches[0]?.seal_glyph_key ?? null;
+    unlearned.push({
+      entry,
+      senses: entrySenses,
+      sentences: sentsByEntry.get(entryId) ?? [],
+      sealPathD: sealKey ? glyphMap.get(sealKey) ?? null : null,
+    });
+  }
+
+  return {
+    wordbook,
+    cards: unlearned.slice(0, groupSize),
+    unlearnedTotal: unlearned.length,
+    totalEntries: wordbook.entry_ids.length,
+  };
+}
+
+export async function loadLearnCultureCards(options?: {
+  category?: CultureCategory | 'all';
+  database?: SinoDrillDB;
+}): Promise<{
+  installed: boolean;
+  drills: CultureDrill[];
+  learnedIds: Set<string>;
+  countsByCategory: Record<string, { total: number; learned: number }>;
+}> {
+  const database = options?.database ?? db;
+  const [drills, drillStates] = await Promise.all([
+    database.culture_drills.toArray(),
+    database.drill_states.toArray(),
+  ]);
+
+  const learnedIds = new Set(
+    drillStates.filter((s) => s.state !== 'New').map((s) => s.drill_id)
+  );
+  const countsByCategory: Record<string, { total: number; learned: number }> = {};
+  for (const d of drills) {
+    const cur = countsByCategory[d.category] ?? { total: 0, learned: 0 };
+    cur.total += 1;
+    if (learnedIds.has(d.drill_id)) cur.learned += 1;
+    countsByCategory[d.category] = cur;
+  }
+
+  const filtered =
+    !options?.category || options.category === 'all'
+      ? drills
+      : drills.filter((d) => d.category === options.category);
+
+  return {
+    installed: drills.length > 0,
+    drills: filtered,
+    learnedIds,
+    countsByCategory,
+  };
+}
+
+export interface ExamModeSummaryStat {
+  total: number;
+  dueToday: number;
+  mastered: number;
+  installed: boolean;
+}
+
+export async function loadAllExamModeStats(
+  activeWordbookStage: 'junior' | 'senior' | 'all',
+  examScopes: Record<string, ExamScopePref | undefined> | undefined,
+  database: SinoDrillDB = db
+): Promise<{
+  punctuation_drill: ExamModeSummaryStat;
+  dictation_drill: ExamModeSummaryStat;
+  translation_drill: ExamModeSummaryStat;
+  culture_drill: ExamModeSummaryStat;
+  extraExamV2Installed: boolean;
+}> {
+  const nowMs = Date.now();
+  const [puncts, dicts, trans, cults, drillStates] = await Promise.all([
+    database.punctuation_drills.toArray(),
+    database.dictation_drills.toArray(),
+    database.translation_drills.toArray(),
+    database.culture_drills.toArray(),
+    database.drill_states.toArray(),
+  ]);
+  const stateMap = new Map(drillStates.map((s) => [s.drill_id, s]));
+
+  const compute = (
+    raw: Array<{
+      drill_id: string;
+      stage_tags: string[];
+      source: { is_textbook: boolean; textbook_volume?: string | null };
+      category?: string;
+      genre?: 'prose' | 'poetry';
+    }>,
+    pref: ExamScopePref | undefined
+  ): ExamModeSummaryStat => {
+    if (raw.length === 0) {
+      return { total: 0, dueToday: 0, mastered: 0, installed: false };
+    }
+    const scoped = filterDrillsByScope(
+      raw.map((d) => ({
+        drill_id: d.drill_id,
+        stage_tags: d.stage_tags,
+        is_textbook: d.source.is_textbook,
+        textbook_volume: d.source.textbook_volume ?? null,
+        category: d.category,
+        genre: d.genre,
+      })),
+      pref,
+      activeWordbookStage
+    );
+    let dueToday = 0;
+    let mastered = 0;
+    for (const d of scoped) {
+      const st = stateMap.get(d.drill_id);
+      if (st && st.state !== 'New') {
+        if (isMastered(st.state, st.stability)) mastered += 1;
+        if (new Date(st.due).getTime() <= nowMs) dueToday += 1;
+      }
+    }
+    return { total: scoped.length, dueToday, mastered, installed: true };
+  };
+
+  return {
+    punctuation_drill: compute(puncts, examScopes?.punctuation_drill),
+    dictation_drill: compute(dicts, examScopes?.dictation_drill),
+    translation_drill: compute(trans, examScopes?.translation_drill),
+    culture_drill: compute(cults, examScopes?.culture_drill),
+    extraExamV2Installed: trans.length > 0 || cults.length > 0,
+  };
+}
+
+export async function loadBadgeMetrics(database: SinoDrillDB = db): Promise<BadgeMetrics> {
+  return computeBadgeMetricsFromState(database);
 }

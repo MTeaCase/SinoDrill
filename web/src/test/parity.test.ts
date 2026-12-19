@@ -4,12 +4,25 @@ import fsrsConfig from '@shared/schema/fsrs_config.json';
 import { formatIdsStructure, sliceByCodePoints } from '@/core/unicode';
 import { resolveTheme } from '@/theme/themeResolver';
 import {
+  computeStudyLearnSchedule,
   createScheduler,
+  formatIntervalChinese,
   fromTsFsrsCard,
   isMastered,
   mapResponseToRating,
+  previewAllRatings,
   toTsFsrsCard,
+  type NumericRating,
 } from '@/core/fsrs';
+import { computeBadgeStates } from '@/core/badges';
+import {
+  evaluateSessionRetryDecision,
+  filterDrillsByScope,
+  gradeCultureDrill,
+  gradeTranslationBlanks,
+  gradeTranslationSelfEval,
+  resolveEffectiveStage,
+} from '@/core/examScope';
 import { formatPackCountsSubtitle, formatTranslationDisplay } from '@/core/labels';
 import { selectTtsStrategy } from '@/core/tts';
 import { exportBackup, importBackup } from '@/core/backup';
@@ -447,6 +460,130 @@ describe('Cross-Platform Parity Vectors (parity_test_vectors.json)', () => {
           `case ${c.id}`
         ).toBe(c.expected_used_hint_penalty);
       }
+    }
+  });
+
+  it('passes all v1_3_0_vectors (all 8 groups)', () => {
+    const v13 = parityVectors.v1_3_0_vectors;
+
+    // 1. Daily FSRS interval >=1d + retry without duplicate review_logs
+    for (const c of v13.daily_fsrs_interval_cases) {
+      const retry = evaluateSessionRetryDecision(c.rating as NumericRating, c.is_retry);
+      if ('expected_append_session_retry' in c && c.expected_append_session_retry !== undefined) {
+        expect(retry.shouldAppendSessionRetry, `case ${c.id} retry`).toBe(
+          c.expected_append_session_retry
+        );
+      }
+      if ('expected_write_review_log' in c && c.expected_write_review_log !== undefined) {
+        expect(retry.shouldWriteReviewLog, `case ${c.id} log`).toBe(c.expected_write_review_log);
+      }
+
+      if ('expected_min_scheduled_days' in c && c.expected_min_scheduled_days) {
+        const now = new Date('2026-12-18T12:00:00Z');
+        const previews = previewAllRatings(undefined, now, false);
+        const p = previews[c.rating as NumericRating];
+        expect(p.card.scheduled_days, `case ${c.id} scheduled_days`).toBeGreaterThanOrEqual(
+          c.expected_min_scheduled_days
+        );
+        if ('expected_interval_label_excludes' in c && c.expected_interval_label_excludes) {
+          const label = formatIntervalChinese(p.card.due, now);
+          for (const bad of c.expected_interval_label_excludes) {
+            expect(label, `case ${c.id} label`).not.toContain(bad);
+          }
+        }
+      }
+    }
+
+    // 2. Learn -> Practice next-day 04:00 CST bridge
+    for (const c of v13.study_learn_bridge_cases) {
+      const sched = computeStudyLearnSchedule(
+        new Date(c.learnedAtUtcIso),
+        c.action as 'learn_tomorrow' | 'skip_familiar'
+      );
+      expect(sched.stability, `case ${c.id} stability`).toBe(c.expectedStability);
+      expect(sched.scheduled_days, `case ${c.id} scheduledDays`).toBe(c.expectedScheduledDays);
+      if ('expectedDueUtcIso' in c && c.expectedDueUtcIso) {
+        expect(new Date(sched.due).toISOString(), `case ${c.id} due`).toBe(
+          new Date(c.expectedDueUtcIso).toISOString()
+        );
+      }
+    }
+
+    // 3. Exam scope filtering
+    for (const c of v13.exam_scope_filtering_cases) {
+      const pref = {
+        stage: c.pref.stage as 'auto' | 'all' | 'junior' | 'senior',
+        scope: c.pref.scope,
+      };
+      const eff = resolveEffectiveStage(
+        pref,
+        c.active_wordbook_stage as 'junior' | 'senior' | 'all'
+      );
+      expect(eff, `case ${c.id} effectiveStage`).toBe(c.expected_effective_stage);
+      const matched = filterDrillsByScope(
+        c.drills.map((d) => ({
+          drill_id: d.drill_id,
+          stage_tags: d.stage_tags,
+          is_textbook: d.is_textbook,
+          textbook_volume: d.textbook_volume,
+          category: 'category' in d ? (d as { category?: string }).category : undefined,
+        })),
+        pref,
+        c.active_wordbook_stage as 'junior' | 'senior' | 'all'
+      );
+      expect(
+        matched.map((d) => d.drill_id),
+        `case ${c.id} matched`
+      ).toEqual(c.expected_matched_ids);
+    }
+
+    // 4. Translation grading (6A blanks + 6B self-eval)
+    for (const c of v13.translation_grading_cases) {
+      if (c.sub_mode === 'blanks') {
+        const res = gradeTranslationBlanks({
+          totalPoints: c.total_points!,
+          wrongPoints: c.wrong_points!,
+          usedHint: c.used_hint,
+          elapsedMs: c.elapsed_ms,
+        });
+        expect(res.isCorrect, `case ${c.id} isCorrect`).toBe(c.expected_is_correct);
+        expect(res.rating, `case ${c.id} rating`).toBe(c.expected_rating);
+      } else {
+        const res = gradeTranslationSelfEval({
+          totalChecklist: c.total_checklist!,
+          checkedCount: c.checked_count!,
+          usedHint: c.used_hint,
+          elapsedMs: c.elapsed_ms,
+        });
+        expect(res.isCorrect, `case ${c.id} isCorrect`).toBe(c.expected_is_correct);
+        expect(res.rating, `case ${c.id} rating`).toBe(c.expected_rating);
+      }
+    }
+
+    // 5. Culture grading
+    for (const c of v13.culture_grading_cases) {
+      const res = gradeCultureDrill({
+        isCorrectOption: c.is_correct_option,
+        usedHint: c.used_hint,
+        elapsedMs: c.elapsed_ms,
+      });
+      expect(res.isCorrect, `case ${c.id} isCorrect`).toBe(c.expected_is_correct);
+      expect(res.rating, `case ${c.id} rating`).toBe(c.expected_rating);
+    }
+
+    // 6. 14 Deterministic Offline Badges
+    for (const c of v13.badge_unlock_cases) {
+      const evaluated = computeBadgeStates(c.metrics);
+      expect(evaluated.totalCount).toBe(14);
+      expect(evaluated.unlockedCount, `case ${c.id} count`).toBe(c.expected_unlocked_count);
+      expect(evaluated.unlockedIds, `case ${c.id} ids`).toEqual(c.expected_unlocked_ids);
+    }
+
+    // 7. v1.3.0 pack subtitle (extra-exam-v2)
+    for (const c of v13.v130_pack_subtitle_cases) {
+      expect(formatPackCountsSubtitle(c.counts_preview), `case ${c.id}`).toBe(
+        c.expected_counts_label
+      );
     }
   });
 });

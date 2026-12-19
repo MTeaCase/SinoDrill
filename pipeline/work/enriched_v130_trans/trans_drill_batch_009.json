@@ -1,0 +1,2242 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_009",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_trans_zuozhuan_004",
+      "source_text": "辞以老。与之田，使为君复陶，以为绛县师，而废其舆尉。",
+      "reference_translation": "老人以年老为由辞谢。赵孟便给了他田地，让他为国君掌管复陶之职，任命他为绛县县师，而撤除了他的舆尉之职。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "辞",
+          "point_type": "shici",
+          "correct_translation": "辞谢、推辞",
+          "distractors": [
+            "告别",
+            "言辞",
+            "责备"
+          ],
+          "note": "这里指老人推辞官职，译为“辞谢”，不是“言辞”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            1,
+            2
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "因为、以……为由",
+          "distractors": [
+            "用来",
+            "凭借",
+            "认为"
+          ],
+          "note": "“以老”是介宾短语作状语，“以”表原因“因为”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            14,
+            16
+          ],
+          "term": "以为",
+          "point_type": "gujin",
+          "correct_translation": "把（他）任命为",
+          "distractors": [
+            "认为",
+            "用来做",
+            "觉得"
+          ],
+          "note": "古今异义，是“以（之）为”的省略，指“任命为”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            21,
+            22
+          ],
+          "term": "废",
+          "point_type": "shici",
+          "correct_translation": "撤除、废黜",
+          "distractors": [
+            "废弃",
+            "荒废",
+            "停止"
+          ],
+          "note": "这里指免除原有官职，译为“撤除”，切忌译为“废弃”。"
+        }
+      ],
+      "source": {
+        "work": "左传·襄公三十年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 9,
+          "char": "为",
+          "pinyin": "wèi",
+          "note": "podu:为（替、给）"
+        }
+      ],
+      "tts_text": "辞以老。与之田，使卫君复陶，以为绛县师，而废其舆尉。",
+      "audio_key": "d_trans_zuozhuan_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_004",
+      "source_text": "夫秦非不利有齐而得宋地也，然其所以不受者，不信齐王与苏秦也。",
+      "reference_translation": "秦国并非觉得联合齐国而得到宋地不利，然而它之所以不接受齐国的提议，是不信任齐王和苏秦啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "夫",
+          "point_type": "xuci",
+          "correct_translation": "发语词，不译",
+          "distractors": [
+            "丈夫",
+            "那、那个",
+            "夫人"
+          ],
+          "note": "句首发语词，用来引出议论，翻译时通常不译出。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            17
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因",
+          "distractors": [
+            "因此",
+            "用来……的方法",
+            "实在"
+          ],
+          "note": "古今异义，表原因，不能按现代汉语连词译为“因此”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            19
+          ],
+          "term": "受",
+          "point_type": "shici",
+          "correct_translation": "接受、采纳",
+          "distractors": [
+            "遭受",
+            "忍受",
+            "继承"
+          ],
+          "note": "指接受齐国的条件或提议，译为“接受、采纳”最妥。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            22,
+            23
+          ],
+          "term": "信",
+          "point_type": "shici",
+          "correct_translation": "信任、相信",
+          "distractors": [
+            "书信",
+            "诚信",
+            "消息"
+          ],
+          "note": "动词，后接宾语“齐王与苏秦”，译为“信任”。"
+        }
+      ],
+      "source": {
+        "work": "战国策·魏一",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "夫秦非不利有齐而得宋地也，然其所以不受者，不信齐王与苏秦也。",
+      "audio_key": "d_trans_zhanguoce_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_011",
+      "source_text": "乃开后合，驱诸婢妾数十人出路，任其所之，时人叹焉。",
+      "reference_translation": "于是打开后侧的小门，放走几十个婢妾到大路上，听任她们去往自己想去的地方，当时的人都称赞他。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            4
+          ],
+          "term": "合",
+          "point_type": "tongjia",
+          "correct_translation": "通“阁”，小门",
+          "distractors": [
+            "关闭",
+            "聚合",
+            "符合"
+          ],
+          "note": "“合”通“阁”（閤），指旁侧小门，别误译成“关闭”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            5,
+            6
+          ],
+          "term": "驱",
+          "point_type": "shici",
+          "correct_translation": "放走、驱遣",
+          "distractors": [
+            "追逐",
+            "驾车",
+            "殴打"
+          ],
+          "note": "语境是放她们自由离开，译为“放走、遣送”更贴切。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            19
+          ],
+          "term": "之",
+          "point_type": "shici",
+          "correct_translation": "去、到、往",
+          "distractors": [
+            "的",
+            "代词，她们",
+            "助词，不译"
+          ],
+          "note": "“所之”中“之”作动词，意为“去、往”，切忌译成“的”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            22,
+            23
+          ],
+          "term": "叹",
+          "point_type": "shici",
+          "correct_translation": "赞叹、赞赏",
+          "distractors": [
+            "叹息",
+            "悲伤",
+            "哀悼"
+          ],
+          "note": "古代“叹”常含赞美义，结合语境应译为“赞叹、赞赏”。"
+        }
+      ],
+      "source": {
+        "work": "世说新语·豪爽",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "合",
+          "pinyin": "gé",
+          "note": "tongjia:合→阁（小门）"
+        }
+      ],
+      "tts_text": "乃开后阁，驱诸婢妾数十人出路，任其所之，时人叹焉。",
+      "audio_key": "d_trans_shishuoxinyu_011",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_004",
+      "source_text": "夫人君莫不欲安存，而政乱国危者甚众；所任者非其人而所繇者非其道，是以政日以仆灭也。",
+      "reference_translation": "凡是君主，没有人不希望国家安宁长存，然而政治混乱、国家危亡的却很多；是因为任用的人不当，遵循的不是正道，所以政治一天比一天趋于毁灭。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            4
+          ],
+          "term": "莫",
+          "point_type": "xuci",
+          "correct_translation": "没有谁、没有人",
+          "distractors": [
+            "不要",
+            "不可",
+            "晚"
+          ],
+          "note": "不定代词，作主语，表示“没有谁、没有人”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            26,
+            27
+          ],
+          "term": "繇",
+          "point_type": "tongjia",
+          "correct_translation": "通“由”，遵循",
+          "distractors": [
+            "徭役",
+            "歌谣",
+            "缘故"
+          ],
+          "note": "“繇”通“由”，此处作动词，译为“遵循、采用”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            32,
+            34
+          ],
+          "term": "是以",
+          "point_type": "jushi",
+          "correct_translation": "因此、所以",
+          "distractors": [
+            "用来",
+            "认为",
+            "因为"
+          ],
+          "note": "“以是”的倒装固定结构，表结果，译为“因此、所以”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            35,
+            36
+          ],
+          "term": "日",
+          "point_type": "huoyong",
+          "correct_translation": "一天天地、日渐",
+          "distractors": [
+            "太阳",
+            "白天",
+            "日子"
+          ],
+          "note": "名词作状语修饰“以仆灭”，译为“一天天地”。"
+        }
+      ],
+      "source": {
+        "work": "资治通鉴·汉纪九",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 26,
+          "char": "繇",
+          "pinyin": "yóu",
+          "note": "tongjia:繇→由"
+        }
+      ],
+      "tts_text": "夫人君莫不欲安存，而政乱国危者甚众；所任者非其人而所由者非其道，是以政日以仆灭也。",
+      "audio_key": "d_trans_zizhitongjian_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_mengzi_010",
+      "source_text": "吾闻夷子墨者。墨之治丧也，以薄为其道也。夷子思以易天下，岂以为非是而不贵也？",
+      "reference_translation": "我听说夷子是墨家学者。墨家办理丧事，把薄葬作为他们遵循的原则。夷子想要用这个主张来改变天下风俗，难道他认为这样做不对而不看重它吗？",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            9,
+            10
+          ],
+          "term": "治",
+          "point_type": "shici",
+          "correct_translation": "办理、操办",
+          "distractors": [
+            "治理",
+            "治疗",
+            "研究"
+          ],
+          "note": "“治丧”指办理丧事，不可机械套用“治理”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            24,
+            25
+          ],
+          "term": "易",
+          "point_type": "shici",
+          "correct_translation": "改变、移风易俗",
+          "distractors": [
+            "容易",
+            "轻视",
+            "交换"
+          ],
+          "note": "“易天下”指改变天下习俗，译为“改变”最准确。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            28,
+            29
+          ],
+          "term": "岂",
+          "point_type": "xuci",
+          "correct_translation": "难道",
+          "distractors": [
+            "怎么能",
+            "大概",
+            "是否"
+          ],
+          "note": "反问副词，与句末“也”呼应，译为“难道”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            35,
+            36
+          ],
+          "term": "贵",
+          "point_type": "huoyong",
+          "correct_translation": "看重、以……为贵",
+          "distractors": [
+            "尊贵",
+            "昂贵",
+            "显贵"
+          ],
+          "note": "形容词意动用法，此处指“看重、认为……可贵”。"
+        }
+      ],
+      "source": {
+        "work": "孟子·滕文公上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "吾闻夷子墨者。墨之治丧也，以薄为其道也。夷子思以易天下，岂以为非是而不贵也？",
+      "audio_key": "d_trans_mengzi_010",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_010",
+      "source_text": "且其人以尧之势以治天下也，其势何以异桀之势也，乱天下者也。",
+      "reference_translation": "况且他认为尧凭借权势来治理天下，那尧的权势和桀的权势有什么不同呢？权势同样也是用来扰乱天下的啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "且",
+          "point_type": "xuci",
+          "correct_translation": "况且、再说",
+          "distractors": [
+            "将要",
+            "姑且",
+            "尚且"
+          ],
+          "note": "连词，表示递进关系，译为“况且、再说”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            3,
+            4
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "凭、靠",
+          "distractors": [
+            "认为",
+            "把",
+            "用来"
+          ],
+          "note": "第二个“以”在“尧之势”后，表示凭借，译为“凭借”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            15,
+            17
+          ],
+          "term": "何以",
+          "point_type": "jushi",
+          "correct_translation": "凭什么、怎么",
+          "distractors": [
+            "为什么",
+            "因为什么",
+            "怎样"
+          ],
+          "note": "疑问代词作宾语前置，即“以何”，译为“凭什么”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            17,
+            18
+          ],
+          "term": "异",
+          "point_type": "shici",
+          "correct_translation": "不同于、和……不同",
+          "distractors": [
+            "奇异",
+            "另外",
+            "惊异"
+          ],
+          "note": "动词，比较尧与桀的权势，译为“不同于”。"
+        }
+      ],
+      "source": {
+        "work": "韩非子·难势",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "且其人以尧之势以治天下也，其势何以异桀之势也，乱天下者也。",
+      "audio_key": "d_trans_hanfeizi_010",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_010",
+      "source_text": "动而不论其义，知害人而不知人害己也，以灭其族，费无忌之谓乎！",
+      "reference_translation": "做事不考虑道义，只知道害别人却不知道别人也会害自己，因此导致宗族被灭，这说的就是费无忌吧！",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "动",
+          "point_type": "shici",
+          "correct_translation": "行事、做事",
+          "distractors": [
+            "移动",
+            "感动",
+            "震动"
+          ],
+          "note": "指人的行为举止，译为“行事、做事”更贴合语境。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            3,
+            4
+          ],
+          "term": "论",
+          "point_type": "shici",
+          "correct_translation": "考虑、讲求",
+          "distractors": [
+            "议论",
+            "评定",
+            "论文"
+          ],
+          "note": "与“其义”搭配，表示“考虑、讲求”道义。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            19
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "因而、以致",
+          "distractors": [
+            "用来",
+            "因为",
+            "凭借"
+          ],
+          "note": "连词，表结果，引出“灭其族”的后果，译为“以致”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            23,
+            29
+          ],
+          "term": "费无忌之谓乎",
+          "point_type": "jushi",
+          "correct_translation": "说的就是费无忌吧",
+          "distractors": [
+            "费无忌这样称呼吗",
+            "是费无忌说的吧",
+            "指费无忌的称号吗"
+          ],
+          "note": "固定宾语前置句，“……之谓也/乎”译为“说的就是……”。"
+        }
+      ],
+      "source": {
+        "work": "吕氏春秋·慎行论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "动而不论其义，知害人而不知人害己也，以灭其族，费无忌之谓乎！",
+      "audio_key": "d_trans_lvshichunqiu_010",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shiji_005",
+      "source_text": "余读高祖侯功臣，察其首封，所以失之者，曰：异哉所闻！",
+      "reference_translation": "我阅读汉高祖分封功臣为侯的史料，考察他们最初受封以及后来失去侯爵的原因，不禁说道：所听说的真是奇怪啊！",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "余",
+          "point_type": "xuci",
+          "correct_translation": "我",
+          "distractors": [
+            "剩下",
+            "其余",
+            "多余"
+          ],
+          "note": "第一人称代词，司马迁自称，译为“我”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            4,
+            5
+          ],
+          "term": "侯",
+          "point_type": "huoyong",
+          "correct_translation": "封……为侯",
+          "distractors": [
+            "诸侯",
+            "侯爵",
+            "射靶"
+          ],
+          "note": "名词作动词，后接“功臣”，译为“封……为侯”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            13,
+            15
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因",
+          "distractors": [
+            "因此",
+            "用来",
+            "如此"
+          ],
+          "note": "古今异义，表“失之”的缘由，译为“……的原因”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            21,
+            25
+          ],
+          "term": "异哉所闻",
+          "point_type": "jushi",
+          "correct_translation": "所听说的真是奇怪啊",
+          "distractors": [
+            "听起来奇怪",
+            "听到的都不同",
+            "奇怪的传闻"
+          ],
+          "note": "主谓倒装句，正常语序为“所闻异哉”，表达感叹。"
+        }
+      ],
+      "source": {
+        "work": "史记·高祖功臣侯者年表",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "余读高祖侯功臣，察其首封，所以失之者，曰：异哉所闻！",
+      "audio_key": "d_trans_shiji_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_005",
+      "source_text": "霸主将德是以，而二三之，其何以长有诸侯乎？",
+      "reference_translation": "霸主本应以德为准则，却反复无常、前后不一，他怎么能长久地拥有诸侯的拥护呢？",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            6
+          ],
+          "term": "德是以",
+          "point_type": "jushi",
+          "correct_translation": "以德为准则、凭德行事",
+          "distractors": [
+            "德行就是这样",
+            "认为有德",
+            "德行足够"
+          ],
+          "note": "宾语前置句，即“是以德”，用“是”复指前置宾语“德”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            8,
+            10
+          ],
+          "term": "二三",
+          "point_type": "huoyong",
+          "correct_translation": "反复无常、前后不一",
+          "distractors": [
+            "两三个",
+            "数次",
+            "分裂"
+          ],
+          "note": "数词作动词，形容态度不专一、朝令夕改。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            12,
+            13
+          ],
+          "term": "其",
+          "point_type": "xuci",
+          "correct_translation": "难道、他（表反问语气）",
+          "distractors": [
+            "他的",
+            "那些",
+            "如果"
+          ],
+          "note": "副词，在“何以”前加强反问语气，常译“难道”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            13,
+            15
+          ],
+          "term": "何以",
+          "point_type": "jushi",
+          "correct_translation": "凭什么、怎么",
+          "distractors": [
+            "为何",
+            "如何",
+            "以什么"
+          ],
+          "note": "宾语前置句“以何”，译为“凭什么、怎么能”。"
+        }
+      ],
+      "source": {
+        "work": "左传·成公八年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "霸主将德是以，而二三之，其何以长有诸侯乎？",
+      "audio_key": "d_trans_zuozhuan_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_005",
+      "source_text": "夫燕之所以不犯寇被兵者，以赵之为蔽于南也。",
+      "reference_translation": "燕国之所以没有遭受侵略和战祸，是因为有赵国在南面充当它的屏障啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            5
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因",
+          "distractors": [
+            "因此",
+            "用来",
+            "本来"
+          ],
+          "note": "古今异义，与后句“以”呼应，构成“之所以……以……”因果。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            8,
+            9
+          ],
+          "term": "被",
+          "point_type": "shici",
+          "correct_translation": "遭受、蒙受",
+          "distractors": [
+            "被子",
+            "表被动",
+            "覆盖"
+          ],
+          "note": "动词，与“兵”搭配意为“遭受战祸”，不是被动介词。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            9,
+            10
+          ],
+          "term": "兵",
+          "point_type": "shici",
+          "correct_translation": "战争、战祸",
+          "distractors": [
+            "士兵",
+            "兵器",
+            "军队"
+          ],
+          "note": "这里指军事侵犯和战争，译为“战祸、战争”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            16,
+            17
+          ],
+          "term": "蔽",
+          "point_type": "shici",
+          "correct_translation": "屏障、遮蔽",
+          "distractors": [
+            "隐瞒",
+            "蒙蔽",
+            "遮挡"
+          ],
+          "note": "名词，指赵国在南面起屏障防护作用。"
+        }
+      ],
+      "source": {
+        "work": "战国策·燕一",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "夫燕之所以不犯寇被兵者，以赵之为蔽于南也。",
+      "audio_key": "d_trans_zhanguoce_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_012",
+      "source_text": "公旦文王之诗，不论尧舜之德，而颂文武者，亲亲之义也。",
+      "reference_translation": "周公旦写《文王》诗时，不称颂尧舜的德政，却歌颂周文王和周武王，这是亲爱自己亲人的道义啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            8,
+            9
+          ],
+          "term": "论",
+          "point_type": "shici",
+          "correct_translation": "称述、议论",
+          "distractors": [
+            "争论",
+            "定罪",
+            "学说"
+          ],
+          "note": "动词，指谈论、称述尧舜的德行。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            16
+          ],
+          "term": "颂",
+          "point_type": "shici",
+          "correct_translation": "歌颂、赞美",
+          "distractors": [
+            "诗歌体裁",
+            "朗读",
+            "宣扬"
+          ],
+          "note": "动词，后接“文武”，译为“歌颂、赞美”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            20,
+            22
+          ],
+          "term": "亲亲",
+          "point_type": "huoyong",
+          "correct_translation": "亲爱自己的亲人",
+          "distractors": [
+            "亲密无间",
+            "父母",
+            "接吻"
+          ],
+          "note": "第一个“亲”是动词“亲爱”，第二个“亲”是名词“亲人”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            22,
+            25
+          ],
+          "term": "之义也",
+          "point_type": "jushi",
+          "correct_translation": "判断句，是……的道义",
+          "distractors": [
+            "的含义吗",
+            "的意义所在",
+            "大概是道义"
+          ],
+          "note": "句末“也”与前句“者”呼应构成判断句，点明原因所在。"
+        }
+      ],
+      "source": {
+        "work": "世说新语·言语",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "公旦文王之诗，不论尧舜之德，而颂文武者，亲亲之义也。",
+      "audio_key": "d_trans_shishuoxinyu_012",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_005",
+      "source_text": "卢耽遣同节度副使谭奉祀致书于杜元忠，问其所以来之意。",
+      "reference_translation": "卢耽派遣同节度副使谭奉祀送信给杜元忠，询问他前来进犯的意图。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "遣",
+          "point_type": "shici",
+          "correct_translation": "派遣、派",
+          "distractors": [
+            "打发",
+            "消除",
+            "放逐"
+          ],
+          "note": "常见史传动词，指派使者前去，译为“派遣”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            11,
+            12
+          ],
+          "term": "致",
+          "point_type": "shici",
+          "correct_translation": "送达、递交",
+          "distractors": [
+            "导致",
+            "招致",
+            "细致"
+          ],
+          "note": "“致书”固定搭配，意为“送信、递交书信”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            13,
+            14
+          ],
+          "term": "于",
+          "point_type": "xuci",
+          "correct_translation": "给、向",
+          "distractors": [
+            "在",
+            "比",
+            "被"
+          ],
+          "note": "介词，引出递交书信的对象“杜元忠”，译为“给”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            20,
+            22
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因、意图",
+          "distractors": [
+            "因此",
+            "用来",
+            "方法"
+          ],
+          "note": "古今异义，指“来的缘故、意图”，切忌译为“因此”。"
+        }
+      ],
+      "source": {
+        "work": "资治通鉴·唐纪六十八",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "卢耽遣同节度副使谭奉祀致书于杜元忠，问其所以来之意。",
+      "audio_key": "d_trans_zizhitongjian_005",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_mengzi_011",
+      "source_text": "安其危而利其菑，乐其所以亡者。不仁而可与言，则何亡国败家之有？",
+      "reference_translation": "把危险当作安全，把灾祸当作有利，把导致灭亡的做法当作快乐。不仁的人如果还能跟他说理，那还会有亡国败家的事发生吗？",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "安",
+          "point_type": "huoyong",
+          "correct_translation": "以……为安",
+          "distractors": [
+            "安全",
+            "安稳",
+            "安放"
+          ],
+          "note": "形容词意动用法，后接宾语“其危”，译为“把……当安全”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            4,
+            5
+          ],
+          "term": "利",
+          "point_type": "huoyong",
+          "correct_translation": "以……为利",
+          "distractors": [
+            "利益",
+            "锋利",
+            "顺利"
+          ],
+          "note": "形容词意动用法，意为“把灾祸当成有利的事”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            6,
+            7
+          ],
+          "term": "菑",
+          "point_type": "tongjia",
+          "correct_translation": "通“灾”，灾祸",
+          "distractors": [
+            "草名",
+            "田地",
+            "伤害"
+          ],
+          "note": "通假字，“菑”同“灾”，指灾害、灾祸。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            23,
+            30
+          ],
+          "term": "何亡国败家之有",
+          "point_type": "jushi",
+          "correct_translation": "有什么亡国败家的呢",
+          "distractors": [
+            "为何会亡国败家",
+            "哪有亡国败家的人",
+            "难道会亡国败家吗"
+          ],
+          "note": "宾语前置句，“何……之有”是“有何……”的倒装。"
+        }
+      ],
+      "source": {
+        "work": "孟子·离娄上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "菑",
+          "pinyin": "zāi",
+          "note": "tongjia:菑→灾"
+        }
+      ],
+      "tts_text": "安其危而利其灾，乐其所以亡者。不仁而可与言，则何亡国败家之有？",
+      "audio_key": "d_trans_mengzi_011",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_011",
+      "source_text": "礼者，所以貌情也，群义之文章也，君臣父子之交也，贵贱贤不肖之所以别也。",
+      "reference_translation": "礼，是用来表达内心情感的，是各种道义的有条理的表现，是君臣父子交往的准则，是用来区分贵贱、贤与不肖的。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            5
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "用来……的",
+          "distractors": [
+            "因此",
+            "……的原因",
+            "实在"
+          ],
+          "note": "这里表工具、手段，译为“用来……的”，不是“因此”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            5,
+            6
+          ],
+          "term": "貌",
+          "point_type": "huoyong",
+          "correct_translation": "显现、表达",
+          "distractors": [
+            "面容",
+            "外观",
+            "描写"
+          ],
+          "note": "名词作动词，指通过外在礼仪“表达、显现”真情。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            12,
+            14
+          ],
+          "term": "文章",
+          "point_type": "gujin",
+          "correct_translation": "文采、有条理的表现",
+          "distractors": [
+            "书稿",
+            "作文",
+            "文学作品"
+          ],
+          "note": "古今异义，古代“文章”常指礼乐制度的纹饰与条理。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            32,
+            33
+          ],
+          "term": "别",
+          "point_type": "shici",
+          "correct_translation": "区分、分别",
+          "distractors": [
+            "离开",
+            "另外",
+            "不要"
+          ],
+          "note": "动词，指区分“贵贱贤不肖”的等级界限。"
+        }
+      ],
+      "source": {
+        "work": "韩非子·解老",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "礼者，所以貌情也，群义之文章也，君臣父子之交也，贵贱贤不肖之所以别也。",
+      "audio_key": "d_trans_hanfeizi_011",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_011",
+      "source_text": "晋太史屠黍见晋之乱也，见晋公之骄而无德义也，以其图法归周。",
+      "reference_translation": "晋国太史屠黍看到晋国混乱，又看到晋公骄横而没有德义，就带着晋国的地图和法典归顺了周王室。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            5,
+            6
+          ],
+          "term": "见",
+          "point_type": "shici",
+          "correct_translation": "看到、看见",
+          "distractors": [
+            "被",
+            "拜见",
+            "通“现”"
+          ],
+          "note": "两个“见”均为动词“看到”，不是被动或通假字。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            15,
+            16
+          ],
+          "term": "骄",
+          "point_type": "shici",
+          "correct_translation": "骄横、傲慢",
+          "distractors": [
+            "骄傲自豪",
+            "强壮",
+            "娇气"
+          ],
+          "note": "形容晋公专横傲慢，译为“骄横”最贴切。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            22,
+            23
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "带着、拿",
+          "distractors": [
+            "因为",
+            "凭借",
+            "认为"
+          ],
+          "note": "介词，引出随身携带的物品“其图法”，译为“带着”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            26,
+            27
+          ],
+          "term": "归",
+          "point_type": "shici",
+          "correct_translation": "归顺、投奔",
+          "distractors": [
+            "返回",
+            "归还",
+            "女子出嫁"
+          ],
+          "note": "这里指投靠另一政权，译为“归顺、投奔”。"
+        }
+      ],
+      "source": {
+        "work": "吕氏春秋·先识览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "晋太史屠黍见晋之乱也，见晋公之骄而无德义也，以其图法归周。",
+      "audio_key": "d_trans_lvshichunqiu_011",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shiji_006",
+      "source_text": "秦赵相毙，而王以全燕制其後，此燕之所以不犯寇也。",
+      "reference_translation": "秦国和赵国互相消耗衰败，而大王凭借完整的燕国在后面控制它们，这就是燕国之所以不遭受敌寇侵犯的原因啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            4
+          ],
+          "term": "毙",
+          "point_type": "shici",
+          "correct_translation": "衰败、困顿、互损",
+          "distractors": [
+            "死去",
+            "枪毙",
+            "倒下"
+          ],
+          "note": "并非真的灭亡，指两虎相争而“互相消耗衰败”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "凭借、依靠",
+          "distractors": [
+            "因为",
+            "用来",
+            "把"
+          ],
+          "note": "介词，表示依靠“全燕”的实力来制衡秦赵。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            8,
+            9
+          ],
+          "term": "全",
+          "point_type": "shici",
+          "correct_translation": "完整的、未受损的",
+          "distractors": [
+            "全部",
+            "保全",
+            "完全"
+          ],
+          "note": "形容词，指燕国军力未损耗，保持完整。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            17,
+            19
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因",
+          "distractors": [
+            "因此",
+            "用来",
+            "可以"
+          ],
+          "note": "古今异义，与句末“也”构成判断，表原因。"
+        }
+      ],
+      "source": {
+        "work": "史记·苏秦列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "秦赵相毙，而王以全燕制其後，此燕之所以不犯寇也。",
+      "audio_key": "d_trans_shiji_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_006",
+      "source_text": "大国之惠，亦庆其加，而不讨其乏，明厎其情，取备而已，以为礼也。",
+      "reference_translation": "大国的恩惠，也在于庆贺对方礼数的增加，而不责备对方的不足，明确达成对方的诚意，做到礼数完备罢了，这样就合于礼了。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            6,
+            7
+          ],
+          "term": "庆",
+          "point_type": "shici",
+          "correct_translation": "庆贺、嘉许",
+          "distractors": [
+            "庆典",
+            "奖赏",
+            "祝福"
+          ],
+          "note": "动词，指赞许、庆贺小国增加贡礼。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            12,
+            13
+          ],
+          "term": "讨",
+          "point_type": "shici",
+          "correct_translation": "责备、追究",
+          "distractors": [
+            "讨伐",
+            "讨要",
+            "讨论"
+          ],
+          "note": "这里不是出兵攻打，而是“责备、追究”缺失。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            17,
+            18
+          ],
+          "term": "厎",
+          "point_type": "shici",
+          "correct_translation": "达成、表达至尽",
+          "distractors": [
+            "底部",
+            "磨刀石",
+            "抵挡"
+          ],
+          "note": "罕见字，“厎”读 zhǐ，意为“致、达成、尽情表达”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            22,
+            23
+          ],
+          "term": "备",
+          "point_type": "shici",
+          "correct_translation": "完备、齐全",
+          "distractors": [
+            "准备",
+            "防备",
+            "具备"
+          ],
+          "note": "形容词，指礼节齐全完备，不苛求过厚。"
+        }
+      ],
+      "source": {
+        "work": "左传·昭公三十年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 17,
+          "char": "厎",
+          "pinyin": "zhǐ",
+          "note": "生僻字：厎（致、达成）"
+        }
+      ],
+      "tts_text": "大国之惠，亦庆其加，而不讨其乏，明只其情，取备而已，以为礼也。",
+      "audio_key": "d_trans_zuozhuan_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zhanguoce_006",
+      "source_text": "然则立以为妻，固无请人之妻不得而怨人者也。",
+      "reference_translation": "既然这样，那么立她作为妻子，本来就没有向别人索要妻子得不到而怨恨别人的道理。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            2
+          ],
+          "term": "然则",
+          "point_type": "gujin",
+          "correct_translation": "既然这样，那么",
+          "distractors": [
+            "然而",
+            "因此",
+            "然后"
+          ],
+          "note": "古汉语两个词连用，“然”（如此）+“则”（那么）。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            3,
+            5
+          ],
+          "term": "以为",
+          "point_type": "gujin",
+          "correct_translation": "把（她）立为",
+          "distractors": [
+            "认为",
+            "觉得",
+            "用来"
+          ],
+          "note": "“以（之）为”省略宾语“之”，指“把她当作/立为”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            7,
+            8
+          ],
+          "term": "固",
+          "point_type": "xuci",
+          "correct_translation": "本来、确实",
+          "distractors": [
+            "坚固",
+            "顽固",
+            "固然"
+          ],
+          "note": "副词，加强肯定语气，译为“本来”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            16,
+            17
+          ],
+          "term": "怨",
+          "point_type": "shici",
+          "correct_translation": "怨恨、埋怨",
+          "distractors": [
+            "怨言",
+            "哀怨",
+            "后悔"
+          ],
+          "note": "动词，后接宾语“人”，译为“怨恨、埋怨”。"
+        }
+      ],
+      "source": {
+        "work": "战国策·中山",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "然则立以为妻，固无请人之妻不得而怨人者也。",
+      "audio_key": "d_trans_zhanguoce_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_013",
+      "source_text": "于是至诸屯邸，检校诸顾、陆役使官兵及藏逋亡，悉以事言上，罪者甚众。",
+      "reference_translation": "于是他来到各处屯庄宅邸，查核顾氏、陆氏各族役使官兵以及窝藏逃亡者的情况，把事情全部上奏朝廷，因此获罪的人非常多。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            7,
+            9
+          ],
+          "term": "检校",
+          "point_type": "shici",
+          "correct_translation": "查核、稽查",
+          "distractors": [
+            "学校检查",
+            "检讨",
+            "校对"
+          ],
+          "note": "古汉语常用政务词，指查验核实账目和实情。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            19,
+            21
+          ],
+          "term": "逋亡",
+          "point_type": "shici",
+          "correct_translation": "逃亡者、逃户",
+          "distractors": [
+            "丢失",
+            "灭亡",
+            "流氓"
+          ],
+          "note": "“逋”指逃避赋役，“逋亡”合指逃亡的人。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            22,
+            23
+          ],
+          "term": "悉",
+          "point_type": "shici",
+          "correct_translation": "全部、都",
+          "distractors": [
+            "熟悉",
+            "知悉",
+            "详细"
+          ],
+          "note": "副词，表示无一遗漏，译为“全部”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            28,
+            29
+          ],
+          "term": "罪",
+          "point_type": "huoyong",
+          "correct_translation": "获罪、被判罪",
+          "distractors": [
+            "罪过",
+            "罪犯",
+            "怪罪"
+          ],
+          "note": "“罪者”中“罪”活用为动词，指“获罪的人”。"
+        }
+      ],
+      "source": {
+        "work": "世说新语·政事",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 19,
+          "char": "逋",
+          "pinyin": "bū",
+          "note": "生僻字：逋（逃亡）"
+        }
+      ],
+      "tts_text": "于是至诸屯邸，检校诸顾、陆役使官兵及藏不亡，悉以事言上，罪者甚众。",
+      "audio_key": "d_trans_shishuoxinyu_013",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zizhitongjian_006",
+      "source_text": "人皆以为不治生业而饶给，又不知其何所人，愈信，争事之。",
+      "reference_translation": "人们都觉得他不经营生计产业却十分富裕，又不知道他是什么地方的人，便更加信任他，争着侍奉他。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            5,
+            6
+          ],
+          "term": "治",
+          "point_type": "shici",
+          "correct_translation": "经营、料理",
+          "distractors": [
+            "治理",
+            "治疗",
+            "整治"
+          ],
+          "note": "“治生业”指经营谋生之业，译为“经营”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            9,
+            11
+          ],
+          "term": "饶给",
+          "point_type": "shici",
+          "correct_translation": "富裕、充裕",
+          "distractors": [
+            "宽恕给与",
+            "多给",
+            "丰收"
+          ],
+          "note": "“饶”指富足，“给”（jǐ）指充足，合指生活富裕。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            20,
+            21
+          ],
+          "term": "愈",
+          "point_type": "shici",
+          "correct_translation": "更加、越发",
+          "distractors": [
+            "痊愈",
+            "胜过",
+            "好转"
+          ],
+          "note": "副词，表示程度加深，译为“更加”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            24,
+            25
+          ],
+          "term": "事",
+          "point_type": "huoyong",
+          "correct_translation": "侍奉、奉事",
+          "distractors": [
+            "事情",
+            "事业",
+            "从事"
+          ],
+          "note": "名词作动词，后接代词“之”，译为“侍奉”。"
+        }
+      ],
+      "source": {
+        "work": "资治通鉴·汉纪十",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "给",
+          "pinyin": "jǐ",
+          "note": "podu:给（充足、富裕）"
+        }
+      ],
+      "tts_text": "人皆以为不治生业而饶挤，又不知其何所人，愈信，争事之。",
+      "audio_key": "d_trans_zizhitongjian_006",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_mengzi_012",
+      "source_text": "今燕虐其民，王往而征之。民以为将拯己于水火之中也，箪食壶浆，以迎王师。",
+      "reference_translation": "如今燕国虐待它的百姓，大王前去征伐它。百姓以为您将要把他们从水火般的苦难中拯救出来，于是用竹筐装着饭、用壶装着浆汤来迎接大王的军队。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "虐",
+          "point_type": "shici",
+          "correct_translation": "虐待、残暴对待",
+          "distractors": [
+            "灾害",
+            "戏弄",
+            "荒谬"
+          ],
+          "note": "动词，指燕王残酷压榨百姓。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            16,
+            17
+          ],
+          "term": "拯",
+          "point_type": "shici",
+          "correct_translation": "拯救、解救",
+          "distractors": [
+            "整顿",
+            "支持",
+            "扶起"
+          ],
+          "note": "动词，与“于水火之中”搭配，译为“拯救”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            25,
+            29
+          ],
+          "term": "箪食壶浆",
+          "point_type": "huoyong",
+          "correct_translation": "用筐盛饭、用壶盛浆",
+          "distractors": [
+            "竹筐饭碗",
+            "吃着饭喝着水",
+            "饭筐和水壶"
+          ],
+          "note": "名词作动词，“箪”“壶”分别指“用筐盛”“用壶盛”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            33,
+            34
+          ],
+          "term": "师",
+          "point_type": "shici",
+          "correct_translation": "军队",
+          "distractors": [
+            "老师",
+            "榜样",
+            "学习"
+          ],
+          "note": "古汉语常见义，“王师”指君主的军队。"
+        }
+      ],
+      "source": {
+        "work": "孟子·梁惠王下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 26,
+          "char": "食",
+          "pinyin": "sì",
+          "note": "podu:食（饭食，dān sì hú jiāng）"
+        }
+      ],
+      "tts_text": "今燕虐其民，王往而征之。民以为将拯己于水火之中也，箪饲壶浆，以迎王师。",
+      "audio_key": "d_trans_mengzi_012",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_012",
+      "source_text": "夫马之所以能任重引车致远道者，以筋力也。",
+      "reference_translation": "马之所以能够背负重物、拉着车抵达远方，是因为依靠筋骨的力量啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            5
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因",
+          "distractors": [
+            "因此",
+            "用来",
+            "方法"
+          ],
+          "note": "古今异义，与句末“以……也”呼应表原因。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            6,
+            7
+          ],
+          "term": "任",
+          "point_type": "shici",
+          "correct_translation": "背负、承担",
+          "distractors": [
+            "任用",
+            "任意",
+            "官职"
+          ],
+          "note": "动词，“任重”指担负重物，译为“背负”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            8,
+            9
+          ],
+          "term": "引",
+          "point_type": "shici",
+          "correct_translation": "拉、牵引",
+          "distractors": [
+            "引用",
+            "引导",
+            "退却"
+          ],
+          "note": "动词，“引车”即拉车，保留本义。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            10,
+            11
+          ],
+          "term": "致",
+          "point_type": "shici",
+          "correct_translation": "到达、抵达",
+          "distractors": [
+            "致使",
+            "送给",
+            "招致"
+          ],
+          "note": "动词，“致远道”指到达遥远的地方。"
+        }
+      ],
+      "source": {
+        "work": "韩非子·人主",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "夫马之所以能任重引车致远道者，以筋力也。",
+      "audio_key": "d_trans_hanfeizi_012",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_012",
+      "source_text": "此忠臣之行也，贤主之所说，而不肖主之所不说。",
+      "reference_translation": "这是忠臣的品行，是贤明君主所喜悦的，却是不贤明君主所不喜欢的。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            4,
+            5
+          ],
+          "term": "行",
+          "point_type": "shici",
+          "correct_translation": "品行、行为",
+          "distractors": [
+            "行走",
+            "实行",
+            "行列"
+          ],
+          "note": "名词，受“忠臣之”修饰，译为“品行、德行”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            11,
+            12
+          ],
+          "term": "说",
+          "point_type": "tongjia",
+          "correct_translation": "通“悦”，喜欢、喜悦",
+          "distractors": [
+            "说话",
+            "劝说",
+            "学说"
+          ],
+          "note": "通假字，“说”通“悦”，大陆审音 yuè。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            14,
+            16
+          ],
+          "term": "不肖",
+          "point_type": "gujin",
+          "correct_translation": "不贤明、没有才德",
+          "distractors": [
+            "不像",
+            "不孝顺",
+            "不好看"
+          ],
+          "note": "古今异义，指品德才能低下，不是“不孝”。"
+        }
+      ],
+      "source": {
+        "work": "吕氏春秋·不苟论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        },
+        {
+          "index": 20,
+          "char": "说",
+          "pinyin": "yuè",
+          "note": "tongjia:说→悦"
+        }
+      ],
+      "tts_text": "此忠臣之行也，贤主之所悦，而不肖主之所不悦。",
+      "audio_key": "d_trans_lvshichunqiu_012",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shiji_007",
+      "source_text": "觉而之渐台，以梦中阴目求推者郎，即见邓通，其衣後穿，梦中所见也。",
+      "reference_translation": "文帝醒来后前往渐台，凭着梦中的印象暗中用眼神寻找推他上天的郎官，随即见到邓通，他的衣服从后面系带（穿），正是梦中所见的人。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "觉",
+          "point_type": "shici",
+          "correct_translation": "醒来、睡醒",
+          "distractors": [
+            "感觉",
+            "发觉",
+            "睡觉"
+          ],
+          "note": "动词，与“梦中”对应，指从梦中醒来。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            2,
+            3
+          ],
+          "term": "之",
+          "point_type": "shici",
+          "correct_translation": "到、往",
+          "distractors": [
+            "的",
+            "代词，他",
+            "助词"
+          ],
+          "note": "动词，后接地点“渐台”，译为“去、前往”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            9,
+            10
+          ],
+          "term": "阴",
+          "point_type": "shici",
+          "correct_translation": "暗中、偷偷地",
+          "distractors": [
+            "阴暗",
+            "背面",
+            "阴险"
+          ],
+          "note": "副词，作状语，表示不露声色地寻找。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            10,
+            11
+          ],
+          "term": "目",
+          "point_type": "huoyong",
+          "correct_translation": "用眼睛看、暗中观察",
+          "distractors": [
+            "眼睛",
+            "条目",
+            "目标"
+          ],
+          "note": "名词作状语或动词，“阴目求”指暗中用眼神搜寻。"
+        }
+      ],
+      "source": {
+        "work": "史记·佞幸列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "觉",
+          "pinyin": "jué",
+          "note": "podu:觉（醒来）"
+        }
+      ],
+      "tts_text": "决而之渐台，以梦中阴目求推者郎，即见邓通，其衣後穿，梦中所见也。",
+      "audio_key": "d_trans_shiji_007",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zuozhuan_007",
+      "source_text": "季梁请下之，弗许而后战，所以怒我而怠寇也。",
+      "reference_translation": "季梁请求先向楚军表示屈服，等对方不答应后再开战，这是用来激怒我方士气而使敌军松懈的办法啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            4
+          ],
+          "term": "下",
+          "point_type": "huoyong",
+          "correct_translation": "居于……之下、表示屈服",
+          "distractors": [
+            "下来",
+            "下面",
+            "攻下"
+          ],
+          "note": "方位名词作动词，指放低姿态、假意示弱。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            6,
+            7
+          ],
+          "term": "弗",
+          "point_type": "xuci",
+          "correct_translation": "不",
+          "distractors": [
+            "不能",
+            "没有",
+            "不要"
+          ],
+          "note": "否定副词，“弗许”即不答应。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            14,
+            15
+          ],
+          "term": "怒",
+          "point_type": "huoyong",
+          "correct_translation": "使……愤怒、激怒",
+          "distractors": [
+            "发怒",
+            "气愤",
+            "猛烈"
+          ],
+          "note": "形容词使动用法，译为“激怒我军士气”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            17,
+            18
+          ],
+          "term": "怠",
+          "point_type": "huoyong",
+          "correct_translation": "使……松懈、怠慢",
+          "distractors": [
+            "懒惰",
+            "怠慢",
+            "懈怠"
+          ],
+          "note": "形容词使动用法，译为“使敌军松懈”。"
+        }
+      ],
+      "source": {
+        "work": "左传·桓公八年",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "季梁请下之，弗许而后战，所以怒我而怠寇也。",
+      "audio_key": "d_trans_zuozhuan_007",
+      "verified": true
+    }
+  ]
+}

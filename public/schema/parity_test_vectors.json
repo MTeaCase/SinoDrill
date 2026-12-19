@@ -646,5 +646,233 @@
         "expected_used_hint_penalty": true
       }
     ]
+  },
+  "v1_3_0_vectors": {
+    "description": "Shared golden vectors for SinoDrill v1.3.0 (daily FSRS >=1d + retry, Learn->Practice next-day bridge, exam scope filtering, comprehensive mode mixing, scoring-point translation, cultural knowledge, 14 deterministic badges, and extra-exam-v2 subtitle).",
+    "daily_fsrs_interval_cases": [
+      {
+        "id": "again_schedules_1_day_and_requeues_once",
+        "rating": 1,
+        "is_retry": false,
+        "expected_min_scheduled_days": 1,
+        "expected_append_session_retry": true,
+        "expected_write_review_log": true
+      },
+      {
+        "id": "retry_pass_does_not_duplicate_log",
+        "rating": 3,
+        "is_retry": true,
+        "expected_append_session_retry": false,
+        "expected_write_review_log": false
+      },
+      {
+        "id": "good_on_new_card_schedules_at_least_1_day",
+        "rating": 3,
+        "is_retry": false,
+        "expected_min_scheduled_days": 1,
+        "expected_interval_label_excludes": ["分钟", "小时"]
+      }
+    ],
+    "study_learn_bridge_cases": [
+      {
+        "id": "learn_at_2330_cst_due_next_day_0400_cst",
+        "learnedAtUtcIso": "2026-12-18T15:30:00Z",
+        "action": "learn_tomorrow",
+        "expectedDueUtcIso": "2026-12-18T20:00:00Z",
+        "expectedStability": 1.0,
+        "expectedScheduledDays": 1,
+        "note": "UTC 15:30 = 北京时间 12-18 23:30，次日学习日起点为北京时间 12-19 04:00 = UTC 12-18T20:00:00Z。"
+      },
+      {
+        "id": "learn_at_0100_cst_still_previous_study_day",
+        "learnedAtUtcIso": "2026-12-18T17:00:00Z",
+        "action": "learn_tomorrow",
+        "expectedDueUtcIso": "2026-12-18T20:00:00Z",
+        "expectedStability": 1.0,
+        "expectedScheduledDays": 1,
+        "note": "北京时间 12-19 01:00 仍属于 12-18 学习日（04:00 切日），次学习日 04:00 同样为北京时间 12-19 04:00。"
+      },
+      {
+        "id": "skip_familiar_sets_7_day_mastery",
+        "learnedAtUtcIso": "2026-12-18T12:00:00Z",
+        "action": "skip_familiar",
+        "expectedStability": 7.0,
+        "expectedScheduledDays": 7
+      }
+    ],
+    "exam_scope_filtering_cases": [
+      {
+        "id": "auto_stage_follows_junior_wordbook",
+        "active_wordbook_stage": "junior",
+        "pref": { "stage": "auto", "scope": "all" },
+        "expected_effective_stage": "junior",
+        "drills": [
+          { "drill_id": "d_dict_1", "stage_tags": ["junior", "g7a"], "is_textbook": true, "textbook_volume": "g7a" },
+          { "drill_id": "d_dict_2", "stage_tags": ["senior", "hs_req1"], "is_textbook": true, "textbook_volume": "hs_req1" }
+        ],
+        "expected_matched_ids": ["d_dict_1"]
+      },
+      {
+        "id": "volume_filter_matches_hs_req1_only",
+        "active_wordbook_stage": "senior",
+        "pref": { "stage": "senior", "scope": "hs_req1" },
+        "expected_effective_stage": "senior",
+        "drills": [
+          { "drill_id": "d_punct_1", "stage_tags": ["senior", "hs_req1"], "is_textbook": true, "textbook_volume": "hs_req1" },
+          { "drill_id": "d_punct_2", "stage_tags": ["senior", "hs_req2"], "is_textbook": true, "textbook_volume": "hs_req2" },
+          { "drill_id": "d_punct_3", "stage_tags": ["senior"], "is_textbook": false, "textbook_volume": null }
+        ],
+        "expected_matched_ids": ["d_punct_1"]
+      },
+      {
+        "id": "extracurricular_filter_matches_non_textbook",
+        "active_wordbook_stage": "senior",
+        "pref": { "stage": "senior", "scope": "extracurricular" },
+        "expected_effective_stage": "senior",
+        "drills": [
+          { "drill_id": "d_trans_1", "stage_tags": ["senior", "hs_req1"], "is_textbook": true, "textbook_volume": "hs_req1" },
+          { "drill_id": "d_trans_2", "stage_tags": ["senior"], "is_textbook": false, "textbook_volume": null }
+        ],
+        "expected_matched_ids": ["d_trans_2"]
+      },
+      {
+        "id": "culture_category_filter",
+        "active_wordbook_stage": "senior",
+        "pref": { "stage": "all", "scope": "cat:official" },
+        "expected_effective_stage": "all",
+        "drills": [
+          { "drill_id": "d_cult_1", "stage_tags": ["senior"], "category": "official", "is_textbook": true, "textbook_volume": "hs_req2" },
+          { "drill_id": "d_cult_2", "stage_tags": ["junior"], "category": "calendar", "is_textbook": true, "textbook_volume": "g8a" }
+        ],
+        "expected_matched_ids": ["d_cult_1"]
+      }
+    ],
+    "translation_grading_cases": [
+      {
+        "id": "blank_mode_all_correct_fast_easy",
+        "sub_mode": "blanks",
+        "total_points": 3,
+        "wrong_points": 0,
+        "used_hint": false,
+        "elapsed_ms": 18000,
+        "expected_is_correct": true,
+        "expected_rating": 4
+      },
+      {
+        "id": "blank_mode_1_wrong_of_3_hard",
+        "sub_mode": "blanks",
+        "total_points": 3,
+        "wrong_points": 1,
+        "used_hint": false,
+        "elapsed_ms": 20000,
+        "expected_is_correct": false,
+        "expected_rating": 2
+      },
+      {
+        "id": "blank_mode_1_wrong_of_2_again",
+        "sub_mode": "blanks",
+        "total_points": 2,
+        "wrong_points": 1,
+        "used_hint": false,
+        "elapsed_ms": 15000,
+        "expected_is_correct": false,
+        "expected_rating": 1
+      },
+      {
+        "id": "self_eval_full_hit_good",
+        "sub_mode": "self_eval",
+        "total_checklist": 4,
+        "checked_count": 4,
+        "used_hint": false,
+        "elapsed_ms": 38000,
+        "expected_is_correct": true,
+        "expected_rating": 3
+      },
+      {
+        "id": "self_eval_75pct_hard",
+        "sub_mode": "self_eval",
+        "total_checklist": 4,
+        "checked_count": 3,
+        "used_hint": false,
+        "elapsed_ms": 25000,
+        "expected_is_correct": false,
+        "expected_rating": 2
+      },
+      {
+        "id": "self_eval_50pct_again",
+        "sub_mode": "self_eval",
+        "total_checklist": 4,
+        "checked_count": 2,
+        "used_hint": false,
+        "elapsed_ms": 20000,
+        "expected_is_correct": false,
+        "expected_rating": 1
+      }
+    ],
+    "culture_grading_cases": [
+      {
+        "id": "culture_correct_fast_easy",
+        "is_correct_option": true,
+        "used_hint": false,
+        "elapsed_ms": 8000,
+        "expected_is_correct": true,
+        "expected_rating": 4
+      },
+      {
+        "id": "culture_correct_with_hint_hard",
+        "is_correct_option": true,
+        "used_hint": true,
+        "elapsed_ms": 9000,
+        "expected_is_correct": true,
+        "expected_rating": 2
+      },
+      {
+        "id": "culture_wrong_again",
+        "is_correct_option": false,
+        "used_hint": false,
+        "elapsed_ms": 7000,
+        "expected_is_correct": false,
+        "expected_rating": 1
+      }
+    ],
+    "badge_unlock_cases": [
+      {
+        "id": "mid_progress_learner",
+        "metrics": {
+          "max_streak_days": 8,
+          "mastered_core_senses": 105,
+          "engaged_passages": 6,
+          "resolved_mistakes": 20,
+          "mastered_punctuation_drills": 30,
+          "mastered_dictation_drills": 12,
+          "mastered_translation_and_culture_drills": 45
+        },
+        "expected_unlocked_ids": [
+          "streak_1",
+          "streak_7",
+          "vocab_20",
+          "vocab_100",
+          "read_5",
+          "mistakes_20",
+          "punct_30",
+          "trans_cult_40"
+        ],
+        "expected_unlocked_count": 8
+      }
+    ],
+    "v130_pack_subtitle_cases": [
+      {
+        "id": "extra_exam_v2_pack",
+        "counts_preview": {
+          "entries": 0,
+          "passages": 0,
+          "punctuation_drills": 0,
+          "dictation_drills": 0,
+          "translation_drills": 250,
+          "culture_drills": 250
+        },
+        "expected_counts_label": "250 道翻译 · 250 道常识"
+      }
+    ]
   }
 }

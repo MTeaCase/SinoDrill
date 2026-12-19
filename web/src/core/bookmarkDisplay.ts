@@ -1,11 +1,13 @@
 import type {
   BookmarkRecord,
+  CultureDrill,
   DictationDrill,
   Entry,
   GrammarDrill,
   Passage,
   PunctuationDrill,
   Sense,
+  TranslationDrill,
 } from '@/types/contracts';
 
 export interface BookmarkLookupMaps {
@@ -15,6 +17,8 @@ export interface BookmarkLookupMaps {
   grammarMap: Map<string, GrammarDrill>;
   punctMap: Map<string, PunctuationDrill>;
   dictMap: Map<string, DictationDrill>;
+  transMap?: Map<string, TranslationDrill>;
+  cultMap?: Map<string, CultureDrill>;
 }
 
 export interface FormattedBookmarkDisplay {
@@ -78,6 +82,16 @@ export function formatBookmarkDisplay(
       badge = '默写';
       title = d ? d.quote_text : '收藏默写名句（专项题库未安装）';
       subtitle = d ? `《${d.source.work}》` : '';
+    } else if (bm.target_id.startsWith('d_trans_')) {
+      const d = maps.transMap?.get(bm.target_id);
+      badge = '翻译';
+      title = d ? d.source_text : '收藏翻译题（专项包未安装）';
+      subtitle = d ? `《${d.source.work}》` : '';
+    } else if (bm.target_id.startsWith('d_cult_')) {
+      const d = maps.cultMap?.get(bm.target_id);
+      badge = '常识';
+      title = d ? d.term : '收藏文化常识（专项包未安装）';
+      subtitle = d ? d.summary : '';
     } else {
       const d = maps.grammarMap.get(bm.target_id);
       badge = '语法';

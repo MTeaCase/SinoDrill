@@ -72,6 +72,8 @@ export interface PackCountsPreviewInput {
   passages?: number;
   punctuation_drills?: number;
   dictation_drills?: number;
+  translation_drills?: number;
+  culture_drills?: number;
 }
 
 /**
@@ -95,8 +97,80 @@ export function formatPackCountsSubtitle(
   if ((countsPreview.dictation_drills ?? 0) > 0) {
     parts.push(`${Number(countsPreview.dictation_drills).toLocaleString('en-US')} 道默写`);
   }
+  if ((countsPreview.translation_drills ?? 0) > 0) {
+    parts.push(`${Number(countsPreview.translation_drills).toLocaleString('en-US')} 道翻译`);
+  }
+  if ((countsPreview.culture_drills ?? 0) > 0) {
+    parts.push(`${Number(countsPreview.culture_drills).toLocaleString('en-US')} 道常识`);
+  }
   return parts.join(' · ');
 }
+
+export const CULTURE_CATEGORY_LABELS: Record<string, string> = {
+  official: '官职任免',
+  etiquette: '称谓礼俗',
+  exam: '科举教育',
+  calendar: '天文历法',
+  geography: '地理疆域',
+  kinship: '宗法器物',
+};
+
+export const CULTURE_CATEGORIES_ORDER = [
+  'official',
+  'etiquette',
+  'exam',
+  'calendar',
+  'geography',
+  'kinship',
+] as const;
+
+export const POINT_TYPE_LABELS: Record<string, string> = {
+  shici: '实词',
+  xuci: '虚词',
+  huoyong: '词类活用',
+  jushi: '特殊句式',
+  gujin: '古今异义',
+  tongjia: '通假字',
+  pianyi: '偏义复词',
+};
+
+export const EXERCISE_MODE_LABELS: Record<string, string> = {
+  context_choice: '语境选义',
+  same_char_compare: '同字辨析',
+  grammar_drill: '虚词与句式',
+  punctuation_drill: '文言断句',
+  dictation_drill: '名句默写',
+  translation_drill: '句子翻译',
+  culture_drill: '文化常识',
+  study_learn: '卡片精学',
+};
+
+export const EXERCISE_MODE_SHORT_LABELS: Record<string, string> = {
+  vocab: '字词',
+  mixed: '字词',
+  context_choice: '选义',
+  same_char_compare: '辨析',
+  grammar_drill: '语法',
+  punctuation_drill: '断句',
+  dictation_drill: '默写',
+  translation_drill: '翻译',
+  culture_drill: '常识',
+};
+
+export function getCultureCategoryLabel(category: string): string {
+  return CULTURE_CATEGORY_LABELS[category] ?? category;
+}
+
+export function getPointTypeLabel(pointType: string): string {
+  return POINT_TYPE_LABELS[pointType] ?? pointType;
+}
+
+export function getExerciseModeLabel(mode: string): string {
+  return EXERCISE_MODE_LABELS[mode] ?? mode;
+}
+
+export const JUNIOR_VOLUMES = ['g7a', 'g7b', 'g8a', 'g8b', 'g9a', 'g9b'] as const;
+export const SENIOR_VOLUMES = ['hs_req1', 'hs_req2', 'hs_opt1', 'hs_opt2', 'hs_opt3'] as const;
 
 const ANNOTATION_STYLE_TRANSLATION_RE = /^（[^）]+）\s*/;
 

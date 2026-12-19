@@ -37,8 +37,8 @@
     },
     "fsrs_config_version": {
       "type": "string",
-      "const": "fsrs-6-v1",
-      "description": "Matches fsrs_config.json fsrs_config_version to guarantee Web <-> Android schedule parity."
+      "enum": ["fsrs-6-v1", "fsrs-6-v2-daily"],
+      "description": "Matches fsrs_config.json fsrs_config_version (v1.3.0 accepts both legacy fsrs-6-v1 and daily fsrs-6-v2-daily backups)."
     },
     "settings": {
       "$ref": "#/$defs/UserSettings"
@@ -125,6 +125,69 @@
             { "type": "null" }
           ],
           "description": "Optional v1.2 countdown target (Zhongkao / Gaokao / custom exam date). Optional so pre-v1.2 backups remain 100% valid."
+        },
+        "showFsrsRatingBar": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optional v1.3.0 toggle controlling whether the 4-button manual review difficulty bar appears after answering."
+        },
+        "dailyMixedExamPerMode": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15,
+          "default": 3,
+          "description": "Optional v1.3.0 number of drills mixed per enabled exam mode in Comprehensive Mode."
+        },
+        "mixedSessionModules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "vocab_core",
+              "punctuation_drill",
+              "dictation_drill",
+              "translation_drill",
+              "culture_drill"
+            ]
+          },
+          "description": "Optional v1.3.0 selected modules in Comprehensive Mode."
+        },
+        "examScopes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "punctuation_drill": { "$ref": "#/$defs/ExamScopePref" },
+            "dictation_drill": { "$ref": "#/$defs/ExamScopePref" },
+            "translation_drill": { "$ref": "#/$defs/ExamScopePref" },
+            "culture_drill": { "$ref": "#/$defs/ExamScopePref" }
+          },
+          "description": "Optional v1.3.0 per-mode stage/volume/category filters."
+        },
+        "privacyAcceptedVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "Optional v1.3.0 privacy policy consent version."
+        }
+      }
+    },
+    "ExamScopePref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "scope"],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": ["auto", "all", "junior", "senior"]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "genre": {
+          "type": "string",
+          "enum": ["all", "prose", "poetry"]
         }
       }
     },
@@ -263,7 +326,10 @@
             "same_char_compare",
             "grammar_drill",
             "punctuation_drill",
-            "dictation_drill"
+            "dictation_drill",
+            "translation_drill",
+            "culture_drill",
+            "study_learn"
           ]
         },
         "sentence_id": {

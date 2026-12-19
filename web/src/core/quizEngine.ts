@@ -1,5 +1,6 @@
 import { formatIdsStructure, normalizeDisplayCjk } from './unicode';
 import type {
+  CultureDrill,
   DictationDrill,
   DrillFsrsState,
   Entry,
@@ -10,6 +11,7 @@ import type {
   Sense,
   SenseFsrsState,
   Sentence,
+  TranslationDrill,
   Wordbook,
 } from '@/types/contracts';
 
@@ -19,6 +21,7 @@ export interface QueuedStudyItem {
   entryId?: string;
   bucket: 'learning' | 'review' | 'new';
   mode: ExerciseMode;
+  isRetry?: boolean;
 }
 
 export interface ContextChoiceQuestion {
@@ -80,13 +83,25 @@ export interface DictationDrillQuestion {
   drill: DictationDrill;
 }
 
+export interface TranslationDrillQuestion {
+  mode: 'translation_drill';
+  drill: TranslationDrill;
+}
+
+export interface CultureDrillQuestion {
+  mode: 'culture_drill';
+  drill: CultureDrill;
+}
+
 export type BuiltQuestion =
   | ContextChoiceQuestion
   | SameCharCompare4ChoiceQuestion
   | SameCharCompareBinaryQuestion
   | GrammarDrillQuestion
   | PunctuationDrillQuestion
-  | DictationDrillQuestion;
+  | DictationDrillQuestion
+  | TranslationDrillQuestion
+  | CultureDrillQuestion;
 
 /** Deterministic FNV-1a 32-bit hash for reproducible mode selection and sorting */
 export function deterministicHash(input: string): number {
@@ -149,7 +164,13 @@ export function buildDailySessionQueue(input: QueueBuilderInput): QueueStats {
   const todayReviewIds = new Set<string>();
 
   for (const log of input.reviewLogs) {
-    if (log.exercise_mode === 'punctuation_drill' || log.exercise_mode === 'dictation_drill') {
+    if (
+      log.exercise_mode === 'punctuation_drill' ||
+      log.exercise_mode === 'dictation_drill' ||
+      log.exercise_mode === 'translation_drill' ||
+      log.exercise_mode === 'culture_drill' ||
+      log.exercise_mode === 'study_learn'
+    ) {
       continue;
     }
     const t = new Date(log.reviewed_at).getTime();
@@ -729,10 +750,11 @@ export function updateRecentSentenceIds(
 }
 
 /**
- * Independent FSRS-6 daily queue builder for v1.2 Punctuation & Dictation drills (`drill_states`).
+ * Independent daily FSRS queue builder for exam drills (`drill_states`):
+ * punctuation, dictation, translation, and culture drills.
  */
 export function buildExamDrillSessionQueue(params: {
-  mode: 'punctuation_drill' | 'dictation_drill';
+  mode: 'punctuation_drill' | 'dictation_drill' | 'translation_drill' | 'culture_drill';
   drillIds: string[];
   drillStatesById: Map<string, DrillFsrsState>;
   reviewLogs: ReviewLogRecord[];

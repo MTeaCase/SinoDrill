@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
-  ArrowLeft,
+  Bookmark,
   CalendarClock,
+  ChevronRight,
   Cloud,
   CloudDownload,
   CloudUpload,
@@ -11,7 +12,9 @@ import {
   Download,
   ExternalLink,
   KeyRound,
+  Library,
   RefreshCw,
+  ShieldCheck,
   Smartphone,
   Upload,
 } from 'lucide-react';
@@ -37,12 +40,13 @@ import {
 import { computeExamCountdown } from '@/core/mistakesAndCountdown';
 import { db } from '@/db/schema';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
-import type { ExamGoal, ExamType } from '@/types/contracts';
+import type { ExamGoal, ExamType, UserSettings } from '@/types/contracts';
 
 export function SettingsPage() {
-  const navigate = useNavigate();
   const { registry, installPack } = usePackBootstrap();
   const settings = useLiveQuery(() => db.settings.get('user'), []);
+  const bookmarksCount = useLiveQuery(() => db.bookmarks.count(), []);
+  const installedPacksCount = useLiveQuery(() => db.installed_packs.count(), []);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [importMode, setImportMode] = useState<BackupImportMode>('smart_merge');
@@ -85,7 +89,7 @@ export function SettingsPage() {
     void loadAndroidRelease();
   }, []);
 
-  const updateSetting = async (patch: Record<string, unknown>) => {
+  const updateSetting = async (patch: Partial<UserSettings>) => {
     await db.settings.update('user', patch);
   };
 
@@ -272,20 +276,67 @@ export function SettingsPage() {
   };
 
   return (
-    <AppShell hideBottomNav>
-      <header className="px-4 py-3 flex items-center gap-3 border-b border-[var(--sd-divider)]">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          aria-label="返回"
-          className="w-10 h-10 flex items-center justify-center"
-        >
-          <ArrowLeft className="w-5 h-5" />
-        </button>
-        <h1 className="text-lg font-bold font-reading">设置与跨端数据备份</h1>
+    <AppShell wideDesktop>
+      <header className="px-4 sm:px-6 pt-5 pb-3 border-b border-[var(--sd-divider)]">
+        <h1 className="text-xl sm:text-2xl font-bold font-reading tracking-tight">我的</h1>
+        <p className="text-xs text-[var(--sd-text-muted)] mt-0.5">
+          词书管理、学习偏好、备份同步与隐私说明
+        </p>
       </header>
 
-      <main className="px-4 py-4 space-y-5">
+      <main className="px-4 sm:px-6 py-4 space-y-5 max-w-[760px]">
+        {/* Quick Entry Grid: Packs & Bookmarks & Privacy */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <Link
+            to="/packs"
+            className="p-3.5 bg-[var(--sd-surface)] border border-[var(--sd-border)] hover:border-[var(--sd-primary)] flex items-center justify-between gap-2"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Library className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-semibold truncate">词书与离线包</div>
+                <div className="text-[11px] text-[var(--sd-text-muted)]">
+                  已下载 {installedPacksCount ?? 0} 个资源包
+                </div>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[var(--sd-text-muted)] shrink-0" />
+          </Link>
+
+          <Link
+            to="/bookmarks"
+            className="p-3.5 bg-[var(--sd-surface)] border border-[var(--sd-border)] hover:border-[var(--sd-primary)] flex items-center justify-between gap-2"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Bookmark className="w-4 h-4 text-[var(--sd-accent-seal)] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-semibold truncate">生词收藏夹</div>
+                <div className="text-[11px] text-[var(--sd-text-muted)]">
+                  共 {bookmarksCount ?? 0} 条收藏
+                </div>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[var(--sd-text-muted)] shrink-0" />
+          </Link>
+
+          <Link
+            to="/privacy"
+            className="p-3.5 bg-[var(--sd-surface)] border border-[var(--sd-border)] hover:border-[var(--sd-primary)] flex items-center justify-between gap-2"
+            style={{ borderRadius: 'var(--sd-radius-md)' }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <ShieldCheck className="w-4 h-4 text-[var(--sd-secondary)] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-semibold truncate">隐私与许可</div>
+                <div className="text-[11px] text-[var(--sd-text-muted)]">离线优先 · GPL-3.0</div>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[var(--sd-text-muted)] shrink-0" />
+          </Link>
+        </section>
+
         <ThemeSwitcherCard />
 
         {/* Study & TTS Settings */}
@@ -336,7 +387,7 @@ export function SettingsPage() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-sm">
-                <span>系统 TTS 语速</span>
+                <span>原句朗读语速</span>
                 <span className="tabular-nums font-semibold text-[var(--sd-primary)]">
                   {settings.ttsRate.toFixed(2)}x
                 </span>
@@ -354,9 +405,24 @@ export function SettingsPage() {
 
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <div>
-                <div className="text-sm">复习时间随机微调</div>
+                <div className="text-sm">答题后显示四档难度微调条</div>
                 <div className="text-xs text-[var(--sd-text-muted)]">
-                  开启后会在到期日附近轻微随机打散，防止集中堆积（默认关闭以保持双端调度一致）
+                  默认关闭，作答后自动计入复习计划；开启后可手动调整重来、困难、良好、简单
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                checked={Boolean(settings.showFsrsRatingBar)}
+                onChange={(e) => void updateSetting({ showFsrsRatingBar: e.target.checked })}
+                className="w-5 h-5 accent-[var(--sd-primary)]"
+              />
+            </label>
+
+            <label className="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <div className="text-sm">复习日期随机微调</div>
+                <div className="text-xs text-[var(--sd-text-muted)]">
+                  把同天到期的复习分散到相近日期，避免单日扎堆
                 </div>
               </div>
               <input
@@ -600,12 +666,12 @@ export function SettingsPage() {
             </div>
           </div>
 
-          {(syncUpdatedAt || syncEtag) && (
+          {syncUpdatedAt && (
             <div className="text-[11px] text-[var(--sd-text-muted)] flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--sd-divider)]">
               <span>
-                最近同步：{syncUpdatedAt ? new Date(syncUpdatedAt).toLocaleString('zh-CN') : '—'}
+                最近同步：{new Date(syncUpdatedAt).toLocaleString('zh-CN')}
               </span>
-              {syncEtag && <span className="font-mono-tabular">ETag: {syncEtag}</span>}
+              {syncEtag && <span>已记录本地版本</span>}
             </div>
           )}
 

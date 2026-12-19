@@ -1,0 +1,1429 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_008",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_eti_bihui",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "避讳",
+      "summary": "古代说话或行文时避免直呼或直写君主、尊长名字的礼俗。常用改字（如汉文帝名恒，改“恒山”为“常山”）、缺笔或改读音等方式避讳。",
+      "prompt": "下列关于古代礼俗常识“避讳”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "避讳主要有改字、缺笔、空字或改变读音等常见方法。",
+          "is_correct": false,
+          "item_note": "正确。古籍刻本常以缺末笔或换同义字来避君父之讳。"
+        },
+        {
+          "key": "B",
+          "text": "避讳只要求平民百姓避皇帝名讳，绝不涉及家族长辈。",
+          "is_correct": true,
+          "item_note": "错误！避讳分“国讳”与“家讳”，私下也须避祖先尊长名。"
+        },
+        {
+          "key": "C",
+          "text": "汉代因避汉文帝刘恒名讳，曾将“恒山”改称为“常山”。",
+          "is_correct": false,
+          "item_note": "正确。这是古代因国讳更改地名与常用词的典型例子。"
+        },
+        {
+          "key": "D",
+          "text": "唐代因避太宗李世民之讳，常将“世”改写为“代”或“叶”。",
+          "is_correct": false,
+          "item_note": "正确。例如《观世音》在唐代常省称或改称为“观音”。"
+        }
+      ],
+      "explanation": "古代避讳包括“国讳”（避君主及皇家祖先之名）、“家讳”（避父母祖辈之名）和“圣人讳”（如避孔子之名）。B 项说“绝不涉及家族长辈”违背史实，历史上如李贺因父名晋肃而被劝勿考进士就是著名家讳事例。",
+      "mnemonic_tip": "国讳君王家讳亲，改字缺笔避直呼。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "避讳",
+      "audio_key": "d_cult_eti_bihui",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_humingtenglu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "糊名誊录",
+      "summary": "宋代完善并沿用至明清的科举防舞弊制度。“糊名”（又称弥封）指遮盖试卷上的考生姓名籍贯；“誊录”指派专人另行抄写考卷，防止考官辨认笔迹徇私。",
+      "prompt": "下列对古代科举制度“糊名誊录”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "把中举考生名单刻在石碑上以供全国士子瞻仰学习。",
+          "is_correct": false,
+          "item_note": "错误。糊名誊录是阅卷防弊措施，非刻碑扬名。"
+        },
+        {
+          "key": "B",
+          "text": "考生在交卷前须先将自己的文章背诵一遍交给考官核对。",
+          "is_correct": false,
+          "item_note": "错误。古代考场并无交卷前背诵文章的制度。"
+        },
+        {
+          "key": "C",
+          "text": "遮盖姓名并由专人重抄考卷，防止考官徇私舞弊。",
+          "is_correct": true,
+          "item_note": "正确。糊名隐去姓名籍贯，誊录消除笔迹辨认风险。"
+        },
+        {
+          "key": "D",
+          "text": "专门用于核查考生家世出身和三代清白的政审登记制度。",
+          "is_correct": false,
+          "item_note": "错误。这是考前报名审查，不是阅卷时的糊名誊录。"
+        }
+      ],
+      "explanation": "为保证科举公平，宋代先后推行“糊名”（弥封）与“誊录”法。糊名即遮住考卷姓名与籍贯；誊录即用朱笔把考生墨卷重抄一遍交考官评阅，从而杜绝考官凭姓名或笔迹暗中关照熟人。",
+      "mnemonic_tip": "糊名藏姓名，誊录换笔迹，双防保公平。",
+      "source": {
+        "work": "宋史·选举志",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "誊",
+          "pinyin": "téng"
+        }
+      ],
+      "tts_text": "糊名腾录",
+      "audio_key": "d_cult_exm_humingtenglu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_huanghun",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "黄昏",
+      "summary": "古代十二时辰之一，又称“日夕”“日暮”，对应十二地支中的戌时，相当于现代时间的晚间19时至21时。此时太阳已落，天色昏暗，万物朦胧。",
+      "prompt": "下列对古代时辰常识“黄昏”对应时间的解说，正确的一项是？",
+      "context_sentence": "奄奄黄昏后，寂寂人定初。",
+      "highlight_span": [2, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "对应申时，即现代时间的下午15时至17时。",
+          "is_correct": false,
+          "item_note": "错误。下午15时至17时是申时，古称“日昳”或“晡时”。"
+        },
+        {
+          "key": "B",
+          "text": "对应酉时，即现代时间的傍晚17时至19时。",
+          "is_correct": false,
+          "item_note": "错误。17时至19时是酉时，古称“日入”。"
+        },
+        {
+          "key": "C",
+          "text": "对应亥时，即现代时间的晚间21时至23时。",
+          "is_correct": false,
+          "item_note": "错误。21时至23时是亥时，古称“人定”。"
+        },
+        {
+          "key": "D",
+          "text": "对应戌时，即现代时间的晚间19时至21时。",
+          "is_correct": true,
+          "item_note": "正确。黄昏对应戌时，紧接在日入（酉）之后。"
+        }
+      ],
+      "explanation": "古代十二时辰中，傍晚至深夜顺序为：日入（酉时，17—19时）、黄昏（戌时，19—21时）、人定（亥时，21—23时）、夜半（子时，23—1时）。《孔雀东南飞》“奄奄黄昏后，寂寂人定初”正按时间先后写夜景。",
+      "mnemonic_tip": "黄昏戌时七到九，人定亥时九十一。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "奄奄黄昏后，寂寂人定初。",
+      "audio_key": "d_cult_cal_huanghun",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_fuzhouxian",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "府州县",
+      "summary": "明清时期省以下三级地方行政区划的统称。通常省下辖府、直隶州，府下辖散州与县；县是古代历朝历代长期保持稳定的最基层行政单位。",
+      "prompt": "下列对古代地方政区常识“府州县”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "明清省下常见的地方行政层级，其中“县”是最基层单位。",
+          "is_correct": true,
+          "item_note": "正确。省下辖府州，府下辖县，县是最稳固的基层政区。"
+        },
+        {
+          "key": "B",
+          "text": "秦朝统一六国后在全国首次推行的三级行政区划名称。",
+          "is_correct": false,
+          "item_note": "错误。秦朝推行郡县两级制，当时还没有“府”这一级。"
+        },
+        {
+          "key": "C",
+          "text": "清代军机处内部负责起草诏令的三个秘书办事处。",
+          "is_correct": false,
+          "item_note": "错误。府州县是地方行政区划，不是中央军机处科室。"
+        },
+        {
+          "key": "D",
+          "text": "专指古代边境少数民族聚居区的军事防御堡垒名称。",
+          "is_correct": false,
+          "item_note": "错误。府州县是全国普遍设置的地方行政区划。"
+        }
+      ],
+      "explanation": "明清时期地方行政体系一般为省—府（直隶州）—县（散州），府的长官称知府，州的长官称知州，县的长官称知县。其中“县”自秦汉沿袭至现代，是最稳定持久的基层行政区。",
+      "mnemonic_tip": "明清省下府州县，知府知州与知县。",
+      "source": {
+        "work": "明史·地理志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "府州县",
+      "audio_key": "d_cult_geo_fuzhouxian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_cancheng",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "骖乘",
+      "summary": "古代乘车礼制中，在车右侧陪坐、负责护卫或警戒的随从人员，又称“车右”。一般尊者居左，御者居中，骖乘居右。如《鸿门宴》中的樊哙即刘邦的骖乘。",
+      "prompt": "下列关于古代礼制常识“骖乘”的表述，不正确的一项是？",
+      "context_sentence": "沛公之参乘樊哙者也。",
+      "highlight_span": [3, 5],
+      "options": [
+        {
+          "key": "A",
+          "text": "“骖乘”又称“车右”，在古代马车中多位于右侧陪乘。",
+          "is_correct": false,
+          "item_note": "正确。古代乘车通常尊者在左，御者居中，骖乘在右。"
+        },
+        {
+          "key": "B",
+          "text": "骖乘是车上地位最尊贵的位置，只有君主本人才能坐。",
+          "is_correct": true,
+          "item_note": "错误！乘车以左侧为尊，君主居左，右侧骖乘是警卫随从。"
+        },
+        {
+          "key": "C",
+          "text": "骖乘多由勇武忠诚的武士担任，负责警卫主人的安全。",
+          "is_correct": false,
+          "item_note": "正确。如《鸿门宴》中猛将樊哙即担任刘邦的骖乘。"
+        },
+        {
+          "key": "D",
+          "text": "“骖乘”在古籍中也写作“参乘”，读音为 cān shèng。",
+          "is_correct": false,
+          "item_note": "正确。“骖”通“参”，此处“乘”指兵车，读 shèng。"
+        }
+      ],
+      "explanation": "古代礼制乘车三人同行时，左侧最尊，供主君或贵宾坐；居中者负责驾车（御者）；右侧供护卫随从陪坐，称为“骖乘”（车右）。B 项把护卫随从的位置误说成君主尊位。",
+      "mnemonic_tip": "左尊中御右骖乘，樊哙车右护刘邦。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "参",
+          "pinyin": "cān"
+        },
+        {
+          "index": 4,
+          "char": "乘",
+          "pinyin": "shèng"
+        }
+      ],
+      "tts_text": "沛公之餐胜樊哙者也。",
+      "audio_key": "d_cult_kin_cancheng",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_zhuo",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "擢",
+      "summary": "古代官职变动术语，意为提拔、选拔升迁，如“擢升”“超擢”（越级提拔）。文言传记中常与“迁”“陟”等表示升官的词连用或对举。",
+      "prompt": "下列对古代官职任免术语“擢”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "官员因年老体弱主动上书请求退休还乡。",
+          "is_correct": false,
+          "item_note": "错误。官员辞官退休称“致仕”“乞骸骨”，非“擢”。"
+        },
+        {
+          "key": "B",
+          "text": "官员因犯过错被降职并贬往边远荒凉地区。",
+          "is_correct": false,
+          "item_note": "错误。降职贬官称“贬”“谪”“左迁”，不是“擢”。"
+        },
+        {
+          "key": "C",
+          "text": "提拔、选拔任用官员，常指较快或破格升迁。",
+          "is_correct": true,
+          "item_note": "正确。“擢”本义为抽拔，引申为提拔重用、升官。"
+        },
+        {
+          "key": "D",
+          "text": "官员在父母去世后辞去职务回家守丧三年。",
+          "is_correct": false,
+          "item_note": "错误。辞官回家守丧称为“丁忧”，与“擢”无关。"
+        }
+      ],
+      "explanation": "“擢”（读 zhuó）本义为抽拔，在古代官制用语中专指提拔、升迁，常见搭配有“擢升”“擢用”“超擢”（越级破格提拔）。与此相反的降黜词汇有“黜、贬、谪、左迁”。",
+      "mnemonic_tip": "擢即抽拔升官职，超擢便是破格升。",
+      "source": {
+        "work": "汉书",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "擢",
+          "pinyin": "zhuó"
+        }
+      ],
+      "tts_text": "卓",
+      "audio_key": "d_cult_off_zhuo",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zhen",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "朕",
+      "summary": "先秦时期是通用的第一人称代词，不论尊卑人人皆可用，意为“我”“我的”（如《离骚》“朕皇考曰伯庸”）。自秦始皇统一六国后，才规定专作皇帝自称。",
+      "prompt": "下列对古代称谓常识“朕”的解说，正确的一项是？",
+      "context_sentence": "朕皇考曰伯庸。",
+      "highlight_span": [0, 1],
+      "options": [
+        {
+          "key": "A",
+          "text": "从夏商周开始，就一直是天子独享的专属自称。",
+          "is_correct": false,
+          "item_note": "错误。先秦“朕”上下通用，秦始皇以后才归皇帝专用。"
+        },
+        {
+          "key": "B",
+          "text": "屈原在《离骚》中自称“朕”，说明他当时已称帝。",
+          "is_correct": false,
+          "item_note": "错误。屈原是楚国臣子，战国时“朕”仍是普通自称“我”。"
+        },
+        {
+          "key": "C",
+          "text": "唐宋以后大臣上奏皇帝时，仍可自称“朕”以示尊敬。",
+          "is_correct": false,
+          "item_note": "错误。秦汉以后大臣只能自称“臣”，僭称“朕”属大罪。"
+        },
+        {
+          "key": "D",
+          "text": "先秦人人可用作“我”，秦始皇统一后专作皇帝自称。",
+          "is_correct": true,
+          "item_note": "正确。这是“朕”词义范围缩小、专属化的典型演变。"
+        }
+      ],
+      "explanation": "“朕”在先秦时代是普通的第一人称代词“我、我的”，如屈原《离骚》中说“朕皇考曰伯庸”。公元前221年秦始皇统一天下后，规定天子自称“朕”，从此成为历代皇帝的专属自称。",
+      "mnemonic_tip": "先秦朕我人人用，始皇之后帝王专。",
+      "source": {
+        "work": "离骚（节选）",
+        "author": "屈原",
+        "dynasty": "战国",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "朕皇考曰伯庸。",
+      "audio_key": "d_cult_eti_zhen",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_chajuzhi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "察举制",
+      "summary": "两汉时期主要的选官制度。由地方郡国守相考察辖区人才的德行与才能，向朝廷推荐（称“察举”），常设科目有孝廉、茂才（秀才）、贤良方正等。",
+      "prompt": "下列关于古代选官制度“察举制”的表述，不正确的一项是？",
+      "context_sentence": "前太守臣逵察臣孝廉。",
+      "highlight_span": [5, 6],
+      "options": [
+        {
+          "key": "A",
+          "text": "察举制创立于隋唐时期，完全凭匿名书面考试录取进士。",
+          "is_correct": true,
+          "item_note": "错误！察举制盛行于汉代，重推荐而非科举匿名考试。"
+        },
+        {
+          "key": "B",
+          "text": "察举制由地方官考察并向朝廷举荐人才，经考核后任用。",
+          "is_correct": false,
+          "item_note": "正确。核心特征是“自下而上”的考察推荐机制。"
+        },
+        {
+          "key": "C",
+          "text": "“孝廉”是汉代察举制中最常见、最重要的常设科目之一。",
+          "is_correct": false,
+          "item_note": "正确。汉武帝时定下郡国每年荐举孝廉之制。"
+        },
+        {
+          "key": "D",
+          "text": "东汉末年察举制流弊渐显，曹魏时渐被九品中正制取代。",
+          "is_correct": false,
+          "item_note": "正确。古代选官大体经历察举→九品中正→科举的演变。"
+        }
+      ],
+      "explanation": "察举制是两汉时期的主要选官制度，特点是由地方官自下而上考察并举荐品行端正或有才能之士，常科有孝廉、秀才（茂才）等。隋唐创立并凭考试取士的是“科举制”。A 项混淆了察举制与科举制。",
+      "mnemonic_tip": "汉代察举重举荐，隋唐科举考诗文。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "前太守臣逵察臣孝廉。",
+      "audio_key": "d_cult_exm_chajuzhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_rending",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "人定",
+      "summary": "古代十二时辰之一，又称“定昏”“定夜”，对应十二地支中的亥时，相当于现代时间的晚间21时至23时。此时夜深人静，人们停止活动安歇入睡。",
+      "prompt": "下列关于古代时辰常识“人定”的表述，不正确的一项是？",
+      "context_sentence": "奄奄黄昏后，寂寂人定初。",
+      "highlight_span": [8, 10],
+      "options": [
+        {
+          "key": "A",
+          "text": "“人定”对应十二地支中的亥时，即现代时间的21时至23时。",
+          "is_correct": false,
+          "item_note": "正确。亥时称人定，意思是夜深人静、安歇定息之时。"
+        },
+        {
+          "key": "B",
+          "text": "“人定”专指清晨太阳刚刚升起、百官准备早朝的时段。",
+          "is_correct": true,
+          "item_note": "错误！太阳刚升起是“日出”（卯时），人定是夜间亥时。"
+        },
+        {
+          "key": "C",
+          "text": "“人定”排在“黄昏”（戌时）之后、“夜半”（子时）之前。",
+          "is_correct": false,
+          "item_note": "正确。顺序正是黄昏（19—21）→人定（21—23）→夜半（23—1）。"
+        },
+        {
+          "key": "D",
+          "text": "《孔雀东南飞》“寂寂人定初”正写出了夜晚静谧的气氛。",
+          "is_correct": false,
+          "item_note": "正确。诗句借寂静深夜烘托焦仲卿与刘兰芝的离愁别绪。"
+        }
+      ],
+      "explanation": "“人定”指夜深人静、人们停止活动开始安寝的时刻，对应亥时（21时至23时），位于黄昏（戌时）与夜半（子时）之间。清晨日出是卯时（5时至7时），B 项把早晚时段完全弄反。",
+      "mnemonic_tip": "黄昏戌后人定亥，二十一至二十三。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "奄奄黄昏后，寂寂人定初。",
+      "audio_key": "d_cult_cal_rending",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_yiyubi",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "邑与鄙",
+      "summary": "先秦地理区划常用词。“邑”指国都或人口聚居的城邑；“鄙”本指边境地区或偏远小邑，后引申为边远之地，并常用作形容人见识浅陋或自谦之词。",
+      "prompt": "下列对古代地理常识“邑与鄙”的解说，正确的一项是？",
+      "context_sentence": "越国以鄙远，君知其难也。",
+      "highlight_span": [3, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "“邑”专指边关要塞，“鄙”专指皇帝居住的京师宫城。",
+          "is_correct": false,
+          "item_note": "错误。两者含义正好说反，京畿城邑是“邑”，边地是“鄙”。"
+        },
+        {
+          "key": "B",
+          "text": "“邑”与“鄙”都是唐宋时期设立的最高一级地方监察区。",
+          "is_correct": false,
+          "item_note": "错误。唐宋最高政区是“道”与“路”，邑与鄙是先秦称谓。"
+        },
+        {
+          "key": "C",
+          "text": "“邑”多指城邑、封地，“鄙”多指边境地区或边远小邑。",
+          "is_correct": true,
+          "item_note": "正确。如《烛之武退秦师》“越国以鄙远”的“鄙”即边邑。"
+        },
+        {
+          "key": "D",
+          "text": "“邑”专指古代宗庙名称，“鄙”专指祭祀用的礼器统称。",
+          "is_correct": false,
+          "item_note": "错误。两者都与古代聚落、疆域相关，并非宗庙礼器。"
+        }
+      ],
+      "explanation": "先秦时期，“邑”一般指国都、城镇或大夫的采邑封地；“鄙”本义是边邑、边境地区。《烛之武退秦师》“越国以鄙远”意为“越过别国把远方的郑国作为自己的边邑”。",
+      "mnemonic_tip": "邑指城邑或封地，鄙作边邑释边陲。",
+      "source": {
+        "work": "烛之武退秦师",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "越国以鄙远，君知其难也。",
+      "audio_key": "d_cult_geo_yiyubi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_jueyugong",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "爵与觥",
+      "summary": "古代青铜或角制酒器。“爵”是商周常见的三足饮酒器，前有流、后有尾、腹旁有鋬；“觥”是容量较大的盛酒器或罚酒杯，故有“罚酒称觥”“觥筹交错”。",
+      "prompt": "下列对古代器物常识“爵与觥”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "二者均为先秦军队在战场上使用的青铜短兵器。",
+          "is_correct": false,
+          "item_note": "错误。爵与觥是礼宴酒器，不是作战兵器。"
+        },
+        {
+          "key": "B",
+          "text": "二者均为古代皇帝颁给功臣用来调动兵马的信物。",
+          "is_correct": false,
+          "item_note": "错误。调兵信物是虎符、兵符，并非爵与觥。"
+        },
+        {
+          "key": "C",
+          "text": "二者均为古代官员上朝时用来记录奏疏的木制手板。",
+          "is_correct": false,
+          "item_note": "错误。朝见所执手板叫“笏”，不是爵与觥。"
+        },
+        {
+          "key": "D",
+          "text": "二者均为古代酒器，爵为三足饮酒器，觥多作盛酒罚杯。",
+          "is_correct": true,
+          "item_note": "正确。成语“觥筹交错”即形容宴饮时酒杯酒筹交互错杂。"
+        }
+      ],
+      "explanation": "爵与觥都是中国古代著名的酒器。“爵”是商周礼制中常用的三足饮酒器；“觥”是口大腹宽、常作兽形的酒器，古宴饮中常用来罚酒，成语“觥筹交错”便形容欢乐畅饮的场面。",
+      "mnemonic_tip": "爵为三足饮酒器，觥大盛酒作罚杯。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "觥",
+          "pinyin": "gōng"
+        }
+      ],
+      "tts_text": "爵与工",
+      "audio_key": "d_cult_kin_jueyugong",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_chu_2",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "黜",
+      "summary": "古代官职任免术语，读 chù，意为贬退、罢免、废除官职，与表示升迁的“陟”（zhì）相对，常合称“黜陟”（考核官吏后的降职与升职）。",
+      "prompt": "下列对古代官职任免术语“黜”的解说，正确的一项是？",
+      "context_sentence": "屈平既绌，其后秦欲伐齐。",
+      "highlight_span": [3, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "贬退、罢免官职，常与表示升迁的“陟”相对举。",
+          "is_correct": true,
+          "item_note": "正确。古籍中“绌”常通“黜”，指遭贬退罢免。"
+        },
+        {
+          "key": "B",
+          "text": "越级提拔立有大功的边关将领，赋予其专征之权。",
+          "is_correct": false,
+          "item_note": "错误。提拔升官称“擢”“陟”，与“黜”正好相反。"
+        },
+        {
+          "key": "C",
+          "text": "新任官员前往外地州县上任，正式接掌衙门印信。",
+          "is_correct": false,
+          "item_note": "错误。上任就职称“之官”“视事”，并非“黜”。"
+        },
+        {
+          "key": "D",
+          "text": "官员代理其他部门的长官职务，但仍保留原有官衔。",
+          "is_correct": false,
+          "item_note": "错误。代理官职常称“摄”“权”“署”，不是“黜”。"
+        }
+      ],
+      "explanation": "“黜”（读 chù）意为贬黜、罢免，在《屈原列传》“屈平既绌”中写作通假字“绌”。它常与“陟”（晋升）连用为“黜陟”，指根据政绩考核对官员进行降免或升迁。",
+      "mnemonic_tip": "黜贬罢免陟升迁，屈平既绌即遭罢。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 3,
+          "char": "绌",
+          "pinyin": "chù"
+        }
+      ],
+      "tts_text": "屈平既触，其后秦欲伐齐。",
+      "audio_key": "d_cult_off_chu_2",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zhishi",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "执事",
+      "summary": "古代书信或外交辞令中常用的敬称。本指办事的随从人员，古人不敢直呼尊者本人，故以“执事”婉转代指对方（类似“足下”“左右”“陛下”）。",
+      "prompt": "下列对古代称谓常识“执事”的解说，正确的一项是？",
+      "context_sentence": "敢以烦执事。",
+      "highlight_span": [3, 5],
+      "options": [
+        {
+          "key": "A",
+          "text": "官员向上级自称时的谦辞，相当于“鄙人”“下官”。",
+          "is_correct": false,
+          "item_note": "错误。执事是敬称对方，不是用来谦称自己。"
+        },
+        {
+          "key": "B",
+          "text": "敬称对方的婉辞，意为不敢直呼本人而请左右转达。",
+          "is_correct": true,
+          "item_note": "正确。烛之武称秦伯“执事”，正是委婉尊敬的称呼。"
+        },
+        {
+          "key": "C",
+          "text": "专门指称古代宫廷中掌管饮食御膳的最高内官。",
+          "is_correct": false,
+          "item_note": "错误。执事在外交与书信中作第二人称敬称，非御膳官。"
+        },
+        {
+          "key": "D",
+          "text": "古代父母去世后，用来称呼已故长辈的礼制名词。",
+          "is_correct": false,
+          "item_note": "错误。称已故父母为“先考”“先妣”，非“执事”。"
+        }
+      ],
+      "explanation": "“执事”本指负责事务的侍从，古人表示尊重时不直接面对或称呼对方本人，而是假托请对方身边“执事”转达，于是成为敬称对方的代词。《烛之武退秦师》“敢以烦执事”意为“冒昧地拿这件事麻烦您”。",
+      "mnemonic_tip": "陛下阁下与执事，托词侍从敬对方。",
+      "source": {
+        "work": "烛之武退秦师",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "敢以烦执事。",
+      "audio_key": "d_cult_eti_zhishi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_xiaolian",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "孝廉",
+      "summary": "汉代察举制中最重要的常设科目之一，意为“孝顺亲长、廉洁奉公”。汉武帝采纳董仲舒建议，命各郡国每年向朝廷举荐孝廉，东汉后成为仕途重要起点。",
+      "prompt": "下列对古代选官常识“孝廉”的解说，正确的一项是？",
+      "context_sentence": "前太守臣逵察臣孝廉。",
+      "highlight_span": [7, 9],
+      "options": [
+        {
+          "key": "A",
+          "text": "明清科举考试中通过县试和府试的最低级生员称号。",
+          "is_correct": false,
+          "item_note": "错误。明清县试府试通过者称童生或秀才，非孝廉。"
+        },
+        {
+          "key": "B",
+          "text": "唐代进士科放榜后，专门赐予第一名状元的荣誉称号。",
+          "is_correct": false,
+          "item_note": "错误。孝廉是汉代察举科目，不是唐代状元称号。"
+        },
+        {
+          "key": "C",
+          "text": "汉代察举制的重要科目，旨在选拔孝顺父母、廉洁奉公之人。",
+          "is_correct": true,
+          "item_note": "正确。郡国按人口比例举荐孝廉，明清也借指“举人”。"
+        },
+        {
+          "key": "D",
+          "text": "古代皇帝在登基大典上追赠给先祖太庙的尊崇庙号。",
+          "is_correct": false,
+          "item_note": "错误。庙号称“祖”“宗”，与察举科目孝廉无关。"
+        }
+      ],
+      "explanation": "“孝廉”是汉代察举制的核心常科，以“孝亲”和“廉洁”为品德标准选拔官员。《陈情表》中“前太守臣逵察臣孝廉”，正是说太守曾推荐李密以孝廉身份出仕。明清时期也常把“举人”雅称为“孝廉”。",
+      "mnemonic_tip": "汉举孝廉重德行，孝顺亲长又廉洁。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "前太守臣逵察臣孝廉。",
+      "audio_key": "d_cult_exm_xiaolian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_chuyangsui",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "初阳岁",
+      "summary": "古代历法中指冬至以后、立春以前的一段时期。此时阴气渐退、阳气初生，故名“初阳岁”。见于《孔雀东南飞》“往昔初阳岁，谢家来贵门”。",
+      "prompt": "下列对古代历法常识“初阳岁”的解说，正确的一项是？",
+      "context_sentence": "往昔初阳岁，谢家来贵门。",
+      "highlight_span": [2, 5],
+      "options": [
+        {
+          "key": "A",
+          "text": "指农历五月初五至夏至期间炎热多雨的仲夏时节。",
+          "is_correct": false,
+          "item_note": "错误。仲夏阳气极盛，不是“阳气初生”的初阳岁。"
+        },
+        {
+          "key": "B",
+          "text": "指农历八月十五前后秋高气爽、丹桂飘香的仲秋。",
+          "is_correct": false,
+          "item_note": "错误。仲秋属阴气渐长之时，并非初阳岁。"
+        },
+        {
+          "key": "C",
+          "text": "指农历九月初九重阳节前后菊花盛开的深秋时节。",
+          "is_correct": false,
+          "item_note": "错误。深秋不是冬至后阳气初生的时段。"
+        },
+        {
+          "key": "D",
+          "text": "指冬至以后、立春以前，阳气刚刚开始回升的时节。",
+          "is_correct": true,
+          "item_note": "正确。冬至一阳生，至立春之前古称“初阳岁”。"
+        }
+      ],
+      "explanation": "古人认为冬至是一年中白昼最短、阳气开始回升（“一阳复始”）的日子。因此把冬至以后、立春以前阳气初生的时段称为“初阳岁”。《孔雀东南飞》中刘兰芝即回忆自己是在此时嫁入焦家。",
+      "mnemonic_tip": "冬至阳生立春前，这段时节初阳岁。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "往昔初阳岁，谢家来贵门。",
+      "audio_key": "d_cult_cal_chuyangsui",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_guanai",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "关隘",
+      "summary": "设在险要山口、河流渡口或边境通道上的军事防御要塞，常有易守难攻的地势特点，如函谷关、崤山、潼关等，是古代兵家必争之地。",
+      "prompt": "下列对古代地理常识“关隘”的解说，正确的一项是？",
+      "context_sentence": "秦孝公据崤函之固。",
+      "highlight_span": [4, 6],
+      "options": [
+        {
+          "key": "A",
+          "text": "险要的山口或交通要道上的军事关口，易守难攻。",
+          "is_correct": true,
+          "item_note": "正确。如《过秦论》所言“崤函之固”即秦国险要关隘。"
+        },
+        {
+          "key": "B",
+          "text": "古代专门在沿海设立的海外贸易免税货物交易区。",
+          "is_correct": false,
+          "item_note": "错误。古代管理海贸的是市舶司，非军事关隘。"
+        },
+        {
+          "key": "C",
+          "text": "古代文人隐居避世时建造在深山竹林里的书院学舍。",
+          "is_correct": false,
+          "item_note": "错误。关隘是险要关口，不是文人读书隐居之处。"
+        },
+        {
+          "key": "D",
+          "text": "古代官府在平原地区开凿的专门用于农田灌溉的水渠。",
+          "is_correct": false,
+          "item_note": "错误。灌溉水渠是水利工程，不是“关隘”。"
+        }
+      ],
+      "explanation": "“关隘”（隘读 ài）指设在山川险阻处的关卡与险要通道。《过秦论》“秦孝公据崤函之固”中的“崤”（崤山）与“函”（函谷关）正是拱卫关中、进可攻退可守的著名关隘。",
+      "mnemonic_tip": "险要通道称关隘，崤山函谷护秦关。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 4,
+          "char": "崤",
+          "pinyin": "xiáo"
+        }
+      ],
+      "tts_text": "秦孝公据淆函之固。",
+      "audio_key": "d_cult_geo_guanai",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_zudou",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "俎豆",
+      "summary": "古代祭祀与宴饮时盛放祭品的两种重要礼器。“俎”是切肉或盛放肉食的木案（砧板）；“豆”是高足盘，用来盛放腌菜或肉酱。“俎豆”后常代指礼乐祭祀之事。",
+      "prompt": "下列关于古代器物常识“俎豆”的表述，不正确的一项是？",
+      "context_sentence": "如今人方为刀俎，我为鱼肉，何辞为？",
+      "highlight_span": [6, 7],
+      "options": [
+        {
+          "key": "A",
+          "text": "“俎”是古代切肉或盛放肉食的案板，读音为 zǔ。",
+          "is_correct": false,
+          "item_note": "正确。成语“人为刀俎，我为鱼肉”即取自砧板切肉之意。"
+        },
+        {
+          "key": "B",
+          "text": "“豆”在先秦常指一种用来种植大豆的农田量具。",
+          "is_correct": true,
+          "item_note": "错误！先秦“豆”是盛放腌菜肉酱的高足盘礼器，非农田量具。"
+        },
+        {
+          "key": "C",
+          "text": "“俎豆”常合起来代指古代的祭祀仪式与礼乐文化。",
+          "is_correct": false,
+          "item_note": "正确。如《史记》载孔子幼年“常陈俎豆，设礼容”。"
+        },
+        {
+          "key": "D",
+          "text": "“俎豆”是先秦宴享与宗庙大祭中不可或缺的重要礼器。",
+          "is_correct": false,
+          "item_note": "正确。商周礼制严格规定了祭祀中使用俎、豆的数量。"
+        }
+      ],
+      "explanation": "“俎”是盛肉的案板，“豆”是盛放食物的高足盘，二者合称“俎豆”，后引申代指祭祀礼乐。B 项把礼器“豆”误说成种植大豆的农田量具，属于望文生义。",
+      "mnemonic_tip": "俎为肉案豆高盘，俎豆代指礼祭事。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "俎",
+          "pinyin": "zǔ"
+        }
+      ],
+      "tts_text": "如今人方为刀祖，我为鱼肉，何辞为？",
+      "audio_key": "d_cult_kin_zudou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_xi",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "徙",
+      "summary": "古代官职变动术语，指官员职务的调动、调任，有时也指升迁或贬往远方，需结合上下文具体官职高低与流放语境判断。",
+      "prompt": "下列对古代官职任免术语“徙”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "专指官员因重罪被判处死刑并抄没全部家产。",
+          "is_correct": false,
+          "item_note": "错误。处死抄家称“伏诛”“籍没”，不是“徙”。"
+        },
+        {
+          "key": "B",
+          "text": "专指科举考试中榜眼与探花两位进士的合称。",
+          "is_correct": false,
+          "item_note": "错误。徙是官职调动用语，与科举名次无关。"
+        },
+        {
+          "key": "C",
+          "text": "调动官职，具体是升、降还是平调须看上下文官阶。",
+          "is_correct": true,
+          "item_note": "正确。“徙”本义迁移，作官职调动时中性，偶指流放。"
+        },
+        {
+          "key": "D",
+          "text": "官员向皇帝呈送辞呈获准后在家中安度晚年。",
+          "is_correct": false,
+          "item_note": "错误。退休还乡称为“致仕”或“告老”，并非“徙”。"
+        }
+      ],
+      "explanation": "“徙”（读 xǐ）本义是迁移、移动。在文言史传的官职变动中，“徙”通常指调任官职，既可能平调，也可能结合语境表升迁或贬谪流放，做题时切忌一概译成“升官”或“贬官”。",
+      "mnemonic_tip": "徙为调任偏中性，升降流放看语境。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "徙",
+          "pinyin": "xǐ"
+        }
+      ],
+      "tts_text": "喜",
+      "audio_key": "d_cult_off_xi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zuoyou",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "左右",
+      "summary": "古籍中除表示方位外，常指侍立在身边的人（侍从、随从）。在书信或面谈中，因不敢直呼尊长本人，故托词请其“左右”转达，成为对他人的敬称。",
+      "prompt": "下列对古代称谓常识“左右”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代皇帝赐给宰相专门用以批示奏章的双色印章。",
+          "is_correct": false,
+          "item_note": "错误。左右指侍从或敬称对方，并非印章名。"
+        },
+        {
+          "key": "B",
+          "text": "古人向上级或尊长写信时用来谦称自己的代词。",
+          "is_correct": false,
+          "item_note": "错误。左右用于敬称对方，不是谦称自己。"
+        },
+        {
+          "key": "C",
+          "text": "古代科举考场中负责监视考生作弊的两名主考官。",
+          "is_correct": false,
+          "item_note": "错误。左右不是考场监考官的专称。"
+        },
+        {
+          "key": "D",
+          "text": "身边侍从人员，在书信对话中常借作对对方的敬称。",
+          "is_correct": true,
+          "item_note": "正确。与“足下”“执事”同理，皆为间接尊称。"
+        }
+      ],
+      "explanation": "“左右”本指在君主或尊者左右侍候的人，后来古人为表尊敬，避免直呼对方大名，常说“敬启左右”“左右”，表示请对方的侍从转达，实质就是对对方的敬称。",
+      "mnemonic_tip": "左右侍从护君侧，书信借作敬对方。",
+      "source": {
+        "work": "战国策",
+        "author": "刘向编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "左右",
+      "audio_key": "d_cult_eti_zuoyou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_jiupinzhongzhengzhi",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "九品中正制",
+      "summary": "魏晋南北朝时期的主要选官制度，由曹魏尚书陈群创立。朝廷在各州郡设“中正官”，按家世、道德、才能将人才分为九品推荐任用，后期渐被门阀士族垄断。",
+      "prompt": "下列关于古代选官制度“九品中正制”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "九品中正制是清朝康熙年间为替代八股文而创立的选官法。",
+          "is_correct": true,
+          "item_note": "错误！它创立于三国曹魏时期，隋代废止并渐由科举取代。"
+        },
+        {
+          "key": "B",
+          "text": "中正官负责品评当地人才，按品第高低分九等向朝廷推荐。",
+          "is_correct": false,
+          "item_note": "正确。品第从上上至下下共九品，供吏部选官参考。"
+        },
+        {
+          "key": "C",
+          "text": "该制度初创时兼顾德才，后来逐渐只重家世门第。",
+          "is_correct": false,
+          "item_note": "正确。最终导致“上品无寒门，下品无势族”的局面。"
+        },
+        {
+          "key": "D",
+          "text": "它上承两汉察举制，下启隋唐科举制，是重要的过渡制度。",
+          "is_correct": false,
+          "item_note": "正确。隋朝废除九品中正制，逐步确立科举考试制度。"
+        }
+      ],
+      "explanation": "九品中正制创立于三国曹魏时期，盛行于魏晋南北朝。它由中正官综合家世、德行与才能评定九品以推荐官员，后来逐渐演变为维护门阀士族特权的工具，导致“上品无寒门，下品无势族”。A 项朝代与背景全错。",
+      "mnemonic_tip": "曹魏九品中正制，上品无寒门下势族。",
+      "source": {
+        "work": "晋书",
+        "author": "房玄龄等",
+        "dynasty": "唐",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "九品中正制",
+      "audio_key": "d_cult_exm_jiupinzhongzhengzhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_sanfu",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "三伏",
+      "summary": "初伏、中伏、末伏的统称，是我国古代历法中标示一年里最炎热时期的概念。“伏”意为阴气受阳气所迫藏伏于地下，大致在公历7月中旬至8月下旬。",
+      "prompt": "下列对古代历法常识“三伏”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指冬至之后最寒冷的三个九天，即俗称的“数九寒天”。",
+          "is_correct": false,
+          "item_note": "错误。冬至后最冷的叫“三九”，不是“三伏”。"
+        },
+        {
+          "key": "B",
+          "text": "指初伏、中伏、末伏，标志一年之中气温最高的酷暑期。",
+          "is_correct": true,
+          "item_note": "正确。故有“夏练三伏，冬练三九”的传统俗语。"
+        },
+        {
+          "key": "C",
+          "text": "古代皇帝在春耕之前祭祀土地神与谷神的三次大礼。",
+          "is_correct": false,
+          "item_note": "错误。祭祀社稷神是社日，不是表示酷暑的“三伏”。"
+        },
+        {
+          "key": "D",
+          "text": "古人计算农历闰月时专门用来调整月份的三个节气。",
+          "is_correct": false,
+          "item_note": "错误。三伏是按干支庚日推算的暑期，并非节气名。"
+        }
+      ],
+      "explanation": "“三伏”分为初伏、中伏、末伏，一般出现在夏至与立秋前后（公历7月中旬至8月下旬），是一年中气温最高、潮湿闷热的时期，与冬天最冷的“三九”相对。",
+      "mnemonic_tip": "三伏最热在盛夏，三九最冷数寒冬。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "三伏",
+      "audio_key": "d_cult_cal_sanfu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_yangguanyuyumenguan",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "阳关与玉门关",
+      "summary": "汉代设在甘肃敦煌西部的两座著名边防关隘，是中原通往西域丝绸之路的门户。玉门关在北，阳关在南（因其位于玉门关之南而得名）。",
+      "prompt": "下列对古代地理常识“阳关与玉门关”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "位于今山东与江苏交界处，是控制大运河漕运的关卡。",
+          "is_correct": false,
+          "item_note": "错误。二关位于西北甘肃敦煌，不在华东大运河沿线。"
+        },
+        {
+          "key": "B",
+          "text": "唐代在长江三峡两岸修建的防止水匪劫掠的水上要塞。",
+          "is_correct": false,
+          "item_note": "错误。二关是陆上丝绸之路的西北门户，不在长江。"
+        },
+        {
+          "key": "C",
+          "text": "汉代敦煌西部的边关要塞，是通往西域丝路的南、北门户。",
+          "is_correct": true,
+          "item_note": "正确。玉门关在北，阳关在南，唐诗常借以寄托离愁戍边情。"
+        },
+        {
+          "key": "D",
+          "text": "明代为拱卫京师北京而在长城东端修建的军事哨所。",
+          "is_correct": false,
+          "item_note": "错误。长城东端关隘是山海关，阳关玉门关远在西北。"
+        }
+      ],
+      "explanation": "汉武帝设河西四郡后，在敦煌西侧建玉门关与阳关，作为中原通往西域的南北通道门户。王维“西出阳关无故人”、王之涣“春风不度玉门关”，均使二关成为边塞离别的文化象征。",
+      "mnemonic_tip": "敦煌西出两雄关，玉门在北阳在南。",
+      "source": {
+        "work": "汉书·西域传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "阳关与玉门关",
+      "audio_key": "d_cult_geo_yangguanyuyumenguan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_douyuhu",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "斗与斛",
+      "summary": "古代常用的容量单位，多用于计量粮食。“斗”较小，汉代以来十升为一斗；“斛”较大，古代常以十斗为一斛（宋代以后改五斗为一斛）。",
+      "prompt": "下列关于古代度量衡常识“斗与斛”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“斗”与“斛”都是我国古代用来计量粮食等的容量单位。",
+          "is_correct": false,
+          "item_note": "正确。古代“量”指容积单位，常见有升、斗、斛（石）。"
+        },
+        {
+          "key": "B",
+          "text": "秦汉至唐代，“十升为一斗，十斗为一斛”是通行换算标准。",
+          "is_correct": false,
+          "item_note": "正确。后来宋代以后改为五斗为一斛，两斛为一石。"
+        },
+        {
+          "key": "C",
+          "text": "“斛”的容量明显大于“斗”，所以常指代较多粮食或俸禄。",
+          "is_correct": false,
+          "item_note": "正确。成语“斗升之水”言其少，“一斛珠”言其多。"
+        },
+        {
+          "key": "D",
+          "text": "“斗”与“斛”是古代衡量道路远近的长度单位，一斗等于十里。",
+          "is_correct": true,
+          "item_note": "错误！斗与斛是容量单位，不是丈量距离的长度单位。"
+        }
+      ],
+      "explanation": "在中国古代度量衡中，“度”管长短（寸、尺、丈、里），“量”管容积（合、升、斗、斛），“衡”管轻重（铢、两、斤、钧）。D 项把容量单位斗、斛误说成长度单位。",
+      "mnemonic_tip": "升斗斛石量粮食，十升一斗十斗斛。",
+      "source": {
+        "work": "汉书·律历志",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "斛",
+          "pinyin": "hú"
+        }
+      ],
+      "tts_text": "斗与胡",
+      "audio_key": "d_cult_kin_douyuhu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_she",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "摄",
+      "summary": "古代官职任免术语，指“代理”或“暂代”某项职务，多指以低官兼代高官事务，或大臣辅佐幼主暂理国政，如周公“摄政”。",
+      "prompt": "下列对古代官职任免术语“摄”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "暂代或代理官职，常指兼理政务或辅佐幼主行权。",
+          "is_correct": true,
+          "item_note": "正确。文言中“摄”“权”“署”“假”多表代理官职。"
+        },
+        {
+          "key": "B",
+          "text": "正式辞去全部官职，终生不再参与朝廷任何政事。",
+          "is_correct": false,
+          "item_note": "错误。辞官退休称“致仕”“解绶”，并非“摄”。"
+        },
+        {
+          "key": "C",
+          "text": "古代宫廷画师用毛笔为皇帝描绘肖像的官方职务。",
+          "is_correct": false,
+          "item_note": "错误。此“摄”不是现代汉语“摄影”的简称。"
+        },
+        {
+          "key": "D",
+          "text": "因触犯律法而被剥夺爵位、贬为普通平民的刑罚。",
+          "is_correct": false,
+          "item_note": "错误。贬为平民称“削爵为民”，不是“摄”。"
+        }
+      ],
+      "explanation": "“摄”在古代官制用语中意为“暂代、代理”。常见搭配如“摄政”（辅佐幼主代行君权）、“摄理”“摄县事”。与之意义相近的词还有“权”（暂代）、“署”（代理）、“假”（暂时代理）。",
+      "mnemonic_tip": "摄权署假皆代理，周公摄政代幼君。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "摄",
+      "audio_key": "d_cult_off_she",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_pu",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "仆",
+      "summary": "古人在书信或谈话中常用的第一人称谦辞，意为“我”。因“仆”本指奴仆、驾车随从，自称“仆”表示谦卑自下，如王安石《答司马谏议书》中的自称。",
+      "prompt": "下列对古代称谓常识“仆”作人称代词时的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "文人书信谈话中谦称自己，以示自居卑下、尊敬对方。",
+          "is_correct": true,
+          "item_note": "正确。古人常自谦称“仆”“愚”“鄙人”“不才”。"
+        },
+        {
+          "key": "B",
+          "text": "古代皇帝在诏书中对开国功臣给予的最高尊称。",
+          "is_correct": false,
+          "item_note": "错误。仆是自谦之词，绝非皇帝对功臣的最高尊称。"
+        },
+        {
+          "key": "C",
+          "text": "学生在书信中用来尊称自己授业恩师的专用礼辞。",
+          "is_correct": false,
+          "item_note": "错误。尊称老师多用“夫子”“先生”，不用“仆”。"
+        },
+        {
+          "key": "D",
+          "text": "晚辈在写信时对对方已故父亲的敬称，同“先君”。",
+          "is_correct": false,
+          "item_note": "错误。称对方已故父亲为“先君”“令先尊”，非“仆”。"
+        }
+      ],
+      "explanation": "“仆”本义指奴仆、仆役，古人在书信或交谈中常用来作为自谦的第一人称代词“我”，以表达对对方的敬意，如《报任安书》中的“仆”即司马迁自称，切勿直译成“仆人”。",
+      "mnemonic_tip": "书信自称仆非佣，谦辞表示我的意。",
+      "source": {
+        "work": "答司马谏议书",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "仆",
+      "audio_key": "d_cult_eti_pu",
+      "verified": true
+    }
+  ]
+}

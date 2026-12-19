@@ -1,0 +1,2029 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_006",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_trans_guoqinlun_002",
+      "source_text": "天下已定，始皇之心，自以为关中之固，金城千里，子孙帝王万世之业也。",
+      "reference_translation": "天下已经安定，秦始皇的心里，自己认为关中的险固地势、方圆千里的坚固城墙，正是子孙称帝称王万代的基业。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            16,
+            17
+          ],
+          "term": "固",
+          "point_type": "huoyong",
+          "correct_translation": "险固的地势",
+          "distractors": [
+            "坚固",
+            "巩固",
+            "顽固"
+          ],
+          "note": "形容词作名词，“关中之固”指关中险固的地理形势。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            18,
+            20
+          ],
+          "term": "金城",
+          "point_type": "shici",
+          "correct_translation": "像金属般坚固的城墙",
+          "distractors": [
+            "金色的城市",
+            "富有的都城",
+            "黄金城池"
+          ],
+          "note": "比喻城墙如铜铁般坚固，切忌按字面直译为“金子做的城”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            25,
+            27
+          ],
+          "term": "帝王",
+          "point_type": "huoyong",
+          "correct_translation": "称帝称王",
+          "distractors": [
+            "皇帝和国王",
+            "帝王的",
+            "王朝"
+          ],
+          "note": "名词作动词，“子孙帝王万世之业”指子孙称帝称王万代的基业。"
+        }
+      ],
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "天下已定，始皇之心，自以为关中之固，金城千里，子孙帝王万世之业也。",
+      "audio_key": "d_trans_guoqinlun_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_003",
+      "source_text": "其后用兵，则遣从事以一少牢告庙，请其矢，盛以锦囊，负而前驱，及凯旋而纳之。",
+      "reference_translation": "此后每逢出兵作战，就派属官用一猪一羊的少牢之礼到祖庙祷告，取出那三支箭，用锦囊盛着，背着它走在前面，等到凯旋再把箭送回祖庙。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            16,
+            17
+          ],
+          "term": "请",
+          "point_type": "shici",
+          "correct_translation": "恭敬地取出",
+          "distractors": [
+            "请求",
+            "邀请",
+            "请教"
+          ],
+          "note": "“请其矢”指恭敬地从宗庙请出（取出）先王留下的三支箭。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            20,
+            24
+          ],
+          "term": "盛以锦囊",
+          "point_type": "jushi",
+          "correct_translation": "用锦囊盛着",
+          "distractors": [
+            "盛大的锦囊",
+            "装在锦囊中盛开",
+            "把锦囊盛满"
+          ],
+          "note": "介宾短语“以锦囊”后置，正常语序为“以锦囊盛之”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            25,
+            26
+          ],
+          "term": "负",
+          "point_type": "shici",
+          "correct_translation": "背着",
+          "distractors": [
+            "辜负",
+            "承担",
+            "失败"
+          ],
+          "note": "“负而前驱”指背着装箭的锦囊走在军前，不是“辜负”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            34,
+            35
+          ],
+          "term": "纳",
+          "point_type": "shici",
+          "correct_translation": "收藏、送回",
+          "distractors": [
+            "缴纳",
+            "接纳",
+            "纳入"
+          ],
+          "note": "“纳之”指凯旋后将箭恭敬送回祖庙收藏。"
+        }
+      ],
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "少",
+          "pinyin": "shào",
+          "note": "古代祭礼“少牢”读 shào láo"
+        },
+        {
+          "index": 20,
+          "char": "盛",
+          "pinyin": "chéng",
+          "note": "podu:盛（装载，读 chéng）"
+        }
+      ],
+      "tts_text": "其后用兵，则遣从事以一哨牢告庙，请其矢，城以锦囊，负而前驱，及凯旋而纳之。",
+      "audio_key": "d_trans_wudaishilingguanchua_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_003",
+      "source_text": "屈原曰：“举世混浊而我独清，众人皆醉而我独醒，是以见放。”",
+      "reference_translation": "屈原说：“整个世界都混浊，唯独我一人清白；众人都沉醉，唯独我一人清醒，因此被放逐。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            5,
+            6
+          ],
+          "term": "举",
+          "point_type": "shici",
+          "correct_translation": "全、整个",
+          "distractors": [
+            "举起",
+            "列举",
+            "举荐"
+          ],
+          "note": "“举世”指全天下、整个社会，不可译为“举起世界”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            23,
+            25
+          ],
+          "term": "是以",
+          "point_type": "jushi",
+          "correct_translation": "因此",
+          "distractors": [
+            "是用",
+            "就是",
+            "以至于"
+          ],
+          "note": "固定结构，“以是”的倒装，表示结果，译为“因此”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            25,
+            27
+          ],
+          "term": "见放",
+          "point_type": "jushi",
+          "correct_translation": "被放逐",
+          "distractors": [
+            "看见放走",
+            "表现得放肆",
+            "被释放"
+          ],
+          "note": "“见”表被动，“放”意为放逐，合译为“被放逐”。"
+        }
+      ],
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "屈原曰：“举世混浊而我独清，众人皆醉而我独醒，是以见放。”",
+      "audio_key": "d_trans_quyuanliezhuan_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_003",
+      "source_text": "匈奴以为神，乃徙武北海上无人处，使牧羝，羝乳乃得归。",
+      "reference_translation": "匈奴认为他是神，就把苏武迁移到北海边没有人的地方，让他放牧公羊，（说）等到公羊生了小羊才能回归汉朝。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            4
+          ],
+          "term": "以为",
+          "point_type": "jushi",
+          "correct_translation": "认为（他是）",
+          "distractors": [
+            "把……作为",
+            "因为",
+            "凭借"
+          ],
+          "note": "实为“以（之）为神”的省略句，补充代词“他”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "徙",
+          "point_type": "shici",
+          "correct_translation": "迁移、发配",
+          "distractors": [
+            "徒步",
+            "徒弟",
+            "调职"
+          ],
+          "note": "“徙武北海上”指把苏武流放迁移到北海边，注意字形区分“徙”与“徒”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            21,
+            22
+          ],
+          "term": "乳",
+          "point_type": "huoyong",
+          "correct_translation": "生子、产仔",
+          "distractors": [
+            "乳汁",
+            "喂奶",
+            "牛奶"
+          ],
+          "note": "名词作动词，“羝乳”指公羊生出小羊，凸显条件荒谬。"
+        }
+      ],
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 18,
+          "char": "羝",
+          "pinyin": "dī",
+          "note": "生僻字“羝”读 dī（公羊）"
+        }
+      ],
+      "tts_text": "匈奴以为神，乃徙武北海上无人处，使牧低，羝乳乃得归。",
+      "audio_key": "d_trans_suwuchuan_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_guoqinlun_003",
+      "source_text": "当是时也，商君佐之，内立法度，务耕织，修守战之具，外连衡而斗诸侯。",
+      "reference_translation": "正当这时，商鞅辅佐他，对内建立法规制度，致力于耕种纺织，修造防守和进攻的器械；对外实行连衡策略，使诸侯自相争斗。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            15,
+            16
+          ],
+          "term": "务",
+          "point_type": "shici",
+          "correct_translation": "致力于、从事",
+          "distractors": [
+            "务必",
+            "事务",
+            "任务"
+          ],
+          "note": "“务耕织”指致力于发展农业耕种和纺织业。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            26,
+            28
+          ],
+          "term": "连衡",
+          "point_type": "tongjia",
+          "correct_translation": "连横策略",
+          "distractors": [
+            "连接平衡",
+            "联合抗衡",
+            "连绵横亘"
+          ],
+          "note": "“衡”同“横”，指战国时秦国瓦解六国合纵的“连横”外交策略。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            29,
+            30
+          ],
+          "term": "斗",
+          "point_type": "huoyong",
+          "correct_translation": "使……相争斗",
+          "distractors": [
+            "争斗",
+            "战斗",
+            "对抗"
+          ],
+          "note": "使动用法，“斗诸侯”指挑动诸侯各国彼此争斗。"
+        }
+      ],
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 27,
+          "char": "衡",
+          "pinyin": "héng",
+          "note": "tongjia:衡→横"
+        }
+      ],
+      "tts_text": "当是时也，商君佐之，内立法度，务耕织，修守战之具，外连横而斗诸侯。",
+      "audio_key": "d_trans_guoqinlun_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_004",
+      "source_text": "方其系燕父子以组，函梁君臣之首，入于太庙，还矢先王，而告以成功，其意气之盛，可谓壮哉！",
+      "reference_translation": "当他用绳子捆绑燕王父子、用木匣装着梁国君臣的头颅，进入太庙，把箭交还先王，并把成功禀告先王的时候，那意气的旺盛，可以说够雄壮的了！",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            3
+          ],
+          "term": "系",
+          "point_type": "shici",
+          "correct_translation": "捆绑",
+          "distractors": [
+            "联系",
+            "关系",
+            "挂念"
+          ],
+          "note": "“系燕父子以组”的“系”指用绳索捆绑敌方君主。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "组",
+          "point_type": "gujin",
+          "correct_translation": "绳索、丝绳",
+          "distractors": [
+            "小组",
+            "组织",
+            "组合"
+          ],
+          "note": "古义“组”指宽丝带或绳索，并非现代“小组”义。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            9,
+            10
+          ],
+          "term": "函",
+          "point_type": "huoyong",
+          "correct_translation": "用木匣装",
+          "distractors": [
+            "信件",
+            "涵洞",
+            "包含"
+          ],
+          "note": "名词作动词，“函梁君臣之首”即用木匣装着梁国君臣的头颅。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            27,
+            31
+          ],
+          "term": "告以成功",
+          "point_type": "jushi",
+          "correct_translation": "把成功禀告（先王）",
+          "distractors": [
+            "用成功来通知",
+            "告别成功",
+            "告诉成功的理由"
+          ],
+          "note": "介宾短语“以成功”后置，且省略宾语“先王”。"
+        }
+      ],
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 2,
+          "char": "系",
+          "pinyin": "xì",
+          "note": "podu:系（捆绑，读 xì）"
+        },
+        {
+          "index": 3,
+          "char": "燕",
+          "pinyin": "yān",
+          "note": "专名“燕王”读 yān"
+        }
+      ],
+      "tts_text": "方其细烟父子以组，函梁君臣之首，入于太庙，还矢先王，而告以成功，其意气之盛，可谓壮哉！",
+      "audio_key": "d_trans_wudaishilingguanchua_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_004",
+      "source_text": "屈原既死之后，楚有宋玉、唐勒、景差之徒者，皆好辞而以赋见称。",
+      "reference_translation": "屈原死后，楚国有宋玉、唐勒、景差这类人，都爱好文辞而凭借写赋被人称许。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            18,
+            19
+          ],
+          "term": "徒",
+          "point_type": "shici",
+          "correct_translation": "类、辈",
+          "distractors": [
+            "徒弟",
+            "徒步",
+            "白白地"
+          ],
+          "note": "“之徒”指这类人、这一辈人，在此作中性列举，无贬义。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            22,
+            23
+          ],
+          "term": "好",
+          "point_type": "shici",
+          "correct_translation": "喜爱、爱好",
+          "distractors": [
+            "良好",
+            "友好",
+            "很好"
+          ],
+          "note": "此处“好”读 hào，作动词，意为“喜爱、擅长”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            27,
+            29
+          ],
+          "term": "见称",
+          "point_type": "jushi",
+          "correct_translation": "被称许、被称赞",
+          "distractors": [
+            "看见称赞",
+            "互相称呼",
+            "显出名声"
+          ],
+          "note": "“见”表被动，“见称”即凭借写赋被人称道。"
+        }
+      ],
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 16,
+          "char": "差",
+          "pinyin": "cuō",
+          "note": "专名“景差”读 cuō"
+        },
+        {
+          "index": 22,
+          "char": "好",
+          "pinyin": "hào",
+          "note": "podu:好（喜爱，读 hào）"
+        }
+      ],
+      "tts_text": "屈原既死之后，楚有宋玉、唐勒、景搓之徒者，皆号辞而以赋见称。",
+      "audio_key": "d_trans_quyuanliezhuan_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_004",
+      "source_text": "既至匈奴，置币遗单于；单于益骄，非汉所望也。",
+      "reference_translation": "到了匈奴，摆列财物赠给单于；单于却越发傲慢，不是汉朝所期望的那样。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            5,
+            6
+          ],
+          "term": "置",
+          "point_type": "shici",
+          "correct_translation": "摆列、备办",
+          "distractors": [
+            "放置",
+            "处置",
+            "购买"
+          ],
+          "note": "“置币”指摆列、准备赠送给单于的礼物财物。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "遗",
+          "point_type": "shici",
+          "correct_translation": "赠送、给予",
+          "distractors": [
+            "遗留",
+            "遗忘",
+            "丢失"
+          ],
+          "note": "此处“遗”读 wèi，作动词，意为“赠送”，切忌误译为“遗失”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            13,
+            14
+          ],
+          "term": "益",
+          "point_type": "shici",
+          "correct_translation": "越发、更加",
+          "distractors": [
+            "好处",
+            "增加",
+            "有利"
+          ],
+          "note": "副词，“益骄”指单于态度更加傲慢，非“增加”义。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            19,
+            20
+          ],
+          "term": "望",
+          "point_type": "shici",
+          "correct_translation": "期望、盼望",
+          "distractors": [
+            "远看",
+            "名望",
+            "农历十五"
+          ],
+          "note": "“非汉所望”指不是汉朝廷所期望的结果。"
+        }
+      ],
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 7,
+          "char": "遗",
+          "pinyin": "wèi",
+          "note": "podu:遗（赠送，读 wèi）"
+        },
+        {
+          "index": 8,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 9,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 11,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 12,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text": "既至匈奴，置币卫蝉于；蝉于益骄，非汉所望也。",
+      "audio_key": "d_trans_suwuchuan_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_guoqinlun_004",
+      "source_text": "南取百越之地，以为桂林、象郡；百越之君，俯首系颈，委命下吏。",
+      "reference_translation": "向南攻取百越的土地，把它划为桂林郡和象郡；百越的君主低着头，颈上系着绳子，性命听凭秦的下级官吏处置。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "南",
+          "point_type": "huoyong",
+          "correct_translation": "向南",
+          "distractors": [
+            "南方",
+            "南边",
+            "南面"
+          ],
+          "note": "名词作状语修饰动词“取”，译为“向南”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            9
+          ],
+          "term": "以为",
+          "point_type": "jushi",
+          "correct_translation": "把（它）划为",
+          "distractors": [
+            "认为",
+            "凭借",
+            "以为是"
+          ],
+          "note": "省略句，“以（之）为桂林、象郡”，指划设郡县。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            25,
+            27
+          ],
+          "term": "委命",
+          "point_type": "shici",
+          "correct_translation": "把性命交给、听凭处置",
+          "distractors": [
+            "委派命令",
+            "任命官吏",
+            "委托任务"
+          ],
+          "note": "“委”指交付，“命”指性命，形容战败投降、任人处置。"
+        }
+      ],
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "南取百越之地，以为桂林、象郡；百越之君，俯首系颈，委命下吏。",
+      "audio_key": "d_trans_guoqinlun_004",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lantingjixu_001",
+      "source_text": "故列叙时人，录其所述，虽世殊事异，所以兴怀，其致一也。",
+      "reference_translation": "所以我一个一个记下当时参加聚会的人，抄录他们所作的诗篇；即使时代变了，世事不同了，但人们触发感慨的原因，情趣是一致的。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            1,
+            3
+          ],
+          "term": "列叙",
+          "point_type": "shici",
+          "correct_translation": "逐一记下",
+          "distractors": [
+            "排列叙述",
+            "分别说明",
+            "依次写信"
+          ],
+          "note": "“列”指依次排列，“叙”指记述，即逐一记录与会者姓名。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            17,
+            19
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "……的原因",
+          "distractors": [
+            "因此",
+            "用来",
+            "所以说"
+          ],
+          "note": "古今异义，“所以兴怀”指引发感触的原因。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            23,
+            24
+          ],
+          "term": "致",
+          "point_type": "shici",
+          "correct_translation": "情趣、情致",
+          "distractors": [
+            "导致",
+            "送给",
+            "精致"
+          ],
+          "note": "“其致一也”指古今人们抒发感慨的情趣是一致的。"
+        }
+      ],
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "故列叙时人，录其所述，虽世殊事异，所以兴怀，其致一也。",
+      "audio_key": "d_trans_lantingjixu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_guiqulaixicibingxu_001",
+      "source_text": "于时风波未静，心惮远役，彭泽去家百里，公田之利，足以为酒，故便求之。",
+      "reference_translation": "那时风波还没有平息，心里害怕远地的差使；彭泽县距离家乡一百里，公田收获的粮食，足够用来酿酒，所以就请求去那里。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            8,
+            9
+          ],
+          "term": "惮",
+          "point_type": "shici",
+          "correct_translation": "害怕、畏惧",
+          "distractors": [
+            "厌倦",
+            "担心",
+            "拒绝"
+          ],
+          "note": "“心惮远役”指心里畏惧到远方做官服役。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            14,
+            15
+          ],
+          "term": "去",
+          "point_type": "gujin",
+          "correct_translation": "距离",
+          "distractors": [
+            "离开",
+            "前往",
+            "除去"
+          ],
+          "note": "古今异义，“去家百里”指距离家乡一百里，不可译为“离开”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            24,
+            28
+          ],
+          "term": "足以为酒",
+          "point_type": "shici",
+          "correct_translation": "足够用来酿酒",
+          "distractors": [
+            "足以变成酒",
+            "足够当作酒钱",
+            "满足饮酒"
+          ],
+          "note": "“为”在这里指酿造，“为酒”即“酿酒”。"
+        }
+      ],
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "于时风波未静，心惮远役，彭泽去家百里，公田之利，足以为酒，故便求之。",
+      "audio_key": "d_trans_guiqulaixicibingxu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shizhongshanji_001",
+      "source_text": "而陋者乃以斧斤考击而求之，自以为得其实。",
+      "reference_translation": "而浅陋的人竟然用斧头敲打石头的办法来寻求石钟山得名的缘由，自以为得到了它的真相。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            3,
+            4
+          ],
+          "term": "乃",
+          "point_type": "xuci",
+          "correct_translation": "竟然、却",
+          "distractors": [
+            "于是",
+            "才",
+            "是"
+          ],
+          "note": "表达作者对李渤做法的轻蔑与意外，译为“竟然”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            7,
+            8
+          ],
+          "term": "考",
+          "point_type": "shici",
+          "correct_translation": "敲打",
+          "distractors": [
+            "考察",
+            "考试",
+            "考证"
+          ],
+          "note": "“考击”是同义复词，这里“考”意为“敲打”，不是“考察”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            17,
+            19
+          ],
+          "term": "其实",
+          "point_type": "gujin",
+          "correct_translation": "它的真相",
+          "distractors": [
+            "实际上",
+            "其实呢",
+            "他的果实"
+          ],
+          "note": "古今异义，“其”指代石钟山得名缘由，“实”指真实情况。"
+        }
+      ],
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "而陋者乃以斧斤考击而求之，自以为得其实。",
+      "audio_key": "d_trans_shizhongshanji_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zhongshuguotuotuochu_001",
+      "source_text": "病偻，隆然伏行，有类橐驼者，故乡人号之“驼”。",
+      "reference_translation": "他患了佝偻病，脊背高高隆起，弯着腰走路，样子像骆驼，所以乡里人称他为“驼”。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "病",
+          "point_type": "shici",
+          "correct_translation": "患病",
+          "distractors": [
+            "疾病",
+            "生病的人",
+            "困苦"
+          ],
+          "note": "“病偻”指患上佝偻病，“病”作动词“患（某种病）”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            3,
+            5
+          ],
+          "term": "隆然",
+          "point_type": "shici",
+          "correct_translation": "高高隆起的样子",
+          "distractors": [
+            "兴盛的样子",
+            "声音轰鸣",
+            "沉重的样子"
+          ],
+          "note": "形容词词尾“然”表状态，刻画驼背高耸的体貌。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            9,
+            10
+          ],
+          "term": "类",
+          "point_type": "shici",
+          "correct_translation": "像、类似",
+          "distractors": [
+            "种类",
+            "类别",
+            "同类"
+          ],
+          "note": "“有类橐驼者”指外形有些像骆驼，“类”作动词“像”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            17,
+            18
+          ],
+          "term": "号",
+          "point_type": "shici",
+          "correct_translation": "称呼、称作",
+          "distractors": [
+            "号令",
+            "叫喊",
+            "标记"
+          ],
+          "note": "“乡人号之”指乡里人给他起外号称呼他。"
+        }
+      ],
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "橐",
+          "pinyin": "tuó",
+          "note": "生僻字“橐驼”读 tuó"
+        }
+      ],
+      "tts_text": "病偻，隆然伏行，有类驼驼者，故乡人号之“驼”。",
+      "audio_key": "d_trans_zhongshuguotuotuochu_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_chenqingbiao_001",
+      "source_text": "臣之辛苦，非独蜀之人士及二州牧伯所见明知，皇天后土实所共鉴。",
+      "reference_translation": "我的辛酸苦楚，不仅仅是蜀地的人士和梁、益二州的长官亲眼所见、清清楚楚知道的，就是天地神明，也实在都看得清清楚楚。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            2,
+            4
+          ],
+          "term": "辛苦",
+          "point_type": "gujin",
+          "correct_translation": "辛酸苦楚",
+          "distractors": [
+            "劳累",
+            "费力",
+            "努力"
+          ],
+          "note": "古今异义，李密此处指身世孤苦的“辛酸苦楚”，非单纯劳累。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            5,
+            7
+          ],
+          "term": "非独",
+          "point_type": "xuci",
+          "correct_translation": "不仅仅",
+          "distractors": [
+            "不是独自",
+            "并非单独",
+            "不是因为"
+          ],
+          "note": "与后文“实所共鉴”构成递进呼应，译为“不仅仅”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            28,
+            29
+          ],
+          "term": "鉴",
+          "point_type": "shici",
+          "correct_translation": "明察、看得清楚",
+          "distractors": [
+            "借鉴",
+            "镜子",
+            "鉴别"
+          ],
+          "note": "“皇天后土实所共鉴”指天地神明都看得清清楚楚、明察秋毫。"
+        }
+      ],
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "臣之辛苦，非独蜀之人士及二州牧伯所见明知，皇天后土实所共鉴。",
+      "audio_key": "d_trans_chenqingbiao_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_xiangjixuanzhi_001",
+      "source_text": "其后二年，余久卧病无聊，乃使人复葺南阁子，其制稍异于前。",
+      "reference_translation": "此后又过了两年，我长期卧病在床，闲极无聊，才派人再次修缮南阁子，它的格局同以前稍微有些不同了。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            12,
+            13
+          ],
+          "term": "乃",
+          "point_type": "xuci",
+          "correct_translation": "才、于是",
+          "distractors": [
+            "竟然",
+            "是",
+            "却"
+          ],
+          "note": "承接前文久病之后，表顺承，译为“才、于是”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            16,
+            17
+          ],
+          "term": "葺",
+          "point_type": "shici",
+          "correct_translation": "修缮、修补",
+          "distractors": [
+            "搭建",
+            "覆盖",
+            "装饰"
+          ],
+          "note": "“复葺”指再次用茅草瓦木修缮老屋，特指修补房屋。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            22,
+            23
+          ],
+          "term": "制",
+          "point_type": "shici",
+          "correct_translation": "格局、规制",
+          "distractors": [
+            "制度",
+            "制造",
+            "控制"
+          ],
+          "note": "“其制”指房屋的结构格局，不可按现代义译为“制度”。"
+        }
+      ],
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "其后二年，余久卧病无聊，乃使人复葺南阁子，其制稍异于前。",
+      "audio_key": "d_trans_xiangjixuanzhi_001",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lantingjixu_002",
+      "source_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "reference_translation": "抬头纵观宇宙的广大，低头俯察万物的繁多，用来纵展眼力、开阔胸怀，足够用来穷尽耳目视听的乐趣，实在快乐啊！",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            9,
+            11
+          ],
+          "term": "品类",
+          "point_type": "shici",
+          "correct_translation": "自然万物",
+          "distractors": [
+            "商品种类",
+            "品质等级",
+            "人物类别"
+          ],
+          "note": "“品类之盛”泛指天地间万事万物的繁盛，并非现代商品分类。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            14,
+            16
+          ],
+          "term": "所以",
+          "point_type": "gujin",
+          "correct_translation": "用来",
+          "distractors": [
+            "因此",
+            "……的原因",
+            "所以然"
+          ],
+          "note": "古今异义，此处表手段工具，译为“用来”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            23,
+            24
+          ],
+          "term": "极",
+          "point_type": "shici",
+          "correct_translation": "穷尽、尽情享受",
+          "distractors": [
+            "极其",
+            "顶点",
+            "最高"
+          ],
+          "note": "“极视听之娱”的“极”作动词，意为“穷尽、尽情享受”。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            29,
+            30
+          ],
+          "term": "信",
+          "point_type": "shici",
+          "correct_translation": "实在、确实",
+          "distractors": [
+            "相信",
+            "书信",
+            "信用"
+          ],
+          "note": "副词，“信可乐也”的“信”意为“实在、确实”。"
+        }
+      ],
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "audio_key": "d_trans_lantingjixu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_guiqulaixicibingxu_002",
+      "source_text": "会有四方之事，诸侯以惠爱为德，家叔以余贫苦，遂见用于小邑。",
+      "reference_translation": "恰逢有出使四方的事情，诸侯都把惠爱百姓当作美德；叔父因为我家境贫苦加以引荐，于是我被任用到小县做官。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "会",
+          "point_type": "shici",
+          "correct_translation": "恰逢、适逢",
+          "distractors": [
+            "聚会",
+            "明白",
+            "会议"
+          ],
+          "note": "句首“会”作时间副词，意为“恰逢、正好遇到”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            9,
+            10
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "因为",
+          "distractors": [
+            "把",
+            "凭借",
+            "用来"
+          ],
+          "note": "“家叔以余贫苦”的“以”表示原因，译为“因为”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            23,
+            25
+          ],
+          "term": "见用",
+          "point_type": "jushi",
+          "correct_translation": "被任用",
+          "distractors": [
+            "看见使用",
+            "被使用",
+            "得以重用"
+          ],
+          "note": "“见”表被动，“遂见用于小邑”即于是被任用到小县做官。"
+        }
+      ],
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "会有四方之事，诸侯以惠爱为德，家叔以余贫苦，遂见用于小邑。",
+      "audio_key": "d_trans_guiqulaixicibingxu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shizhongshanji_002",
+      "source_text": "余是以记之，盖叹郦元之简，而笑李渤之陋也。",
+      "reference_translation": "我因此记下这件事，是感叹郦道元记事的简略，而讥笑李渤见识的浅陋啊。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            1,
+            3
+          ],
+          "term": "是以",
+          "point_type": "jushi",
+          "correct_translation": "因此",
+          "distractors": [
+            "是用",
+            "这就是",
+            "用来"
+          ],
+          "note": "倒装结构，等于“以是”，表示原因结果，译为“因此”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            6,
+            7
+          ],
+          "term": "盖",
+          "point_type": "xuci",
+          "correct_translation": "大概、是",
+          "distractors": [
+            "遮盖",
+            "覆盖",
+            "胜过"
+          ],
+          "note": "句中发语词兼表推测解释，可译为“大概”或“是”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            11,
+            12
+          ],
+          "term": "简",
+          "point_type": "shici",
+          "correct_translation": "简略",
+          "distractors": [
+            "书信",
+            "竹简",
+            "简单"
+          ],
+          "note": "“郦元之简”指郦道元《水经注》对石钟山得名记述过于简略。"
+        }
+      ],
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "余是以记之，盖叹郦元之简，而笑李渤之陋也。",
+      "audio_key": "d_trans_shizhongshanji_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zhongshuguotuotuochu_002",
+      "source_text": "问者曰：“以子之道，移之官理，可乎？”",
+      "reference_translation": "问的人说：“把您种树的方法，转用到做官治民上，可以吗？”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            5,
+            6
+          ],
+          "term": "以",
+          "point_type": "xuci",
+          "correct_translation": "把",
+          "distractors": [
+            "因为",
+            "凭借",
+            "用来"
+          ],
+          "note": "介词，引出“子之道”，与“移之”配合，译为“把”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            8,
+            9
+          ],
+          "term": "道",
+          "point_type": "shici",
+          "correct_translation": "方法、规律",
+          "distractors": [
+            "道路",
+            "说话",
+            "道义"
+          ],
+          "note": "指郭橐驼种树顺应自然的方法和规律。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            12,
+            14
+          ],
+          "term": "官理",
+          "point_type": "shici",
+          "correct_translation": "做官治民",
+          "distractors": [
+            "官府规章",
+            "官方道理",
+            "官员管理"
+          ],
+          "note": "唐代避唐高宗李治讳，用“理”代“治”，“官理”即做官治民。"
+        }
+      ],
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "问者曰：“以子之道，移之官理，可乎？”",
+      "audio_key": "d_trans_zhongshuguotuotuochu_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_chenqingbiao_002",
+      "source_text": "母孙二人，更相为命，是以区区不能废远。",
+      "reference_translation": "祖孙二人，互相依靠着维持生命，因此我怀着拳拳私情，不能停止奉养祖母而远离。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            5,
+            7
+          ],
+          "term": "更相",
+          "point_type": "shici",
+          "correct_translation": "互相、交替",
+          "distractors": [
+            "更加互相",
+            "重新互相",
+            "更换彼此"
+          ],
+          "note": "“更”读 gēng，意为交替，“更相为命”指祖孙相依为命。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            12,
+            14
+          ],
+          "term": "区区",
+          "point_type": "gujin",
+          "correct_translation": "拳拳私情",
+          "distractors": [
+            "很少、微不足道",
+            "地区",
+            "仅仅"
+          ],
+          "note": "古今异义，此处指李密自己微不足道的诚挚私情，不是“很少”。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            16,
+            18
+          ],
+          "term": "废远",
+          "point_type": "shici",
+          "correct_translation": "停止奉养而远离",
+          "distractors": [
+            "荒废远方",
+            "废除疏远",
+            "放弃远行"
+          ],
+          "note": "“废”指停止奉养，“远”指远离祖母，两层意思须译全。"
+        }
+      ],
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 5,
+          "char": "更",
+          "pinyin": "gēng",
+          "note": "podu:更（互相、交替，读 gēng）"
+        }
+      ],
+      "tts_text": "母孙二人，耕相为命，是以区区不能废远。",
+      "audio_key": "d_trans_chenqingbiao_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_xiangjixuanzhi_002",
+      "source_text": "比去，以手阖门，自语曰：“吾家读书久不效，儿之成，则可待乎！”",
+      "reference_translation": "等到离开时，她用手关上门，自言自语说：“我们家读书长期以来没有实现功名，这孩子的成就，倒是可以期待的吧！”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "比",
+          "point_type": "shici",
+          "correct_translation": "等到",
+          "distractors": [
+            "比较",
+            "比喻",
+            "紧挨"
+          ],
+          "note": "时间连词，读 bì，“比去”指等到（祖母）离开的时候。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            5,
+            6
+          ],
+          "term": "阖",
+          "point_type": "shici",
+          "correct_translation": "关闭、合上",
+          "distractors": [
+            "打开",
+            "全、总",
+            "叩击"
+          ],
+          "note": "“以手阖门”的“阖”指轻轻关上门，展现祖母怕打扰孙子。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            19,
+            20
+          ],
+          "term": "效",
+          "point_type": "shici",
+          "correct_translation": "取得成效、考取功名",
+          "distractors": [
+            "效仿",
+            "模仿",
+            "效果"
+          ],
+          "note": "“久不效”指长期以来没有取得功名成效。"
+        }
+      ],
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "比",
+          "pinyin": "bì",
+          "note": "podu:比（等到，读 bì）"
+        }
+      ],
+      "tts_text": "必去，以手阖门，自语曰：“吾家读书久不效，儿之成，则可待乎！”",
+      "audio_key": "d_trans_xiangjixuanzhi_002",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_lantingjixu_003",
+      "source_text": "向之所欣，俯仰之间，已为陈迹，犹不能不以之兴怀，况修短随化，终期于尽！",
+      "reference_translation": "原先他们所喜爱的事物，俯仰之间，已经成为陈旧的痕迹，尚且不能不因为它而引发心中的感触，何况人的寿命长短听凭造化，最终归结到消亡结束！",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "向",
+          "point_type": "shici",
+          "correct_translation": "原先、过去",
+          "distractors": [
+            "朝向",
+            "面对",
+            "方向"
+          ],
+          "note": "时间副词，“向之所欣”指原先所喜爱的事物，不要译成“朝向”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            5,
+            7
+          ],
+          "term": "俯仰",
+          "point_type": "shici",
+          "correct_translation": "极短的时间",
+          "distractors": [
+            "低头和抬头",
+            "俯视与仰望",
+            "起伏不定"
+          ],
+          "note": "借“低头抬头”的短暂动作，比喻时间极其短暂。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            25,
+            27
+          ],
+          "term": "修短",
+          "point_type": "shici",
+          "correct_translation": "寿命长短",
+          "distractors": [
+            "修改长短",
+            "高矮",
+            "长短距离"
+          ],
+          "note": "“修”意为“长”，“修短”特指人寿命的长短。"
+        },
+        {
+          "point_id": "sp_4",
+          "span": [
+            31,
+            32
+          ],
+          "term": "期",
+          "point_type": "shici",
+          "correct_translation": "至、归结到",
+          "distractors": [
+            "期待",
+            "约定",
+            "时期"
+          ],
+          "note": "“终期于尽”指最终归结到生命消亡，非“期待”。"
+        }
+      ],
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "向之所欣，俯仰之间，已为陈迹，犹不能不以之兴怀，况修短随化，终期于尽！",
+      "audio_key": "d_trans_lantingjixu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_guiqulaixicibingxu_003",
+      "source_text": "亲故多劝余为长吏，脱然有怀，求之靡途。",
+      "reference_translation": "亲戚朋友大多劝我去做县吏，我心里也豁然有了这样的念头，但寻求官职没有门路。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            2
+          ],
+          "term": "亲故",
+          "point_type": "shici",
+          "correct_translation": "亲戚朋友",
+          "distractors": [
+            "亲近的原因",
+            "旧日的亲戚",
+            "故乡的亲人"
+          ],
+          "note": "“亲”指亲戚，“故”指老朋友，合译为“亲戚朋友”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            9,
+            11
+          ],
+          "term": "脱然",
+          "point_type": "shici",
+          "correct_translation": "轻快、豁然的样子",
+          "distractors": [
+            "脱离的样子",
+            "洒脱的样子",
+            "冷漠的样子"
+          ],
+          "note": "形容听了劝说后心里忽然一松、有了做官念头。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            16,
+            17
+          ],
+          "term": "靡",
+          "point_type": "shici",
+          "correct_translation": "没有",
+          "distractors": [
+            "浪费",
+            "倒下",
+            "奢靡"
+          ],
+          "note": "“求之靡途”的“靡”作否定动词，意为“没有（门路）”。"
+        }
+      ],
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 6,
+          "char": "长",
+          "pinyin": "zhǎng",
+          "note": "podu:长（县令/长官，读 zhǎng）"
+        }
+      ],
+      "tts_text": "亲故多劝余为掌吏，脱然有怀，求之靡途。",
+      "audio_key": "d_trans_guiqulaixicibingxu_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_shizhongshanji_003",
+      "source_text": "徐而察之，则山下皆石穴罅，不知其浅深，微波入焉，涵淡澎湃而为此也。",
+      "reference_translation": "我慢慢地观察它，原来山脚下都是石头洞穴和裂缝，不知道它们的深浅，微微的波浪涌进里面，激荡冲击便形成这种声音。",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            0,
+            1
+          ],
+          "term": "徐",
+          "point_type": "shici",
+          "correct_translation": "慢慢地",
+          "distractors": [
+            "迅速地",
+            "仔细地",
+            "从容地"
+          ],
+          "note": "“徐而察之”的“徐”修饰“察”，译为“慢慢地”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            11,
+            12
+          ],
+          "term": "罅",
+          "point_type": "shici",
+          "correct_translation": "裂缝",
+          "distractors": [
+            "洞穴",
+            "缺口",
+            "石块"
+          ],
+          "note": "与“穴”并列，“石穴罅”指石头洞穴和裂缝。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            24,
+            28
+          ],
+          "term": "涵淡澎湃",
+          "point_type": "shici",
+          "correct_translation": "水波震荡冲击",
+          "distractors": [
+            "含蓄平淡",
+            "汹涌澎湃",
+            "清澈深沉"
+          ],
+          "note": "形容微微波浪涌入洞穴后激荡撞击的状态，切忌望文生义。"
+        }
+      ],
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 11,
+          "char": "罅",
+          "pinyin": "xià",
+          "note": "生僻字“罅”读 xià（裂缝）"
+        }
+      ],
+      "tts_text": "徐而察之，则山下皆石穴下，不知其浅深，微波入焉，涵淡澎湃而为此也。",
+      "audio_key": "d_trans_shizhongshanji_003",
+      "verified": true
+    },
+    {
+      "drill_id": "d_trans_zhongshuguotuotuochu_003",
+      "source_text": "问者曰：“嘻，不亦善夫！吾问养树，得养人术。”",
+      "reference_translation": "问的人说：“呀，这不是很好吗！我问种树的方法，却得到了治民的方法。”",
+      "scoring_points": [
+        {
+          "point_id": "sp_1",
+          "span": [
+            7,
+            11
+          ],
+          "term": "不亦善夫",
+          "point_type": "jushi",
+          "correct_translation": "这不是很好吗",
+          "distractors": [
+            "不也是善良的吗",
+            "不是很善于这样吗",
+            "难道不善待人吗"
+          ],
+          "note": "固定反问句式“不亦……乎/夫”，译为“不也……吗”。"
+        },
+        {
+          "point_id": "sp_2",
+          "span": [
+            14,
+            16
+          ],
+          "term": "养树",
+          "point_type": "shici",
+          "correct_translation": "种树、培育树木",
+          "distractors": [
+            "养活树木",
+            "保护树林",
+            "修剪树木"
+          ],
+          "note": "与“养人”呼应，郭橐驼以“养树”喻治理百姓。"
+        },
+        {
+          "point_id": "sp_3",
+          "span": [
+            18,
+            21
+          ],
+          "term": "养人术",
+          "point_type": "shici",
+          "correct_translation": "治理百姓的方法",
+          "distractors": [
+            "养活人的技术",
+            "培养人才的方法",
+            "养生之术"
+          ],
+          "note": "“养人”指治民，“术”指方法，点明本文借种树喻治国的主旨。"
+        }
+      ],
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 10,
+          "char": "夫",
+          "pinyin": "fú",
+          "note": "句末语气词“夫”读 fú"
+        }
+      ],
+      "tts_text": "问者曰：“嘻，不亦善扶！吾问养树，得养人术。”",
+      "audio_key": "d_trans_zhongshuguotuotuochu_003",
+      "verified": true
+    }
+  ]
+}

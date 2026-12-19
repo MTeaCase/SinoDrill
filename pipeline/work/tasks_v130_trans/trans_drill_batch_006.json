@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_006",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_006.json",
+  "drill_count": 25,
+  "textbook_count": 25,
+  "extracurricular_count": 0,
+  "items": [
+    {
+      "drill_id": "d_trans_guoqinlun_002",
+      "source_text": "天下已定，始皇之心，自以为关中之固，金城千里，子孙帝王万世之业也。",
+      "reference_translation_hint": "天下已经安定，秦始皇的心里，自己认为关中的险固地势、方圆千里的坚固城墙（金城汤池），正是子孙称帝称王万代的基业。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "天下已定，始皇之心，自以为关中之固，金城千里，子孙帝王万世之业也。",
+      "audio_key": "d_trans_guoqinlun_002"
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_003",
+      "source_text": "其后用兵，则遣从事以一少牢告庙，请其矢，盛以锦囊，负而前驱，及凯旋而纳之。",
+      "reference_translation_hint": "此后每逢出兵作战，就派属官用一猪一羊的少牢之礼到祖庙祷告，取出那三支箭，用锦囊盛着，背着它走在前面，等到凯旋（再把箭）送回祖庙。",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其后用兵，则遣从事以一少牢告庙，请其矢，盛以锦囊，负而前驱，及凯旋而纳之。",
+      "audio_key": "d_trans_wudaishilingguanchua_003"
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_003",
+      "source_text": "屈原曰：“举世混浊而我独清，众人皆醉而我独醒，是以见放。”",
+      "reference_translation_hint": "屈原说：“整个世界都混浊，唯独我一人清白；众人都沉醉，唯独我一人清醒，因此被放逐。”",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "屈原曰：“举世混浊而我独清，众人皆醉而我独醒，是以见放。”",
+      "audio_key": "d_trans_quyuanliezhuan_003"
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_003",
+      "source_text": "匈奴以为神，乃徙武北海上无人处，使牧羝，羝乳乃得归。",
+      "reference_translation_hint": "卫律知道苏武终究不可胁迫，就回报单于。单于越发想要使他投降，就把苏武囚禁起来，关在大地窖里，断绝供应，不给他喝的吃的。天下雪，苏武卧着嚼雪，同毡毛一起吞下充饥，几天都没有死。匈奴认为（他是）神，就把苏武迁移到北海边没有人的地方，让他放牧公羊，（说）等到公羊生了小羊才能回归（汉朝）。又把他的部下及其随从常惠等人分别安置到其他地方。",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "匈奴以为神，乃徙武北海上无人处，使牧羝，羝乳乃得归。",
+      "audio_key": "d_trans_suwuchuan_003"
+    },
+    {
+      "drill_id": "d_trans_guoqinlun_003",
+      "source_text": "当是时也，商君佐之，内立法度，务耕织，修守战之具，外连衡而斗诸侯。",
+      "reference_translation_hint": "秦孝公占据崤山、函谷关的险固地势，拥有雍州的土地，君臣牢固地守卫着（疆土），暗中窥伺周王朝（的政权），怀有席卷天下、包举宇内、囊括四海的意图，兼并八方荒远之地的雄心。正当这时，商鞅辅佐他，对内建立法规制度，致力于耕种纺织，修造防守和进攻的器械；对外实行连衡策略，使诸侯自相争斗。这样，秦人毫不费力地夺取了西河之外的土地。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [
+        {
+          "index": 27,
+          "char": "衡",
+          "pinyin": "héng",
+          "note": "tongjia:衡→横"
+        }
+      ],
+      "tts_text_hint": "当是时也，商君佐之，内立法度，务耕织，修守战之具，外连横而斗诸侯。",
+      "audio_key": "d_trans_guoqinlun_003"
+    },
+    {
+      "drill_id": "d_trans_wudaishilingguanchua_004",
+      "source_text": "方其系燕父子以组，函梁君臣之首，入于太庙，还矢先王，而告以成功，其意气之盛，可谓壮哉！",
+      "reference_translation_hint": "当他用绳子捆绑燕王父子、用木匣装着梁国君臣的头颅，进入太庙，把箭交还先王，并把成功禀告先王的时候，那意气的旺盛，可以说够雄壮的了！",
+      "source": {
+        "work": "五代史伶官传序",
+        "author": "欧阳修",
+        "dynasty": "北宋",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "方其系燕父子以组，函梁君臣之首，入于太庙，还矢先王，而告以成功，其意气之盛，可谓壮哉！",
+      "audio_key": "d_trans_wudaishilingguanchua_004"
+    },
+    {
+      "drill_id": "d_trans_quyuanliezhuan_004",
+      "source_text": "屈原既死之后，楚有宋玉、唐勒、景差之徒者，皆好辞而以赋见称。",
+      "reference_translation_hint": "屈原死后，楚国有宋玉、唐勒、景差这类人，都爱好文辞而凭借写赋被人称许。然而他们都只效法屈原辞令中委婉含蓄的一面，始终没有人敢于直言劝谏。此后楚国的领土一天天削减，几十年后，终于被秦国灭亡。",
+      "source": {
+        "work": "屈原列传",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "屈原既死之后，楚有宋玉、唐勒、景差之徒者，皆好辞而以赋见称。",
+      "audio_key": "d_trans_quyuanliezhuan_004"
+    },
+    {
+      "drill_id": "d_trans_suwuchuan_004",
+      "source_text": "既至匈奴，置币遗单于；单于益骄，非汉所望也。",
+      "reference_translation_hint": "到了匈奴，摆列财物赠给单于；单于却越发傲慢，不是汉朝所期望的那样。",
+      "source": {
+        "work": "苏武传",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [
+        {
+          "index": 8,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 9,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 11,
+          "char": "单",
+          "pinyin": "chán",
+          "note": "匈奴君主称号固定读 chán yú"
+        },
+        {
+          "index": 12,
+          "char": "于",
+          "pinyin": "yú",
+          "note": "匈奴君主称号固定读 chán yú"
+        }
+      ],
+      "tts_text_hint": "既至匈奴，置币遗蝉于；蝉于益骄，非汉所望也。",
+      "audio_key": "d_trans_suwuchuan_004"
+    },
+    {
+      "drill_id": "d_trans_guoqinlun_004",
+      "source_text": "南取百越之地，以为桂林、象郡；百越之君，俯首系颈，委命下吏。",
+      "reference_translation_hint": "向南攻取百越的土地，把它划为桂林郡和象郡；百越的君主低着头，颈上系着绳子，性命听凭秦的下级官吏处置。",
+      "source": {
+        "work": "过秦论",
+        "author": "贾谊",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_opt2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt2"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "南取百越之地，以为桂林、象郡；百越之君，俯首系颈，委命下吏。",
+      "audio_key": "d_trans_guoqinlun_004"
+    },
+    {
+      "drill_id": "d_trans_lantingjixu_001",
+      "source_text": "故列叙时人，录其所述，虽世殊事异，所以兴怀，其致一也。",
+      "reference_translation_hint": "所以（我）一个一个记下（当时）参加聚会的人，抄录他们（所作）的诗篇。即使时代变了，世事不同了，（但人们）触发感慨的原因，（人们的）情趣是一致的。后世的读者，也将（会）对这次集会的诗文有所感慨吧。",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故列叙时人，录其所述，虽世殊事异，所以兴怀，其致一也。",
+      "audio_key": "d_trans_lantingjixu_001"
+    },
+    {
+      "drill_id": "d_trans_guiqulaixicibingxu_001",
+      "source_text": "于时风波未静，心惮远役，彭泽去家百里，公田之利，足以为酒，故便求之。",
+      "reference_translation_hint": "恰逢有出使四方（建康）的事情，诸侯（都）把惠爱（百姓）当作美德；叔父因为我（家境）贫苦（加以引荐），于是（我）就被任用（到）小县（做官）。那时风波还没有平息，心里害怕远地的差使。彭泽县距离家乡一百里，公田（收获）的（粮食），足够用来（酿酒），所以就请求（去那里）。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "于时风波未静，心惮远役，彭泽去家百里，公田之利，足以为酒，故便求之。",
+      "audio_key": "d_trans_guiqulaixicibingxu_001"
+    },
+    {
+      "drill_id": "d_trans_shizhongshanji_001",
+      "source_text": "而陋者乃以斧斤考击而求之，自以为得其实。",
+      "reference_translation_hint": "而浅陋的人竟然用斧头敲打（石头的办法）来寻求（石钟山得名的）缘由，自以为得到了它的真相。",
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "而陋者乃以斧斤考击而求之，自以为得其实。",
+      "audio_key": "d_trans_shizhongshanji_001"
+    },
+    {
+      "drill_id": "d_trans_zhongshuguotuotuochu_001",
+      "source_text": "病偻，隆然伏行，有类橐驼者，故乡人号之“驼”。",
+      "reference_translation_hint": "郭橐驼，不知道（他）最初叫什么名字。（他）患了佝偻病，（脊背）高高隆起，弯着腰走路，样子像骆驼，所以乡里人称他为“驼”。橐驼听到（这个称呼）说：“很好啊。给我取这个名字确实恰当。”于是舍弃（自己）原来的名字，也自称“橐驼”了。",
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "病偻，隆然伏行，有类橐驼者，故乡人号之“驼”。",
+      "audio_key": "d_trans_zhongshuguotuotuochu_001"
+    },
+    {
+      "drill_id": "d_trans_chenqingbiao_001",
+      "source_text": "臣之辛苦，非独蜀之人士及二州牧伯所见明知，皇天后土实所共鉴。",
+      "reference_translation_hint": "（我的）辛酸苦楚，不仅仅是蜀地的人士和梁、益二州的长官亲眼所见、清清楚楚知道的，就是天地神明，也实在都看得清清楚楚。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "臣之辛苦，非独蜀之人士及二州牧伯所见明知，皇天后土实所共鉴。",
+      "audio_key": "d_trans_chenqingbiao_001"
+    },
+    {
+      "drill_id": "d_trans_xiangjixuanzhi_001",
+      "source_text": "其后二年，余久卧病无聊，乃使人复葺南阁子，其制稍异于前。",
+      "reference_translation_hint": "此后又过了两年，我长期卧病在床，闲极无聊，才派人再次修缮南阁子，它的格局同以前稍微有些不同了。",
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其后二年，余久卧病无聊，乃使人复葺南阁子，其制稍异于前。",
+      "audio_key": "d_trans_xiangjixuanzhi_001"
+    },
+    {
+      "drill_id": "d_trans_lantingjixu_002",
+      "source_text": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "reference_translation_hint": "这一天，天空晴朗，空气清新，和风温暖舒畅。抬头纵观宇宙的广大，低头俯察万物的繁多，用来纵展眼力、开阔胸怀，足够用来穷尽（耳目）视听的乐趣，实在快乐啊！",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "仰观宇宙之大，俯察品类之盛，所以游目骋怀，足以极视听之娱，信可乐也。",
+      "audio_key": "d_trans_lantingjixu_002"
+    },
+    {
+      "drill_id": "d_trans_guiqulaixicibingxu_002",
+      "source_text": "会有四方之事，诸侯以惠爱为德，家叔以余贫苦，遂见用于小邑。",
+      "reference_translation_hint": "亲戚朋友大多劝我去做县吏，（我）心里（也）豁然有了（这样的）念头，（但）寻求（官职）没有门路。恰逢有出使四方（建康）的事情，诸侯（都）把惠爱（百姓）当作美德；叔父因为我（家境）贫苦（加以引荐），于是（我）就被任用（到）小县（做官）。那时风波还没有平息，心里害怕远地的差使。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "会有四方之事，诸侯以惠爱为德，家叔以余贫苦，遂见用于小邑。",
+      "audio_key": "d_trans_guiqulaixicibingxu_002"
+    },
+    {
+      "drill_id": "d_trans_shizhongshanji_002",
+      "source_text": "余是以记之，盖叹郦元之简，而笑李渤之陋也。",
+      "reference_translation_hint": "我因此记下这件事，是感叹郦道元（记事）的简略，讥笑李渤（见识）的浅陋啊。",
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "余是以记之，盖叹郦元之简，而笑李渤之陋也。",
+      "audio_key": "d_trans_shizhongshanji_002"
+    },
+    {
+      "drill_id": "d_trans_zhongshuguotuotuochu_002",
+      "source_text": "问者曰：“以子之道，移之官理，可乎？”",
+      "reference_translation_hint": "问的人说：“把您种树的方法，转用到做官治民上，可以吗？”",
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "问者曰：“以子之道，移之官理，可乎？”",
+      "audio_key": "d_trans_zhongshuguotuotuochu_002"
+    },
+    {
+      "drill_id": "d_trans_chenqingbiao_002",
+      "source_text": "母孙二人，更相为命，是以区区不能废远。",
+      "reference_translation_hint": "祖孙二人，互相依靠着维持生命，因此（我）（怀着）拳拳私情，不能停止奉养（祖母）而远离。",
+      "source": {
+        "work": "陈情表",
+        "author": "李密",
+        "dynasty": "西晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "母孙二人，更相为命，是以区区不能废远。",
+      "audio_key": "d_trans_chenqingbiao_002"
+    },
+    {
+      "drill_id": "d_trans_xiangjixuanzhi_002",
+      "source_text": "比去，以手阖门，自语曰：“吾家读书久不效，儿之成，则可待乎！”",
+      "reference_translation_hint": "有一天，祖母来看我，说：“我的孩子，好长时间没见到你的影子，怎么整天默默地（呆）在这里，很像个大家闺秀（家的）女孩子呢？”等到离开时，（她）用手关上门，自言自语说：“我们家读书（的愿望）长期以来没有实现，（这）孩子的成就，倒是可以期待的吧！”过了一会儿，（她）拿着一个象牙手板进来，说：“这是我祖父太常公在宣德年间拿着上朝（用的），日后你应当用到它！”",
+      "source": {
+        "work": "项脊轩志",
+        "author": "归有光",
+        "dynasty": "明",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "比去，以手阖门，自语曰：“吾家读书久不效，儿之成，则可待乎！”",
+      "audio_key": "d_trans_xiangjixuanzhi_002"
+    },
+    {
+      "drill_id": "d_trans_lantingjixu_003",
+      "source_text": "向之所欣，俯仰之间，已为陈迹，犹不能不以之兴怀，况修短随化，终期于尽！",
+      "reference_translation_hint": "原先（他们）所喜爱的事物，俯仰之间，已经成为陈旧的痕迹，（人们）尚且不能不因为它（而）引发心中的感触，何况（人的）寿命长短，听凭造化，最终归结到（消亡）结束！",
+      "source": {
+        "work": "兰亭集序",
+        "author": "王羲之",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "向之所欣，俯仰之间，已为陈迹，犹不能不以之兴怀，况修短随化，终期于尽！",
+      "audio_key": "d_trans_lantingjixu_003"
+    },
+    {
+      "drill_id": "d_trans_guiqulaixicibingxu_003",
+      "source_text": "亲故多劝余为长吏，脱然有怀，求之靡途。",
+      "reference_translation_hint": "孩子很多，米缸里没有存粮，（维持）生活所需的（一切），（我）没有办法（解决）。亲戚朋友大多劝我去做县吏，（我）心里（也）豁然有了（这样的）念头，（但）寻求（官职）没有门路。恰逢有出使四方（建康）的事情，诸侯（都）把惠爱（百姓）当作美德；叔父因为我（家境）贫苦（加以引荐），于是（我）就被任用（到）小县（做官）。",
+      "source": {
+        "work": "归去来兮辞并序",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "亲故多劝余为长吏，脱然有怀，求之靡途。",
+      "audio_key": "d_trans_guiqulaixicibingxu_003"
+    },
+    {
+      "drill_id": "d_trans_shizhongshanji_003",
+      "source_text": "徐而察之，则山下皆石穴罅，不知其浅深，微波入焉，涵淡澎湃而为此也。",
+      "reference_translation_hint": "（我）慢慢地观察它，（原来）山脚下都是石头洞穴和裂缝，不知道它们的深浅，微微的波浪涌进（洞穴和裂缝），激荡冲击（便）形成（这种声音）。",
+      "source": {
+        "work": "石钟山记",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "徐而察之，则山下皆石穴罅，不知其浅深，微波入焉，涵淡澎湃而为此也。",
+      "audio_key": "d_trans_shizhongshanji_003"
+    },
+    {
+      "drill_id": "d_trans_zhongshuguotuotuochu_003",
+      "source_text": "问者曰：“嘻，不亦善夫！吾问养树，得养人术。”",
+      "reference_translation_hint": "问的人说：“呀，这不是（问得）很好吗！我问种树（的方法），却得到了治民的方法。”我记载这件事，把它作为官吏们的鉴戒。",
+      "source": {
+        "work": "种树郭橐驼传",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "问者曰：“嘻，不亦善夫！吾问养树，得养人术。”",
+      "audio_key": "d_trans_zhongshuguotuotuochu_003"
+    }
+  ]
+}

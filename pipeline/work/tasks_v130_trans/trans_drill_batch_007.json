@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_007",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_007.json",
+  "drill_count": 25,
+  "textbook_count": 0,
+  "extracurricular_count": 25,
+  "items": [
+    {
+      "drill_id": "d_trans_shishuoxinyu_001",
+      "source_text": "一日虽有数千人归投，其逃散而去亦复如此。所以卒无所建。",
+      "reference_translation_hint": "一天之内虽然有几千人前来投奔他，可是逃跑的也有这个数目，因此他最终没有什么建树。",
+      "source": {
+        "work": "世说新语·尤悔",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "一日虽有数千人归投，其逃散而去亦复如此。所以卒无所建。",
+      "audio_key": "d_trans_shishuoxinyu_001"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_001",
+      "source_text": "人主顾渐其法令而尊学者之智行，此世之所以多文学也。",
+      "reference_translation_hint": "君主反而放弃法令而尊崇学者的智慧和行为，这就是世上有那么多人从事学术活动的原因。",
+      "source": {
+        "work": "韩非子·问辩",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人主顾渐其法令而尊学者之智行，此世之所以多文学也。",
+      "audio_key": "d_trans_hanfeizi_001"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_001",
+      "source_text": "夫死败，人之所恶也，而反以为安，岂一道哉？",
+      "reference_translation_hint": "死亡和失败，这是人们所厌恶的，而完子反使齐国借此得以安定。",
+      "source": {
+        "work": "吕氏春秋·似顺论",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫死败，人之所恶也，而反以为安，岂一道哉？",
+      "audio_key": "d_trans_lvshichunqiu_001"
+    },
+    {
+      "drill_id": "d_trans_mengzi_001",
+      "source_text": "长楚人之长，亦长吾之长，是以长为悦者也，故谓之外也。",
+      "reference_translation_hint": "尊敬楚国人中的长者，也尊敬我自己的长者，这是由对方年长决定的，所以说是外因引起的。",
+      "source": {
+        "work": "孟子·告子上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "长楚人之长，亦长吾之长，是以长为悦者也，故谓之外也。",
+      "audio_key": "d_trans_mengzi_001"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_002",
+      "source_text": "二贤若穆，则国之休，此蔺相如所以下廉颇也。",
+      "reference_translation_hint": "两位贤人如果能和睦相处、国家就吉祥。这就是蔺相如对廉颇退让的原因。",
+      "source": {
+        "work": "世说新语·识鉴",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "二贤若穆，则国之休，此蔺相如所以下廉颇也。",
+      "audio_key": "d_trans_shishuoxinyu_002"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_002",
+      "source_text": "今皆亡国者，其群臣官吏皆务所以乱而不务所以治也。",
+      "reference_translation_hint": "现在这些国家都衰弱了，是因为群臣官吏都去干那些使国家动荡而不是使国家安定的事情。",
+      "source": {
+        "work": "韩非子·有度",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "今皆亡国者，其群臣官吏皆务所以乱而不务所以治也。",
+      "audio_key": "d_trans_hanfeizi_002"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_002",
+      "source_text": "王良之所以使马者，约审之以控其辔，而四马莫敢不尽力。",
+      "reference_translation_hint": "王良驾马的方法是，明察驾马的要领，握住马缰绳，因而四匹马没有敢不用尽力气的。",
+      "source": {
+        "work": "吕氏春秋·审分览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "王良之所以使马者，约审之以控其辔，而四马莫敢不尽力。",
+      "audio_key": "d_trans_lvshichunqiu_002"
+    },
+    {
+      "drill_id": "d_trans_mengzi_002",
+      "source_text": "人见其禽兽也，而以为未尝有才焉者，是岂人之情也哉？",
+      "reference_translation_hint": "人们看见他那近似禽兽的行为，以为他根本未曾有过善良的资质，这难道是人的本质特征吗？",
+      "source": {
+        "work": "孟子·告子上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人见其禽兽也，而以为未尝有才焉者，是岂人之情也哉？",
+      "audio_key": "d_trans_mengzi_002"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_003",
+      "source_text": "太祖思所以用之，谓可为竹椑楯，而未显其言。",
+      "reference_translation_hint": "但是曹操就在想怎么利用这些竹片，认为可以用来做竹盾牌，只是还没有把这话说出来。",
+      "source": {
+        "work": "世说新语·捷悟",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "太祖思所以用之，谓可为竹椑楯，而未显其言。",
+      "audio_key": "d_trans_shishuoxinyu_003"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_003",
+      "source_text": "故世之所以不治者，非下之罪，上失其道也。",
+      "reference_translation_hint": "所以，社会得不到安宁的原因，不是下面的罪过，而是君主失去了治国的原则。",
+      "source": {
+        "work": "韩非子·诡使",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故世之所以不治者，非下之罪，上失其道也。",
+      "audio_key": "d_trans_hanfeizi_003"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_003",
+      "source_text": "此国所以递兴递废也，乱难之所以时作也。",
+      "reference_translation_hint": "这就是国家一个接一个兴起、一个接一个灭掉的原因，这就是混乱灾难所以时时发生的原因。",
+      "source": {
+        "work": "吕氏春秋·恃君览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "此国所以递兴递废也，乱难之所以时作也。",
+      "audio_key": "d_trans_lvshichunqiu_003"
+    },
+    {
+      "drill_id": "d_trans_mengzi_003",
+      "source_text": "其设心以为不若是，是则罪之大者，是则章子已矣。",
+      "reference_translation_hint": "他在心里这样设想，如果不这样做，那不孝之罪就会更大，这就是匡章的真实情况。",
+      "source": {
+        "work": "孟子·离娄下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其设心以为不若是，是则罪之大者，是则章子已矣。",
+      "audio_key": "d_trans_mengzi_003"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_004",
+      "source_text": "论者评之：以为乔虽高韵，而检不匝；乐言为得。",
+      "reference_translation_hint": "评论家评论这两人的看法，认为杨乔虽然风度高雅，可是品德修养还不够完美，还是乐广的话说对了。",
+      "source": {
+        "work": "世说新语·品藻",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "论者评之：以为乔虽高韵，而检不匝；乐言为得。",
+      "audio_key": "d_trans_shishuoxinyu_004"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_004",
+      "source_text": "忘主外交，以进其与，则其下所以为上者薄也。",
+      "reference_translation_hint": "因此忠臣无罪却遭遇危难而死，奸邪之臣没有功劳却坐享安乐利益。",
+      "source": {
+        "work": "韩非子·有度",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "忘主外交，以进其与，则其下所以为上者薄也。",
+      "audio_key": "d_trans_hanfeizi_004"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_004",
+      "source_text": "夫执一术而百善至，百邪去，天下从者，其惟孝也！",
+      "reference_translation_hint": "掌握了一种原则因而所有的好事都会出现，所有的坏事都去掉，天下都会顺从，大概只有孝道吧!",
+      "source": {
+        "work": "吕氏春秋·孝行览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫执一术而百善至，百邪去，天下从者，其惟孝也！",
+      "audio_key": "d_trans_lvshichunqiu_004"
+    },
+    {
+      "drill_id": "d_trans_mengzi_004",
+      "source_text": "人病舍其田而芸人之田，所求于人者重，而所以自任者轻。",
+      "reference_translation_hint": "人的毛病是舍弃自己的田而去耕耘别人的田，要求别人的很重，而自己担负的却很轻。",
+      "source": {
+        "work": "孟子·尽心下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "人病舍其田而芸人之田，所求于人者重，而所以自任者轻。",
+      "audio_key": "d_trans_mengzi_004"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_005",
+      "source_text": "荀勖知是钟而无由得也，思所以报之。",
+      "reference_translation_hint": "荀勖知道是这件事是钟会干的，可是没有办法要回来，就想法报复他。",
+      "source": {
+        "work": "世说新语·巧蓺",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "荀勖知是钟而无由得也，思所以报之。",
+      "audio_key": "d_trans_shishuoxinyu_005"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_005",
+      "source_text": "凡术也者，主之所以执也；法也者，官之所以师也。",
+      "reference_translation_hint": "一般而论，术是君主应该掌握的，法是官吏应该遵循的。",
+      "source": {
+        "work": "韩非子·说疑",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "凡术也者，主之所以执也；法也者，官之所以师也。",
+      "audio_key": "d_trans_hanfeizi_005"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_005",
+      "source_text": "自上世以来，天下亡国多矣，而君道不废者，天下利之也。",
+      "reference_translation_hint": "从上古敢来，天下灭亡的国家很多了，可是君主的原则却不废掉，因为这是对天下有利的。",
+      "source": {
+        "work": "吕氏春秋·恃君览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自上世以来，天下亡国多矣，而君道不废者，天下利之也。",
+      "audio_key": "d_trans_lvshichunqiu_005"
+    },
+    {
+      "drill_id": "d_trans_mengzi_005",
+      "source_text": "匠人斲而小之，则王怒，以为不胜其任矣。",
+      "reference_translation_hint": "木匠砍削木料，把木料砍小了，大王就发怒，认为木匠是不称职的。",
+      "source": {
+        "work": "孟子·梁惠王下",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "匠人斲而小之，则王怒，以为不胜其任矣。",
+      "audio_key": "d_trans_mengzi_005"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_006",
+      "source_text": "郭景纯过江，居于暨阳，墓去水不盈百步，时人以为近水。",
+      "reference_translation_hint": "郭景纯到了江南，住在暨阳县，他母亲的坟墓离大江不足百丈，当时有人认为离江太近了。",
+      "source": {
+        "work": "世说新语·术解",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "郭景纯过江，居于暨阳，墓去水不盈百步，时人以为近水。",
+      "audio_key": "d_trans_shishuoxinyu_006"
+    },
+    {
+      "drill_id": "d_trans_hanfeizi_006",
+      "source_text": "夫国之所以强者，政也；主之所以尊者，权也。",
+      "reference_translation_hint": "国家之所以强大，靠的是政治措施；君主之所以尊贵。靠的是权力。",
+      "source": {
+        "work": "韩非子·心度",
+        "author": "韩非",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫国之所以强者，政也；主之所以尊者，权也。",
+      "audio_key": "d_trans_hanfeizi_006"
+    },
+    {
+      "drill_id": "d_trans_lvshichunqiu_006",
+      "source_text": "此五者，先王之所以定天下也。",
+      "reference_translation_hint": "这五条，就是先王用来使天下安定的方法。",
+      "source": {
+        "work": "吕氏春秋·孝行览",
+        "author": "吕不韦",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "此五者，先王之所以定天下也。",
+      "audio_key": "d_trans_lvshichunqiu_006"
+    },
+    {
+      "drill_id": "d_trans_mengzi_006",
+      "source_text": "然而夷子葬其亲厚，则是以所贱事亲也。",
+      "reference_translation_hint": "然而夷子又厚葬他的亲人，那就是用他认为低贱的方法来侍奉亲人。",
+      "source": {
+        "work": "孟子·滕文公上",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然而夷子葬其亲厚，则是以所贱事亲也。",
+      "audio_key": "d_trans_mengzi_006"
+    },
+    {
+      "drill_id": "d_trans_shishuoxinyu_007",
+      "source_text": "后进之士，有升其堂者，皆以为登龙门。",
+      "reference_translation_hint": "后辈读书人有能得到他教诲的，都自以为登上了龙门。",
+      "source": {
+        "work": "世说新语·德行",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "senior"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "后进之士，有升其堂者，皆以为登龙门。",
+      "audio_key": "d_trans_shishuoxinyu_007"
+    }
+  ]
+}

@@ -1,0 +1,1380 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_005",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_geo_jiangzuo",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "江左",
+      "summary": "“江左”是古代地理名词，通常指长江下游南岸的江东地区，大致相当于今苏南、浙江及安徽南部一带。因古人坐北朝南面江而立，以东为左，故称江东为江左。",
+      "prompt": "下列关于古代地理名词“江左”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“江左”泛指长江下游以南地区，与“江东”所指范围基本相同。",
+          "is_correct": false,
+          "item_note": "正确。古人以东为左，故江东常称为江左。"
+        },
+        {
+          "key": "B",
+          "text": "古人面向北方观察长江流向，以西为左，故“江左”指巴蜀一带。",
+          "is_correct": true,
+          "item_note": "错误！古人习惯坐北朝南，以东为左，江左指江东而非巴蜀。"
+        },
+        {
+          "key": "C",
+          "text": "魏晋南北朝时，东晋及南朝偏安建康，史书常称其为“江左”。",
+          "is_correct": false,
+          "item_note": "正确。如“江左风流”多指魏晋南朝士族文化。"
+        },
+        {
+          "key": "D",
+          "text": "与“江左”相对，长江中下游以西或以北地区有时称为“江右”。",
+          "is_correct": false,
+          "item_note": "正确。后世常用“江右”代指江西一带。"
+        }
+      ],
+      "explanation": "古代地理方位以坐北朝南为准，左东右西。长江在芜湖至南京段大致由西南流向东北，东岸即称为“江东”或“江左”。B项把方位和地域都说错了，巴蜀在长江上游西南。",
+      "mnemonic_tip": "面南背北左为东：江左就是江东地区。",
+      "source": {
+        "work": "世说新语",
+        "author": "刘义庆",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "江左",
+      "audio_key": "d_cult_geo_jiangzuo",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_zhaomu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "昭穆",
+      "summary": "“昭穆”是古代宗法制度中宗庙或墓葬排列父子辈分的次序。太祖牌位居中，其左排二世为昭、右排三世为穆，此后偶世为昭、奇世为穆，父子不同列，以此辨别亲疏尊卑。",
+      "prompt": "下列对古代宗法制度“昭穆”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代皇帝在郊外祭祀天地日月时使用的两套固定礼乐曲谱。",
+          "is_correct": false,
+          "item_note": "错误。昭穆是辈分排列制度，不是祭祀礼乐曲谱。"
+        },
+        {
+          "key": "B",
+          "text": "指古代朝廷依据官员品级高低安排早朝站位的南北次序。",
+          "is_correct": false,
+          "item_note": "错误。朝会站位称班位，昭穆用于宗庙和墓葬。"
+        },
+        {
+          "key": "C",
+          "text": "指古代宗庙排位与墓葬中区分父子世系、左右间隔的次序。",
+          "is_correct": true,
+          "item_note": "正确。太祖居中，左昭右穆，父子隔代相对。"
+        },
+        {
+          "key": "D",
+          "text": "指古代科举放榜后把中举士子按文理分列甲乙两榜的制度。",
+          "is_correct": false,
+          "item_note": "错误。科举分榜与宗法昭穆制度毫无关系。"
+        }
+      ],
+      "explanation": "昭穆制度核心是“左昭右穆，父子异昭穆，祖孙同昭穆”。宗庙中始祖居中，二世在左为昭，三世在右为穆，以此类推，体现宗法社会严谨的世系秩序。",
+      "mnemonic_tip": "始祖居中，左昭右穆，父子异列辨长幼。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "昭穆",
+      "audio_key": "d_cult_kin_zhaomu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_sanshengliubuzhi",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "三省六部制",
+      "summary": "隋唐确立并完善的中央官制。三省为中书省（起草政令）、门下省（审核封驳）、尚书省（执行政令）；尚书省下设吏、户、礼、兵、刑、工六部，各司其职，彼此牵制。",
+      "prompt": "下列关于隋唐“三省六部制”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "中书省负责起草皇帝的诏令，是政令决策流程的起始部门。",
+          "is_correct": false,
+          "item_note": "正确。中书省草拟诏令，又称西台或凤阁。"
+        },
+        {
+          "key": "B",
+          "text": "门下省负责审核政令，认为不妥时可以封驳退回重拟。",
+          "is_correct": false,
+          "item_note": "正确。门下省的封驳权体现了制衡机制。"
+        },
+        {
+          "key": "C",
+          "text": "尚书省是最高执行机构，下辖吏、户、礼、兵、刑、工六部。",
+          "is_correct": false,
+          "item_note": "正确。六部具体分管行政、财政、礼教、军事等事务。"
+        },
+        {
+          "key": "D",
+          "text": "工部负责全国官吏的任免考核，吏部负责土木水利与工程营造。",
+          "is_correct": true,
+          "item_note": "错误！吏部管官吏任免考核，工部才管工程营造。"
+        }
+      ],
+      "explanation": "三省分工明确：中书决策、门下审议、尚书执行。六部职能也各不相同：吏部管人事考核，户部管财政赋税，礼部管礼仪科举，兵部管军事，刑部管司法，工部管工程。D项把吏部与工部说反了。",
+      "mnemonic_tip": "中书草拟门下审，尚书统领六部行。",
+      "source": {
+        "work": "新唐书·百官志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "三省六部制",
+      "audio_key": "d_cult_off_sanshengliubuzhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_zuxia",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "足下",
+      "summary": "古代交际中常用的尊称，一般用来称呼平辈或地位略低于自己的熟人、朋友，表示敬重。因不便直呼对方姓名，转而称其“足下”，相当于现代汉语礼貌的“您”。",
+      "prompt": "下列关于古代敬称“足下”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代常用“足下”敬称对方，多用于平辈之间或书信往来。",
+          "is_correct": false,
+          "item_note": "正确。如《史记》中常见宾客、同辈互称足下。"
+        },
+        {
+          "key": "B",
+          "text": "称呼“足下”是为了避免直呼对方名字，体现礼貌与尊重。",
+          "is_correct": false,
+          "item_note": "正确。古人尚礼，直呼其名常被视为不敬。"
+        },
+        {
+          "key": "C",
+          "text": "古代臣子面见皇帝时，一般都自称“足下”以表达谦卑。",
+          "is_correct": true,
+          "item_note": "错误！“足下”是称呼对方的敬称，不能用作自称。"
+        },
+        {
+          "key": "D",
+          "text": "类似的敬称还有“阁下”“台端”“仁兄”等，均用于称呼他人。",
+          "is_correct": false,
+          "item_note": "正确。这些都属于敬称他人的常用礼貌语。"
+        }
+      ],
+      "explanation": "“足下”是第二人称敬称，多用于平辈朋友间，也可在上下级通信中表示客气，相当于“您”。臣子在皇帝面前应自称“臣”“微臣”等谦称，绝不会自称“足下”。",
+      "mnemonic_tip": "足下是您非是我，多敬平辈与友人。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "足下",
+      "audio_key": "d_cult_eti_zuxia",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_siye",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "司业",
+      "summary": "古代中央最高学府国子监的副长官，辅助最高长官国子祭酒掌管儒学训导、生徒考核及教育行政事务，唐宋明清时期均沿置这一学官名称。",
+      "prompt": "下列对古代教育官职“司业”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代国子监的副长官，协助国子祭酒掌管教学与训导。",
+          "is_correct": true,
+          "item_note": "正确。祭酒为国子监一把手，司业为其副职。"
+        },
+        {
+          "key": "B",
+          "text": "古代府州县地方官府中专门负责催收农业田赋的小吏。",
+          "is_correct": false,
+          "item_note": "错误。司业是中央最高学府的学官，不催田赋。"
+        },
+        {
+          "key": "C",
+          "text": "古代专门负责皇帝起居饮食与宫廷日常礼仪的近侍官。",
+          "is_correct": false,
+          "item_note": "错误。司业掌管国子监教育事务，非宫廷侍从。"
+        },
+        {
+          "key": "D",
+          "text": "古代乡试放榜后负责把中举名单送往礼部的专职差役。",
+          "is_correct": false,
+          "item_note": "错误。司业地位较高，并非传递名单的差役。"
+        }
+      ],
+      "explanation": "“司业”一名取自《礼记》“乐正司业”，意为掌管学业教学。唐代起在国子监设祭酒（正职）和司业（副职），共同主持全国最高学府的教学管理。",
+      "mnemonic_tip": "祭酒校长正，司业副校长，都在国子监。",
+      "source": {
+        "work": "新唐书·百官志",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "司业",
+      "audio_key": "d_cult_exm_siye",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_shangxianyuxiaxian",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "上弦与下弦",
+      "summary": "古代农历用来纪日的月相术语。农历每月初七、初八月球亮面呈半圆弓形，称为“上弦”；廿二、廿三再次呈半圆弓形但亮面方向相反，称为“下弦”。",
+      "prompt": "下列对古代历法月相术语“上弦与下弦”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "分别指农历每月初一看不见月亮和十五满月的两种月相。",
+          "is_correct": false,
+          "item_note": "错误。初一是朔，十五是望，不是上弦和下弦。"
+        },
+        {
+          "key": "B",
+          "text": "分别指农历每月初七、初八与廿二、廿三的半圆形月相。",
+          "is_correct": true,
+          "item_note": "正确。上弦在前半月，下弦在后半月，均呈半圆。"
+        },
+        {
+          "key": "C",
+          "text": "分别指太阳一年中春分与秋分两个昼夜平分的重要节气。",
+          "is_correct": false,
+          "item_note": "错误。上下弦是月相名称，与节气春分秋分无关。"
+        },
+        {
+          "key": "D",
+          "text": "分别指古代乐器古琴上音高最高和最低的两根常用琴弦。",
+          "is_correct": false,
+          "item_note": "错误。此处为天文历法术语，不是乐器琴弦名称。"
+        }
+      ],
+      "explanation": "古人依据月相变化记录日期：初一为“朔”，初七初八半圆为“上弦”，十五为“望”，十六为“既望”，廿二廿三半圆为“下弦”，月底为“晦”。",
+      "mnemonic_tip": "初一朔十五望，初八上弦廿三下弦。",
+      "source": {
+        "work": "汉书·律历志",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "上弦与下弦",
+      "audio_key": "d_cult_cal_shangxianyuxiaxian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_jiangbiao",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "江表",
+      "summary": "古代地理称谓，指长江以南的广大地区。从北方中原政权的视角看，长江之外称为“江表”（“表”有外部、以外之意），三国及南北朝史书中常用来代指东吴或南朝。",
+      "prompt": "下列对古代地理称谓“江表”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代黄河下游定期用来记录水文水位变化的石刻标志。",
+          "is_correct": false,
+          "item_note": "错误。江表是地域名称，不是水文石刻标志。"
+        },
+        {
+          "key": "B",
+          "text": "指长江上游巴蜀盆地以北的秦岭山地及其周边关隘。",
+          "is_correct": false,
+          "item_note": "错误。江表指长江以南，不是巴蜀以北地区。"
+        },
+        {
+          "key": "C",
+          "text": "指长江下游以南地区，汉魏时常用来代指江南或东吴。",
+          "is_correct": true,
+          "item_note": "正确。从中原看江南在长江之外，故称江表。"
+        },
+        {
+          "key": "D",
+          "text": "指汉代以来在长江沿岸各州县负责管理渡口的官职统称。",
+          "is_correct": false,
+          "item_note": "错误。江表不是官职，而是长江以南的地理称谓。"
+        }
+      ],
+      "explanation": "“表”在古汉语中有“外”的意思。中原位于长江以北，因此称长江以南为“江表”，又称“江外”。如《三国志》中“江表之虎臣”即指东吴的猛将。",
+      "mnemonic_tip": "表即外部：中原看江南，江外称江表。",
+      "source": {
+        "work": "三国志",
+        "author": "陈寿",
+        "dynasty": "西晋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "江表",
+      "audio_key": "d_cult_geo_jiangbiao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_jiuzu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "九族",
+      "summary": "古代泛指亲属范围的统称。一说指直系亲属从高祖、曾祖、祖、父、己身至子、孙、曾孙、玄孙共九代；另一说指父族四、母族三、妻族二，涵盖父、母、妻三系亲戚。",
+      "prompt": "下列对古代宗法亲属概念“九族”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "特指春秋战国时期结盟会战的九个诸侯国及其王室成员。",
+          "is_correct": false,
+          "item_note": "错误。九族是家族亲属范围，不是诸侯国联盟。"
+        },
+        {
+          "key": "B",
+          "text": "专指唐代科举中进士及第者所在的九个世家大族门阀。",
+          "is_correct": false,
+          "item_note": "错误。九族不是专指唐代九个门阀世家。"
+        },
+        {
+          "key": "C",
+          "text": "常指高祖至玄孙九代，或父族四、母族三、妻族二之亲。",
+          "is_correct": true,
+          "item_note": "正确。这是古文献中关于九族最常见的两种界定。"
+        },
+        {
+          "key": "D",
+          "text": "仅指古代皇帝在京城中分封的九位异姓功臣及其子孙。",
+          "is_correct": false,
+          "item_note": "错误。九族泛指血缘与姻亲家族，非九位功臣。"
+        }
+      ],
+      "explanation": "“九族”在古书中主要有两种说法：一是同宗从高祖到玄孙的九代直系亲属（以己身为中心上四下四）；二是父族四、母族三、妻族二的异姓综合亲属。",
+      "mnemonic_tip": "上四下四九代亲，或父四母三妻二全。",
+      "source": {
+        "work": "尚书",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "九族",
+      "audio_key": "d_cult_kin_jiuzu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_sima",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "司马",
+      "summary": "古代官名，职能随朝代演变。周代至汉代多掌管军政与军赋；唐代地方各州设“司马”，名义上是刺史的佐官，但常用来安置被贬谪的朝官，并无实权，白居易就曾被贬为江州司马。",
+      "prompt": "下列对唐代诗文“江州司马”中“司马”一职的解说，正确的一项是？",
+      "context_sentence": "座中泣下谁最多？江州司马青衫湿。",
+      "highlight_span": [
+        10,
+        12
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "唐代地方州刺史的佐官，常用来安置贬官且多无实权。",
+          "is_correct": true,
+          "item_note": "正确。白居易被贬江州司马，是有职无权的闲官。"
+        },
+        {
+          "key": "B",
+          "text": "唐代中央掌管天下刑法与死刑复核的最高司法长官。",
+          "is_correct": false,
+          "item_note": "错误。掌管司法的中央长官是刑部尚书、大理卿。"
+        },
+        {
+          "key": "C",
+          "text": "唐代各州专门负责饲养驿站战马与管理草料的基层官吏。",
+          "is_correct": false,
+          "item_note": "错误。不可望文生义认为司马只管饲养驿站战马。"
+        },
+        {
+          "key": "D",
+          "text": "唐代由皇帝亲自兼任、统帅全国禁军的最高军事统帅。",
+          "is_correct": false,
+          "item_note": "错误。唐代地方州司马并非全国最高军事统帅。"
+        }
+      ],
+      "explanation": "“司马”在先秦、汉代多为显要军政官职（如西周大司马掌兵），但到了唐代，州设司马往往成为安置被贬官员的散官、闲职，位在刺史、别驾之下，白居易的《琵琶行》即作于此时。",
+      "mnemonic_tip": "古掌军政显赫职，唐州司马多贬官。",
+      "source": {
+        "work": "琵琶行",
+        "author": "白居易",
+        "dynasty": "唐",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "座中泣下谁最多？江州司马青衫湿。",
+      "audio_key": "d_cult_off_sima",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_shufa",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "束发",
+      "summary": "古代男孩年满十五岁时，将幼年披散或挽髻的头发束起扎成发髻，称为“束发”，标志着告别童年进入成童阶段，开始学习射箭、驾车等成人礼仪技艺。",
+      "prompt": "下列对古代年龄称谓“束发”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代男子年满二十岁行冠礼后正式步入成年阶段。",
+          "is_correct": false,
+          "item_note": "错误。男子二十岁称弱冠，束发一般指十五岁。"
+        },
+        {
+          "key": "B",
+          "text": "指古代男子十五岁左右，将头发束起标志进入少年时期。",
+          "is_correct": true,
+          "item_note": "正确。束发对应成童，即男孩十五岁左右。"
+        },
+        {
+          "key": "C",
+          "text": "指古代女子十三四岁青春初长、仪态清丽的少女阶段。",
+          "is_correct": false,
+          "item_note": "错误。女子十三四岁称豆蔻，十五岁称及笄。"
+        },
+        {
+          "key": "D",
+          "text": "指古代老人年逾七十、鬓发花白并退出朝廷致仕的年龄。",
+          "is_correct": false,
+          "item_note": "错误。七十岁称古稀或从心，并非束发。"
+        }
+      ],
+      "explanation": "古代年龄称谓与发型紧密相关：幼年垂发称“垂髫”，男孩十五岁束起头发称“束发”，二十岁加冠称“弱冠”；女孩十五岁插笄称“及笄”。",
+      "mnemonic_tip": "男十五束发，女十五及笄，男二十弱冠。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "束发",
+      "audio_key": "d_cult_eti_shufa",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_xuezheng",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "学政",
+      "summary": "明清时期朝廷派往各省主管教育与科举院试的官员，正式全称为“提督学政”，俗称“学台”“宗师”。学政负责巡回本省各府考核生员、主持院试并录取秀才。",
+      "prompt": "下列对明清教育官职“学政”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代皇帝亲自在太和殿主持殿试时所任命的首席阅卷官。",
+          "is_correct": false,
+          "item_note": "错误。学政是各省学官，不负责殿试首席阅卷。"
+        },
+        {
+          "key": "B",
+          "text": "县级官府中专门负责教授蒙童识字写字的私塾先生。",
+          "is_correct": false,
+          "item_note": "错误。学政是省级钦派大员，地位远高于私塾先生。"
+        },
+        {
+          "key": "C",
+          "text": "中央户部下属负责统计全国书院田产与学田租税的官员。",
+          "is_correct": false,
+          "item_note": "错误。学政主管全省教育考试，不隶属户部统计。"
+        },
+        {
+          "key": "D",
+          "text": "明清派驻各省主管学校教育、考核生员并主持院试的官员。",
+          "is_correct": true,
+          "item_note": "正确。全称提督学政，俗称学台，主考全省院试。"
+        }
+      ],
+      "explanation": "清代每省设提督学政一人，一般由翰林院官或进士出身的京官担任，任期三年。他们巡视各府州，主持院试录取秀才，并定期考核全省生员的学业与品行。",
+      "mnemonic_tip": "一省学政称学台，巡回主考院试才。",
+      "source": {
+        "work": "清史稿·职官志",
+        "author": "赵尔巽等",
+        "dynasty": "近代",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "学政",
+      "audio_key": "d_cult_exm_xuezheng",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_ganzhijiri",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "干支纪日",
+      "summary": "我国古代使用十天干（甲乙丙丁戊己庚辛壬癸）与十二地支（子丑寅卯辰巳午未申酉戌亥）两两顺序相配，组成六十甲子循环来记录日期的方法，至今仍有传统历书沿用。",
+      "prompt": "下列关于古代历法“干支纪日”的表述，不正确的一项是？",
+      "context_sentence": "是月丁未，与知府朱孝纯子颖由南麓登。",
+      "highlight_span": [
+        2,
+        4
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "“丁未”是天干“丁”与地支“未”相配，用以记录具体日期。",
+          "is_correct": false,
+          "item_note": "正确。《登泰山记》中“是月丁未”即指当月丁未日。"
+        },
+        {
+          "key": "B",
+          "text": "十天干与十二地支按顺序配合，共可组成六十个不重复组合。",
+          "is_correct": false,
+          "item_note": "正确。10与12的最小公倍数为60，故六十日一循环。"
+        },
+        {
+          "key": "C",
+          "text": "干支纪日每月固定从初一“甲子”开始，到月末循环结束。",
+          "is_correct": true,
+          "item_note": "错误！干支纪日是连续六十日循环，不随初一重置。"
+        },
+        {
+          "key": "D",
+          "text": "除了纪日，古代也常用干支来记录年份、月份和一天中的时辰。",
+          "is_correct": false,
+          "item_note": "正确。即干支纪年、纪月、纪日、纪时（八字）。"
+        }
+      ],
+      "explanation": "干支纪日从古至今连续不断，每六十日为一个周期，并不在每月初一重新从“甲子”排起。如《登泰山记》的“戊申晦”紧接“丁未”之后一天，正是天干地支顺延一位。",
+      "mnemonic_tip": "六十甲子日连日，不跟初一重新排。",
+      "source": {
+        "work": "登泰山记",
+        "author": "姚鼐",
+        "dynasty": "清",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "是月丁未，与知府朱孝纯子颖由南麓登。",
+      "audio_key": "d_cult_cal_ganzhijiri",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_hexi",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "河西",
+      "summary": "古代地理区域名。先秦战国时多指今陕西东部黄河西岸一带（秦魏争夺的河西之地）；汉代以后主要指甘肃黄河以西的河西走廊，是丝绸之路的咽喉要道。",
+      "prompt": "下列对古代地理区域名“河西”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代专指长江中游以西的四川盆地及其周边民族聚居区。",
+          "is_correct": false,
+          "item_note": "错误。古文单称“河”多指黄河，不是长江。"
+        },
+        {
+          "key": "B",
+          "text": "先秦指黄河西岸今陕东，汉后多指甘肃黄河以西的走廊。",
+          "is_correct": true,
+          "item_note": "正确。河西含义随朝代略有演变，但均以黄河为界。"
+        },
+        {
+          "key": "C",
+          "text": "指淮河发源地以西的伏牛山区，是南北水系的重要分水岭。",
+          "is_correct": false,
+          "item_note": "错误。河西的“河”特指黄河，而非淮河。"
+        },
+        {
+          "key": "D",
+          "text": "指京杭大运河以西的山东丘陵地带，因盛产铜铁而得名。",
+          "is_correct": false,
+          "item_note": "错误。河西不是指京杭大运河以西的山东。"
+        }
+      ],
+      "explanation": "古代文献中的“河”一般专指黄河。先秦秦魏相争的“河西”位于晋陕交界的黄河西岸；汉武帝开通西域后，“河西”多指甘肃境内黄河以西、祁连山以北的河西走廊（河西四郡）。",
+      "mnemonic_tip": "古文单河指黄河，汉后河西在甘肃。",
+      "source": {
+        "work": "汉书",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "河西",
+      "audio_key": "d_cult_geo_hexi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_sangangwuchang",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "三纲五常",
+      "summary": "汉代董仲舒等人系统提出并由《白虎通义》定型的传统儒家伦理核心。“三纲”指君为臣纲、父为子纲、夫为妻纲；“五常”指仁、义、礼、智、信五项道德准则。",
+      "prompt": "下列对古代儒家伦理概念“三纲五常”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "三纲指天、地、人三才，五常指金、木、水、火、土五行。",
+          "is_correct": false,
+          "item_note": "错误。那是自然哲学概念，不是三纲五常。"
+        },
+        {
+          "key": "B",
+          "text": "三纲指诗、书、礼三经，五常指宫、商、角、徵、羽五音。",
+          "is_correct": false,
+          "item_note": "错误。那是经典与音律概念，不是伦理规范。"
+        },
+        {
+          "key": "C",
+          "text": "三纲指公、侯、伯三爵，五常指吏、户、礼、兵、刑五部。",
+          "is_correct": false,
+          "item_note": "错误。那是爵位与官制名称，并非道德伦理。"
+        },
+        {
+          "key": "D",
+          "text": "三纲指君臣、父子、夫妻关系，五常指仁、义、礼、智、信。",
+          "is_correct": true,
+          "item_note": "正确。这是汉代以后儒家社会伦理的核心框架。"
+        }
+      ],
+      "explanation": "汉代《白虎通义》明确总结了“三纲五常”：君为臣纲、父为子纲、夫为妻纲（三纲），以及仁、义、礼、智、信（五常），成为封建社会长期沿用的道德与政治秩序准则。",
+      "mnemonic_tip": "君父夫三纲，仁义礼智信五常。",
+      "source": {
+        "work": "白虎通义",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "三纲五常",
+      "audio_key": "d_cult_kin_sangangwuchang",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_zuosima",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "左司马",
+      "summary": "秦汉时期将帅属下的军政辅佐官职，司马分左、右两员，协助统帅处理军事机务与军队管理。《鸿门宴》中刘邦的左司马曹无伤即担任此职。",
+      "prompt": "下列对《鸿门宴》中“左司马”一职的解说，正确的一项是？",
+      "context_sentence": "沛公左司马曹无伤使人言于项羽曰",
+      "highlight_span": [
+        2,
+        5
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "军中统帅属下的重要军政佐官，协助处理军务机要。",
+          "is_correct": true,
+          "item_note": "正确。左司马是军中主帅亲信副官，地位较重。"
+        },
+        {
+          "key": "B",
+          "text": "专门负责为军中将士烹煮粮草与管理炊具的火头军。",
+          "is_correct": false,
+          "item_note": "错误。左司马掌握军务机要，不是后勤炊事人员。"
+        },
+        {
+          "key": "C",
+          "text": "中央朝廷中专门负责记录皇帝言行起居的专职史官。",
+          "is_correct": false,
+          "item_note": "错误。记录皇帝言行的是起居郎等史官，不是司马。"
+        },
+        {
+          "key": "D",
+          "text": "地方郡县中只管征收商铺赋税、不涉军务的民政官吏。",
+          "is_correct": false,
+          "item_note": "错误。司马属于军职系统，并非纯民政税官。"
+        }
+      ],
+      "explanation": "秦汉军制中，大将军或将帅幕府下常设左、右司马协助治军参谋，属于核心军官。正因为曹无伤身居刘邦“左司马”要职，他的告密才立刻引起项羽高度重视。",
+      "mnemonic_tip": "军帅身旁左右司马，参谋治军机要官。",
+      "source": {
+        "work": "鸿门宴",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "沛公左司马曹无伤使人言于项羽曰",
+      "audio_key": "d_cult_off_zuosima",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_jiji",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "及笄",
+      "summary": "古代女子年满十五岁时，将头发盘起并用簪子（笄）固定，称为“及笄”或“笄年”。这一礼仪标志着女子已到成年或可以许嫁的年龄。",
+      "prompt": "下列关于古代礼俗称谓“及笄”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“笄”指古代用来挽住发髻的簪子，“及笄”即到了插簪的年纪。",
+          "is_correct": false,
+          "item_note": "正确。发髻插笄是古代女子成年的外在标志。"
+        },
+        {
+          "key": "B",
+          "text": "《礼记》规定女子年满十五岁即可行笄礼，表示已经成年。",
+          "is_correct": false,
+          "item_note": "正确。通常以十五岁为女子及笄之年。"
+        },
+        {
+          "key": "C",
+          "text": "“及笄”与男子“弱冠”同龄，都指刚刚年满二十岁的青年。",
+          "is_correct": true,
+          "item_note": "错误！女子及笄是十五岁，男子弱冠才是二十岁。"
+        },
+        {
+          "key": "D",
+          "text": "古文中常以“年已及笄”或“待字闺中”指少女到了适婚年龄。",
+          "is_correct": false,
+          "item_note": "正确。及笄之后女子即可接受媒妁订婚。"
+        }
+      ],
+      "explanation": "古代成人礼男女年龄不同：女子十五岁盘发插簪，称“及笄”（读 jī）；男子二十岁加冠，称“弱冠”。C项把两者年龄混为一谈，是中高考常见命题陷阱。",
+      "mnemonic_tip": "女十五及笄（jī），男二十弱冠。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "笄",
+          "pinyin": "jī",
+          "note": "簪子，读第一声 jī。"
+        }
+      ],
+      "tts_text": "及机",
+      "audio_key": "d_cult_eti_jiji",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_jiaoyu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "教谕",
+      "summary": "明清时期各县儒学的主管学官，一般设教谕一人，另配训导为副职，负责管理全县学宫的祭祀、生员教学、日常考核以及举荐人才。",
+      "prompt": "下列对明清地方学官“教谕”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "皇帝身边的近臣，专门负责向皇子传授兵法与骑射技艺。",
+          "is_correct": false,
+          "item_note": "错误。教谕是县学文官，不负责皇子骑射。"
+        },
+        {
+          "key": "B",
+          "text": "明清各县儒学的主管学官，负责掌管文庙与教导县学生员。",
+          "is_correct": true,
+          "item_note": "正确。县学主官称教谕，副职称训导。"
+        },
+        {
+          "key": "C",
+          "text": "专门掌管全国驿站文书传递与官道治安巡逻的武职官员。",
+          "is_correct": false,
+          "item_note": "错误。教谕属于教育系统文官，非武职官员。"
+        },
+        {
+          "key": "D",
+          "text": "乡试考场中专门负责搜查考生是否夹带纸条的守门兵丁。",
+          "is_correct": false,
+          "item_note": "错误。教谕为在编正式学官，不是考场守门兵丁。"
+        }
+      ],
+      "explanation": "明清地方官学层级分明：府学长官称“教授”，州学称“学正”，县学称“教谕”（副职均为“训导”）。教谕常由举人担任，主管本县生员（秀才）的课业与品行。",
+      "mnemonic_tip": "府教授、州学正、县教谕，副职都叫训导。",
+      "source": {
+        "work": "明史·职官志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "教谕",
+      "audio_key": "d_cult_exm_jiaoyu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_mengzhongji",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "孟仲季",
+      "summary": "古代将一年四季每季的三个月依次称为“孟、仲、季”，如春季三个月为孟春、仲春、季春，夏季为孟夏、仲夏、季夏，秋季为孟秋、仲秋、季秋，冬季为孟冬、仲冬、季冬。",
+      "prompt": "下列关于古代季节月份称谓“孟仲季”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "每季的第一个月称“孟”，如农历正月为孟春，十月为孟冬。",
+          "is_correct": false,
+          "item_note": "正确。春季一二三月对应孟仲季，冬季十至十二月。"
+        },
+        {
+          "key": "B",
+          "text": "每季的第二个月称“仲”，如农历八月即秋季的“仲秋”。",
+          "is_correct": false,
+          "item_note": "正确。农历七八九月为秋季，八月正当仲秋。"
+        },
+        {
+          "key": "C",
+          "text": "每季的第三个月称“季”，如农历三月称为“季春”或暮春。",
+          "is_correct": false,
+          "item_note": "正确。《兰亭集序》“暮春之初”即农历三月初。"
+        },
+        {
+          "key": "D",
+          "text": "按“孟仲季”顺序排列，农历五月应当称为“季夏”之月。",
+          "is_correct": true,
+          "item_note": "错误！夏季为四五六月，五月应称“仲夏”而非季夏。"
+        }
+      ],
+      "explanation": "古代以孟、仲、季对应每季的第一、第二、第三个月：春（1孟、2仲、3季），夏（4孟、5仲、6季），秋（7孟、8仲、9季），冬（10孟、11仲、12季）。故农历五月是仲夏，六月才是季夏。",
+      "mnemonic_tip": "每季三月孟仲季，五月仲夏六月季。",
+      "source": {
+        "work": "礼记·月令",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "孟仲季",
+      "audio_key": "d_cult_cal_mengzhongji",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_heshuo",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "河朔",
+      "summary": "古代地理区域名，“河”指黄河，“朔”指北方。故“河朔”泛指黄河以北的广大地区，在唐宋史书中多指今河北中南部、河南北部及晋东南一带。",
+      "prompt": "下列对古代地理区域名“河朔”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指淮河以南的水乡泽国，以稻米与桑蚕贸易著称。",
+          "is_correct": false,
+          "item_note": "错误。河指黄河，朔指北方，不是淮河以南。"
+        },
+        {
+          "key": "B",
+          "text": "指农历每月初一黄河下游涨水形成的季节性潮汐。",
+          "is_correct": false,
+          "item_note": "错误。此处的朔表示方位“北”，不是月相初一。"
+        },
+        {
+          "key": "C",
+          "text": "指黄河以北地区，唐宋史籍中常指河北及豫北一带。",
+          "is_correct": true,
+          "item_note": "正确。如唐代“河朔三镇”即在黄河以北的河北。"
+        },
+        {
+          "key": "D",
+          "text": "指古代在黄河渡口设立的专门稽查过往商旅的关卡。",
+          "is_correct": false,
+          "item_note": "错误。河朔是地域名称，并非黄河渡口关卡。"
+        }
+      ],
+      "explanation": "古汉语中“朔”有“北方”之义（如“朔风”“朔漠”），“河”单用常指黄河。因此“河朔”即黄河以北地区，与“河南”“河东”“河西”共同构成以黄河为坐标的地理体系。",
+      "mnemonic_tip": "河是黄河朔是北，河朔就是河北地。",
+      "source": {
+        "work": "资治通鉴",
+        "author": "司马光",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "河朔",
+      "audio_key": "d_cult_geo_heshuo",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_liuli",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "六礼",
+      "summary": "古代汉族传统婚姻从议婚到完婚的六道法定礼节，依次为：纳采（求婚）、问名（问生辰姓名）、纳吉（占卜报吉）、纳征（下聘礼）、请期（定婚期）、亲迎（迎娶）。",
+      "prompt": "下列关于古代婚姻制度“六礼”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“六礼”是古代正式婚嫁的六个环节，依次从纳采到亲迎。",
+          "is_correct": false,
+          "item_note": "正确。纳采、问名、纳吉、纳征、请期、亲迎共六礼。"
+        },
+        {
+          "key": "B",
+          "text": "“纳征”指男方正式向女方家送交聘礼以确认婚约生效。",
+          "is_correct": false,
+          "item_note": "正确。征是“成”的意思，纳征后婚约即正式成立。"
+        },
+        {
+          "key": "C",
+          "text": "“请期”是指女方在成婚前三天独自向祖庙请示祭祀日期。",
+          "is_correct": true,
+          "item_note": "错误！请期是男方选定吉日后征求女方家同意。"
+        },
+        {
+          "key": "D",
+          "text": "“亲迎”是六礼的最后一步，指新郎亲自前往女家迎娶新娘。",
+          "is_correct": false,
+          "item_note": "正确。新郎亲迎新娘入洞房，标志婚礼正式完成。"
+        }
+      ],
+      "explanation": "传统“六礼”中，“请期”由男方择定完婚吉日，备礼告知并征求女方家庭同意（如《孔雀东南飞》中太守家派人送礼并商定婚期）。C项误作女方独自向祖庙请示祭祀，与史实不符。",
+      "mnemonic_tip": "纳采问名再纳吉，纳征请期到亲迎。",
+      "source": {
+        "work": "孔雀东南飞并序",
+        "author": "佚名",
+        "dynasty": "南朝陈",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "六礼",
+      "audio_key": "d_cult_kin_liuli",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_langzhong",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "郎中",
+      "summary": "古代官名，在不同朝代职能不同：战国秦汉时为皇帝身边的侍从护卫官（如《荆轲刺秦王》中的夏无且）；隋唐宋明清则为尚书省六部下属各司的负责人，地位较高。",
+      "prompt": "下列对古代官职“郎中”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "自先秦起始终专指在民间集市行医卖药的普通大夫。",
+          "is_correct": false,
+          "item_note": "错误。郎中本为官名，宋代以后才泛称医生。"
+        },
+        {
+          "key": "B",
+          "text": "秦汉为宫廷侍从官，隋唐以后为六部下属各司的主官。",
+          "is_correct": true,
+          "item_note": "正确。如刑部郎中、户部郎中都是各司长官。"
+        },
+        {
+          "key": "C",
+          "text": "专门负责管理皇帝私库金银、在宫门外守夜的小吏。",
+          "is_correct": false,
+          "item_note": "错误。隋唐以后郎中是正五品左右的实权中层高官。"
+        },
+        {
+          "key": "D",
+          "text": "唐代专门由外邦使节担任、掌管翻译事务的临时官员。",
+          "is_correct": false,
+          "item_note": "错误。郎中属于中央核心文官或侍卫体系。"
+        }
+      ],
+      "explanation": "“郎中”原为战国秦汉的帝王侍从官，负责警卫与顾问；隋唐确立三省六部制后，各部下设诸司，以郎中为长官、员外郎为副职。至于称医生为“郎中”，则是宋代以后的俗称。",
+      "mnemonic_tip": "秦汉近侍郎中官，隋唐六部掌各司。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "郎中",
+      "audio_key": "d_cult_off_langzhong",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_doukou",
+      "subtype": "error_spot",
+      "category": "etiquette",
+      "term": "豆蔻",
+      "summary": "源于唐代诗人杜牧《赠别》“娉娉袅袅十三余，豆蔻梢头二月初”。古代常用来比喻十三四岁的妙龄少女，形容其清丽娇嫩、如含苞待放的豆蔻花。",
+      "prompt": "下列关于古代年龄称谓“豆蔻”的表述，不正确的一项是？",
+      "context_sentence": "娉娉袅袅十三余，豆蔻梢头二月初。",
+      "highlight_span": [
+        8,
+        10
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "“豆蔻”典出唐代杜牧诗句，比喻少女像初春待放的豆蔻花。",
+          "is_correct": false,
+          "item_note": "正确。杜牧《赠别》让“豆蔻”成为少女的代称。"
+        },
+        {
+          "key": "B",
+          "text": "在古诗词中，“豆蔻年华”一般用来形容十三四岁的女孩子。",
+          "is_correct": false,
+          "item_note": "正确。十三四岁正是豆蔻最标准的年龄含义。"
+        },
+        {
+          "key": "C",
+          "text": "古代也常用“豆蔻”泛指二十岁左右的男女青年或新婚夫妻。",
+          "is_correct": true,
+          "item_note": "错误！豆蔻专指十三四岁少女，不能泛指二十岁男女。"
+        },
+        {
+          "key": "D",
+          "text": "比“豆蔻”稍大一两岁，古代女子十五岁则称为“及笄之年”。",
+          "is_correct": false,
+          "item_note": "正确。豆蔻十三四岁，及笄十五岁，前后衔接。"
+        }
+      ],
+      "explanation": "“豆蔻”原是一种初春含苞待放的植物花朵，杜牧用来比喻十三四岁姿容清丽的少女。它只能用于少女，不能用于男子，也不能泛指二十岁的青年（男子二十岁叫弱冠，女子二十岁叫桃李年华）。",
+      "mnemonic_tip": "豆蔻专指十三四，只形容少女不指男。",
+      "source": {
+        "work": "赠别",
+        "author": "杜牧",
+        "dynasty": "唐",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "娉娉袅袅十三余，豆蔻梢头二月初。",
+      "audio_key": "d_cult_eti_doukou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_yuanshi",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "院试",
+      "summary": "明清时期科举童试的第三关（前两关为县试、府试）。由各省提督学政亲临府州主持，通过院试的童生即取得“生员”资格，俗称“秀才”，可以进入府县儒学就读。",
+      "prompt": "下列对明清科举考试“院试”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "科举最高一级的殿试，由皇帝亲自在紫禁城保和殿主考。",
+          "is_correct": false,
+          "item_note": "错误。皇帝主考的是殿试，不是童试阶段的院试。"
+        },
+        {
+          "key": "B",
+          "text": "各省在秋闱举办的乡试，考中者统称为“举人”或“孝廉”。",
+          "is_correct": false,
+          "item_note": "错误。乡试考中称举人，院试考中称秀才（生员）。"
+        },
+        {
+          "key": "C",
+          "text": "中央礼部在京城春季举行的会试，考中者取得“贡士”资格。",
+          "is_correct": false,
+          "item_note": "错误。礼部主考春季会试，非地方学政主持的院试。"
+        },
+        {
+          "key": "D",
+          "text": "由各省学政主持的童试最后一关，考中者即成为“秀才”。",
+          "is_correct": true,
+          "item_note": "正确。县试、府试、院试合称童试，过院试即生员。"
+        }
+      ],
+      "explanation": "明清科举体系由低到高为：童试（县试→府试→院试，考中称生员/秀才）→乡试（考中称举人）→会试（考中称贡士）→殿试（赐进士）。院试是迈入科举士子阶层的第一道关键门槛。",
+      "mnemonic_tip": "县府院试叫童试，院试过关中秀才。",
+      "source": {
+        "work": "明史·选举志",
+        "author": "张廷玉等",
+        "dynasty": "清",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "院试",
+      "audio_key": "d_cult_exm_yuanshi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_runyue",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "闰月",
+      "summary": "我国传统农历为阴阳合历。12个朔望月约354天，比一个回归年（约365.24天）少11天左右。为使季节寒暑不发生偏移，古人采用“十九年七闰”法，每隔两三年增设一个月，称为“闰月”。",
+      "prompt": "下列对我国传统历法中“闰月”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "为协调农历月周期与回归年天数差，定期增设的一个月份。",
+          "is_correct": true,
+          "item_note": "正确。置闰可让春节、农时与实际季节保持一致。"
+        },
+        {
+          "key": "B",
+          "text": "指古代每逢新皇帝登基改元时，朝廷额外增加的庆祝月份。",
+          "is_correct": false,
+          "item_note": "错误。闰月源于天文历法计算，并非帝王改元庆祝。"
+        },
+        {
+          "key": "C",
+          "text": "指固定每年都在农历十二月之后多出来的一个“闰腊月”。",
+          "is_correct": false,
+          "item_note": "错误。闰月并非每年都有，也不固定在腊月之后。"
+        },
+        {
+          "key": "D",
+          "text": "指古代为了弥补太阳光照不足而缩短一天的特殊短月份。",
+          "is_correct": false,
+          "item_note": "错误。闰月是多出的一个月，并非缩短一天的月份。"
+        }
+      ],
+      "explanation": "农历十二个月合计约354天，若不置闰，几年后春节就会漂移到夏天。我国传统历法采用“十九年七闰”规则，将没有中气的月份定为闰月，使农历与四季物候长期吻合。",
+      "mnemonic_tip": "十九年七闰月，农历四季不跑偏。",
+      "source": {
+        "work": "尚书",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "闰月",
+      "audio_key": "d_cult_cal_runyue",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_lingnan",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "岭南",
+      "summary": "古代地理区域名，指五岭（大庾、骑田、都庞、萌渚、越城五座山岭）以南的广大地区，大体相当于今天的广东、广西及海南一带。唐宋时期多为中原官员贬谪之地。",
+      "prompt": "下列对古代地理称谓“岭南”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指秦岭山脉以南的汉中盆地及其周边的四川北部地区。",
+          "is_correct": false,
+          "item_note": "错误。岭南之“岭”指五岭，而非西北的秦岭。"
+        },
+        {
+          "key": "B",
+          "text": "指大兴安岭以南的东北平原与松花江流域的广大区域。",
+          "is_correct": false,
+          "item_note": "错误。大兴安岭在东北，与五岭以南毫无关系。"
+        },
+        {
+          "key": "C",
+          "text": "指五岭以南的广大地区，大体涵盖今两广与海南一带。",
+          "is_correct": true,
+          "item_note": "正确。唐代设岭南道，苏轼也曾被贬惠州、儋州。"
+        },
+        {
+          "key": "D",
+          "text": "指古代长白山岭以南的辽东半岛及渤海湾沿岸各州县。",
+          "is_correct": false,
+          "item_note": "错误。岭南位于华南地区，不在东北辽东。"
+        }
+      ],
+      "explanation": "“岭南”中的“岭”特指横亘在湘赣与两广之间的五岭（南岭山脉）。五岭以南又称“岭表”“岭外”，唐宋时气候湿热、开发较晚，如韩愈被贬潮州、苏轼被贬惠州与儋州都在岭南。",
+      "mnemonic_tip": "岭南非秦岭，五岭以南两广地。",
+      "source": {
+        "work": "新唐书",
+        "author": "欧阳修、宋祁",
+        "dynasty": "北宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "岭南",
+      "audio_key": "d_cult_geo_lingnan",
+      "verified": true
+    }
+  ]
+}

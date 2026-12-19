@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "batch_id": "trans_drill_batch_002",
+  "task_type": "translation_drills",
+  "prompt_ref": "pipeline/prompts/08_enrich_v130_exam_v2.md",
+  "output_path_expected": "pipeline/work/enriched_v130_trans/trans_drill_batch_002.json",
+  "drill_count": 25,
+  "textbook_count": 25,
+  "extracurricular_count": 0,
+  "items": [
+    {
+      "drill_id": "d_trans_yuzhuyuansishu_001",
+      "source_text": "自富阳至桐庐一百许里，奇山异水，天下独绝。",
+      "reference_translation_hint": "风尘和雾气全部消散了，天空和远山呈现出相同的颜色。乘船随着江流飘荡，任凭船随意向东或向西漂流。从富阳到桐庐大约一百里左右，奇异的山水，是天下独一无二的。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "自富阳至桐庐一百许里，奇山异水，天下独绝。",
+      "audio_key": "d_trans_yuzhuyuansishu_001"
+    },
+    {
+      "drill_id": "d_trans_zhouyafujunxiliu_001",
+      "source_text": "至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”",
+      "reference_translation_hint": "到了大营，将军周亚夫手持兵器拱手行礼说：“穿戴盔甲的将士不行跪拜礼，请允许我按照军礼拜见皇上。”",
+      "source": {
+        "work": "周亚夫军细柳",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "至营，将军亚夫持兵揖曰：“介胄之士不拜，请以军礼见。”",
+      "audio_key": "d_trans_zhouyafujunxiliu_001"
+    },
+    {
+      "drill_id": "d_trans_fuguibunengyin_001",
+      "source_text": "景春曰：“公孙衍、张仪岂不诚大丈夫哉？一怒而诸侯惧，安居而天下熄。”",
+      "reference_translation_hint": "景春说：“公孙衍、张仪难道不是真正的大丈夫吗？他们一发怒，诸侯就害怕；他们安静下来，天下就太平无事。”",
+      "source": {
+        "work": "富贵不能淫",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "景春曰：“公孙衍、张仪岂不诚大丈夫哉？一怒而诸侯惧，安居而天下熄。”",
+      "audio_key": "d_trans_fuguibunengyin_001"
+    },
+    {
+      "drill_id": "d_trans_dedaoduozhushidaogua_001",
+      "source_text": "夫环而攻之，必有得天时者矣，然而不胜者，是天时不如地利也。",
+      "reference_translation_hint": "方圆三里的内城，方圆七里的外城，包围起来攻打它却不能取胜。采用四面包围的方式攻城，必定有得到有利于作战的天气、时令的时候，然而却不能取胜，这是因为有利于作战的天气、时令比不上有利于作战的地理形势啊。",
+      "source": {
+        "work": "得道多助，失道寡助",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "夫环而攻之，必有得天时者矣，然而不胜者，是天时不如地利也。",
+      "audio_key": "d_trans_dedaoduozhushidaogua_001"
+    },
+    {
+      "drill_id": "d_trans_yugongyishan_001",
+      "source_text": "其妻献疑曰：“以君之力，曾不能损魁父之丘，如太行、王屋何？且焉置土石？”",
+      "reference_translation_hint": "他的妻子提出疑问说：“凭你的力气，连魁父这样的小山丘都不能削减，能把太行山、王屋山怎么样呢？况且往哪里放置挖下来的土和石头？”",
+      "source": {
+        "work": "愚公移山",
+        "author": "列子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "其妻献疑曰：“以君之力，曾不能损魁父之丘，如太行、王屋何？且焉置土石？”",
+      "audio_key": "d_trans_yugongyishan_001"
+    },
+    {
+      "drill_id": "d_trans_shengyuyouhuansiyuan_001",
+      "source_text": "人恒过，然后能改；困于心，衡于虑，而后作；征于色，发于声，而后喻。",
+      "reference_translation_hint": "人常常犯错误，然后才能改正；内心忧困，思虑堵塞，然后才能有所作为；（一个人的想法，只有）从脸色上显露出来，流露在言谈中，然后才能为人们所了解。",
+      "source": {
+        "work": "生于忧患，死于安乐",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [
+        {
+          "index": 13,
+          "char": "衡",
+          "pinyin": "héng",
+          "note": "tongjia:衡→横"
+        }
+      ],
+      "tts_text_hint": "人恒过，然后能改；困于心，横于虑，而后作；征于色，发于声，而后喻。",
+      "audio_key": "d_trans_shengyuyouhuansiyuan_001"
+    },
+    {
+      "drill_id": "d_trans_daxiezhongshushu_001",
+      "source_text": "自康乐以来，未复有能与其奇者。",
+      "reference_translation_hint": "山川景色的美丽，自古以来就是文人雅士共同谈赏的。巍峨的山峰耸入云端，明净的溪流清澈见底。两岸的石壁色彩斑斓，交相辉映。青葱的树林、翠绿的竹子，四季都有。清晨的薄雾将要消散，猿猴和百鸟此起彼伏地啼叫；夕阳快要落山了，潜游在水中的鱼儿争相跳出水面。这里实在是人间的仙境啊！自从南朝的谢灵运以来，就再也没有人能够欣赏这种奇丽的景色了。",
+      "source": {
+        "work": "答谢中书书",
+        "author": "陶弘景",
+        "dynasty": "南朝齐梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [
+        {
+          "index": 10,
+          "char": "与",
+          "pinyin": "yù",
+          "note": "podu:与"
+        }
+      ],
+      "tts_text_hint": "自康乐以来，未复有能玉其奇者。",
+      "audio_key": "d_trans_daxiezhongshushu_001"
+    },
+    {
+      "drill_id": "d_trans_jichengtiansiyeyou_001",
+      "source_text": "元丰六年十月十二日夜，解衣欲睡，月色入户，欣然起行。",
+      "reference_translation_hint": "元丰六年十月十二日夜晚，我正准备脱衣入睡，月光照进门里，便高兴地起身出门。想到没有可以共同游乐的人，于是到承天寺寻找张怀民。张怀民也还没有睡觉，我们便一起在院子里散步。庭院中的月光宛如积水那样清澈透明，水中好像有水藻、荇菜纵横交错，原来那是竹子和柏树的影子。哪一个夜晚没有月亮？哪一个地方没有竹子和柏树呢？只是缺少像我俩这样清闲的人罢了。",
+      "source": {
+        "work": "记承天寺夜游",
+        "author": "苏轼",
+        "dynasty": "北宋",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "元丰六年十月十二日夜，解衣欲睡，月色入户，欣然起行。",
+      "audio_key": "d_trans_jichengtiansiyeyou_001"
+    },
+    {
+      "drill_id": "d_trans_sanxia_002",
+      "source_text": "春冬之时，则素湍绿潭，回清倒影，绝巘多生怪柏，悬泉瀑布，飞漱其间，清荣峻茂，良多趣味。",
+      "reference_translation_hint": "春冬季节，白色的急流回旋着清波，碧绿的深潭倒映着景物的影子，极高的山峰上多生长着奇形怪状的柏树，悬泉和瀑布在山峰之间飞速冲荡，水清树荣，山高草盛，实在有很多趣味。",
+      "source": {
+        "work": "三峡",
+        "author": "郦道元",
+        "dynasty": "北魏",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "春冬之时，则素湍绿潭，回清倒影，绝巘多生怪柏，悬泉瀑布，飞漱其间，清荣峻茂，良多趣味。",
+      "audio_key": "d_trans_sanxia_002"
+    },
+    {
+      "drill_id": "d_trans_yuzhuyuansishu_002",
+      "source_text": "鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反。",
+      "reference_translation_hint": "那些极力追求名利的人，看到这些雄奇的山峰，就会平息名利之心；那些治理国家大事的人，看到这些幽美的山谷，就会流连忘返。",
+      "source": {
+        "work": "与朱元思书",
+        "author": "吴均",
+        "dynasty": "南朝梁",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [
+        {
+          "index": 20,
+          "char": "反",
+          "pinyin": "fǎn",
+          "note": "tongjia:反→返"
+        }
+      ],
+      "tts_text_hint": "鸢飞戾天者，望峰息心；经纶世务者，窥谷忘返。",
+      "audio_key": "d_trans_yuzhuyuansishu_002"
+    },
+    {
+      "drill_id": "d_trans_zhouyafujunxiliu_002",
+      "source_text": "乃以宗正刘礼为将军，军霸上；祝兹侯徐厉为将军，军棘门；以河内守亚夫为将军，军细柳：以备胡。",
+      "reference_translation_hint": "汉文帝后元六年，匈奴大规模侵入边境。于是朝廷委派宗正官刘礼担任将军，驻军在霸上；委派祝兹侯徐厉担任将军，驻军在棘门；委派河内郡太守周亚夫担任将军，驻军在细柳：来防备匈奴。",
+      "source": {
+        "work": "周亚夫军细柳",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": "g8a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "乃以宗正刘礼为将军，军霸上；祝兹侯徐厉为将军，军棘门；以河内守亚夫为将军，军细柳：以备胡。",
+      "audio_key": "d_trans_zhouyafujunxiliu_002"
+    },
+    {
+      "drill_id": "d_trans_beimingyouyu_001",
+      "source_text": "鹏之背，不知其几千里也；怒而飞，其翼若垂天之云。",
+      "reference_translation_hint": "鹏的脊背，不知道有几千里；振奋翅膀飞起来，它的翅膀就像悬挂在天空的云彩。",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "鹏之背，不知其几千里也；怒而飞，其翼若垂天之云。",
+      "audio_key": "d_trans_beimingyouyu_001"
+    },
+    {
+      "drill_id": "d_trans_dadaozhixingye_001",
+      "source_text": "货恶其弃于地也，不必藏于己；力恶其不出于身也，不必为己。",
+      "reference_translation_hint": "对于财物，人们憎恨把它扔在地上浪费掉，却不一定要自己私藏；对于力气，人们憎恨它不出于自己，却不一定要为了自己谋私利。",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "货恶其弃于地也，不必藏于己；力恶其不出于身也，不必为己。",
+      "audio_key": "d_trans_dadaozhixingye_001"
+    },
+    {
+      "drill_id": "d_trans_xiaoshitanji_001",
+      "source_text": "全石以为底，近岸，卷石底以出，为坻，为屿，为嵁，为岩。",
+      "reference_translation_hint": "从小土丘向西走一百二十步，隔着成片的竹林，听见流水声，好像玉佩玉环相碰发出的清脆声音，心里很是高兴。于是砍倒竹子开辟出一条小路，向下看见一个小水潭，潭水格外清凉澄澈。小潭以整块石头作为潭底，靠近岸边的地方，石底向上翻卷露出水面，成为水中高地、小岛、不平的岩石和山崖。青翠的树木，碧绿的藤蔓，遮盖缠绕，摇动连结，参差不齐，随风飘拂。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "全石以为底，近岸，卷石底以出，为坻，为屿，为嵁，为岩。",
+      "audio_key": "d_trans_xiaoshitanji_001"
+    },
+    {
+      "drill_id": "d_trans_zhuangziyuhuiziyouyu_001",
+      "source_text": "庄子曰：“请循其本。子曰‘汝安知鱼乐’云者，既已知吾知之而问我，我知之濠上也。”",
+      "reference_translation_hint": "庄子说：“请追溯话题本源。你说‘你从哪里知道鱼快乐’的话，既然已经知道我知道鱼快乐却还问我，我是在濠水的桥上知道的啊。”",
+      "source": {
+        "work": "庄子与惠子游于濠梁之上",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "庄子曰：“请循其本。子曰‘汝安知鱼乐’云者，既已知吾知之而问我，我知之濠上也。”",
+      "audio_key": "d_trans_zhuangziyuhuiziyouyu_001"
+    },
+    {
+      "drill_id": "d_trans_hezhouji_001",
+      "source_text": "船头坐三人，中峨冠而多髯者为东坡，佛印居右，鲁直居左。",
+      "reference_translation_hint": "船头坐着三个人，中间戴着高高的帽子、胡须浓密的人是苏东坡，佛印坐在右边，黄鲁直坐在左边。",
+      "source": {
+        "work": "核舟记",
+        "author": "魏学洢",
+        "dynasty": "明",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "船头坐三人，中峨冠而多髯者为东坡，佛印居右，鲁直居左。",
+      "audio_key": "d_trans_hezhouji_001"
+    },
+    {
+      "drill_id": "d_trans_taohuayuanji_001",
+      "source_text": "太守即遣人随其往，寻向所志，遂迷，不复得路。",
+      "reference_translation_hint": "渔人走出山洞后，找到他的船，就顺着先前的路回去，一路上处处做下标记。到了郡城，他去拜见太守，说了在桃花源的所见所闻。太守立即派人跟着他前往，寻找先前所做的标记，最终还是迷失了方向，再也找不到通往桃花源的路了。",
+      "source": {
+        "work": "桃花源记",
+        "author": "陶渊明",
+        "dynasty": "东晋",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "太守即遣人随其往，寻向所志，遂迷，不复得路。",
+      "audio_key": "d_trans_taohuayuanji_001"
+    },
+    {
+      "drill_id": "d_trans_suiyoujiayao_001",
+      "source_text": "虽有嘉肴，弗食，不知其旨也；虽有至道，弗学，不知其善也。",
+      "reference_translation_hint": "即使有美味的肉食，不去品尝，就不知道它的味美；即使有最好的道理，不去学习，就不知道它的好处。因此，学习之后才知道自己的不足，教人之后才知道自己有困惑的地方。知道了自己的不足，这样以后才能自我反省；知道了自己的困惑，这样以后才能自我勉励。所以说：教与学是互相推动、互相促进的。《尚书·兑命》说“教别人，占自己学习的一半”，大概说的就是这个道理吧！",
+      "source": {
+        "work": "虽有嘉肴",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "虽有嘉肴，弗食，不知其旨也；虽有至道，弗学，不知其善也。",
+      "audio_key": "d_trans_suiyoujiayao_001"
+    },
+    {
+      "drill_id": "d_trans_mashuo_001",
+      "source_text": "故虽有名马，祗辱于奴隶人之手，骈死于槽枥之间，不以千里称也。",
+      "reference_translation_hint": "世上先有伯乐，然后才有千里马。千里马经常有，但是伯乐却不常有。所以即使有名贵的马，也只是屈辱地死在仆役的手中，跟普通的马一同死在马槽之间，不能凭借日行千里而闻名。",
+      "source": {
+        "work": "马说",
+        "author": "韩愈",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "故虽有名马，祗辱于奴隶人之手，骈死于槽枥之间，不以千里称也。",
+      "audio_key": "d_trans_mashuo_001"
+    },
+    {
+      "drill_id": "d_trans_beimingyouyu_002",
+      "source_text": "鲲之大，不知其几千里也；化而为鸟，其名为鹏。",
+      "reference_translation_hint": "鲲的体积之大，不知道有几千里；它变化成为鸟，它的名字叫鹏。",
+      "source": {
+        "work": "北冥有鱼",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "鲲之大，不知其几千里也；化而为鸟，其名为鹏。",
+      "audio_key": "d_trans_beimingyouyu_002"
+    },
+    {
+      "drill_id": "d_trans_dadaozhixingye_002",
+      "source_text": "是故谋闭而不兴，盗窃乱贼而不作，故外户而不闭。",
+      "reference_translation_hint": "因此图谋之心闭塞而不会兴起，偷盗、作乱、害人的事不会发生，所以门从外面合上而不用上闩。",
+      "source": {
+        "work": "大道之行也",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "是故谋闭而不兴，盗窃乱贼而不作，故外户而不闭。",
+      "audio_key": "d_trans_dadaozhixingye_002"
+    },
+    {
+      "drill_id": "d_trans_xiaoshitanji_002",
+      "source_text": "以其境过清，不可久居，乃记之而去。",
+      "reference_translation_hint": "坐在潭边，四面被竹子和树木环绕合围，寂静寥落，空无一人，让人感到心神凄凉、寒气透骨，环境凄清幽深。因为这里的环境太过凄清，不能长久停留，于是记录下这里的景致就离开了。",
+      "source": {
+        "work": "小石潭记",
+        "author": "柳宗元",
+        "dynasty": "唐",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 1,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "以其境过清，不可久居，乃记之而去。",
+      "audio_key": "d_trans_xiaoshitanji_002"
+    },
+    {
+      "drill_id": "d_trans_zhuangziyuhuiziyouyu_002",
+      "source_text": "惠子曰：“我非子，固不知子矣；子固非鱼也，子之不知鱼之乐，全矣！”",
+      "reference_translation_hint": "惠子说：“我不是你，固然不知道你；你本来也不是鱼，你不知道鱼的快乐，这是完全可以确定的了！”",
+      "source": {
+        "work": "庄子与惠子游于濠梁之上",
+        "author": "庄子及其后学",
+        "dynasty": "战国",
+        "textbook_volume": "g8b",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g8b"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "惠子曰：“我非子，固不知子矣；子固非鱼也，子之不知鱼之乐，全矣！”",
+      "audio_key": "d_trans_zhuangziyuhuiziyouyu_002"
+    },
+    {
+      "drill_id": "d_trans_yueyanglouji_001",
+      "source_text": "然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？",
+      "reference_translation_hint": "我看那巴陵郡的美好景色，全在洞庭湖上。它连接着远处的山峦，吞吐着长江的水流，水势浩大，宽阔无边；早晚阴晴变化多端，景象千变万化。这就是岳阳楼的雄伟景象，前人的记述已经很详尽了。既然这样，那么向北通向巫峡，向南直到潇水、湘水，被降职远调的官员和诗人，大多在这里聚会，他们看了自然景物而触发的感情，大概会有所不同吧？",
+      "source": {
+        "work": "岳阳楼记",
+        "author": "范仲淹",
+        "dynasty": "北宋",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？",
+      "audio_key": "d_trans_yueyanglouji_001"
+    },
+    {
+      "drill_id": "d_trans_huxintingkanxue_001",
+      "source_text": "及下船，舟子喃喃曰：“莫说相公痴，更有痴似相公者。”",
+      "reference_translation_hint": "到了亭子上，看见有两个人铺好毡子面对面坐着，一个童子正把酒炉里的酒烧得滚沸。他们看见我非常高兴地说：“在湖中怎么还能有这样的人呢！”拉着我一同饮酒。我尽力喝了三大杯就告别了。问他们的姓氏，得知他们是金陵人，在这里客居。等到下了船，船夫低声自言自语地说：“不要说相公您痴，还有像您一样痴的人呢！”",
+      "source": {
+        "work": "湖心亭看雪",
+        "author": "张岱",
+        "dynasty": "明末清初",
+        "textbook_volume": "g9a",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "junior",
+        "zhongkao_core",
+        "g9a"
+      ],
+      "difficulty": 2,
+      "context_pinyin_hint": [],
+      "tts_text_hint": "及下船，舟子喃喃曰：“莫说相公痴，更有痴似相公者。”",
+      "audio_key": "d_trans_huxintingkanxue_001"
+    }
+  ]
+}

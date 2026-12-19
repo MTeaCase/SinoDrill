@@ -1,0 +1,1390 @@
+{
+  "schema_version": 1,
+  "batch_id": "culture_batch_009",
+  "enriched_by": "agy-4-hydrogen",
+  "drills": [
+    {
+      "drill_id": "d_cult_exm_xiangxu",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "庠序",
+      "summary": "古代乡学（地方学校）的统称。相传周代叫“庠”，殷代叫“序”，后泛指各级学校，常用于儒家论述教化与育才的语境中。",
+      "prompt": "下列对古代文化常识“庠序”的解说，正确的一项是？",
+      "context_sentence": "谨庠序之教，申之以孝悌之义。",
+      "highlight_span": [1, 3],
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代的地方学校，后也泛指一般学校。",
+          "is_correct": true,
+          "item_note": "正确。孟子主张兴办庠序以推行礼义教化。"
+        },
+        {
+          "key": "B",
+          "text": "指古代皇宫中专门存放祭祀礼器的库房。",
+          "is_correct": false,
+          "item_note": "错误。庠序是教育机构，并非宫廷库房。"
+        },
+        {
+          "key": "C",
+          "text": "指古代科举殿试中排在前三名的总称。",
+          "is_correct": false,
+          "item_note": "错误。殿试前三名合称“三鼎甲”，不是庠序。"
+        },
+        {
+          "key": "D",
+          "text": "指古代军营里按等级排列座次的规矩。",
+          "is_correct": false,
+          "item_note": "错误。庠序与军事座次无关，而是指学堂。"
+        }
+      ],
+      "explanation": "“庠”“序”本是商周时期地方学校的名称，后来合称“庠序”，泛指学校。《齐桓晋文之事》中“谨庠序之教”即强调重视学校教育。注意“庠”读 xiáng，不要误读。",
+      "mnemonic_tip": "庠序就是古学堂，谨庠序之教重教育。",
+      "source": {
+        "work": "齐桓晋文之事",
+        "author": "孟子",
+        "dynasty": "战国",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "庠",
+          "pinyin": "xiáng",
+          "note": "古代学校名，读 xiáng，不读 yáng"
+        }
+      ],
+      "tts_text": "谨祥序之教，申之以孝悌之义。",
+      "audio_key": "d_cult_exm_xiangxu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_guibiao",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "圭表",
+      "summary": "中国古代最古老的天文测量仪器，由直立的“表”和水平放置的“圭”组成，通过测量正午日影长短来确定节气与回归年长度。",
+      "prompt": "下列对古代天文历法常识“圭表”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "专门用于夜间观测月亮圆缺变化的铜镜。",
+          "is_correct": false,
+          "item_note": "错误。圭表利用日影工作，不是观月铜镜。"
+        },
+        {
+          "key": "B",
+          "text": "通过测量正午日影长度来测定节气与年长。",
+          "is_correct": true,
+          "item_note": "正确。夏至日影最短，冬至日影最长。"
+        },
+        {
+          "key": "C",
+          "text": "记录古代官员政绩考核等第的竹简名册。",
+          "is_correct": false,
+          "item_note": "错误。圭表是天文仪器，与官员考核无关。"
+        },
+        {
+          "key": "D",
+          "text": "古代行军打仗时用来辨别南北方向的罗盘。",
+          "is_correct": false,
+          "item_note": "错误。辨别方向用司南或指南针，而非圭表。"
+        }
+      ],
+      "explanation": "圭表是古人观象授时的重要工具：“表”是垂直标杆，“圭”是正南北向带刻度的平尺。正午日影最长的一天为冬至，最短的一天为夏至，由此可推算二十四节气与一年长度。",
+      "mnemonic_tip": "圭横表竖测日影，冬至最长夏至短。",
+      "source": {
+        "work": "周礼",
+        "author": "佚名",
+        "dynasty": "先秦",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "圭表",
+      "audio_key": "d_cult_cal_guibiao",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_jinling",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "金陵",
+      "summary": "古地名，今江苏南京。楚威王置金陵邑，后又称建业、建康、江宁、应天等，六朝、南唐、明初等曾在此建都，是诗词怀古高频地名。",
+      "prompt": "下列关于古代地理常识“金陵”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“金陵”是今江苏南京的古称，历史悠久。",
+          "is_correct": false,
+          "item_note": "正确。金陵自战国楚威王设邑得名，即今南京。"
+        },
+        {
+          "key": "B",
+          "text": "历史上南京还曾称为建业、建康、江宁。",
+          "is_correct": false,
+          "item_note": "正确。三国吴称建业，东晋南朝称建康。"
+        },
+        {
+          "key": "C",
+          "text": "南宋迁都于“金陵”，在此定都百余年。",
+          "is_correct": true,
+          "item_note": "错误！南宋都城是临安（今杭州），并非金陵。"
+        },
+        {
+          "key": "D",
+          "text": "“六朝古都”的说法即与金陵的建都史有关。",
+          "is_correct": false,
+          "item_note": "正确。东吴、东晋及宋齐梁陈六朝均都于此。"
+        }
+      ],
+      "explanation": "金陵是今江苏南京的古称，东吴、东晋和南朝宋、齐、梁、陈都在此建都，合称“六朝”。南宋迁都的是“临安”（今浙江杭州），C 项将两个古都混为一谈。",
+      "mnemonic_tip": "金陵建康是南京，南宋临安在杭州。",
+      "source": {
+        "work": "桂枝香·金陵怀古",
+        "author": "王安石",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req2",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req2"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "金陵",
+      "audio_key": "d_cult_geo_jinling",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_xunyuren",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "寻与仞",
+      "summary": "古代常用长度单位。“寻”一般指八尺，多用来量长度或宽度；“仞”一般指七尺或八尺，多用来量高度或深度，如“千仞”“万仞”。",
+      "prompt": "下列对古代度量衡常识“寻与仞”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "两者都是古代计算粮食多少的容量单位。",
+          "is_correct": false,
+          "item_note": "错误。容量单位是升、斗、斛，不是寻与仞。"
+        },
+        {
+          "key": "B",
+          "text": "两者都是古代称量金银重量的衡制单位。",
+          "is_correct": false,
+          "item_note": "错误。重量单位是铢、两、斤、钧，不是寻与仞。"
+        },
+        {
+          "key": "C",
+          "text": "两者专门用于计算古代军队的行军里程。",
+          "is_correct": false,
+          "item_note": "错误。古代行军里程用“舍”“里”，非寻与仞。"
+        },
+        {
+          "key": "D",
+          "text": "两者都是长度单位，仞多用于量高或量深。",
+          "is_correct": true,
+          "item_note": "正确。如“一片孤城万仞山”用仞形容山高。"
+        }
+      ],
+      "explanation": "古代“八尺为寻”，习惯用来量横向的长度或宽度；“仞”古说有七尺、八尺之分，习惯用来量纵向的高度或深度，如“千仞”“万仞”“壁立千仞”。它们都是长度单位。",
+      "mnemonic_tip": "八尺一寻量长宽，七八尺一仞量高深。",
+      "source": {
+        "work": "说文解字",
+        "author": "许慎",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "寻与仞",
+      "audio_key": "d_cult_kin_xunyuren",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_jian",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "兼",
+      "summary": "古代任官术语，“兼”指兼任，即官员在保留原有本职的同时，另外同时担任其他官职，常见于史传人物履历中。",
+      "prompt": "下列对古代官职任免术语“兼”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "官员在原有官职之外，同时兼任另一官职。",
+          "is_correct": true,
+          "item_note": "正确。兼任表示一人同时身居数职。"
+        },
+        {
+          "key": "B",
+          "text": "官员因犯错被朝廷剥夺全部官职与俸禄。",
+          "is_correct": false,
+          "item_note": "错误。免官剥夺职务称“罢”“免”“削”。"
+        },
+        {
+          "key": "C",
+          "text": "官员因年老多病向朝廷请求退休回乡养老。",
+          "is_correct": false,
+          "item_note": "错误。请求退休称“乞骸骨”“致仕”，非兼。"
+        },
+        {
+          "key": "D",
+          "text": "朝廷把同一官职轮流交给不同官员短暂担任。",
+          "is_correct": false,
+          "item_note": "错误。“兼”是一人多职，并非多人轮任一职。"
+        }
+      ],
+      "explanation": "阅读文言史传时常遇到兼、领、署、权、假、摄等词。其中“兼”是兼任，指官员在原有官职之外再承担其他职务，往往意味着受朝廷重用或事务繁重。",
+      "mnemonic_tip": "兼职就是一人多职，本职之外再兼新职。",
+      "source": {
+        "work": "汉书",
+        "author": "班固",
+        "dynasty": "东汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "兼",
+      "audio_key": "d_cult_off_jian",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_buning",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "不佞",
+      "summary": "古代男子的自称谦词。“佞”指有口才、能言善辩，“不佞”意为没有口才，用来表示自己笨拙愚钝，常用于正式外交或对话场合。",
+      "prompt": "下列对古代称谓礼俗“不佞”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古人用来斥责他人阿谀奉承、奸邪谄媚。",
+          "is_correct": false,
+          "item_note": "错误。“不佞”是谦虚自称，并非斥责他人。"
+        },
+        {
+          "key": "B",
+          "text": "古代男子自称的谦词，意为“我没口才”。",
+          "is_correct": true,
+          "item_note": "正确。佞指有口才，不佞即自谦口才不佳。"
+        },
+        {
+          "key": "C",
+          "text": "古代称呼未满二十岁的年轻男子的敬称。",
+          "is_correct": false,
+          "item_note": "错误。年轻男子可称弱冠、少年，非不佞。"
+        },
+        {
+          "key": "D",
+          "text": "古代臣子向皇帝上书时对皇帝的尊称。",
+          "is_correct": false,
+          "item_note": "错误。不佞绝不能用来称呼对方或皇帝。"
+        }
+      ],
+      "explanation": "在先秦文献中，“佞”原指能言善辩，“不佞”就是自谦“我没有口才”，相当于“不才”“我”，如《左传》常见“寡人不佞”。切忌按现代贬义词“奸佞”去误解。",
+      "mnemonic_tip": "佞是口才好，不佞是谦称“我没口才”。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "不佞",
+      "audio_key": "d_cult_eti_buning",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_piyong",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "辟雍",
+      "summary": "周代天子设立的最高学府（太学），因其四周环水如璧、象征教化流通圆满而得名；诸侯设立的半环水学校则称“泮宫”。",
+      "prompt": "下列对古代教育常识“辟雍”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代地方县衙中专门审理重大案件的大堂。",
+          "is_correct": false,
+          "item_note": "错误。辟雍是皇家学府，不是司法衙门。"
+        },
+        {
+          "key": "B",
+          "text": "唐宋时期设在山林间的私人隐居读书处。",
+          "is_correct": false,
+          "item_note": "错误。私人山林学舍多称“书院”，而非辟雍。"
+        },
+        {
+          "key": "C",
+          "text": "周代天子所设的最高学府，四周环水如璧。",
+          "is_correct": true,
+          "item_note": "正确。“辟”通“璧”，象征教化圆满通行。"
+        },
+        {
+          "key": "D",
+          "text": "明清科举考试中专门给考生隔离答卷的考棚。",
+          "is_correct": false,
+          "item_note": "错误。明清考场单间称“号舍”，不是辟雍。"
+        }
+      ],
+      "explanation": "“辟雍”是西周天子设立的大学，与“太学”常并称。因校园四周环绕圆形水池、形如玉璧，寓意德泽和睦流通，故名辟雍。注意“辟”在这里读 bì，不读 pì。",
+      "mnemonic_tip": "辟雍周天子太学，四周环水读 bì 雍。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "辟",
+          "pinyin": "bì",
+          "note": "古礼学府名，读 bì，不读 pì"
+        }
+      ],
+      "tts_text": "必雍",
+      "audio_key": "d_cult_exm_piyong",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_huntianyi",
+      "subtype": "concept_choice",
+      "category": "calendar",
+      "term": "浑天仪",
+      "summary": "中国古代用来演示和观测天体运行的球状天文仪器，由多个刻有度数的金属环套合而成，东汉张衡曾制成著名的水运浑天仪。",
+      "prompt": "下列对古代天文仪器“浑天仪”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代用来预测地震方向与强弱的青铜仪器。",
+          "is_correct": false,
+          "item_note": "错误。测地震的是候风地动仪，不是浑天仪。"
+        },
+        {
+          "key": "B",
+          "text": "古代依靠滴水均匀下漏来计时的铜壶装置。",
+          "is_correct": false,
+          "item_note": "错误。滴水计时的是铜壶滴漏（漏刻）。"
+        },
+        {
+          "key": "C",
+          "text": "古代测量农田面积和地形高低起伏的木尺。",
+          "is_correct": false,
+          "item_note": "错误。浑天仪用于观天象，不用于量农田。"
+        },
+        {
+          "key": "D",
+          "text": "古代演示和观测天体运行位置的天文仪器。",
+          "is_correct": true,
+          "item_note": "正确。东汉张衡改进了水运浑天仪以观星。"
+        }
+      ],
+      "explanation": "浑天仪体现了古代“浑天说”的宇宙观念，通过多组同心圆环来测定天体坐标、演示日月星辰的运行。张衡发明的另一著名仪器“候风地动仪”才是用于测报地震的，考试常将二者混淆。",
+      "mnemonic_tip": "浑天仪观星运转，地动仪才测地震。",
+      "source": {
+        "work": "后汉书",
+        "author": "范晔",
+        "dynasty": "南朝宋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "浑天仪",
+      "audio_key": "d_cult_cal_huntianyi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_changan",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "长安",
+      "summary": "中国著名古都，位于今陕西西安一带。汉高祖建都并定名“长安”，隋代建大兴城，唐代复称长安，历来是古诗文中帝都的典型代称。",
+      "prompt": "下列对古代地理常识“长安”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "位于今陕西西安，是西汉和唐朝等朝的都城。",
+          "is_correct": true,
+          "item_note": "正确。汉唐都城长安均位于今陕西西安一带。"
+        },
+        {
+          "key": "B",
+          "text": "位于今河南洛阳，是西周初年营建的东都。",
+          "is_correct": false,
+          "item_note": "错误。洛阳古称洛邑、神都，并非长安。"
+        },
+        {
+          "key": "C",
+          "text": "位于今河南开封，是北宋时期的繁荣京城。",
+          "is_correct": false,
+          "item_note": "错误。北宋都城称东京、汴京，在今开封。"
+        },
+        {
+          "key": "D",
+          "text": "位于今江苏南京，是东吴与东晋时期的首都。",
+          "is_correct": false,
+          "item_note": "错误。今南京古称金陵、建康，不是长安。"
+        }
+      ],
+      "explanation": "长安位于关中平原今陕西西安一带，得名于汉代，寓意“长治久安”。因西汉与盛唐都城在此，后世诗词中常借“长安”泛指京城或帝都（如“总为浮云能蔽日，长安不见使人愁”）。",
+      "mnemonic_tip": "长安在今西安市，汉唐盛世两大都。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 1,
+      "context_pinyin": [],
+      "tts_text": "长安",
+      "audio_key": "d_cult_geo_changan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_zhichi",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "咫尺",
+      "summary": "古代长度合称。周制以八寸为“咫”，十寸为“尺”。“咫尺”用来形容距离很近，如“近在咫尺”“咫尺天涯”。",
+      "prompt": "下列对古代长度常识“咫尺”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代规定一咫等于十尺，用以形容路途遥远。",
+          "is_correct": false,
+          "item_note": "错误。咫小于尺，并非一咫等于十尺。"
+        },
+        {
+          "key": "B",
+          "text": "周制八寸为咫、十寸为尺，形容距离极近。",
+          "is_correct": true,
+          "item_note": "正确。咫尺连用比喻相距极近。"
+        },
+        {
+          "key": "C",
+          "text": "古代专门用来测量布匹幅宽的固定单位名。",
+          "is_correct": false,
+          "item_note": "错误。布帛长度单位常称“匹”，不是咫尺。"
+        },
+        {
+          "key": "D",
+          "text": "古代官衙里用于丈量田亩面积的方形器具。",
+          "is_correct": false,
+          "item_note": "错误。咫尺是长度单位，不是面积器具。"
+        }
+      ],
+      "explanation": "古代周制以八寸为一咫（相当于女子手掌伸开的长度），十寸为一尺。因为一咫一尺都很短，所以“咫尺”连用常比喻距离很近，成语有“咫尺千里”“近在咫尺”。",
+      "mnemonic_tip": "八寸为咫十寸尺，咫尺之间距离近。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "咫尺",
+      "audio_key": "d_cult_kin_zhichi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_quan",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "权",
+      "summary": "古代任官术语，尤其在宋代常见，指暂时代理或署理某一官职（多用于资历尚浅或未正式授职前），如“权知开封府”。",
+      "prompt": "下列对古代官职任免术语“权”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指官员因战功突出被破格提升为正职重臣。",
+          "is_correct": false,
+          "item_note": "错误。破格提升称“擢”“超迁”，并非权。"
+        },
+        {
+          "key": "B",
+          "text": "指官员离京赴外地任职前向皇帝辞行述职。",
+          "is_correct": false,
+          "item_note": "错误。“权”是暂代职务的术语，不是辞行。"
+        },
+        {
+          "key": "C",
+          "text": "指暂代、署理某一官职，尚未正式授实职。",
+          "is_correct": true,
+          "item_note": "正确。宋代常见“权知某州”，意为暂代知州。"
+        },
+        {
+          "key": "D",
+          "text": "指朝廷下诏永久废除某一已经过时的官职。",
+          "is_correct": false,
+          "item_note": "错误。“权”用于临时代理，并非永久废除。"
+        }
+      ],
+      "explanation": "古代“权”本有“权宜、临时”之意，用在官职前表示暂时代理、署理职务，例如“权知开封府”就是暂代开封府尹。文言传记里常与“署”“假”“摄”相近，可译为“暂代”。",
+      "mnemonic_tip": "官名加权是暂代，宋代权知很常见。",
+      "source": {
+        "work": "宋史",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "权",
+      "audio_key": "d_cult_off_quan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_biren",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "鄙人",
+      "summary": "古代常用的自谦词。“鄙”原指边远邑落，引申为粗野、见识浅陋；“鄙人”是说话人对自己的谦称，表示自己粗陋卑微，并非骂人语。",
+      "prompt": "下列对古代称谓礼俗“鄙人”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古人专门用来辱骂品行卑劣小人的贬义词。",
+          "is_correct": false,
+          "item_note": "错误。现代多贬义，古代却是自谦的称呼。"
+        },
+        {
+          "key": "B",
+          "text": "古代对居住在京城繁华地段贵族的敬称。",
+          "is_correct": false,
+          "item_note": "错误。“鄙”指边邑浅陋，绝不指京城贵族。"
+        },
+        {
+          "key": "C",
+          "text": "古代诸侯国君在祭祀宗庙时的专用自称。",
+          "is_correct": false,
+          "item_note": "错误。国君自称多用“孤”“寡人”，非鄙人。"
+        },
+        {
+          "key": "D",
+          "text": "古代对自己的谦称，表示自己粗陋见识浅。",
+          "is_correct": true,
+          "item_note": "正确。文言对话里“鄙人”常等同于“我”。"
+        }
+      ],
+      "explanation": "在古代礼俗中，“鄙”有边远、质朴、见识浅陋之意。“鄙人”用来谦称自己，表达谦虚客气的态度（如《史记》“鄙人不知忌讳”），切忌望文生义理解成现代的骂人话。",
+      "mnemonic_tip": "鄙人不是骂别人，古代谦称就是我。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "鄙人",
+      "audio_key": "d_cult_eti_biren",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_shuyuan",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "书院",
+      "summary": "古代藏书、读书与讲学研究的重要教育机构。始于唐代，兴盛于宋代，以私人讲学为主、官办为辅，如白鹿洞书院、岳麓书院等。",
+      "prompt": "下列对古代教育常识“书院”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "始于唐盛于宋，是藏书、讲学与研习之地。",
+          "is_correct": true,
+          "item_note": "正确。宋代著名书院有岳麓、白鹿洞等。"
+        },
+        {
+          "key": "B",
+          "text": "汉武帝创立的唯一朝廷最高官方太学机构。",
+          "is_correct": false,
+          "item_note": "错误。汉武帝创立的是太学，不是书院。"
+        },
+        {
+          "key": "C",
+          "text": "古代朝廷专门用来校勘、印刷诏书的衙署。",
+          "is_correct": false,
+          "item_note": "错误。书院核心功能是讲学育人，非印刷诏书。"
+        },
+        {
+          "key": "D",
+          "text": "明清时期只招收皇室宗亲的宫廷私塾学堂。",
+          "is_correct": false,
+          "item_note": "错误。书院多面向士子开放，并非只招宗亲。"
+        }
+      ],
+      "explanation": "书院起源于唐代（起初多为官方藏书校书处或私人读书之所），到了宋代发展为集藏书、讲学、祭祀于一体的重要教育机构，对儒家思想传播与人才培养影响深远。",
+      "mnemonic_tip": "书院始唐盛于宋，藏书讲学重研习。",
+      "source": {
+        "work": "宋史",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "书院",
+      "audio_key": "d_cult_exm_shuyuan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_ershibaxiu",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "二十八宿",
+      "summary": "中国古代把黄道和赤道附近的星空划分为二十八个星区，称为“二十八宿”，每七宿组成一象，对应东方青龙、北方玄武、西方白虎、南方朱雀。",
+      "prompt": "下列关于古代天文常识“二十八宿”的表述，不正确的一项是？",
+      "context_sentence": "月出于东山之上，徘徊于斗牛之间。",
+      "highlight_span": [11, 13],
+      "options": [
+        {
+          "key": "A",
+          "text": "“宿”在此指星宿，读作 xiù 而非 sù。",
+          "is_correct": false,
+          "item_note": "正确。指星宿、星区时固定读作 xiù。"
+        },
+        {
+          "key": "B",
+          "text": "二十八宿每四宿一组，按东西南北分为七象。",
+          "is_correct": true,
+          "item_note": "错误！应为每七宿一组，共分为四象。"
+        },
+        {
+          "key": "C",
+          "text": "《赤壁赋》中的“斗”“牛”都是其中星宿。",
+          "is_correct": false,
+          "item_note": "正确。斗宿、牛宿同属北方玄武七宿。"
+        },
+        {
+          "key": "D",
+          "text": "古人常用二十八宿标注日月五星运行的位置。",
+          "is_correct": false,
+          "item_note": "正确。它们类似天球上的坐标背景参考系。"
+        }
+      ],
+      "explanation": "我国古代天文学将天球赤道和黄道带上的星群分为二十八宿，按四方每方七宿组成“四象”：东青龙、北玄武、西白虎、南朱雀。B 项把“每七宿一组、共四象”说反了。",
+      "mnemonic_tip": "四七二十八星宿，东西南北配四象。",
+      "source": {
+        "work": "赤壁赋",
+        "author": "苏轼",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "月出于东山之上，徘徊于斗牛之间。",
+      "audio_key": "d_cult_cal_ershibaxiu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_linan",
+      "subtype": "concept_choice",
+      "category": "geography",
+      "term": "临安",
+      "summary": "古地名，今浙江杭州一带。南宋高宗南渡后升杭州为临安府，并定为行在（实际都城），常出现在宋代史传与爱国诗词中。",
+      "prompt": "下列对古代地理常识“临安”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "位于今江苏扬州，是隋唐运河枢纽重镇。",
+          "is_correct": false,
+          "item_note": "错误。扬州古称广陵、维扬，不是临安。"
+        },
+        {
+          "key": "B",
+          "text": "位于今河南开封，是北宋时期的都城所在。",
+          "is_correct": false,
+          "item_note": "错误。北宋都城称东京或汴京，即今开封。"
+        },
+        {
+          "key": "C",
+          "text": "位于今浙江杭州，是南宋时期的实际都城。",
+          "is_correct": true,
+          "item_note": "正确。南宋称杭州为临安府，定为行在。"
+        },
+        {
+          "key": "D",
+          "text": "位于今福建福州，是南宋末年抗元根据地。",
+          "is_correct": false,
+          "item_note": "错误。临安是今杭州，并非福建福州。"
+        }
+      ],
+      "explanation": "北宋灭亡后，宋高宗赵构南渡，升杭州为临安府，并在此建都（名义上称“行在”，表达北伐收复之意）。高考常考“汴京（开封）”“金陵（南京）”“临安（杭州）”的对应区分。",
+      "mnemonic_tip": "汴京开封归北宋，南宋临安即杭州。",
+      "source": {
+        "work": "宋史",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "临安",
+      "audio_key": "d_cult_geo_linan",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_tuibisanshe",
+      "subtype": "error_spot",
+      "category": "kinship",
+      "term": "退避三舍",
+      "summary": "源于春秋晋楚城濮之战的典故。古代行军一舍为三十里，“退避三舍”即军队主动后退九十里，后比喻退让和回避、避免冲突。",
+      "prompt": "下列关于文化典故“退避三舍”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "典故出自《左传》记载的晋楚城濮之战。",
+          "is_correct": false,
+          "item_note": "正确。晋文公重耳践诺退军，后大胜楚军。"
+        },
+        {
+          "key": "B",
+          "text": "古人行军一日宿营的距离称为一“舍”。",
+          "is_correct": false,
+          "item_note": "正确。古代一舍即行军一天的里程单位。"
+        },
+        {
+          "key": "C",
+          "text": "后世常用“退避三舍”比喻主动退让避冲突。",
+          "is_correct": false,
+          "item_note": "正确。语义已从军事退军引申为谦让回避。"
+        },
+        {
+          "key": "D",
+          "text": "“三舍”是指后退三间房舍，折合距离十里。",
+          "is_correct": true,
+          "item_note": "错误！一舍是三十里，三舍合计九十里。"
+        }
+      ],
+      "explanation": "古代行军一天约三十里，称为一“舍”，所以“退避三舍”实际是后退九十里。晋文公重耳借此兑现流亡楚国时的诺言，并赢得道义与战场主动。D 项误解了“舍”的计量单位。",
+      "mnemonic_tip": "行军三十为一舍，退避三舍九十里。",
+      "source": {
+        "work": "左传",
+        "author": "左丘明",
+        "dynasty": "春秋",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "退避三舍",
+      "audio_key": "d_cult_kin_tuibisanshe",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_jiadailiguanzhi",
+      "subtype": "concept_choice",
+      "category": "official",
+      "term": "假（代理官职）",
+      "summary": "古代任官术语，“假”在这里指代理、暂行某官职，尚未正式授为实职，如“假司马”“假守”“假节”，注意不要误译为虚假或请假。",
+      "prompt": "下列对古代官职任免术语“假”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指暂时代理、署理某一官职，如“假司马”。",
+          "is_correct": true,
+          "item_note": "正确。此用法表示兼署或代理，非虚假之意。"
+        },
+        {
+          "key": "B",
+          "text": "指官员伪造皇帝诏书、冒充朝廷命官罪行。",
+          "is_correct": false,
+          "item_note": "错误。此义是“假冒”，并非任官术语“假”。"
+        },
+        {
+          "key": "C",
+          "text": "指官员因父母去世而依法请假回家守孝。",
+          "is_correct": false,
+          "item_note": "错误。辞官回家守孝称为“丁忧”，不是假。"
+        },
+        {
+          "key": "D",
+          "text": "指朝廷因财政困难而暂停发放官员的俸禄。",
+          "is_correct": false,
+          "item_note": "错误。“假”是代理官职，与停发俸禄无关。"
+        }
+      ],
+      "explanation": "文言文中“假”有“借”“借助”义，引申为“代理、暂署”官职。如史传中“假守”指代理太守，“假司马”指代理司马。与它用法相近的还有“权”“摄”“署”等词。",
+      "mnemonic_tip": "假守假司马，就是代理暂管官。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [],
+      "tts_text": "假（代理官职）",
+      "audio_key": "d_cult_off_jiadailiguanzhi",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_qishou",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "稽首",
+      "summary": "古代跪拜礼中最隆重的一种。行礼时屈膝跪地，双手伏地，头低触地并停留片刻，多用于臣子拜见君主或祭祀等最庄重场合。",
+      "prompt": "下列对古代礼俗常识“稽首”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "平辈朋友路遇时仅微微拱手致意的轻礼。",
+          "is_correct": false,
+          "item_note": "错误。拱手是轻礼，稽首是最隆重的跪拜礼。"
+        },
+        {
+          "key": "B",
+          "text": "古代最隆重的跪拜礼，头触地并停留片刻。",
+          "is_correct": true,
+          "item_note": "正确。多用于臣拜君或祭祀天地祖先。"
+        },
+        {
+          "key": "C",
+          "text": "古代官府审讯罪犯前用来查验身份的仪式。",
+          "is_correct": false,
+          "item_note": "错误。稽首是礼仪跪拜，与“稽查”无关。"
+        },
+        {
+          "key": "D",
+          "text": "古代文人在书信末尾表示随意问候的客套话。",
+          "is_correct": false,
+          "item_note": "错误。稽首极庄重，不能用于随意寒暄。"
+        }
+      ],
+      "explanation": "“稽”有停留之意，“稽首”是古代“九拜”中最敬重的礼节：跪拜时头贴地面停留一会儿才抬起，常用于臣拜君。特别注意“稽”在此读 qǐ，不读 jī。",
+      "mnemonic_tip": "稽首读 qǐ shǒu，头地停留最隆重。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 0,
+          "char": "稽",
+          "pinyin": "qǐ",
+          "note": "跪拜礼中读 qǐ，不读 jī"
+        }
+      ],
+      "tts_text": "起首",
+      "audio_key": "d_cult_eti_qishou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_jingshiziji",
+      "subtype": "error_spot",
+      "category": "exam",
+      "term": "经史子集",
+      "summary": "中国古代图书的“四部”分类法。“经”指儒家经典，“史”指史书，“子”指诸子百家及科技医农等，“集”指诗文词曲别集与总集。",
+      "prompt": "下列关于古代图书分类“经史子集”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“经”部主要收录《诗经》《论语》等儒经。",
+          "is_correct": false,
+          "item_note": "正确。四书五经等儒家核心典籍均归经部。"
+        },
+        {
+          "key": "B",
+          "text": "“史”部收录《史记》《资治通鉴》等史书。",
+          "is_correct": false,
+          "item_note": "正确。纪传体、编年体等历代史著归史部。"
+        },
+        {
+          "key": "C",
+          "text": "“子”部专门收录唐诗宋词和文人诗文集。",
+          "is_correct": true,
+          "item_note": "错误！诗文词曲属于“集”部，而非“子”部。"
+        },
+        {
+          "key": "D",
+          "text": "清代编纂的《四库全书》即按此四部分类。",
+          "is_correct": false,
+          "item_note": "正确。《四库全书》正分经、史、子、集四库。"
+        }
+      ],
+      "explanation": "古代“经史子集”四部分类法于唐代《隋书·经籍志》正式定型：“子”部收录老庄荀韩等诸子百家及医、农、算、兵等著作；诗文词曲别集和总集（如《楚辞》《李太白集》）才归入“集”部。",
+      "mnemonic_tip": "经儒史志子百家，诗文词曲全归集。",
+      "source": {
+        "work": "隋书·经籍志",
+        "author": "魏征等",
+        "dynasty": "唐",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "经史子集",
+      "audio_key": "d_cult_exm_jingshiziji",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_cal_fenye",
+      "subtype": "error_spot",
+      "category": "calendar",
+      "term": "分野",
+      "summary": "古代天文学与占星观念，把天上二十八宿及星宿区域与地上州国地域一一对应，以天象变化占卜对应地区的吉凶，如参宿、井宿对应蜀秦。",
+      "prompt": "下列关于古代天文常识“分野”的表述，不正确的一项是？",
+      "context_sentence": "扪参历井仰胁息，以手抚膺坐长叹。",
+      "highlight_span": [0, 4],
+      "options": [
+        {
+          "key": "A",
+          "text": "古人将天上星宿与地上州国地域一一对应。",
+          "is_correct": false,
+          "item_note": "正确。这是“分野”观念的核心内容。"
+        },
+        {
+          "key": "B",
+          "text": "《蜀道难》“参”“井”正是蜀秦对应星宿。",
+          "is_correct": false,
+          "item_note": "正确。参宿属蜀地分野，井宿属秦地分野。"
+        },
+        {
+          "key": "C",
+          "text": "古人常据此观察星象变化来占卜地上吉凶。",
+          "is_correct": false,
+          "item_note": "正确。如《滕王阁序》“星分翼轸”即用此说。"
+        },
+        {
+          "key": "D",
+          "text": "“分野”专指朝廷按人口划分耕地的制度。",
+          "is_correct": true,
+          "item_note": "错误！分野是星宿与地域对应，非分田制度。"
+        }
+      ],
+      "explanation": "“分野”把天上的二十八宿分派给地上的诸侯国或州郡，如翼、轸对应楚地（南昌），参、井对应蜀秦。《蜀道难》“扪参历井”极言山势高耸，仿佛伸手可摸到蜀秦上空的星宿。注意“参”读 shēn。",
+      "mnemonic_tip": "天星对应地上州，扪参历井读 shēn 井。",
+      "source": {
+        "work": "蜀道难",
+        "author": "李白",
+        "dynasty": "唐",
+        "textbook_volume": "hs_opt3",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_opt3"
+      ],
+      "difficulty": 3,
+      "context_pinyin": [
+        {
+          "index": 1,
+          "char": "参",
+          "pinyin": "shēn",
+          "note": "星宿名，读 shēn，不读 cān"
+        }
+      ],
+      "tts_text": "扪申历井仰胁息，以手抚膺坐长叹。",
+      "audio_key": "d_cult_cal_fenye",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_geo_jingkou",
+      "subtype": "error_spot",
+      "category": "geography",
+      "term": "京口",
+      "summary": "古地名，今江苏镇江。地处长江南岸与京杭大运河交汇处，依山临江，自古为军事重镇，三国东吴孙权曾在此建都。",
+      "prompt": "下列关于古代地理常识“京口”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "“京口”是今浙江绍兴的古称，临近钱塘江。",
+          "is_correct": true,
+          "item_note": "错误！京口即今江苏镇江，并非浙江绍兴。"
+        },
+        {
+          "key": "B",
+          "text": "辛弃疾《永遇乐》所登北固亭正位于京口。",
+          "is_correct": false,
+          "item_note": "正确。北固山与北固亭均在今江苏镇江。"
+        },
+        {
+          "key": "C",
+          "text": "京口扼守长江要冲，历来是兵家必争之地。",
+          "is_correct": false,
+          "item_note": "正确。孙权与南朝刘裕都曾在此经营重镇。"
+        },
+        {
+          "key": "D",
+          "text": "京口又曾称润州，因地势险要常入怀古词。",
+          "is_correct": false,
+          "item_note": "正确。隋唐以后京口一带多称为润州。"
+        }
+      ],
+      "explanation": "京口即今江苏镇江，因东吴孙权曾迁都于此并命名为“京城”而得名“京口”。绍兴古称会稽、越州。辛弃疾任镇江知府时写下《永遇乐·京口北固亭怀古》，借地抒发抗金豪情。",
+      "mnemonic_tip": "京口就是镇江城，北固亭上望中原。",
+      "source": {
+        "work": "永遇乐·京口北固亭怀古",
+        "author": "辛弃疾",
+        "dynasty": "宋",
+        "textbook_volume": "hs_req1",
+        "is_textbook": true
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core",
+        "hs_req1"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "京口",
+      "audio_key": "d_cult_geo_jingkou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_kin_wugu",
+      "subtype": "concept_choice",
+      "category": "kinship",
+      "term": "五谷",
+      "summary": "古代五种主要粮食作物的统称。常见说法为“稻、黍、稷、麦、菽”（或以“麻”代“稻”），后也泛指所有农作物与粮食。",
+      "prompt": "下列对古代生活常识“五谷”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "指古代五种最常见的家畜：马、牛、羊、猪、狗。",
+          "is_correct": false,
+          "item_note": "错误。家畜合称“六畜”（再加鸡），非五谷。"
+        },
+        {
+          "key": "B",
+          "text": "指五种主要粮食作物，常见指稻黍稷麦菽。",
+          "is_correct": true,
+          "item_note": "正确。菽指豆类，稷是粟，后泛指粮食。"
+        },
+        {
+          "key": "C",
+          "text": "指古代祭祀天地时常用的五种青铜礼器。",
+          "is_correct": false,
+          "item_note": "错误。五谷是农作物粮食，并非青铜礼器。"
+        },
+        {
+          "key": "D",
+          "text": "指古代音乐中的五个基本音阶：宫商角徵羽。",
+          "is_correct": false,
+          "item_note": "错误。宫商角徵羽称为“五音”或“五声”。"
+        }
+      ],
+      "explanation": "“五谷”指古代五大主粮，最通行的说法是稻（大米）、黍（黄米）、稷（小米）、麦（大小麦）、菽（豆类）。成语“五谷丰登”“四体不勤，五谷不分”都由此而来。",
+      "mnemonic_tip": "五谷稻黍稷麦菽，菽是豆来稷是粟。",
+      "source": {
+        "work": "孟子",
+        "author": "孟子及其弟子",
+        "dynasty": "战国",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "五谷",
+      "audio_key": "d_cult_kin_wugu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_off_qihaigu",
+      "subtype": "error_spot",
+      "category": "official",
+      "term": "乞骸骨",
+      "summary": "古代官吏因年老多病等原因自请退休的委婉说法，意为“请求把自己的身躯归还自己，回家养老”，意义与“致仕”“告老”相近。",
+      "prompt": "下列关于古代官职常识“乞骸骨”的表述，不正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "是古代大臣年老自请退休辞官的委婉说法。",
+          "is_correct": false,
+          "item_note": "正确。汉代以来史传常以此表达请求退休。"
+        },
+        {
+          "key": "B",
+          "text": "字面意思是请求皇帝准许将身躯归还自己。",
+          "is_correct": false,
+          "item_note": "正确。古代观念认为官身许国，老则请归。"
+        },
+        {
+          "key": "C",
+          "text": "专指武将战败后请求敌人准许收葬阵亡尸骨。",
+          "is_correct": true,
+          "item_note": "错误！乞骸骨是文武官员告老退休，非收尸。"
+        },
+        {
+          "key": "D",
+          "text": "与“致仕”“告老”“乞身”在含义上相近。",
+          "is_correct": false,
+          "item_note": "正确。这些词语都常用于表示官员退休辞官。"
+        }
+      ],
+      "explanation": "古人认为做官是把身体献给朝廷差遣，年老体衰后自请辞官回家安度晚年，就委婉地说“乞骸骨”，意思是请把老骨头还给自己。切忌望文生义理解为战争中收葬尸骨。",
+      "mnemonic_tip": "乞骸骨就是请退休，告老致仕把身归。",
+      "source": {
+        "work": "史记",
+        "author": "司马迁",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "乞骸骨",
+      "audio_key": "d_cult_off_qihaigu",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_eti_dunshou",
+      "subtype": "concept_choice",
+      "category": "etiquette",
+      "term": "顿首",
+      "summary": "古代跪拜礼之一。行礼时跪地，头快速叩地即起，不像“稽首”那样停留许久；常用于平辈间行礼、谢罪以及书信结尾表敬意。",
+      "prompt": "下列对古代礼俗常识“顿首”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "古代站立行礼时只需略微点头的简易礼节。",
+          "is_correct": false,
+          "item_note": "错误。顿首是跪拜礼，必须双膝跪地叩头。"
+        },
+        {
+          "key": "B",
+          "text": "古代比“稽首”更为隆重的臣见君主大礼。",
+          "is_correct": false,
+          "item_note": "错误。稽首最重，顿首礼仪规格次于稽首。"
+        },
+        {
+          "key": "C",
+          "text": "古代军队在凯旋仪式上集体鸣鼓欢呼之礼。",
+          "is_correct": false,
+          "item_note": "错误。顿首是个人跪拜礼，与军中鸣鼓无关。"
+        },
+        {
+          "key": "D",
+          "text": "跪拜时头叩地即起，多用于平辈致敬或谢罪。",
+          "is_correct": true,
+          "item_note": "正确。也常见于古代文人书信末尾表敬意。"
+        }
+      ],
+      "explanation": "在古代“九拜”中，顿首是仅次于稽首的跪拜礼：跪地后以头轻叩地面立刻抬起，“顿”有短暂一触之意，常用于平辈互拜、请求原谅（如“顿首谢罪”）及书信署款（如“某顿首”）。",
+      "mnemonic_tip": "稽首停地最隆重，顿首叩地马上起。",
+      "source": {
+        "work": "礼记",
+        "author": "戴圣编",
+        "dynasty": "西汉",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "顿首",
+      "audio_key": "d_cult_eti_dunshou",
+      "verified": true
+    },
+    {
+      "drill_id": "d_cult_exm_shisanjing",
+      "subtype": "concept_choice",
+      "category": "exam",
+      "term": "十三经",
+      "summary": "宋代最终确立的十三部儒家经典合称，包括《易》《书》《诗》、三《礼》、《春秋》三传，以及《论语》《孝经》《尔雅》《孟子》。",
+      "prompt": "下列对古代典籍常识“十三经”的解说，正确的一项是？",
+      "context_sentence": null,
+      "highlight_span": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "宋代确立的十三部儒家经典，含《孟子》等。",
+          "is_correct": true,
+          "item_note": "正确。宋代将《孟子》升格为经，凑成十三经。"
+        },
+        {
+          "key": "B",
+          "text": "道教在唐代编纂的十三部炼丹与养生总集。",
+          "is_correct": false,
+          "item_note": "错误。十三经是儒家经典，并非道教炼丹书。"
+        },
+        {
+          "key": "C",
+          "text": "先秦法家十三位代表人物合著的律令汇编。",
+          "is_correct": false,
+          "item_note": "错误。十三经全属儒家体系，与法家无关。"
+        },
+        {
+          "key": "D",
+          "text": "汉代司马迁之后历代正史的十三部纪传体史。",
+          "is_correct": false,
+          "item_note": "错误。历代正史合称二十四史，非十三经。"
+        }
+      ],
+      "explanation": "“十三经”是儒家经典不断扩容的结果：汉代有“五经”，唐代扩展为“九经”“十二经”，宋代正式将《孟子》升格为经，形成十三经（易、书、诗、周礼、仪礼、礼记、左传、公羊传、谷梁传、论语、孝经、尔雅、孟子）。",
+      "mnemonic_tip": "诗书易加三礼传，论孟孝尔十三经。",
+      "source": {
+        "work": "宋史·艺文志",
+        "author": "脱脱等",
+        "dynasty": "元",
+        "textbook_volume": null,
+        "is_textbook": false
+      },
+      "stage_tags": [
+        "senior",
+        "senior_core"
+      ],
+      "difficulty": 2,
+      "context_pinyin": [],
+      "tts_text": "十三经",
+      "audio_key": "d_cult_exm_shisanjing",
+      "verified": true
+    }
+  ]
+}
