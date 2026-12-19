@@ -9,6 +9,7 @@ const PLATFORMS = new Set(['web', 'android']);
 const THEME_STYLES = new Set(['paper', 'minimal']);
 const COLOR_MODES = new Set(['light', 'dark', 'system']);
 const BOOKMARK_TYPES = new Set(['entry', 'sense', 'sentence', 'drill', 'passage']);
+const SUPPORTED_FSRS_VERSIONS = new Set(['fsrs-6-v1', 'fsrs-6-v2-daily']);
 
 const encoder = new TextEncoder();
 
@@ -129,8 +130,8 @@ export function validateBackupV1(data) {
   if (data.schema_version !== 1) {
     return 'schema_version 必须为 1';
   }
-  if (data.fsrs_config_version !== 'fsrs-6-v1') {
-    return 'fsrs_config_version 必须为 "fsrs-6-v1"';
+  if (!SUPPORTED_FSRS_VERSIONS.has(data.fsrs_config_version)) {
+    return 'fsrs_config_version 必须为 "fsrs-6-v1" 或 "fsrs-6-v2-daily"';
   }
   if (!PLATFORMS.has(data.client_platform)) {
     return 'client_platform 必须为 "web" 或 "android"';

@@ -290,7 +290,110 @@ async function main() {
     }
   }
 
-  console.log('[PASS] All 10 EdgeOne Sync Edge Function assertions passed.');
+  // 11. v1.3.0 fsrs-6-v2-daily + optional settings & exercise_mode pass-through
+  {
+    const v130Key = 'SinoDrill_Test_SyncKey_V130_HighEntropy_88';
+    const v130Payload = makeBackupPayload({
+      client_version: '1.3.0',
+      fsrs_config_version: 'fsrs-6-v2-daily',
+      settings: {
+        themeStyle: 'paper',
+        colorMode: 'light',
+        activeWordbookId: 'wb_gaokao_120',
+        ttsRate: 0.88,
+        dailyNewLimit: 15,
+        dailyReviewLimit: 80,
+        showFsrsRatingBar: false,
+        dailyMixedExamPerMode: 5,
+        mixedSessionModules: ['sense', 'translation', 'culture'],
+        examScopes: { translation: 'senior', culture: 'senior' },
+        privacyAcceptedVersion: '2026-12',
+      },
+      review_logs: [
+        {
+          log_id: 'log_v130_001',
+          target_type: 'drill',
+          target_id: 'd_trans_001',
+          exercise_mode: 'translation_drill',
+          rating: 3,
+          state_before: 'New',
+          due_before: '2026-12-19T08:00:00.000Z',
+          stability_before: 0,
+          difficulty_before: 0,
+          elapsed_days: 0,
+          scheduled_days: 1,
+          response_ms: 2100,
+          used_hint: false,
+          is_correct: true,
+          reviewed_at: '2026-12-19T08:10:00.000Z',
+        },
+        {
+          log_id: 'log_v130_002',
+          target_type: 'drill',
+          target_id: 'd_cult_001',
+          exercise_mode: 'culture_drill',
+          rating: 3,
+          state_before: 'New',
+          due_before: '2026-12-19T08:00:00.000Z',
+          stability_before: 0,
+          difficulty_before: 0,
+          elapsed_days: 0,
+          scheduled_days: 1,
+          response_ms: 1800,
+          used_hint: false,
+          is_correct: true,
+          reviewed_at: '2026-12-19T08:11:00.000Z',
+        },
+        {
+          log_id: 'log_v130_003',
+          target_type: 'sense',
+          target_id: 's_bing_5175_01',
+          exercise_mode: 'study_learn',
+          rating: 3,
+          state_before: 'New',
+          due_before: '2026-12-19T08:00:00.000Z',
+          stability_before: 0,
+          difficulty_before: 0,
+          elapsed_days: 0,
+          scheduled_days: 1,
+          response_ms: 900,
+          used_hint: false,
+          is_correct: true,
+          reviewed_at: '2026-12-19T08:12:00.000Z',
+        },
+      ],
+    });
+    const pushV130 = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: { 'X-Sync-Key': v130Key, 'Content-Type': 'application/json' },
+        body: JSON.stringify(v130Payload),
+      }),
+      env,
+    });
+    assert.equal(pushV130.status, 200);
+    const pullV130 = await pullHandler({
+      request: new Request('https://example.com/api/sync/pull', {
+        method: 'GET',
+        headers: { 'X-Sync-Key': v130Key },
+      }),
+      env,
+    });
+    assert.equal(pullV130.status, 200);
+    const pulledV130 = await pullV130.json();
+    assert.equal(pulledV130.fsrs_config_version, 'fsrs-6-v2-daily');
+    assert.equal(pulledV130.settings.showFsrsRatingBar, false);
+    assert.equal(pulledV130.settings.dailyMixedExamPerMode, 5);
+    assert.deepEqual(pulledV130.settings.mixedSessionModules, ['sense', 'translation', 'culture']);
+    assert.deepEqual(pulledV130.settings.examScopes, { translation: 'senior', culture: 'senior' });
+    assert.equal(pulledV130.settings.privacyAcceptedVersion, '2026-12');
+    assert.deepEqual(
+      pulledV130.review_logs.map((r) => r.exercise_mode),
+      ['translation_drill', 'culture_drill', 'study_learn']
+    );
+  }
+
+  console.log('[PASS] All 11 EdgeOne Sync Edge Function assertions passed.');
 }
 
 main().catch((err) => {
