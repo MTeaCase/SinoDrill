@@ -81,7 +81,8 @@ fun LearnScreen(
         passagesContent = {
             PassagesScreen(
                 onOpenPassage = onOpenPassage,
-                onOpenWordbooks = onOpenWordbooks
+                onOpenWordbooks = onOpenWordbooks,
+                embeddedInLearn = true
             )
         }
     )

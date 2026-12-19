@@ -1,5 +1,6 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -26,6 +27,9 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.HistoryEdu
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
@@ -38,6 +42,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -61,18 +68,20 @@ import com.sinodrill.app.ui.viewmodel.PassagesViewModel
 fun PassagesScreen(
     onOpenPassage: (passageId: String) -> Unit,
     onOpenWordbooks: () -> Unit,
+    embeddedInLearn: Boolean = false,
     viewModel: PassagesViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     PassagesScreenContent(
         state = state,
         onSelectStageTab = viewModel::setStageTab,
-        onSelectVolumeFilter = viewModel::setVolumeFilter,
-        onSearchQueryChange = viewModel::setSearchQuery,
         onOpenPassage = onOpenPassage,
         onOpenWordbooks = onOpenWordbooks,
         onInstallPack = viewModel::installTextbookPack,
-        onInstallAllDevPacks = viewModel::installAllDevTextbookPacks
+        onInstallAllDevPacks = viewModel::installAllDevTextbookPacks,
+        onSelectVolumeFilter = viewModel::setVolumeFilter,
+        onSearchQueryChange = viewModel::setSearchQuery,
+        embeddedInLearn = embeddedInLearn
     )
 }
 
@@ -85,12 +94,14 @@ fun PassagesScreenContent(
     onInstallPack: (RegistryPackItem) -> Unit,
     onInstallAllDevPacks: () -> Unit,
     onSelectVolumeFilter: (String) -> Unit = {},
-    onSearchQueryChange: (String) -> Unit = {}
+    onSearchQueryChange: (String) -> Unit = {},
+    embeddedInLearn: Boolean = false
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    var filtersExpanded by rememberSaveable { mutableStateOf(false) }
 
     val missingPacks = state.textbookPacks.filter { it.packId !in state.installedPackIds }
     val volumeChips = buildList {
@@ -112,11 +123,19 @@ fun PassagesScreenContent(
         }
     }
 
+    val stageLabel = when (state.stageTab) {
+        "junior" -> "初中"
+        "senior" -> "高中"
+        else -> "全部学段"
+    }
+    val volumeLabel = volumeChips.firstOrNull { it.first == state.volumeFilter }?.second ?: "全部"
+    val hasActiveFilter = state.stageTab != "all" || state.volumeFilter != "all"
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(colors.background)
-            .statusBarsPadding()
+            .then(if (embeddedInLearn) Modifier else Modifier.statusBarsPadding())
     ) {
         Column(
             modifier = Modifier
@@ -195,61 +214,119 @@ fun PassagesScreenContent(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // Stage Tabs
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    "all" to "全部学段",
-                    "junior" to "初中七—九年级",
-                    "senior" to "高中必修/选必"
-                ).forEach { (key, label) ->
-                    val active = state.stageTab == key
-                    Surface(
-                        onClick = { onSelectStageTab(key) },
-                        modifier = Modifier.heightIn(min = 34.dp),
-                        shape = RoundedCornerShape(radii.pill),
-                        color = if (active) colors.primaryContainer else colors.surface,
-                        border = BorderStroke(
-                            1.dp,
-                            if (active) colors.primary.copy(alpha = 0.5f) else colors.border
-                        )
+            // Collapsible Stage & Volume Filter Bar (collapsed by default)
+            Surface(
+                onClick = { filtersExpanded = !filtersExpanded },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.md),
+                color = if (hasActiveFilter) colors.primaryContainer.copy(alpha = 0.55f) else colors.surface,
+                border = BorderStroke(
+                    1.dp,
+                    if (hasActiveFilter) colors.primary.copy(alpha = 0.4f) else colors.border
+                )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
-                        ) {
-                            Text(
-                                text = label,
-                                fontSize = 12.sp,
-                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                                color = if (active) colors.onPrimaryContainer else colors.textSecondary
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Outlined.FilterList,
+                            contentDescription = null,
+                            tint = if (hasActiveFilter) colors.primary else colors.textSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = "选段筛选：$stageLabel · $volumeLabel",
+                            fontSize = 12.sp,
+                            fontWeight = if (hasActiveFilter) FontWeight.SemiBold else FontWeight.Medium,
+                            color = if (hasActiveFilter) colors.onPrimaryContainer else colors.textSecondary
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(
+                            text = if (filtersExpanded) "收起" else "展开",
+                            fontSize = 11.sp,
+                            color = colors.textMuted
+                        )
+                        Icon(
+                            imageVector = if (filtersExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                            contentDescription = if (filtersExpanded) "收起筛选" else "展开筛选",
+                            tint = colors.textMuted,
+                            modifier = Modifier.size(18.dp)
+                        )
                     }
                 }
             }
 
-            // Volume Pills Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                volumeChips.forEach { (vol, label) ->
-                    val active = state.volumeFilter == vol
-                    Surface(
-                        onClick = { onSelectVolumeFilter(vol) },
-                        shape = RoundedCornerShape(radii.sm),
-                        color = if (active) colors.secondaryContainer else colors.surfaceVariant,
-                        border = if (active) BorderStroke(1.dp, colors.secondary.copy(alpha = 0.45f)) else null
+            AnimatedVisibility(visible = filtersExpanded) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Stage Tabs
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            "all" to "全部学段",
+                            "junior" to "初中七—九年级",
+                            "senior" to "高中必修/选必"
+                        ).forEach { (key, label) ->
+                            val active = state.stageTab == key
+                            Surface(
+                                onClick = { onSelectStageTab(key) },
+                                modifier = Modifier.heightIn(min = 34.dp),
+                                shape = RoundedCornerShape(radii.pill),
+                                color = if (active) colors.primaryContainer else colors.surface,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (active) colors.primary.copy(alpha = 0.5f) else colors.border
+                                )
+                            ) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                                ) {
+                                    Text(
+                                        text = label,
+                                        fontSize = 12.sp,
+                                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                                        color = if (active) colors.onPrimaryContainer else colors.textSecondary
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // Volume Pills Row
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Text(
-                            text = label,
-                            fontSize = 11.sp,
-                            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (active) colors.onSecondaryContainer else colors.textSecondary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                        )
+                        volumeChips.forEach { (vol, label) ->
+                            val active = state.volumeFilter == vol
+                            Surface(
+                                onClick = { onSelectVolumeFilter(vol) },
+                                shape = RoundedCornerShape(radii.sm),
+                                color = if (active) colors.secondaryContainer else colors.surfaceVariant,
+                                border = if (active) BorderStroke(1.dp, colors.secondary.copy(alpha = 0.45f)) else null
+                            ) {
+                                Text(
+                                    text = label,
+                                    fontSize = 11.sp,
+                                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                                    color = if (active) colors.onSecondaryContainer else colors.textSecondary,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                )
+                            }
+                        }
                     }
                 }
             }

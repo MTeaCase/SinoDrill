@@ -541,6 +541,8 @@ class UiNavigationAndScreenshotTest {
 
         composeRule.onNodeWithText("课文精读").performClick()
         val firstPassageTitle = fx.passages.first().title
+        composeRule.onNodeWithText("选段筛选：全部学段 · 全部").assertIsDisplayed()
+        composeRule.onNodeWithText("初中七—九年级").assertDoesNotExist()
         composeRule.onNodeWithText(firstPassageTitle).assertIsDisplayed()
         capturePng("05_passages_list_paper_light.png")
 
