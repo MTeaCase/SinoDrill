@@ -474,9 +474,10 @@ fun LearnScreenContent(
                                             }
                                             if (!card.sealPathD.isNullOrBlank()) {
                                                 SealGlyphCanvas(
+                                                    glyphKey = card.sealGlyphKey,
+                                                    tradForm = card.sense.tradForm.ifBlank { card.char },
                                                     pathD = card.sealPathD,
-                                                    color = colors.accentSeal,
-                                                    modifier = Modifier.size(44.dp)
+                                                    size = 44.dp
                                                 )
                                             }
                                         }
