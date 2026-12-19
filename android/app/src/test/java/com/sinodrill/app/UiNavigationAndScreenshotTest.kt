@@ -522,12 +522,13 @@ class UiNavigationAndScreenshotTest {
             }
         }
 
-        // 1. Starts on 练习 (Dashboard) — 综合模式 + yesterday banner + 专项练习 2-col grid
+        // 1. Starts on 练习 (Dashboard) — 综合模式 + yesterday banner + start CTA + 专项练习 2-col grid
         composeRule.onNodeWithText("SinoDrill 文言精练").assertIsDisplayed()
         composeRule.onNodeWithText("昨天新学了 5 个内容，今天来巩固一下").assertIsDisplayed()
+        composeRule.onNodeWithText("开始今天的练习", substring = true).performScrollTo().assertIsDisplayed()
         capturePng("01_dashboard_paper_light.png")
 
-        composeRule.onNodeWithText("专项练习").performClick()
+        composeRule.onNodeWithText("专项练习").performScrollTo().performClick()
         composeRule.onNodeWithText("文言断句").assertIsDisplayed()
         composeRule.onNodeWithText("句子翻译").assertIsDisplayed()
         composeRule.onNodeWithText("文化常识").assertIsDisplayed()
