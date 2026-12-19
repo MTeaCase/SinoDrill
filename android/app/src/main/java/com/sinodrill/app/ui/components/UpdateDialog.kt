@@ -173,7 +173,7 @@ fun InAppUpdateDialog(
                             "备用镜像 #${(prog?.mirrorIndex ?: 0) + 1} 下载中"
                         }
                         val pct = fraction?.let { "${(it * 100).toInt()}%" } ?: ""
-                        Text("$sourceLabel $pct（下载后将校验 SHA-256）", fontSize = 11.sp, color = colors.textMuted)
+                        Text("$sourceLabel $pct（下载后自动校验文件完整性）", fontSize = 11.sp, color = colors.textMuted)
                     }
                 }
 
@@ -189,7 +189,7 @@ fun InAppUpdateDialog(
                         ) {
                             Icon(Icons.Outlined.Security, contentDescription = null, tint = colors.warning, modifier = Modifier.size(18.dp))
                             Text(
-                                text = "安装包已下载并通过 SHA-256 校验，请开启『允许安装未知应用』权限后返回继续覆盖安装（将保留全部学习记录）。",
+                                text = "安装包已下载并通过完整性校验，请开启『允许安装未知应用』权限后返回继续覆盖安装（将保留全部学习记录）。",
                                 fontSize = 12.sp,
                                 color = colors.warning
                             )

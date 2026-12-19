@@ -12,11 +12,14 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.ExamGoal
+import com.sinodrill.app.core.model.ExamScopePref
 import com.sinodrill.app.core.model.ThemeStyle
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -42,13 +45,22 @@ data class UserSettingsState(
     val readerFontSizeSp: Int = 19,
     val readerMode: String = "parallel",
     val recentSearches: List<String> = emptyList(),
-    val examGoal: ExamGoal? = null
+    val examGoal: ExamGoal? = null,
+    // v1.3.0 settings
+    val showFsrsRatingBar: Boolean = false,
+    val dailyMixedExamPerMode: Int = 3,
+    val mixedSessionModules: Set<String> = setOf("vocab_core"),
+    val examScopes: Map<String, ExamScopePref> = emptyMap(),
+    val privacyAcceptedVersion: Int = 0,
+    val readPassageIds: Set<String> = emptySet()
 )
 
 @Singleton
 class UserPreferencesRepository @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
+    private val json = Json { ignoreUnknownKeys = true }
+
     private object Keys {
         val THEME_STYLE = stringPreferencesKey("theme_style")
         val COLOR_MODE = stringPreferencesKey("color_mode")
@@ -71,6 +83,12 @@ class UserPreferencesRepository @Inject constructor(
         val EXAM_GOAL_TYPE = stringPreferencesKey("exam_goal_type")
         val EXAM_GOAL_LABEL = stringPreferencesKey("exam_goal_label")
         val EXAM_GOAL_TARGET_DATE = stringPreferencesKey("exam_goal_target_date")
+        val SHOW_FSRS_RATING_BAR = booleanPreferencesKey("show_fsrs_rating_bar")
+        val DAILY_MIXED_EXAM_PER_MODE = intPreferencesKey("daily_mixed_exam_per_mode")
+        val MIXED_SESSION_MODULES = stringPreferencesKey("mixed_session_modules")
+        val EXAM_SCOPES_JSON = stringPreferencesKey("exam_scopes_json")
+        val PRIVACY_ACCEPTED_VERSION = intPreferencesKey("privacy_accepted_version")
+        val READ_PASSAGE_IDS = stringPreferencesKey("read_passage_ids")
     }
 
     val settingsFlow: Flow<UserSettingsState> = context.userPrefsDataStore.data.map { prefs ->
@@ -109,7 +127,20 @@ class UserPreferencesRepository @Inject constructor(
                     label = prefs[Keys.EXAM_GOAL_LABEL] ?: "2027 高考",
                     targetDate = date
                 )
-            }
+            },
+            showFsrsRatingBar = prefs[Keys.SHOW_FSRS_RATING_BAR] ?: false,
+            dailyMixedExamPerMode = (prefs[Keys.DAILY_MIXED_EXAM_PER_MODE] ?: 3).coerceIn(1, 15),
+            mixedSessionModules = prefs[Keys.MIXED_SESSION_MODULES]?.takeIf { it.isNotBlank() }
+                ?.let { raw -> runCatching { json.decodeFromString<List<String>>(raw).toSet() }.getOrNull() }
+                ?.ifEmpty { setOf("vocab_core") }
+                ?: setOf("vocab_core"),
+            examScopes = prefs[Keys.EXAM_SCOPES_JSON]?.takeIf { it.isNotBlank() }
+                ?.let { raw -> runCatching { json.decodeFromString<Map<String, ExamScopePref>>(raw) }.getOrNull() }
+                ?: emptyMap(),
+            privacyAcceptedVersion = prefs[Keys.PRIVACY_ACCEPTED_VERSION] ?: 0,
+            readPassageIds = prefs[Keys.READ_PASSAGE_IDS]?.takeIf { it.isNotBlank() }
+                ?.split('\u001F')?.filter { it.isNotBlank() }?.toSet()
+                ?: emptySet()
         )
     }
 
@@ -156,7 +187,12 @@ class UserPreferencesRepository @Inject constructor(
         dailyReviewLimit: Int,
         enableFuzz: Boolean,
         autoPlayTts: Boolean,
-        examGoal: ExamGoal? = null
+        examGoal: ExamGoal? = null,
+        showFsrsRatingBar: Boolean? = null,
+        dailyMixedExamPerMode: Int? = null,
+        mixedSessionModules: List<String>? = null,
+        examScopes: Map<String, ExamScopePref>? = null,
+        privacyAcceptedVersion: Int? = null
     ) {
         context.userPrefsDataStore.edit { prefs ->
             prefs[Keys.THEME_STYLE] = if (themeStyle == "minimal") "minimal" else "paper"
@@ -181,6 +217,62 @@ class UserPreferencesRepository @Inject constructor(
                 prefs.remove(Keys.EXAM_GOAL_LABEL)
                 prefs.remove(Keys.EXAM_GOAL_TARGET_DATE)
             }
+            if (showFsrsRatingBar != null) {
+                prefs[Keys.SHOW_FSRS_RATING_BAR] = showFsrsRatingBar
+            }
+            if (dailyMixedExamPerMode != null) {
+                prefs[Keys.DAILY_MIXED_EXAM_PER_MODE] = dailyMixedExamPerMode.coerceIn(1, 15)
+            }
+            if (!mixedSessionModules.isNullOrEmpty()) {
+                prefs[Keys.MIXED_SESSION_MODULES] = json.encodeToString(mixedSessionModules.distinct())
+            }
+            if (examScopes != null) {
+                prefs[Keys.EXAM_SCOPES_JSON] = json.encodeToString(examScopes)
+            }
+            if (privacyAcceptedVersion != null && privacyAcceptedVersion > (prefs[Keys.PRIVACY_ACCEPTED_VERSION] ?: 0)) {
+                prefs[Keys.PRIVACY_ACCEPTED_VERSION] = privacyAcceptedVersion
+            }
+        }
+    }
+
+    suspend fun setShowFsrsRatingBar(show: Boolean) {
+        context.userPrefsDataStore.edit { it[Keys.SHOW_FSRS_RATING_BAR] = show }
+    }
+
+    suspend fun setDailyMixedExamPerMode(limit: Int) {
+        context.userPrefsDataStore.edit { it[Keys.DAILY_MIXED_EXAM_PER_MODE] = limit.coerceIn(1, 15) }
+    }
+
+    suspend fun setMixedSessionModules(modules: Set<String>) {
+        val safe = modules.ifEmpty { setOf("vocab_core") }
+        context.userPrefsDataStore.edit { it[Keys.MIXED_SESSION_MODULES] = json.encodeToString(safe.toList()) }
+    }
+
+    suspend fun setExamScope(modeWire: String, pref: ExamScopePref) {
+        context.userPrefsDataStore.edit { prefs ->
+            val current = prefs[Keys.EXAM_SCOPES_JSON]?.takeIf { it.isNotBlank() }
+                ?.let { raw -> runCatching { json.decodeFromString<Map<String, ExamScopePref>>(raw) }.getOrNull() }
+                ?: emptyMap()
+            val next = current.toMutableMap()
+            next[modeWire] = pref
+            prefs[Keys.EXAM_SCOPES_JSON] = json.encodeToString(next)
+        }
+    }
+
+    suspend fun setPrivacyAcceptedVersion(version: Int) {
+        context.userPrefsDataStore.edit { it[Keys.PRIVACY_ACCEPTED_VERSION] = version }
+    }
+
+    suspend fun markPassageRead(passageId: String) {
+        val clean = passageId.trim()
+        if (clean.isEmpty()) return
+        context.userPrefsDataStore.edit { prefs ->
+            val cur = (prefs[Keys.READ_PASSAGE_IDS] ?: "")
+                .split('\u001F')
+                .filter { it.isNotBlank() }
+                .toMutableSet()
+            cur.add(clean)
+            prefs[Keys.READ_PASSAGE_IDS] = cur.joinToString("\u001F")
         }
     }
 

@@ -61,8 +61,8 @@ class BackupManager private constructor(
         json: Json
     ) : this(null, database, preferences, json, 0)
     companion object {
-        const val CANONICAL_FSRS_CONFIG_VERSION = "fsrs-6-v1"
-        val ACCEPTED_FSRS_VERSIONS = setOf(CANONICAL_FSRS_CONFIG_VERSION, "fsrs-6-default-v1")
+        const val CANONICAL_FSRS_CONFIG_VERSION = "fsrs-6-v2-daily"
+        val ACCEPTED_FSRS_VERSIONS = setOf(CANONICAL_FSRS_CONFIG_VERSION, "fsrs-6-v1", "fsrs-6-default-v1")
     }
 
     fun decodeAndValidate(rawJson: String): BackupV1 {
@@ -71,7 +71,7 @@ class BackupManager private constructor(
             "不支持的备份版本：${backup.schemaVersion}"
         }
         require(backup.fsrsConfigVersion in ACCEPTED_FSRS_VERSIONS) {
-            "不兼容的 FSRS 配置版本：${backup.fsrsConfigVersion}"
+            "不兼容的复习计划版本：${backup.fsrsConfigVersion}"
         }
         return backup
     }
@@ -172,7 +172,12 @@ class BackupManager private constructor(
                 dailyReviewLimit = settings.dailyReviewLimit,
                 enableFuzz = settings.enableFuzz,
                 autoPlayTts = settings.autoPlayTts,
-                examGoal = settings.examGoal
+                examGoal = settings.examGoal,
+                showFsrsRatingBar = settings.showFsrsRatingBar,
+                dailyMixedExamPerMode = settings.dailyMixedExamPerMode,
+                mixedSessionModules = settings.mixedSessionModules.toList().sorted(),
+                examScopes = settings.examScopes.ifEmpty { null },
+                privacyAcceptedVersion = settings.privacyAcceptedVersion
             ),
             senseStates = senseStates,
             drillStates = drillStates,
@@ -200,7 +205,7 @@ class BackupManager private constructor(
     ): ImportBackupSummary {
         require(backup.schemaVersion == 1) { "不支持的备份版本：${backup.schemaVersion}" }
         require(backup.fsrsConfigVersion in ACCEPTED_FSRS_VERSIONS) {
-            "不兼容的 FSRS 配置版本：${backup.fsrsConfigVersion}"
+            "不兼容的复习计划版本：${backup.fsrsConfigVersion}"
         }
 
         val fallbackCreatedAt = backup.exportedAt.ifBlank { Instant.now().toString() }
@@ -346,7 +351,12 @@ class BackupManager private constructor(
                 dailyReviewLimit = backup.settings.dailyReviewLimit,
                 enableFuzz = backup.settings.enableFuzz,
                 autoPlayTts = backup.settings.autoPlayTts,
-                examGoal = backup.settings.examGoal
+                examGoal = backup.settings.examGoal,
+                showFsrsRatingBar = backup.settings.showFsrsRatingBar,
+                dailyMixedExamPerMode = backup.settings.dailyMixedExamPerMode,
+                mixedSessionModules = backup.settings.mixedSessionModules,
+                examScopes = backup.settings.examScopes,
+                privacyAcceptedVersion = backup.settings.privacyAcceptedVersion
             )
         }
 

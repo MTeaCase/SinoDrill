@@ -14,6 +14,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         GrammarDrillEntity::class,
         PunctuationDrillEntity::class,
         DictationDrillEntity::class,
+        TranslationDrillEntity::class,
+        CultureDrillEntity::class,
         PassageEntity::class,
         SealGlyphEntity::class,
         InstalledPackEntity::class,
@@ -24,7 +26,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ReviewLogEntity::class,
         BookmarkEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class SinoDrillDatabase : RoomDatabase() {
@@ -126,6 +128,70 @@ abstract class SinoDrillDatabase : RoomDatabase() {
                 )
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_dictation_drills_packId` ON `dictation_drills` (`packId`)")
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_dictation_drills_genre` ON `dictation_drills` (`genre`)")
+            }
+        }
+
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `translation_drills` (
+                        `drillId` TEXT NOT NULL,
+                        `packId` TEXT NOT NULL,
+                        `sourceText` TEXT NOT NULL,
+                        `referenceTranslation` TEXT NOT NULL,
+                        `scoringPointsJson` TEXT NOT NULL,
+                        `sourceWork` TEXT NOT NULL,
+                        `sourceAuthor` TEXT,
+                        `sourceDynasty` TEXT,
+                        `textbookVolume` TEXT,
+                        `isTextbook` INTEGER NOT NULL,
+                        `stageTagsJson` TEXT NOT NULL,
+                        `difficulty` INTEGER NOT NULL,
+                        `contextPinyinJson` TEXT NOT NULL,
+                        `ttsText` TEXT NOT NULL,
+                        `audioKey` TEXT NOT NULL,
+                        `verified` INTEGER NOT NULL,
+                        PRIMARY KEY(`drillId`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_translation_drills_packId` ON `translation_drills` (`packId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_translation_drills_difficulty` ON `translation_drills` (`difficulty`)")
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `culture_drills` (
+                        `drillId` TEXT NOT NULL,
+                        `packId` TEXT NOT NULL,
+                        `subtype` TEXT NOT NULL,
+                        `category` TEXT NOT NULL,
+                        `term` TEXT NOT NULL,
+                        `summary` TEXT NOT NULL,
+                        `prompt` TEXT NOT NULL,
+                        `contextSentence` TEXT,
+                        `highlightSpanJson` TEXT,
+                        `optionsJson` TEXT NOT NULL,
+                        `explanation` TEXT NOT NULL,
+                        `mnemonicTip` TEXT NOT NULL,
+                        `sourceWork` TEXT NOT NULL,
+                        `sourceAuthor` TEXT,
+                        `sourceDynasty` TEXT,
+                        `textbookVolume` TEXT,
+                        `isTextbook` INTEGER NOT NULL,
+                        `stageTagsJson` TEXT NOT NULL,
+                        `difficulty` INTEGER NOT NULL,
+                        `contextPinyinJson` TEXT NOT NULL,
+                        `ttsText` TEXT NOT NULL,
+                        `audioKey` TEXT NOT NULL,
+                        `verified` INTEGER NOT NULL,
+                        PRIMARY KEY(`drillId`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_culture_drills_packId` ON `culture_drills` (`packId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_culture_drills_category` ON `culture_drills` (`category`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_culture_drills_subtype` ON `culture_drills` (`subtype`)")
             }
         }
 

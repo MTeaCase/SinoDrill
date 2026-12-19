@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -81,13 +82,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sinodrill.app.core.model.ExamScopePref
+import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.BuiltQuestion
+import com.sinodrill.app.core.quiz.ExamScopeFilter
 import com.sinodrill.app.core.quiz.QuizEngine
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.components.ExamScopeSheet
+import com.sinodrill.app.ui.components.ExtraExamV2DownloadCard
 import com.sinodrill.app.ui.components.GrammarTagLabels
 import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.components.SealGlyphCanvas
@@ -146,7 +152,16 @@ fun StudyScreen(
         onSelectDictBlankIndex = viewModel::selectDictationBlankIndex,
         onPickDictBlankOption = viewModel::pickDictationBlankOption,
         onUpdateDictBlindInput = viewModel::updateDictationBlindInput,
-        onSubmitDictation = viewModel::submitDictation
+        onSubmitDictation = viewModel::submitDictation,
+        onSelectTransSubMode = viewModel::setTranslationSubMode,
+        onSelectTransPointIndex = viewModel::selectTranslationPointIndex,
+        onPickTransPointOption = viewModel::pickTranslationPointOption,
+        onUpdateTransSelfEvalInput = viewModel::updateTranslationSelfEvalInput,
+        onRevealTransSelfEval = viewModel::revealTranslationSelfEval,
+        onToggleTransSelfEvalCheck = viewModel::toggleTranslationSelfEvalCheck,
+        onSubmitTranslation = viewModel::submitTranslation,
+        onSetExamScope = viewModel::setExamScopeForMode,
+        onDownloadExtraExamV2 = viewModel::downloadExtraExamV2
     )
 }
 
@@ -174,15 +189,32 @@ fun StudyScreenContent(
     onSelectDictBlankIndex: (Int) -> Unit = {},
     onPickDictBlankOption: (String) -> Unit = {},
     onUpdateDictBlindInput: (String) -> Unit = {},
-    onSubmitDictation: () -> Unit = {}
+    onSubmitDictation: () -> Unit = {},
+    onSelectTransSubMode: (String) -> Unit = {},
+    onSelectTransPointIndex: (Int) -> Unit = {},
+    onPickTransPointOption: (Int, String) -> Unit = { _, _ -> },
+    onUpdateTransSelfEvalInput: (String) -> Unit = {},
+    onRevealTransSelfEval: () -> Unit = {},
+    onToggleTransSelfEvalCheck: (Int) -> Unit = {},
+    onSubmitTranslation: () -> Unit = {},
+    onSetExamScope: (ExerciseMode, ExamScopePref) -> Unit = { _, _ -> },
+    onDownloadExtraExamV2: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
     val haptics = LocalHapticFeedback.current
+    var showScopeSheet by remember { mutableStateOf(false) }
     val isCompareMode = state.question is BuiltQuestion.SameCharCompare4Choice ||
         state.question is BuiltQuestion.SameCharCompareBinary
+    val activeScopeMode = when (state.studyCategory) {
+        "punctuation" -> ExerciseMode.PUNCTUATION_DRILL
+        "dictation" -> ExerciseMode.DICTATION_DRILL
+        "translation" -> ExerciseMode.TRANSLATION_DRILL
+        "culture" -> ExerciseMode.CULTURE_DRILL
+        else -> null
+    }
 
     fun handleChoiceTap(choiceId: String, isCorrect: Boolean) {
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -236,12 +268,14 @@ fun StudyScreenContent(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 val modeLabel = when (state.question) {
-                                    is BuiltQuestion.SameCharCompare4Choice -> "同字异句 · 四选一"
-                                    is BuiltQuestion.SameCharCompareBinary -> "同字异句 · 辨析"
-                                    is BuiltQuestion.GrammarDrillQuestion -> "语法专项"
+                                    is BuiltQuestion.SameCharCompare4Choice -> "同字辨析"
+                                    is BuiltQuestion.SameCharCompareBinary -> "同字辨析"
+                                    is BuiltQuestion.GrammarDrillQuestion -> "虚词与句式"
                                     is BuiltQuestion.PunctuationDrillQuestion -> "文言断句"
                                     is BuiltQuestion.DictationDrillQuestion -> "名句默写"
-                                    else -> "语境辨义"
+                                    is BuiltQuestion.TranslationDrillQuestion -> "句子翻译"
+                                    is BuiltQuestion.CultureDrillQuestion -> "文化常识"
+                                    else -> "语境选义"
                                 }
                                 Surface(
                                     shape = RoundedCornerShape(radii.xs),
@@ -353,33 +387,85 @@ fun StudyScreenContent(
                     }
                 }
 
-                // Study Mode Switcher (刷词 / 断句 / 默写) without adding bottom nav tabs
+                // Horizontally scrollable single-row 5-mode strip + 1 compact scope pill
                 if (state.queueSource == "daily") {
-                    val cats = listOf("vocab" to "刷词", "punctuation" to "断句", "dictation" to "默写")
-                    SingleChoiceSegmentedButtonRow(
+                    val cats = listOf(
+                        "vocab" to "字词",
+                        "punctuation" to "断句",
+                        "dictation" to "默写",
+                        "translation" to "翻译",
+                        "culture" to "常识"
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp)
+                            .padding(bottom = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            cats.forEach { (key, label) ->
+                                val selected = state.studyCategory == key
+                                Surface(
+                                    onClick = { onSwitchStudyCategory(key) },
+                                    shape = RoundedCornerShape(radii.pill),
+                                    color = if (selected) colors.primaryContainer else colors.surface,
+                                    border = BorderStroke(1.dp, if (selected) colors.primary else colors.border)
+                                ) {
+                                    Text(
+                                        text = label,
+                                        fontSize = 12.sp,
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (selected) colors.onPrimaryContainer else colors.textSecondary,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                        maxLines = 1
+                                    )
+                                }
+                            }
+                        }
+                        if (activeScopeMode != null) {
+                            val pref = state.examScopes[activeScopeMode.wireValue] ?: ExamScopePref()
+                            val scopeLabel = ExamScopeFilter.formatScopePillLabel(pref, state.activeWordbookStage, activeScopeMode)
+                            Surface(
+                                onClick = { showScopeSheet = true },
+                                shape = RoundedCornerShape(radii.pill),
+                                color = colors.surfaceVariant,
+                                border = BorderStroke(1.dp, colors.border)
+                            ) {
+                                Text(
+                                    text = "$scopeLabel ▾",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.textSecondary,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                }
+                if (state.currentIsRetry) {
+                    Surface(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp)
-                            .padding(bottom = 6.dp)
+                            .padding(bottom = 4.dp),
+                        shape = RoundedCornerShape(radii.sm),
+                        color = colors.warningBg
                     ) {
-                        cats.forEachIndexed { idx, (key, label) ->
-                            val selected = state.studyCategory == key
-                            SegmentedButton(
-                                selected = selected,
-                                onClick = { onSwitchStudyCategory(key) },
-                                shape = SegmentedButtonDefaults.itemShape(index = idx, count = cats.size),
-                                colors = SegmentedButtonDefaults.colors(
-                                    activeContainerColor = colors.primaryContainer,
-                                    activeContentColor = colors.onPrimaryContainer,
-                                    inactiveContainerColor = colors.surface,
-                                    inactiveContentColor = colors.textSecondary,
-                                    activeBorderColor = colors.primary.copy(alpha = 0.45f),
-                                    inactiveBorderColor = colors.border
-                                )
-                            ) {
-                                Text(label, fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
-                            }
-                        }
+                        Text(
+                            text = "本轮错题再练一次（不重复计入统计，也不改明日复习）",
+                            fontSize = 11.sp,
+                            color = colors.warning,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
                     }
                 }
                 if (state.grammarFallbackNotice != null) {
@@ -457,12 +543,72 @@ fun StudyScreenContent(
                                         colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
                                     ) {
                                         val ctaLabel = when {
-                                            state.dictSubMode != "tiles" -> "提交全句 Diff 判卷"
+                                            state.dictSubMode != "tiles" -> "提交全句核对"
                                             canSubmit -> "提交默写判卷"
                                             else -> "请填满 $blanksCount 空 (${state.dictBlankAnswers.size}/$blanksCount)"
                                         }
                                         Text(ctaLabel, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                     }
+                                }
+                            }
+                            is BuiltQuestion.TranslationDrillQuestion -> {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                                ) {
+                                    if (state.transSubMode == "blanks") {
+                                        val totalPts = q.drill.scoringPoints.size
+                                        val ready = state.transPointAnswers.size >= totalPts
+                                        Button(
+                                            onClick = onSubmitTranslation,
+                                            enabled = ready,
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
+                                            shape = RoundedCornerShape(radii.md),
+                                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
+                                        ) {
+                                            Text(
+                                                text = if (ready) "提交翻译判卷" else "请完成 $totalPts 个采分点 (${state.transPointAnswers.size}/$totalPts)",
+                                                fontSize = 14.sp,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                        }
+                                    } else if (!state.transSelfEvalRevealed) {
+                                        Button(
+                                            onClick = {
+                                                focusManager.clearFocus()
+                                                onRevealTransSelfEval()
+                                            },
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
+                                            shape = RoundedCornerShape(radii.md),
+                                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
+                                        ) {
+                                            Text("核对采分点", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                        }
+                                    } else {
+                                        Button(
+                                            onClick = onSubmitTranslation,
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
+                                            shape = RoundedCornerShape(radii.md),
+                                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
+                                        ) {
+                                            Text("提交自评结果", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                        }
+                                    }
+                                }
+                            }
+                            is BuiltQuestion.CultureDrillQuestion -> {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                                ) {
+                                    Text(
+                                        text = "请点击上方选项作答",
+                                        fontSize = 12.sp,
+                                        color = colors.textMuted,
+                                        modifier = Modifier.align(Alignment.Center)
+                                    )
                                 }
                             }
                             else -> {
@@ -544,40 +690,50 @@ fun StudyScreenContent(
                                 .padding(horizontal = 16.dp, vertical = 7.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                (1..4).forEach { rating ->
-                                    val preview = state.ratingPreviews[rating]
-                                    val selected = state.chosenRating == rating
-                                    Surface(
-                                        onClick = { onOverrideRating(rating) },
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .heightIn(min = 36.dp),
-                                        shape = RoundedCornerShape(radii.sm),
-                                        color = if (selected) colors.primaryContainer else colors.surfaceVariant,
-                                        border = BorderStroke(
-                                            1.dp,
-                                            if (selected) colors.primary else colors.border
-                                        )
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.padding(vertical = 3.dp),
-                                            horizontalAlignment = Alignment.CenterHorizontally
+                            if (state.retryNotice != null) {
+                                Text(
+                                    text = state.retryNotice,
+                                    fontSize = 11.sp,
+                                    color = colors.warning,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            }
+                            if (state.showFsrsRatingBar) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    (1..4).forEach { rating ->
+                                        val preview = state.ratingPreviews[rating]
+                                        val selected = state.chosenRating == rating
+                                        Surface(
+                                            onClick = { onOverrideRating(rating) },
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .heightIn(min = 36.dp),
+                                            shape = RoundedCornerShape(radii.sm),
+                                            color = if (selected) colors.primaryContainer else colors.surfaceVariant,
+                                            border = BorderStroke(
+                                                1.dp,
+                                                if (selected) colors.primary else colors.border
+                                            )
                                         ) {
-                                            Text(
-                                                text = preview?.label ?: rating.toString(),
-                                                fontSize = 11.sp,
-                                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                                color = if (selected) colors.onPrimaryContainer else colors.textPrimary
-                                            )
-                                            Text(
-                                                text = preview?.intervalLabel.orEmpty(),
-                                                fontSize = 10.sp,
-                                                color = if (selected) colors.onPrimaryContainer.copy(alpha = 0.85f) else colors.textMuted
-                                            )
+                                            Column(
+                                                modifier = Modifier.padding(vertical = 3.dp),
+                                                horizontalAlignment = Alignment.CenterHorizontally
+                                            ) {
+                                                Text(
+                                                    text = preview?.label ?: rating.toString(),
+                                                    fontSize = 11.sp,
+                                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                                    color = if (selected) colors.onPrimaryContainer else colors.textPrimary
+                                                )
+                                                Text(
+                                                    text = preview?.intervalLabel.orEmpty(),
+                                                    fontSize = 10.sp,
+                                                    color = if (selected) colors.onPrimaryContainer.copy(alpha = 0.85f) else colors.textMuted
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -612,6 +768,20 @@ fun StudyScreenContent(
                         CircularProgressIndicator(color = colors.primary)
                     }
                 }
+                state.question == null && !state.extraExamV2Installed && (state.studyCategory == "translation" || state.studyCategory == "culture") -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(20.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        ExtraExamV2DownloadCard(
+                            pack = state.extraExamV2Pack,
+                            downloadStatus = state.extraExamV2Status,
+                            onDownload = onDownloadExtraExamV2
+                        )
+                    }
+                }
                 state.question == null -> {
                     Column(
                         modifier = Modifier
@@ -629,9 +799,9 @@ fun StudyScreenContent(
                         Spacer(Modifier.height(12.dp))
                         Text(
                             text = if (state.sessionDoneCount > 0) {
-                                "本轮完成 ${state.sessionDoneCount} 题！"
+                                "本轮完成 ${state.sessionDoneCount} 题"
                             } else {
-                                "当前词书暂无待复习或新学题"
+                                "当前范围暂无待复习或新学题"
                             },
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
@@ -641,14 +811,14 @@ fun StudyScreenContent(
                             val acc = ((state.correctCount * 100.0) / state.sessionDoneCount).toInt()
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                text = "正确率 $acc% · FSRS 复习曲线已同步更新",
+                                text = "正确率 $acc% · 复习计划已同步更新",
                                 fontSize = 13.sp,
                                 color = colors.textSecondary
                             )
                         }
                         Spacer(Modifier.height(16.dp))
                         Button(onClick = onBack) {
-                            Text("返回首页")
+                            Text("返回练习")
                         }
                     }
                 }
@@ -1305,11 +1475,48 @@ fun StudyScreenContent(
                                     onSpeakSentence = onSpeakSentence
                                 )
                             }
+
+                            is BuiltQuestion.TranslationDrillQuestion -> {
+                                TranslationDrillContent(
+                                    q = q,
+                                    state = state,
+                                    onSelectSubMode = onSelectTransSubMode,
+                                    onSelectPointIndex = onSelectTransPointIndex,
+                                    onPickPointOption = onPickTransPointOption,
+                                    onUpdateSelfEvalInput = onUpdateTransSelfEvalInput,
+                                    onRevealSelfEval = onRevealTransSelfEval,
+                                    onToggleSelfEvalCheck = onToggleTransSelfEvalCheck,
+                                    onRequestHint = onRequestHint,
+                                    onTogglePinyin = onTogglePinyin,
+                                    onSpeakSentence = onSpeakSentence
+                                )
+                            }
+
+                            is BuiltQuestion.CultureDrillQuestion -> {
+                                CultureDrillContent(
+                                    q = q,
+                                    state = state,
+                                    onSubmitChoice = { id, correct -> handleChoiceTap(id, correct) },
+                                    onRequestHint = onRequestHint,
+                                    onTogglePinyin = onTogglePinyin,
+                                    onSpeakSentence = onSpeakSentence
+                                )
+                            }
                         }
                     }
                 }
             }
         }
+    }
+
+    if (showScopeSheet && activeScopeMode != null) {
+        ExamScopeSheet(
+            mode = activeScopeMode,
+            currentPref = state.examScopes[activeScopeMode.wireValue] ?: ExamScopePref(),
+            activeWordbookStage = state.activeWordbookStage,
+            onApply = { pref -> onSetExamScope(activeScopeMode, pref) },
+            onDismiss = { showScopeSheet = false }
+        )
     }
 }
 

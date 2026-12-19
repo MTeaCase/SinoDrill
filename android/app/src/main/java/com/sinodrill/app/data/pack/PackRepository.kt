@@ -3,6 +3,7 @@ package com.sinodrill.app.data.pack
 import android.content.Context
 import androidx.room.withTransaction
 import com.sinodrill.app.BuildConfig
+import com.sinodrill.app.core.model.CultureDrillsShard
 import com.sinodrill.app.core.model.DictationDrillsShard
 import com.sinodrill.app.core.model.EntriesShard
 import com.sinodrill.app.core.model.Entry
@@ -17,9 +18,11 @@ import com.sinodrill.app.core.model.SealGlyphsShard
 import com.sinodrill.app.core.model.Sense
 import com.sinodrill.app.core.model.SentencesShard
 import com.sinodrill.app.core.model.ShardDescriptor
+import com.sinodrill.app.core.model.TranslationDrillsShard
 import com.sinodrill.app.core.model.WordbooksShard
 import com.sinodrill.app.core.unicode.PinyinNormalizer
 import com.sinodrill.app.core.unicode.UnicodeSpan
+import com.sinodrill.app.data.db.CultureDrillEntity
 import com.sinodrill.app.data.db.DictationDrillEntity
 import com.sinodrill.app.data.db.EntryEntity
 import com.sinodrill.app.data.db.GrammarDrillEntity
@@ -32,6 +35,7 @@ import com.sinodrill.app.data.db.SealGlyphEntity
 import com.sinodrill.app.data.db.SenseEntity
 import com.sinodrill.app.data.db.SentenceEntity
 import com.sinodrill.app.data.db.SinoDrillDatabase
+import com.sinodrill.app.data.db.TranslationDrillEntity
 import com.sinodrill.app.data.db.WordbookEntity
 import com.sinodrill.app.widget.WidgetRefreshHelper
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -327,6 +331,8 @@ class PackRepository @Inject constructor(
             contentDao.deleteGrammarDrillsByPack(packId)
             contentDao.deletePunctuationDrillsByPack(packId)
             contentDao.deleteDictationDrillsByPack(packId)
+            contentDao.deleteTranslationDrillsByPack(packId)
+            contentDao.deleteCultureDrillsByPack(packId)
             contentDao.deletePassagesByPack(packId)
             contentDao.deleteSealGlyphsByPack(packId)
             contentDao.deleteInstalledShardsByPack(packId)
@@ -393,6 +399,8 @@ class PackRepository @Inject constructor(
             if ("grammar_drills" in changedKinds) contentDao.deleteGrammarDrillsByPack(packId)
             if ("punctuation_drills" in changedKinds) contentDao.deletePunctuationDrillsByPack(packId)
             if ("dictation_drills" in changedKinds) contentDao.deleteDictationDrillsByPack(packId)
+            if ("translation_drills" in changedKinds) contentDao.deleteTranslationDrillsByPack(packId)
+            if ("culture_drills" in changedKinds) contentDao.deleteCultureDrillsByPack(packId)
             if ("passages" in changedKinds) contentDao.deletePassagesByPack(packId)
             if ("glyphs_seal" in changedKinds) contentDao.deleteSealGlyphsByPack(packId)
 
@@ -587,6 +595,59 @@ class PackRepository @Inject constructor(
                                 verified = d.verified
                             )
                         }.chunked(400).forEach { contentDao.upsertDictationDrills(it) }
+                    }
+                    "translation_drills" -> {
+                        val parsed = json.decodeFromString<TranslationDrillsShard>(rawJson)
+                        parsed.drills.map { d ->
+                            TranslationDrillEntity(
+                                drillId = d.drillId,
+                                packId = packId,
+                                sourceText = d.sourceText,
+                                referenceTranslation = d.referenceTranslation,
+                                scoringPointsJson = json.encodeToString(d.scoringPoints),
+                                sourceWork = d.source.work,
+                                sourceAuthor = d.source.author,
+                                sourceDynasty = d.source.dynasty,
+                                textbookVolume = d.source.textbookVolume,
+                                isTextbook = d.source.isTextbook,
+                                stageTagsJson = json.encodeToString(d.stageTags),
+                                difficulty = d.difficulty,
+                                contextPinyinJson = json.encodeToString(d.contextPinyin),
+                                ttsText = d.ttsText,
+                                audioKey = d.audioKey,
+                                verified = d.verified
+                            )
+                        }.chunked(400).forEach { contentDao.upsertTranslationDrills(it) }
+                    }
+                    "culture_drills" -> {
+                        val parsed = json.decodeFromString<CultureDrillsShard>(rawJson)
+                        parsed.drills.map { d ->
+                            CultureDrillEntity(
+                                drillId = d.drillId,
+                                packId = packId,
+                                subtype = d.subtype,
+                                category = d.category,
+                                term = d.term,
+                                summary = d.summary,
+                                prompt = d.prompt,
+                                contextSentence = d.contextSentence,
+                                highlightSpanJson = d.highlightSpan?.let { json.encodeToString(it) },
+                                optionsJson = json.encodeToString(d.options),
+                                explanation = d.explanation,
+                                mnemonicTip = d.mnemonicTip,
+                                sourceWork = d.source.work,
+                                sourceAuthor = d.source.author,
+                                sourceDynasty = d.source.dynasty,
+                                textbookVolume = d.source.textbookVolume,
+                                isTextbook = d.source.isTextbook,
+                                stageTagsJson = json.encodeToString(d.stageTags),
+                                difficulty = d.difficulty,
+                                contextPinyinJson = json.encodeToString(d.contextPinyin),
+                                ttsText = d.ttsText,
+                                audioKey = d.audioKey,
+                                verified = d.verified
+                            )
+                        }.chunked(400).forEach { contentDao.upsertCultureDrills(it) }
                     }
                     "passages" -> {
                         val parsed = json.decodeFromString<PassagesShard>(rawJson)

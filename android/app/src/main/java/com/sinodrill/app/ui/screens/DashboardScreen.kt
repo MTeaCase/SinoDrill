@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,29 +25,35 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.LocalFireDepartment
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -54,20 +62,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sinodrill.app.core.model.ExamScopePref
+import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.quiz.ExamScopeFilter
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.components.ExamScopeSheet
 import com.sinodrill.app.ui.viewmodel.DashboardUiState
 import com.sinodrill.app.ui.viewmodel.DashboardViewModel
 
 @Composable
 fun DashboardScreen(
-    onStartStudy: (mode: String, wordbookId: String?) -> Unit,
-    onOpenLexicon: () -> Unit,
-    onOpenPassages: () -> Unit,
+    onStartStudy: (mode: String, wordbookId: String?, includeMixedModules: Boolean) -> Unit,
     onOpenWordbooks: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenProfile: () -> Unit,
     viewModel: DashboardViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -78,29 +88,45 @@ fun DashboardScreen(
 
     DashboardScreenContent(
         state = state,
+        onSelectPracticeTab = viewModel::selectPracticeTab,
         onStartStudy = onStartStudy,
-        onOpenLexicon = onOpenLexicon,
-        onOpenPassages = onOpenPassages,
         onOpenWordbooks = onOpenWordbooks,
-        onOpenSettings = onOpenSettings
+        onOpenProfile = onOpenProfile,
+        onSetDailyNewLimit = viewModel::setDailyNewLimit,
+        onSetDailyReviewLimit = viewModel::setDailyReviewLimit,
+        onSetDailyMixedExamPerMode = viewModel::setDailyMixedExamPerMode,
+        onToggleMixedModule = viewModel::toggleMixedModule,
+        onSetExamScope = viewModel::setExamScope,
+        onDownloadExtraExamV2 = viewModel::downloadExtraExamV2
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun DashboardScreenContent(
     state: DashboardUiState,
-    onStartStudy: (mode: String, wordbookId: String?) -> Unit,
-    onOpenLexicon: () -> Unit,
-    onOpenPassages: () -> Unit,
+    onSelectPracticeTab: (String) -> Unit = {},
+    onStartStudy: (mode: String, wordbookId: String?, includeMixedModules: Boolean) -> Unit,
     onOpenWordbooks: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenProfile: () -> Unit,
+    onSetDailyNewLimit: (Int) -> Unit = {},
+    onSetDailyReviewLimit: (Int) -> Unit = {},
+    onSetDailyMixedExamPerMode: (Int) -> Unit = {},
+    onToggleMixedModule: (String) -> Unit = {},
+    onSetExamScope: (String, ExamScopePref) -> Unit = { _, _ -> },
+    onDownloadExtraExamV2: () -> Unit = {},
+    initialQuotaSheetOpen: Boolean = false
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
 
+    var showQuotaSheet by remember { mutableStateOf(initialQuotaSheetOpen) }
+    var editingScopeMode by remember { mutableStateOf<ExerciseMode?>(null) }
+
     val active = state.activeSummary
+    val activeStage = active?.wordbook?.stage ?: "senior"
     val pct = if (active != null && active.totalTargets > 0) {
         ((active.masteredCount * 100f) / active.totalTargets).toInt()
     } else {
@@ -116,7 +142,7 @@ fun DashboardScreenContent(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Header
+        // Header (no top-right settings gear in v1.3.0 — moved to Profile tab 我的)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -127,16 +153,15 @@ fun DashboardScreenContent(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Surface(
-                    modifier = Modifier.size(38.dp),
+                    modifier = Modifier.size(36.dp),
                     shape = RoundedCornerShape(radii.sm),
-                    color = colors.accentSeal,
-                    shadowElevation = 1.dp
+                    color = colors.accentSeal
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = "文",
                             fontFamily = FontFamily.Serif,
-                            fontSize = 20.sp,
+                            fontSize = 19.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.onPrimary
                         )
@@ -151,456 +176,545 @@ fun DashboardScreenContent(
                         color = colors.textPrimary
                     )
                     Text(
-                        text = "初高中一体化 · FSRS-6 智能复习",
+                        text = "初高中一体 · 智能复习计划",
                         fontSize = 11.sp,
                         color = colors.textMuted
                     )
                 }
             }
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            Surface(
+                shape = RoundedCornerShape(radii.pill),
+                color = colors.successBg
             ) {
-                Surface(
-                    shape = RoundedCornerShape(radii.pill),
-                    color = colors.successBg
+                Row(
+                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(6.dp)
-                                .background(colors.success, CircleShape)
-                        )
-                        Text("离线可用", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-                Surface(
-                    shape = RoundedCornerShape(radii.md),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, colors.border)
-                ) {
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.size(40.dp)
-                    ) {
-                        Icon(
-                            Icons.Outlined.Settings,
-                            contentDescription = "设置与备份",
-                            tint = colors.textSecondary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .background(colors.success, CircleShape)
+                    )
+                    Text("离线可用", fontSize = 11.sp, color = colors.success, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
-        // Active Wordbook Hero Card
+        // Top Segmented Toggle: 综合模式 | 专项练习
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(radii.lg),
-            color = colors.surface,
-            border = BorderStroke(1.dp, colors.border),
-            shadowElevation = 2.dp
+            shape = RoundedCornerShape(radii.md),
+            color = colors.surfaceVariant
         ) {
             Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(radii.lg))
-                    .height(IntrinsicSize.Min)
+                modifier = Modifier.padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .width(4.dp)
-                        .fillMaxHeight()
-                        .background(colors.primary)
-                )
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                listOf("mixed" to "综合模式", "special" to "专项练习").forEach { (key, label) ->
+                    val selected = state.practiceTab == key
+                    Surface(
+                        onClick = { onSelectPracticeTab(key) },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(radii.sm),
+                        color = if (selected) colors.surfaceElevated else Color.Transparent,
+                        border = if (selected) BorderStroke(1.dp, colors.border) else null,
+                        shadowElevation = 0.dp,
+                        tonalElevation = 0.dp
                     ) {
-                        Text("当前学习词书", fontSize = 12.sp, color = colors.textMuted)
-                        Surface(
-                            onClick = onOpenWordbooks,
-                            shape = RoundedCornerShape(radii.pill),
-                            color = colors.primaryContainer
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text("切换词书", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onPrimaryContainer)
-                                Icon(
-                                    Icons.Outlined.ChevronRight,
-                                    contentDescription = null,
-                                    tint = colors.onPrimaryContainer,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                            }
-                        }
-                    }
-
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            text = active?.wordbook?.title ?: "加载中…",
-                            fontFamily = readingFont,
-                            fontSize = 21.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.textPrimary
-                        )
-                        Text(
-                            text = active?.wordbook?.description.orEmpty(),
-                            fontSize = 12.sp,
-                            color = colors.textMuted,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                        Box(
+                            modifier = Modifier.padding(vertical = 8.dp),
+                            contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "已掌握 ${active?.masteredCount ?: 0} / ${active?.totalTargets ?: 0} 义项",
-                                style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
+                                text = label,
+                                fontSize = 13.sp,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (selected) colors.primary else colors.textSecondary
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Learn -> Practice Next-Day Reminder Banner
+        if (state.yesterdayLearnDueCount > 0) {
+            Surface(
+                onClick = { onStartStudy("mixed", active?.wordbook?.wordbookId, true) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.md),
+                color = colors.primaryContainer.copy(alpha = 0.72f),
+                border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.35f))
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "昨天新学了 ${state.yesterdayLearnDueCount} 个内容，今天来巩固一下",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.onPrimaryContainer,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                }
+            }
+        }
+
+        if (state.practiceTab == "mixed") {
+            // Active Wordbook Hero Card
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.lg),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(radii.lg))
+                        .height(IntrinsicSize.Min)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(4.dp)
+                            .fillMaxHeight()
+                            .background(colors.primary)
+                    )
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("当前在学词书", fontSize = 12.sp, color = colors.textMuted)
+                            Surface(
+                                onClick = onOpenWordbooks,
+                                shape = RoundedCornerShape(radii.pill),
+                                color = colors.primaryContainer
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text("切换词书 / 专项书架", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onPrimaryContainer)
+                                    Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(14.dp))
+                                }
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = active?.wordbook?.title ?: "加载中…",
+                                fontFamily = readingFont,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.textPrimary
+                            )
+                            Text(
+                                text = active?.wordbook?.description.orEmpty(),
+                                fontSize = 12.sp,
+                                color = colors.textMuted,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = "已掌握 ${active?.masteredCount ?: 0} / ${active?.totalTargets ?: 0} 义项",
+                                    style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
+                                    color = colors.textSecondary
+                                )
+                                Text(
+                                    text = "$pct%",
+                                    style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                                    color = colors.secondary
+                                )
+                            }
+                            LinearProgressIndicator(
+                                progress = { (pct / 100f).coerceIn(0f, 1f) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(7.dp)
+                                    .clip(RoundedCornerShape(999.dp)),
+                                color = colors.secondary,
+                                trackColor = colors.surfaceVariant,
+                                strokeCap = StrokeCap.Round,
+                                gapSize = 0.dp,
+                                drawStopIndicator = {}
+                            )
+                        }
+
+                        if (state.examLabel != null && state.examCountdown != null) {
+                            Surface(
+                                onClick = onOpenProfile,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(radii.md),
+                                color = colors.primaryContainer.copy(alpha = 0.6f),
+                                border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.25f))
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = "考试目标 · ${state.examLabel}",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = colors.onPrimaryContainer
+                                    )
+                                    Text(
+                                        text = state.examCountdown.statusLabel,
+                                        style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                                        color = colors.primary
+                                    )
+                                }
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            StatMiniTile(
+                                value = "${state.dueCount}",
+                                label = "今日待复习",
+                                valueColor = colors.primary,
+                                modifier = Modifier.weight(1f)
+                            )
+                            StatMiniTile(
+                                value = "${state.newCount}",
+                                label = "今日新学配额",
+                                valueColor = colors.secondary,
+                                onClick = { showQuotaSheet = true },
+                                modifier = Modifier.weight(1f)
+                            )
+                            StatMiniTile(
+                                value = "${state.todayDone}",
+                                label = "今日已完成",
+                                valueColor = colors.textPrimary,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "本轮综合包含内容",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
                                 color = colors.textSecondary
                             )
-                            Text(
-                                text = "$pct%",
-                                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
-                                color = colors.secondary
-                            )
+                            TextButton(onClick = { showQuotaSheet = true }) {
+                                Icon(Icons.Outlined.Tune, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text("调配额", fontSize = 12.sp)
+                            }
                         }
-                        LinearProgressIndicator(
-                            progress = { (pct / 100f).coerceIn(0f, 1f) },
+
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            val chips = listOf(
+                                Triple("vocab_core", "词书核心", true),
+                                Triple("punctuation_drill", "文言断句", true),
+                                Triple("dictation_drill", "名句默写", true),
+                                Triple("translation_drill", "句子翻译", state.extraExamV2Installed),
+                                Triple("culture_drill", "文化常识", state.extraExamV2Installed)
+                            )
+                            chips.forEach { (key, label, installed) ->
+                                val selected = key in state.mixedSessionModules && installed
+                                val displayLabel = if (!installed) "$label(待下载)" else label
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = {
+                                        if (!installed) {
+                                            onDownloadExtraExamV2()
+                                        } else {
+                                            onToggleMixedModule(key)
+                                        }
+                                    },
+                                    label = { Text(displayLabel, fontSize = 11.sp) },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = colors.primaryContainer,
+                                        selectedLabelColor = colors.onPrimaryContainer
+                                    )
+                                )
+                            }
+                        }
+
+                        Button(
+                            onClick = { onStartStudy("mixed", active?.wordbook?.wordbookId, true) },
+                            enabled = state.totalSessionCount > 0,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(999.dp)),
-                            color = colors.secondary,
-                            trackColor = colors.surfaceVariant,
-                            strokeCap = StrokeCap.Round,
-                            gapSize = 0.dp,
-                            drawStopIndicator = {}
-                        )
-                    }
-
-                    if (state.examLabel != null && state.examCountdown != null) {
-                        val cd = state.examCountdown
-                        Surface(
-                            onClick = onOpenSettings,
-                            modifier = Modifier.fillMaxWidth(),
+                                .heightIn(min = 48.dp),
                             shape = RoundedCornerShape(radii.md),
-                            color = colors.primaryContainer.copy(alpha = 0.65f),
-                            border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.28f))
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.primary,
+                                contentColor = colors.onPrimary
+                            )
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = "目标冲刺 · ${state.examLabel}",
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.onPrimaryContainer
-                                )
-                                Text(
-                                    text = cd.statusLabel,
-                                    style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
-                                    color = colors.primary
-                                )
-                            }
+                            Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = if (state.totalSessionCount > 0) {
+                                    "开始今天的练习（${state.totalSessionCount} 题）"
+                                } else {
+                                    "今日练习已全部完成"
+                                },
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                         }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        StatMiniTile(
-                            value = "${state.dueCount}",
-                            label = "今日待复习",
-                            valueColor = colors.primary,
-                            modifier = Modifier.weight(1f)
-                        )
-                        StatMiniTile(
-                            value = "${state.newCount}",
-                            label = "今日新学配额",
-                            valueColor = colors.secondary,
-                            modifier = Modifier.weight(1f)
-                        )
-                        StatMiniTile(
-                            value = "${state.todayDone}",
-                            label = "今日已完成",
-                            valueColor = colors.textPrimary,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-
-                    Button(
-                        onClick = { onStartStudy("mixed", active?.wordbook?.wordbookId) },
-                        enabled = state.totalSessionCount > 0,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp),
-                        shape = RoundedCornerShape(radii.md),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.primary,
-                            contentColor = colors.onPrimary
-                        )
-                    ) {
-                        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = if (state.totalSessionCount > 0) {
-                                "开始今日混合刷题（${state.totalSessionCount} 题）"
-                            } else {
-                                "今日复习配额已全部完成"
-                            },
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                     }
                 }
             }
-        }
-
-        // Core Wordbook Practice Modes
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        } else {
+            // 专项练习: Clean 2-column compact grid (3 wordbook single modes + 4 exam specials)
             Text(
-                text = "词书核心刷题",
-                fontSize = 14.sp,
+                text = "词书单题型",
+                fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.textSecondary
             )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                CompactSpecialCard(
+                    badge = "语境",
+                    title = "语境选义",
+                    subtitle = "结合例句选出正确释义",
+                    statusText = "跟随词书",
+                    onClick = { onStartStudy("context_choice", active?.wordbook?.wordbookId, false) },
+                    modifier = Modifier.weight(1f)
+                )
+                CompactSpecialCard(
+                    badge = "对照",
+                    title = "同字辨析",
+                    subtitle = "对比两句中的同一个字",
+                    statusText = "跟随词书",
+                    onClick = { onStartStudy("same_char_compare", active?.wordbook?.wordbookId, false) },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                CompactSpecialCard(
+                    badge = "语法",
+                    title = "虚词与句式",
+                    subtitle = "常见虚词与特殊句式",
+                    statusText = "专项词书",
+                    onClick = { onStartStudy("grammar_drill", active?.wordbook?.wordbookId, false) },
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.weight(1f))
+            }
 
-            PracticeModeCard(
-                badge = "题型一",
-                badgeBg = colors.primaryContainer,
-                badgeText = colors.onPrimaryContainer,
-                icon = Icons.Outlined.BookmarkBorder,
-                iconTint = colors.primary,
-                title = "语境四选一",
-                subtitle = "同词异义陷阱 + 近3次例句防重复轮换",
-                onClick = { onStartStudy("context_choice", active?.wordbook?.wordbookId) }
+            Text(
+                text = "中高考专项",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.textSecondary,
+                modifier = Modifier.padding(top = 4.dp)
             )
-            PracticeModeCard(
-                badge = "题型二",
-                badgeBg = colors.secondaryContainer,
-                badgeText = colors.onSecondaryContainer,
-                icon = Icons.Outlined.Layers,
-                iconTint = colors.secondary,
-                title = "同字异句辨析",
-                subtitle = "动态合成「1 课内 + 1 课外」高考王牌对照题",
-                onClick = { onStartStudy("same_char_compare", active?.wordbook?.wordbookId) }
-            )
-            PracticeModeCard(
-                badge = "题型三",
-                badgeBg = colors.grammarTagBg,
-                badgeText = colors.grammarTagText,
-                icon = Icons.Outlined.LocalFireDepartment,
-                iconTint = colors.accentSeal,
-                title = "虚词与特殊句式",
-                subtitle = "18 虚词、倒装判断被动、词类活用与古今异义",
-                onClick = { onStartStudy("grammar_drill", active?.wordbook?.wordbookId) }
-            )
+            val punctPref = state.examScopes[ExerciseMode.PUNCTUATION_DRILL.wireValue] ?: ExamScopePref()
+            val dictPref = state.examScopes[ExerciseMode.DICTATION_DRILL.wireValue] ?: ExamScopePref()
+            val transPref = state.examScopes[ExerciseMode.TRANSLATION_DRILL.wireValue] ?: ExamScopePref()
+            val cultPref = state.examScopes[ExerciseMode.CULTURE_DRILL.wireValue] ?: ExamScopePref()
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                CompactSpecialCard(
+                    badge = "断句",
+                    title = "文言断句",
+                    subtitle = "已掌握 ${state.punctMasteredCount}/${state.punctDrillsCount} · 待练 ${state.punctTodayPending}",
+                    statusText = "${ExamScopeFilter.formatScopePillLabel(punctPref, activeStage, ExerciseMode.PUNCTUATION_DRILL)} ▾",
+                    onStatusClick = { editingScopeMode = ExerciseMode.PUNCTUATION_DRILL },
+                    onClick = { onStartStudy("punctuation_drill", null, false) },
+                    modifier = Modifier.weight(1f)
+                )
+                CompactSpecialCard(
+                    badge = "默写",
+                    title = "名句默写",
+                    subtitle = "已掌握 ${state.dictMasteredCount}/${state.dictationDrillsCount} · 待练 ${state.dictTodayPending}",
+                    statusText = "${ExamScopeFilter.formatScopePillLabel(dictPref, activeStage, ExerciseMode.DICTATION_DRILL)} ▾",
+                    onStatusClick = { editingScopeMode = ExerciseMode.DICTATION_DRILL },
+                    onClick = { onStartStudy("dictation_drill", null, false) },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                CompactSpecialCard(
+                    badge = if (state.extraExamV2Installed) "翻译" else "待下载",
+                    title = "句子翻译",
+                    subtitle = if (state.extraExamV2Installed) {
+                        "已掌握 ${state.transMasteredCount}/${state.translationDrillsCount} · 待练 ${state.transTodayPending}"
+                    } else {
+                        "点击下载专项包"
+                    },
+                    statusText = if (state.extraExamV2Installed) {
+                        "${ExamScopeFilter.formatScopePillLabel(transPref, activeStage, ExerciseMode.TRANSLATION_DRILL)} ▾"
+                    } else {
+                        "下载后可用"
+                    },
+                    onStatusClick = if (state.extraExamV2Installed) ({ editingScopeMode = ExerciseMode.TRANSLATION_DRILL }) else null,
+                    onClick = {
+                        if (state.extraExamV2Installed) {
+                            onStartStudy("translation_drill", null, false)
+                        } else {
+                            onDownloadExtraExamV2()
+                        }
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+                CompactSpecialCard(
+                    badge = if (state.extraExamV2Installed) "常识" else "待下载",
+                    title = "文化常识",
+                    subtitle = if (state.extraExamV2Installed) {
+                        "已掌握 ${state.cultMasteredCount}/${state.cultureDrillsCount} · 待练 ${state.cultTodayPending}"
+                    } else {
+                        "点击下载专项包"
+                    },
+                    statusText = if (state.extraExamV2Installed) {
+                        "${ExamScopeFilter.formatScopePillLabel(cultPref, activeStage, ExerciseMode.CULTURE_DRILL)} ▾"
+                    } else {
+                        "下载后可用"
+                    },
+                    onStatusClick = if (state.extraExamV2Installed) ({ editingScopeMode = ExerciseMode.CULTURE_DRILL }) else null,
+                    onClick = {
+                        if (state.extraExamV2Installed) {
+                            onStartStudy("culture_drill", null, false)
+                        } else {
+                            onDownloadExtraExamV2()
+                        }
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
 
-        // Exam Special Breakthrough (Punctuation & Dictation + Mistake Retest)
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                text = "中高考专项突破",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.textSecondary
-            )
-
-            val punctTotal = state.punctDrillsCount.takeIf { it > 0 } ?: 250
-            val dictTotal = state.dictationDrillsCount.takeIf { it > 0 } ?: 300
-            Row(
+        // Active mistakes shortcut
+        if (state.activeMistakeCount > 0) {
+            Surface(
+                onClick = { onStartStudy("mistakes", null, false) },
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                shape = RoundedCornerShape(radii.md),
+                color = colors.errorBg.copy(alpha = 0.7f),
+                border = BorderStroke(1.dp, colors.error.copy(alpha = 0.45f))
             ) {
-                Surface(
-                    onClick = { onStartStudy("punctuation_drill", null) },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(radii.md),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, colors.border)
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Surface(shape = RoundedCornerShape(radii.xs), color = colors.secondaryContainer) {
-                                Text("新高考", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onSecondaryContainer, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
-                            }
-                            Text(
-                                text = "待练 ${state.punctTodayPending} 题",
-                                style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
-                                color = colors.secondary
-                            )
-                        }
-                        Text("文言断句", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
-                        Text(
-                            text = "已掌握 ${state.punctMasteredCount}/$punctTotal · 自由/涂卡",
-                            style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
-                            color = colors.textMuted,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-                Surface(
-                    onClick = { onStartStudy("dictation_drill", null) },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(radii.md),
-                    color = colors.surface,
-                    border = BorderStroke(1.dp, colors.border)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Surface(shape = RoundedCornerShape(radii.xs), color = colors.primaryContainer) {
-                                Text("名篇名句", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onPrimaryContainer, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
-                            }
-                            Text(
-                                text = "待练 ${state.dictTodayPending} 题",
-                                style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
-                                color = colors.primary
-                            )
-                        }
-                        Text("情景默写", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
-                        Text(
-                            text = "已掌握 ${state.dictMasteredCount}/$dictTotal · 挖空/盲写",
-                            style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
-                            color = colors.textMuted,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
-
-            if (state.activeMistakeCount > 0) {
-                Surface(
-                    onClick = { onStartStudy("mistakes", null) },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(radii.md),
-                    color = colors.errorBg.copy(alpha = 0.7f),
-                    border = BorderStroke(1.dp, colors.error.copy(alpha = 0.5f))
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "当前有 ${state.activeMistakeCount} 条待清零活跃错题",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.error
-                        )
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("一键重练", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.error)
-                            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.error, modifier = Modifier.size(16.dp))
-                        }
+                    Text(
+                        text = "当前有 ${state.activeMistakeCount} 道待巩固错题",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.error
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("重练错题", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.error)
+                        Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.error, modifier = Modifier.size(16.dp))
                     }
                 }
             }
         }
+    }
 
-        // Quick Links
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+    if (showQuotaSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showQuotaSheet = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = colors.surface
         ) {
-            Surface(
-                onClick = onOpenLexicon,
+            Column(
                 modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 64.dp),
-                shape = RoundedCornerShape(radii.md),
-                color = colors.surface,
-                border = BorderStroke(1.dp, colors.border)
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(radii.sm),
-                        color = colors.primaryContainer,
-                        modifier = Modifier.size(34.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.Outlined.AccountTree, contentDescription = null, tint = colors.accentSeal, modifier = Modifier.size(18.dp))
-                        }
-                    }
-                    Column {
-                        Text("说文小篆图谱", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                        Text("274 词 · 241 小篆", fontSize = 11.sp, color = colors.textMuted)
-                    }
-                }
-            }
+                Text("调节每日练习配额", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
 
-            Surface(
-                onClick = onOpenPassages,
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 64.dp),
-                shape = RoundedCornerShape(radii.md),
-                color = colors.surface,
-                border = BorderStroke(1.dp, colors.border)
-            ) {
+                Column {
+                    Text("每日新学上限：${state.dailyNewLimit} 题", fontSize = 13.sp, color = colors.textSecondary)
+                    Slider(
+                        value = state.dailyNewLimit.toFloat(),
+                        onValueChange = { onSetDailyNewLimit(it.toInt()) },
+                        valueRange = 5f..80f,
+                        colors = SliderDefaults.colors(thumbColor = colors.primary, activeTrackColor = colors.primary)
+                    )
+                }
+                Column {
+                    Text("每日复习上限：${state.dailyReviewLimit} 题", fontSize = 13.sp, color = colors.textSecondary)
+                    Slider(
+                        value = state.dailyReviewLimit.toFloat(),
+                        onValueChange = { onSetDailyReviewLimit(it.toInt()) },
+                        valueRange = 20f..200f,
+                        colors = SliderDefaults.colors(thumbColor = colors.primary, activeTrackColor = colors.primary)
+                    )
+                }
+                Column {
+                    Text("综合模式每项专项穿插：${state.dailyMixedExamPerMode} 题", fontSize = 13.sp, color = colors.textSecondary)
+                    Slider(
+                        value = state.dailyMixedExamPerMode.toFloat(),
+                        onValueChange = { onSetDailyMixedExamPerMode(it.toInt()) },
+                        valueRange = 1f..15f,
+                        colors = SliderDefaults.colors(thumbColor = colors.secondary, activeTrackColor = colors.secondary)
+                    )
+                }
+
+                HorizontalDivider(color = colors.divider)
                 Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(radii.sm),
-                        color = colors.secondaryContainer,
-                        modifier = Modifier.size(34.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.Outlined.Description, contentDescription = null, tint = colors.secondary, modifier = Modifier.size(18.dp))
-                        }
+                    TextButton(onClick = {
+                        showQuotaSheet = false
+                        onOpenProfile()
+                    }) {
+                        Text("更多设置 >", fontSize = 13.sp, color = colors.primary)
                     }
-                    Column {
-                        Text("统编版课文精读", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                        Text("已装 ${state.installedPassagesCount} 篇 · 点字出注", fontSize = 11.sp, color = colors.textMuted)
+                    Button(
+                        onClick = { showQuotaSheet = false },
+                        shape = RoundedCornerShape(radii.md),
+                        colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
+                    ) {
+                        Text("完成", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
         }
+    }
+
+    val scopeMode = editingScopeMode
+    if (scopeMode != null) {
+        ExamScopeSheet(
+            mode = scopeMode,
+            currentPref = state.examScopes[scopeMode.wireValue] ?: ExamScopePref(),
+            activeWordbookStage = activeStage,
+            onApply = { pref -> onSetExamScope(scopeMode.wireValue, pref) },
+            onDismiss = { editingScopeMode = null }
+        )
     }
 }
 
@@ -608,18 +722,17 @@ fun DashboardScreenContent(
 private fun StatMiniTile(
     value: String,
     label: String,
-    valueColor: androidx.compose.ui.graphics.Color,
-    modifier: Modifier = Modifier
+    valueColor: Color,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(radii.md),
-        color = colors.surfaceVariant.copy(alpha = 0.65f)
-    ) {
+    val content: @Composable () -> Unit = {
         Column(
-            modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 10.dp, horizontal = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
@@ -635,50 +748,100 @@ private fun StatMiniTile(
             Text(text = label, fontSize = 11.sp, color = colors.textMuted)
         }
     }
+    if (onClick != null) {
+        Surface(
+            onClick = onClick,
+            modifier = modifier,
+            shape = RoundedCornerShape(radii.md),
+            color = colors.surfaceVariant.copy(alpha = 0.65f),
+            border = BorderStroke(1.dp, colors.border.copy(alpha = 0.7f))
+        ) { content() }
+    } else {
+        Surface(
+            modifier = modifier,
+            shape = RoundedCornerShape(radii.md),
+            color = colors.surfaceVariant.copy(alpha = 0.65f)
+        ) { content() }
+    }
 }
 
 @Composable
-private fun PracticeModeCard(
+private fun CompactSpecialCard(
     badge: String,
-    badgeBg: androidx.compose.ui.graphics.Color,
-    badgeText: androidx.compose.ui.graphics.Color,
-    icon: ImageVector,
-    iconTint: androidx.compose.ui.graphics.Color,
     title: String,
     subtitle: String,
-    onClick: () -> Unit
+    statusText: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onStatusClick: (() -> Unit)? = null
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     Surface(
         onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 58.dp),
+        modifier = modifier.heightIn(min = 98.dp),
         shape = RoundedCornerShape(radii.md),
         color = colors.surface,
         border = BorderStroke(1.dp, colors.border)
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Surface(shape = RoundedCornerShape(radii.xs), color = badgeBg) {
-                Text(
-                    text = badge,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = badgeText,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(radii.xs),
+                    color = if (badge == "待下载") colors.errorBg else colors.secondaryContainer
+                ) {
+                    Text(
+                        text = badge,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (badge == "待下载") colors.error else colors.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
+                }
+                if (onStatusClick != null) {
+                    Surface(
+                        onClick = onStatusClick,
+                        shape = RoundedCornerShape(radii.pill),
+                        color = colors.surfaceVariant
+                    ) {
+                        Text(
+                            text = statusText,
+                            fontSize = 10.sp,
+                            color = colors.textSecondary,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            maxLines = 1
+                        )
+                    }
+                } else {
+                    Text(
+                        text = statusText,
+                        fontSize = 10.sp,
+                        color = colors.textMuted,
+                        maxLines = 1
+                    )
+                }
             }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                Text(subtitle, fontSize = 12.sp, lineHeight = 17.sp, color = colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            }
-            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
-            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
+            Text(
+                text = title,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.textPrimary,
+                maxLines = 1
+            )
+            Text(
+                text = subtitle,
+                style = TextStyle(fontSize = 11.sp, fontFeatureSettings = "tnum"),
+                color = colors.textMuted,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

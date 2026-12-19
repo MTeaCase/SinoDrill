@@ -1,5 +1,7 @@
 package com.sinodrill.app.core.quiz
 
+import com.sinodrill.app.core.model.CultureDrill
+import com.sinodrill.app.core.model.CultureOption
 import com.sinodrill.app.core.model.DictationDrill
 import com.sinodrill.app.core.model.Entry
 import com.sinodrill.app.core.model.ExerciseMode
@@ -8,6 +10,7 @@ import com.sinodrill.app.core.model.GrammarDrill
 import com.sinodrill.app.core.model.PunctuationDrill
 import com.sinodrill.app.core.model.Sense
 import com.sinodrill.app.core.model.Sentence
+import com.sinodrill.app.core.model.TranslationDrill
 import com.sinodrill.app.core.model.Wordbook
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import java.time.Instant
@@ -26,7 +29,8 @@ data class QueuedStudyItem(
     val targetId: String,
     val entryId: String? = null,
     val bucket: QueueBucket,
-    val mode: ExerciseMode
+    val mode: ExerciseMode,
+    val isRetry: Boolean = false
 )
 
 data class StoredCardSummary(
@@ -124,6 +128,19 @@ sealed interface BuiltQuestion {
     ) : BuiltQuestion {
         override val mode: ExerciseMode = ExerciseMode.DICTATION_DRILL
     }
+
+    data class TranslationDrillQuestion(
+        val drill: TranslationDrill
+    ) : BuiltQuestion {
+        override val mode: ExerciseMode = ExerciseMode.TRANSLATION_DRILL
+    }
+
+    data class CultureDrillQuestion(
+        val drill: CultureDrill,
+        val options: List<CultureOption>
+    ) : BuiltQuestion {
+        override val mode: ExerciseMode = ExerciseMode.CULTURE_DRILL
+    }
 }
 
 object QuizEngine {
@@ -172,6 +189,7 @@ object QuizEngine {
 
         for (log in reviewLogs) {
             if (log.reviewedAtEpochMs < dayStartMs) continue
+            if (log.exerciseMode == "study_learn") continue
             val key = "${log.targetType}:${log.targetId}"
             when (log.stateBefore) {
                 FsrsCardState.New -> todayNewIds.add(key)
@@ -712,6 +730,7 @@ object QuizEngine {
 
         for (log in reviewLogs) {
             if (log.reviewedAtEpochMs < dayStartMs) continue
+            if (log.exerciseMode == "study_learn") continue
             if (log.exerciseMode != null && log.exerciseMode != expectedModeWire) continue
             when (log.stateBefore) {
                 FsrsCardState.New -> todayNewIds.add(log.targetId)
@@ -782,5 +801,13 @@ object QuizEngine {
             todayReviewDone = todayReviewIds.size,
             queue = bucketA + bucketB + newSlice
         )
+    }
+
+    fun buildCultureDrillQuestion(drill: CultureDrill): BuiltQuestion.CultureDrillQuestion {
+        val seed = deterministicHash("cult:${drill.drillId}").toInt()
+        val shuffled = drill.options.shuffled(Random(seed)).mapIndexed { idx, opt ->
+            opt.copy(key = CHOICE_LABELS.getOrElse(idx) { opt.key })
+        }
+        return BuiltQuestion.CultureDrillQuestion(drill = drill, options = shuffled)
     }
 }

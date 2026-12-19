@@ -6,6 +6,7 @@ import com.sinodrill.app.core.model.FsrsConfig
 import kotlinx.serialization.json.Json
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import kotlin.math.exp
@@ -127,16 +128,47 @@ class FsrsEngine(val config: FsrsConfig) {
         enableFuzz: Boolean = config.enableFuzz
     ): Map<Int, RatingPreview> {
         val labels = mapOf(1 to "重来", 2 to "困难", 3 to "良好", 4 to "简单")
+        val dailyOnly = !config.enableShortTerm
         return (1..4).associateWith { r ->
             val next = review(current, r, now, enableFuzz)
             RatingPreview(
                 rating = r,
                 label = labels.getValue(r),
-                intervalLabel = formatIntervalChinese(next.due, now),
+                intervalLabel = formatIntervalChinese(next.due, now, dailyOnly = dailyOnly),
                 nextDue = next.due,
                 nextSnapshot = next
             )
         }
+    }
+
+    fun shouldRequeueAndLog(rating: Int, isRetry: Boolean): Pair<Boolean, Boolean> {
+        if (isRetry) {
+            return (rating == 1) to false
+        }
+        val requeue = config.sessionRequeueOnAgain && rating == 1
+        return requeue to true
+    }
+
+    fun buildStudyLearnSnapshot(
+        now: Instant = Instant.now(),
+        action: String = "learn_tomorrow"
+    ): FsrsCardSnapshot {
+        val cfg = config.studyLearnInitialCard
+        val isSkip = action == "skip_familiar"
+        val days = if (isSkip) cfg.skipFamiliarScheduledDays else cfg.scheduledDays
+        val stability = if (isSkip) cfg.skipFamiliarStabilityDays else cfg.stabilityDays
+        return FsrsCardSnapshot(
+            state = FsrsCardState.Review,
+            due = computeNextStudyDay0400(now, addDays = days),
+            stability = stability,
+            difficulty = cfg.difficulty,
+            elapsedDays = 0.0,
+            scheduledDays = days.toDouble(),
+            learningSteps = 0,
+            reps = cfg.reps,
+            lapses = 0,
+            lastReview = now
+        )
     }
 
     private fun scheduleNew(
@@ -382,8 +414,9 @@ class FsrsEngine(val config: FsrsConfig) {
     }
 
     private fun nextInterval(s: Double, elapsedDays: Double, enableFuzz: Boolean): Int {
+        val minDays = config.minIntervalDays.coerceAtLeast(1)
         val raw = (s * intervalModifier).roundToInt()
-            .coerceAtLeast(1)
+            .coerceAtLeast(minDays)
             .coerceAtMost(config.maximumInterval)
         if (!enableFuzz || raw < 2.5) return raw
         val delta = computeFuzzDelta(raw.toDouble())
@@ -406,6 +439,19 @@ class FsrsEngine(val config: FsrsConfig) {
 
     companion object {
         private const val S_MIN = 0.01
+        val SHANGHAI_ZONE: ZoneId = ZoneId.of("Asia/Shanghai")
+
+        /**
+         * Computes the next Asia/Shanghai 04:00 study-day boundary (`addDays = 1` for tomorrow, `7` for skip familiar).
+         */
+        fun computeNextStudyDay0400(now: Instant, addDays: Int = 1): Instant {
+            val zoned = now.atZone(SHANGHAI_ZONE)
+            val studyDay = if (zoned.hour < 4) zoned.toLocalDate().minusDays(1) else zoned.toLocalDate()
+            return studyDay.plusDays(addDays.coerceAtLeast(1).toLong())
+                .atTime(4, 0)
+                .atZone(SHANGHAI_ZONE)
+                .toInstant()
+        }
 
         private fun clamp(v: Double, minVal: Double, maxVal: Double): Double =
             min(max(v, minVal), maxVal)
@@ -421,26 +467,31 @@ class FsrsEngine(val config: FsrsConfig) {
             return ChronoUnit.DAYS.between(d1, d2).coerceAtLeast(0L)
         }
 
-        fun formatIntervalChinese(due: Instant, now: Instant): String {
+        fun formatIntervalChinese(due: Instant, now: Instant, dailyOnly: Boolean = true): String {
             val diffMs = max(0L, Duration.between(now, due).toMillis())
-            val minutes = (diffMs / 60_000.0).roundToInt()
-            if (minutes < 60) {
-                return "${max(1, minutes)}分钟"
+            if (!dailyOnly) {
+                val minutes = (diffMs / 60_000.0).roundToInt()
+                if (minutes < 60) {
+                    return "${max(1, minutes)}分钟"
+                }
+                val hours = (minutes / 60.0).roundToInt()
+                if (hours < 24) {
+                    return "${hours}小时"
+                }
             }
-            val hours = (minutes / 60.0).roundToInt()
-            if (hours < 24) {
-                return "${hours}小时"
+            val days = max(1, (diffMs / 86_400_000.0).roundToInt())
+            if (days == 1) {
+                return "明天复习"
             }
-            val days = (diffMs / 86_400_000.0).roundToInt()
             if (days < 30) {
-                return "${max(1, days)}天"
+                return "${days} 天后"
             }
-            val months = (days / 30.0).roundToInt()
+            val months = max(1, (days / 30.0).roundToInt())
             if (months < 12) {
-                return "${months}个月"
+                return "${months} 个月后"
             }
             val years = String.format("%.1f", days / 365.0).removeSuffix(".0")
-            return "${years}年"
+            return "${years} 年后"
         }
     }
 }

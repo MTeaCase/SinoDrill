@@ -425,7 +425,11 @@ class QuizEngineAndPackTest {
 
         val db = Room.databaseBuilder(context, SinoDrillDatabase::class.java, dbName)
             .allowMainThreadQueries()
-            .addMigrations(SinoDrillDatabase.MIGRATION_1_2, SinoDrillDatabase.MIGRATION_2_3)
+            .addMigrations(
+                SinoDrillDatabase.MIGRATION_1_2,
+                SinoDrillDatabase.MIGRATION_2_3,
+                SinoDrillDatabase.MIGRATION_3_4
+            )
             .addCallback(SinoDrillDatabase.FTS_CALLBACK)
             .build()
 
@@ -580,7 +584,11 @@ class QuizEngineAndPackTest {
 
         val db = Room.databaseBuilder(context, SinoDrillDatabase::class.java, dbName)
             .allowMainThreadQueries()
-            .addMigrations(SinoDrillDatabase.MIGRATION_1_2, SinoDrillDatabase.MIGRATION_2_3)
+            .addMigrations(
+                SinoDrillDatabase.MIGRATION_1_2,
+                SinoDrillDatabase.MIGRATION_2_3,
+                SinoDrillDatabase.MIGRATION_3_4
+            )
             .addCallback(SinoDrillDatabase.FTS_CALLBACK)
             .build()
 
@@ -646,6 +654,23 @@ class QuizEngineAndPackTest {
             val strat = studyRepo.getBookmarkStratification()
             assertEquals(1, strat.playableCount)
             assertEquals(1, strat.referenceOnlyCount)
+
+            // v1.3.0: Verify translation_drills & culture_drills tables exist & extra-exam-v2 is NOT bundled
+            assertEquals(0, db.contentDao().getAllTranslationDrills().size)
+            assertEquals(0, db.contentDao().getAllCultureDrills().size)
+            assertEquals(null, db.contentDao().getInstalledPack("extra-exam-v2"))
+
+            // v1.3.0: Verify Learn -> Practice bridge writes Review(reps=1, stability=1.0) & study_learn log
+            val firstCoreSense = db.contentDao().getCoreCurriculumSenses().firstOrNull()
+            if (firstCoreSense != null) {
+                studyRepo.commitStudyLearn("sense", firstCoreSense.senseId, "learn_tomorrow")
+                val learnedState = db.userStateDao().getSenseState(firstCoreSense.senseId)
+                assertNotNull(learnedState)
+                assertEquals("Review", learnedState!!.state)
+                assertEquals(1, learnedState.reps)
+                assertEquals(1.0, learnedState.stability, 1e-4)
+                assertTrue(db.userStateDao().getAllReviewLogs().any { it.exerciseMode == "study_learn" && it.targetId == firstCoreSense.senseId })
+            }
             val bmQueue = studyRepo.loadBookmarkDrillQueue()
             assertTrue(bmQueue.none { it.entryId == "e_shuowen_bookmark_test" })
         } finally {

@@ -1,8 +1,11 @@
 package com.sinodrill.app.ui.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sinodrill.app.core.legal.PrivacyPolicyLoader
 import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.PrivacyPolicy
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.tts.TtsController
 import com.sinodrill.app.data.pack.PackInstallProgress
@@ -13,6 +16,7 @@ import com.sinodrill.app.data.update.AppUpdateChecker
 import com.sinodrill.app.data.update.InAppUpdateSession
 import com.sinodrill.app.data.update.UpdateCheckResult
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,11 +33,14 @@ sealed interface BootstrapState {
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
+    @ApplicationContext context: Context,
     private val packRepository: PackRepository,
     private val preferences: UserPreferencesRepository,
     val appUpdateChecker: AppUpdateChecker,
     val ttsController: TtsController
 ) : ViewModel() {
+
+    val privacyPolicy: PrivacyPolicy = PrivacyPolicyLoader.loadFromAssets(context)
 
     val settings: StateFlow<UserSettingsState> = preferences.settingsFlow.stateIn(
         viewModelScope,
@@ -86,5 +93,9 @@ class MainViewModel @Inject constructor(
 
     fun setColorMode(mode: ColorMode) {
         viewModelScope.launch { preferences.setColorMode(mode) }
+    }
+
+    fun acceptPrivacyPolicy(version: Int = privacyPolicy.policyVersion) {
+        viewModelScope.launch { preferences.setPrivacyAcceptedVersion(version) }
     }
 }

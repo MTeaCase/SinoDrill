@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.CloudDownload
 import androidx.compose.material.icons.outlined.CloudUpload
 import androidx.compose.material.icons.outlined.Download
@@ -61,6 +62,7 @@ import com.sinodrill.app.BuildConfig
 import com.sinodrill.app.core.backup.BackupImportMode
 import com.sinodrill.app.core.backup.CloudSyncClient
 import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.PrivacyPolicy
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.ExamCountdown
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
@@ -78,6 +80,8 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
+    onOpenWordbooks: () -> Unit = {},
+    onOpenStats: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -125,7 +129,11 @@ fun SettingsScreen(
         onDailyReviewLimitChange = viewModel::setDailyReviewLimit,
         onTtsRateChange = viewModel::setTtsRate,
         onEnableFuzzChange = viewModel::setEnableFuzz,
+        onShowFsrsRatingBarChange = viewModel::setShowFsrsRatingBar,
         onAutoPlayTtsChange = viewModel::setAutoPlayTts,
+        onOpenWordbooks = onOpenWordbooks,
+        onOpenStats = onOpenStats,
+        privacyPolicy = viewModel.privacyPolicy,
         onExportBackupClick = {
             val stamp = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
             exportLauncher.launch("sinodrill-backup-v1-$stamp.json")
@@ -172,7 +180,7 @@ fun SettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "智能合并（推荐）会按 last_review 时间戳保留最新记录，并对复习日志去重取并集。",
+                        text = "智能合并（推荐）会按最新作答时间保留进度，并自动合并复习记录。",
                         fontSize = 13.sp
                     )
                     Row(
@@ -221,7 +229,11 @@ fun SettingsScreenContent(
     onDailyReviewLimitChange: (Int) -> Unit,
     onTtsRateChange: (Float) -> Unit,
     onEnableFuzzChange: (Boolean) -> Unit,
+    onShowFsrsRatingBarChange: (Boolean) -> Unit = {},
     onAutoPlayTtsChange: (Boolean) -> Unit,
+    onOpenWordbooks: () -> Unit = {},
+    onOpenStats: () -> Unit = {},
+    privacyPolicy: PrivacyPolicy? = null,
     onExportBackupClick: () -> Unit,
     onImportBackupClick: () -> Unit,
     onDownloadMissingPacks: () -> Unit,
@@ -237,6 +249,8 @@ fun SettingsScreenContent(
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    var showPrivacyDialog by remember { mutableStateOf(false) }
+    var showLicenseDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         containerColor = colors.background,
@@ -246,16 +260,13 @@ fun SettingsScreenContent(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "返回", tint = colors.textPrimary)
-                        }
                         Text(
-                            text = "设置与跨端数据备份",
+                            text = "我的",
                             fontFamily = readingFont,
-                            fontSize = 17.sp,
+                            fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary
                         )
@@ -274,6 +285,44 @@ fun SettingsScreenContent(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // Quick Personal Center Entries
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(radii.lg),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border)
+            ) {
+                Column {
+                    Surface(onClick = onOpenWordbooks, color = androidx.compose.ui.graphics.Color.Transparent) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text("词书与离线包管理", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                                Text("切换考纲词书、下载教材精读与扩展专项包", fontSize = 11.sp, color = colors.textMuted)
+                            }
+                            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted)
+                        }
+                    }
+                    HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
+                    Surface(onClick = onOpenStats, color = androidx.compose.ui.graphics.Color.Transparent) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text("生词收藏与学习勋章", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                                Text("查看错题本、古风印章勋章墙与易错点统计", fontSize = 11.sp, color = colors.textMuted)
+                            }
+                            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted)
+                        }
+                    }
+                }
+            }
+
             ThemeSwitcherCard(
                 themeStyle = settings.themeStyle,
                 colorMode = settings.colorMode,
@@ -458,8 +507,23 @@ fun SettingsScreenContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("复习时间随机微调", fontSize = 13.sp, color = colors.textPrimary)
-                            Text("默认关闭，确保与网页端复习日程完全一致", fontSize = 11.sp, color = colors.textMuted)
+                            Text("显示手动评分条", fontSize = 13.sp, color = colors.textPrimary)
+                            Text("默认关闭；提交答案后自动安排复习日期并直接显示「下一题」", fontSize = 11.sp, color = colors.textMuted)
+                        }
+                        Switch(
+                            checked = settings.showFsrsRatingBar,
+                            onCheckedChange = onShowFsrsRatingBarChange
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("复习日期随机微调", fontSize = 13.sp, color = colors.textPrimary)
+                            Text("把同天到期的复习分散到相近日期，避免单日扎堆", fontSize = 11.sp, color = colors.textMuted)
                         }
                         Switch(
                             checked = settings.enableFuzz,
@@ -495,9 +559,9 @@ fun SettingsScreenContent(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text("跨端 JSON 备份互通（Web ↔ Android）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                    Text("备份与恢复", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                     Text(
-                        text = "导出跨端通用备份档案，自动保留未安装教材分册的学习记录。",
+                        text = "导出通用备份文件，自动保留未安装教材分册的学习记录。",
                         fontSize = 12.sp,
                         color = colors.textMuted
                     )
@@ -565,11 +629,11 @@ fun SettingsScreenContent(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text("极简跨端云同步", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                    Text("跨端同步", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                     OutlinedTextField(
                         value = settings.syncKey,
                         onValueChange = onSyncKeyChange,
-                        label = { Text("跨端同步口令（24–128位）", fontSize = 12.sp) },
+                        label = { Text("同步口令（网页端与手机端填写同一口令即可同步）", fontSize = 11.sp) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -637,7 +701,7 @@ fun SettingsScreenContent(
                     ) {
                         Column {
                             Text("应用版本 v${BuildConfig.VERSION_NAME}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                            Text("Build ${BuildConfig.VERSION_CODE} · ${BuildConfig.APPLICATION_ID}", fontSize = 11.sp, color = colors.textMuted)
+                            Text("版本号 ${BuildConfig.VERSION_CODE} · 离线优先 · 零广告", fontSize = 11.sp, color = colors.textMuted)
                         }
                         OutlinedButton(
                             onClick = onCheckForUpdates,
@@ -651,8 +715,66 @@ fun SettingsScreenContent(
                     if (uiState.updateStatus != null) {
                         Text(uiState.updateStatus, fontSize = 12.sp, color = colors.textSecondary)
                     }
+                    HorizontalDivider(color = colors.divider)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = { showPrivacyDialog = true },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("隐私协议", fontSize = 12.sp)
+                        }
+                        OutlinedButton(
+                            onClick = { showLicenseDialog = true },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("开源许可", fontSize = 12.sp)
+                        }
+                    }
                 }
             }
         }
+    }
+
+    if (showPrivacyDialog && privacyPolicy != null) {
+        AlertDialog(
+            onDismissRequest = { showPrivacyDialog = false },
+            title = { Text(privacyPolicy.title, fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(privacyPolicy.summary, fontSize = 13.sp, lineHeight = 19.sp)
+                    privacyPolicy.sections.forEach { sec ->
+                        Text(sec.heading, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        sec.paragraphs.forEach { p ->
+                            Text(p, fontSize = 12.sp, lineHeight = 18.sp)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showPrivacyDialog = false }) { Text("关闭") }
+            }
+        )
+    }
+
+    if (showLicenseDialog) {
+        AlertDialog(
+            onDismissRequest = { showLicenseDialog = false },
+            title = { Text("开源许可与致谢", fontSize = 16.sp, fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("SinoDrill（文言精练）基于 GNU GPL v3.0 协议开源。", fontSize = 13.sp)
+                    Text("源码地址：https://github.com/MTeaCase/SinoDrill", fontSize = 12.sp, color = colors.textSecondary)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLicenseDialog = false }) { Text("关闭") }
+            }
+        )
     }
 }

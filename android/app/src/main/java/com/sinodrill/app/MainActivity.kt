@@ -48,7 +48,8 @@ class MainActivity : ComponentActivity() {
                     bootstrapState = bootstrapState,
                     mainViewModel = mainViewModel,
                     pendingWidgetNav = pendingWidgetNav,
-                    onConsumeWidgetNav = { pendingWidgetNav = null }
+                    onConsumeWidgetNav = { pendingWidgetNav = null },
+                    onDeclinePrivacyAndExit = { finishAffinity() }
                 )
             }
         }

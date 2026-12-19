@@ -72,7 +72,13 @@ enum class ExerciseMode {
     PUNCTUATION_DRILL,
 
     @SerialName("dictation_drill")
-    DICTATION_DRILL;
+    DICTATION_DRILL,
+
+    @SerialName("translation_drill")
+    TRANSLATION_DRILL,
+
+    @SerialName("culture_drill")
+    CULTURE_DRILL;
 
     val wireValue: String
         get() = when (this) {
@@ -81,6 +87,8 @@ enum class ExerciseMode {
             GRAMMAR_DRILL -> "grammar_drill"
             PUNCTUATION_DRILL -> "punctuation_drill"
             DICTATION_DRILL -> "dictation_drill"
+            TRANSLATION_DRILL -> "translation_drill"
+            CULTURE_DRILL -> "culture_drill"
         }
 }
 
@@ -93,6 +101,8 @@ data class CountsPreview(
     val passages: Int = 0,
     @SerialName("punctuation_drills") val punctuationDrills: Int = 0,
     @SerialName("dictation_drills") val dictationDrills: Int = 0,
+    @SerialName("translation_drills") val translationDrills: Int = 0,
+    @SerialName("culture_drills") val cultureDrills: Int = 0,
     @SerialName("audio_clips") val audioClips: Int = 0
 )
 
@@ -143,6 +153,8 @@ data class PackCounts(
     @SerialName("seal_glyphs") val sealGlyphs: Int = 0,
     @SerialName("punctuation_drills") val punctuationDrills: Int = 0,
     @SerialName("dictation_drills") val dictationDrills: Int = 0,
+    @SerialName("translation_drills") val translationDrills: Int = 0,
+    @SerialName("culture_drills") val cultureDrills: Int = 0,
     @SerialName("audio_clips") val audioClips: Int = 0
 )
 
@@ -393,6 +405,125 @@ data class DictationDrillsShard(
 )
 
 @Serializable
+data class ScoringPoint(
+    @SerialName("point_id") val pointId: String,
+    val span: List<Int>,
+    val term: String,
+    @SerialName("point_type") val pointType: String,
+    @SerialName("correct_translation") val correctTranslation: String,
+    val distractors: List<String>,
+    val note: String
+)
+
+@Serializable
+data class TranslationDrill(
+    @SerialName("drill_id") val drillId: String,
+    @SerialName("source_text") val sourceText: String,
+    @SerialName("reference_translation") val referenceTranslation: String,
+    @SerialName("scoring_points") val scoringPoints: List<ScoringPoint>,
+    val source: SentenceSource,
+    @SerialName("stage_tags") val stageTags: List<String> = emptyList(),
+    val difficulty: Int = 2,
+    @SerialName("context_pinyin") val contextPinyin: List<ContextPinyinItem> = emptyList(),
+    @SerialName("tts_text") val ttsText: String,
+    @SerialName("audio_key") val audioKey: String,
+    val verified: Boolean = false
+)
+
+@Serializable
+data class TranslationDrillsShard(
+    @SerialName("schema_version") val schemaVersion: Int,
+    @SerialName("shard_id") val shardId: String? = null,
+    val drills: List<TranslationDrill>
+)
+
+@Serializable
+data class CultureOption(
+    val key: String,
+    val text: String,
+    @SerialName("is_correct") val isCorrect: Boolean,
+    @SerialName("item_note") val itemNote: String
+)
+
+@Serializable
+data class CultureDrill(
+    @SerialName("drill_id") val drillId: String,
+    val subtype: String, // "concept_choice" | "error_spot"
+    val category: String, // "official" | "etiquette" | "exam" | "calendar" | "geography" | "kinship"
+    val term: String,
+    val summary: String,
+    val prompt: String,
+    @SerialName("context_sentence") val contextSentence: String? = null,
+    @SerialName("highlight_span") val highlightSpan: List<Int>? = null,
+    val options: List<CultureOption>,
+    val explanation: String,
+    @SerialName("mnemonic_tip") val mnemonicTip: String,
+    val source: SentenceSource,
+    @SerialName("stage_tags") val stageTags: List<String> = emptyList(),
+    val difficulty: Int = 2,
+    @SerialName("context_pinyin") val contextPinyin: List<ContextPinyinItem> = emptyList(),
+    @SerialName("tts_text") val ttsText: String,
+    @SerialName("audio_key") val audioKey: String,
+    val verified: Boolean = false
+)
+
+@Serializable
+data class CultureDrillsShard(
+    @SerialName("schema_version") val schemaVersion: Int,
+    @SerialName("shard_id") val shardId: String? = null,
+    val drills: List<CultureDrill>
+)
+
+@Serializable
+data class ExamScopePref(
+    val stage: String = "auto", // "auto" | "all" | "junior" | "senior"
+    val scope: String = "all", // "all" | "textbook_all" | "extracurricular" | "g7a..hs_opt3" | "cat:<cat>"
+    val genre: String? = null // "all" | "prose" | "poetry" (for dictation)
+)
+
+@Serializable
+data class BadgeCategory(
+    val id: String,
+    val label: String
+)
+
+@Serializable
+data class BadgeDefinition(
+    @SerialName("badge_id") val badgeId: String,
+    val category: String,
+    @SerialName("seal_text") val sealText: String,
+    val title: String,
+    val description: String,
+    val metric: String,
+    val threshold: Int,
+    val accent: String = "primary"
+)
+
+@Serializable
+data class BadgesConfig(
+    @SerialName("schema_version") val schemaVersion: Int = 1,
+    val version: String = "1.3.0",
+    val categories: List<BadgeCategory> = emptyList(),
+    val badges: List<BadgeDefinition> = emptyList()
+)
+
+@Serializable
+data class PrivacySection(
+    val heading: String,
+    val paragraphs: List<String> = emptyList()
+)
+
+@Serializable
+data class PrivacyPolicy(
+    @SerialName("schema_version") val schemaVersion: Int = 1,
+    @SerialName("policy_version") val policyVersion: Int = 1,
+    @SerialName("effective_date") val effectiveDate: String = "",
+    val title: String = "SinoDrill（文言精练）隐私协议",
+    val summary: String = "",
+    val sections: List<PrivacySection> = emptyList()
+)
+
+@Serializable
 data class PassageAnnotation(
     val span: List<Int>,
     val surface: String,
@@ -457,9 +588,23 @@ data class MasteryThresholdConfig(
 )
 
 @Serializable
+data class StudyLearnInitialCardConfig(
+    val state: String = "Review",
+    val reps: Int = 1,
+    @SerialName("stability_days") val stabilityDays: Double = 1.0,
+    val difficulty: Double = 5.0,
+    @SerialName("scheduled_days") val scheduledDays: Int = 1,
+    @SerialName("due_policy") val duePolicy: String = "next_shanghai_study_day_0400",
+    @SerialName("skip_familiar_stability_days") val skipFamiliarStabilityDays: Double = 7.0,
+    @SerialName("skip_familiar_scheduled_days") val skipFamiliarScheduledDays: Int = 7
+)
+
+@Serializable
 data class DefaultLimitsConfig(
     @SerialName("daily_new_limit") val dailyNewLimit: Int = 15,
-    @SerialName("daily_review_limit") val dailyReviewLimit: Int = 80
+    @SerialName("daily_review_limit") val dailyReviewLimit: Int = 80,
+    @SerialName("daily_mixed_exam_per_mode") val dailyMixedExamPerMode: Int = 3,
+    @SerialName("show_fsrs_rating_bar") val showFsrsRatingBar: Boolean = false
 )
 
 @Serializable
@@ -470,12 +615,15 @@ data class FsrsConfig(
     val description: String = "",
     @SerialName("request_retention") val requestRetention: Double = 0.90,
     @SerialName("maximum_interval") val maximumInterval: Int = 365,
-    @SerialName("enable_short_term") val enableShortTerm: Boolean = true,
+    @SerialName("min_interval_days") val minIntervalDays: Int = 1,
+    @SerialName("enable_short_term") val enableShortTerm: Boolean = false,
+    @SerialName("session_requeue_on_again") val sessionRequeueOnAgain: Boolean = true,
     @SerialName("enable_fuzz") val enableFuzz: Boolean = false,
     @SerialName("enable_fuzz_ui_overridable") val enableFuzzUiOverridable: Boolean = true,
     val w: List<Double>,
-    @SerialName("learning_steps_minutes") val learningStepsMinutes: List<Int> = listOf(1, 10),
-    @SerialName("relearning_steps_minutes") val relearningStepsMinutes: List<Int> = listOf(10),
+    @SerialName("learning_steps_minutes") val learningStepsMinutes: List<Int> = emptyList(),
+    @SerialName("relearning_steps_minutes") val relearningStepsMinutes: List<Int> = emptyList(),
+    @SerialName("study_learn_initial_card") val studyLearnInitialCard: StudyLearnInitialCardConfig = StudyLearnInitialCardConfig(),
     val ratings: Map<String, Int> = emptyMap(),
     val states: Map<String, Int> = emptyMap(),
     @SerialName("mastery_threshold") val masteryThreshold: MasteryThresholdConfig,
@@ -500,7 +648,12 @@ data class BackupUserSettings(
     val dailyReviewLimit: Int = 80,
     val enableFuzz: Boolean = false,
     val autoPlayTts: Boolean = false,
-    val examGoal: ExamGoal? = null
+    val examGoal: ExamGoal? = null,
+    val showFsrsRatingBar: Boolean? = null,
+    val dailyMixedExamPerMode: Int? = null,
+    val mixedSessionModules: List<String>? = null,
+    val examScopes: Map<String, ExamScopePref>? = null,
+    val privacyAcceptedVersion: Int? = null
 )
 
 @Serializable

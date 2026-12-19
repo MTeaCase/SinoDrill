@@ -102,11 +102,13 @@ object UxParityHelpers {
     fun formatPackCountsSubtitle(counts: CountsPreview?): String {
         if (counts == null) return ""
         val nf = NumberFormat.getIntegerInstance(Locale.US)
-        val parts = ArrayList<String>(4)
+        val parts = ArrayList<String>(6)
         if (counts.entries > 0) parts.add("${nf.format(counts.entries)} 词条")
         if (counts.passages > 0) parts.add("${nf.format(counts.passages)} 篇精读")
         if (counts.punctuationDrills > 0) parts.add("${nf.format(counts.punctuationDrills)} 道断句")
         if (counts.dictationDrills > 0) parts.add("${nf.format(counts.dictationDrills)} 道默写")
+        if (counts.translationDrills > 0) parts.add("${nf.format(counts.translationDrills)} 道翻译")
+        if (counts.cultureDrills > 0) parts.add("${nf.format(counts.cultureDrills)} 道常识")
         return parts.joinToString(" · ")
     }
 

@@ -40,9 +40,12 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -100,8 +103,20 @@ fun StatsScreenContent(
     val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
     val maxDayCount = (state.sevenDayCounts.maxOfOrNull { it.count } ?: 1).coerceAtLeast(1)
 
-    var selectedTab by remember { mutableStateOf("mistakes") } // "mistakes" | "diagnosis" | "bookmarks"
-    var mistakeModeFilter by remember { mutableStateOf("all") } // "all" | "vocab" | "grammar" | "punctuation" | "dictation"
+    var selectedTab by remember { mutableStateOf("badges") } // "badges" | "mistakes" | "diagnosis" | "bookmarks"
+    var mistakeModeFilter by remember { mutableStateOf("all") } // "all" | "vocab" | "grammar" | "punctuation" | "dictation" | "translation" | "culture"
+    val snackbarHostState = remember { SnackbarHostState() }
+    var lastSeenUnlockedCount by remember { mutableStateOf(state.unlockedBadgeCount) }
+
+    LaunchedEffect(state.unlockedBadgeCount) {
+        if (state.unlockedBadgeCount > lastSeenUnlockedCount && state.badges.isNotEmpty()) {
+            val newest = state.badges.firstOrNull { it.unlocked }?.badge?.title
+            if (newest != null) {
+                snackbarHostState.showSnackbar("新解锁勋章：$newest")
+            }
+        }
+        lastSeenUnlockedCount = state.unlockedBadgeCount
+    }
 
     val filteredMistakes = remember(state.mistakes, mistakeModeFilter) {
         state.mistakes.filter { m ->
@@ -110,42 +125,48 @@ fun StatsScreenContent(
                 "grammar" -> m.exerciseMode.wireValue == "grammar_drill"
                 "punctuation" -> m.exerciseMode.wireValue == "punctuation_drill"
                 "dictation" -> m.exerciseMode.wireValue == "dictation_drill"
+                "translation" -> m.exerciseMode.wireValue == "translation_drill"
+                "culture" -> m.exerciseMode.wireValue == "culture_drill"
                 else -> true
             }
         }
     }
     val filteredActiveCount = filteredMistakes.count { it.status == "active" }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(colors.background)
             .statusBarsPadding()
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "统计 · 错题本与收藏",
-                fontFamily = readingFont,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary
-            )
-            OutlinedButton(
-                onClick = onOpenSettings,
-                shape = RoundedCornerShape(radii.md),
-                border = BorderStroke(1.dp, colors.border)
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Settings, contentDescription = null, tint = colors.textSecondary, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text("设置 / 备份", fontSize = 12.sp, color = colors.textSecondary)
+                Text(
+                    text = "统计",
+                    fontFamily = readingFont,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.textPrimary
+                )
+                Surface(
+                    shape = RoundedCornerShape(radii.pill),
+                    color = colors.primaryContainer
+                ) {
+                    Text(
+                        text = "勋章 ${state.unlockedBadgeCount}/${state.badges.size.takeIf { it > 0 } ?: 14}",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
             }
-        }
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -268,9 +289,10 @@ fun StatsScreenContent(
 
             item {
                 val tabs = listOf(
+                    "badges" to "勋章墙",
                     "mistakes" to "错题本(${state.activeMistakeCount})",
-                    "diagnosis" to "错因诊断",
-                    "bookmarks" to "生词收藏(${state.bookmarks.size})"
+                    "diagnosis" to "易错点",
+                    "bookmarks" to "收藏(${state.bookmarks.size})"
                 )
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     tabs.forEachIndexed { idx, (key, label) ->
@@ -295,6 +317,97 @@ fun StatsScreenContent(
             }
 
             when (selectedTab) {
+                "badges" -> {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = "已解锁 ${state.unlockedBadgeCount} / ${state.badges.size.takeIf { it > 0 } ?: 14} 枚印章勋章",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = colors.textSecondary
+                            )
+                            val rows = state.badges.chunked(2)
+                            rows.forEach { pair ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    pair.forEach { eval ->
+                                        val b = eval.badge
+                                        val sealColor = when {
+                                            !eval.unlocked -> colors.textMuted
+                                            b.accent == "accentSeal" -> colors.accentSeal
+                                            b.accent == "secondary" -> colors.secondary
+                                            else -> colors.primary
+                                        }
+                                        Surface(
+                                            modifier = Modifier.weight(1f),
+                                            shape = RoundedCornerShape(radii.md),
+                                            color = if (eval.unlocked) colors.surface else colors.surfaceVariant.copy(alpha = 0.55f),
+                                            border = BorderStroke(
+                                                width = if (eval.unlocked) 1.2.dp else 1.dp,
+                                                color = if (eval.unlocked) sealColor.copy(alpha = 0.55f) else colors.border
+                                            )
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(12.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                            ) {
+                                                Surface(
+                                                    modifier = Modifier.size(40.dp),
+                                                    shape = RoundedCornerShape(radii.sm),
+                                                    color = if (eval.unlocked) sealColor.copy(alpha = 0.14f) else colors.background,
+                                                    border = BorderStroke(1.2.dp, sealColor.copy(alpha = if (eval.unlocked) 0.85f else 0.35f))
+                                                ) {
+                                                    Box(contentAlignment = Alignment.Center) {
+                                                        Text(
+                                                            text = b.sealText,
+                                                            fontFamily = FontFamily.Serif,
+                                                            fontSize = 13.sp,
+                                                            fontWeight = FontWeight.Bold,
+                                                            color = sealColor
+                                                        )
+                                                    }
+                                                }
+                                                Column(
+                                                    modifier = Modifier.weight(1f),
+                                                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                                                ) {
+                                                    Text(
+                                                        text = b.title,
+                                                        fontSize = 13.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = if (eval.unlocked) colors.textPrimary else colors.textSecondary,
+                                                        maxLines = 1
+                                                    )
+                                                    Text(
+                                                        text = "${eval.metricValue}/${b.threshold}",
+                                                        style = TextStyle(fontSize = 10.sp, fontFeatureSettings = "tnum"),
+                                                        color = colors.textMuted
+                                                    )
+                                                    LinearProgressIndicator(
+                                                        progress = { eval.progress },
+                                                        modifier = Modifier
+                                                            .fillMaxWidth()
+                                                            .height(4.dp)
+                                                            .clip(RoundedCornerShape(999.dp)),
+                                                        color = sealColor,
+                                                        trackColor = colors.surfaceVariant,
+                                                        strokeCap = StrokeCap.Round,
+                                                        gapSize = 0.dp,
+                                                        drawStopIndicator = {}
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
+                }
                 "mistakes" -> {
                     item {
                         Row(
@@ -306,9 +419,11 @@ fun StatsScreenContent(
                             listOf(
                                 "all" to "全部",
                                 "vocab" to "实词",
-                                "grammar" to "虚词语法",
+                                "grammar" to "虚词与句式",
                                 "punctuation" to "断句",
-                                "dictation" to "默写"
+                                "dictation" to "默写",
+                                "translation" to "翻译",
+                                "culture" to "常识"
                             ).forEach { (key, label) ->
                                 FilterChip(
                                     selected = mistakeModeFilter == key,
@@ -584,6 +699,11 @@ fun StatsScreenContent(
                 }
             }
         }
+        }
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
 }
 

@@ -7,11 +7,16 @@ sealed interface SinoDrillRoute {
     data object Dashboard : SinoDrillRoute
 
     @Serializable
+    data object Learn : SinoDrillRoute
+
+    @Serializable
     data class Study(
         val mode: String = "mixed",
         val wordbookId: String? = null,
-        val queueSource: String = "daily", // "daily" | "mistakes" | "bookmarks"
-        val mistakeModeFilter: String? = null
+        val queueSource: String = "daily", // "daily" | "mistakes" | "bookmarks" | "warmup"
+        val mistakeModeFilter: String? = null,
+        val includeMixedModules: Boolean = false,
+        val warmupTargetIds: String? = null
     ) : SinoDrillRoute
 
     @Serializable

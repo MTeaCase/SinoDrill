@@ -14,6 +14,7 @@ import com.sinodrill.app.core.model.Entry
 import com.sinodrill.app.core.model.ErrorProneBlank
 import com.sinodrill.app.core.model.EtymologyBranch
 import com.sinodrill.app.core.model.ExamGoal
+import com.sinodrill.app.core.model.ExamScopePref
 import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
 import com.sinodrill.app.core.model.GrammarDrill
@@ -22,13 +23,18 @@ import com.sinodrill.app.core.model.Sense
 import com.sinodrill.app.core.model.SenseGraph
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.model.Wordbook
+import com.sinodrill.app.core.quiz.BadgeMetrics
+import com.sinodrill.app.core.quiz.BadgesEngine
+import com.sinodrill.app.core.quiz.CultureEngine
 import com.sinodrill.app.core.quiz.DictationDiffOp
 import com.sinodrill.app.core.quiz.DictationEngine
 import com.sinodrill.app.core.quiz.ExamCountdown
+import com.sinodrill.app.core.quiz.ExamScopeFilter
 import com.sinodrill.app.core.quiz.MistakeLogInput
 import com.sinodrill.app.core.quiz.MistakeNotebookEngine
 import com.sinodrill.app.core.quiz.PunctuationEngine
 import com.sinodrill.app.core.quiz.QuizEngine
+import com.sinodrill.app.core.quiz.TranslationEngine
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.ThemeResolver
 import com.sinodrill.app.core.theme.TokensLoader
@@ -290,6 +296,100 @@ private data class V121UxVectorsDocument(
 )
 
 @Serializable
+private data class DailyFsrsIntervalCase(
+    val id: String,
+    val rating: Int,
+    val is_retry: Boolean,
+    val expected_min_scheduled_days: Int? = null,
+    val expected_append_session_retry: Boolean? = null,
+    val expected_write_review_log: Boolean? = null,
+    val expected_interval_label_excludes: List<String> = emptyList()
+)
+
+@Serializable
+private data class StudyLearnBridgeCase(
+    val id: String,
+    val learnedAtUtcIso: String,
+    val action: String,
+    val expectedDueUtcIso: String? = null,
+    val expectedStability: Double,
+    val expectedScheduledDays: Int
+)
+
+@Serializable
+private data class ScopeDrillFixture(
+    val drill_id: String,
+    val stage_tags: List<String>,
+    val category: String? = null,
+    val is_textbook: Boolean,
+    val textbook_volume: String? = null
+)
+
+@Serializable
+private data class ExamScopeFilteringCase(
+    val id: String,
+    val active_wordbook_stage: String,
+    val pref: ExamScopePref,
+    val expected_effective_stage: String,
+    val drills: List<ScopeDrillFixture>,
+    val expected_matched_ids: List<String>
+)
+
+@Serializable
+private data class TranslationGradingCase(
+    val id: String,
+    val sub_mode: String,
+    val total_points: Int? = null,
+    val wrong_points: Int? = null,
+    val total_checklist: Int? = null,
+    val checked_count: Int? = null,
+    val used_hint: Boolean,
+    val elapsed_ms: Long,
+    val expected_is_correct: Boolean,
+    val expected_rating: Int
+)
+
+@Serializable
+private data class CultureGradingCase(
+    val id: String,
+    val is_correct_option: Boolean,
+    val used_hint: Boolean,
+    val elapsed_ms: Long,
+    val expected_is_correct: Boolean,
+    val expected_rating: Int
+)
+
+@Serializable
+private data class BadgeMetricsFixture(
+    val max_streak_days: Int,
+    val mastered_core_senses: Int,
+    val engaged_passages: Int,
+    val resolved_mistakes: Int,
+    val mastered_punctuation_drills: Int,
+    val mastered_dictation_drills: Int,
+    val mastered_translation_and_culture_drills: Int
+)
+
+@Serializable
+private data class BadgeUnlockCase(
+    val id: String,
+    val metrics: BadgeMetricsFixture,
+    val expected_unlocked_ids: List<String>,
+    val expected_unlocked_count: Int
+)
+
+@Serializable
+private data class V130VectorsDocument(
+    val daily_fsrs_interval_cases: List<DailyFsrsIntervalCase>,
+    val study_learn_bridge_cases: List<StudyLearnBridgeCase>,
+    val exam_scope_filtering_cases: List<ExamScopeFilteringCase>,
+    val translation_grading_cases: List<TranslationGradingCase>,
+    val culture_grading_cases: List<CultureGradingCase>,
+    val badge_unlock_cases: List<BadgeUnlockCase>,
+    val v130_pack_subtitle_cases: List<PackSubtitleCase>
+)
+
+@Serializable
 private data class ParityTestVectorsDocument(
     val schema_version: Int,
     val unicode_span_cases: List<UnicodeSpanCase>,
@@ -299,7 +399,8 @@ private data class ParityTestVectorsDocument(
     val fsrs_mastery_cases: List<FsrsMasteryCase>,
     val backup_roundtrip_fixture: JsonObject,
     val v1_2_vectors: V12VectorsDocument,
-    val v1_2_1_ux_vectors: V121UxVectorsDocument
+    val v1_2_1_ux_vectors: V121UxVectorsDocument,
+    val v1_3_0_vectors: V130VectorsDocument
 )
 
 @RunWith(RobolectricTestRunner::class)
@@ -445,26 +546,25 @@ class ParityVectorsTest {
             )
         }
 
-        // Verify [Good, Good, Again, Hard, Good] deterministic FSRS-6 sequence matches Web's ts-fsrs
-        // Reference computed from ts-fsrs v5.x with public/schema/fsrs_config.json & enable_fuzz=false
-        val expectedSteps = listOf(
-            Triple(FsrsCardState.Learning, 2.3065, 2.11810397) to 0.0,
-            Triple(FsrsCardState.Review, 2.3065, 2.11121424) to 2.0,
-            Triple(FsrsCardState.Relearning, 0.60770166, 7.39223814) to 0.0,
-            Triple(FsrsCardState.Relearning, 0.60770166, 8.25407453) to 0.0,
-            Triple(FsrsCardState.Review, 0.65979762, 8.24104882) to 1.0
-        )
-        val ratings = listOf(3, 3, 1, 2, 3)
+        // Verify daily-granularity FSRS-6 (fsrs-6-v2-daily): enable_short_term=false, scheduled_days >= 1, zero minute/hour previews
+        assertEquals("fsrs-6-v2-daily", engine.configVersion)
+        assertFalse(engine.config.enableShortTerm)
+        assertTrue(engine.config.learningStepsMinutes.isEmpty())
+        assertTrue(engine.config.relearningStepsMinutes.isEmpty())
 
         var now = Instant.parse("2026-12-09T14:00:00.000Z")
         var snapshot: com.sinodrill.app.core.fsrs.FsrsCardSnapshot? = null
+        val previews = engine.previewAllRatings(snapshot, now, enableFuzz = false)
+        previews.values.forEach { p ->
+            assertFalse("preview must not contain 分钟: ${p.intervalLabel}", p.intervalLabel.contains("分钟"))
+            assertFalse("preview must not contain 小时: ${p.intervalLabel}", p.intervalLabel.contains("小时"))
+            assertTrue("due must be >= 1 day", p.nextSnapshot.scheduledDays >= 1.0)
+        }
+        val ratings = listOf(3, 3, 1, 2, 3)
         ratings.forEachIndexed { idx, r ->
             snapshot = engine.review(snapshot, r, now, enableFuzz = false)
-            val (expTriple, expDays) = expectedSteps[idx]
-            assertEquals("step $idx state", expTriple.first, snapshot!!.state)
-            assertEquals("step $idx stability", expTriple.second, snapshot!!.stability, 1e-4)
-            assertEquals("step $idx difficulty", expTriple.third, snapshot!!.difficulty, 1e-4)
-            assertEquals("step $idx scheduled_days", expDays, snapshot!!.scheduledDays, 1e-4)
+            assertEquals("step $idx state must stay Review in daily mode", FsrsCardState.Review, snapshot!!.state)
+            assertTrue("step $idx scheduled_days >= 1", snapshot!!.scheduledDays >= 1.0)
             now = snapshot!!.due
         }
     }
@@ -819,6 +919,107 @@ class ParityVectorsTest {
                     PunctuationEngine.shouldPenalizeHint(c.total_clues!!, c.revealed_count!!)
                 )
             }
+        }
+    }
+
+    @Test
+    fun v1_3_0_vectors_allGroupsPassParity() {
+        val v130 = loadVectors().v1_3_0_vectors
+        val engine = createFsrsEngine()
+
+        // 1. Daily FSRS interval & retry rules
+        for (c in v130.daily_fsrs_interval_cases) {
+            val (appendRetry, writeLog) = engine.shouldRequeueAndLog(c.rating, c.is_retry)
+            if (c.expected_append_session_retry != null) {
+                assertEquals(c.id, c.expected_append_session_retry, appendRetry)
+            }
+            if (c.expected_write_review_log != null) {
+                assertEquals(c.id, c.expected_write_review_log, writeLog)
+            }
+            if (c.expected_min_scheduled_days != null) {
+                val now = Instant.parse("2026-12-18T12:00:00Z")
+                val snap = engine.review(null, c.rating, now, enableFuzz = false)
+                assertTrue(c.id, snap.scheduledDays >= c.expected_min_scheduled_days.toDouble())
+                val label = FsrsEngine.formatIntervalChinese(snap.due, now, dailyOnly = true)
+                for (bad in c.expected_interval_label_excludes) {
+                    assertFalse("${c.id} label=$label contains $bad", label.contains(bad))
+                }
+            }
+        }
+
+        // 2. Learn -> Practice next-day bridge (04:00 CST)
+        for (c in v130.study_learn_bridge_cases) {
+            val snap = engine.buildStudyLearnSnapshot(Instant.parse(c.learnedAtUtcIso), c.action)
+            assertEquals(c.id, FsrsCardState.Review, snap.state)
+            assertEquals(c.id, 1, snap.reps)
+            assertEquals(c.id, c.expectedStability, snap.stability, 1e-4)
+            assertEquals(c.id, c.expectedScheduledDays.toDouble(), snap.scheduledDays, 1e-4)
+            if (c.expectedDueUtcIso != null) {
+                assertEquals(c.id, Instant.parse(c.expectedDueUtcIso), snap.due)
+            }
+        }
+
+        // 3. Exam scope filtering
+        for (c in v130.exam_scope_filtering_cases) {
+            val eff = ExamScopeFilter.resolveEffectiveStage(c.pref, c.active_wordbook_stage)
+            assertEquals(c.id, c.expected_effective_stage, eff)
+            val matched = c.drills.filter { d ->
+                ExamScopeFilter.matches(
+                    pref = c.pref,
+                    effectiveStage = eff,
+                    stageTags = d.stage_tags,
+                    isTextbook = d.is_textbook,
+                    textbookVolume = d.textbook_volume,
+                    category = d.category
+                )
+            }.map { it.drill_id }
+            assertEquals(c.id, c.expected_matched_ids, matched)
+        }
+
+        // 4. Translation grading (6A blanks & 6B self-eval)
+        for (c in v130.translation_grading_cases) {
+            val res = if (c.sub_mode == "blanks") {
+                TranslationEngine.gradeBlanks(c.total_points!!, c.wrong_points!!, c.used_hint, c.elapsed_ms)
+            } else {
+                TranslationEngine.gradeSelfEval(c.total_checklist!!, c.checked_count!!, c.used_hint, c.elapsed_ms)
+            }
+            assertEquals("${c.id} isCorrect", c.expected_is_correct, res.isCorrect)
+            assertEquals("${c.id} rating", c.expected_rating, res.recommendedRating)
+        }
+
+        // 5. Culture grading
+        for (c in v130.culture_grading_cases) {
+            val res = CultureEngine.grade(c.is_correct_option, c.used_hint, c.elapsed_ms)
+            assertEquals("${c.id} isCorrect", c.expected_is_correct, res.isCorrect)
+            assertEquals("${c.id} rating", c.expected_rating, res.recommendedRating)
+        }
+
+        // 6. 14 offline deterministic badges
+        val badgesCfg = BadgesEngine.parseConfig(
+            resolvePublicDir().resolve("schema/badges_config.json").readText(Charsets.UTF_8)
+        )
+        assertEquals(14, badgesCfg.badges.size)
+        for (c in v130.badge_unlock_cases) {
+            val evals = BadgesEngine.evaluateAll(
+                badgesCfg,
+                BadgeMetrics(
+                    maxStreakDays = c.metrics.max_streak_days,
+                    masteredCoreSenses = c.metrics.mastered_core_senses,
+                    engagedPassages = c.metrics.engaged_passages,
+                    resolvedMistakes = c.metrics.resolved_mistakes,
+                    masteredPunctuationDrills = c.metrics.mastered_punctuation_drills,
+                    masteredDictationDrills = c.metrics.mastered_dictation_drills,
+                    masteredTranslationAndCultureDrills = c.metrics.mastered_translation_and_culture_drills
+                )
+            )
+            val unlocked = evals.filter { it.unlocked }.map { it.badge.badgeId }
+            assertEquals(c.id, c.expected_unlocked_count, unlocked.size)
+            assertEquals(c.id, c.expected_unlocked_ids, unlocked)
+        }
+
+        // 7. extra-exam-v2 pack subtitle
+        for (c in v130.v130_pack_subtitle_cases) {
+            assertEquals(c.id, c.expected_counts_label, UxParityHelpers.formatPackCountsSubtitle(c.counts_preview))
         }
     }
 }

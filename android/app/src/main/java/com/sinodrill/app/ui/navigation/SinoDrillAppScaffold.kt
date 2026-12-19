@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.BarChart
-import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -50,8 +50,10 @@ import androidx.navigation.compose.rememberNavController
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.ui.components.InAppUpdateDialog
+import com.sinodrill.app.ui.components.PrivacyConsentDialog
 import com.sinodrill.app.ui.screens.DashboardScreen
 import com.sinodrill.app.ui.screens.EntryDetailScreen
+import com.sinodrill.app.ui.screens.LearnScreen
 import com.sinodrill.app.ui.screens.LexiconScreen
 import com.sinodrill.app.ui.screens.PassageReaderScreen
 import com.sinodrill.app.ui.screens.PassagesScreen
@@ -69,11 +71,11 @@ private data class TopLevelTab(
 )
 
 private val TOP_TABS = listOf(
-    TopLevelTab(SinoDrillRoute.Dashboard, "刷题", Icons.AutoMirrored.Outlined.MenuBook),
-    TopLevelTab(SinoDrillRoute.Lexicon, "字源", Icons.Outlined.AccountTree),
-    TopLevelTab(SinoDrillRoute.Passages, "课文", Icons.Outlined.Description),
-    TopLevelTab(SinoDrillRoute.Wordbooks, "词书", Icons.AutoMirrored.Outlined.LibraryBooks),
-    TopLevelTab(SinoDrillRoute.Stats, "统计", Icons.Outlined.BarChart)
+    TopLevelTab(SinoDrillRoute.Dashboard, "练习", Icons.Outlined.EditNote),
+    TopLevelTab(SinoDrillRoute.Learn, "学习", Icons.AutoMirrored.Outlined.MenuBook),
+    TopLevelTab(SinoDrillRoute.Lexicon, "词典", Icons.Outlined.Search),
+    TopLevelTab(SinoDrillRoute.Stats, "统计", Icons.Outlined.BarChart),
+    TopLevelTab(SinoDrillRoute.Settings, "我的", Icons.Outlined.Person)
 )
 
 @Composable
@@ -81,12 +83,14 @@ fun SinoDrillAppRoot(
     bootstrapState: BootstrapState,
     mainViewModel: MainViewModel,
     pendingWidgetNav: PendingWidgetNav? = null,
-    onConsumeWidgetNav: () -> Unit = {}
+    onConsumeWidgetNav: () -> Unit = {},
+    onDeclinePrivacyAndExit: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val context = LocalContext.current
     val startupUpdateState by mainViewModel.updateSession.dialogState.collectAsStateWithLifecycle()
+    val settings by mainViewModel.settings.collectAsStateWithLifecycle()
 
     when (bootstrapState) {
         is BootstrapState.Error -> {
@@ -152,7 +156,7 @@ fun SinoDrillAppRoot(
                         }
                     }
                     Text(
-                        text = "正在初始化 SinoDrill 离线词库…",
+                        text = "正在准备离线词库…",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.textPrimary
@@ -165,9 +169,9 @@ fun SinoDrillAppRoot(
                     val prog = bootstrapState.progress
                     Text(
                         text = if (prog != null) {
-                            "加载与校验中 (${prog.completedShards}/${prog.totalShards}) ${prog.currentFile.orEmpty()}"
+                            "正在装载 (${prog.completedShards}/${prog.totalShards})"
                         } else {
-                            "正在装载 core-exam-v1 核心考纲包…"
+                            "正在装载基础考纲词库…"
                         },
                         fontSize = 12.sp,
                         color = colors.textMuted
@@ -181,28 +185,37 @@ fun SinoDrillAppRoot(
                 onConsumeWidgetNav = onConsumeWidgetNav
             )
 
-            val updateState = startupUpdateState
-            if (updateState != null) {
-                InAppUpdateDialog(
-                    state = updateState,
-                    canInstallPackages = { mainViewModel.appUpdateChecker.canRequestPackageInstalls() },
-                    onStartDownloadOrInstall = {
-                        mainViewModel.updateSession.startDownloadOrInstall { intent ->
-                            context.startActivity(intent)
-                        }
-                    },
-                    onResumeAfterPermissionCheck = {
-                        mainViewModel.updateSession.resumeInstallIfPermitted { intent ->
-                            context.startActivity(intent)
-                        }
-                    },
-                    onOpenReleasePage = { url ->
-                        mainViewModel.updateSession.openReleasePage(url) { intent ->
-                            context.startActivity(intent)
-                        }
-                    },
-                    onDismiss = { mainViewModel.updateSession.dismiss() }
+            // First-launch Privacy Consent Dialog (Android only)
+            if (settings.privacyAcceptedVersion < mainViewModel.privacyPolicy.policyVersion) {
+                PrivacyConsentDialog(
+                    policy = mainViewModel.privacyPolicy,
+                    onAccept = { mainViewModel.acceptPrivacyPolicy() },
+                    onDeclineAndExit = onDeclinePrivacyAndExit
                 )
+            } else {
+                val updateState = startupUpdateState
+                if (updateState != null) {
+                    InAppUpdateDialog(
+                        state = updateState,
+                        canInstallPackages = { mainViewModel.appUpdateChecker.canRequestPackageInstalls() },
+                        onStartDownloadOrInstall = {
+                            mainViewModel.updateSession.startDownloadOrInstall { intent ->
+                                context.startActivity(intent)
+                            }
+                        },
+                        onResumeAfterPermissionCheck = {
+                            mainViewModel.updateSession.resumeInstallIfPermitted { intent ->
+                                context.startActivity(intent)
+                            }
+                        },
+                        onOpenReleasePage = { url ->
+                            mainViewModel.updateSession.openReleasePage(url) { intent ->
+                                context.startActivity(intent)
+                            }
+                        },
+                        onDismiss = { mainViewModel.updateSession.dismiss() }
+                    )
+                }
             }
         }
     }
@@ -218,13 +231,18 @@ fun SinoDrillMainNavContent(
     pendingWidgetNav: PendingWidgetNav? = null,
     onConsumeWidgetNav: () -> Unit = {},
     dashboardSlot: @Composable (
-        onStartStudy: (mode: String, wordbookId: String?) -> Unit,
-        onOpenLexicon: () -> Unit,
-        onOpenPassages: () -> Unit,
+        onStartStudy: (mode: String, wordbookId: String?, includeMixedModules: Boolean) -> Unit,
         onOpenWordbooks: () -> Unit,
-        onOpenSettings: () -> Unit
-    ) -> Unit = { onStartStudy, onOpenLexicon, onOpenPassages, onOpenWordbooks, onOpenSettings ->
-        DashboardScreen(onStartStudy, onOpenLexicon, onOpenPassages, onOpenWordbooks, onOpenSettings)
+        onOpenProfile: () -> Unit
+    ) -> Unit = { onStartStudy, onOpenWordbooks, onOpenProfile ->
+        DashboardScreen(onStartStudy, onOpenWordbooks, onOpenProfile)
+    },
+    learnSlot: @Composable (
+        onOpenPassage: (passageId: String) -> Unit,
+        onOpenWordbooks: () -> Unit,
+        onStartWarmup: (mode: String, targetIds: List<String>) -> Unit
+    ) -> Unit = { onOpenPassage, onOpenWordbooks, onStartWarmup ->
+        LearnScreen(onOpenPassage, onOpenWordbooks, onStartWarmup)
     },
     studySlot: @Composable (
         onBack: () -> Unit,
@@ -262,8 +280,16 @@ fun SinoDrillMainNavContent(
     ) -> Unit = { onOpenSettings, onOpenEntry, onOpenPassage, onStartRetest, onStartBookmarkDrill ->
         StatsScreen(onOpenSettings, onOpenEntry, onOpenPassage, onStartRetest, onStartBookmarkDrill)
     },
-    settingsSlot: @Composable (onBack: () -> Unit) -> Unit = { onBack ->
-        SettingsScreen(onBack)
+    settingsSlot: @Composable (
+        onBack: () -> Unit,
+        onOpenWordbooks: () -> Unit,
+        onOpenStats: () -> Unit
+    ) -> Unit = { onBack, onOpenWordbooks, onOpenStats ->
+        SettingsScreen(
+            onBack = onBack,
+            onOpenWordbooks = onOpenWordbooks,
+            onOpenStats = onOpenStats
+        )
     }
 ) {
     val colors = LocalSinoDrillColors.current
@@ -288,10 +314,10 @@ fun SinoDrillMainNavContent(
     val showBottomBar = TOP_TABS.any { tab ->
         when (tab.route) {
             SinoDrillRoute.Dashboard -> currentDestination?.hasRoute<SinoDrillRoute.Dashboard>() == true
+            SinoDrillRoute.Learn -> currentDestination?.hasRoute<SinoDrillRoute.Learn>() == true
             SinoDrillRoute.Lexicon -> currentDestination?.hasRoute<SinoDrillRoute.Lexicon>() == true
-            SinoDrillRoute.Passages -> currentDestination?.hasRoute<SinoDrillRoute.Passages>() == true
-            SinoDrillRoute.Wordbooks -> currentDestination?.hasRoute<SinoDrillRoute.Wordbooks>() == true
             SinoDrillRoute.Stats -> currentDestination?.hasRoute<SinoDrillRoute.Stats>() == true
+            SinoDrillRoute.Settings -> currentDestination?.hasRoute<SinoDrillRoute.Settings>() == true
             else -> false
         }
     }
@@ -310,10 +336,10 @@ fun SinoDrillMainNavContent(
                         TOP_TABS.forEach { tab ->
                             val selected = when (tab.route) {
                                 SinoDrillRoute.Dashboard -> currentDestination?.hasRoute<SinoDrillRoute.Dashboard>() == true
+                                SinoDrillRoute.Learn -> currentDestination?.hasRoute<SinoDrillRoute.Learn>() == true
                                 SinoDrillRoute.Lexicon -> currentDestination?.hasRoute<SinoDrillRoute.Lexicon>() == true
-                                SinoDrillRoute.Passages -> currentDestination?.hasRoute<SinoDrillRoute.Passages>() == true
-                                SinoDrillRoute.Wordbooks -> currentDestination?.hasRoute<SinoDrillRoute.Wordbooks>() == true
                                 SinoDrillRoute.Stats -> currentDestination?.hasRoute<SinoDrillRoute.Stats>() == true
+                                SinoDrillRoute.Settings -> currentDestination?.hasRoute<SinoDrillRoute.Settings>() == true
                                 else -> false
                             }
                             NavigationBarItem(
@@ -350,17 +376,36 @@ fun SinoDrillMainNavContent(
         ) {
             composable<SinoDrillRoute.Dashboard> {
                 dashboardSlot(
-                    { mode, wbId ->
+                    { mode, wbId, includeMixed ->
                         if (mode == "mistakes") {
                             navController.navigate(SinoDrillRoute.Study(mode = "mixed", wordbookId = wbId, queueSource = "mistakes"))
                         } else {
-                            navController.navigate(SinoDrillRoute.Study(mode = mode, wordbookId = wbId))
+                            navController.navigate(
+                                SinoDrillRoute.Study(
+                                    mode = mode,
+                                    wordbookId = wbId,
+                                    includeMixedModules = includeMixed
+                                )
+                            )
                         }
                     },
-                    { navigateToTopLevel(navController, SinoDrillRoute.Lexicon) },
-                    { navigateToTopLevel(navController, SinoDrillRoute.Passages) },
-                    { navigateToTopLevel(navController, SinoDrillRoute.Wordbooks) },
-                    { navController.navigate(SinoDrillRoute.Settings) }
+                    { navController.navigate(SinoDrillRoute.Wordbooks) },
+                    { navigateToTopLevel(navController, SinoDrillRoute.Settings) }
+                )
+            }
+            composable<SinoDrillRoute.Learn> {
+                learnSlot(
+                    { passageId -> navController.navigate(SinoDrillRoute.PassageReader(passageId)) },
+                    { navController.navigate(SinoDrillRoute.Wordbooks) },
+                    { mode, ids ->
+                        navController.navigate(
+                            SinoDrillRoute.Study(
+                                mode = mode,
+                                queueSource = "warmup",
+                                warmupTargetIds = ids.joinToString(",")
+                            )
+                        )
+                    }
                 )
             }
             composable<SinoDrillRoute.Study> {
@@ -380,7 +425,7 @@ fun SinoDrillMainNavContent(
             composable<SinoDrillRoute.Passages> {
                 passagesSlot(
                     { passageId -> navController.navigate(SinoDrillRoute.PassageReader(passageId)) },
-                    { navigateToTopLevel(navController, SinoDrillRoute.Wordbooks) }
+                    { navController.navigate(SinoDrillRoute.Wordbooks) }
                 )
             }
             composable<SinoDrillRoute.PassageReader> {
@@ -396,7 +441,7 @@ fun SinoDrillMainNavContent(
             }
             composable<SinoDrillRoute.Stats> {
                 statsSlot(
-                    { navController.navigate(SinoDrillRoute.Settings) },
+                    { navigateToTopLevel(navController, SinoDrillRoute.Settings) },
                     { entryId -> navController.navigate(SinoDrillRoute.EntryDetail(entryId, null)) },
                     { passageId -> navController.navigate(SinoDrillRoute.PassageReader(passageId)) },
                     { modeFilter ->
@@ -419,7 +464,11 @@ fun SinoDrillMainNavContent(
                 )
             }
             composable<SinoDrillRoute.Settings> {
-                settingsSlot { navController.popBackStack() }
+                settingsSlot(
+                    { navigateToTopLevel(navController, SinoDrillRoute.Dashboard) },
+                    { navController.navigate(SinoDrillRoute.Wordbooks) },
+                    { navigateToTopLevel(navController, SinoDrillRoute.Stats) }
+                )
             }
         }
     }
@@ -439,10 +488,10 @@ private fun navigateToTopLevel(
     }
     when (route) {
         SinoDrillRoute.Dashboard -> navController.navigate(SinoDrillRoute.Dashboard, builder)
+        SinoDrillRoute.Learn -> navController.navigate(SinoDrillRoute.Learn, builder)
         SinoDrillRoute.Lexicon -> navController.navigate(SinoDrillRoute.Lexicon, builder)
-        SinoDrillRoute.Passages -> navController.navigate(SinoDrillRoute.Passages, builder)
-        SinoDrillRoute.Wordbooks -> navController.navigate(SinoDrillRoute.Wordbooks, builder)
         SinoDrillRoute.Stats -> navController.navigate(SinoDrillRoute.Stats, builder)
+        SinoDrillRoute.Settings -> navController.navigate(SinoDrillRoute.Settings, builder)
         else -> Unit
     }
 }

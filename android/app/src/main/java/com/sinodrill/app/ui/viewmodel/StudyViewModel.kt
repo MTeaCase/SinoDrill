@@ -3,21 +3,31 @@ package com.sinodrill.app.ui.viewmodel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.work.WorkManager
+import com.sinodrill.app.BuildConfig
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.fsrs.RatingMappingInput
 import com.sinodrill.app.core.fsrs.RatingPreview
+import com.sinodrill.app.core.model.ExamScopePref
 import com.sinodrill.app.core.model.ExerciseMode
+import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.Wordbook
 import com.sinodrill.app.core.quiz.BlankTileGradeResult
 import com.sinodrill.app.core.quiz.BlindWriteGradeResult
 import com.sinodrill.app.core.quiz.BuiltQuestion
+import com.sinodrill.app.core.quiz.CultureEngine
 import com.sinodrill.app.core.quiz.DictationEngine
 import com.sinodrill.app.core.quiz.PunctuationEngine
 import com.sinodrill.app.core.quiz.PunctuationGradeResult
+import com.sinodrill.app.core.quiz.QueueBucket
 import com.sinodrill.app.core.quiz.QueuedStudyItem
 import com.sinodrill.app.core.quiz.QuizEngine
+import com.sinodrill.app.core.quiz.TranslationEngine
 import com.sinodrill.app.core.tts.TtsController
 import com.sinodrill.app.core.tts.TtsSelectionResult
+import com.sinodrill.app.data.pack.PackDownloadStatus
+import com.sinodrill.app.data.pack.PackDownloadWorker
+import com.sinodrill.app.data.pack.PackRepository
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
 import com.sinodrill.app.data.study.StudyRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,30 +35,37 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import kotlin.random.Random
 
 data class StudyUiState(
     val loading: Boolean = true,
-    val studyCategory: String = "vocab", // "vocab" | "punctuation" | "dictation"
-    val queueSource: String = "daily", // "daily" | "mistakes" | "bookmarks"
+    val studyCategory: String = "vocab", // "vocab" | "punctuation" | "dictation" | "translation" | "culture"
+    val queueSource: String = "daily", // "daily" | "mistakes" | "bookmarks" | "warmup"
     val wordbook: Wordbook? = null,
+    val activeWordbookStage: String = "senior",
     val queue: List<QueuedStudyItem> = emptyList(),
     val cursor: Int = 0,
     val question: BuiltQuestion? = null,
+    val currentIsRetry: Boolean = false,
     val sessionDoneCount: Int = 0,
     val showPinyin: Boolean = true,
+    val showFsrsRatingBar: Boolean = false,
     val usedHint: Boolean = false,
     val selectedChoiceId: String? = null,
     val hasSubmitted: Boolean = false,
+    val hasAutoCommitted: Boolean = false,
     val isCorrect: Boolean = false,
     val hesitatedOrChanged: Boolean = false,
     val chosenRating: Int = 3,
     val ratingPreviews: Map<Int, RatingPreview> = emptyMap(),
     val elapsedSeconds: Int = 0,
     val ttsFallbackNotice: String? = null,
+    val retryNotice: String? = null,
     val bookmarked: Boolean = false,
     val streakCount: Int = 0,
     val correctCount: Int = 0,
@@ -56,30 +73,46 @@ data class StudyUiState(
     val targetSealKey: String? = null,
     val targetSealTradForm: String? = null,
     val targetSealPathD: String? = null,
-    // v1.2.1 fallback & progressive hint state
     val grammarFallbackNotice: String? = null,
     val punctRevealedClueCount: Int = 0,
-    // v1.2 Punctuation state
-    val punctSubMode: String = "free", // "free" | "slots"
+    // v1.3.0 scope & extra-exam-v2 status
+    val examScopes: Map<String, ExamScopePref> = emptyMap(),
+    val extraExamV2Installed: Boolean = false,
+    val extraExamV2Pack: RegistryPackItem? = null,
+    val extraExamV2Status: PackDownloadStatus? = null,
+    // Punctuation state
+    val punctSubMode: String = "free",
     val punctSelectedBreaks: Set<Int> = emptySet(),
     val punctGrade: PunctuationGradeResult? = null,
-    // v1.2 Dictation state
-    val dictGenreFilter: String = "all", // "all" | "prose" | "poetry"
-    val dictSubMode: String = "tiles", // "tiles" | "blind"
+    // Dictation state
+    val dictGenreFilter: String = "all",
+    val dictSubMode: String = "tiles",
     val dictActiveBlankIndex: Int = 0,
     val dictBlankAnswers: Map<Int, String> = emptyMap(),
     val dictBlankOptions: List<List<String>> = emptyList(),
     val dictBlindInput: String = "",
     val dictBlankGrade: BlankTileGradeResult? = null,
-    val dictBlindGrade: BlindWriteGradeResult? = null
+    val dictBlindGrade: BlindWriteGradeResult? = null,
+    // v1.3.0 Translation state
+    val transSubMode: String = "blanks", // "blanks" | "self_eval"
+    val transActivePointIndex: Int = 0,
+    val transHintPointIndex: Int = 0,
+    val transPointAnswers: Map<Int, String> = emptyMap(),
+    val transPointOptions: List<List<String>> = emptyList(),
+    val transSelfEvalInput: String = "",
+    val transSelfEvalRevealed: Boolean = false,
+    val transSelfEvalChecked: Set<Int> = emptySet()
 )
 
 @HiltViewModel
 class StudyViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val studyRepository: StudyRepository,
+    private val packRepository: PackRepository,
     private val fsrsEngine: FsrsEngine,
     private val preferences: UserPreferencesRepository,
+    private val workManager: WorkManager,
+    private val json: Json,
     val ttsController: TtsController
 ) : ViewModel() {
 
@@ -87,6 +120,8 @@ class StudyViewModel @Inject constructor(
     private val wordbookArg: String? = savedStateHandle["wordbookId"]
     private val queueSourceArg: String = savedStateHandle["queueSource"] ?: "daily"
     private val mistakeModeFilterArg: String? = savedStateHandle["mistakeModeFilter"]
+    private val includeMixedModulesArg: Boolean = savedStateHandle["includeMixedModules"] ?: false
+    private val warmupTargetIdsArg: String? = savedStateHandle["warmupTargetIds"]
 
     private var activeVocabFilter: ExerciseMode? = when (modeArg) {
         "context_choice" -> ExerciseMode.CONTEXT_CHOICE
@@ -95,9 +130,11 @@ class StudyViewModel @Inject constructor(
         else -> null
     }
 
-    private val initialCategory: String = when {
-        modeArg == "punctuation_drill" -> "punctuation"
-        modeArg == "dictation_drill" -> "dictation"
+    private val initialCategory: String = when (modeArg) {
+        "punctuation_drill" -> "punctuation"
+        "dictation_drill" -> "dictation"
+        "translation_drill" -> "translation"
+        "culture_drill" -> "culture"
         else -> "vocab"
     }
 
@@ -114,6 +151,35 @@ class StudyViewModel @Inject constructor(
     private var isResumed = true
 
     init {
+        viewModelScope.launch {
+            val pack = runCatching {
+                packRepository.loadBundledRegistry().packs.firstOrNull { it.packId == "extra-exam-v2" }
+            }.getOrNull()
+            _uiState.value = _uiState.value.copy(extraExamV2Pack = pack)
+        }
+        viewModelScope.launch {
+            packRepository.observeInstalledPacks().collectLatest { packs ->
+                val wasInstalled = _uiState.value.extraExamV2Installed
+                val installed = packs.any { it.packId == "extra-exam-v2" }
+                _uiState.value = _uiState.value.copy(extraExamV2Installed = installed)
+                if (!wasInstalled && installed && _uiState.value.studyCategory in listOf("translation", "culture")) {
+                    loadQueue()
+                }
+            }
+        }
+        viewModelScope.launch {
+            PackDownloadWorker.observeAllPackStatuses(workManager).collectLatest { statuses ->
+                _uiState.value = _uiState.value.copy(extraExamV2Status = statuses["extra-exam-v2"])
+            }
+        }
+        viewModelScope.launch {
+            preferences.settingsFlow.collectLatest { settings ->
+                _uiState.value = _uiState.value.copy(
+                    showFsrsRatingBar = settings.showFsrsRatingBar,
+                    examScopes = settings.examScopes
+                )
+            }
+        }
         loadQueue()
         viewModelScope.launch {
             ttsController.fallbackEvents.collect { evt ->
@@ -137,12 +203,13 @@ class StudyViewModel @Inject constructor(
     fun switchStudyCategory(category: String) {
         if (_uiState.value.queueSource != "daily") return
         if (category == _uiState.value.studyCategory) return
-        if (category == "vocab" && (modeArg == "punctuation_drill" || modeArg == "dictation_drill")) {
+        if (category == "vocab" && modeArg in listOf("punctuation_drill", "dictation_drill", "translation_drill", "culture_drill")) {
             activeVocabFilter = null
         }
         _uiState.value = _uiState.value.copy(
             studyCategory = category,
             grammarFallbackNotice = null,
+            retryNotice = null,
             sessionDoneCount = 0,
             correctCount = 0,
             streakCount = 0
@@ -150,11 +217,31 @@ class StudyViewModel @Inject constructor(
         loadQueue()
     }
 
+    fun setExamScopeForMode(mode: ExerciseMode, pref: ExamScopePref) {
+        viewModelScope.launch {
+            preferences.setExamScope(mode.wireValue, pref)
+            if (mode == ExerciseMode.DICTATION_DRILL && pref.genre != null) {
+                _uiState.value = _uiState.value.copy(dictGenreFilter = pref.genre)
+            }
+            loadQueue()
+        }
+    }
+
     fun setDictationGenreFilter(genre: String) {
         if (_uiState.value.dictGenreFilter == genre) return
         _uiState.value = _uiState.value.copy(dictGenreFilter = genre)
         if (_uiState.value.studyCategory == "dictation" && _uiState.value.queueSource == "daily") {
             loadQueue()
+        }
+    }
+
+    fun downloadExtraExamV2() {
+        viewModelScope.launch {
+            val pack = _uiState.value.extraExamV2Pack
+                ?: packRepository.fetchRemoteOrBundledRegistry().packs.firstOrNull { it.packId == "extra-exam-v2" }
+                ?: return@launch
+            val useLocal = BuildConfig.DEBUG && packRepository.hasLocalDevPackAsset(pack.packId)
+            PackDownloadWorker.enqueue(workManager, pack, useLocal, json)
         }
     }
 
@@ -168,14 +255,35 @@ class StudyViewModel @Inject constructor(
                 cursor = 0
             )
             runCatching {
+                val settings = preferences.getCurrentSettings()
+                val activeStage = studyRepository.getWordbookSummaries()
+                    .firstOrNull { it.wordbook.wordbookId == (wordbookArg ?: settings.activeWordbookId) }
+                    ?.wordbook?.stage ?: "senior"
+                _uiState.value = _uiState.value.copy(activeWordbookStage = activeStage)
+
                 when (queueSourceArg) {
                     "mistakes" -> {
                         val items = studyRepository.loadMistakeRetestQueue(mistakeModeFilterArg)
-                        null to items
+                        Triple(null, items, null)
                     }
                     "bookmarks" -> {
                         val items = studyRepository.loadBookmarkDrillQueue()
-                        null to items
+                        Triple(null, items, null)
+                    }
+                    "warmup" -> {
+                        val ids = warmupTargetIdsArg.orEmpty().split(',').map { it.trim() }.filter { it.isNotBlank() }
+                        val targetMode = if (modeArg == "culture_drill") ExerciseMode.CULTURE_DRILL else ExerciseMode.CONTEXT_CHOICE
+                        val items = ids.map { id ->
+                            QueuedStudyItem(
+                                targetType = if (targetMode == ExerciseMode.CULTURE_DRILL) "drill" else "sense",
+                                targetId = id,
+                                entryId = null,
+                                bucket = QueueBucket.REVIEW,
+                                mode = targetMode,
+                                isRetry = true // Practice-only reinforcement; never alters tomorrow's scheduled review
+                            )
+                        }
+                        Triple(null, items, null)
                     }
                     else -> {
                         when (currentCat) {
@@ -186,17 +294,26 @@ class StudyViewModel @Inject constructor(
                             "dictation" -> {
                                 val stats = studyRepository.loadExamDrillQueue(
                                     ExerciseMode.DICTATION_DRILL,
-                                    genreFilter = currentGenre
+                                    genreFilter = currentGenre.takeIf { it != "all" }
                                 )
+                                Triple(null, stats.queue, null)
+                            }
+                            "translation" -> {
+                                val stats = studyRepository.loadExamDrillQueue(ExerciseMode.TRANSLATION_DRILL)
+                                Triple(null, stats.queue, null)
+                            }
+                            "culture" -> {
+                                val stats = studyRepository.loadExamDrillQueue(ExerciseMode.CULTURE_DRILL)
                                 Triple(null, stats.queue, null)
                             }
                             else -> {
                                 val res = studyRepository.loadSessionQueue(
                                     wordbookId = wordbookArg?.takeIf { it.isNotBlank() },
-                                    modeFilter = activeVocabFilter
+                                    modeFilter = activeVocabFilter,
+                                    includeMixedModules = includeMixedModulesArg && modeArg == "mixed"
                                 )
                                 val notice = if (res.autoSwitchedToGrammarWordbook) {
-                                    "已自动切换至虚词与语法专项库（${res.wordbook.title.substringBefore("（")}）"
+                                    "已自动切换至虚词与句式专项库（${res.wordbook.title.substringBefore("（")}）"
                                 } else {
                                     null
                                 }
@@ -205,34 +322,11 @@ class StudyViewModel @Inject constructor(
                         }
                     }
                 }
-            }.onSuccess { result ->
-                val wb: Wordbook?
-                val items: List<QueuedStudyItem>
-                val notice: String?
-                when (result) {
-                    is Triple<*, *, *> -> {
-                        @Suppress("UNCHECKED_CAST")
-                        wb = result.first as Wordbook?
-                        @Suppress("UNCHECKED_CAST")
-                        items = result.second as List<QueuedStudyItem>
-                        notice = result.third as String?
-                    }
-                    is Pair<*, *> -> {
-                        @Suppress("UNCHECKED_CAST")
-                        wb = result.first as Wordbook?
-                        @Suppress("UNCHECKED_CAST")
-                        items = result.second as List<QueuedStudyItem>
-                        notice = null
-                    }
-                    else -> {
-                        wb = null
-                        items = emptyList()
-                        notice = null
-                    }
-                }
+            }.onSuccess { (wb, items, notice) ->
                 _uiState.value = _uiState.value.copy(
                     loading = false,
                     wordbook = wb,
+                    activeWordbookStage = wb?.stage ?: _uiState.value.activeWordbookStage,
                     queue = items,
                     cursor = 0,
                     grammarFallbackNotice = notice
@@ -261,6 +355,8 @@ class StudyViewModel @Inject constructor(
                 is BuiltQuestion.GrammarDrillQuestion -> "drill" to q.drill.drillId
                 is BuiltQuestion.PunctuationDrillQuestion -> "drill" to q.drill.drillId
                 is BuiltQuestion.DictationDrillQuestion -> "drill" to q.drill.drillId
+                is BuiltQuestion.TranslationDrillQuestion -> "drill" to q.drill.drillId
+                is BuiltQuestion.CultureDrillQuestion -> "drill" to q.drill.drillId
                 is BuiltQuestion.ContextChoice -> "entry" to q.entry.entryId
                 is BuiltQuestion.SameCharCompare4Choice -> "entry" to q.entry.entryId
                 is BuiltQuestion.SameCharCompareBinary -> "entry" to q.entry.entryId
@@ -286,14 +382,26 @@ class StudyViewModel @Inject constructor(
                 emptyList()
             }
 
+            val transOptions = if (q is BuiltQuestion.TranslationDrillQuestion) {
+                q.drill.scoringPoints.mapIndexed { idx, sp ->
+                    val seed = QuizEngine.deterministicHash("${q.drill.drillId}:sp:$idx").toInt()
+                    (listOf(sp.correctTranslation) + sp.distractors).shuffled(Random(seed))
+                }
+            } else {
+                emptyList()
+            }
+
             _uiState.value = _uiState.value.copy(
                 cursor = index,
                 question = q,
+                currentIsRetry = item.isRetry,
                 selectedChoiceId = null,
                 hasSubmitted = false,
+                hasAutoCommitted = false,
                 isCorrect = false,
                 usedHint = false,
                 hintVisible = false,
+                retryNotice = null,
                 punctRevealedClueCount = 0,
                 hesitatedOrChanged = false,
                 chosenRating = 3,
@@ -316,7 +424,14 @@ class StudyViewModel @Inject constructor(
                 dictBlankOptions = dictOptions,
                 dictBlindInput = "",
                 dictBlankGrade = null,
-                dictBlindGrade = null
+                dictBlindGrade = null,
+                transActivePointIndex = 0,
+                transHintPointIndex = 0,
+                transPointAnswers = emptyMap(),
+                transPointOptions = transOptions,
+                transSelfEvalInput = "",
+                transSelfEvalRevealed = false,
+                transSelfEvalChecked = emptySet()
             )
 
             val settings = preferences.getCurrentSettings()
@@ -380,6 +495,15 @@ class StudyViewModel @Inject constructor(
             )
             return
         }
+        if (q is BuiltQuestion.TranslationDrillQuestion) {
+            val firstUnanswered = q.drill.scoringPoints.indices.firstOrNull { it !in state.transPointAnswers } ?: 0
+            _uiState.value = state.copy(
+                transHintPointIndex = firstUnanswered,
+                usedHint = true,
+                hintVisible = true
+            )
+            return
+        }
         _uiState.value = state.copy(
             usedHint = true,
             hintVisible = true
@@ -390,10 +514,7 @@ class StudyViewModel @Inject constructor(
 
     fun setPunctuationSubMode(subMode: String) {
         if (_uiState.value.hasSubmitted) return
-        _uiState.value = _uiState.value.copy(
-            punctSubMode = subMode,
-            punctSelectedBreaks = emptySet()
-        )
+        _uiState.value = _uiState.value.copy(punctSubMode = subMode, punctSelectedBreaks = emptySet())
     }
 
     fun togglePunctuationBreak(breakIndex: Int) {
@@ -422,14 +543,9 @@ class StudyViewModel @Inject constructor(
             usedHint = state.usedHint,
             elapsedMs = elapsedMs
         )
-        _uiState.value = state.copy(
-            hasSubmitted = true,
-            isCorrect = grade.isCorrect,
-            chosenRating = grade.recommendedRating,
-            punctGrade = grade,
-            streakCount = if (grade.isCorrect) state.streakCount + 1 else 0,
-            correctCount = if (grade.isCorrect) state.correctCount + 1 else state.correctCount
-        )
+        finalizeSubmission(isCorrect = grade.isCorrect, recommendedRating = grade.recommendedRating, elapsedMs = elapsedMs) {
+            it.copy(punctGrade = grade)
+        }
     }
 
     // --- Dictation Mode 5 Actions ---
@@ -458,8 +574,6 @@ class StudyViewModel @Inject constructor(
         val prevAnswer = state.dictBlankAnswers[activeIdx]
         val changed = prevAnswer != null && prevAnswer != optionChar
         val nextAnswers = state.dictBlankAnswers + (activeIdx to optionChar)
-
-        // Advance active pointer to first unfilled blank if any remain
         val nextEmpty = (0 until blanks.size).firstOrNull { it !in nextAnswers }
         _uiState.value = state.copy(
             dictBlankAnswers = nextAnswers,
@@ -482,43 +596,82 @@ class StudyViewModel @Inject constructor(
 
         if (state.dictSubMode == "tiles") {
             val blanks = q.drill.errorProneBlanks
-            val wrongCount = blanks.indices.count { idx ->
-                state.dictBlankAnswers[idx] != blanks[idx].char
-            }
-            val res = DictationEngine.gradeBlankTiles(
-                totalBlanks = blanks.size,
-                wrongBlankCount = wrongCount,
-                usedHint = state.usedHint,
-                elapsedMs = elapsedMs
-            )
-            _uiState.value = state.copy(
-                hasSubmitted = true,
-                isCorrect = res.isCorrect,
-                chosenRating = res.recommendedRating,
-                dictBlankGrade = res,
-                streakCount = if (res.isCorrect) state.streakCount + 1 else 0,
-                correctCount = if (res.isCorrect) state.correctCount + 1 else state.correctCount
-            )
+            val wrongCount = blanks.indices.count { idx -> state.dictBlankAnswers[idx] != blanks[idx].char }
+            val res = DictationEngine.gradeBlankTiles(blanks.size, wrongCount, state.usedHint, elapsedMs)
+            finalizeSubmission(res.isCorrect, res.recommendedRating, elapsedMs) { it.copy(dictBlankGrade = res) }
         } else {
-            val res = DictationEngine.gradeBlindWrite(
-                quoteText = q.drill.quoteText,
-                errorProneBlanks = q.drill.errorProneBlanks,
-                userInput = state.dictBlindInput,
-                usedHint = state.usedHint,
-                elapsedMs = elapsedMs
-            )
-            _uiState.value = state.copy(
-                hasSubmitted = true,
-                isCorrect = res.isCorrect,
-                chosenRating = res.recommendedRating,
-                dictBlindGrade = res,
-                streakCount = if (res.isCorrect) state.streakCount + 1 else 0,
-                correctCount = if (res.isCorrect) state.correctCount + 1 else state.correctCount
-            )
+            val res = DictationEngine.gradeBlindWrite(q.drill.quoteText, q.drill.errorProneBlanks, state.dictBlindInput, state.usedHint, elapsedMs)
+            finalizeSubmission(res.isCorrect, res.recommendedRating, elapsedMs) { it.copy(dictBlindGrade = res) }
         }
     }
 
-    // --- Vocab / Grammar Actions ---
+    // --- Translation Mode 6 Actions ---
+
+    fun setTranslationSubMode(subMode: String) {
+        if (_uiState.value.hasSubmitted) return
+        _uiState.value = _uiState.value.copy(
+            transSubMode = subMode,
+            transActivePointIndex = 0,
+            transPointAnswers = emptyMap(),
+            transSelfEvalInput = "",
+            transSelfEvalRevealed = false,
+            transSelfEvalChecked = emptySet()
+        )
+    }
+
+    fun selectTranslationPointIndex(idx: Int) {
+        if (_uiState.value.hasSubmitted) return
+        _uiState.value = _uiState.value.copy(transActivePointIndex = idx)
+    }
+
+    fun pickTranslationPointOption(idx: Int, text: String) {
+        val state = _uiState.value
+        val q = state.question as? BuiltQuestion.TranslationDrillQuestion ?: return
+        if (state.hasSubmitted) return
+        val next = state.transPointAnswers + (idx to text)
+        val nextEmpty = q.drill.scoringPoints.indices.firstOrNull { it !in next }
+        _uiState.value = state.copy(
+            transPointAnswers = next,
+            transActivePointIndex = nextEmpty ?: idx
+        )
+    }
+
+    fun updateTranslationSelfEvalInput(text: String) {
+        if (_uiState.value.hasSubmitted) return
+        _uiState.value = _uiState.value.copy(transSelfEvalInput = text)
+    }
+
+    fun revealTranslationSelfEval() {
+        _uiState.value = _uiState.value.copy(transSelfEvalRevealed = true)
+    }
+
+    fun toggleTranslationSelfEvalCheck(idx: Int) {
+        if (_uiState.value.hasSubmitted) return
+        val cur = _uiState.value.transSelfEvalChecked
+        _uiState.value = _uiState.value.copy(
+            transSelfEvalChecked = if (idx in cur) cur - idx else cur + idx
+        )
+    }
+
+    fun submitTranslation() {
+        val state = _uiState.value
+        val q = state.question as? BuiltQuestion.TranslationDrillQuestion ?: return
+        if (state.hasSubmitted) return
+        val elapsedMs = currentElapsedMs()
+        visibleSegmentStartMs = null
+
+        val grade = if (state.transSubMode == "blanks") {
+            val points = q.drill.scoringPoints
+            val wrong = points.indices.count { i -> state.transPointAnswers[i] != points[i].correctTranslation }
+            TranslationEngine.gradeBlanks(points.size, wrong, state.usedHint, elapsedMs)
+        } else {
+            val totalChecklist = q.drill.scoringPoints.size + 1
+            TranslationEngine.gradeSelfEval(totalChecklist, state.transSelfEvalChecked.size, state.usedHint, elapsedMs)
+        }
+        finalizeSubmission(grade.isCorrect, grade.recommendedRating, elapsedMs) { it }
+    }
+
+    // --- Vocab / Grammar / Culture Actions ---
 
     fun submitChoice(choiceId: String, correct: Boolean, markedEasy: Boolean = false) {
         val state = _uiState.value
@@ -526,23 +679,64 @@ class StudyViewModel @Inject constructor(
         val elapsedMs = currentElapsedMs()
         visibleSegmentStartMs = null
 
-        val autoRating = fsrsEngine.mapResponseToRating(
-            RatingMappingInput(
-                correct = correct,
-                usedHint = state.usedHint,
-                hesitatedOrChanged = state.hesitatedOrChanged,
-                elapsedMs = elapsedMs,
-                markedEasy = markedEasy
+        val autoRating = if (state.question is BuiltQuestion.CultureDrillQuestion) {
+            CultureEngine.grade(correct, state.usedHint, elapsedMs).recommendedRating
+        } else {
+            fsrsEngine.mapResponseToRating(
+                RatingMappingInput(
+                    correct = correct,
+                    usedHint = state.usedHint,
+                    hesitatedOrChanged = state.hesitatedOrChanged,
+                    elapsedMs = elapsedMs,
+                    markedEasy = markedEasy
+                )
+            )
+        }
+        finalizeSubmission(correct, autoRating, elapsedMs) { it.copy(selectedChoiceId = choiceId) }
+    }
+
+    private fun finalizeSubmission(
+        isCorrect: Boolean,
+        recommendedRating: Int,
+        elapsedMs: Long,
+        extraTransform: (StudyUiState) -> StudyUiState
+    ) {
+        val state = _uiState.value
+        val item = state.queue.getOrNull(state.cursor)
+        val q = state.question
+        val autoCommit = !state.showFsrsRatingBar && item != null && q != null
+        val shouldRequeue = if (autoCommit) fsrsEngine.shouldRequeueAndLog(recommendedRating, item!!.isRetry).first else false
+        val nextQueue = if (shouldRequeue && item != null) state.queue + item.copy(isRetry = true) else state.queue
+        val retryNote = if (autoCommit && shouldRequeue) "已安排明天复习，本轮稍后再巩固一次" else null
+
+        _uiState.value = extraTransform(
+            state.copy(
+                hasSubmitted = true,
+                hasAutoCommitted = autoCommit,
+                isCorrect = isCorrect,
+                chosenRating = recommendedRating,
+                queue = nextQueue,
+                retryNotice = retryNote,
+                streakCount = if (isCorrect) state.streakCount + 1 else 0,
+                correctCount = if (isCorrect) state.correctCount + 1 else state.correctCount
             )
         )
-        _uiState.value = state.copy(
-            selectedChoiceId = choiceId,
-            hasSubmitted = true,
-            isCorrect = correct,
-            chosenRating = autoRating,
-            streakCount = if (correct) state.streakCount + 1 else 0,
-            correctCount = if (correct) state.correctCount + 1 else state.correctCount
-        )
+
+        if (autoCommit && item != null && q != null) {
+            viewModelScope.launch {
+                studyRepository.commitReview(
+                    targetType = item.targetType,
+                    targetId = item.targetId,
+                    exerciseMode = item.mode,
+                    sentenceId = extractSentenceId(q),
+                    rating = recommendedRating,
+                    responseMs = elapsedMs,
+                    usedHint = state.usedHint,
+                    isCorrect = isCorrect,
+                    isRetry = item.isRetry
+                )
+            }
+        }
     }
 
     fun overrideRating(rating: Int) {
@@ -555,7 +749,11 @@ class StudyViewModel @Inject constructor(
         if (state.queueSource == "mistakes") return
         val item = state.queue.getOrNull(state.cursor) ?: return
         val q = state.question ?: return
-        if (q is BuiltQuestion.PunctuationDrillQuestion || q is BuiltQuestion.DictationDrillQuestion) return
+        if (q is BuiltQuestion.PunctuationDrillQuestion ||
+            q is BuiltQuestion.DictationDrillQuestion ||
+            q is BuiltQuestion.TranslationDrillQuestion ||
+            q is BuiltQuestion.CultureDrillQuestion
+        ) return
         val elapsedMs = currentElapsedMs()
 
         viewModelScope.launch {
@@ -567,7 +765,8 @@ class StudyViewModel @Inject constructor(
                 rating = 4,
                 responseMs = elapsedMs,
                 usedHint = false,
-                isCorrect = true
+                isCorrect = true,
+                isRetry = item.isRetry
             )
             val nextIdx = state.cursor + 1
             _uiState.value = _uiState.value.copy(
@@ -586,16 +785,23 @@ class StudyViewModel @Inject constructor(
         if (!state.hasSubmitted) return
 
         viewModelScope.launch {
-            studyRepository.commitReview(
-                targetType = item.targetType,
-                targetId = item.targetId,
-                exerciseMode = item.mode,
-                sentenceId = extractSentenceId(q),
-                rating = state.chosenRating,
-                responseMs = currentElapsedMs(),
-                usedHint = state.usedHint,
-                isCorrect = state.isCorrect
-            )
+            if (!state.hasAutoCommitted) {
+                val (shouldRequeue, _) = fsrsEngine.shouldRequeueAndLog(state.chosenRating, item.isRetry)
+                if (shouldRequeue) {
+                    _uiState.value = _uiState.value.copy(queue = _uiState.value.queue + item.copy(isRetry = true))
+                }
+                studyRepository.commitReview(
+                    targetType = item.targetType,
+                    targetId = item.targetId,
+                    exerciseMode = item.mode,
+                    sentenceId = extractSentenceId(q),
+                    rating = state.chosenRating,
+                    responseMs = currentElapsedMs(),
+                    usedHint = state.usedHint,
+                    isCorrect = state.isCorrect,
+                    isRetry = item.isRetry
+                )
+            }
             val nextIdx = state.cursor + 1
             _uiState.value = _uiState.value.copy(sessionDoneCount = state.sessionDoneCount + 1)
             loadQuestionAt(nextIdx)
@@ -608,6 +814,8 @@ class StudyViewModel @Inject constructor(
             is BuiltQuestion.GrammarDrillQuestion -> "drill" to q.drill.drillId
             is BuiltQuestion.PunctuationDrillQuestion -> "drill" to q.drill.drillId
             is BuiltQuestion.DictationDrillQuestion -> "drill" to q.drill.drillId
+            is BuiltQuestion.TranslationDrillQuestion -> "drill" to q.drill.drillId
+            is BuiltQuestion.CultureDrillQuestion -> "drill" to q.drill.drillId
             is BuiltQuestion.ContextChoice -> "entry" to q.entry.entryId
             is BuiltQuestion.SameCharCompare4Choice -> "entry" to q.entry.entryId
             is BuiltQuestion.SameCharCompareBinary -> "entry" to q.entry.entryId
@@ -641,7 +849,9 @@ class StudyViewModel @Inject constructor(
         is BuiltQuestion.SameCharCompareBinary -> q.sentenceA.sentenceId
         is BuiltQuestion.GrammarDrillQuestion,
         is BuiltQuestion.PunctuationDrillQuestion,
-        is BuiltQuestion.DictationDrillQuestion -> null
+        is BuiltQuestion.DictationDrillQuestion,
+        is BuiltQuestion.TranslationDrillQuestion,
+        is BuiltQuestion.CultureDrillQuestion -> null
     }
 
     override fun onCleared() {

@@ -550,7 +550,7 @@ fun DictationDrillContent(
                     selected = state.dictSubMode == "blind",
                     onClick = { onSelectSubMode("blind") },
                     enabled = !state.hasSubmitted,
-                    label = { Text("盲写 Diff", fontSize = 11.sp) },
+                    label = { Text("全句默写", fontSize = 11.sp) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = colors.primaryContainer,
                         selectedLabelColor = colors.onPrimaryContainer
@@ -845,7 +845,7 @@ fun DictationDrillContent(
         ) {
             Column(modifier = Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = if (state.isCorrect) "✓ 默写零失误" else "✗ 易错字需巩固",
+                    text = if (state.isCorrect) "全部答对" else "易错字需巩固",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (state.isCorrect) colors.success else colors.error

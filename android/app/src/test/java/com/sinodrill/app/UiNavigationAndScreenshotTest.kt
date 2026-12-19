@@ -36,6 +36,8 @@ import com.sinodrill.app.core.model.Sentence
 import com.sinodrill.app.core.model.SentencesShard
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.model.WordbooksShard
+import com.sinodrill.app.core.quiz.BadgeMetrics
+import com.sinodrill.app.core.quiz.BadgesEngine
 import com.sinodrill.app.core.quiz.BuiltQuestion
 import com.sinodrill.app.core.quiz.DictationEngine
 import com.sinodrill.app.core.quiz.ExamCountdown
@@ -46,10 +48,13 @@ import java.time.Instant
 import com.sinodrill.app.core.theme.SinoDrillTheme
 import com.sinodrill.app.data.db.BookmarkEntity
 import com.sinodrill.app.data.prefs.UserSettingsState
+import com.sinodrill.app.data.study.LearnVocabCard
 import com.sinodrill.app.data.study.WordbookSummary
+import com.sinodrill.app.ui.components.PrivacyConsentDialog
 import com.sinodrill.app.ui.navigation.SinoDrillMainNavContent
 import com.sinodrill.app.ui.screens.DashboardScreenContent
 import com.sinodrill.app.ui.screens.EntryDetailScreenContent
+import com.sinodrill.app.ui.screens.LearnScreenContent
 import com.sinodrill.app.ui.screens.LexiconScreenContent
 import com.sinodrill.app.ui.screens.PassageReaderScreenContent
 import com.sinodrill.app.ui.screens.PassagesScreenContent
@@ -61,6 +66,7 @@ import com.sinodrill.app.ui.viewmodel.BookmarkDisplayItem
 import com.sinodrill.app.ui.viewmodel.DashboardUiState
 import com.sinodrill.app.ui.viewmodel.DayCount
 import com.sinodrill.app.ui.viewmodel.EntryDetailUiState
+import com.sinodrill.app.ui.viewmodel.LearnUiState
 import com.sinodrill.app.ui.viewmodel.LexiconItemSummary
 import com.sinodrill.app.ui.viewmodel.MistakeDisplayItem
 import com.sinodrill.app.ui.viewmodel.ModeDiagnosticItem
@@ -219,20 +225,75 @@ class UiNavigationAndScreenshotTest {
                 showTranslations = true
             )
         )
-        val dashState = DashboardUiState(
-            loading = false,
-            activeSummary = fx.wordbookSummaries.first(),
-            dueCount = 18,
-            newCount = 15,
-            todayDone = 9,
-            totalSessionCount = 24,
-            installedPassagesCount = fx.passages.size,
-            totalReviewLogsCount = 128,
-            activeMistakeCount = 4,
-            punctDrillsCount = 250,
-            dictationDrillsCount = 300,
-            examLabel = "2027 高考",
-            examCountdown = ExamCountdown.compute("2027-06-07", Instant.parse("2027-02-27T04:00:00Z"))
+        var dashState by mutableStateOf(
+            DashboardUiState(
+                loading = false,
+                practiceTab = "mixed",
+                activeSummary = fx.wordbookSummaries.first(),
+                dueCount = 18,
+                newCount = 15,
+                todayDone = 9,
+                totalSessionCount = 24,
+                yesterdayLearnDueCount = 5,
+                totalReviewLogsCount = 128,
+                activeMistakeCount = 4,
+                punctDrillsCount = 250,
+                punctTodayPending = 12,
+                punctMasteredCount = 30,
+                dictationDrillsCount = 300,
+                dictTodayPending = 15,
+                dictMasteredCount = 18,
+                translationDrillsCount = 250,
+                transTodayPending = 10,
+                transMasteredCount = 12,
+                cultureDrillsCount = 250,
+                cultTodayPending = 10,
+                cultMasteredCount = 20,
+                extraExamV2Installed = true,
+                mixedSessionModules = setOf("vocab_core", "punctuation_drill"),
+                examLabel = "2027 高考",
+                examCountdown = ExamCountdown.compute("2027-06-07", Instant.parse("2027-02-27T04:00:00Z"))
+            )
+        )
+        val badgesCfg = BadgesEngine.parseConfig(
+            resolvePublicDir().resolve("schema/badges_config.json").readText(Charsets.UTF_8)
+        )
+        val privacyPolicy = json.decodeFromString<com.sinodrill.app.core.model.PrivacyPolicy>(
+            resolvePublicDir().resolve("legal/privacy_policy.json").readText(Charsets.UTF_8)
+        )
+        val badgeEvals = BadgesEngine.evaluateAll(
+            badgesCfg,
+            BadgeMetrics(
+                maxStreakDays = 8,
+                masteredCoreSenses = 105,
+                engagedPassages = 6,
+                resolvedMistakes = 20,
+                masteredPunctuationDrills = 30,
+                masteredDictationDrills = 12,
+                masteredTranslationAndCultureDrills = 45
+            )
+        )
+        val firstEntry = fx.entries.first()
+        val firstSense = firstEntry.senses.first()
+        var learnState by mutableStateOf(
+            LearnUiState(
+                activeSubTab = "vocab",
+                loading = false,
+                activeWordbookTitle = fx.wordbookSummaries.first().wordbook.title,
+                vocabCards = listOf(
+                    LearnVocabCard(
+                        entryId = firstEntry.entryId,
+                        char = firstEntry.char,
+                        radical = firstEntry.radical,
+                        idsDecomposition = firstEntry.idsDecomposition,
+                        sealGlyphKey = firstEntry.etymologyBranches.firstOrNull()?.sealGlyphKey,
+                        sealPathD = firstEntry.etymologyBranches.firstOrNull()?.sealGlyphKey?.let { fx.sealMap[it] },
+                        sense = firstSense,
+                        sampleSentence = fx.sentences.firstOrNull { it.senseId == firstSense.senseId }
+                    )
+                ),
+                extraExamV2Installed = true
+            )
         )
         val lexiconItems = fx.entries.take(20).map { e ->
             val firstBranch = e.etymologyBranches.firstOrNull()
@@ -318,7 +379,9 @@ class UiNavigationAndScreenshotTest {
             ),
             vocabBookmarkCount = 1,
             playableVocabBookmarkCount = 1,
-            referenceOnlyBookmarkCount = 0
+            referenceOnlyBookmarkCount = 0,
+            badges = badgeEvals,
+            unlockedBadgeCount = badgeEvals.count { it.unlocked }
         )
 
         var activeThemeStyle by mutableStateOf(ThemeStyle.PAPER)
@@ -328,14 +391,37 @@ class UiNavigationAndScreenshotTest {
             SinoDrillTheme(themeStyle = activeThemeStyle, colorMode = activeColorMode) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     SinoDrillMainNavContent(
-                        dashboardSlot = { onStartStudy, onOpenLexicon, onOpenPassages, onOpenWordbooks, onOpenSettings ->
+                        dashboardSlot = { onStartStudy, onOpenWordbooks, onOpenProfile ->
                             DashboardScreenContent(
                                 state = dashState,
+                                onSelectPracticeTab = { tab -> dashState = dashState.copy(practiceTab = tab) },
                                 onStartStudy = onStartStudy,
-                                onOpenLexicon = onOpenLexicon,
-                                onOpenPassages = onOpenPassages,
                                 onOpenWordbooks = onOpenWordbooks,
-                                onOpenSettings = onOpenSettings
+                                onOpenProfile = onOpenProfile
+                            )
+                        },
+                        learnSlot = { onOpenPassage, onOpenWordbooks, onStartWarmup ->
+                            LearnScreenContent(
+                                state = learnState,
+                                onSelectSubTab = { tab -> learnState = learnState.copy(activeSubTab = tab) },
+                                onVocabLearnAction = {},
+                                onStartNextVocabGroup = {},
+                                onOpenCultureCategory = {},
+                                onCloseCultureCategory = {},
+                                onCultureLearnAction = {},
+                                onDownloadExtraExamV2 = {},
+                                onSpeak = { _, _, _ -> },
+                                onStartWarmup = onStartWarmup,
+                                passagesContent = {
+                                    PassagesScreenContent(
+                                        state = passagesState,
+                                        onSelectStageTab = { tab -> passagesState = passagesState.copy(stageTab = tab) },
+                                        onOpenPassage = onOpenPassage,
+                                        onOpenWordbooks = onOpenWordbooks,
+                                        onInstallPack = {},
+                                        onInstallAllDevPacks = {}
+                                    )
+                                }
                             )
                         },
                         lexiconSlot = { onOpenEntry ->
@@ -399,61 +485,92 @@ class UiNavigationAndScreenshotTest {
                                 onStartRetest = onStartRetest,
                                 onStartBookmarkDrill = onStartBookmarkDrill
                             )
+                        },
+                        settingsSlot = { onBack, onOpenWordbooks, onOpenStats ->
+                            SettingsScreenContent(
+                                settings = UserSettingsState(
+                                    themeStyle = activeThemeStyle,
+                                    colorMode = activeColorMode,
+                                    syncKey = "sinodrill-demo-key-2026-abcd"
+                                ),
+                                uiState = SettingsUiState(updateStatus = "当前已是最新版本"),
+                                onBack = onBack,
+                                onSelectStyle = {},
+                                onSelectColorMode = {},
+                                onDailyNewLimitChange = {},
+                                onDailyReviewLimitChange = {},
+                                onTtsRateChange = {},
+                                onEnableFuzzChange = {},
+                                onShowFsrsRatingBarChange = {},
+                                onAutoPlayTtsChange = {},
+                                onOpenWordbooks = onOpenWordbooks,
+                                onOpenStats = onOpenStats,
+                                privacyPolicy = privacyPolicy,
+                                onExportBackupClick = {},
+                                onImportBackupClick = {},
+                                onDownloadMissingPacks = {},
+                                onSyncKeyChange = {},
+                                onGenerateSyncKey = {},
+                                onSyncBidirectional = {},
+                                onPullOnly = {},
+                                onPushOnly = {},
+                                onCheckForUpdates = {}
+                            )
                         }
                     )
                 }
             }
         }
 
-        // 1. Starts on Dashboard
+        // 1. Starts on 练习 (Dashboard) — 综合模式 + yesterday banner + 专项练习 2-col grid
         composeRule.onNodeWithText("SinoDrill 文言精练").assertIsDisplayed()
+        composeRule.onNodeWithText("昨天新学了 5 个内容，今天来巩固一下").assertIsDisplayed()
         capturePng("01_dashboard_paper_light.png")
-        composeRule.onNodeWithText("中高考专项突破").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("文言断句").performScrollTo().assertIsDisplayed()
-        capturePng("01b_dashboard_exam_breakthrough.png")
 
-        // 2. Click "课文" bottom tab -> must navigate cleanly to PassagesScreen!
-        composeRule.onNodeWithTag("nav_tab_课文").performClick()
-        composeRule.onNodeWithText("统编版初高中课文精读").assertIsDisplayed()
+        composeRule.onNodeWithText("专项练习").performClick()
+        composeRule.onNodeWithText("文言断句").assertIsDisplayed()
+        composeRule.onNodeWithText("句子翻译").assertIsDisplayed()
+        composeRule.onNodeWithText("文化常识").assertIsDisplayed()
+        capturePng("01c_dashboard_special_grid.png")
+
+        // 2. Click "学习" bottom tab -> 文言字词 card flow & 课文精读 sub-tab
+        composeRule.onNodeWithTag("nav_tab_学习").performClick()
+        composeRule.onNodeWithText("学会了，明天复习").assertIsDisplayed()
+        capturePng("14_learn_vocab_paper_light.png")
+
+        composeRule.onNodeWithText("课文精读").performClick()
         val firstPassageTitle = fx.passages.first().title
         composeRule.onNodeWithText(firstPassageTitle).assertIsDisplayed()
         capturePng("05_passages_list_paper_light.png")
 
-        // 3. Click first passage -> opens PassageReaderScreen
         composeRule.onNodeWithText(firstPassageTitle).performClick()
         composeRule.onNodeWithText("〔第 1 段〕").assertIsDisplayed()
         capturePng("06_passage_reader_paper_light.png")
 
-        // 4. Back to Passages, then click remaining tabs: 词书, 字源, 统计, 刷题
         composeRule.onNodeWithContentDescription("返回").performClick()
-        composeRule.onNodeWithText("统编版初高中课文精读").assertIsDisplayed()
+        composeRule.onNodeWithText(firstPassageTitle).assertIsDisplayed()
 
-        composeRule.onNodeWithTag("nav_tab_词书").performClick()
-        composeRule.onNodeWithText("词书书架 · 分册管理").assertIsDisplayed()
-        activeThemeStyle = ThemeStyle.MINIMAL
-        activeColorMode = ColorMode.LIGHT
-        capturePng("07_wordbooks_minimal_light.png")
-        composeRule.onNodeWithTag("wordbooks_list").performScrollToNode(
-            hasText("250 道断句 · 300 道默写", substring = true)
-        )
-        composeRule.onNodeWithText("250 道断句 · 300 道默写", substring = true).assertIsDisplayed()
-        capturePng("07b_wordbooks_packs_minimal_light.png")
-
-        activeThemeStyle = ThemeStyle.PAPER
-        activeColorMode = ColorMode.LIGHT
-        composeRule.onNodeWithTag("nav_tab_字源").performClick()
+        // 3. Click "词典"
+        composeRule.onNodeWithTag("nav_tab_词典").performClick()
         composeRule.onNodeWithText("说文小篆 · 字源词典").assertIsDisplayed()
         capturePng("10_lexicon_paper_light.png")
 
+        // 4. Click "统计" -> 14-badge seal wall
         composeRule.onNodeWithTag("nav_tab_统计").performClick()
-        composeRule.onNodeWithText("统计 · 错题本与收藏").assertIsDisplayed()
+        composeRule.onNodeWithText("勋章墙").assertIsDisplayed()
         activeThemeStyle = ThemeStyle.PAPER
         activeColorMode = ColorMode.DARK
-        capturePng("08_stats_paper_dark.png")
+        capturePng("08_stats_badges_paper_dark.png")
 
+        // 5. Click "我的" -> personal center
         activeThemeStyle = ThemeStyle.PAPER
         activeColorMode = ColorMode.LIGHT
-        composeRule.onNodeWithTag("nav_tab_刷题").performClick()
+        composeRule.onNodeWithTag("nav_tab_我的").performClick()
+        composeRule.onNodeWithText("词书与离线包管理").assertIsDisplayed()
+        capturePng("09_profile_paper_light.png")
+
+        // 6. Back to "练习"
+        composeRule.onNodeWithTag("nav_tab_练习").performClick()
         composeRule.onNodeWithText("SinoDrill 文言精练").performScrollTo().assertIsDisplayed()
     }
 
@@ -884,7 +1001,7 @@ class UiNavigationAndScreenshotTest {
         activeScreen = "settings"
         composeRule.onNodeWithText("外观主题设置").assertIsDisplayed()
         capturePng("09b_settings_minimal_dark.png")
-        composeRule.onNodeWithText("跨端同步口令（24–128位）").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("同步口令（网页端与手机端填写同一口令即可同步）").performScrollTo().assertIsDisplayed()
 
         currentThemeStyle = ThemeStyle.PAPER
         currentColorMode = ColorMode.LIGHT
@@ -899,5 +1016,53 @@ class UiNavigationAndScreenshotTest {
         activeScreen = "study_dict_blind_diff"
         composeRule.onNodeWithText("易错字需巩固", substring = true).performScrollTo().assertIsDisplayed()
         capturePng("13_study_dictation_blind_diff_paper_light.png")
+    }
+
+    @Test
+    fun renderV130Modals_privacyAndQuotaSheet() {
+        val fx = loadFixture()
+        val privacyPolicy = json.decodeFromString<com.sinodrill.app.core.model.PrivacyPolicy>(
+            resolvePublicDir().resolve("legal/privacy_policy.json").readText(Charsets.UTF_8)
+        )
+        var mode by mutableStateOf("privacy")
+
+        composeRule.setContent {
+            SinoDrillTheme(themeStyle = ThemeStyle.PAPER, colorMode = ColorMode.LIGHT) {
+                if (mode == "privacy") {
+                    PrivacyConsentDialog(
+                        policy = privacyPolicy,
+                        onAccept = {},
+                        onDeclineAndExit = {}
+                    )
+                } else {
+                    DashboardScreenContent(
+                        state = DashboardUiState(
+                            loading = false,
+                            activeSummary = fx.wordbookSummaries.first(),
+                            dueCount = 12,
+                            newCount = 15,
+                            todayDone = 6,
+                            totalSessionCount = 27,
+                            yesterdayLearnDueCount = 4,
+                            dailyNewLimit = 15,
+                            dailyReviewLimit = 80,
+                            dailyMixedExamPerMode = 3,
+                            mixedSessionModules = setOf("vocab_core", "punctuation_drill")
+                        ),
+                        onStartStudy = { _, _, _ -> },
+                        onOpenWordbooks = {},
+                        onOpenProfile = {},
+                        initialQuotaSheetOpen = true
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("同意并继续").assertIsDisplayed()
+        capturePng("15_privacy_consent_dialog.png")
+
+        mode = "quota"
+        composeRule.onNodeWithText("调节每日练习配额").assertIsDisplayed()
+        capturePng("16_dashboard_quota_sheet.png")
     }
 }

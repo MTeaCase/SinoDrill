@@ -187,6 +187,45 @@ interface ContentDao {
     @Query("DELETE FROM dictation_drills WHERE packId = :packId")
     suspend fun deleteDictationDrillsByPack(packId: String)
 
+    @Query("SELECT * FROM translation_drills ORDER BY difficulty ASC, drillId ASC")
+    suspend fun getAllTranslationDrills(): List<TranslationDrillEntity>
+
+    @Query("SELECT * FROM translation_drills ORDER BY difficulty ASC, drillId ASC")
+    fun observeTranslationDrills(): Flow<List<TranslationDrillEntity>>
+
+    @Query("SELECT COUNT(*) FROM translation_drills")
+    fun observeTranslationDrillsCount(): Flow<Int>
+
+    @Query("SELECT * FROM translation_drills WHERE drillId = :drillId LIMIT 1")
+    suspend fun getTranslationDrill(drillId: String): TranslationDrillEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTranslationDrills(items: List<TranslationDrillEntity>)
+
+    @Query("DELETE FROM translation_drills WHERE packId = :packId")
+    suspend fun deleteTranslationDrillsByPack(packId: String)
+
+    @Query("SELECT * FROM culture_drills ORDER BY difficulty ASC, drillId ASC")
+    suspend fun getAllCultureDrills(): List<CultureDrillEntity>
+
+    @Query("SELECT * FROM culture_drills ORDER BY difficulty ASC, drillId ASC")
+    fun observeCultureDrills(): Flow<List<CultureDrillEntity>>
+
+    @Query("SELECT * FROM culture_drills WHERE category = :category ORDER BY difficulty ASC, drillId ASC")
+    suspend fun getCultureDrillsByCategory(category: String): List<CultureDrillEntity>
+
+    @Query("SELECT COUNT(*) FROM culture_drills")
+    fun observeCultureDrillsCount(): Flow<Int>
+
+    @Query("SELECT * FROM culture_drills WHERE drillId = :drillId LIMIT 1")
+    suspend fun getCultureDrill(drillId: String): CultureDrillEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCultureDrills(items: List<CultureDrillEntity>)
+
+    @Query("DELETE FROM culture_drills WHERE packId = :packId")
+    suspend fun deleteCultureDrillsByPack(packId: String)
+
     @Query("SELECT * FROM passages ORDER BY textbookVolume ASC, passageId ASC")
     fun observePassages(): Flow<List<PassageEntity>>
 

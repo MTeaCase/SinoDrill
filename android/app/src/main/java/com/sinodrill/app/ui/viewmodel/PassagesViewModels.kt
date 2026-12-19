@@ -230,6 +230,7 @@ class PassageReaderViewModel @Inject constructor(
             val bm = studyRepository.isBookmarked("passage", passageId)
             if (p != null) {
                 preferences.setLastPassageId(passageId)
+                preferences.markPassageRead(passageId)
             }
             _uiState.value = _uiState.value.copy(
                 loading = false,

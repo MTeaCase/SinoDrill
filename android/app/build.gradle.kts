@@ -23,6 +23,8 @@ val syncSharedAssets by tasks.registering(Sync::class) {
     into(generatedSharedAssetsDir)
     from(sharedPublicDir.resolve("design/tokens.json")) { into("design") }
     from(sharedPublicDir.resolve("schema/fsrs_config.json")) { into("schema") }
+    from(sharedPublicDir.resolve("schema/badges_config.json")) { into("schema") }
+    from(sharedPublicDir.resolve("legal/privacy_policy.json")) { into("legal") }
     from(sharedPublicDir.resolve("packs/registry.json")) { into("packs") }
     from(sharedPublicDir.resolve("packs/core-exam-v1")) { into("packs/core-exam-v1") }
     val extraExamDir = sharedPublicDir.resolve("packs/extra-exam-v1")
@@ -47,8 +49,8 @@ android {
         applicationId = "com.mteacase.sinodrill"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10201
-        versionName = "1.2.1"
+        versionCode = 10300
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

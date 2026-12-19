@@ -250,7 +250,7 @@ fun WordbooksScreenContent(
                                     }
                                     Surface(shape = RoundedCornerShape(radii.pill), color = colors.primaryContainer) {
                                         Text(
-                                            text = "FSRS 待复习 ${activeSummary.dueCount} 项",
+                                            text = "今日待复习 ${activeSummary.dueCount} 项",
                                             style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
                                             color = colors.onPrimaryContainer,
                                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)

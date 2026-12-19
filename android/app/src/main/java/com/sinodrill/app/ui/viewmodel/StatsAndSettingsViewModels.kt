@@ -10,12 +10,18 @@ import com.sinodrill.app.core.backup.CloudSyncClient
 import com.sinodrill.app.core.backup.CloudSyncResult
 import com.sinodrill.app.core.backup.PullResult
 import com.sinodrill.app.core.fsrs.FsrsEngine
+import com.sinodrill.app.core.legal.PrivacyPolicyLoader
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.ExamGoal
 import com.sinodrill.app.core.model.ExerciseMode
 import com.sinodrill.app.core.model.FsrsCardState
+import com.sinodrill.app.core.model.PrivacyPolicy
 import com.sinodrill.app.core.model.ThemeStyle
+import com.sinodrill.app.core.quiz.BadgeEvaluation
+import com.sinodrill.app.core.quiz.BadgesEngine
+import com.sinodrill.app.core.quiz.CultureEngine
 import com.sinodrill.app.core.quiz.ExamCountdown
+import com.sinodrill.app.core.quiz.TranslationEngine
 import com.sinodrill.app.data.db.BookmarkEntity
 import com.sinodrill.app.data.pack.PackDownloadWorker
 import com.sinodrill.app.data.pack.PackRepository
@@ -90,14 +96,20 @@ data class StatsUiState(
     val bookmarks: List<BookmarkDisplayItem> = emptyList(),
     val vocabBookmarkCount: Int = 0,
     val playableVocabBookmarkCount: Int = 0,
-    val referenceOnlyBookmarkCount: Int = 0
+    val referenceOnlyBookmarkCount: Int = 0,
+    val badges: List<BadgeEvaluation> = emptyList(),
+    val unlockedBadgeCount: Int = 0
 )
 
 @HiltViewModel
 class StatsViewModel @Inject constructor(
+    @ApplicationContext context: Context,
     private val studyRepository: StudyRepository,
     fsrsEngine: FsrsEngine
 ) : ViewModel() {
+
+    private val badgesConfig = BadgesEngine.loadFromAssets(context)
+    private val _badgesState = MutableStateFlow<List<BadgeEvaluation>>(emptyList())
 
     private val _extraStats = MutableStateFlow(
         Triple(
@@ -126,18 +138,22 @@ class StatsViewModel @Inject constructor(
                 val grammarMap = studyRepository.getAllGrammarDrillsMap()
                 val punctMap = studyRepository.getAllPunctuationDrillsMap()
                 val dictMap = studyRepository.getAllDictationDrillsMap()
+                val transMap = studyRepository.getAllTranslationDrillsMap()
+                val cultMap = studyRepository.getAllCultureDrillsMap()
                 val passagesMap = studyRepository.getPassagesMapCache()
 
                 val mistakeItems = records.map { r ->
                     val modeLabel = when (r.exerciseMode) {
-                        ExerciseMode.CONTEXT_CHOICE -> "语境辨义"
-                        ExerciseMode.SAME_CHAR_COMPARE -> "同字对比"
-                        ExerciseMode.GRAMMAR_DRILL -> "虚词语法"
+                        ExerciseMode.CONTEXT_CHOICE -> "语境选义"
+                        ExerciseMode.SAME_CHAR_COMPARE -> "同字辨析"
+                        ExerciseMode.GRAMMAR_DRILL -> "虚词与句式"
                         ExerciseMode.PUNCTUATION_DRILL -> "文言断句"
                         ExerciseMode.DICTATION_DRILL -> "名句默写"
+                        ExerciseMode.TRANSLATION_DRILL -> "句子翻译"
+                        ExerciseMode.CULTURE_DRILL -> "文化常识"
                     }
                     var title = r.targetId
-                    var subtitle = "失误 ${r.mistakeCount} 次 · 遗忘 ${r.lapses} 次"
+                    var subtitle = "失误 ${r.mistakeCount} 次 · 遗忘次数 ${r.lapses}"
                     var navEntryId: String? = null
                     if (r.targetType == "sense") {
                         val pair = senseMap[r.targetId]
@@ -159,6 +175,16 @@ class StatsViewModel @Inject constructor(
                                 val d = dictMap[r.targetId]!!
                                 title = "《${d.source.work}》默写"
                                 subtitle = "${d.quoteText.take(16)}… · 失误 ${r.mistakeCount} 次"
+                            }
+                            r.targetId in transMap -> {
+                                val t = transMap[r.targetId]!!
+                                title = "《${t.source.work}》翻译"
+                                subtitle = "${t.sourceText.take(16)}… · 失误 ${r.mistakeCount} 次"
+                            }
+                            r.targetId in cultMap -> {
+                                val c = cultMap[r.targetId]!!
+                                title = "文化常识 · ${c.term}"
+                                subtitle = "${CultureEngine.categoryLabel(c.category)} · 失误 ${r.mistakeCount} 次"
                             }
                             r.targetId in grammarMap -> {
                                 val g = grammarMap[r.targetId]!!
@@ -183,22 +209,19 @@ class StatsViewModel @Inject constructor(
                 }
 
                 val groups = listOf(
-                    "vocab" to "实词辨义",
-                    "grammar" to "虚词语法",
-                    "punctuation" to "文言断句",
-                    "dictation" to "名句默写"
+                    "context_choice" to "语境选义",
+                    "same_char_compare" to "同字辨析",
+                    "grammar_drill" to "虚词与句式",
+                    "punctuation_drill" to "文言断句",
+                    "dictation_drill" to "名句默写",
+                    "translation_drill" to "句子翻译",
+                    "culture_drill" to "文化常识"
                 )
                 val diagnostics = groups.map { (key, label) ->
-                    val matchModes = when (key) {
-                        "vocab" -> setOf("context_choice", "same_char_compare")
-                        "grammar" -> setOf("grammar_drill")
-                        "punctuation" -> setOf("punctuation_drill")
-                        else -> setOf("dictation_drill")
-                    }
-                    val modeLogs = logs.filter { it.exerciseMode in matchModes }
+                    val modeLogs = logs.filter { it.exerciseMode == key }
                     val modeCorrect = modeLogs.count { it.isCorrect }
                     val acc = if (modeLogs.isNotEmpty()) ((modeCorrect * 100.0) / modeLogs.size).toInt() else 0
-                    val activeCnt = records.count { it.status == "active" && it.exerciseMode.wireValue in matchModes }
+                    val activeCnt = records.count { it.status == "active" && it.exerciseMode.wireValue == key }
                     ModeDiagnosticItem(
                         modeKey = key,
                         label = label,
@@ -210,11 +233,11 @@ class StatsViewModel @Inject constructor(
 
                 val tagCounts = LinkedHashMap<String, Int>()
                 for (log in logs) {
-                    if (log.isCorrect) continue
+                    if (log.isCorrect || log.exerciseMode == "study_learn") continue
                     when (log.exerciseMode) {
                         "grammar_drill" -> {
                             val g = grammarMap[log.targetId]
-                            val label = if (g != null) GrammarTagLabels.labelFor(g.drillType) else "虚词语法"
+                            val label = if (g != null) GrammarTagLabels.labelFor(g.drillType) else "虚词与句式"
                             tagCounts[label] = (tagCounts[label] ?: 0) + 1
                         }
                         "punctuation_drill" -> {
@@ -225,6 +248,17 @@ class StatsViewModel @Inject constructor(
                         "dictation_drill" -> {
                             val d = dictMap[log.targetId]
                             val label = if (d?.genre == "poetry") "古诗词易错字" else "文言文易错字"
+                            tagCounts[label] = (tagCounts[label] ?: 0) + 1
+                        }
+                        "translation_drill" -> {
+                            val t = transMap[log.targetId]
+                            val pt = t?.scoringPoints?.firstOrNull()?.pointType
+                            val label = if (pt != null) "翻译·${TranslationEngine.pointTypeLabel(pt)}" else "句子翻译"
+                            tagCounts[label] = (tagCounts[label] ?: 0) + 1
+                        }
+                        "culture_drill" -> {
+                            val c = cultMap[log.targetId]
+                            val label = if (c != null) "常识·${CultureEngine.categoryLabel(c.category)}" else "文化常识"
                             tagCounts[label] = (tagCounts[label] ?: 0) + 1
                         }
                         else -> {
@@ -241,6 +275,8 @@ class StatsViewModel @Inject constructor(
                     .map { WeakTagDiagnostic(it.key, it.value) }
 
                 _extraStats.value = Triple(mistakeItems, diagnostics, weakTags)
+                val badgeMetrics = studyRepository.computeBadgeMetrics()
+                _badgesState.value = BadgesEngine.evaluateAll(badgesConfig, badgeMetrics)
 
                 val stratification = studyRepository.getBookmarkStratification()
                 val bmItems = bookmarks.map { bm ->
@@ -302,7 +338,8 @@ class StatsViewModel @Inject constructor(
         studyRepository.observeCoreSensesCount(),
         studyRepository.observeCoreSenseToEntryMap(),
         _extraStats,
-        _resolvedBookmarks
+        _resolvedBookmarks,
+        _badgesState
     ) { arr ->
         @Suppress("UNCHECKED_CAST")
         val senseStates = arr[0] as List<com.sinodrill.app.data.db.SenseStateEntity>
@@ -317,6 +354,8 @@ class StatsViewModel @Inject constructor(
         val extra = arr[5] as Triple<List<MistakeDisplayItem>, List<ModeDiagnosticItem>, List<WeakTagDiagnostic>>
         @Suppress("UNCHECKED_CAST")
         val bmPair = arr[6] as Pair<List<BookmarkDisplayItem>, com.sinodrill.app.data.study.BookmarkStratification>
+        @Suppress("UNCHECKED_CAST")
+        val badges = arr[7] as List<BadgeEvaluation>
         val bmItems = bmPair.first
         val bmStrat = bmPair.second
 
@@ -327,8 +366,10 @@ class StatsViewModel @Inject constructor(
         val masteredDrills = drillStates.count {
             fsrsEngine.isMastered(FsrsCardState.valueOf(it.state), it.stability)
         }
-        val correct = logs.count { it.isCorrect }
-        val accuracy = if (logs.isNotEmpty()) ((correct * 100.0) / logs.size).toInt() else 0
+        // Exclude study_learn from quiz accuracy % per QUIZ_ENGINE_SPEC.md §8.2
+        val quizLogs = logs.filter { it.exerciseMode != "study_learn" }
+        val correct = quizLogs.count { it.isCorrect }
+        val accuracy = if (quizLogs.isNotEmpty()) ((correct * 100.0) / quizLogs.size).toInt() else 0
 
         val shanghaiActivity = com.sinodrill.app.core.quiz.UxParityHelpers.computeShanghai7DayActivity(
             reviewTimestampsUtc = logs.map { it.reviewedAtIso }
@@ -352,7 +393,9 @@ class StatsViewModel @Inject constructor(
             bookmarks = bmItems,
             vocabBookmarkCount = vocabBookmarks,
             playableVocabBookmarkCount = bmStrat.playableCount,
-            referenceOnlyBookmarkCount = bmStrat.referenceOnlyCount
+            referenceOnlyBookmarkCount = bmStrat.referenceOnlyCount,
+            badges = badges,
+            unlockedBadgeCount = badges.count { it.unlocked }
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), StatsUiState())
 }
@@ -381,6 +424,7 @@ class SettingsViewModel @Inject constructor(
 ) : ViewModel() {
 
     val updateSession = InAppUpdateSession(appUpdateChecker, viewModelScope)
+    val privacyPolicy: PrivacyPolicy = PrivacyPolicyLoader.loadFromAssets(context)
 
     val settings: StateFlow<UserSettingsState> = preferences.settingsFlow.stateIn(
         viewModelScope,
@@ -454,6 +498,14 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { preferences.setAutoPlayTts(enabled) }
     }
 
+    fun setShowFsrsRatingBar(enabled: Boolean) {
+        viewModelScope.launch { preferences.setShowFsrsRatingBar(enabled) }
+    }
+
+    fun setDailyMixedExamPerMode(limit: Int) {
+        viewModelScope.launch { preferences.setDailyMixedExamPerMode(limit) }
+    }
+
     fun saveSyncKey(key: String) {
         viewModelScope.launch { preferences.saveSyncKey(key) }
     }
@@ -464,7 +516,7 @@ class SettingsViewModel @Inject constructor(
             preferences.saveSyncKey(key)
             _uiState.value = _uiState.value.copy(
                 syncError = null,
-                syncStatus = "已生成 32 位高熵同步口令（可在 Web / Android 两端通用）"
+                syncStatus = "已生成 32 位同步口令（网页端与手机端通用）"
             )
         }
     }
