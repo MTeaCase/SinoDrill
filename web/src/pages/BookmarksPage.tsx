@@ -42,7 +42,20 @@ export function BookmarksPage() {
   const grammarDrills = useLiveQuery(() => db.grammar_drills.toArray(), []);
   const punctDrills = useLiveQuery(() => db.punctuation_drills.toArray(), []);
   const dictDrills = useLiveQuery(() => db.dictation_drills.toArray(), []);
+  const transDrills = useLiveQuery(() => db.translation_drills.toArray(), []);
+  const cultDrills = useLiveQuery(() => db.culture_drills.toArray(), []);
   const stratification = useLiveQuery(() => getBookmarkStratification(), [bookmarks?.length]);
+
+  const isHydrating =
+    bookmarks === undefined ||
+    entries === undefined ||
+    senses === undefined ||
+    passages === undefined ||
+    grammarDrills === undefined ||
+    punctDrills === undefined ||
+    dictDrills === undefined ||
+    transDrills === undefined ||
+    cultDrills === undefined;
 
   const maps = useMemo(
     () => ({
@@ -52,8 +65,10 @@ export function BookmarksPage() {
       grammarMap: new Map((grammarDrills ?? []).map((d) => [d.drill_id, d])),
       punctMap: new Map((punctDrills ?? []).map((d) => [d.drill_id, d])),
       dictMap: new Map((dictDrills ?? []).map((d) => [d.drill_id, d])),
+      transMap: new Map((transDrills ?? []).map((d) => [d.drill_id, d])),
+      cultMap: new Map((cultDrills ?? []).map((d) => [d.drill_id, d])),
     }),
-    [entries, senses, passages, grammarDrills, punctDrills, dictDrills]
+    [entries, senses, passages, grammarDrills, punctDrills, dictDrills, transDrills, cultDrills]
   );
 
   const referenceOnlySet = useMemo(
@@ -209,7 +224,13 @@ export function BookmarksPage() {
       </header>
 
       <main className="px-4 py-4 space-y-2.5">
-        {enriched.length > 0 ? (
+        {isHydrating ? (
+          <div className="space-y-2.5 animate-pulse">
+            <div className="h-20 bg-[var(--sd-surface-variant)] rounded-xl" />
+            <div className="h-20 bg-[var(--sd-surface-variant)] rounded-xl" />
+            <div className="h-20 bg-[var(--sd-surface-variant)] rounded-xl" />
+          </div>
+        ) : enriched.length > 0 ? (
           enriched.map(({ bm, title, subtitle, badge, href, isReferenceOnly }) => (
             <div
               key={`${bm.target_type}:${bm.target_id}`}
@@ -269,10 +290,14 @@ export function BookmarksPage() {
           <div className="bg-[var(--sd-surface)] border border-[var(--sd-border)] rounded-xl p-8 text-center space-y-2">
             <Bookmark className="w-8 h-8 text-[var(--sd-text-muted)] mx-auto" />
             <p className="text-sm font-medium text-[var(--sd-text-secondary)]">
-              生词收藏夹暂时为空
+              {(bookmarks?.length ?? 0) > 0 && filter !== 'all'
+                ? '当前分类下暂无收藏记录'
+                : '生词收藏夹暂时为空'}
             </p>
             <p className="text-xs text-[var(--sd-text-muted)]">
-              在课文精读页点按任意注释或汉字，即可一键加入「生词收藏夹」。
+              {(bookmarks?.length ?? 0) > 0 && filter !== 'all'
+                ? '可切换至「全部」查看其他已收藏的字词、课文或专项题。'
+                : '在课文精读页点按任意注释或汉字，即可一键加入「生词收藏夹」。'}
             </p>
           </div>
         )}

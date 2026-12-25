@@ -40,6 +40,8 @@ interface TranslationDrillCardProps {
   ttsUnavailable: boolean;
   bookmarked: boolean;
   onToggleBookmark: () => void;
+  hideBookmarkButton?: boolean;
+  hasSubmitted?: boolean;
   onSubmit: (result: TranslationDrillSubmitResult) => void;
   hideInternalSubmit?: boolean;
   submitRef?: MutableRefObject<(() => void) | null>;
@@ -58,6 +60,8 @@ export function TranslationDrillCard({
   ttsUnavailable,
   bookmarked,
   onToggleBookmark,
+  hideBookmarkButton = false,
+  hasSubmitted,
   onSubmit,
   hideInternalSubmit = false,
   submitRef,
@@ -84,6 +88,8 @@ export function TranslationDrillCard({
     setLastResult(null);
     setStartMs(Date.now());
   }, [drill.drill_id, subMode]);
+
+  const effectiveSubmitted = Boolean(hasSubmitted || submitted);
 
   const shuffledChoicesByPoint = useMemo(() => {
     const map: Record<string, string[]> = {};
@@ -247,8 +253,9 @@ export function TranslationDrillCard({
         >
           <button
             type="button"
+            disabled={effectiveSubmitted}
             onClick={() => onSubModeChange('blanks')}
-            className={`px-2.5 py-1 text-xs transition-colors ${
+            className={`px-2.5 py-1 text-xs transition-colors disabled:opacity-50 ${
               subMode === 'blanks' ? activePillClass : idlePillClass
             }`}
             style={{ borderRadius: 'var(--sd-radius-sm)' }}
@@ -257,8 +264,9 @@ export function TranslationDrillCard({
           </button>
           <button
             type="button"
+            disabled={effectiveSubmitted}
             onClick={() => onSubModeChange('self_eval')}
-            className={`px-2.5 py-1 text-xs transition-colors ${
+            className={`px-2.5 py-1 text-xs transition-colors disabled:opacity-50 ${
               subMode === 'self_eval' ? activePillClass : idlePillClass
             }`}
             style={{ borderRadius: 'var(--sd-radius-sm)' }}
@@ -268,7 +276,7 @@ export function TranslationDrillCard({
         </div>
 
         <div className="flex items-center gap-1.5">
-          {!submitted && (
+          {!effectiveSubmitted && (
             <button
               type="button"
               onClick={handleRevealHint}
@@ -302,19 +310,21 @@ export function TranslationDrillCard({
             <Volume2 className="w-3.5 h-3.5" />
             <span>{ttsUnavailable ? '暂无语音' : '朗读'}</span>
           </button>
-          <button
-            type="button"
-            onClick={onToggleBookmark}
-            aria-label={bookmarked ? '取消收藏' : '收藏本题'}
-            className={`p-1.5 border ${
-              bookmarked
-                ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/40'
-                : 'bg-[var(--sd-surface-variant)]/70 text-[var(--sd-text-secondary)] border-[var(--sd-divider)]'
-            }`}
-            style={{ borderRadius: 'var(--sd-radius-sm)' }}
-          >
-            <Bookmark className="w-3.5 h-3.5" fill={bookmarked ? 'currentColor' : 'none'} />
-          </button>
+          {!hideBookmarkButton && (
+            <button
+              type="button"
+              onClick={onToggleBookmark}
+              aria-label={bookmarked ? '取消收藏' : '收藏本题'}
+              className={`p-1.5 border ${
+                bookmarked
+                  ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/40'
+                  : 'bg-[var(--sd-surface-variant)]/70 text-[var(--sd-text-secondary)] border-[var(--sd-divider)]'
+              }`}
+              style={{ borderRadius: 'var(--sd-radius-sm)' }}
+            >
+              <Bookmark className="w-3.5 h-3.5" fill={bookmarked ? 'currentColor' : 'none'} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -328,7 +338,7 @@ export function TranslationDrillCard({
           <span>{drill.scoring_points.length} 个采分点</span>
         </div>
 
-        {submitted ? (
+        {effectiveSubmitted ? (
           <div className="text-lg sm:text-xl font-reading leading-loose">
             <RubySentence
               text={drill.source_text}
@@ -340,7 +350,13 @@ export function TranslationDrillCard({
           <p className="text-lg sm:text-xl font-reading leading-loose">
             {sentenceSegments.map((seg, i) =>
               seg.kind === 'text' ? (
-                <span key={i}>{seg.text}</span>
+                <span key={i}>
+                  <RubySentence
+                    text={seg.text}
+                    contextPinyin={[]}
+                    showPinyin={false}
+                  />
+                </span>
               ) : (
                 <mark
                   key={seg.pointId}
@@ -350,6 +366,13 @@ export function TranslationDrillCard({
                   <span>{seg.text}</span>
                 </mark>
               )
+            )}
+            {showPinyin && hasPinyin && (
+              <span className="block mt-1.5 text-xs font-sans text-[var(--sd-pinyin-text)] tracking-normal">
+                注音：{drill.context_pinyin
+                  .map((p) => `${p.char}（${p.pinyin}）`)
+                  .join(' · ')}
+              </span>
             )}
           </p>
         )}
@@ -508,7 +531,7 @@ export function TranslationDrillCard({
                       <span
                         className={`w-4 h-4 mt-0.5 shrink-0 flex items-center justify-center border ${
                           checked
-                            ? 'bg-[var(--sd-secondary)] border-[var(--sd-secondary)] text-white'
+                            ? 'bg-[var(--sd-secondary)] border-[var(--sd-secondary)] text-[var(--sd-on-secondary)]'
                             : 'border-[var(--sd-border)]'
                         }`}
                         style={{ borderRadius: '4px' }}
@@ -526,6 +549,30 @@ export function TranslationDrillCard({
                 })}
               </div>
             </div>
+          )}
+        </div>
+      )}
+
+      {/* Post-answer result badge (self-eval) */}
+      {effectiveSubmitted && subMode === 'self_eval' && lastResult && (
+        <div
+          className={`p-3 border text-xs font-semibold flex items-center gap-2 ${
+            lastResult.isCorrect
+              ? 'bg-[var(--sd-success-bg)]/55 border-[var(--sd-success)] text-[var(--sd-success)]'
+              : 'bg-[var(--sd-error-bg)]/55 border-[var(--sd-error)] text-[var(--sd-error)]'
+          }`}
+          style={{ borderRadius: 'var(--sd-radius-md)' }}
+        >
+          {lastResult.isCorrect ? (
+            <>
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>自评通过，已计入复习安排</span>
+            </>
+          ) : (
+            <>
+              <XCircle className="w-4 h-4 shrink-0" />
+              <span>尚待巩固，已安排明天复习并在本轮再练一次</span>
+            </>
           )}
         </div>
       )}

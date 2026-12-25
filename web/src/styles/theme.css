@@ -278,3 +278,12 @@ ruby rt {
   background-image: radial-gradient(color-mix(in srgb, var(--sd-border) 55%, transparent) 1px, transparent 1px);
   background-size: 16px 16px;
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

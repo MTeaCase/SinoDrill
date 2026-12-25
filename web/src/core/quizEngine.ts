@@ -1,3 +1,4 @@
+import { getShanghaiStudyDayStart } from './fsrs';
 import { formatIdsStructure, normalizeDisplayCjk } from './unicode';
 import type {
   CultureDrill,
@@ -123,15 +124,11 @@ export function shuffleArray<T>(items: T[], rng: () => number = Math.random): T[
 }
 
 /**
- * Local 04:00 AM rollover boundary for daily new/review budget accounting.
+ * Asia/Shanghai (UTC+08:00) 04:00 AM rollover boundary for daily new/review budget accounting,
+ * aligned with `fsrs.ts` and `stats` 7-day charts.
  */
 export function getStudyDayStart(now: Date): Date {
-  const boundary = new Date(now);
-  boundary.setHours(4, 0, 0, 0);
-  if (now.getTime() < boundary.getTime()) {
-    boundary.setDate(boundary.getDate() - 1);
-  }
-  return boundary;
+  return getShanghaiStudyDayStart(now);
 }
 
 export interface QueueBuilderInput {

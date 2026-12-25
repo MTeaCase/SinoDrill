@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Bookmark, BookOpen, ChevronRight, Download, History, Search, X } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
@@ -12,10 +12,32 @@ const JUNIOR_VOLUMES = ['g7a', 'g7b', 'g8a', 'g8b', 'g9a', 'g9b'] as const;
 const SENIOR_VOLUMES = ['hs_req1', 'hs_req2', 'hs_opt1', 'hs_opt2', 'hs_opt3'] as const;
 
 export function PassagesPage({ embedded = false }: { embedded?: boolean } = {}) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const { registry, installPack, progress } = usePackBootstrap();
-  const [stageTab, setStageTab] = useState<'all' | 'junior' | 'senior'>('all');
-  const [volumeFilter, setVolumeFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const stageParam = searchParams.get('stage');
+  const stageTab: 'all' | 'junior' | 'senior' =
+    stageParam === 'junior' || stageParam === 'senior' ? stageParam : 'all';
+  const volumeFilter = searchParams.get('vol') ?? 'all';
+  const searchQuery = searchParams.get('q') ?? '';
+  const updateFilterParams = (patch: { stage?: string; vol?: string; q?: string }) => {
+    const next = new URLSearchParams(searchParams);
+    if (patch.stage !== undefined) {
+      if (patch.stage === 'all') next.delete('stage');
+      else next.set('stage', patch.stage);
+    }
+    if (patch.vol !== undefined) {
+      if (patch.vol === 'all') next.delete('vol');
+      else next.set('vol', patch.vol);
+    }
+    if (patch.q !== undefined) {
+      if (!patch.q) next.delete('q');
+      else next.set('q', patch.q);
+    }
+    setSearchParams(next, { replace: true });
+  };
+  const setStageTab = (val: 'all' | 'junior' | 'senior') => updateFilterParams({ stage: val });
+  const setVolumeFilter = (val: string) => updateFilterParams({ vol: val });
+  const setSearchQuery = (val: string) => updateFilterParams({ q: val });
   const [busyPackId, setBusyPackId] = useState<string | null>(null);
   const [installError, setInstallError] = useState<string | null>(null);
   const [lastPassageId] = useState<string | null>(() => getLastPassageId());

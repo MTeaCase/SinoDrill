@@ -660,7 +660,12 @@ export async function loadExamDrillQueue(options: {
   scopePref?: ExamScopePref;
   activeWordbookStage?: 'junior' | 'senior' | 'all';
   database?: SinoDrillDB;
-}): Promise<{ totalAvailable: number; stats: QueueStats }> {
+}): Promise<{
+  packInstalled: boolean;
+  totalInPack: number;
+  totalAvailable: number;
+  stats: QueueStats;
+}> {
   const database = options.database ?? db;
   const settings = await ensureDefaultSettings(database);
   const now = new Date();
@@ -714,7 +719,12 @@ export async function loadExamDrillQueue(options: {
     now,
   });
 
-  return { totalAvailable: matchedIds.length, stats };
+  return {
+    packInstalled: rawDrills.length > 0,
+    totalInPack: rawDrills.length,
+    totalAvailable: matchedIds.length,
+    stats,
+  };
 }
 
 export async function loadComprehensiveSessionQueue(options?: {
@@ -742,11 +752,12 @@ export async function loadComprehensiveSessionQueue(options?: {
     database,
   });
 
+  const includeVocab = modules.includes('vocab_core');
   const mixedCounts: Record<string, number> = {
-    vocab_core: modules.includes('vocab_core') ? vocabRes.stats.queue.length : 0,
+    vocab_core: includeVocab ? vocabRes.stats.queue.length : 0,
   };
 
-  const baseQueue = modules.includes('vocab_core') ? [...vocabRes.stats.queue] : [];
+  const baseQueue = includeVocab ? [...vocabRes.stats.queue] : [];
   const examItems: QueuedStudyItem[] = [];
 
   for (const mod of modules) {
@@ -771,12 +782,23 @@ export async function loadComprehensiveSessionQueue(options?: {
     if (i < examItems.length) interleavedTail.push(examItems[i]);
   }
 
+  const combinedStats: QueueStats = includeVocab
+    ? {
+        ...vocabRes.stats,
+        queue: [...priorityReviews, ...interleavedTail],
+      }
+    : {
+        dueLearning: examItems.filter((i) => i.bucket === 'learning').length,
+        dueReview: examItems.filter((i) => i.bucket === 'review').length,
+        newRemaining: examItems.filter((i) => i.bucket === 'new').length,
+        todayNewDone: 0,
+        todayReviewDone: 0,
+        queue: [...priorityReviews, ...interleavedTail],
+      };
+
   return {
     wordbook: vocabRes.wordbook,
-    stats: {
-      ...vocabRes.stats,
-      queue: [...priorityReviews, ...interleavedTail],
-    },
+    stats: combinedStats,
     mixedCounts,
   };
 }
@@ -1318,13 +1340,15 @@ export async function commitStudyLearnAction(params: {
   targetType: 'sense' | 'drill';
   targetId: string;
   action: 'learn_tomorrow' | 'skip_familiar';
+  onlyIfNew?: boolean;
   now?: Date;
   database?: SinoDrillDB;
-}): Promise<void> {
+}): Promise<boolean> {
   const database = params.database ?? db;
   const now = params.now ?? new Date();
   const nowIso = now.toISOString();
   const sched = computeStudyLearnSchedule(now, params.action);
+  let committed = false;
 
   await database.transaction(
     'rw',
@@ -1332,6 +1356,9 @@ export async function commitStudyLearnAction(params: {
     async () => {
       if (params.targetType === 'sense') {
         const existing = await database.sense_states.get(params.targetId);
+        if (params.onlyIfNew && existing && existing.state !== 'New') {
+          return;
+        }
         await database.sense_states.put({
           sense_id: params.targetId,
           state: sched.state,
@@ -1348,6 +1375,9 @@ export async function commitStudyLearnAction(params: {
         });
       } else {
         const existing = await database.drill_states.get(params.targetId);
+        if (params.onlyIfNew && existing && existing.state !== 'New') {
+          return;
+        }
         await database.drill_states.put({
           drill_id: params.targetId,
           state: sched.state,
@@ -1382,8 +1412,10 @@ export async function commitStudyLearnAction(params: {
         reviewed_at: nowIso,
       };
       await database.review_logs.put(log);
+      committed = true;
     }
   );
+  return committed;
 }
 
 /**

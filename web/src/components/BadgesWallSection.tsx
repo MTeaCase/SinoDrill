@@ -21,14 +21,14 @@ function accentColors(accent: ComputedBadge['accent'], unlocked: boolean) {
   if (accent === 'accentSeal') {
     return {
       border: 'border-[var(--sd-accent-seal)]/45',
-      sealBg: 'bg-[var(--sd-accent-seal)] text-white border-[var(--sd-accent-seal)]',
+      sealBg: 'bg-[var(--sd-accent-seal)] text-[var(--sd-on-primary)] border-[var(--sd-accent-seal)]',
       bar: 'bg-[var(--sd-accent-seal)]',
     };
   }
   if (accent === 'secondary') {
     return {
       border: 'border-[var(--sd-secondary)]/45',
-      sealBg: 'bg-[var(--sd-secondary)] text-white border-[var(--sd-secondary)]',
+      sealBg: 'bg-[var(--sd-secondary)] text-[var(--sd-on-secondary)] border-[var(--sd-secondary)]',
       bar: 'bg-[var(--sd-secondary)]',
     };
   }

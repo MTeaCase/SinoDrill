@@ -54,6 +54,15 @@ export function SettingsPage() {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [missingPackIds, setMissingPackIds] = useState<string[]>([]);
+  const [newLimitDraft, setNewLimitDraft] = useState<string>('');
+  const [reviewLimitDraft, setReviewLimitDraft] = useState<string>('');
+
+  useEffect(() => {
+    if (settings) {
+      setNewLimitDraft(String(settings.dailyNewLimit));
+      setReviewLimitDraft(String(settings.dailyReviewLimit));
+    }
+  }, [settings?.dailyNewLimit, settings?.dailyReviewLimit]);
 
   // Cloud Sync state
   const initialSyncMeta = loadSyncMeta();
@@ -261,7 +270,11 @@ export function SettingsPage() {
         }）：义项状态 ${summary.senseStatesCount} 条，语法题状态 ${summary.drillStatesCount} 条，日志 ${summary.reviewLogsCount} 条。`
       );
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : String(err));
+      if (err instanceof SyntaxError) {
+        setErrorMessage('备份文件格式不正确，请确认选择的是有效的 JSON 备份文件。');
+      } else {
+        setErrorMessage(err instanceof Error ? err.message : '导入失败，请稍后重试。');
+      }
     }
   };
 
@@ -356,12 +369,21 @@ export function SettingsPage() {
                 type="number"
                 min={1}
                 max={200}
-                value={settings.dailyNewLimit}
-                onChange={(e) =>
-                  void updateSetting({
-                    dailyNewLimit: Math.max(1, Math.min(200, Number(e.target.value) || 15)),
-                  })
-                }
+                value={newLimitDraft}
+                onChange={(e) => {
+                  setNewLimitDraft(e.target.value);
+                  const n = Number(e.target.value);
+                  if (Number.isFinite(n) && n >= 1 && n <= 200) {
+                    void updateSetting({ dailyNewLimit: Math.round(n) });
+                  }
+                }}
+                onBlur={() => {
+                  const n = Number(newLimitDraft);
+                  const clamped =
+                    Number.isFinite(n) && n >= 1 ? Math.max(1, Math.min(200, Math.round(n))) : 15;
+                  setNewLimitDraft(String(clamped));
+                  void updateSetting({ dailyNewLimit: clamped });
+                }}
                 className="w-20 px-2.5 py-1.5 text-sm text-right tabular-nums bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded"
               />
             </div>
@@ -375,12 +397,21 @@ export function SettingsPage() {
                 type="number"
                 min={1}
                 max={500}
-                value={settings.dailyReviewLimit}
-                onChange={(e) =>
-                  void updateSetting({
-                    dailyReviewLimit: Math.max(1, Math.min(500, Number(e.target.value) || 80)),
-                  })
-                }
+                value={reviewLimitDraft}
+                onChange={(e) => {
+                  setReviewLimitDraft(e.target.value);
+                  const n = Number(e.target.value);
+                  if (Number.isFinite(n) && n >= 1 && n <= 500) {
+                    void updateSetting({ dailyReviewLimit: Math.round(n) });
+                  }
+                }}
+                onBlur={() => {
+                  const n = Number(reviewLimitDraft);
+                  const clamped =
+                    Number.isFinite(n) && n >= 1 ? Math.max(1, Math.min(500, Math.round(n))) : 80;
+                  setReviewLimitDraft(String(clamped));
+                  void updateSetting({ dailyReviewLimit: clamped });
+                }}
                 className="w-20 px-2.5 py-1.5 text-sm text-right tabular-nums bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded"
               />
             </div>
@@ -549,13 +580,14 @@ export function SettingsPage() {
 
                 {settings.examGoal.targetDate && (() => {
                   const res = computeExamCountdown(settings.examGoal.targetDate);
+                  const displayLabel = settings.examGoal.label.trim() || '考试目标';
                   return (
                     <div className="px-3 py-2 text-xs bg-[var(--sd-primary-container)]/60 text-[var(--sd-primary)] rounded-lg flex items-center justify-between">
                       <span>预览（北京时间 {res.todayCst}）</span>
                       <strong className="tabular-nums">
                         {res.status === 'upcoming'
-                          ? `距 ${settings.examGoal.label} 还有 ${res.daysRemaining} 天`
-                          : `${settings.examGoal.label} · ${res.statusLabel}`}
+                          ? `距 ${displayLabel} 还有 ${res.daysRemaining} 天`
+                          : `${displayLabel} · ${res.statusLabel}`}
                       </strong>
                     </div>
                   );

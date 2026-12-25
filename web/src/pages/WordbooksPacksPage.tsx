@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -58,6 +58,15 @@ export function WordbooksPacksPage() {
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewQuery, setPreviewQuery] = useState('');
   const [previewMasteryFilter, setPreviewMasteryFilter] = useState<'all' | 'unmastered' | 'mastered'>('all');
+
+  useEffect(() => {
+    if (!previewSummary) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreviewSummary(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewSummary]);
 
   // Extra dict uninstall confirmation
   const [confirmUninstallPackId, setConfirmUninstallPackId] = useState<string | null>(null);
@@ -553,10 +562,17 @@ export function WordbooksPacksPage() {
 
       {/* Wordbook Vocabulary Preview Modal */}
       {previewSummary && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4"
+          onClick={() => setPreviewSummary(null)}
+        >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${previewSummary.wordbook.title} 词表预览`}
             className="bg-[var(--sd-surface)] border border-[var(--sd-border)] w-full max-w-lg max-h-[82vh] flex flex-col"
             style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 border-b border-[var(--sd-divider)] flex items-center justify-between gap-2">
               <div className="min-w-0">

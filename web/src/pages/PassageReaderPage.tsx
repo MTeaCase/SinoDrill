@@ -95,12 +95,6 @@ export function PassageReaderPage() {
   const navigate = useNavigate();
   const { registry } = usePackBootstrap();
 
-  useEffect(() => {
-    if (passageId) {
-      recordReadPassage(passageId);
-    }
-  }, [passageId]);
-
   const passageQuery = useLiveQuery(async () => {
     if (!passageId) return { status: 'missing' as const, passage: null };
     const row = await db.passages.get(passageId);
@@ -109,6 +103,12 @@ export function PassageReaderPage() {
       : { status: 'missing' as const, passage: null };
   }, [passageId]);
   const passage = passageQuery?.status === 'found' ? passageQuery.passage : undefined;
+
+  useEffect(() => {
+    if (passage?.passage_id) {
+      recordReadPassage(passage.passage_id);
+    }
+  }, [passage?.passage_id]);
   const extraDictCountLabel = useMemo(() => {
     const pack = (registry?.packs ?? []).find((p) => p.pack_id === EXTRA_DICT_PACK_ID);
     const count = pack?.counts_preview?.entries;
@@ -792,7 +792,7 @@ export function PassageReaderPage() {
                       onClick={() => void handleSelectAnnotation(ann, seg.key)}
                       className={`inline underline underline-offset-4 px-0.5 rounded transition-colors ${
                         isClozeMode && !isRevealed
-                          ? 'decoration-solid decoration-2 decoration-[var(--sd-primary)] text-[var(--sd-primary)] font-bold'
+                          ? 'whitespace-nowrap decoration-solid decoration-2 decoration-[var(--sd-primary)] text-[var(--sd-primary)] font-bold'
                           : active
                             ? 'decoration-dotted decoration-2 bg-[var(--sd-highlight-target-bg)] text-[var(--sd-highlight-target)] font-semibold'
                             : 'decoration-dotted decoration-2 decoration-[var(--sd-primary)] hover:bg-[var(--sd-primary-container)]/50'

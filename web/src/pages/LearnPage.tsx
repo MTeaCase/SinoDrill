@@ -36,13 +36,11 @@ type LearnSubTab = 'words' | 'culture' | 'passages';
 
 export function LearnPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = (searchParams.get('tab') as LearnSubTab) || 'words';
-  const [activeTab, setActiveTab] = useState<LearnSubTab>(
-    initialTab === 'culture' || initialTab === 'passages' ? initialTab : 'words'
-  );
+  const tabParam = searchParams.get('tab');
+  const activeTab: LearnSubTab =
+    tabParam === 'culture' || tabParam === 'passages' ? tabParam : 'words';
 
   const switchTab = (tab: LearnSubTab) => {
-    setActiveTab(tab);
     const next = new URLSearchParams(searchParams);
     next.set('tab', tab);
     setSearchParams(next, { replace: true });
@@ -155,6 +153,7 @@ function WordLearnPanel() {
 
   useEffect(() => {
     if (settings === undefined) return;
+    setExcludeIds([]);
     void loadNextGroup([]);
   }, [settings?.activeWordbookId]);
 
@@ -171,11 +170,13 @@ function WordLearnPanel() {
     if (!currentCard || saving) return;
     setSaving(true);
     try {
-      for (const s of currentCard.senses) {
+      const visibleSenses = currentCard.senses.slice(0, 4);
+      for (const s of visibleSenses) {
         await commitStudyLearnAction({
           targetType: 'sense',
           targetId: s.sense_id,
           action,
+          onlyIfNew: true,
         });
       }
       const nextExclude = [...excludeIds, currentCard.entry.entry_id];
@@ -242,7 +243,7 @@ function WordLearnPanel() {
         <div className="space-y-1">
           <h2 className="text-lg font-bold font-reading">这一组 {groupCards.length} 个字词已记下</h2>
           <p className="text-xs text-[var(--sd-text-secondary)]">
-            已为你安排明天复习，也可以先做几道题趁热巩固。
+            已为你安排明天复习，也可以先去刷词巩固其他词条，或继续学习下一组。
           </p>
         </div>
         <div className="flex flex-col sm:flex-row justify-center gap-2.5 pt-1">
@@ -252,7 +253,7 @@ function WordLearnPanel() {
             className="px-5 py-2.5 text-sm font-semibold bg-[var(--sd-primary)] text-[var(--sd-on-primary)] inline-flex items-center justify-center gap-1.5"
             style={{ borderRadius: 'var(--sd-radius-md)' }}
           >
-            <span>趁热练 5 题</span>
+            <span>去刷词练习</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button

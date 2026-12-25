@@ -154,7 +154,14 @@ export const db = new SinoDrillDB();
 
 export async function ensureDefaultSettings(database: SinoDrillDB = db): Promise<UserSettings> {
   const existing = await database.settings.get('user');
-  if (existing) return existing;
+  if (existing) {
+    return {
+      ...DEFAULT_USER_SETTINGS,
+      ...existing,
+      examScopes: existing.examScopes ?? {},
+      mixedSessionModules: existing.mixedSessionModules ?? [...DEFAULT_USER_SETTINGS.mixedSessionModules!],
+    };
+  }
   await database.settings.put({ ...DEFAULT_USER_SETTINGS });
   return { ...DEFAULT_USER_SETTINGS };
 }

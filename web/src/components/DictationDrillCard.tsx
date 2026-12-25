@@ -16,9 +16,9 @@ import {
   gradeBlankTileDictation,
   type BlindWriteDiffResult,
 } from '@/core/examDrills';
+import { deterministicShuffleStrings } from '@/core/examScope';
 import type { NumericRating } from '@/core/fsrs';
 import { formatTranslationDisplay } from '@/core/labels';
-import { shuffleArray } from '@/core/quizEngine';
 import type { DictationDrill } from '@/types/contracts';
 
 export type DictationSubMode = 'blank_tiles' | 'blind_write';
@@ -89,8 +89,11 @@ export function DictationDrillCard({
 
   const blankOptions = useMemo(
     () =>
-      drill.error_prone_blanks.map((b) =>
-        shuffleArray(Array.from(new Set([b.char, ...b.distractors])))
+      drill.error_prone_blanks.map((b, idx) =>
+        deterministicShuffleStrings(
+          Array.from(new Set([b.char, ...b.distractors])),
+          `${drill.drill_id}:${idx}`
+        )
       ),
     [drill.drill_id, drill.error_prone_blanks]
   );

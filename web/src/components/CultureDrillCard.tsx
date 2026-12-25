@@ -30,8 +30,11 @@ interface CultureDrillCardProps {
   ttsUnavailable: boolean;
   bookmarked: boolean;
   onToggleBookmark: () => void;
+  hideBookmarkButton?: boolean;
+  hasSubmitted?: boolean;
   onSubmit: (result: CultureDrillSubmitResult) => void;
   hintRef?: MutableRefObject<(() => void) | null>;
+  chooseRef?: MutableRefObject<((key: 'A' | 'B' | 'C' | 'D') => void) | null>;
   disabled?: boolean;
 }
 
@@ -43,8 +46,11 @@ export function CultureDrillCard({
   ttsUnavailable,
   bookmarked,
   onToggleBookmark,
+  hideBookmarkButton = false,
+  hasSubmitted,
   onSubmit,
   hintRef,
+  chooseRef,
   disabled = false,
 }: CultureDrillCardProps) {
   const [selectedKey, setSelectedKey] = useState<'A' | 'B' | 'C' | 'D' | null>(null);
@@ -57,16 +63,12 @@ export function CultureDrillCard({
     setStartMs(Date.now());
   }, [drill.drill_id]);
 
-  const submitted = selectedKey !== null;
+  const submitted = Boolean(hasSubmitted || selectedKey !== null);
   const hasPinyin = (drill.context_pinyin?.length ?? 0) > 0;
 
   const handleRevealHint = () => {
     if (!submitted) setHintShown(true);
   };
-
-  useEffect(() => {
-    if (hintRef) hintRef.current = handleRevealHint;
-  });
 
   const handleChoose = (key: 'A' | 'B' | 'C' | 'D') => {
     if (submitted || disabled) return;
@@ -86,6 +88,11 @@ export function CultureDrillCard({
       selectedKey: key,
     });
   };
+
+  useEffect(() => {
+    if (hintRef) hintRef.current = handleRevealHint;
+    if (chooseRef) chooseRef.current = handleChoose;
+  });
 
   return (
     <div className="space-y-4">
@@ -143,19 +150,21 @@ export function CultureDrillCard({
             <Volume2 className="w-3.5 h-3.5" />
             <span>{ttsUnavailable ? '暂无语音' : '朗读'}</span>
           </button>
-          <button
-            type="button"
-            onClick={onToggleBookmark}
-            aria-label={bookmarked ? '取消收藏' : '收藏本题'}
-            className={`p-1.5 border ${
-              bookmarked
-                ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/40'
-                : 'bg-[var(--sd-surface-variant)]/70 text-[var(--sd-text-secondary)] border-[var(--sd-divider)]'
-            }`}
-            style={{ borderRadius: 'var(--sd-radius-sm)' }}
-          >
-            <Bookmark className="w-3.5 h-3.5" fill={bookmarked ? 'currentColor' : 'none'} />
-          </button>
+          {!hideBookmarkButton && (
+            <button
+              type="button"
+              onClick={onToggleBookmark}
+              aria-label={bookmarked ? '取消收藏' : '收藏本题'}
+              className={`p-1.5 border ${
+                bookmarked
+                  ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/40'
+                  : 'bg-[var(--sd-surface-variant)]/70 text-[var(--sd-text-secondary)] border-[var(--sd-divider)]'
+              }`}
+              style={{ borderRadius: 'var(--sd-radius-sm)' }}
+            >
+              <Bookmark className="w-3.5 h-3.5" fill={bookmarked ? 'currentColor' : 'none'} />
+            </button>
+          )}
         </div>
       </div>
 

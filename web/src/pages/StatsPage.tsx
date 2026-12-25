@@ -207,7 +207,7 @@ export function StatsPage() {
         <section
           className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3"
           style={{ borderRadius: 'var(--sd-radius-lg)' }}
-          aria-label="七大题型掌握度分布"
+          aria-label="各题型掌握度分布"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold">题型掌握进度</h2>
@@ -252,7 +252,10 @@ export function StatsPage() {
                 barCls: 'bg-[var(--sd-secondary)]',
               },
             ].map((item) => {
-              const itemPct = item.total > 0 ? Math.round((item.done / item.total) * 100) : 0;
+              const rawPct = item.total > 0 ? (item.done / item.total) * 100 : 0;
+              const itemPct = item.total > 0 ? Math.round(rawPct) : 0;
+              const pctLabel =
+                rawPct > 0 && rawPct < 1 ? '<1%' : `${itemPct}%`;
               return (
                 <div
                   key={item.label}
@@ -276,7 +279,7 @@ export function StatsPage() {
                     </span>
                     {item.total > 0 && (
                       <span className="text-[11px] font-medium text-[var(--sd-text-muted)]">
-                        {itemPct}%
+                        {pctLabel}
                       </span>
                     )}
                   </div>

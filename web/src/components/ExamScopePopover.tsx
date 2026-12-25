@@ -159,16 +159,18 @@ export function ExamScopePopover({
             >
               课内全册
             </button>
-            <button
-              type="button"
-              onClick={() => onChange({ ...value, scope: 'extracurricular' })}
-              className={`px-3 py-1.5 text-xs transition-colors ${
-                value.scope === 'extracurricular' ? activePillClass : idlePillClass
-              }`}
-              style={{ borderRadius: 'var(--sd-radius-md)' }}
-            >
-              课外迁移
-            </button>
+            {mode !== 'dictation_drill' && (
+              <button
+                type="button"
+                onClick={() => onChange({ ...value, scope: 'extracurricular' })}
+                className={`px-3 py-1.5 text-xs transition-colors ${
+                  value.scope === 'extracurricular' ? activePillClass : idlePillClass
+                }`}
+                style={{ borderRadius: 'var(--sd-radius-md)' }}
+              >
+                课外迁移
+              </button>
+            )}
           </div>
 
           {mode === 'culture_drill' ? (

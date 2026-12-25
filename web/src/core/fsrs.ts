@@ -257,10 +257,14 @@ export function formatIntervalChinese(due: Date, now: Date): string {
 }
 
 function clampDailyCard(card: Card, now: Date): Card {
-  const minDueMs = now.getTime() + MIN_INTERVAL_DAYS * DAY_MS;
   const scheduledDays = Math.max(MIN_INTERVAL_DAYS, Math.round(card.scheduled_days || 0));
+  const targetBoundary = getNextShanghaiStudyDay0400(now, scheduledDays - 1);
+  // Align due to the 04:00 CST boundary of its scheduled study day so late-night reviews
+  // (e.g. 23:00 CST Again -> scheduledDays=1) are already due the next morning (04:00 CST).
   const clampedDue =
-    card.due.getTime() < minDueMs ? new Date(minDueMs) : card.due;
+    scheduledDays <= 1 || card.due.getTime() < getNextShanghaiStudyDay0400(now).getTime()
+      ? targetBoundary
+      : card.due;
   return {
     ...card,
     state: card.state === State.New ? State.Review : card.state,

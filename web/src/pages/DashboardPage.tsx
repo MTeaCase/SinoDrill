@@ -32,7 +32,7 @@ import {
   loadMistakeNotebookData,
   loadSessionQueue,
 } from '@/db/queries';
-import { EXTRA_EXAM_V2_PACK_ID } from '@/packs/packManager';
+import { EXTRA_EXAM_PACK_ID, EXTRA_EXAM_V2_PACK_ID } from '@/packs/packManager';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type { ExamScopePref, MixedSessionModule } from '@/types/contracts';
 
@@ -143,6 +143,10 @@ export function DashboardPage() {
   const mixedModules: MixedSessionModule[] = settings?.mixedSessionModules ?? ['vocab_core'];
   const dailyMixedPerMode = settings?.dailyMixedExamPerMode ?? 3;
   const v2Installed = examStats?.extraExamV2Installed ?? false;
+  const v1Installed =
+    Boolean(examStats?.punctuation_drill.installed) ||
+    Boolean(examStats?.dictation_drill.installed);
+  const v1RegistryItem = registry?.packs.find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
   const v2RegistryItem = registry?.packs.find((p) => p.pack_id === EXTRA_EXAM_V2_PACK_ID);
 
   const handleSaveQuota = async (values: {
@@ -195,6 +199,19 @@ export function DashboardPage() {
     }
   };
 
+  const handleInstallV1 = async () => {
+    if (!v1RegistryItem || downloadingV2) return;
+    setDownloadingV2(true);
+    setV2Error(null);
+    try {
+      await installPack(v1RegistryItem);
+    } catch (err) {
+      setV2Error(err instanceof Error ? err.message : String(err));
+    } finally {
+      setDownloadingV2(false);
+    }
+  };
+
   const isLoading = settings === undefined || summaries === undefined || queueData === undefined;
 
   const progressRatio = activeSummary?.totalTargets
@@ -207,7 +224,7 @@ export function DashboardPage() {
 
   return (
     <AppShell wideDesktop>
-      <div className="px-4 sm:px-6 pt-5 pb-6 space-y-5">
+      <main className="px-4 sm:px-6 pt-5 pb-6 space-y-5">
         {/* Top Header */}
         <header className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -215,7 +232,7 @@ export function DashboardPage() {
               练习
             </h1>
             <p className="text-xs text-[var(--sd-text-muted)] mt-0.5 truncate">
-              {activeSummary?.wordbook.title ?? '正在读取当前词书…'}
+              按日巩固复习，稳步掌握考纲核心
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -336,7 +353,13 @@ export function DashboardPage() {
             {(yesterdayDueCount ?? 0) > 0 && (
               <button
                 type="button"
-                onClick={() => navigate('/study?mode=comprehensive')}
+                onClick={() =>
+                  navigate(
+                    mixedModules.includes('vocab_core')
+                      ? '/study?mode=comprehensive'
+                      : '/study?mode=mixed'
+                  )
+                }
                 className="w-full flex items-center justify-between px-4 py-3 bg-[var(--sd-accent-seal)]/10 border border-[var(--sd-accent-seal)]/35 text-left"
                 style={{ borderRadius: 'var(--sd-radius-md)' }}
               >
@@ -599,7 +622,9 @@ export function DashboardPage() {
                     },
                   ] as const
                 ).map(({ mode, title, desc, icon: Icon, stat, needsV2 }) => {
-                  const notInstalled = needsV2 && !v2Installed;
+                  const notInstalled = needsV2 ? !v2Installed : !v1Installed;
+                  const targetPackItem = needsV2 ? v2RegistryItem : v1RegistryItem;
+                  const onInstallTarget = needsV2 ? handleInstallV2 : handleInstallV1;
                   const scopeLabel = formatExamScopeLabel(
                     settings?.examScopes?.[mode],
                     activeStage
@@ -646,8 +671,8 @@ export function DashboardPage() {
                       {notInstalled ? (
                         <button
                           type="button"
-                          onClick={() => void handleInstallV2()}
-                          disabled={downloadingV2 || !v2RegistryItem}
+                          onClick={() => void onInstallTarget()}
+                          disabled={downloadingV2 || !targetPackItem}
                           className="mt-auto w-full py-2 bg-[var(--sd-primary-container)] text-[var(--sd-on-primary-container)] border border-[var(--sd-primary)]/30 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                           style={{ borderRadius: 'var(--sd-radius-md)' }}
                         >
@@ -655,8 +680,8 @@ export function DashboardPage() {
                           <span>
                             {downloadingV2
                               ? '正在下载扩展包…'
-                              : v2RegistryItem
-                                ? `下载专项包（${(v2RegistryItem.total_size_bytes / 1024).toFixed(0)} KB）`
+                              : targetPackItem
+                                ? `下载专项包（${(targetPackItem.total_size_bytes / 1024).toFixed(0)} KB）`
                                 : '暂未找到扩展包'}
                           </span>
                         </button>
@@ -677,7 +702,7 @@ export function DashboardPage() {
             </section>
           </div>
         )}
-      </div>
+      </main>
 
       <QuotaModal
         open={quotaOpen}
