@@ -110,12 +110,12 @@ fun StatsScreenContent(
 
     LaunchedEffect(state.badges) {
         if (state.badges.isEmpty()) return@LaunchedEffect
-        val currentUnlocked = state.badges.filter { it.unlocked }.map { it.badge.id }.toSet()
+        val currentUnlocked = state.badges.filter { it.unlocked }.map { it.badge.badgeId }.toSet()
         val prev = lastSeenUnlockedIds
         if (prev != null) {
             val newlyUnlocked = currentUnlocked - prev
             if (newlyUnlocked.isNotEmpty()) {
-                val newestTitle = state.badges.firstOrNull { it.badge.id in newlyUnlocked }?.badge?.title
+                val newestTitle = state.badges.firstOrNull { it.badge.badgeId in newlyUnlocked }?.badge?.title
                 if (newestTitle != null) {
                     val msg = if (newlyUnlocked.size > 1) {
                         "新解锁 ${newlyUnlocked.size} 枚勋章：$newestTitle 等"
