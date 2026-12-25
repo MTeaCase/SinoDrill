@@ -365,8 +365,8 @@ class AuditV133FixesTest {
     fun a06_packDownloadWorker_prioritizesActiveAndSucceededOverStaleFailed_andFriendlyErrors() {
         val mergedRunningOverFailed = PackDownloadWorker.mergeWorkSnapshotsByPack(
             listOf(
-                PackDownloadWorker.PackWorkSnapshot("textbook-g7a-v1", WorkInfo.State.RUNNING, completedShards = 2, totalShards = 4),
-                PackDownloadWorker.PackWorkSnapshot("textbook-g7a-v1", WorkInfo.State.FAILED, error = "旧失败记录")
+                PackDownloadWorker.Companion.PackWorkSnapshot("textbook-g7a-v1", WorkInfo.State.RUNNING, completedShards = 2, totalShards = 4),
+                PackDownloadWorker.Companion.PackWorkSnapshot("textbook-g7a-v1", WorkInfo.State.FAILED, error = "旧失败记录")
             )
         )
         assertTrue(mergedRunningOverFailed["textbook-g7a-v1"]!!.isRunning)
@@ -375,8 +375,8 @@ class AuditV133FixesTest {
 
         val mergedSucceededOverFailed = PackDownloadWorker.mergeWorkSnapshotsByPack(
             listOf(
-                PackDownloadWorker.PackWorkSnapshot("textbook-g7b-v1", WorkInfo.State.SUCCEEDED),
-                PackDownloadWorker.PackWorkSnapshot("textbook-g7b-v1", WorkInfo.State.FAILED, error = "旧失败记录")
+                PackDownloadWorker.Companion.PackWorkSnapshot("textbook-g7b-v1", WorkInfo.State.SUCCEEDED),
+                PackDownloadWorker.Companion.PackWorkSnapshot("textbook-g7b-v1", WorkInfo.State.FAILED, error = "旧失败记录")
             )
         )
         assertFalse(mergedSucceededOverFailed["textbook-g7b-v1"]!!.isRunning)
