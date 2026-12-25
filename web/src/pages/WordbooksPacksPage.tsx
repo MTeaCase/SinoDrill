@@ -23,7 +23,7 @@ import {
   getWordbookSummaries,
   type WordbookSummary,
 } from '@/db/queries';
-import { db } from '@/db/schema';
+import { db, ensureDefaultSettings } from '@/db/schema';
 import { EXTRA_DICT_PACK_ID } from '@/packs/packManager';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type { LexiconIndexRecord, RegistryPackItem } from '@/types/contracts';
@@ -70,6 +70,15 @@ export function WordbooksPacksPage() {
 
   // Extra dict uninstall confirmation
   const [confirmUninstallPackId, setConfirmUninstallPackId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!confirmUninstallPackId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setConfirmUninstallPackId(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmUninstallPackId]);
 
   const settings = useLiveQuery(() => db.settings.get('user'), []);
   const summaries = useLiveQuery(() => getWordbookSummaries(), []);
@@ -157,7 +166,8 @@ export function WordbooksPacksPage() {
   }, [registry]);
 
   const handleSelectWordbook = async (wordbookId: string) => {
-    await db.settings.update('user', { activeWordbookId: wordbookId });
+    const cur = await ensureDefaultSettings(db);
+    await db.settings.put({ ...cur, activeWordbookId: wordbookId });
   };
 
   const handleOpenPreview = async (summary: WordbookSummary) => {
@@ -701,14 +711,21 @@ export function WordbooksPacksPage() {
 
       {/* Uninstall Confirmation Modal for Extra Pack */}
       {confirmUninstallPackId && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={() => setConfirmUninstallPackId(null)}
+        >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="确认卸载扩展词典包"
             className="bg-[var(--sd-surface)] border border-[var(--sd-border)] max-w-sm w-full p-5 space-y-3"
             style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-base font-bold">卸载扩展词典包？</h2>
             <p className="text-xs text-[var(--sd-text-secondary)] leading-relaxed">
-              卸载后将释放本地存储空间，核心 274 考纲词库、您的 FSRS 学习进度与收藏记录均完整保留，随时可重新下载。
+              卸载后将释放本地存储空间，核心 274 考纲词库、您的学习进度与收藏记录均完整保留，随时可重新下载。
             </p>
             <div className="flex justify-end gap-2 pt-1">
               <button
@@ -721,7 +738,7 @@ export function WordbooksPacksPage() {
               <button
                 type="button"
                 onClick={() => void handleUninstall(confirmUninstallPackId)}
-                className="px-3.5 py-2 text-xs bg-[var(--sd-error)] text-white rounded font-semibold"
+                className="px-3.5 py-2 text-xs bg-[var(--sd-error)] text-[var(--sd-on-error)] rounded font-semibold"
               >
                 确认卸载
               </button>

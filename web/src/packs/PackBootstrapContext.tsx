@@ -18,10 +18,101 @@ interface PackBootstrapContextValue {
   progress: InstallProgress | null;
   installPack: (item: RegistryPackItem) => Promise<void>;
   removePack: (packId: string) => Promise<void>;
-  refreshRegistry: () => Promise<void>;
+  refreshRegistry: () => Promise<PackRegistry>;
 }
 
 const PackBootstrapContext = createContext<PackBootstrapContextValue | null>(null);
+
+export async function runPackBootstrapFlow(deps: {
+  database: typeof db;
+  fetchRegistryFn: () => Promise<PackRegistry>;
+  installPackFn: (
+    item: RegistryPackItem,
+    baseUrl?: string,
+    onProgress?: (p: InstallProgress) => void
+  ) => Promise<unknown>;
+  rebuildIndexFn: () => Promise<number>;
+  onReady: () => void;
+  onRegistry: (reg: PackRegistry) => void;
+  onProgress: (p: InstallProgress | null) => void;
+}): Promise<{ startedOfflineFirst: boolean }> {
+  await ensureDefaultSettings(deps.database);
+
+  const [installedCore, entriesCount] = await Promise.all([
+    deps.database.installed_packs.get('core-exam-v1'),
+    deps.database.entries.count(),
+  ]);
+  const hasLocalCore = Boolean(installedCore && entriesCount > 0);
+
+  if (hasLocalCore) {
+    const indexCount = await deps.database.lexicon_index.count();
+    if (indexCount !== entriesCount) {
+      await deps.rebuildIndexFn();
+    }
+    // W-02: Offline-first — unblock app routes immediately when core pack is already installed locally
+    deps.onProgress(null);
+    deps.onReady();
+
+    // Non-blocking background check for registry & updates (failures stay silent offline)
+    void (async () => {
+      try {
+        const reg = await deps.fetchRegistryFn();
+        deps.onRegistry(reg);
+
+        const coreItem = reg.packs.find((p) => p.pack_id === 'core-exam-v1');
+        if (coreItem && installedCore!.version !== coreItem.version) {
+          await deps.installPackFn(coreItem, reg.base_url);
+        }
+
+        const extraExamItem = reg.packs.find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
+        if (extraExamItem) {
+          const [installedExam, punctCount, dictCount] = await Promise.all([
+            deps.database.installed_packs.get(EXTRA_EXAM_PACK_ID),
+            deps.database.punctuation_drills.count(),
+            deps.database.dictation_drills.count(),
+          ]);
+          if (
+            !installedExam ||
+            installedExam.version !== extraExamItem.version ||
+            punctCount === 0 ||
+            dictCount === 0
+          ) {
+            await deps.installPackFn(extraExamItem, reg.base_url);
+          }
+        }
+      } catch (bgErr) {
+        console.warn('[SinoDrill] 后台检查更新已跳过（离线或网络异常）:', bgErr);
+      }
+    })();
+
+    return { startedOfflineFirst: true };
+  }
+
+  // First-time cold start with empty local DB: fetch registry and install core pack
+  const reg = await deps.fetchRegistryFn();
+  deps.onRegistry(reg);
+
+  const coreItem = reg.packs.find((p) => p.pack_id === 'core-exam-v1');
+  if (!coreItem) {
+    throw new Error('资源目录缺少基础核心词库，请稍后重试');
+  }
+
+  await deps.installPackFn(coreItem, reg.base_url, (p) => deps.onProgress(p));
+
+  // Best-effort bundled extra-exam-v1 bootstrap
+  const extraExamItem = reg.packs.find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
+  if (extraExamItem) {
+    try {
+      await deps.installPackFn(extraExamItem, reg.base_url, (p) => deps.onProgress(p));
+    } catch (examErr) {
+      console.warn('[SinoDrill] extra-exam-v1 bundled bootstrap skipped:', examErr);
+    }
+  }
+
+  deps.onProgress(null);
+  deps.onReady();
+  return { startedOfflineFirst: false };
+}
 
 export function PackBootstrapProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
@@ -34,52 +125,18 @@ export function PackBootstrapProvider({ children }: { children: React.ReactNode 
     setSeeding(true);
     setError(null);
     try {
-      await ensureDefaultSettings(db);
-      const reg = await fetchPackRegistry();
-      setRegistry(reg);
-
-      const coreItem = reg.packs.find((p) => p.pack_id === 'core-exam-v1');
-      if (!coreItem) {
-        throw new Error('registry.json 缺少 core-exam-v1 核心包定义');
-      }
-
-      const installedCore = await db.installed_packs.get('core-exam-v1');
-      const entriesCount = await db.entries.count();
-      if (!installedCore || installedCore.version !== coreItem.version || entriesCount === 0) {
-        await installOrUpdatePack(db, coreItem, reg.base_url, (p) => setProgress(p));
-      } else {
-        const indexCount = await db.lexicon_index.count();
-        if (indexCount !== entriesCount) {
-          await rebuildLexiconIndex(db);
-        }
-      }
-
-      // v1.2 Pre-bundled extra-exam-v1 (punctuation_drills + dictation_drills) with graceful dev degradation
-      const extraExamItem = reg.packs.find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
-      if (extraExamItem) {
-        try {
-          const [installedExam, punctCount, dictCount] = await Promise.all([
-            db.installed_packs.get(EXTRA_EXAM_PACK_ID),
-            db.punctuation_drills.count(),
-            db.dictation_drills.count(),
-          ]);
-          if (
-            !installedExam ||
-            installedExam.version !== extraExamItem.version ||
-            punctCount === 0 ||
-            dictCount === 0
-          ) {
-            await installOrUpdatePack(db, extraExamItem, reg.base_url, (p) => setProgress(p));
-          }
-        } catch (examErr) {
-          console.warn('[SinoDrill] extra-exam-v1 bundled bootstrap skipped:', examErr);
-        }
-      }
-
-      setProgress(null);
-      setReady(true);
+      await runPackBootstrapFlow({
+        database: db,
+        fetchRegistryFn: () => fetchPackRegistry(),
+        installPackFn: (item, baseUrl, onProg) =>
+          installOrUpdatePack(db, item, baseUrl, onProg),
+        rebuildIndexFn: () => rebuildLexiconIndex(db),
+        onReady: () => setReady(true),
+        onRegistry: (reg) => setRegistry(reg),
+        onProgress: (p) => setProgress(p),
+      });
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      setError(err instanceof Error ? err.message : '初始化基础词库失败，请检查网络后重试');
     } finally {
       setSeeding(false);
     }
@@ -106,9 +163,10 @@ export function PackBootstrapProvider({ children }: { children: React.ReactNode 
     await uninstallPack(db, packId);
   }, []);
 
-  const refreshRegistry = useCallback(async () => {
+  const refreshRegistry = useCallback(async (): Promise<PackRegistry> => {
     const reg = await fetchPackRegistry();
     setRegistry(reg);
+    return reg;
   }, []);
 
   return (

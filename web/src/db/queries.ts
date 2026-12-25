@@ -759,6 +759,8 @@ export async function loadComprehensiveSessionQueue(options?: {
 
   const baseQueue = includeVocab ? [...vocabRes.stats.queue] : [];
   const examItems: QueuedStudyItem[] = [];
+  let examTodayNewDone = 0;
+  let examTodayReviewDone = 0;
 
   for (const mod of modules) {
     if (mod === 'vocab_core') continue;
@@ -770,6 +772,8 @@ export async function loadComprehensiveSessionQueue(options?: {
     const picked = res.stats.queue.slice(0, perModeLimit);
     mixedCounts[mod] = picked.length;
     examItems.push(...picked);
+    examTodayNewDone += res.stats.todayNewDone;
+    examTodayReviewDone += res.stats.todayReviewDone;
   }
 
   // Smoothly interleave exam drills after priority reviews
@@ -782,17 +786,25 @@ export async function loadComprehensiveSessionQueue(options?: {
     if (i < examItems.length) interleavedTail.push(examItems[i]);
   }
 
+  const examDueLearning = examItems.filter((i) => i.bucket === 'learning').length;
+  const examDueReview = examItems.filter((i) => i.bucket === 'review').length;
+  const examNewRemaining = examItems.filter((i) => i.bucket === 'new').length;
+
   const combinedStats: QueueStats = includeVocab
     ? {
-        ...vocabRes.stats,
+        dueLearning: vocabRes.stats.dueLearning + examDueLearning,
+        dueReview: vocabRes.stats.dueReview + examDueReview,
+        newRemaining: vocabRes.stats.newRemaining + examNewRemaining,
+        todayNewDone: vocabRes.stats.todayNewDone + examTodayNewDone,
+        todayReviewDone: vocabRes.stats.todayReviewDone + examTodayReviewDone,
         queue: [...priorityReviews, ...interleavedTail],
       }
     : {
-        dueLearning: examItems.filter((i) => i.bucket === 'learning').length,
-        dueReview: examItems.filter((i) => i.bucket === 'review').length,
-        newRemaining: examItems.filter((i) => i.bucket === 'new').length,
-        todayNewDone: 0,
-        todayReviewDone: 0,
+        dueLearning: examDueLearning,
+        dueReview: examDueReview,
+        newRemaining: examNewRemaining,
+        todayNewDone: examTodayNewDone,
+        todayReviewDone: examTodayReviewDone,
         queue: [...priorityReviews, ...interleavedTail],
       };
 
@@ -1354,10 +1366,21 @@ export async function commitStudyLearnAction(params: {
     'rw',
     [database.sense_states, database.drill_states, database.review_logs],
     async () => {
+      let stateBefore: ReviewLogRecord['state_before'] = 'New';
+      let dueBefore = nowIso;
+      let stabilityBefore = 0;
+      let difficultyBefore = 0;
+
       if (params.targetType === 'sense') {
         const existing = await database.sense_states.get(params.targetId);
         if (params.onlyIfNew && existing && existing.state !== 'New') {
           return;
+        }
+        if (existing) {
+          stateBefore = existing.state;
+          dueBefore = existing.due;
+          stabilityBefore = existing.stability;
+          difficultyBefore = existing.difficulty;
         }
         await database.sense_states.put({
           sense_id: params.targetId,
@@ -1377,6 +1400,12 @@ export async function commitStudyLearnAction(params: {
         const existing = await database.drill_states.get(params.targetId);
         if (params.onlyIfNew && existing && existing.state !== 'New') {
           return;
+        }
+        if (existing) {
+          stateBefore = existing.state;
+          dueBefore = existing.due;
+          stabilityBefore = existing.stability;
+          difficultyBefore = existing.difficulty;
         }
         await database.drill_states.put({
           drill_id: params.targetId,
@@ -1400,10 +1429,10 @@ export async function commitStudyLearnAction(params: {
         exercise_mode: 'study_learn',
         sentence_id: null,
         rating: 3,
-        state_before: 'New',
-        due_before: nowIso,
-        stability_before: 0,
-        difficulty_before: 0,
+        state_before: stateBefore,
+        due_before: dueBefore,
+        stability_before: stabilityBefore,
+        difficulty_before: difficultyBefore,
         elapsed_days: 0,
         scheduled_days: sched.scheduled_days,
         response_ms: 0,

@@ -8,6 +8,7 @@ import type {
   SenseFsrsState,
   UserSettings,
 } from '@/types/contracts';
+import { getReadPassageIds, setReadPassageIds } from './badges';
 import { FSRS_CONFIG_VERSION } from './fsrs';
 
 export type BackupImportMode = 'smart_merge' | 'replace_all';
@@ -24,7 +25,16 @@ export interface ParsedBackupResult {
   normalizedSenseStates: SenseFsrsState[];
   normalizedDrillStates: DrillFsrsState[];
   normalizedBookmarks: BookmarkRecord[];
+  normalizedReadPassages?: string[];
 }
+
+const VALID_BOOKMARK_TYPES = new Set<BookmarkRecord['target_type']>([
+  'entry',
+  'sense',
+  'sentence',
+  'drill',
+  'passage',
+]);
 
 export function validateAndNormalizeBackup(raw: unknown): ParsedBackupResult {
   if (!raw || typeof raw !== 'object') {
@@ -43,42 +53,82 @@ export function validateAndNormalizeBackup(raw: unknown): ParsedBackupResult {
   if (!Array.isArray(data.sense_states) || !Array.isArray(data.drill_states) || !Array.isArray(data.review_logs)) {
     throw new Error('备份文件缺少学习进度记录');
   }
+  if (data.bookmarks !== undefined && !Array.isArray(data.bookmarks)) {
+    throw new Error('备份文件中的收藏记录格式无效');
+  }
+  if (data.read_passages !== undefined && !Array.isArray(data.read_passages)) {
+    throw new Error('备份文件中的课文阅读记录格式无效');
+  }
 
   const fallbackCreatedAt = data.exported_at || new Date().toISOString();
 
-  const normalizedSenseStates: SenseFsrsState[] = data.sense_states.map((s) => ({
-    sense_id: s.sense_id,
-    state: s.state,
-    due: s.due,
-    stability: s.stability,
-    difficulty: s.difficulty,
-    elapsed_days: s.elapsed_days,
-    scheduled_days: s.scheduled_days,
-    learning_steps: s.learning_steps ?? 0,
-    reps: s.reps,
-    lapses: s.lapses,
-    last_review: s.last_review ?? null,
-    recent_sentence_ids: Array.isArray(s.recent_sentence_ids)
-      ? s.recent_sentence_ids.slice(0, 10)
-      : [],
-  }));
+  const normalizedSenseStates: SenseFsrsState[] = data.sense_states.map((s, idx) => {
+    if (!s || typeof s !== 'object' || typeof s.sense_id !== 'string' || !s.sense_id.trim()) {
+      throw new Error(`备份文件中第 ${idx + 1} 条义项进度格式无效`);
+    }
+    if (typeof s.state !== 'string' || typeof s.due !== 'string') {
+      throw new Error(`备份文件中第 ${idx + 1} 条义项进度缺少状态或到期时间`);
+    }
+    return {
+      sense_id: s.sense_id,
+      state: s.state,
+      due: s.due,
+      stability: s.stability,
+      difficulty: s.difficulty,
+      elapsed_days: s.elapsed_days,
+      scheduled_days: s.scheduled_days,
+      learning_steps: s.learning_steps ?? 0,
+      reps: s.reps,
+      lapses: s.lapses,
+      last_review: s.last_review ?? null,
+      recent_sentence_ids: Array.isArray(s.recent_sentence_ids)
+        ? s.recent_sentence_ids.filter((id): id is string => typeof id === 'string').slice(0, 10)
+        : [],
+    };
+  });
 
-  const normalizedDrillStates: DrillFsrsState[] = data.drill_states.map((d) => ({
-    drill_id: d.drill_id,
-    state: d.state,
-    due: d.due,
-    stability: d.stability,
-    difficulty: d.difficulty,
-    elapsed_days: d.elapsed_days,
-    scheduled_days: d.scheduled_days,
-    learning_steps: d.learning_steps ?? 0,
-    reps: d.reps,
-    lapses: d.lapses,
-    last_review: d.last_review ?? null,
-  }));
+  const normalizedDrillStates: DrillFsrsState[] = data.drill_states.map((d, idx) => {
+    if (!d || typeof d !== 'object' || typeof d.drill_id !== 'string' || !d.drill_id.trim()) {
+      throw new Error(`备份文件中第 ${idx + 1} 条专项题进度格式无效`);
+    }
+    if (typeof d.state !== 'string' || typeof d.due !== 'string') {
+      throw new Error(`备份文件中第 ${idx + 1} 条专项题进度缺少状态或到期时间`);
+    }
+    return {
+      drill_id: d.drill_id,
+      state: d.state,
+      due: d.due,
+      stability: d.stability,
+      difficulty: d.difficulty,
+      elapsed_days: d.elapsed_days,
+      scheduled_days: d.scheduled_days,
+      learning_steps: d.learning_steps ?? 0,
+      reps: d.reps,
+      lapses: d.lapses,
+      last_review: d.last_review ?? null,
+    };
+  });
 
-  const normalizedBookmarks: BookmarkRecord[] = (data.bookmarks ?? []).map((b) => {
+  for (let i = 0; i < data.review_logs.length; i += 1) {
+    const l = data.review_logs[i];
+    if (
+      !l ||
+      typeof l !== 'object' ||
+      typeof l.log_id !== 'string' ||
+      !l.log_id.trim() ||
+      typeof l.target_id !== 'string' ||
+      !l.target_id.trim() ||
+      typeof l.reviewed_at !== 'string'
+    ) {
+      throw new Error(`备份文件中第 ${i + 1} 条复习记录格式无效`);
+    }
+  }
+
+  const normalizedBookmarks: BookmarkRecord[] = (data.bookmarks ?? []).map((b, idx) => {
     if (typeof b === 'string') {
+      if (!b.trim()) {
+        throw new Error(`备份文件中第 ${idx + 1} 条收藏记录无效`);
+      }
       const targetType = b.startsWith('s_')
         ? 'sense'
         : b.startsWith('sent_')
@@ -94,6 +144,15 @@ export function validateAndNormalizeBackup(raw: unknown): ParsedBackupResult {
         created_at: fallbackCreatedAt,
       };
     }
+    if (
+      !b ||
+      typeof b !== 'object' ||
+      !VALID_BOOKMARK_TYPES.has(b.target_type) ||
+      typeof b.target_id !== 'string' ||
+      !b.target_id.trim()
+    ) {
+      throw new Error(`备份文件中第 ${idx + 1} 条收藏记录格式无效`);
+    }
     return {
       target_type: b.target_type,
       target_id: b.target_id,
@@ -102,11 +161,23 @@ export function validateAndNormalizeBackup(raw: unknown): ParsedBackupResult {
     };
   });
 
+  const normalizedReadPassages =
+    data.read_passages !== undefined
+      ? Array.from(
+          new Set(
+            data.read_passages.filter(
+              (id): id is string => typeof id === 'string' && id.trim().length > 0
+            )
+          )
+        )
+      : undefined;
+
   return {
     backup: data as BackupV1,
     normalizedSenseStates,
     normalizedDrillStates,
     normalizedBookmarks,
+    normalizedReadPassages,
   };
 }
 
@@ -120,6 +191,7 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
     database.installed_packs.toArray(),
   ]);
 
+  const readPassages = getReadPassageIds();
   return {
     schema_version: 1,
     exported_at: new Date().toISOString(),
@@ -154,6 +226,7 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
     drill_states,
     review_logs,
     bookmarks,
+    ...(readPassages.length > 0 ? { read_passages: readPassages } : {}),
     installed_packs,
   };
 }
@@ -189,7 +262,13 @@ export async function importBackup(
   const mode = options.mode ?? 'smart_merge';
   const overwriteSettings = options.overwriteSettings ?? mode === 'replace_all';
   const parsed = validateAndNormalizeBackup(raw);
-  const { backup, normalizedSenseStates, normalizedDrillStates, normalizedBookmarks } = parsed;
+  const {
+    backup,
+    normalizedSenseStates,
+    normalizedDrillStates,
+    normalizedBookmarks,
+    normalizedReadPassages,
+  } = parsed;
 
   await database.transaction(
     'rw',
@@ -307,6 +386,14 @@ export async function importBackup(
   );
 
   const localPacks: InstalledPack[] = await database.installed_packs.toArray();
+  if (normalizedReadPassages !== undefined) {
+    if (mode === 'replace_all') {
+      setReadPassageIds(normalizedReadPassages);
+    } else {
+      const merged = Array.from(new Set([...getReadPassageIds(), ...normalizedReadPassages]));
+      setReadPassageIds(merged);
+    }
+  }
   const localPackIds = new Set(localPacks.map((p) => p.pack_id));
   const missingPackIds = (backup.installed_packs ?? [])
     .map((p) => p.pack_id)

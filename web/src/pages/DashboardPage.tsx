@@ -159,14 +159,21 @@ export function DashboardPage() {
   };
 
   const handleToggleMixedModule = async (mod: MixedSessionModule) => {
-    if ((mod === 'translation_drill' || mod === 'culture_drill') && !v2Installed) {
-      await handleInstallV2();
-      return;
+    const isV2Mod = mod === 'translation_drill' || mod === 'culture_drill';
+    const isV1Mod = mod === 'punctuation_drill' || mod === 'dictation_drill';
+    if (isV2Mod && !v2Installed) {
+      const ok = await handleInstallV2();
+      if (!ok) return;
+    } else if (isV1Mod && !v1Installed) {
+      const ok = await handleInstallV1();
+      if (!ok) return;
     }
     const cur = await ensureDefaultSettings(db);
     const prev = cur.mixedSessionModules ?? ['vocab_core'];
     let next: MixedSessionModule[];
     if (prev.includes(mod)) {
+      if (isV2Mod && !v2Installed) return;
+      if (isV1Mod && !v1Installed) return;
       if (prev.length === 1) return; // Always keep at least 1 module selected
       next = prev.filter((m) => m !== mod);
     } else {
@@ -186,27 +193,31 @@ export function DashboardPage() {
     });
   };
 
-  const handleInstallV2 = async () => {
-    if (!v2RegistryItem || downloadingV2) return;
+  const handleInstallV2 = async (): Promise<boolean> => {
+    if (!v2RegistryItem || downloadingV2) return false;
     setDownloadingV2(true);
     setV2Error(null);
     try {
       await installPack(v2RegistryItem);
+      return true;
     } catch (err) {
       setV2Error(err instanceof Error ? err.message : String(err));
+      return false;
     } finally {
       setDownloadingV2(false);
     }
   };
 
-  const handleInstallV1 = async () => {
-    if (!v1RegistryItem || downloadingV2) return;
+  const handleInstallV1 = async (): Promise<boolean> => {
+    if (!v1RegistryItem || downloadingV2) return false;
     setDownloadingV2(true);
     setV2Error(null);
     try {
       await installPack(v1RegistryItem);
+      return true;
     } catch (err) {
       setV2Error(err instanceof Error ? err.message : String(err));
+      return false;
     } finally {
       setDownloadingV2(false);
     }
@@ -298,7 +309,7 @@ export function DashboardPage() {
             <div className="flex items-center gap-2 min-w-0">
               <CalendarClock className="w-4 h-4 text-[var(--sd-primary)] shrink-0" />
               <span className="font-semibold text-[var(--sd-text-primary)] truncate">
-                距离{examCountdown.goal.label}
+                距离{examCountdown.goal.label.trim() || '考试目标'}
               </span>
             </div>
             <span className="font-bold text-[var(--sd-primary)] tabular-nums shrink-0">
@@ -414,9 +425,11 @@ export function DashboardPage() {
                   style={{ borderRadius: 'var(--sd-radius-md)' }}
                 >
                   <div className="text-[11px] text-[var(--sd-text-muted)]">今日新学配额</div>
-                  <div className="text-xl font-bold tabular-nums mt-0.5 flex items-baseline gap-1">
-                    <span>{settings?.dailyNewLimit ?? 15}</span>
-                    <span className="text-[10px] font-normal text-[var(--sd-text-muted)]">可调</span>
+                  <div className="text-xl font-bold tabular-nums mt-0.5 flex items-baseline gap-1.5 flex-wrap">
+                    <span>{queueData?.stats.newRemaining ?? 0}</span>
+                    <span className="text-[10px] font-normal text-[var(--sd-text-muted)] whitespace-nowrap">
+                      上限 {settings?.dailyNewLimit ?? 15} · 可调
+                    </span>
                   </div>
                 </button>
                 <div
@@ -463,7 +476,11 @@ export function DashboardPage() {
                 <div className="flex flex-wrap gap-2">
                   {MIXED_MODULE_OPTIONS.map((opt) => {
                     const checked = mixedModules.includes(opt.id);
-                    const needsDownload = Boolean(opt.needsV2 && !v2Installed);
+                    const needsDownload = Boolean(
+                      (opt.needsV2 && !v2Installed) ||
+                        ((opt.id === 'punctuation_drill' || opt.id === 'dictation_drill') &&
+                          !v1Installed)
+                    );
                     return (
                       <button
                         key={opt.id}

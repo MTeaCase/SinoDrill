@@ -191,6 +191,7 @@ export function StudyPage() {
   const [examTotalAvailable, setExamTotalAvailable] = useState<number | null>(null);
   const [examPackInstalled, setExamPackInstalled] = useState<boolean>(true);
   const [reloadingExamPack, setReloadingExamPack] = useState(false);
+  const [examInstallError, setExamInstallError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [retryToast, setRetryToast] = useState(false);
   const sessionGenRef = useRef(0);
@@ -306,6 +307,7 @@ export function StudyPage() {
     setQuestion(null);
     setExamTotalAvailable(null);
     setExamPackInstalled(true);
+    setExamInstallError(null);
     setAutoSwitchedToGrammar(false);
     setSelectedChoice(null);
     setHasSubmitted(false);
@@ -762,6 +764,8 @@ export function StudyPage() {
 
   const hasPinyinData = useMemo(() => questionHasPinyinData(question), [question]);
 
+  const showFsrsRatingBar = settings?.showFsrsRatingBar ?? false;
+
   // Desktop keyboard shortcuts: 1-4 / A-D, H, P, R, B, Enter/Space
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -786,7 +790,7 @@ export function StudyPage() {
           void handleAdvanceNext();
           return;
         }
-        if (key >= '1' && key <= '4') {
+        if (showFsrsRatingBar && key >= '1' && key <= '4') {
           e.preventDefault();
           setChosenRating(Number(key) as NumericRating);
           return;
@@ -893,6 +897,7 @@ export function StudyPage() {
     isTransitioning,
     question,
     hasSubmitted,
+    showFsrsRatingBar,
     usedHint,
     hasPinyinData,
     drillSubmitMeta.canSubmit,
@@ -904,13 +909,20 @@ export function StudyPage() {
 
   const handleInstallExamPackFallback = async (packId = EXTRA_EXAM_PACK_ID) => {
     setReloadingExamPack(true);
+    setExamInstallError(null);
     try {
-      await refreshRegistry();
-      const target = (registry?.packs ?? []).find((p) => p.pack_id === packId);
-      if (target) {
-        await installPack(target);
+      const latestRegistry = await refreshRegistry();
+      const target = (latestRegistry?.packs ?? []).find((p) => p.pack_id === packId);
+      if (!target) {
+        setExamInstallError('未在资源目录中找到该专项包，请稍后重试。');
+        return;
       }
+      await installPack(target);
       setReloadNonce((n) => n + 1);
+    } catch (err) {
+      setExamInstallError(
+        err instanceof Error ? `下载失败：${err.message}` : '下载失败，请检查网络后重试。'
+      );
     } finally {
       setReloadingExamPack(false);
     }
@@ -958,7 +970,6 @@ export function StudyPage() {
     navigate(qs ? `/study?${qs}` : '/study');
   };
 
-  const showFsrsRatingBar = settings?.showFsrsRatingBar ?? false;
   const activeScopePref: ExamScopePref =
     activeTopTab !== 'vocab'
       ? settings?.examScopes?.[activeTopTab] ?? { stage: 'auto', scope: 'all' }
@@ -1255,6 +1266,11 @@ export function StudyPage() {
               {reloadingExamPack ? '正在下载…' : `一键下载扩展包${v2SizeLabel}`}
             </button>
           ) : null}
+          {examInstallError && (
+            <p className="text-xs text-[var(--sd-error)] bg-[var(--sd-error-bg)] border border-[var(--sd-error)]/30 px-3 py-2 rounded-lg max-w-sm">
+              {examInstallError}
+            </p>
+          )}
           {isScopedEmpty ? (
             <div className="flex flex-wrap justify-center gap-2.5">
               <button
@@ -1815,11 +1831,27 @@ export function StudyPage() {
                     showPinyin={showPinyin}
                   />
                 </p>
-                <div className="text-xs text-[var(--sd-text-muted)] flex items-center gap-2">
-                  <span>《{question.sentenceA.source.work}》</span>
-                  <span className="px-1.5 py-0.5 rounded bg-[var(--sd-surface-variant)]">
-                    {question.sentenceA.source.is_textbook ? '课内' : '课外'}
-                  </span>
+                <div className="text-xs text-[var(--sd-text-muted)] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span>《{question.sentenceA.source.work}》</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[var(--sd-surface-variant)]">
+                      {question.sentenceA.source.is_textbook ? '课内' : '课外'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handlePlayTts(
+                        question.sentenceA.text,
+                        question.sentenceA.tts_text,
+                        question.sentenceA.audio_key
+                      )
+                    }
+                    className="inline-flex items-center gap-1 text-[var(--sd-primary)]"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    朗读句①
+                  </button>
                 </div>
                 {hasSubmitted && (() => {
                   const tr = formatTranslationDisplay(question.sentenceA.translation);
@@ -1863,15 +1895,15 @@ export function StudyPage() {
                       type="button"
                       onClick={() =>
                         handlePlayTts(
-                          question.sentenceA.text,
-                          question.sentenceA.tts_text,
-                          question.sentenceA.audio_key
+                          question.sentenceB.text,
+                          question.sentenceB.tts_text,
+                          question.sentenceB.audio_key
                         )
                       }
                       className="inline-flex items-center gap-1 text-[var(--sd-primary)]"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
-                      朗读
+                      朗读句②
                     </button>
                     {hasSubmitted && (
                       <Link
@@ -2058,7 +2090,7 @@ export function StudyPage() {
         {/* MODE 4: Classical Punctuation */}
         {question.mode === 'punctuation_drill' && (
           <PunctuationDrillCard
-            key={question.drill.drill_id}
+            key={`${cursor}:${question.drill.drill_id}`}
             drill={question.drill}
             subMode={punctSubMode}
             onSubModeChange={setPunctSubMode}
@@ -2087,7 +2119,7 @@ export function StudyPage() {
         {/* MODE 5: Dual-Mode Contextual Dictation */}
         {question.mode === 'dictation_drill' && (
           <DictationDrillCard
-            key={question.drill.drill_id}
+            key={`${cursor}:${question.drill.drill_id}`}
             drill={question.drill}
             subMode={dictationSubMode}
             onSubModeChange={setDictationSubMode}
@@ -2115,7 +2147,7 @@ export function StudyPage() {
         {/* MODE 6: Scoring-Point Sentence Translation */}
         {question.mode === 'translation_drill' && (
           <TranslationDrillCard
-            key={question.drill.drill_id}
+            key={`${cursor}:${question.drill.drill_id}`}
             drill={question.drill}
             subMode={transSubMode}
             onSubModeChange={setTransSubMode}
@@ -2127,6 +2159,7 @@ export function StudyPage() {
             onToggleBookmark={() => void handleToggleBookmark()}
             hideBookmarkButton
             hasSubmitted={hasSubmitted}
+            getElapsedMs={getElapsedMs}
             hideInternalSubmit
             submitRef={drillSubmitRef}
             hintRef={drillHintRef}
@@ -2145,7 +2178,7 @@ export function StudyPage() {
         {/* MODE 7: Ancient Cultural Knowledge */}
         {question.mode === 'culture_drill' && (
           <CultureDrillCard
-            key={question.drill.drill_id}
+            key={`${cursor}:${question.drill.drill_id}`}
             drill={question.drill}
             showPinyin={showPinyin}
             onTogglePinyin={() => setShowPinyin((v) => !v)}
@@ -2155,6 +2188,7 @@ export function StudyPage() {
             onToggleBookmark={() => void handleToggleBookmark()}
             hideBookmarkButton
             hasSubmitted={hasSubmitted}
+            getElapsedMs={getElapsedMs}
             hintRef={drillHintRef}
             chooseRef={drillCultureChooseRef}
             onSubmit={(res) => {

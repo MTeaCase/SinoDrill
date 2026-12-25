@@ -32,6 +32,7 @@ interface CultureDrillCardProps {
   onToggleBookmark: () => void;
   hideBookmarkButton?: boolean;
   hasSubmitted?: boolean;
+  getElapsedMs?: () => number;
   onSubmit: (result: CultureDrillSubmitResult) => void;
   hintRef?: MutableRefObject<(() => void) | null>;
   chooseRef?: MutableRefObject<((key: 'A' | 'B' | 'C' | 'D') => void) | null>;
@@ -48,6 +49,7 @@ export function CultureDrillCard({
   onToggleBookmark,
   hideBookmarkButton = false,
   hasSubmitted,
+  getElapsedMs,
   onSubmit,
   hintRef,
   chooseRef,
@@ -74,7 +76,7 @@ export function CultureDrillCard({
     if (submitted || disabled) return;
     const option = drill.options.find((o) => o.key === key);
     if (!option) return;
-    const elapsedMs = Date.now() - startMs;
+    const elapsedMs = getElapsedMs ? getElapsedMs() : Date.now() - startMs;
     const graded = gradeCultureDrill({
       isCorrectOption: option.is_correct,
       usedHint: hintShown,

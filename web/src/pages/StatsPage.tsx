@@ -58,6 +58,20 @@ export function StatsPage() {
   const cultDrills = useLiveQuery(() => db.culture_drills.toArray(), []);
   const mistakeData = useLiveQuery(() => loadMistakeNotebookData(), []);
 
+  const isHydrating =
+    senseStates === undefined ||
+    drillStates === undefined ||
+    reviewLogs === undefined ||
+    bookmarks === undefined ||
+    coreEntries === undefined ||
+    allSenses === undefined ||
+    grammarDrills === undefined ||
+    punctDrills === undefined ||
+    dictDrills === undefined ||
+    transDrills === undefined ||
+    cultDrills === undefined ||
+    mistakeData === undefined;
+
   const coreEntryIds = useMemo(
     () => new Set((coreEntries ?? []).map((e) => e.entry_id)),
     [coreEntries]
@@ -160,6 +174,18 @@ export function StatsPage() {
       </header>
 
       <main className="px-4 py-4 space-y-5">
+        {isHydrating ? (
+          <div className="space-y-4 animate-pulse">
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="h-20 bg-[var(--sd-surface-variant)] rounded-xl" />
+              <div className="h-20 bg-[var(--sd-surface-variant)] rounded-xl" />
+              <div className="h-20 bg-[var(--sd-surface-variant)] rounded-xl" />
+            </div>
+            <div className="h-44 bg-[var(--sd-surface-variant)] rounded-xl" />
+            <div className="h-36 bg-[var(--sd-surface-variant)] rounded-xl" />
+          </div>
+        ) : (
+        <>
         {/* Metric Cards */}
         <section className="grid grid-cols-3 gap-2.5">
           <div
@@ -593,6 +619,8 @@ export function StatsPage() {
             </div>
           )}
         </section>
+        </>
+        )}
       </main>
     </AppShell>
   );

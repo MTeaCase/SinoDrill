@@ -557,6 +557,7 @@ function CultureLearnPanel() {
         targetType: 'drill',
         targetId: card.drill_id,
         action,
+        onlyIfNew: true,
       });
       if (cursor + 1 < drills.length) {
         setCursor((c) => c + 1);

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -34,6 +34,15 @@ export function BookmarksPage() {
   const [filter, setFilter] = useState<BookmarkFilter>('all');
   const [flashcardIdx, setFlashcardIdx] = useState<number | null>(null);
   const [flashcardFlipped, setFlashcardFlipped] = useState(false);
+
+  useEffect(() => {
+    if (flashcardIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFlashcardIdx(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [flashcardIdx]);
 
   const bookmarks = useLiveQuery(() => db.bookmarks.orderBy('created_at').reverse().toArray(), []);
   const entries = useLiveQuery(() => db.entries.toArray(), []);
@@ -305,7 +314,10 @@ export function BookmarksPage() {
 
       {/* Lightweight Flashcard Flip Self-Check Modal for all & reference-only vocab */}
       {flashcardIdx !== null && flashcardDeck[flashcardIdx] && (
-        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4"
+          onClick={() => setFlashcardIdx(null)}
+        >
           {(() => {
             const card = flashcardDeck[flashcardIdx];
             return (
@@ -313,7 +325,9 @@ export function BookmarksPage() {
                 className="bg-[var(--sd-surface)] border border-[var(--sd-border)] max-w-md w-full p-5 space-y-4"
                 style={{ borderRadius: 'var(--sd-radius-lg)' }}
                 role="dialog"
+                aria-modal="true"
                 aria-label="收藏生词字卡自测"
+                onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">

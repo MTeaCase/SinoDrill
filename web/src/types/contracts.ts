@@ -594,5 +594,6 @@ export interface BackupV1 {
   drill_states: Array<Omit<DrillFsrsState, 'learning_steps'> & { learning_steps?: number }>;
   review_logs: ReviewLogRecord[];
   bookmarks: Array<BookmarkRecord | string>;
+  read_passages?: string[];
   installed_packs: InstalledPack[];
 }

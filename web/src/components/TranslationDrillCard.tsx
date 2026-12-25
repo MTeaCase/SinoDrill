@@ -42,6 +42,7 @@ interface TranslationDrillCardProps {
   onToggleBookmark: () => void;
   hideBookmarkButton?: boolean;
   hasSubmitted?: boolean;
+  getElapsedMs?: () => number;
   onSubmit: (result: TranslationDrillSubmitResult) => void;
   hideInternalSubmit?: boolean;
   submitRef?: MutableRefObject<(() => void) | null>;
@@ -62,6 +63,7 @@ export function TranslationDrillCard({
   onToggleBookmark,
   hideBookmarkButton = false,
   hasSubmitted,
+  getElapsedMs,
   onSubmit,
   hideInternalSubmit = false,
   submitRef,
@@ -166,7 +168,7 @@ export function TranslationDrillCard({
 
   const handleSubmit = () => {
     if (submitted || disabled) return;
-    const elapsedMs = Date.now() - startMs;
+    const elapsedMs = getElapsedMs ? getElapsedMs() : Date.now() - startMs;
 
     if (subMode === 'blanks') {
       if (!allBlanksSelected) return;
@@ -563,7 +565,9 @@ export function TranslationDrillCard({
           className={`p-3 border text-xs font-semibold flex items-center gap-2 ${
             lastResult.isCorrect
               ? 'bg-[var(--sd-success-bg)]/55 border-[var(--sd-success)] text-[var(--sd-success)]'
-              : 'bg-[var(--sd-error-bg)]/55 border-[var(--sd-error)] text-[var(--sd-error)]'
+              : lastResult.rating === 2
+                ? 'bg-[var(--sd-warning-bg)]/65 border-[var(--sd-warning)] text-[var(--sd-warning)]'
+                : 'bg-[var(--sd-error-bg)]/55 border-[var(--sd-error)] text-[var(--sd-error)]'
           }`}
           style={{ borderRadius: 'var(--sd-radius-md)' }}
         >
@@ -571,6 +575,11 @@ export function TranslationDrillCard({
             <>
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>自评通过，已计入复习安排</span>
+            </>
+          ) : lastResult.rating === 2 ? (
+            <>
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>基本掌握，仍有遗漏项，已安排较短间隔复习</span>
             </>
           ) : (
             <>

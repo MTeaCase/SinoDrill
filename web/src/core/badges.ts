@@ -143,6 +143,16 @@ export function recordReadPassage(passageId: string): void {
   }
 }
 
+export function setReadPassageIds(ids: string[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const clean = Array.from(new Set(ids.filter((x) => typeof x === 'string' && x.trim().length > 0)));
+    window.localStorage.setItem(READ_PASSAGES_STORAGE_KEY, JSON.stringify(clean));
+  } catch {
+    // Ignore
+  }
+}
+
 export function getReadPassageIds(): string[] {
   if (typeof window === 'undefined') return [];
   try {

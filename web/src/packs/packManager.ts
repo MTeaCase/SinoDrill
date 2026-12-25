@@ -31,12 +31,30 @@ export const EXTRA_EXAM_V2_PACK_ID = 'extra-exam-v2';
 export const DEFAULT_PACK_CDN_BASE_URL = 'https://sinodrill-cdn.mteacase.dpdns.org/packs';
 const LARGE_PACK_BYTES_THRESHOLD = 8 * 1024 * 1024;
 
-async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url);
+export async function computeSha256Hex(buffer: ArrayBuffer): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', buffer);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function fetchVerifiedJson<T>(
+  url: string,
+  expectedSha256?: string,
+  fetchImpl: typeof fetch = fetch
+): Promise<T> {
+  const response = await fetchImpl(url);
   if (!response.ok) {
-    throw new Error(`下载失败 (${response.status}): ${url}`);
+    throw new Error(`下载失败 (${response.status})`);
   }
-  return (await response.json()) as T;
+  const buffer = await response.arrayBuffer();
+  if (expectedSha256 && expectedSha256.trim()) {
+    const actual = await computeSha256Hex(buffer);
+    const expected = expectedSha256.trim().toLowerCase();
+    if (actual !== expected) {
+      throw new Error(`文件完整性校验未通过（期望 ${expected.slice(0, 8)}，实际 ${actual.slice(0, 8)}）`);
+    }
+  }
+  const text = new TextDecoder('utf-8').decode(buffer);
+  return JSON.parse(text) as T;
 }
 
 async function mapConcurrent<T, R>(
@@ -113,11 +131,14 @@ export function resolvePackUrl(baseUrl: string | undefined, relativeOrAbsolute: 
   return `${effectiveBase}/${cleanRel}`;
 }
 
-export async function fetchPackRegistry(baseUrl?: string): Promise<PackRegistry> {
+export async function fetchPackRegistry(
+  baseUrl?: string,
+  fetchImpl: typeof fetch = fetch
+): Promise<PackRegistry> {
   const primaryUrl = resolvePackUrl(baseUrl, 'registry.json');
-  const res = await fetch(primaryUrl);
+  const res = await fetchImpl(primaryUrl);
   if (!res.ok) {
-    throw new Error(`无法加载数据包索引 registry.json (${res.status}): ${primaryUrl}`);
+    throw new Error(`无法获取资源目录（${res.status}）`);
   }
   return (await res.json()) as PackRegistry;
 }
@@ -234,7 +255,8 @@ export async function installOrUpdatePack(
   database: SinoDrillDB,
   registryItem: RegistryPackItem,
   baseUrl?: string,
-  onProgress?: (p: InstallProgress) => void
+  onProgress?: (p: InstallProgress) => void,
+  fetchImpl: typeof fetch = fetch
 ): Promise<PackManifest> {
   const candidateBases = getPackBaseUrlsForItem(registryItem, baseUrl);
   let activeBase = candidateBases[0];
@@ -246,13 +268,17 @@ export async function installOrUpdatePack(
     phase: 'manifest',
     completedShards: 0,
     totalShards: 1,
-    currentFile: 'manifest.json',
+    currentFile: '清单文件',
   });
 
   for (const candidate of candidateBases) {
     try {
       const manifestUrl = resolvePackUrl(candidate, registryItem.manifest_url);
-      manifest = await fetchJson<PackManifest>(manifestUrl);
+      manifest = await fetchVerifiedJson<PackManifest>(
+        manifestUrl,
+        registryItem.manifest_sha256,
+        fetchImpl
+      );
       activeBase = candidate;
       break;
     } catch (err) {
@@ -261,7 +287,7 @@ export async function installOrUpdatePack(
   }
 
   if (!manifest) {
-    throw manifestError ?? new Error(`无法加载包清单 ${registryItem.pack_id}`);
+    throw manifestError ?? new Error(`无法获取数据包清单（${registryItem.title}）`);
   }
 
   // Check dependencies
@@ -308,7 +334,7 @@ export async function installOrUpdatePack(
     for (const baseCandidate of orderedBases) {
       try {
         const shardUrl = resolvePackUrl(baseCandidate, `${packDirPrefix}/${shard.file}`);
-        parsed = await fetchJson<unknown>(shardUrl);
+        parsed = await fetchVerifiedJson<unknown>(shardUrl, shard.sha256, fetchImpl);
         lastErr = null;
         break;
       } catch (err) {

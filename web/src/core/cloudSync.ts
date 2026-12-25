@@ -125,7 +125,22 @@ function canonicalizeProgress(backup: BackupV1) {
     bookmarks: sortBy(backup.bookmarks, (b) =>
       typeof b === 'string' ? b : `${b.target_type}:${b.target_id}`
     ),
+    read_passages: sortBy(backup.read_passages ?? [], (id) => id),
   };
+}
+
+function stableJson(value: unknown): string {
+  if (Array.isArray(value)) {
+    return `[${value.map(stableJson).join(',')}]`;
+  }
+  if (value && typeof value === 'object') {
+    const obj = value as Record<string, unknown>;
+    const keys = Object.keys(obj)
+      .filter((k) => obj[k] !== undefined)
+      .sort();
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${stableJson(obj[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
 }
 
 export async function computeBackupProgressHash(backup: BackupV1): Promise<string> {
@@ -389,15 +404,23 @@ export async function syncWithCloud(
     };
   }
 
-  // status === 'merged': check whether merged progress differs from remote progress
+  // status === 'merged': check whether merged progress AND settings differ from remote
   const mergedLocal = await exportBackup(database);
-  const [mergedProgressHash, remoteProgressHash, mergedStateHash] = await Promise.all([
+  const [
+    mergedProgressHash,
+    remoteProgressHash,
+    mergedSettingsHash,
+    remoteSettingsHash,
+    mergedStateHash,
+  ] = await Promise.all([
     computeBackupProgressHash(mergedLocal),
     computeBackupProgressHash(pullRes.remoteBackup),
+    sha256Text(stableJson(mergedLocal.settings)),
+    sha256Text(stableJson(pullRes.remoteBackup.settings)),
     computeBackupStateHash(mergedLocal),
   ]);
 
-  if (mergedProgressHash === remoteProgressHash) {
+  if (mergedProgressHash === remoteProgressHash && mergedSettingsHash === remoteSettingsHash) {
     saveRemoteSyncMeta({ contentHash: mergedStateHash }, storage);
     return {
       action: 'pulled_only',

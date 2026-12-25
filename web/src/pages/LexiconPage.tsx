@@ -78,6 +78,15 @@ export function LexiconPage() {
   const [limit, setLimit] = useState(initialLimit);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => loadRecentSearches());
   const [confirmUninstallExtra, setConfirmUninstallExtra] = useState(false);
+
+  useEffect(() => {
+    if (!confirmUninstallExtra) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setConfirmUninstallExtra(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [confirmUninstallExtra]);
   const [dictError, setDictError] = useState<string | null>(null);
   const [dictBusy, setDictBusy] = useState(false);
 
@@ -363,8 +372,8 @@ export function LexiconPage() {
                 </div>
                 <p className="text-xs text-[var(--sd-text-secondary)]">
                   {isExtraInstalled
-                    ? '含万字《说文》原文/段注与 11 册课下注释聚合，严格隔离，不污染 FSRS 刷题队列。'
-                    : `按需 CDN 下载（${extraSizeMb} MB），支持全库秒查与课文点字即查，不进入 FSRS 刷题队列。`}
+                    ? '含万字《说文》原文/段注与 11 册课下注释聚合，严格隔离，不混入每日刷题队列。'
+                    : `按需下载（${extraSizeMb} MB），支持全库查词与课文点字即查，不进入每日刷题队列。`}
                 </p>
                 {dictError && (
                   <p className="text-xs text-[var(--sd-error)]">{dictError}</p>
@@ -541,14 +550,21 @@ export function LexiconPage() {
 
       {/* Uninstall Confirmation Modal */}
       {confirmUninstallExtra && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={() => setConfirmUninstallExtra(false)}
+        >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="确认卸载《说文》全库扩展词典"
             className="bg-[var(--sd-surface)] border border-[var(--sd-border)] max-w-sm w-full p-5 space-y-3"
             style={{ borderRadius: 'var(--sd-radius-lg)' }}
+            onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-base font-bold">卸载《说文》全库扩展词典？</h2>
             <p className="text-xs text-[var(--sd-text-secondary)] leading-relaxed">
-              卸载后将释放约 {extraSizeMb} MB 本地 IndexedDB 存储；核心 274 考纲词库、您的 FSRS 学习进度和收藏记录均完全保留，随时可重新下载。
+              卸载后将释放约 {extraSizeMb} MB 本地存储空间；核心 274 考纲词库、您的学习进度和收藏记录均完全保留，随时可重新下载。
             </p>
             <div className="flex justify-end gap-2 pt-1">
               <button
@@ -561,7 +577,7 @@ export function LexiconPage() {
               <button
                 type="button"
                 onClick={() => void handleUninstallExtra()}
-                className="px-3.5 py-2 text-xs bg-[var(--sd-error)] text-white rounded font-semibold"
+                className="px-3.5 py-2 text-xs bg-[var(--sd-error)] text-[var(--sd-on-error)] rounded font-semibold"
               >
                 确认卸载
               </button>

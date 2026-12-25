@@ -141,6 +141,13 @@ export function PassageReaderPage() {
     }
   }, [passage?.passage_id]);
 
+  useEffect(() => {
+    setRevealedClozeKeys(new Set());
+    setBackgroundExpanded(false);
+    setTtsNotice(false);
+    setLookupSheet(null);
+  }, [passageId]);
+
   const sameVolumePassages = useLiveQuery(
     () =>
       passage

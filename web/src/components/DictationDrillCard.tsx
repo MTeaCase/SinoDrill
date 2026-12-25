@@ -511,7 +511,7 @@ export function DictationDrillCard({
                       命中必考易错字错写：{diffResult.missedErrorProneBlanks.join('、')}
                     </span>
                     <span className="block text-[11px] mt-0.5">
-                      中高考默写规定一字之差该空零分，已自动建议「重来 (Again)」。
+                      中高考默写规定一字之差该空零分，已自动建议「重来」。
                     </span>
                   </div>
                 </div>

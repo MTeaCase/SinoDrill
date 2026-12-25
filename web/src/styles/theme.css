@@ -52,6 +52,7 @@
   --sd-warning: #9A6316;
   --sd-warning-bg: #FBF0DA;
   --sd-error: #B42318;
+  --sd-on-error: #FFFFFF;
   --sd-error-bg: #FCE4E2;
   --sd-info: #2C5282;
   --sd-info-bg: #E4EEF8;
@@ -96,6 +97,7 @@
   --sd-warning: #E6B35A;
   --sd-warning-bg: #3D2F16;
   --sd-error: #F27970;
+  --sd-on-error: #1F1210;
   --sd-error-bg: #45201D;
   --sd-info: #7FB2E6;
   --sd-info-bg: #1D3147;
@@ -140,6 +142,7 @@
   --sd-warning: #B45309;
   --sd-warning-bg: #FEF3C7;
   --sd-error: #DC2626;
+  --sd-on-error: #FFFFFF;
   --sd-error-bg: #FEE2E2;
   --sd-info: #0369A1;
   --sd-info-bg: #E0F2FE;
@@ -184,6 +187,7 @@
   --sd-warning: #FBBF24;
   --sd-warning-bg: #3B2C11;
   --sd-error: #F87171;
+  --sd-on-error: #0E1014;
   --sd-error-bg: #421B1D;
   --sd-info: #38BDF8;
   --sd-info-bg: #123247;

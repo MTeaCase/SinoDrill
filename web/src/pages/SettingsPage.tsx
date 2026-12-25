@@ -38,7 +38,7 @@ import {
   syncWithCloud,
 } from '@/core/cloudSync';
 import { computeExamCountdown } from '@/core/mistakesAndCountdown';
-import { db } from '@/db/schema';
+import { db, ensureDefaultSettings } from '@/db/schema';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type { ExamGoal, ExamType, UserSettings } from '@/types/contracts';
 
@@ -99,7 +99,8 @@ export function SettingsPage() {
   }, []);
 
   const updateSetting = async (patch: Partial<UserSettings>) => {
-    await db.settings.update('user', patch);
+    const cur = await ensureDefaultSettings(db);
+    await db.settings.put({ ...cur, ...patch });
   };
 
   const applyExamPreset = async (examType: ExamType) => {
@@ -203,7 +204,7 @@ export function SettingsPage() {
           setMissingPackIds(res.summary.missingPackIds);
         }
         setSyncStatus(
-          `拉取合并成功：义项 ${res.summary.senseStatesCount} 条，语法题 ${res.summary.drillStatesCount} 条，日志 ${res.summary.reviewLogsCount} 条。`
+          `拉取合并成功：义项 ${res.summary.senseStatesCount} 条，专项题 ${res.summary.drillStatesCount} 条，日志 ${res.summary.reviewLogsCount} 条。`
         );
       }
     } catch (err) {
@@ -267,11 +268,11 @@ export function SettingsPage() {
       setStatusMessage(
         `导入成功（${
           importMode === 'smart_merge' ? '智能合并' : '完全覆盖'
-        }）：义项状态 ${summary.senseStatesCount} 条，语法题状态 ${summary.drillStatesCount} 条，日志 ${summary.reviewLogsCount} 条。`
+        }）：义项状态 ${summary.senseStatesCount} 条，专项题状态 ${summary.drillStatesCount} 条，日志 ${summary.reviewLogsCount} 条。`
       );
     } catch (err) {
       if (err instanceof SyntaxError) {
-        setErrorMessage('备份文件格式不正确，请确认选择的是有效的 JSON 备份文件。');
+        setErrorMessage('备份文件格式不正确，请确认选择的是有效的备份文件。');
       } else {
         setErrorMessage(err instanceof Error ? err.message : '导入失败，请稍后重试。');
       }
@@ -726,9 +727,9 @@ export function SettingsPage() {
           style={{ borderRadius: 'var(--sd-radius-lg)' }}
         >
           <div>
-            <h2 className="text-sm font-semibold">Web ↔ Android 跨端进度备份（JSON 文件）</h2>
+            <h2 className="text-sm font-semibold">跨端进度备份文件</h2>
             <p className="text-xs text-[var(--sd-text-muted)] mt-1">
-              导出 sinodrill-backup-v1.json，可在 Web 端与 Android 端无损互导；尚未安装的教材分册进度也会作为孤立状态安全保留。
+              导出离线备份文件，可在网页端与手机端之间无损互导；尚未安装的教材分册进度也会安全保留。
             </p>
           </div>
 
@@ -816,7 +817,11 @@ export function SettingsPage() {
           {missingPackIds.length > 0 && (
             <div className="p-3 text-xs bg-[var(--sd-warning-bg)] text-[var(--sd-warning)] rounded-lg flex items-center justify-between gap-2">
               <span>
-                备份包含尚未下载的分册（{missingPackIds.join(', ')}），对应进度已安全保存。
+                备份包含尚未下载的资源包（
+                {missingPackIds
+                  .map((id) => registry?.packs.find((p) => p.pack_id === id)?.title ?? '未安装分册')
+                  .join('、')}
+                ），对应进度已安全保存。
               </span>
               <button
                 type="button"

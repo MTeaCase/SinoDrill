@@ -41,11 +41,13 @@ function AppRoutes() {
         <div className="w-12 h-12 rounded-xl bg-[var(--sd-primary)] text-[var(--sd-on-primary)] font-reading text-2xl font-bold flex items-center justify-center">
           文
         </div>
-        <div className="text-base font-semibold font-reading">正在初始化 SinoDrill 离线词库…</div>
+        <div className="text-base font-semibold font-reading">正在准备离线文言词库…</div>
         <div className="text-xs text-[var(--sd-text-muted)] tabular-nums">
           {progress
-            ? `加载与导入中 (${progress.completedShards}/${progress.totalShards}) ${progress.currentFile ?? ''}`
-            : '正在加载 core-exam-v1 核心包…'}
+            ? progress.phase === 'committing'
+              ? '正在写入本地词库…'
+              : `正在下载基础词库（${progress.completedShards}/${progress.totalShards}）`
+            : '正在检查本地核心词库…'}
         </div>
       </div>
     );
