@@ -439,7 +439,7 @@ fun WordbooksScreenContent(
                                 color = colors.textPrimary
                             )
                             Text(
-                                text = "按需离线下载（R2 + EdgeOne CDN 优先），卸载保留学习记录",
+                                text = "按需离线下载，卸载后保留学习记录",
                                 fontSize = 11.sp,
                                 color = colors.textMuted
                             )

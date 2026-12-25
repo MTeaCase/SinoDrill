@@ -19,8 +19,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
 data class LearnUiState(
@@ -58,6 +61,9 @@ class LearnViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(LearnUiState())
     val uiState: StateFlow<LearnUiState> = _uiState.asStateFlow()
 
+    private val isSubmittingVocab = AtomicBoolean(false)
+    private val isSubmittingCulture = AtomicBoolean(false)
+
     init {
         viewModelScope.launch {
             val reg = runCatching { packRepository.loadBundledRegistry() }.getOrNull()
@@ -77,10 +83,14 @@ class LearnViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            preferences.settingsFlow.collectLatest {
-                refreshVocabGroup()
-                refreshCultureCategories()
-            }
+            preferences.settingsFlow
+                .map { it.activeWordbookId }
+                .distinctUntilChanged()
+                .collectLatest {
+                    _uiState.value = _uiState.value.copy(lastVocabGroupIds = emptyList())
+                    refreshVocabGroup()
+                    refreshCultureCategories()
+                }
         }
     }
 
@@ -110,21 +120,26 @@ class LearnViewModel @Inject constructor(
     fun learnVocabAction(action: String) {
         val state = _uiState.value
         val card = state.vocabCards.getOrNull(state.vocabIndex) ?: return
+        if (!isSubmittingVocab.compareAndSet(false, true)) return
         viewModelScope.launch {
-            studyRepository.commitStudyLearn("sense", card.sense.senseId, action)
-            val updatedLearnedIds = state.lastVocabGroupIds + card.sense.senseId
-            val nextIdx = state.vocabIndex + 1
-            if (nextIdx >= state.vocabCards.size) {
-                _uiState.value = _uiState.value.copy(
-                    vocabGroupFinished = true,
-                    lastVocabGroupIds = updatedLearnedIds.takeLast(5),
-                    toastMessage = if (action == "skip_familiar") "已标记熟悉" else "已加入明日复习"
-                )
-            } else {
-                _uiState.value = _uiState.value.copy(
-                    vocabIndex = nextIdx,
-                    lastVocabGroupIds = updatedLearnedIds.takeLast(5)
-                )
+            try {
+                studyRepository.commitStudyLearn("sense", card.sense.senseId, action)
+                val updatedLearnedIds = state.lastVocabGroupIds + card.sense.senseId
+                val nextIdx = state.vocabIndex + 1
+                if (nextIdx >= state.vocabCards.size) {
+                    _uiState.value = _uiState.value.copy(
+                        vocabGroupFinished = true,
+                        lastVocabGroupIds = updatedLearnedIds.takeLast(5),
+                        toastMessage = if (action == "skip_familiar") "已标记熟悉" else "已加入明日复习"
+                    )
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        vocabIndex = nextIdx,
+                        lastVocabGroupIds = updatedLearnedIds.takeLast(5)
+                    )
+                }
+            } finally {
+                isSubmittingVocab.set(false)
             }
         }
     }
@@ -167,21 +182,26 @@ class LearnViewModel @Inject constructor(
     fun learnCultureAction(action: String) {
         val state = _uiState.value
         val card = state.cultureCards.getOrNull(state.cultureIndex) ?: return
+        if (!isSubmittingCulture.compareAndSet(false, true)) return
         viewModelScope.launch {
-            studyRepository.commitStudyLearn("drill", card.drillId, action)
-            val updatedIds = state.lastCultureGroupIds + card.drillId
-            val nextIdx = state.cultureIndex + 1
-            if (nextIdx >= state.cultureCards.size) {
-                _uiState.value = _uiState.value.copy(
-                    cultureGroupFinished = true,
-                    lastCultureGroupIds = updatedIds.takeLast(5),
-                    toastMessage = if (action == "skip_familiar") "已标记熟悉" else "已加入明日复习"
-                )
-            } else {
-                _uiState.value = _uiState.value.copy(
-                    cultureIndex = nextIdx,
-                    lastCultureGroupIds = updatedIds.takeLast(5)
-                )
+            try {
+                studyRepository.commitStudyLearn("drill", card.drillId, action)
+                val updatedIds = state.lastCultureGroupIds + card.drillId
+                val nextIdx = state.cultureIndex + 1
+                if (nextIdx >= state.cultureCards.size) {
+                    _uiState.value = _uiState.value.copy(
+                        cultureGroupFinished = true,
+                        lastCultureGroupIds = updatedIds.takeLast(5),
+                        toastMessage = if (action == "skip_familiar") "已标记熟悉" else "已加入明日复习"
+                    )
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        cultureIndex = nextIdx,
+                        lastCultureGroupIds = updatedIds.takeLast(5)
+                    )
+                }
+            } finally {
+                isSubmittingCulture.set(false)
             }
         }
     }

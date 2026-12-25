@@ -44,6 +44,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -650,29 +651,36 @@ fun DashboardScreenContent(
             ) {
                 Text("调节每日练习配额", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
 
+                var draftNew by remember(state.dailyNewLimit) { mutableFloatStateOf(state.dailyNewLimit.toFloat()) }
+                var draftReview by remember(state.dailyReviewLimit) { mutableFloatStateOf(state.dailyReviewLimit.toFloat()) }
+                var draftPerMode by remember(state.dailyMixedExamPerMode) { mutableFloatStateOf(state.dailyMixedExamPerMode.toFloat()) }
+
                 Column {
-                    Text("每日新学上限：${state.dailyNewLimit} 题", fontSize = 13.sp, color = colors.textSecondary)
+                    Text("每日新学上限：${draftNew.toInt()} 题", fontSize = 13.sp, color = colors.textSecondary)
                     Slider(
-                        value = state.dailyNewLimit.toFloat(),
-                        onValueChange = { onSetDailyNewLimit(it.toInt()) },
+                        value = draftNew,
+                        onValueChange = { draftNew = it },
+                        onValueChangeFinished = { onSetDailyNewLimit(draftNew.toInt()) },
                         valueRange = 5f..80f,
                         colors = SliderDefaults.colors(thumbColor = colors.primary, activeTrackColor = colors.primary)
                     )
                 }
                 Column {
-                    Text("每日复习上限：${state.dailyReviewLimit} 题", fontSize = 13.sp, color = colors.textSecondary)
+                    Text("每日复习上限：${draftReview.toInt()} 题", fontSize = 13.sp, color = colors.textSecondary)
                     Slider(
-                        value = state.dailyReviewLimit.toFloat(),
-                        onValueChange = { onSetDailyReviewLimit(it.toInt()) },
+                        value = draftReview,
+                        onValueChange = { draftReview = it },
+                        onValueChangeFinished = { onSetDailyReviewLimit(draftReview.toInt()) },
                         valueRange = 20f..200f,
                         colors = SliderDefaults.colors(thumbColor = colors.primary, activeTrackColor = colors.primary)
                     )
                 }
                 Column {
-                    Text("综合模式每项专项穿插：${state.dailyMixedExamPerMode} 题", fontSize = 13.sp, color = colors.textSecondary)
+                    Text("综合模式每项专项穿插：${draftPerMode.toInt()} 题", fontSize = 13.sp, color = colors.textSecondary)
                     Slider(
-                        value = state.dailyMixedExamPerMode.toFloat(),
-                        onValueChange = { onSetDailyMixedExamPerMode(it.toInt()) },
+                        value = draftPerMode,
+                        onValueChange = { draftPerMode = it },
+                        onValueChangeFinished = { onSetDailyMixedExamPerMode(draftPerMode.toInt()) },
                         valueRange = 1f..15f,
                         colors = SliderDefaults.colors(thumbColor = colors.secondary, activeTrackColor = colors.secondary)
                     )

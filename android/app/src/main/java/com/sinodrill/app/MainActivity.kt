@@ -10,6 +10,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sinodrill.app.core.model.ColorMode
+import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.SinoDrillTheme
 import com.sinodrill.app.core.tts.TtsController
 import com.sinodrill.app.ui.navigation.PendingWidgetNav
@@ -41,8 +43,8 @@ class MainActivity : ComponentActivity() {
             val bootstrapState by mainViewModel.bootstrapState.collectAsStateWithLifecycle()
 
             SinoDrillTheme(
-                themeStyle = settings.themeStyle,
-                colorMode = settings.colorMode
+                themeStyle = settings?.themeStyle ?: ThemeStyle.PAPER,
+                colorMode = settings?.colorMode ?: ColorMode.SYSTEM
             ) {
                 SinoDrillAppRoot(
                     bootstrapState = bootstrapState,

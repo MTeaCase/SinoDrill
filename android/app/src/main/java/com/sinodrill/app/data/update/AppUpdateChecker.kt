@@ -23,6 +23,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.security.MessageDigest
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -100,9 +101,15 @@ class InAppUpdateSession(
                 )
                 launchInstallerOrPermission(apkFile, onLaunchIntent)
             }.onFailure { err ->
+                val raw = err.message.orEmpty()
+                val friendly = if (raw.any { it.code in 0x4E00..0x9FFF } && !raw.contains("HTTP") && !raw.contains("SHA-256")) {
+                    raw
+                } else {
+                    "更新包下载失败，请检查网络或改用浏览器下载"
+                }
                 _dialogState.value = _dialogState.value?.copy(
                     isDownloading = false,
-                    downloadError = err.message ?: "所有更新镜像下载失败"
+                    downloadError = friendly
                 )
             }
         }
@@ -161,7 +168,7 @@ class AppUpdateChecker @Inject constructor(
         fun formatApkSize(bytes: Long): String {
             if (bytes <= 0L) return ""
             val mb = bytes / (1024.0 * 1024.0)
-            return String.format("%.1f MB", mb)
+            return String.format(Locale.US, "%.1f MB", mb)
         }
     }
 
@@ -192,10 +199,10 @@ class AppUpdateChecker @Inject constructor(
                     .get()
                     .build()
                 okHttpClient.newCall(req).execute().use { res ->
-                    if (!res.isSuccessful) error("HTTP ${res.code}")
-                    val raw = res.body?.string()?.trim() ?: error("更新清单为空")
+                    if (!res.isSuccessful) error("更新服务暂时不可用")
+                    val raw = res.body?.string()?.trim() ?: error("更新信息为空")
                     if (raw.startsWith("<")) {
-                        error("更新清单响应为 HTML 页面，非 JSON")
+                        error("更新信息解析失败，请稍后重试")
                     }
                     manifest = json.decodeFromString<AppVersionManifest>(raw)
                 }
@@ -253,8 +260,8 @@ class AppUpdateChecker @Inject constructor(
                     .get()
                     .build()
                 okHttpClient.newCall(req).execute().use { res ->
-                    if (!res.isSuccessful) error("APK 下载失败 (HTTP ${res.code})")
-                    val body = res.body ?: error("APK 响应体为空")
+                    if (!res.isSuccessful) error("安装包下载失败，请稍后重试")
+                    val body = res.body ?: error("安装包内容为空")
                     val totalBytes = if (body.contentLength() > 0L) body.contentLength() else manifest.apkSizeBytes
                     val md = MessageDigest.getInstance("SHA-256")
                     var downloaded = 0L
@@ -288,14 +295,14 @@ class AppUpdateChecker @Inject constructor(
                     }
 
                     if (!checkedMagic || downloaded < 4L) {
-                        error("APK 文件为空或截断")
+                        error("安装包文件不完整，请重新下载")
                     }
                     if (manifest.apkSizeBytes > 0L && downloaded != manifest.apkSizeBytes) {
-                        error("APK 文件大小不一致（预期 ${manifest.apkSizeBytes}，实际 $downloaded）")
+                        error("安装包文件大小不一致，请重新下载")
                     }
                     val actualSha = md.digest().joinToString("") { "%02x".format(it) }
                     if (!actualSha.equals(manifest.apkSha256, ignoreCase = true)) {
-                        error("APK SHA-256 校验不匹配")
+                        error("文件完整性校验未通过")
                     }
                 }
 

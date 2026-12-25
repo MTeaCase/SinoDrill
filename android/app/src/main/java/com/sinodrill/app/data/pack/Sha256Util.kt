@@ -18,9 +18,7 @@ object Sha256Util {
         if (expectedSha256Hex != null) {
             val actual = md.digest().joinToString("") { "%02x".format(it) }
             if (!actual.equals(expectedSha256Hex, ignoreCase = true)) {
-                throw SecurityException(
-                    "SHA-256 校验失败：期望 $expectedSha256Hex，实际 $actual"
-                )
+                throw SecurityException("文件完整性校验未通过")
             }
         }
         return bytes

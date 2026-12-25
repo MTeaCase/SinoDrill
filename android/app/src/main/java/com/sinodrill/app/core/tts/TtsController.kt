@@ -40,6 +40,8 @@ class TtsController @Inject constructor(
     private var ttsInitialized = false
     private var ttsInitializing = false
     private var zhVoiceAvailable = false
+    @Volatile
+    private var isDestroyed = false
     private var pendingSpeak: Triple<String, Float, String>? = null
     private val triedEngines = mutableSetOf<String>()
 
@@ -67,6 +69,13 @@ class TtsController @Inject constructor(
     override fun onInit(status: Int) {
         ttsInitializing = false
         val engine = tts
+        if (isDestroyed) {
+            runCatching { engine?.shutdown() }
+            tts = null
+            ttsInitialized = false
+            pendingSpeak = null
+            return
+        }
         if (status == TextToSpeech.SUCCESS && engine != null) {
             runCatching {
                 engine.setAudioAttributes(
@@ -308,11 +317,16 @@ class TtsController @Inject constructor(
         _isSpeaking.value = false
     }
 
+    override fun onCreate(owner: LifecycleOwner) {
+        isDestroyed = false
+    }
+
     override fun onStop(owner: LifecycleOwner) {
         stop()
     }
 
     override fun onDestroy(owner: LifecycleOwner) {
+        isDestroyed = true
         stop()
         runCatching { tts?.shutdown() }
         tts = null

@@ -888,19 +888,31 @@ class StudyRepository private constructor(
                 .map { it.drillId }
                 .toHashSet()
             val unlearned = all.filter { it.drillId !in learnedIds }
-            (unlearned.ifEmpty { all }).take(groupLimit).map { it.toModel() }
+            unlearned.take(groupLimit).map { it.toModel() }
         }
 
+    /**
+     * Commits a v1.3.0 Learn-tab card action (`study_learn` bridge).
+     * Includes `onlyIfNew` protection: if the card already exists with `state != New` or `reps > 0`,
+     * it is left untouched so mastered stability/lapses are never reset.
+     *
+     * @return `true` if a new study_learn state and log were written, `false` if skipped.
+     */
     suspend fun commitStudyLearn(
         targetType: String,
         targetId: String,
         action: String = "learn_tomorrow"
-    ) = withContext(Dispatchers.IO) {
+    ): Boolean = withContext(Dispatchers.IO) {
         val now = Instant.now()
         val nowIso = now.toString()
         val nextSnap = fsrsEngine.buildStudyLearnSnapshot(now = now, action = action)
+        var committed = false
         database.withTransaction {
             if (targetType == "sense") {
+                val existing = stateDao.getSenseState(targetId)
+                if (existing != null && (existing.state != FsrsCardState.New.name || existing.reps > 0)) {
+                    return@withTransaction
+                }
                 stateDao.upsertSenseState(
                     SenseStateEntity(
                         senseId = targetId,
@@ -913,12 +925,16 @@ class StudyRepository private constructor(
                         scheduledDays = nextSnap.scheduledDays,
                         learningSteps = 0,
                         reps = nextSnap.reps,
-                        lapses = 0,
+                        lapses = existing?.lapses ?: 0,
                         lastReviewIso = nowIso,
-                        recentSentenceIdsJson = stateDao.getSenseState(targetId)?.recentSentenceIdsJson ?: "[]"
+                        recentSentenceIdsJson = existing?.recentSentenceIdsJson ?: "[]"
                     )
                 )
             } else {
+                val existing = stateDao.getDrillState(targetId)
+                if (existing != null && (existing.state != FsrsCardState.New.name || existing.reps > 0)) {
+                    return@withTransaction
+                }
                 stateDao.upsertDrillState(
                     DrillStateEntity(
                         drillId = targetId,
@@ -931,7 +947,7 @@ class StudyRepository private constructor(
                         scheduledDays = nextSnap.scheduledDays,
                         learningSteps = 0,
                         reps = nextSnap.reps,
-                        lapses = 0,
+                        lapses = existing?.lapses ?: 0,
                         lastReviewIso = nowIso
                     )
                 )
@@ -956,8 +972,12 @@ class StudyRepository private constructor(
                     reviewedAtIso = nowIso
                 )
             )
+            committed = true
         }
-        WidgetRefreshHelper.refreshAsync(context)
+        if (committed) {
+            WidgetRefreshHelper.refreshAsync(context)
+        }
+        committed
     }
 
     suspend fun countYesterdayStudyLearnDue(now: Instant = Instant.now()): Int =
@@ -1049,6 +1069,24 @@ class StudyRepository private constructor(
     suspend fun getEntriesWithDetailsMapCache(): Map<String, EntryEntity> = withContext(Dispatchers.IO) {
         contentDao.getEntriesByPack("core-exam-v1").associateBy { it.entryId }
     }
+
+    suspend fun getEntriesByIdsMap(entryIds: Collection<String>): Map<String, EntryEntity> =
+        withContext(Dispatchers.IO) {
+            val clean = entryIds.filter { it.isNotBlank() }.distinct()
+            if (clean.isEmpty()) return@withContext emptyMap()
+            clean.chunked(400)
+                .flatMap { contentDao.getEntriesByIds(it) }
+                .associateBy { it.entryId }
+        }
+
+    suspend fun getSensesByIdsMap(senseIds: Collection<String>): Map<String, Pair<String, Sense>> =
+        withContext(Dispatchers.IO) {
+            val clean = senseIds.filter { it.isNotBlank() }.distinct()
+            if (clean.isEmpty()) return@withContext emptyMap()
+            clean.chunked(400)
+                .flatMap { contentDao.getSensesByIds(it) }
+                .associate { it.senseId to (it.entryId to it.toModel()) }
+        }
 
     suspend fun getPassagesMapCache(): Map<String, Passage> = withContext(Dispatchers.IO) {
         val list = mutableListOf<Passage>()

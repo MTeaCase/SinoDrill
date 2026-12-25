@@ -180,19 +180,32 @@ fun SinoDrillAppRoot(
             }
         }
         BootstrapState.Ready -> {
-            SinoDrillMainNavContent(
-                pendingWidgetNav = pendingWidgetNav,
-                onConsumeWidgetNav = onConsumeWidgetNav
-            )
-
-            // First-launch Privacy Consent Dialog (Android only)
-            if (settings.privacyAcceptedVersion < mainViewModel.privacyPolicy.policyVersion) {
+            val loadedSettings = settings
+            if (loadedSettings == null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(colors.background),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(28.dp),
+                        color = colors.primary,
+                        strokeWidth = 2.5.dp
+                    )
+                }
+            } else if (loadedSettings.privacyAcceptedVersion < mainViewModel.privacyPolicy.policyVersion) {
                 PrivacyConsentDialog(
                     policy = mainViewModel.privacyPolicy,
                     onAccept = { mainViewModel.acceptPrivacyPolicy() },
                     onDeclineAndExit = onDeclinePrivacyAndExit
                 )
             } else {
+                SinoDrillMainNavContent(
+                    pendingWidgetNav = pendingWidgetNav,
+                    onConsumeWidgetNav = onConsumeWidgetNav
+                )
+
                 val updateState = startupUpdateState
                 if (updateState != null) {
                     InAppUpdateDialog(

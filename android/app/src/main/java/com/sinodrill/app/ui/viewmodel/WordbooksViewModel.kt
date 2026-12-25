@@ -167,8 +167,11 @@ class WordbooksViewModel @Inject constructor(
             val statusByEntry = HashMap<String, String>(entries.size)
             for (row in entries) {
                 val senses = studyRepository.getEntryWithDetails(row.entryId)?.first?.senses.orEmpty()
-                val masteredCount = senses.count { senseStates[it.senseId]?.let { st -> st == "mastered" } == true }
-                val startedCount = senses.count { senseStates[it.senseId] != null }
+                val masteredCount = senses.count { senseStates[it.senseId] == "mastered" }
+                val startedCount = senses.count {
+                    val st = senseStates[it.senseId]
+                    st == "learning" || st == "mastered"
+                }
                 statusByEntry[row.entryId] = when {
                     senses.isNotEmpty() && masteredCount >= senses.size -> "mastered"
                     startedCount > 0 -> "learning"

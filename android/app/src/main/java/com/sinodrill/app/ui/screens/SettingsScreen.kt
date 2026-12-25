@@ -45,12 +45,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -73,9 +75,12 @@ import com.sinodrill.app.ui.components.InAppUpdateDialog
 import com.sinodrill.app.ui.components.ThemeSwitcherCard
 import com.sinodrill.app.ui.viewmodel.SettingsUiState
 import com.sinodrill.app.ui.viewmodel.SettingsViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @Composable
 fun SettingsScreen(
@@ -100,11 +105,15 @@ fun SettingsScreen(
         scope.launch {
             runCatching {
                 val payload = viewModel.buildExportBackupJson()
-                context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use {
-                    it.write(payload)
+                withContext(Dispatchers.IO) {
+                    val stream = context.contentResolver.openOutputStream(uri)
+                        ?: error("无法打开导出位置")
+                    stream.bufferedWriter().use { it.write(payload) }
                 }
             }.onSuccess {
                 viewModel.markExportSuccess()
+            }.onFailure { err ->
+                viewModel.markExportFailure(err)
             }
         }
     }
@@ -113,9 +122,22 @@ fun SettingsScreen(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-        if (!text.isNullOrBlank()) {
-            pendingImportJson = text
+        scope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    val stream = context.contentResolver.openInputStream(uri)
+                        ?: error("无法读取所选备份文件")
+                    stream.bufferedReader().use { it.readText() }
+                }
+            }.onSuccess { text ->
+                if (text.isNotBlank()) {
+                    pendingImportJson = text
+                } else {
+                    viewModel.markImportReadFailure(IllegalArgumentException("所选备份文件为空"))
+                }
+            }.onFailure { err ->
+                viewModel.markImportReadFailure(err)
+            }
         }
     }
 
@@ -361,7 +383,7 @@ fun SettingsScreenContent(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text("中高考目标倒计时", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
-                            Text("按北京时间 (UTC+8) 计算并在首页与小组件显示", fontSize = 11.sp, color = colors.textMuted)
+                            Text("按北京时间计算并在首页与小组件显示", fontSize = 11.sp, color = colors.textMuted)
                         }
                         Switch(
                             checked = goalEnabled,
@@ -462,14 +484,25 @@ fun SettingsScreenContent(
                             inactiveTickColor = colors.surfaceVariant
                         )
 
+                    var draftDailyNew by remember(settings.dailyNewLimit) {
+                        mutableFloatStateOf(settings.dailyNewLimit.toFloat())
+                    }
+                    var draftDailyReview by remember(settings.dailyReviewLimit) {
+                        mutableFloatStateOf(settings.dailyReviewLimit.toFloat())
+                    }
+                    var draftTtsRate by remember(settings.ttsRate) {
+                        mutableFloatStateOf(settings.ttsRate)
+                    }
+
                     Column {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("每日新学上限", fontSize = 13.sp, color = colors.textSecondary)
-                            Text("${settings.dailyNewLimit} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                            Text("${draftDailyNew.toInt()} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
                         }
                         Slider(
-                            value = settings.dailyNewLimit.toFloat(),
-                            onValueChange = { onDailyNewLimitChange(it.toInt()) },
+                            value = draftDailyNew,
+                            onValueChange = { draftDailyNew = it },
+                            onValueChangeFinished = { onDailyNewLimitChange(draftDailyNew.toInt()) },
                             valueRange = 5f..60f,
                             colors = sliderColors
                         )
@@ -478,11 +511,12 @@ fun SettingsScreenContent(
                     Column {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("每日复习上限", fontSize = 13.sp, color = colors.textSecondary)
-                            Text("${settings.dailyReviewLimit} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                            Text("${draftDailyReview.toInt()} 项", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
                         }
                         Slider(
-                            value = settings.dailyReviewLimit.toFloat(),
-                            onValueChange = { onDailyReviewLimitChange(it.toInt()) },
+                            value = draftDailyReview,
+                            onValueChange = { draftDailyReview = it },
+                            onValueChangeFinished = { onDailyReviewLimitChange(draftDailyReview.toInt()) },
                             valueRange = 20f..250f,
                             colors = sliderColors
                         )
@@ -491,11 +525,12 @@ fun SettingsScreenContent(
                     Column {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("朗读语速（默认 0.88x）", fontSize = 13.sp, color = colors.textSecondary)
-                            Text(String.format("%.2fx", settings.ttsRate), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
+                            Text(String.format(Locale.US, "%.2fx", draftTtsRate), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
                         }
                         Slider(
-                            value = settings.ttsRate,
-                            onValueChange = onTtsRateChange,
+                            value = draftTtsRate,
+                            onValueChange = { draftTtsRate = it },
+                            onValueChangeFinished = { onTtsRateChange(draftTtsRate) },
                             valueRange = 0.6f..1.3f,
                             colors = sliderColors
                         )
@@ -629,13 +664,21 @@ fun SettingsScreenContent(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    var syncKeyDraft by remember(settings.syncKey) { mutableStateOf(settings.syncKey) }
+                    val validKey = CloudSyncClient.isValidSyncKey(syncKeyDraft)
                     Text("跨端同步", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                     OutlinedTextField(
-                        value = settings.syncKey,
-                        onValueChange = onSyncKeyChange,
+                        value = syncKeyDraft,
+                        onValueChange = { syncKeyDraft = it },
                         label = { Text("同步口令（网页端与手机端填写同一口令即可同步）", fontSize = 11.sp) },
                         singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { focusState ->
+                                if (!focusState.isFocused && syncKeyDraft != settings.syncKey) {
+                                    onSyncKeyChange(syncKeyDraft.trim())
+                                }
+                            }
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = onGenerateSyncKey) {
@@ -643,9 +686,13 @@ fun SettingsScreenContent(
                             Spacer(Modifier.width(4.dp))
                             Text("生成口令", fontSize = 12.sp)
                         }
-                        val validKey = CloudSyncClient.isValidSyncKey(settings.syncKey)
                         Button(
-                            onClick = onSyncBidirectional,
+                            onClick = {
+                                if (syncKeyDraft.trim() != settings.syncKey) {
+                                    onSyncKeyChange(syncKeyDraft.trim())
+                                }
+                                onSyncBidirectional()
+                            },
                             enabled = validKey && !uiState.syncBusy
                         ) {
                             Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
@@ -654,9 +701,13 @@ fun SettingsScreenContent(
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        val validKey = CloudSyncClient.isValidSyncKey(settings.syncKey)
                         OutlinedButton(
-                            onClick = onPullOnly,
+                            onClick = {
+                                if (syncKeyDraft.trim() != settings.syncKey) {
+                                    onSyncKeyChange(syncKeyDraft.trim())
+                                }
+                                onPullOnly()
+                            },
                             enabled = validKey && !uiState.syncBusy,
                             modifier = Modifier.weight(1f)
                         ) {
@@ -665,7 +716,12 @@ fun SettingsScreenContent(
                             Text("仅拉取合并", fontSize = 12.sp)
                         }
                         OutlinedButton(
-                            onClick = onPushOnly,
+                            onClick = {
+                                if (syncKeyDraft.trim() != settings.syncKey) {
+                                    onSyncKeyChange(syncKeyDraft.trim())
+                                }
+                                onPushOnly()
+                            },
                             enabled = validKey && !uiState.syncBusy,
                             modifier = Modifier.weight(1f)
                         ) {

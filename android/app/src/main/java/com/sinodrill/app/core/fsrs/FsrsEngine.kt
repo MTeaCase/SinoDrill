@@ -9,6 +9,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.ln
@@ -195,7 +196,7 @@ class FsrsEngine(val config: FsrsConfig) {
                 state = FsrsCardState.Review,
                 learningSteps = 0,
                 scheduledDays = ivl.toDouble(),
-                due = now.plus(ivl.toLong(), ChronoUnit.DAYS)
+                due = computeDailyDue(now, ivl)
             )
         }
     }
@@ -244,7 +245,7 @@ class FsrsEngine(val config: FsrsConfig) {
                     state = FsrsCardState.Review,
                     learningSteps = 0,
                     scheduledDays = ivl.toDouble(),
-                    due = now.plus(ivl.toLong(), ChronoUnit.DAYS)
+                    due = computeDailyDue(now, ivl)
                 )
             }
         }
@@ -274,7 +275,11 @@ class FsrsEngine(val config: FsrsConfig) {
             learningSteps = 0,
             reps = base.reps + 1,
             lastReview = now,
-            due = now.plus(chosenIvl.toLong(), ChronoUnit.DAYS)
+            due = if (config.enableShortTerm) {
+                now.plus(chosenIvl.toLong(), ChronoUnit.DAYS)
+            } else {
+                computeDailyDue(now, chosenIvl)
+            }
         )
     }
 
@@ -453,6 +458,22 @@ class FsrsEngine(val config: FsrsConfig) {
                 .toInstant()
         }
 
+        /**
+         * Aligns daily-mode `due` to the 04:00 CST boundary when interval is <= 1 day (or would fall
+         * before tomorrow's 04:00 CST), matching Web `clampDailyCard` so late-night reviews are
+         * immediately due the next morning.
+         */
+        fun computeDailyDue(now: Instant, intervalDays: Int): Instant {
+            val safeDays = intervalDays.coerceAtLeast(1)
+            val rawDue = now.plus(safeDays.toLong(), ChronoUnit.DAYS)
+            val next0400 = computeNextStudyDay0400(now, addDays = 1)
+            return if (safeDays <= 1 || rawDue.isBefore(next0400)) {
+                computeNextStudyDay0400(now, addDays = safeDays)
+            } else {
+                rawDue
+            }
+        }
+
         private fun clamp(v: Double, minVal: Double, maxVal: Double): Double =
             min(max(v, minVal), maxVal)
 
@@ -490,7 +511,7 @@ class FsrsEngine(val config: FsrsConfig) {
             if (months < 12) {
                 return "${months} 个月后"
             }
-            val years = String.format("%.1f", days / 365.0).removeSuffix(".0")
+            val years = String.format(Locale.US, "%.1f", days / 365.0).removeSuffix(".0")
             return "${years} 年后"
         }
     }

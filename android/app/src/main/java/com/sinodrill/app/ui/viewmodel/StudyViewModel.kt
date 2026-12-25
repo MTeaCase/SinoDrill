@@ -31,6 +31,7 @@ import com.sinodrill.app.data.pack.PackRepository
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
 import com.sinodrill.app.data.study.StudyRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,6 +40,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import kotlin.random.Random
 
@@ -149,6 +151,9 @@ class StudyViewModel @Inject constructor(
     private var accumulatedActiveMs = 0L
     private var visibleSegmentStartMs: Long? = null
     private var isResumed = true
+    private var loadQueueJob: Job? = null
+    private var loadQuestionJob: Job? = null
+    private val isAdvancing = AtomicBoolean(false)
 
     init {
         viewModelScope.launch {
@@ -174,9 +179,11 @@ class StudyViewModel @Inject constructor(
         }
         viewModelScope.launch {
             preferences.settingsFlow.collectLatest { settings ->
+                val savedDictGenre = settings.examScopes[ExerciseMode.DICTATION_DRILL.wireValue]?.genre ?: "all"
                 _uiState.value = _uiState.value.copy(
                     showFsrsRatingBar = settings.showFsrsRatingBar,
-                    examScopes = settings.examScopes
+                    examScopes = settings.examScopes,
+                    dictGenreFilter = savedDictGenre
                 )
             }
         }
@@ -229,9 +236,17 @@ class StudyViewModel @Inject constructor(
 
     fun setDictationGenreFilter(genre: String) {
         if (_uiState.value.dictGenreFilter == genre) return
-        _uiState.value = _uiState.value.copy(dictGenreFilter = genre)
-        if (_uiState.value.studyCategory == "dictation" && _uiState.value.queueSource == "daily") {
-            loadQueue()
+        val existingPref = _uiState.value.examScopes[ExerciseMode.DICTATION_DRILL.wireValue] ?: ExamScopePref()
+        val updatedPref = existingPref.copy(genre = genre)
+        _uiState.value = _uiState.value.copy(
+            dictGenreFilter = genre,
+            examScopes = _uiState.value.examScopes + (ExerciseMode.DICTATION_DRILL.wireValue to updatedPref)
+        )
+        viewModelScope.launch {
+            preferences.setExamScope(ExerciseMode.DICTATION_DRILL.wireValue, updatedPref)
+            if (_uiState.value.studyCategory == "dictation" && _uiState.value.queueSource == "daily") {
+                loadQueue()
+            }
         }
     }
 
@@ -248,7 +263,9 @@ class StudyViewModel @Inject constructor(
     private fun loadQueue() {
         val currentCat = _uiState.value.studyCategory
         val currentGenre = _uiState.value.dictGenreFilter
-        viewModelScope.launch {
+        loadQueueJob?.cancel()
+        loadQuestionJob?.cancel()
+        loadQueueJob = viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 loading = true,
                 question = null,
@@ -346,7 +363,8 @@ class StudyViewModel @Inject constructor(
             return
         }
 
-        viewModelScope.launch {
+        loadQuestionJob?.cancel()
+        loadQuestionJob = viewModelScope.launch {
             ttsController.stop()
             resetTimer()
             val q = studyRepository.buildQuestionForItem(item, state.wordbook)
@@ -755,26 +773,31 @@ class StudyViewModel @Inject constructor(
             q is BuiltQuestion.CultureDrillQuestion
         ) return
         val elapsedMs = currentElapsedMs()
+        if (!isAdvancing.compareAndSet(false, true)) return
 
         viewModelScope.launch {
-            studyRepository.commitReview(
-                targetType = item.targetType,
-                targetId = item.targetId,
-                exerciseMode = item.mode,
-                sentenceId = extractSentenceId(q),
-                rating = 4,
-                responseMs = elapsedMs,
-                usedHint = false,
-                isCorrect = true,
-                isRetry = item.isRetry
-            )
-            val nextIdx = state.cursor + 1
-            _uiState.value = _uiState.value.copy(
-                sessionDoneCount = state.sessionDoneCount + 1,
-                streakCount = state.streakCount + 1,
-                correctCount = state.correctCount + 1
-            )
-            loadQuestionAt(nextIdx)
+            try {
+                studyRepository.commitReview(
+                    targetType = item.targetType,
+                    targetId = item.targetId,
+                    exerciseMode = item.mode,
+                    sentenceId = extractSentenceId(q),
+                    rating = 4,
+                    responseMs = elapsedMs,
+                    usedHint = false,
+                    isCorrect = true,
+                    isRetry = item.isRetry
+                )
+                val nextIdx = state.cursor + 1
+                _uiState.value = _uiState.value.copy(
+                    sessionDoneCount = state.sessionDoneCount + 1,
+                    streakCount = state.streakCount + 1,
+                    correctCount = state.correctCount + 1
+                )
+                loadQuestionAt(nextIdx)
+            } finally {
+                isAdvancing.set(false)
+            }
         }
     }
 
@@ -783,28 +806,33 @@ class StudyViewModel @Inject constructor(
         val item = state.queue.getOrNull(state.cursor) ?: return
         val q = state.question ?: return
         if (!state.hasSubmitted) return
+        if (!isAdvancing.compareAndSet(false, true)) return
 
         viewModelScope.launch {
-            if (!state.hasAutoCommitted) {
-                val (shouldRequeue, _) = fsrsEngine.shouldRequeueAndLog(state.chosenRating, item.isRetry)
-                if (shouldRequeue) {
-                    _uiState.value = _uiState.value.copy(queue = _uiState.value.queue + item.copy(isRetry = true))
+            try {
+                if (!state.hasAutoCommitted) {
+                    val (shouldRequeue, _) = fsrsEngine.shouldRequeueAndLog(state.chosenRating, item.isRetry)
+                    if (shouldRequeue) {
+                        _uiState.value = _uiState.value.copy(queue = _uiState.value.queue + item.copy(isRetry = true))
+                    }
+                    studyRepository.commitReview(
+                        targetType = item.targetType,
+                        targetId = item.targetId,
+                        exerciseMode = item.mode,
+                        sentenceId = extractSentenceId(q),
+                        rating = state.chosenRating,
+                        responseMs = currentElapsedMs(),
+                        usedHint = state.usedHint,
+                        isCorrect = state.isCorrect,
+                        isRetry = item.isRetry
+                    )
                 }
-                studyRepository.commitReview(
-                    targetType = item.targetType,
-                    targetId = item.targetId,
-                    exerciseMode = item.mode,
-                    sentenceId = extractSentenceId(q),
-                    rating = state.chosenRating,
-                    responseMs = currentElapsedMs(),
-                    usedHint = state.usedHint,
-                    isCorrect = state.isCorrect,
-                    isRetry = item.isRetry
-                )
+                val nextIdx = state.cursor + 1
+                _uiState.value = _uiState.value.copy(sessionDoneCount = state.sessionDoneCount + 1)
+                loadQuestionAt(nextIdx)
+            } finally {
+                isAdvancing.set(false)
             }
-            val nextIdx = state.cursor + 1
-            _uiState.value = _uiState.value.copy(sessionDoneCount = state.sessionDoneCount + 1)
-            loadQuestionAt(nextIdx)
         }
     }
 

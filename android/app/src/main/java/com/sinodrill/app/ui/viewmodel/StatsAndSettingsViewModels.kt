@@ -40,6 +40,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -105,6 +107,7 @@ data class StatsUiState(
 class StatsViewModel @Inject constructor(
     @ApplicationContext context: Context,
     private val studyRepository: StudyRepository,
+    private val preferences: UserPreferencesRepository,
     fsrsEngine: FsrsEngine
 ) : ViewModel() {
 
@@ -128,8 +131,9 @@ class StatsViewModel @Inject constructor(
                 studyRepository.observeSenseStates(),
                 studyRepository.observeDrillStates(),
                 studyRepository.observeReviewLogs(),
-                studyRepository.observeBookmarks()
-            ) { _, _, logs, bookmarks ->
+                studyRepository.observeBookmarks(),
+                preferences.settingsFlow.map { it.readPassageIds }.distinctUntilChanged()
+            ) { _, _, logs, bookmarks, _ ->
                 logs to bookmarks
             }.collect { (logs, bookmarks) ->
                 val records = studyRepository.getMistakeNotebookRecords()
@@ -142,6 +146,21 @@ class StatsViewModel @Inject constructor(
                 val cultMap = studyRepository.getAllCultureDrillsMap()
                 val passagesMap = studyRepository.getPassagesMapCache()
 
+                // Batch-resolve non-core senses/entries (textbook packs & Shuowen dictionary)
+                val missingSenseIds = (
+                    records.filter { it.targetType == "sense" }.map { it.targetId } +
+                        bookmarks.filter { it.targetType == "sense" }.map { it.targetId }
+                    ).filter { it !in senseMap }.distinct()
+                val extraSenseMap = studyRepository.getSensesByIdsMap(missingSenseIds)
+                val allSenseMap = if (extraSenseMap.isEmpty()) senseMap else senseMap + extraSenseMap
+
+                val missingEntryIds = (
+                    bookmarks.filter { it.targetType == "entry" }.map { it.targetId } +
+                        allSenseMap.values.map { it.first }
+                    ).filter { it !in coreEntries }.distinct()
+                val extraEntryMap = studyRepository.getEntriesByIdsMap(missingEntryIds)
+                val allEntries = if (extraEntryMap.isEmpty()) coreEntries else coreEntries + extraEntryMap
+
                 val mistakeItems = records.map { r ->
                     val modeLabel = when (r.exerciseMode) {
                         ExerciseMode.CONTEXT_CHOICE -> "语境选义"
@@ -152,16 +171,16 @@ class StatsViewModel @Inject constructor(
                         ExerciseMode.TRANSLATION_DRILL -> "句子翻译"
                         ExerciseMode.CULTURE_DRILL -> "文化常识"
                     }
-                    var title = r.targetId
+                    var title = "$modeLabel（所属分册未安装）"
                     var subtitle = "失误 ${r.mistakeCount} 次 · 遗忘次数 ${r.lapses}"
                     var navEntryId: String? = null
                     if (r.targetType == "sense") {
-                        val pair = senseMap[r.targetId]
+                        val pair = allSenseMap[r.targetId]
                         if (pair != null) {
                             val (entryId, s) = pair
-                            val ch = coreEntries[entryId]?.char ?: ""
+                            val ch = allEntries[entryId]?.char ?: ""
                             navEntryId = entryId
-                            title = if (ch.isNotEmpty()) "「$ch」 ${s.pinyin}" else r.targetId
+                            title = if (ch.isNotEmpty()) "「$ch」 ${s.pinyin}" else s.gloss.take(12)
                             subtitle = "${s.gloss} · 失误 ${r.mistakeCount} 次"
                         }
                     } else {
@@ -284,24 +303,24 @@ class StatsViewModel @Inject constructor(
                     val refOnly = bmKey in stratification.referenceOnlyKeys
                     when (bm.targetType) {
                         "entry" -> {
-                            val entryChar = coreEntries[bm.targetId]?.char
+                            val entryChar = allEntries[bm.targetId]?.char
                                 ?: studyRepository.getEntryWithDetails(bm.targetId)?.first?.char
                             BookmarkDisplayItem(
                                 entity = bm,
-                                title = entryChar?.let { "词条「$it」" } ?: bm.targetId,
+                                title = entryChar?.let { "词条「$it」" } ?: "已收藏词条（所属分册未安装）",
                                 subtitle = bm.note?.let { "源自 $it" },
-                                entryIdForNav = bm.targetId,
+                                entryIdForNav = if (entryChar != null) bm.targetId else null,
                                 isReferenceOnly = refOnly
                             )
                         }
                         "sense" -> {
-                            val pair = senseMap[bm.targetId]
+                            val pair = allSenseMap[bm.targetId]
                             val entryId = pair?.first
                             val s = pair?.second
-                            val ch = entryId?.let { coreEntries[it]?.char }.orEmpty()
+                            val ch = entryId?.let { allEntries[it]?.char }.orEmpty()
                             BookmarkDisplayItem(
                                 entity = bm,
-                                title = if (s != null) "「$ch」 ${s.pinyin} · ${s.gloss}" else bm.targetId,
+                                title = if (s != null) "「$ch」 ${s.pinyin} · ${s.gloss}" else "已收藏义项（所属分册未安装）",
                                 subtitle = bm.note?.let { "源自 $it" },
                                 entryIdForNav = entryId,
                                 isReferenceOnly = refOnly
@@ -311,7 +330,7 @@ class StatsViewModel @Inject constructor(
                             val p = passagesMap[bm.targetId]
                             BookmarkDisplayItem(
                                 entity = bm,
-                                title = p?.let { "课文《${it.title}》" } ?: bm.targetId,
+                                title = p?.let { "课文《${it.title}》" } ?: "已收藏课文（所属分册未安装）",
                                 subtitle = p?.let { "${it.dynasty} · ${it.author}" }
                             )
                         }
@@ -319,8 +338,10 @@ class StatsViewModel @Inject constructor(
                             val title = when {
                                 bm.targetId in punctMap -> "《${punctMap[bm.targetId]!!.source.work}》断句"
                                 bm.targetId in dictMap -> "《${dictMap[bm.targetId]!!.source.work}》默写"
+                                bm.targetId in transMap -> "《${transMap[bm.targetId]!!.source.work}》翻译"
+                                bm.targetId in cultMap -> "文化常识 · ${cultMap[bm.targetId]!!.term}"
                                 bm.targetId in grammarMap -> "《${grammarMap[bm.targetId]!!.sourceWork}》语法题"
-                                else -> "${bm.targetType}: ${bm.targetId}"
+                                else -> "已收藏题目（所属分册未安装）"
                             }
                             BookmarkDisplayItem(entity = bm, title = title, subtitle = bm.note)
                         }
@@ -529,7 +550,28 @@ class SettingsViewModel @Inject constructor(
     fun markExportSuccess() {
         _uiState.value = _uiState.value.copy(
             errorMessage = null,
-            statusMessage = "已导出跨端兼容备份档案"
+            statusMessage = "已导出跨端兼容备份文件"
+        )
+    }
+
+    fun markExportFailure(err: Throwable) {
+        _uiState.value = _uiState.value.copy(
+            statusMessage = null,
+            errorMessage = when (err) {
+                is SecurityException -> "没有导出位置的写入权限，请重新选择目录"
+                else -> "导出备份失败，请确认存储空间充足后重试"
+            }
+        )
+    }
+
+    fun markImportReadFailure(err: Throwable) {
+        _uiState.value = _uiState.value.copy(
+            statusMessage = null,
+            errorMessage = when (err) {
+                is SecurityException -> "没有读取所选文件的权限，请重新选择"
+                is IllegalArgumentException -> "所选备份文件为空，请重新选择"
+                else -> "读取备份文件失败，请确认文件完整后重试"
+            }
         )
     }
 
@@ -667,9 +709,15 @@ class SettingsViewModel @Inject constructor(
                     }
                 }
             }.onFailure { err ->
+                val raw = err.message.orEmpty()
+                val friendly = if (raw.any { it.code in 0x4E00..0x9FFF } && !raw.contains("HTTP") && !raw.contains("JSON") && !raw.contains("SHA-256")) {
+                    raw
+                } else {
+                    "无法连接更新服务，请稍后重试"
+                }
                 _uiState.value = _uiState.value.copy(
                     updateChecking = false,
-                    updateStatus = "检查更新失败：${err.message}"
+                    updateStatus = "检查更新失败：$friendly"
                 )
             }
         }

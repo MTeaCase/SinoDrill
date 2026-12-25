@@ -97,6 +97,9 @@ interface ContentDao {
     @Query("SELECT * FROM senses WHERE senseId = :senseId LIMIT 1")
     suspend fun getSense(senseId: String): SenseEntity?
 
+    @Query("SELECT * FROM senses WHERE senseId IN (:senseIds)")
+    suspend fun getSensesByIds(senseIds: List<String>): List<SenseEntity>
+
     @Query("SELECT * FROM senses WHERE entryId = :entryId")
     suspend fun getSensesByEntry(entryId: String): List<SenseEntity>
 

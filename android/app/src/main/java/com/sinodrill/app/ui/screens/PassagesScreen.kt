@@ -524,7 +524,7 @@ fun PassagesScreenContent(
 
                 items(missingPacks, key = { it.packId }) { pack ->
                     val sizeLabel = if (pack.totalSizeBytes >= 1024 * 1024) {
-                        String.format("%.2f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
+                        String.format(java.util.Locale.US, "%.2f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
                     } else {
                         "${(pack.totalSizeBytes / 1024L).coerceAtLeast(1L)} KB"
                     }

@@ -21,8 +21,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
 sealed interface BootstrapState {
@@ -42,10 +45,10 @@ class MainViewModel @Inject constructor(
 
     val privacyPolicy: PrivacyPolicy = PrivacyPolicyLoader.loadFromAssets(context)
 
-    val settings: StateFlow<UserSettingsState> = preferences.settingsFlow.stateIn(
+    val settings: StateFlow<UserSettingsState?> = preferences.settingsFlow.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5000),
-        UserSettingsState()
+        null
     )
 
     private val _bootstrapState = MutableStateFlow<BootstrapState>(BootstrapState.Loading())
@@ -53,9 +56,19 @@ class MainViewModel @Inject constructor(
 
     val updateSession = InAppUpdateSession(appUpdateChecker, viewModelScope)
 
+    private val startupUpdateTriggered = AtomicBoolean(false)
+
     init {
         retrySeed()
-        silentCheckStartupUpdate()
+        // Privacy compliance: strictly defer all network update checks until consent is persisted.
+        viewModelScope.launch {
+            preferences.settingsFlow.first {
+                it.privacyAcceptedVersion >= privacyPolicy.policyVersion
+            }
+            if (startupUpdateTriggered.compareAndSet(false, true)) {
+                silentCheckStartupUpdate()
+            }
+        }
     }
 
     fun retrySeed() {

@@ -41,6 +41,7 @@ import com.sinodrill.app.core.quiz.TranslationEngine
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.viewmodel.StudyUiState
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -81,6 +82,7 @@ fun TranslationDrillContent(
             listOf("blanks" to "采分点选译", "self_eval" to "整句自译").forEach { (key, label) ->
                 FilterChip(
                     selected = state.transSubMode == key,
+                    enabled = !state.hasSubmitted,
                     onClick = { onSelectSubMode(key) },
                     label = { Text(label, fontSize = 11.sp) },
                     colors = FilterChipDefaults.filterChipColors(
@@ -103,12 +105,13 @@ fun TranslationDrillContent(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text(
+            RubySentence(
                 text = q.drill.sourceText,
-                fontFamily = readingFont,
+                contextPinyin = q.drill.contextPinyin,
+                showPinyin = state.showPinyin,
                 fontSize = 18.sp,
-                lineHeight = 28.sp,
-                color = colors.textPrimary
+                horizontalArrangement = Arrangement.Start,
+                modifier = Modifier.fillMaxWidth()
             )
             // Numbered scoring-point badges (never leak translation before submission!)
             FlowRow(
@@ -415,12 +418,12 @@ fun CultureDrillContent(
                     shape = RoundedCornerShape(radii.sm),
                     color = colors.surfaceVariant.copy(alpha = 0.6f)
                 ) {
-                    Text(
+                    RubySentence(
                         text = q.drill.contextSentence,
-                        fontFamily = readingFont,
+                        contextPinyin = q.drill.contextPinyin,
+                        showPinyin = state.showPinyin,
                         fontSize = 16.sp,
-                        lineHeight = 24.sp,
-                        color = colors.textPrimary,
+                        horizontalArrangement = Arrangement.Start,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp)

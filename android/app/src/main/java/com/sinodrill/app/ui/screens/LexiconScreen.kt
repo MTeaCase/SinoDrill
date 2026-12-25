@@ -508,7 +508,7 @@ private fun ExtraDictionaryBannerCard(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val sizeMb = String.format("%.1f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
+    val sizeMb = String.format(java.util.Locale.US, "%.1f MB", pack.totalSizeBytes / (1024.0 * 1024.0))
 
     Surface(
         modifier = Modifier.fillMaxWidth(),

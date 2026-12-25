@@ -259,10 +259,9 @@ class CloudSyncClient @Inject constructor(
             }
             is PullResult.Merged -> {
                 val mergedLocal = backupManager.exportBackup()
-                val mergedProgressHash = computeProgressHash(mergedLocal)
-                val remoteProgressHash = computeProgressHash(pullRes.remoteBackup)
                 val mergedStateHash = computeStateHash(mergedLocal)
-                if (mergedProgressHash == remoteProgressHash) {
+                val remoteStateHash = computeStateHash(pullRes.remoteBackup)
+                if (mergedStateHash == remoteStateHash) {
                     preferences.saveSyncRemoteMeta(
                         contentHash = mergedStateHash,
                         updateContentHash = true

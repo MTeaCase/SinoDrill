@@ -106,16 +106,27 @@ fun StatsScreenContent(
     var selectedTab by remember { mutableStateOf("badges") } // "badges" | "mistakes" | "diagnosis" | "bookmarks"
     var mistakeModeFilter by remember { mutableStateOf("all") } // "all" | "vocab" | "grammar" | "punctuation" | "dictation" | "translation" | "culture"
     val snackbarHostState = remember { SnackbarHostState() }
-    var lastSeenUnlockedCount by remember { mutableStateOf(state.unlockedBadgeCount) }
+    var lastSeenUnlockedIds by remember { mutableStateOf<Set<String>?>(null) }
 
-    LaunchedEffect(state.unlockedBadgeCount) {
-        if (state.unlockedBadgeCount > lastSeenUnlockedCount && state.badges.isNotEmpty()) {
-            val newest = state.badges.firstOrNull { it.unlocked }?.badge?.title
-            if (newest != null) {
-                snackbarHostState.showSnackbar("新解锁勋章：$newest")
+    LaunchedEffect(state.badges) {
+        if (state.badges.isEmpty()) return@LaunchedEffect
+        val currentUnlocked = state.badges.filter { it.unlocked }.map { it.badge.id }.toSet()
+        val prev = lastSeenUnlockedIds
+        if (prev != null) {
+            val newlyUnlocked = currentUnlocked - prev
+            if (newlyUnlocked.isNotEmpty()) {
+                val newestTitle = state.badges.firstOrNull { it.badge.id in newlyUnlocked }?.badge?.title
+                if (newestTitle != null) {
+                    val msg = if (newlyUnlocked.size > 1) {
+                        "新解锁 ${newlyUnlocked.size} 枚勋章：$newestTitle 等"
+                    } else {
+                        "新解锁勋章：$newestTitle"
+                    }
+                    snackbarHostState.showSnackbar(msg)
+                }
             }
         }
-        lastSeenUnlockedCount = state.unlockedBadgeCount
+        lastSeenUnlockedIds = currentUnlocked
     }
 
     val filteredMistakes = remember(state.mistakes, mistakeModeFilter) {

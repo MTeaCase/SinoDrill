@@ -13,10 +13,12 @@ import androidx.work.workDataOf
 import com.sinodrill.app.core.model.RegistryPackItem
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.IOException
 
 data class PackDownloadStatus(
     val isRunning: Boolean = false,
@@ -58,8 +60,10 @@ class PackDownloadWorker @AssistedInject constructor(
                 packRepository.installPackFromRemote(item, onProgress = onProgress)
             }
             Result.success(workDataOf(KEY_PACK_ID to item.packId))
+        } catch (e: CancellationException) {
+            throw e
         } catch (t: Throwable) {
-            Result.failure(workDataOf(KEY_ERROR to (t.message ?: "分册包安装失败")))
+            Result.failure(workDataOf(KEY_ERROR to toFriendlyErrorMessage(t)))
         }
     }
 
@@ -103,31 +107,85 @@ class PackDownloadWorker @AssistedInject constructor(
             return workManager.getWorkInfosForUniqueWorkFlow(uniqueWorkName(packId))
         }
 
+        fun toFriendlyErrorMessage(t: Throwable): String {
+            return when (t) {
+                is SecurityException -> "数据包完整性校验未通过，请重新下载"
+                is IOException -> "网络连接中断或存储空间不足，请稍后重试"
+                else -> {
+                    val msg = t.message.orEmpty()
+                    if (msg.any { it.code in 0x4E00..0x9FFF } && !msg.contains("SHA-256") && !msg.contains("HTTP")) {
+                        msg
+                    } else {
+                        "分册包下载或安装失败，请检查网络后重试"
+                    }
+                }
+            }
+        }
+
+        internal data class PackWorkSnapshot(
+            val packId: String,
+            val state: WorkInfo.State,
+            val completedShards: Int = 0,
+            val totalShards: Int = 0,
+            val error: String? = null
+        )
+
+        private fun statePriority(state: WorkInfo.State): Int = when (state) {
+            WorkInfo.State.RUNNING -> 4
+            WorkInfo.State.ENQUEUED -> 3
+            WorkInfo.State.SUCCEEDED -> 2
+            WorkInfo.State.FAILED -> 1
+            WorkInfo.State.BLOCKED, WorkInfo.State.CANCELLED -> 0
+        }
+
+        internal fun mergeWorkSnapshotsByPack(snapshots: List<PackWorkSnapshot>): Map<String, PackDownloadStatus> {
+            val best = LinkedHashMap<String, Pair<Int, PackDownloadStatus>>()
+            for (snap in snapshots) {
+                val priority = statePriority(snap.state)
+                val status = when (snap.state) {
+                    WorkInfo.State.ENQUEUED, WorkInfo.State.RUNNING -> PackDownloadStatus(
+                        isRunning = true,
+                        completedShards = snap.completedShards,
+                        totalShards = snap.totalShards
+                    )
+                    WorkInfo.State.FAILED -> PackDownloadStatus(
+                        isRunning = false,
+                        error = snap.error ?: "下载失败，请检查网络或稍后重试"
+                    )
+                    else -> PackDownloadStatus(isRunning = false)
+                }
+                val prev = best[snap.packId]
+                if (prev == null || priority > prev.first ||
+                    (priority == prev.first && status.completedShards >= prev.second.completedShards)
+                ) {
+                    best[snap.packId] = priority to status
+                }
+            }
+            return best.mapValues { it.value.second }
+        }
+
+        fun mergeWorkInfosByPack(infos: List<WorkInfo>): Map<String, PackDownloadStatus> {
+            val snapshots = infos.mapNotNull { info ->
+                val packId = info.tags
+                    .firstOrNull { it.startsWith(TAG_PACK_PREFIX) }
+                    ?.removePrefix(TAG_PACK_PREFIX)
+                    ?: info.progress.getString(KEY_PACK_ID)
+                    ?: info.outputData.getString(KEY_PACK_ID)
+                    ?: return@mapNotNull null
+                PackWorkSnapshot(
+                    packId = packId,
+                    state = info.state,
+                    completedShards = info.progress.getInt(KEY_COMPLETED, 0),
+                    totalShards = info.progress.getInt(KEY_TOTAL, 0),
+                    error = info.outputData.getString(KEY_ERROR)
+                )
+            }
+            return mergeWorkSnapshotsByPack(snapshots)
+        }
+
         fun observeAllPackStatuses(workManager: WorkManager): Flow<Map<String, PackDownloadStatus>> {
             return workManager.getWorkInfosByTagFlow(TAG_GROUP).map { infos ->
-                val result = LinkedHashMap<String, PackDownloadStatus>()
-                for (info in infos) {
-                    val packId = info.tags
-                        .firstOrNull { it.startsWith(TAG_PACK_PREFIX) }
-                        ?.removePrefix(TAG_PACK_PREFIX)
-                        ?: info.progress.getString(KEY_PACK_ID)
-                        ?: info.outputData.getString(KEY_PACK_ID)
-                        ?: continue
-                    val status = when (info.state) {
-                        WorkInfo.State.ENQUEUED, WorkInfo.State.RUNNING -> PackDownloadStatus(
-                            isRunning = true,
-                            completedShards = info.progress.getInt(KEY_COMPLETED, 0),
-                            totalShards = info.progress.getInt(KEY_TOTAL, 0)
-                        )
-                        WorkInfo.State.FAILED -> PackDownloadStatus(
-                            isRunning = false,
-                            error = info.outputData.getString(KEY_ERROR) ?: "下载失败，请检查网络或稍后重试"
-                        )
-                        else -> PackDownloadStatus(isRunning = false)
-                    }
-                    result[packId] = status
-                }
-                result
+                mergeWorkInfosByPack(infos)
             }
         }
     }

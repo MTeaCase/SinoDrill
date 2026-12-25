@@ -109,7 +109,7 @@ fun InAppUpdateDialog(
             ) {
                 val sizeLabel = AppUpdateChecker.formatApkSize(manifest.apkSizeBytes)
                 val meta = buildString {
-                    append("当前 v${BuildConfig.VERSION_NAME} → 最新 v${manifest.latestVersionName} (Build ${manifest.latestVersionCode})")
+                    append("当前 v${BuildConfig.VERSION_NAME} → 最新 v${manifest.latestVersionName}（版本号 ${manifest.latestVersionCode}）")
                     if (sizeLabel.isNotBlank()) append(" · $sizeLabel")
                 }
                 Text(meta, fontSize = 12.sp, color = colors.textMuted)
@@ -122,7 +122,7 @@ fun InAppUpdateDialog(
                     ) {
                         Text(
                             text = manifest.forceUpdateMessage?.takeIf { it.isNotBlank() }
-                                ?: "当前版本（Build ${BuildConfig.VERSION_CODE}）已低于最低支持版本（Build ${manifest.minSupportedCode}），请完成升级后继续使用。",
+                                ?: "当前版本（版本号 ${BuildConfig.VERSION_CODE}）已低于最低支持版本（版本号 ${manifest.minSupportedCode}），请完成升级后继续使用。",
                             modifier = Modifier.padding(10.dp),
                             fontSize = 12.sp,
                             color = colors.error

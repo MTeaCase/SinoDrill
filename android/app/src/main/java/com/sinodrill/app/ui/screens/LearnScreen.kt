@@ -251,6 +251,21 @@ fun LearnScreenContent(
                             onNext = { onOpenCultureCategory(state.activeCultureCategory) },
                             onBack = onCloseCultureCategory
                         )
+                    } else if (state.cultureCards.isEmpty()) {
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = colors.success, modifier = Modifier.size(44.dp))
+                                Text("本专题常识已全部学完", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                                Text("可返回挑选其他专题，或去「练习」巩固", fontSize = 12.sp, color = colors.textMuted)
+                                Spacer(Modifier.height(4.dp))
+                                OutlinedButton(onClick = onCloseCultureCategory) {
+                                    Text("返回专题列表")
+                                }
+                            }
+                        }
                     } else {
                         val card = state.cultureCards.getOrNull(state.cultureIndex)
                         Row(
