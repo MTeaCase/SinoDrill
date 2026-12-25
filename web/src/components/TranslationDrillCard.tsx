@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type MutableRefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import {
   Bookmark,
   Check,
@@ -218,25 +218,29 @@ export function TranslationDrillCard({
     if (hintRef) hintRef.current = handleRevealHint;
   });
 
+  const onSubmitMetaChangeRef = useRef(onSubmitMetaChange);
+  onSubmitMetaChangeRef.current = onSubmitMetaChange;
+
   useEffect(() => {
-    if (!onSubmitMetaChange) return;
+    const cb = onSubmitMetaChangeRef.current;
+    if (!cb) return;
     if (subMode === 'blanks') {
-      onSubmitMetaChange({
+      cb({
         label: '提交核对',
-        disabled: disabled || submitted || !allBlanksSelected,
+        disabled: disabled || effectiveSubmitted || !allBlanksSelected,
       });
     } else if (!selfRevealed) {
-      onSubmitMetaChange({
+      cb({
         label: '核对采分点',
-        disabled: disabled || submitted,
+        disabled: disabled || effectiveSubmitted,
       });
     } else {
-      onSubmitMetaChange({
+      cb({
         label: '完成自评',
-        disabled: disabled || submitted,
+        disabled: disabled || effectiveSubmitted,
       });
     }
-  }, [onSubmitMetaChange, subMode, selfRevealed, allBlanksSelected, disabled, submitted]);
+  }, [subMode, selfRevealed, allBlanksSelected, disabled, effectiveSubmitted]);
 
   const activePillClass =
     'bg-[var(--sd-surface-elevated)] text-[var(--sd-text-primary)] border border-[var(--sd-border)] font-semibold';

@@ -210,6 +210,22 @@ export function StudyPage() {
     canSubmit: false,
     label: '提交核对',
   });
+  const handleDrillSubmitMetaChange = useCallback((meta: ExternalDrillSubmitMeta) => {
+    setDrillSubmitMeta((prev) =>
+      prev.canSubmit === meta.canSubmit && prev.label === meta.label ? prev : meta
+    );
+  }, []);
+  const handleTranslationSubmitMetaChange = useCallback(
+    (meta: { label: string; disabled: boolean }) => {
+      const nextCanSubmit = !meta.disabled;
+      setDrillSubmitMeta((prev) =>
+        prev.canSubmit === nextCanSubmit && prev.label === meta.label
+          ? prev
+          : { canSubmit: nextCanSubmit, label: meta.label }
+      );
+    },
+    []
+  );
   const advanceLockRef = useRef(false);
 
   // Per-question state
@@ -2056,7 +2072,7 @@ export function StudyPage() {
             hideInternalSubmit
             submitRef={drillSubmitRef}
             hintRef={drillHintRef}
-            onSubmitMetaChange={setDrillSubmitMeta}
+            onSubmitMetaChange={handleDrillSubmitMetaChange}
             onSubmitGrade={(res) => {
               setUsedHint(res.usedHint);
               setIsCorrect(res.isCorrect);
@@ -2085,7 +2101,7 @@ export function StudyPage() {
             hideInternalSubmit
             submitRef={drillSubmitRef}
             hintRef={drillHintRef}
-            onSubmitMetaChange={setDrillSubmitMeta}
+            onSubmitMetaChange={handleDrillSubmitMetaChange}
             onSubmitGrade={(res) => {
               setUsedHint(res.usedHint);
               setIsCorrect(res.isCorrect);
@@ -2114,9 +2130,7 @@ export function StudyPage() {
             hideInternalSubmit
             submitRef={drillSubmitRef}
             hintRef={drillHintRef}
-            onSubmitMetaChange={(meta) =>
-              setDrillSubmitMeta({ canSubmit: !meta.disabled, label: meta.label })
-            }
+            onSubmitMetaChange={handleTranslationSubmitMetaChange}
             onSubmit={(res) => {
               setUsedHint(res.usedHint);
               setIsCorrect(res.isCorrect);
