@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -41,10 +42,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -85,12 +89,15 @@ fun LexiconScreen(
         extraDictDownload = state.extraDictDownload,
         recentSearches = state.recentSearches,
         errorMessage = state.errorMessage,
+        hasMore = state.hasMore,
+        isLoadingMore = state.isLoadingMore,
         onQueryChange = viewModel::setQuery,
         onSelectCategory = viewModel::setCategory,
         onSelectScope = viewModel::setScope,
         onInstallExtraDict = viewModel::installExtraDict,
         onUninstallExtraDict = viewModel::uninstallExtraDict,
         onClearSearchHistory = viewModel::clearSearchHistory,
+        onLoadMore = viewModel::loadNextPage,
         onOpenEntry = { eid ->
             viewModel.recordCurrentQueryIfNeeded()
             onOpenEntry(eid)
@@ -114,10 +121,13 @@ fun LexiconScreenContent(
     extraDictDownload: PackDownloadStatus? = null,
     recentSearches: List<String> = emptyList(),
     errorMessage: String? = null,
+    hasMore: Boolean = false,
+    isLoadingMore: Boolean = false,
     onSelectScope: (String) -> Unit = {},
     onInstallExtraDict: () -> Unit = {},
     onUninstallExtraDict: () -> Unit = {},
-    onClearSearchHistory: () -> Unit = {}
+    onClearSearchHistory: () -> Unit = {},
+    onLoadMore: () -> Unit = {}
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
@@ -280,7 +290,25 @@ fun LexiconScreenContent(
             }
         }
 
+        val listState = rememberLazyListState()
+        LaunchedEffect(listState, items.size, hasMore, isLoadingMore) {
+            if (!hasMore || isLoadingMore) return@LaunchedEffect
+            snapshotFlow {
+                val layoutInfo = listState.layoutInfo
+                val lastVisible = layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+                val total = layoutInfo.totalItemsCount
+                total > 0 && lastVisible >= total - 8
+            }
+                .distinctUntilChanged()
+                .collect { nearEnd ->
+                    if (nearEnd && hasMore && !isLoadingMore) {
+                        onLoadMore()
+                    }
+                }
+        }
+
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -465,6 +493,22 @@ fun LexiconScreenContent(
                                 }
                                 Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
                             }
+                        }
+                    }
+                }
+                if (isLoadingMore) {
+                    item(key = "loading_more_footer") {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 12.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                strokeWidth = 2.dp,
+                                color = colors.primary
+                            )
                         }
                     }
                 }

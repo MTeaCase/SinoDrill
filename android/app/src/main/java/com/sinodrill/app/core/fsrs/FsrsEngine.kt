@@ -459,19 +459,12 @@ class FsrsEngine(val config: FsrsConfig) {
         }
 
         /**
-         * Aligns daily-mode `due` to the 04:00 CST boundary when interval is <= 1 day (or would fall
-         * before tomorrow's 04:00 CST), matching Web `clampDailyCard` so late-night reviews are
-         * immediately due the next morning.
+         * Aligns every daily-mode `due` (`intervalDays >= 1`) to the target Asia/Shanghai study day
+         * `04:00 CST` boundary (Anki-style rollover), matching Web `clampDailyCard`.
          */
         fun computeDailyDue(now: Instant, intervalDays: Int): Instant {
             val safeDays = intervalDays.coerceAtLeast(1)
-            val rawDue = now.plus(safeDays.toLong(), ChronoUnit.DAYS)
-            val next0400 = computeNextStudyDay0400(now, addDays = 1)
-            return if (safeDays <= 1 || rawDue.isBefore(next0400)) {
-                computeNextStudyDay0400(now, addDays = safeDays)
-            } else {
-                rawDue
-            }
+            return computeNextStudyDay0400(now, addDays = safeDays)
         }
 
         private fun clamp(v: Double, minVal: Double, maxVal: Double): Double =

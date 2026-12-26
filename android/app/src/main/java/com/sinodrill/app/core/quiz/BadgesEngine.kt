@@ -38,11 +38,20 @@ object BadgesEngine {
         }.getOrDefault(BadgesConfig())
     }
 
+    /**
+     * Maps a UTC instant to its Asia/Shanghai study day using a 04:00 CST rollover boundary,
+     * matching FSRS daily due dates and daily quotas identically.
+     */
+    fun studyDayDate0400Cst(instant: Instant): LocalDate {
+        val zoned = instant.atZone(UxParityHelpers.SHANGHAI_ZONE)
+        return if (zoned.hour < 4) zoned.toLocalDate().minusDays(1) else zoned.toLocalDate()
+    }
+
     fun computeMaxStreakDays(reviewTimestampsUtc: List<String>): Int {
         if (reviewTimestampsUtc.isEmpty()) return 0
         val dates = reviewTimestampsUtc.mapNotNull { ts ->
             runCatching {
-                Instant.parse(ts).atZone(UxParityHelpers.SHANGHAI_ZONE).toLocalDate()
+                studyDayDate0400Cst(Instant.parse(ts))
             }.getOrNull()
         }.distinct().sorted()
         if (dates.isEmpty()) return 0

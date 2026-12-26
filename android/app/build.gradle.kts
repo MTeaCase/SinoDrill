@@ -49,8 +49,8 @@ android {
         applicationId = "com.mteacase.sinodrill"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10303
-        versionName = "1.3.3"
+        versionCode = 10304
+        versionName = "1.3.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -178,6 +178,20 @@ tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.con
 
 tasks.matching { it.name == "mergeDebugAssets" || it.name == "preDebugBuild" }.configureEach {
     dependsOn(syncDevTextbookAssets)
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+val copyRoomSchemasForCi by tasks.registering(Copy::class) {
+    from(file("schemas"))
+    into(layout.buildDirectory.dir("reports/tests/testDebugUnitTest/room-schemas"))
+    onlyIf { file("schemas").exists() }
+}
+
+tasks.matching { it.name == "testDebugUnitTest" }.configureEach {
+    finalizedBy(copyRoomSchemasForCi)
 }
 
 dependencies {

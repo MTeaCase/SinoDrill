@@ -874,5 +874,58 @@
         "expected_counts_label": "250 道翻译 · 250 道常识"
       }
     ]
+  },
+  "v1_3_4_vectors": {
+    "description": "Shared golden vectors for SinoDrill v1.3.4 (all >=1d FSRS due dates aligned to 04:00 CST, streak days aligned to 04:00 CST, totalReviews excluding study_learn, and BackupV1 read_passages union merge).",
+    "multi_day_0400_cst_due_cases": [
+      {
+        "id": "review_2330_cst_3d_due_day3_0400_cst",
+        "reviewedAtUtcIso": "2026-12-18T15:30:00Z",
+        "scheduledDays": 3,
+        "expectedDueUtcIso": "2026-12-20T20:00:00Z",
+        "note": "UTC 15:30 = 北京时间 12-18 23:30（12-18 学习日），+3 天对齐 12-21 04:00 CST = 12-20T20:00:00Z。"
+      },
+      {
+        "id": "review_0130_cst_3d_same_previous_study_day",
+        "reviewedAtUtcIso": "2026-12-18T17:30:00Z",
+        "scheduledDays": 3,
+        "expectedDueUtcIso": "2026-12-20T20:00:00Z",
+        "note": "北京时间 12-19 01:30 仍属 12-18 学习日，+3 天同样对齐 12-21 04:00 CST。"
+      },
+      {
+        "id": "review_0405_cst_7d_new_study_day",
+        "reviewedAtUtcIso": "2026-12-18T20:05:00Z",
+        "scheduledDays": 7,
+        "expectedDueUtcIso": "2026-12-25T20:00:00Z",
+        "note": "北京时间 12-19 04:05 已切入 12-19 学习日，+7 天对齐 12-26 04:00 CST = 12-25T20:00:00Z。"
+      }
+    ],
+    "streak_0400_cst_cases": [
+      {
+        "id": "late_night_2200_and_0130_cst_same_study_day",
+        "reviewedAtUtcIsos": ["2026-12-18T14:00:00Z", "2026-12-18T17:30:00Z"],
+        "expected_max_streak_days": 1
+      },
+      {
+        "id": "early_0130_and_morning_1000_cst_consecutive_study_days",
+        "reviewedAtUtcIsos": ["2026-12-18T17:30:00Z", "2026-12-19T02:00:00Z"],
+        "expected_max_streak_days": 2
+      }
+    ],
+    "stats_total_reviews_cases": [
+      {
+        "id": "exclude_study_learn_from_total_reviews",
+        "exercise_modes": ["study_learn", "context_choice", "study_learn", "translation_drill", "culture_drill"],
+        "expected_total_reviews": 3
+      }
+    ],
+    "backup_read_passages_merge_cases": [
+      {
+        "id": "union_merge_dedup_sorted",
+        "local_read_passages": ["p_g7a_01", "p_g7a_02"],
+        "remote_read_passages": ["p_g7a_02", "p_h1a_01"],
+        "expected_merged_sorted": ["p_g7a_01", "p_g7a_02", "p_h1a_01"]
+      }
+    ]
   }
 }

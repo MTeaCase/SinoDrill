@@ -202,6 +202,9 @@ interface ContentDao {
     @Query("SELECT * FROM translation_drills WHERE drillId = :drillId LIMIT 1")
     suspend fun getTranslationDrill(drillId: String): TranslationDrillEntity?
 
+    @Query("SELECT * FROM translation_drills WHERE drillId IN (:drillIds)")
+    suspend fun getTranslationDrillsByIds(drillIds: List<String>): List<TranslationDrillEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertTranslationDrills(items: List<TranslationDrillEntity>)
 
@@ -222,6 +225,9 @@ interface ContentDao {
 
     @Query("SELECT * FROM culture_drills WHERE drillId = :drillId LIMIT 1")
     suspend fun getCultureDrill(drillId: String): CultureDrillEntity?
+
+    @Query("SELECT * FROM culture_drills WHERE drillId IN (:drillIds)")
+    suspend fun getCultureDrillsByIds(drillIds: List<String>): List<CultureDrillEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertCultureDrills(items: List<CultureDrillEntity>)

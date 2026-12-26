@@ -38,12 +38,15 @@ import com.sinodrill.app.core.quiz.TranslationEngine
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.ThemeResolver
 import com.sinodrill.app.core.theme.TokensLoader
+import com.sinodrill.app.core.theme.TokensLoader.toSinoDrillColors
+import com.sinodrill.app.core.theme.toMaterial3ColorScheme
 import com.sinodrill.app.core.tts.TtsSelector
 import com.sinodrill.app.core.tts.TtsSelectionResult
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.data.db.SinoDrillDatabase
 import com.sinodrill.app.data.prefs.UserPreferencesRepository
 import com.sinodrill.app.data.prefs.UserSettingsState
+import com.sinodrill.app.ui.viewmodel.countQuizReviews
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -390,6 +393,44 @@ private data class V130VectorsDocument(
 )
 
 @Serializable
+private data class MultiDay0400CstDueCase(
+    val id: String,
+    val reviewedAtUtcIso: String,
+    val scheduledDays: Int,
+    val expectedDueUtcIso: String
+)
+
+@Serializable
+private data class Streak0400CstCase(
+    val id: String,
+    val reviewedAtUtcIsos: List<String>,
+    val expected_max_streak_days: Int
+)
+
+@Serializable
+private data class StatsTotalReviewsCase(
+    val id: String,
+    val exercise_modes: List<String>,
+    val expected_total_reviews: Int
+)
+
+@Serializable
+private data class BackupReadPassagesMergeCase(
+    val id: String,
+    val local_read_passages: List<String>,
+    val remote_read_passages: List<String>,
+    val expected_merged_sorted: List<String>
+)
+
+@Serializable
+private data class V134VectorsDocument(
+    val multi_day_0400_cst_due_cases: List<MultiDay0400CstDueCase>,
+    val streak_0400_cst_cases: List<Streak0400CstCase>,
+    val stats_total_reviews_cases: List<StatsTotalReviewsCase>,
+    val backup_read_passages_merge_cases: List<BackupReadPassagesMergeCase>
+)
+
+@Serializable
 private data class ParityTestVectorsDocument(
     val schema_version: Int,
     val unicode_span_cases: List<UnicodeSpanCase>,
@@ -400,7 +441,8 @@ private data class ParityTestVectorsDocument(
     val backup_roundtrip_fixture: JsonObject,
     val v1_2_vectors: V12VectorsDocument,
     val v1_2_1_ux_vectors: V121UxVectorsDocument,
-    val v1_3_0_vectors: V130VectorsDocument
+    val v1_3_0_vectors: V130VectorsDocument,
+    val v1_3_4_vectors: V134VectorsDocument
 )
 
 @RunWith(RobolectricTestRunner::class)
@@ -1020,6 +1062,54 @@ class ParityVectorsTest {
         // 7. extra-exam-v2 pack subtitle
         for (c in v130.v130_pack_subtitle_cases) {
             assertEquals(c.id, c.expected_counts_label, UxParityHelpers.formatPackCountsSubtitle(c.counts_preview))
+        }
+    }
+
+    @Test
+    fun v1_3_4_vectors_allGroupsPassParity() {
+        val v134 = loadVectors().v1_3_4_vectors
+
+        // 1. All >=1d FSRS due dates aligned to 04:00 CST (Anki-style study day rollover)
+        assertTrue(v134.multi_day_0400_cst_due_cases.isNotEmpty())
+        for (c in v134.multi_day_0400_cst_due_cases) {
+            val actualDue = FsrsEngine.computeDailyDue(Instant.parse(c.reviewedAtUtcIso), c.scheduledDays)
+            assertEquals(c.id, Instant.parse(c.expectedDueUtcIso), actualDue)
+        }
+
+        // 2. Streak badge calculation aligned to 04:00 CST
+        assertTrue(v134.streak_0400_cst_cases.isNotEmpty())
+        for (c in v134.streak_0400_cst_cases) {
+            val actualStreak = BadgesEngine.computeMaxStreakDays(c.reviewedAtUtcIsos)
+            assertEquals(c.id, c.expected_max_streak_days, actualStreak)
+        }
+
+        // 3. Stats totalReviews excludes study_learn
+        assertTrue(v134.stats_total_reviews_cases.isNotEmpty())
+        for (c in v134.stats_total_reviews_cases) {
+            assertEquals(c.id, c.expected_total_reviews, countQuizReviews(c.exercise_modes))
+        }
+
+        // 4. BackupV1 read_passages union merge, deduplicated & sorted
+        assertTrue(v134.backup_read_passages_merge_cases.isNotEmpty())
+        for (c in v134.backup_read_passages_merge_cases) {
+            assertEquals(
+                c.id,
+                c.expected_merged_sorted,
+                BackupManager.mergeReadPassages(c.local_read_passages, c.remote_read_passages)
+            )
+        }
+
+        // 5. tokens.json v1.3.4 onError contrast parity across all 4 themes
+        val tokensDoc = TokensLoader.parseTokens(
+            resolvePublicDir().resolve("design/tokens.json").readText(Charsets.UTF_8)
+        )
+        assertEquals("1.3.4", tokensDoc.version)
+        for (key in listOf("paper-light", "paper-dark", "minimal-light", "minimal-dark")) {
+            val parsed = tokensDoc.themes.getValue(key).colors.toSinoDrillColors()
+            val fallback = TokensLoader.defaultPalette(key)
+            assertEquals("$key onError mismatch", fallback.onError, parsed.onError)
+            val isDark = key.endsWith("-dark")
+            assertEquals("$key M3 onError mismatch", parsed.onError, parsed.toMaterial3ColorScheme(isDark).onError)
         }
     }
 }

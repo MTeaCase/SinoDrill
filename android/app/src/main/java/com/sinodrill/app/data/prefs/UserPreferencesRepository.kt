@@ -276,6 +276,31 @@ class UserPreferencesRepository @Inject constructor(
         }
     }
 
+    suspend fun mergeReadPassages(passageIds: Collection<String>) {
+        val incoming = passageIds.map { it.trim() }.filter { it.isNotEmpty() }
+        if (incoming.isEmpty()) return
+        context.userPrefsDataStore.edit { prefs ->
+            val merged = ((prefs[Keys.READ_PASSAGE_IDS] ?: "")
+                .split('\u001F')
+                .map { it.trim() }
+                .filter { it.isNotEmpty() } + incoming)
+                .distinct()
+                .sorted()
+            prefs[Keys.READ_PASSAGE_IDS] = merged.joinToString("\u001F")
+        }
+    }
+
+    suspend fun replaceReadPassages(passageIds: Collection<String>) {
+        val cleaned = passageIds.map { it.trim() }.filter { it.isNotEmpty() }.distinct().sorted()
+        context.userPrefsDataStore.edit { prefs ->
+            if (cleaned.isEmpty()) {
+                prefs.remove(Keys.READ_PASSAGE_IDS)
+            } else {
+                prefs[Keys.READ_PASSAGE_IDS] = cleaned.joinToString("\u001F")
+            }
+        }
+    }
+
     suspend fun setExamGoal(goal: ExamGoal?) {
         context.userPrefsDataStore.edit { prefs ->
             if (goal == null || goal.targetDate.isBlank()) {

@@ -68,6 +68,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
@@ -187,12 +189,15 @@ class StudyRepository private constructor(
     }
 
     fun observeEntriesWithSenses(): Flow<List<Entry>> = combine(
-        contentDao.observeEntries(),
-        contentDao.observeSenses()
+        contentDao.observeEntriesByPack("core-exam-v1"),
+        contentDao.observeSensesByPack("core-exam-v1")
     ) { entries, senses ->
-        val byEntry = senses.groupBy { it.entryId }.mapValues { (_, list) -> list.map { it.toModel() } }
+        val byEntry = HashMap<String, ArrayList<Sense>>(entries.size)
+        for (s in senses) {
+            byEntry.getOrPut(s.entryId) { ArrayList(4) }.add(s.toModel())
+        }
         entries.map { e -> e.toModel(byEntry[e.entryId].orEmpty()) }
-    }
+    }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     fun observeSealGlyphsMap(): Flow<Map<String, String>> = contentDao.observeSealGlyphs().map { list ->
         list.associate { it.glyphKey to it.pathD }
@@ -592,12 +597,56 @@ class StudyRepository private constructor(
                 null, "all" -> active
                 else -> active.filter { it.exerciseMode.wireValue == modeFilter }
             }
-            val senseEntryMap = contentDao.getAllSenses().associate { it.senseId to it.entryId }
-            val grammarEntryMap = contentDao.getAllGrammarDrills().associate { it.drillId to it.entryId }
-            val punctSet = contentDao.getAllPunctuationDrills().map { it.drillId }.toHashSet()
-            val dictSet = contentDao.getAllDictationDrills().map { it.drillId }.toHashSet()
-            val transSet = contentDao.getAllTranslationDrills().map { it.drillId }.toHashSet()
-            val cultSet = contentDao.getAllCultureDrills().map { it.drillId }.toHashSet()
+            if (filtered.isEmpty()) return@withContext emptyList()
+            val senseIds = filtered.filter { it.targetType == "sense" }.map { it.targetId }.distinct()
+            val drillIds = filtered.filter { it.targetType == "drill" }.map { it.targetId }.distinct()
+
+            val senseEntryMap = if (senseIds.isNotEmpty()) {
+                senseIds.chunked(400)
+                    .flatMap { contentDao.getSensesByIds(it) }
+                    .associate { it.senseId to it.entryId }
+            } else {
+                emptyMap()
+            }
+            val grammarEntryMap = if (drillIds.isNotEmpty()) {
+                drillIds.chunked(400)
+                    .flatMap { contentDao.getGrammarDrillsByIds(it) }
+                    .associate { it.drillId to it.entryId }
+            } else {
+                emptyMap()
+            }
+            val punctSet = if (drillIds.isNotEmpty()) {
+                drillIds.chunked(400)
+                    .flatMap { contentDao.getPunctuationDrillsByIds(it) }
+                    .map { it.drillId }
+                    .toHashSet()
+            } else {
+                emptySet()
+            }
+            val dictSet = if (drillIds.isNotEmpty()) {
+                drillIds.chunked(400)
+                    .flatMap { contentDao.getDictationDrillsByIds(it) }
+                    .map { it.drillId }
+                    .toHashSet()
+            } else {
+                emptySet()
+            }
+            val transSet = if (drillIds.isNotEmpty()) {
+                drillIds.chunked(400)
+                    .flatMap { contentDao.getTranslationDrillsByIds(it) }
+                    .map { it.drillId }
+                    .toHashSet()
+            } else {
+                emptySet()
+            }
+            val cultSet = if (drillIds.isNotEmpty()) {
+                drillIds.chunked(400)
+                    .flatMap { contentDao.getCultureDrillsByIds(it) }
+                    .map { it.drillId }
+                    .toHashSet()
+            } else {
+                emptySet()
+            }
 
             filtered.mapNotNull { item ->
                 if (item.targetType == "sense") {
@@ -1088,6 +1137,19 @@ class StudyRepository private constructor(
                 .associate { it.senseId to (it.entryId to it.toModel()) }
         }
 
+    suspend fun getSenseIdsByEntryIdsMap(entryIds: Collection<String>): Map<String, List<String>> =
+        withContext(Dispatchers.IO) {
+            val clean = entryIds.filter { it.isNotBlank() }.distinct()
+            if (clean.isEmpty()) return@withContext emptyMap()
+            val result = HashMap<String, ArrayList<String>>(clean.size)
+            for (chunk in clean.chunked(400)) {
+                for (sense in contentDao.getSensesByEntryIds(chunk)) {
+                    result.getOrPut(sense.entryId) { ArrayList(4) }.add(sense.senseId)
+                }
+            }
+            result
+        }
+
     suspend fun getPassagesMapCache(): Map<String, Passage> = withContext(Dispatchers.IO) {
         val list = mutableListOf<Passage>()
         contentDao.observePassages().let {
@@ -1403,13 +1465,19 @@ class StudyRepository private constructor(
             matches.take(3).mapNotNull { idx -> getEntryWithDetails(idx.entryId) }
         }
 
+    private fun escapeLikePattern(raw: String): String =
+        raw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
     suspend fun searchLexicon(
         query: String,
         scope: String = "all",
         category: String = "all",
-        limit: Int = 80
+        limit: Int = 80,
+        offset: Int = 0
     ): List<LexiconIndexEntity> = withContext(Dispatchers.IO) {
         val cleanQ = query.trim()
+        val safeLimit = limit.coerceIn(1, 500)
+        val safeOffset = offset.coerceAtLeast(0)
         val args = ArrayList<Any>(16)
         val whereClauses = ArrayList<String>(4)
 
@@ -1429,9 +1497,10 @@ class StudyRepository private constructor(
                 SELECT * FROM lexicon_index
                 $whereSql
                 ORDER BY sourceTier ASC, senseCount DESC, entryId ASC
-                LIMIT ?
+                LIMIT ? OFFSET ?
             """.trimIndent()
-            args.add(limit.coerceIn(1, 200))
+            args.add(safeLimit)
+            args.add(safeOffset)
             return@withContext contentDao.rawSearchLexicon(SimpleSQLiteQuery(sql, args.toTypedArray()))
         }
 
@@ -1441,22 +1510,24 @@ class StudyRepository private constructor(
             emptyList()
         }
         val asciiQ = asciiTokens.firstOrNull().orEmpty()
+        val escapedQ = escapeLikePattern(cleanQ)
+        val escapedAsciiQ = escapeLikePattern(asciiQ)
         val ftsMatchExpr = buildFtsMatchExpression(cleanQ, asciiQ)
-        val likeLiteral = "%$cleanQ%"
-        val tradLiteral = "%/$cleanQ/%"
+        val likeLiteral = "%$escapedQ%"
+        val tradLiteral = "%/$escapedQ/%"
 
         val matchBranches = ArrayList<String>(6)
         matchBranches.add("char = ?")
         args.add(cleanQ)
-        matchBranches.add("'/' || tradForms || '/' LIKE ?")
+        matchBranches.add("'/' || tradForms || '/' LIKE ? ESCAPE '\\'")
         args.add(tradLiteral)
         matchBranches.add("radical = ?")
         args.add(cleanQ)
-        matchBranches.add("previewGloss LIKE ?")
+        matchBranches.add("previewGloss LIKE ? ESCAPE '\\'")
         args.add(likeLiteral)
         if (asciiQ.isNotEmpty()) {
-            matchBranches.add("' ' || pinyinNorm || ' ' LIKE ?")
-            args.add("%$asciiQ%")
+            matchBranches.add("' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\'")
+            args.add("%$escapedAsciiQ%")
         }
         if (ftsMatchExpr != null) {
             matchBranches.add("entryId IN (SELECT entryId FROM lexicon_fts WHERE lexicon_fts MATCH ?)")
@@ -1467,24 +1538,24 @@ class StudyRepository private constructor(
         val rankCaseParts = StringBuilder("CASE ")
         rankCaseParts.append("WHEN char = ? THEN 0 ")
         args.add(cleanQ)
-        rankCaseParts.append("WHEN primaryTradForm = ? OR '/' || tradForms || '/' LIKE ? THEN 1 ")
+        rankCaseParts.append("WHEN primaryTradForm = ? OR '/' || tradForms || '/' LIKE ? ESCAPE '\\' THEN 1 ")
         args.add(cleanQ)
         args.add(tradLiteral)
         rankCaseParts.append("WHEN radical = ? ")
         args.add(cleanQ)
         if (asciiTokens.isNotEmpty()) {
-            val exactSyllaConds = asciiTokens.joinToString(" OR ") { "' ' || pinyinNorm || ' ' LIKE ?" }
+            val exactSyllaConds = asciiTokens.joinToString(" OR ") { "' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\'" }
             rankCaseParts.append("OR ($exactSyllaConds) ")
-            asciiTokens.forEach { tok -> args.add("% $tok %") }
+            asciiTokens.forEach { tok -> args.add("% ${escapeLikePattern(tok)} %") }
         }
         rankCaseParts.append("THEN 2 ")
-        rankCaseParts.append("WHEN char LIKE ? THEN 3 ")
-        args.add("$cleanQ%")
+        rankCaseParts.append("WHEN char LIKE ? ESCAPE '\\' THEN 3 ")
+        args.add("$escapedQ%")
         if (asciiQ.isNotEmpty()) {
-            rankCaseParts.append("WHEN ' ' || pinyinNorm || ' ' LIKE ? THEN 4 ")
-            args.add("% $asciiQ%")
+            rankCaseParts.append("WHEN ' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\' THEN 4 ")
+            args.add("% $escapedAsciiQ%")
         }
-        rankCaseParts.append("WHEN previewGloss LIKE ? THEN 5 ELSE 6 END")
+        rankCaseParts.append("WHEN previewGloss LIKE ? ESCAPE '\\' THEN 5 ELSE 6 END")
         args.add(likeLiteral)
 
         val whereSql = "WHERE ${whereClauses.joinToString(" AND ")}"
@@ -1492,9 +1563,10 @@ class StudyRepository private constructor(
             SELECT * FROM lexicon_index
             $whereSql
             ORDER BY $rankCaseParts ASC, sourceTier ASC, hasTextbookAlign DESC, senseCount DESC, entryId ASC
-            LIMIT ?
+            LIMIT ? OFFSET ?
         """.trimIndent()
-        args.add(limit.coerceIn(1, 200))
+        args.add(safeLimit)
+        args.add(safeOffset)
 
         runCatching {
             contentDao.rawSearchLexicon(SimpleSQLiteQuery(sql, args.toTypedArray()))
@@ -1511,17 +1583,17 @@ class StudyRepository private constructor(
                 fbWhere.add("category = ?")
                 fbArgs.add(category)
             }
-            fbWhere.add("(char LIKE ? OR tradForms LIKE ? OR pinyinNorm LIKE ? OR previewGloss LIKE ?)")
-            fbArgs.add("%$cleanQ%")
-            fbArgs.add("%$cleanQ%")
-            fbArgs.add("%${asciiQ.ifEmpty { cleanQ }}%")
-            fbArgs.add("%$cleanQ%")
+            fbWhere.add("(char LIKE ? ESCAPE '\\' OR tradForms LIKE ? ESCAPE '\\' OR pinyinNorm LIKE ? ESCAPE '\\' OR previewGloss LIKE ? ESCAPE '\\')")
+            fbArgs.add(likeLiteral)
+            fbArgs.add(likeLiteral)
+            fbArgs.add("%${escapedAsciiQ.ifEmpty { escapedQ }}%")
+            fbArgs.add(likeLiteral)
             val fbRank = buildString {
                 append("CASE WHEN char = ? THEN 0 ")
                 fbArgs.add(cleanQ)
                 if (asciiQ.isNotEmpty()) {
-                    append("WHEN ' ' || pinyinNorm || ' ' LIKE ? THEN 1 ")
-                    fbArgs.add("% $asciiQ %")
+                    append("WHEN ' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\' THEN 1 ")
+                    fbArgs.add("% $escapedAsciiQ %")
                 }
                 append("ELSE 2 END")
             }
@@ -1529,9 +1601,10 @@ class StudyRepository private constructor(
                 SELECT * FROM lexicon_index
                 WHERE ${fbWhere.joinToString(" AND ")}
                 ORDER BY $fbRank ASC, sourceTier ASC, hasTextbookAlign DESC, senseCount DESC
-                LIMIT ?
+                LIMIT ? OFFSET ?
             """.trimIndent()
-            fbArgs.add(limit.coerceIn(1, 200))
+            fbArgs.add(safeLimit)
+            fbArgs.add(safeOffset)
             contentDao.rawSearchLexicon(SimpleSQLiteQuery(fbSql, fbArgs.toTypedArray()))
         }
     }

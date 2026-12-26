@@ -63,6 +63,13 @@ class BackupManager private constructor(
     companion object {
         const val CANONICAL_FSRS_CONFIG_VERSION = "fsrs-6-v2-daily"
         val ACCEPTED_FSRS_VERSIONS = setOf(CANONICAL_FSRS_CONFIG_VERSION, "fsrs-6-v1", "fsrs-6-default-v1")
+
+        fun mergeReadPassages(local: Collection<String>, remote: Collection<String>): List<String> =
+            (local + remote)
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+                .sorted()
     }
 
     fun decodeAndValidate(rawJson: String): BackupV1 {
@@ -183,7 +190,12 @@ class BackupManager private constructor(
             drillStates = drillStates,
             reviewLogs = reviewLogs,
             bookmarks = bookmarks,
-            installedPacks = installedPacks
+            installedPacks = installedPacks,
+            readPassages = settings.readPassageIds
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+                .sorted()
         )
     }
 
@@ -338,6 +350,14 @@ class BackupManager private constructor(
                     }
                 }
                 if (mergedBms.isNotEmpty()) stateDao.upsertBookmarks(mergedBms)
+            }
+        }
+
+        if (applyPreferences) {
+            if (mode == BackupImportMode.REPLACE_ALL) {
+                preferences.replaceReadPassages(backup.readPassages)
+            } else if (backup.readPassages.isNotEmpty()) {
+                preferences.mergeReadPassages(backup.readPassages)
             }
         }
 

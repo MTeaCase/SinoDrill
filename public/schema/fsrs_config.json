@@ -6,6 +6,7 @@
   "request_retention": 0.90,
   "maximum_interval": 365,
   "min_interval_days": 1,
+  "daily_due_policy": "shanghai_study_day_0400_all_days",
   "enable_short_term": false,
   "session_requeue_on_again": true,
   "enable_fuzz": false,

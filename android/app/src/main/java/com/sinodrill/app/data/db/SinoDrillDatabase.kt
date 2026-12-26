@@ -27,7 +27,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         BookmarkEntity::class
     ],
     version = 4,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class SinoDrillDatabase : RoomDatabase() {
     abstract fun contentDao(): ContentDao

@@ -54,7 +54,7 @@ fun SinoDrillColors.toMaterial3ColorScheme(isDark: Boolean): ColorScheme = if (i
         outline = border,
         outlineVariant = divider,
         error = error,
-        onError = onPrimary,
+        onError = onError,
         errorContainer = errorBg,
         onErrorContainer = error
     )
@@ -77,7 +77,7 @@ fun SinoDrillColors.toMaterial3ColorScheme(isDark: Boolean): ColorScheme = if (i
         outline = border,
         outlineVariant = divider,
         error = error,
-        onError = onPrimary,
+        onError = onError,
         errorContainer = errorBg,
         onErrorContainer = error
     )

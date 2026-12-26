@@ -164,16 +164,17 @@ class WordbooksViewModel @Inject constructor(
         viewModelScope.launch {
             val entries = studyRepository.getLexiconItemsByIds(summary.wordbook.entryIds)
             val senseStates = studyRepository.getAllSenseStatesMap()
+            val senseIdsByEntry = studyRepository.getSenseIdsByEntryIdsMap(entries.map { it.entryId })
             val statusByEntry = HashMap<String, String>(entries.size)
             for (row in entries) {
-                val senses = studyRepository.getEntryWithDetails(row.entryId)?.first?.senses.orEmpty()
-                val masteredCount = senses.count { senseStates[it.senseId] == "mastered" }
-                val startedCount = senses.count {
-                    val st = senseStates[it.senseId]
+                val senseIds = senseIdsByEntry[row.entryId].orEmpty()
+                val masteredCount = senseIds.count { senseStates[it] == "mastered" }
+                val startedCount = senseIds.count {
+                    val st = senseStates[it]
                     st == "learning" || st == "mastered"
                 }
                 statusByEntry[row.entryId] = when {
-                    senses.isNotEmpty() && masteredCount >= senses.size -> "mastered"
+                    senseIds.isNotEmpty() && masteredCount >= senseIds.size -> "mastered"
                     startedCount > 0 -> "learning"
                     else -> "new"
                 }

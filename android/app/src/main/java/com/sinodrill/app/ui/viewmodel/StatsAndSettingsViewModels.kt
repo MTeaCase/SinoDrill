@@ -103,6 +103,9 @@ data class StatsUiState(
     val unlockedBadgeCount: Int = 0
 )
 
+internal fun countQuizReviews(exerciseModes: Iterable<String>): Int =
+    exerciseModes.count { it != "study_learn" }
+
 @HiltViewModel
 class StatsViewModel @Inject constructor(
     @ApplicationContext context: Context,
@@ -405,7 +408,7 @@ class StatsViewModel @Inject constructor(
             totalSenses = totalSenses,
             masteredDrills = masteredDrills,
             accuracyPercent = accuracy,
-            totalReviews = logs.size,
+            totalReviews = countQuizReviews(logs.map { it.exerciseMode }),
             sevenDayCounts = days,
             mistakes = extra.first,
             activeMistakeCount = activeMistakes,

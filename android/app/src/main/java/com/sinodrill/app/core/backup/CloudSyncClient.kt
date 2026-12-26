@@ -27,21 +27,14 @@ private data class SyncPushResponse(
 )
 
 @Serializable
-private data class CanonicalProgressDigest(
-    val sense_states: List<com.sinodrill.app.core.model.BackupSenseState>,
-    val drill_states: List<com.sinodrill.app.core.model.BackupDrillState>,
-    val review_logs: List<com.sinodrill.app.core.model.BackupReviewLog>,
-    val bookmarks: List<com.sinodrill.app.core.model.BackupBookmark>
-)
-
-@Serializable
 private data class CanonicalStateDigest(
     val settings: com.sinodrill.app.core.model.BackupUserSettings,
     val sense_states: List<com.sinodrill.app.core.model.BackupSenseState>,
     val drill_states: List<com.sinodrill.app.core.model.BackupDrillState>,
     val review_logs: List<com.sinodrill.app.core.model.BackupReviewLog>,
     val bookmarks: List<com.sinodrill.app.core.model.BackupBookmark>,
-    val installed_packs: List<com.sinodrill.app.core.model.BackupInstalledPack>
+    val installed_packs: List<com.sinodrill.app.core.model.BackupInstalledPack>,
+    val read_passages: List<String> = emptyList()
 )
 
 sealed interface PullResult {
@@ -108,16 +101,6 @@ class CloudSyncClient @Inject constructor(
     private val baseUrl: String
         get() = BuildConfig.SYNC_API_BASE_URL.trimEnd('/')
 
-    private fun computeProgressHash(backup: BackupV1): String {
-        val canonical = CanonicalProgressDigest(
-            sense_states = backup.senseStates.sortedBy { it.senseId },
-            drill_states = backup.drillStates.sortedBy { it.drillId },
-            review_logs = backup.reviewLogs.sortedBy { it.logId },
-            bookmarks = backup.bookmarks.sortedBy { "${it.targetType}:${it.targetId}" }
-        )
-        return Sha256Util.sha256Hex(json.encodeToString(canonical))
-    }
-
     private fun computeStateHash(backup: BackupV1): String {
         val canonical = CanonicalStateDigest(
             settings = backup.settings,
@@ -125,7 +108,12 @@ class CloudSyncClient @Inject constructor(
             drill_states = backup.drillStates.sortedBy { it.drillId },
             review_logs = backup.reviewLogs.sortedBy { it.logId },
             bookmarks = backup.bookmarks.sortedBy { "${it.targetType}:${it.targetId}" },
-            installed_packs = backup.installedPacks.sortedBy { it.packId }
+            installed_packs = backup.installedPacks.sortedBy { it.packId },
+            read_passages = backup.readPassages
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+                .sorted()
         )
         return Sha256Util.sha256Hex(json.encodeToString(canonical))
     }

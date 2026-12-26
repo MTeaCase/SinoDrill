@@ -25,11 +25,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -61,7 +60,9 @@ data class LexiconUiState(
     val isExtraDictInstalled: Boolean = false,
     val extraDictDownload: PackDownloadStatus? = null,
     val recentSearches: List<String> = emptyList(),
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val hasMore: Boolean = false,
+    val isLoadingMore: Boolean = false
 )
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
@@ -79,6 +80,12 @@ class LexiconViewModel @Inject constructor(
     private val _scope = MutableStateFlow("all")
     private val _category = MutableStateFlow("all")
     private val _errorMessage = MutableStateFlow<String?>(null)
+    private val _pagedRows = MutableStateFlow<List<com.sinodrill.app.data.db.LexiconIndexEntity>>(emptyList())
+    private val _hasMore = MutableStateFlow(false)
+    private val _isLoadingMore = MutableStateFlow(false)
+    private var activeFilterKey = Triple("", "all", "all")
+    private var loadMoreJob: kotlinx.coroutines.Job? = null
+    private var pageGeneration = 0L
 
     private val _extraDictPack = MutableStateFlow<RegistryPackItem?>(
         runCatching {
@@ -100,16 +107,32 @@ class LexiconViewModel @Inject constructor(
         .distinctUntilChanged()
         .debounce { q -> if (q.isEmpty()) 0L else 80L }
 
-    private val searchResultsFlow = combine(
-        debouncedQuery,
-        _scope,
-        _category,
-        packRepository.observeInstalledPacks()
-    ) { q, scope, cat, _ ->
-        Triple(q, scope, cat)
-    }.flatMapLatest { (q, scope, cat) ->
-        flow {
-            emit(studyRepository.searchLexicon(query = q, scope = scope, category = cat, limit = 80))
+    init {
+        viewModelScope.launch {
+            combine(
+                debouncedQuery,
+                _scope,
+                _category,
+                packRepository.observeInstalledPacks()
+            ) { q, scope, cat, _ ->
+                Triple(q, scope, cat)
+            }.collectLatest { key ->
+                loadMoreJob?.cancel()
+                activeFilterKey = key
+                val gen = ++pageGeneration
+                _isLoadingMore.value = false
+                val firstPage = studyRepository.searchLexicon(
+                    query = key.first,
+                    scope = key.second,
+                    category = key.third,
+                    limit = PAGE_SIZE,
+                    offset = 0
+                )
+                if (gen == pageGeneration) {
+                    _pagedRows.value = firstPage
+                    _hasMore.value = firstPage.size >= PAGE_SIZE
+                }
+            }
         }
     }
 
@@ -142,14 +165,16 @@ class LexiconViewModel @Inject constructor(
     }
 
     val uiState: StateFlow<LexiconUiState> = combine(
-        searchResultsFlow,
+        _pagedRows,
         studyRepository.observeSenseStates(),
         studyRepository.observeSealGlyphsMap(),
         _query,
         _scope,
         _category,
         metaFlow,
-        _errorMessage
+        _errorMessage,
+        _hasMore,
+        _isLoadingMore
     ) { arr ->
         @Suppress("UNCHECKED_CAST")
         val rows = arr[0] as List<com.sinodrill.app.data.db.LexiconIndexEntity>
@@ -162,6 +187,8 @@ class LexiconViewModel @Inject constructor(
         val cat = arr[5] as String
         val meta = arr[6] as MetaBundle
         val errorMsg = arr[7] as String?
+        val hasMore = arr[8] as Boolean
+        val isLoadingMore = arr[9] as Boolean
 
         val masteredByEntry = HashMap<String, Int>()
         for (st in senseStates) {
@@ -219,9 +246,41 @@ class LexiconViewModel @Inject constructor(
             isExtraDictInstalled = meta.isExtraInstalled,
             extraDictDownload = meta.extraStatus,
             recentSearches = meta.recentSearches,
-            errorMessage = errorMsg
+            errorMessage = errorMsg,
+            hasMore = hasMore,
+            isLoadingMore = isLoadingMore
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), LexiconUiState())
+
+    fun loadNextPage() {
+        if (!_hasMore.value || _isLoadingMore.value) return
+        val currentRows = _pagedRows.value
+        val key = activeFilterKey
+        val gen = pageGeneration
+        _isLoadingMore.value = true
+        loadMoreJob?.cancel()
+        loadMoreJob = viewModelScope.launch {
+            try {
+                val nextPage = studyRepository.searchLexicon(
+                    query = key.first,
+                    scope = key.second,
+                    category = key.third,
+                    limit = PAGE_SIZE,
+                    offset = currentRows.size
+                )
+                if (gen == pageGeneration) {
+                    val existingIds = currentRows.mapTo(HashSet(currentRows.size)) { it.entryId }
+                    val uniqueAdded = nextPage.filter { existingIds.add(it.entryId) }
+                    _pagedRows.value = if (uniqueAdded.isEmpty()) currentRows else currentRows + uniqueAdded
+                    _hasMore.value = nextPage.size >= PAGE_SIZE
+                }
+            } finally {
+                if (gen == pageGeneration) {
+                    _isLoadingMore.value = false
+                }
+            }
+        }
+    }
 
     fun setQuery(value: String) {
         _query.value = value
@@ -278,6 +337,7 @@ class LexiconViewModel @Inject constructor(
 
     companion object {
         const val EXTRA_DICT_PACK_ID = "extra-shuowen-dict-v1"
+        const val PAGE_SIZE = 80
     }
 }
 

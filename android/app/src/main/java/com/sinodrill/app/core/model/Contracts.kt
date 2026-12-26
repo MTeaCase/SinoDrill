@@ -779,7 +779,8 @@ data class BackupV1(
     @SerialName("drill_states") val drillStates: List<BackupDrillState> = emptyList(),
     @SerialName("review_logs") val reviewLogs: List<BackupReviewLog> = emptyList(),
     val bookmarks: List<BackupBookmark> = emptyList(),
-    @SerialName("installed_packs") val installedPacks: List<BackupInstalledPack> = emptyList()
+    @SerialName("installed_packs") val installedPacks: List<BackupInstalledPack> = emptyList(),
+    @SerialName("read_passages") val readPassages: List<String> = emptyList()
 )
 
 @Serializable
