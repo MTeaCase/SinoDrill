@@ -1,5 +1,5 @@
 import badgesConfig from '@shared/schema/badges_config.json';
-import { toShanghaiDateStr } from './mistakesAndCountdown';
+import { getShanghaiStudyDayKey } from './fsrs';
 import type { ReviewLogRecord } from '@/types/contracts';
 
 export type BadgeMetricKey =
@@ -46,14 +46,15 @@ export const BADGE_CATEGORIES = badgesConfig.categories as Array<{
 export const BADGE_DEFINITIONS = badgesConfig.badges as BadgeConfigItem[];
 
 /**
- * Deterministic longest consecutive `Asia/Shanghai` calendar-day streak across all `review_logs`
- * (including `study_learn` entries).
+ * Deterministic longest consecutive `Asia/Shanghai` `04:00 CST` study-day streak across all
+ * `review_logs` (including `study_learn` entries), matching FSRS due dates and daily quotas.
  */
 export function computeMaxStreakDays(reviewLogs: Pick<ReviewLogRecord, 'reviewed_at'>[]): number {
   const daySet = new Set<string>();
   for (const log of reviewLogs) {
-    const d = toShanghaiDateStr(log.reviewed_at);
-    if (d) daySet.add(d);
+    const dt = new Date(log.reviewed_at);
+    if (Number.isNaN(dt.getTime())) continue;
+    daySet.add(getShanghaiStudyDayKey(dt));
   }
   if (daySet.size === 0) return 0;
 

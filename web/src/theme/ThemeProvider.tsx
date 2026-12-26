@@ -7,7 +7,7 @@ import {
   resolveTheme,
   type ResolvedTheme,
 } from './themeResolver';
-import { db } from '@/db/schema';
+import { db, updateUserSettings } from '@/db/schema';
 
 interface ThemeContextValue {
   themeStyle: ThemeStyle;
@@ -71,10 +71,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     persistThemeToLocalStorage(style, mode);
     applyThemeToDocument(resolveTheme(style, mode, getSystemDark()));
     try {
-      const existing = await db.settings.get('user');
-      if (existing) {
-        await db.settings.update('user', { themeStyle: style, colorMode: mode });
-      }
+      await updateUserSettings({ themeStyle: style, colorMode: mode });
     } catch {
       // ignore if DB not yet initialized
     }

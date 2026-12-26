@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { PwaUpdateBanner } from '@/components/PwaUpdateBanner';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { PackBootstrapProvider, usePackBootstrap } from '@/packs/PackBootstrapContext';
 import { DashboardPage } from '@/pages/DashboardPage';
@@ -92,6 +93,7 @@ export function App() {
         <BrowserRouter basename={resolveRouterBasename()}>
           <AppRoutes />
         </BrowserRouter>
+        <PwaUpdateBanner />
       </PackBootstrapProvider>
     </ThemeProvider>
   );

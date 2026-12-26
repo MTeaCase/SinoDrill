@@ -12,7 +12,7 @@ import {
   loadMistakeRetestQueue,
   loadSessionQueue,
 } from '@/db/queries';
-import { ensureDefaultSettings, SinoDrillDB } from '@/db/schema';
+import { ensureDefaultSettings, SinoDrillDB, updateUserSettings } from '@/db/schema';
 import { EXTRA_EXAM_PACK_ID, getPackBaseUrlsForItem } from '@/packs/packManager';
 import type {
   DictationDrill,
@@ -134,14 +134,17 @@ describe('v1.2 extra-exam-v1, Independent FSRS Queues, Mistake Retest & ExamGoal
     await db.open();
     try {
       await ensureDefaultSettings(db);
-      await db.settings.update('user', {
-        examGoal: {
-          enabled: true,
-          examType: 'gaokao',
-          label: '2027 高考',
-          targetDate: '2027-06-07',
+      await updateUserSettings(
+        {
+          examGoal: {
+            enabled: true,
+            examType: 'gaokao',
+            label: '2027 高考',
+            targetDate: '2027-06-07',
+          },
         },
-      });
+        db
+      );
 
       const exported = await exportBackup(db);
       expect(exported.settings.examGoal).toEqual({
@@ -194,7 +197,7 @@ describe('v1.2 extra-exam-v1, Independent FSRS Queues, Mistake Retest & ExamGoal
         drill_ids: ['d_gram_01'],
       };
       await db.wordbooks.bulkPut([wbShici, wbGrammar]);
-      await db.settings.update('user', { activeWordbookId: 'wb_senior_shici' });
+      await updateUserSettings({ activeWordbookId: 'wb_senior_shici' }, db);
 
       const coreEntry: Entry = {
         entry_id: 'e_shici_01',

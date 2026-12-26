@@ -256,15 +256,20 @@ export function formatIntervalChinese(due: Date, now: Date): string {
   return `${years} 年后`;
 }
 
+/**
+ * Aligns any daily FSRS interval (`scheduledDays >= 1`) to the `04:00 CST` boundary of its
+ * target study day (Anki-style study-day rollover).
+ */
+export function alignDueToShanghaiStudyDay0400(now: Date, scheduledDays: number): Date {
+  const safeDays = Math.max(MIN_INTERVAL_DAYS, Math.round(scheduledDays || 0));
+  return getNextShanghaiStudyDay0400(now, safeDays - 1);
+}
+
 function clampDailyCard(card: Card, now: Date): Card {
   const scheduledDays = Math.max(MIN_INTERVAL_DAYS, Math.round(card.scheduled_days || 0));
-  const targetBoundary = getNextShanghaiStudyDay0400(now, scheduledDays - 1);
-  // Align due to the 04:00 CST boundary of its scheduled study day so late-night reviews
-  // (e.g. 23:00 CST Again -> scheduledDays=1) are already due the next morning (04:00 CST).
-  const clampedDue =
-    scheduledDays <= 1 || card.due.getTime() < getNextShanghaiStudyDay0400(now).getTime()
-      ? targetBoundary
-      : card.due;
+  // Align EVERY daily interval (>= 1d) to the 04:00 CST boundary of its scheduled study day
+  // (Anki-style rollover), matching Android FsrsEngine.review and v1_3_4_vectors.
+  const clampedDue = alignDueToShanghaiStudyDay0400(now, scheduledDays);
   return {
     ...card,
     state: card.state === State.New ? State.Review : card.state,

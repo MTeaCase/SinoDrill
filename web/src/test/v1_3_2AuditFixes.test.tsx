@@ -260,7 +260,7 @@ describe('v1.3.2 audit regression suite', () => {
 
     setReadPassageIds(['p_g7b_01']);
     await importBackup(testDb, exported, { mode: 'smart_merge' });
-    expect(getReadPassageIds()).toEqual(['p_g7b_01', 'p_g7a_01', 'p_hs_req1_01']);
+    expect(getReadPassageIds()).toEqual(['p_g7a_01', 'p_g7b_01', 'p_hs_req1_01']);
 
     await importBackup(testDb, exported, { mode: 'replace_all' });
     expect(getReadPassageIds()).toEqual(['p_g7a_01', 'p_hs_req1_01']);

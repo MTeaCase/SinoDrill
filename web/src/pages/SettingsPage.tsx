@@ -38,7 +38,7 @@ import {
   syncWithCloud,
 } from '@/core/cloudSync';
 import { computeExamCountdown } from '@/core/mistakesAndCountdown';
-import { db, ensureDefaultSettings } from '@/db/schema';
+import { db, updateUserSettings } from '@/db/schema';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type { ExamGoal, ExamType, UserSettings } from '@/types/contracts';
 
@@ -99,8 +99,7 @@ export function SettingsPage() {
   }, []);
 
   const updateSetting = async (patch: Partial<UserSettings>) => {
-    const cur = await ensureDefaultSettings(db);
-    await db.settings.put({ ...cur, ...patch });
+    await updateUserSettings(patch);
   };
 
   const applyExamPreset = async (examType: ExamType) => {

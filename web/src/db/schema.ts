@@ -165,3 +165,21 @@ export async function ensureDefaultSettings(database: SinoDrillDB = db): Promise
   await database.settings.put({ ...DEFAULT_USER_SETTINGS });
   return { ...DEFAULT_USER_SETTINGS };
 }
+
+/**
+ * Safely merges a partial patch into the `'user'` settings record, initializing defaults first
+ * if the record does not yet exist (avoiding silent no-ops from `db.settings.update`).
+ */
+export async function updateUserSettings(
+  patch: Partial<Omit<UserSettings, 'id'>>,
+  database: SinoDrillDB = db
+): Promise<UserSettings> {
+  const current = await ensureDefaultSettings(database);
+  const next: UserSettings = {
+    ...current,
+    ...patch,
+    id: 'user',
+  };
+  await database.settings.put(next);
+  return next;
+}

@@ -52,7 +52,7 @@
   --sd-warning: #9A6316;
   --sd-warning-bg: #FBF0DA;
   --sd-error: #B42318;
-  --sd-on-error: #FFFFFF;
+  --sd-on-error: #FFFDF8;
   --sd-error-bg: #FCE4E2;
   --sd-info: #2C5282;
   --sd-info-bg: #E4EEF8;
@@ -187,7 +187,7 @@
   --sd-warning: #FBBF24;
   --sd-warning-bg: #3B2C11;
   --sd-error: #F87171;
-  --sd-on-error: #0E1014;
+  --sd-on-error: #1F1210;
   --sd-error-bg: #421B1D;
   --sd-info: #38BDF8;
   --sd-info-bg: #123247;
@@ -232,6 +232,7 @@
   --color-warning: var(--sd-warning);
   --color-warning-bg: var(--sd-warning-bg);
   --color-error: var(--sd-error);
+  --color-on-error: var(--sd-on-error);
   --color-error-bg: var(--sd-error-bg);
   --color-info: var(--sd-info);
   --color-info-bg: var(--sd-info-bg);

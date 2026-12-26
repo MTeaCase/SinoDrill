@@ -55,7 +55,7 @@ import {
   toggleBookmark,
   type MistakeFilterCategory,
 } from '@/db/queries';
-import { db, ensureDefaultSettings } from '@/db/schema';
+import { db, ensureDefaultSettings, updateUserSettings } from '@/db/schema';
 import { EXTRA_EXAM_PACK_ID, EXTRA_EXAM_V2_PACK_ID } from '@/packs/packManager';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type { ExamScopePref, ExerciseMode, Wordbook } from '@/types/contracts';
@@ -950,8 +950,7 @@ export function StudyPage() {
     if (activeTopTab === 'vocab') return;
     writePersistedStudySession(null);
     const cur = await ensureDefaultSettings(db);
-    await db.settings.put({
-      ...cur,
+    await updateUserSettings({
       examScopes: {
         ...(cur.examScopes ?? {}),
         [activeTopTab]: next,

@@ -24,7 +24,7 @@ import { ExamScopePopover } from '@/components/ExamScopePopover';
 import { QuotaModal } from '@/components/QuotaModal';
 import { formatExamScopeLabel } from '@/core/examScope';
 import { computeExamCountdown } from '@/core/mistakesAndCountdown';
-import { db, ensureDefaultSettings } from '@/db/schema';
+import { db, ensureDefaultSettings, updateUserSettings } from '@/db/schema';
 import {
   countYesterdayLearnedDueItems,
   getWordbookSummaries,
@@ -154,8 +154,7 @@ export function DashboardPage() {
     dailyReviewLimit: number;
     dailyMixedExamPerMode: number;
   }) => {
-    const cur = await ensureDefaultSettings(db);
-    await db.settings.put({ ...cur, ...values });
+    await updateUserSettings(values);
   };
 
   const handleToggleMixedModule = async (mod: MixedSessionModule) => {
@@ -179,13 +178,12 @@ export function DashboardPage() {
     } else {
       next = [...prev, mod];
     }
-    await db.settings.put({ ...cur, mixedSessionModules: next });
+    await updateUserSettings({ mixedSessionModules: next });
   };
 
   const handleUpdateScope = async (mode: ExamModeKey, pref: ExamScopePref) => {
     const cur = await ensureDefaultSettings(db);
-    await db.settings.put({
-      ...cur,
+    await updateUserSettings({
       examScopes: {
         ...(cur.examScopes ?? {}),
         [mode]: pref,

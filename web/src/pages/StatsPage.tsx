@@ -22,7 +22,15 @@ import {
   type MistakeFilterCategory,
 } from '@/db/queries';
 import { db } from '@/db/schema';
-import type { ExerciseMode } from '@/types/contracts';
+import type { ExerciseMode, ReviewLogRecord } from '@/types/contracts';
+
+/**
+ * Counts actual quiz submissions, excluding `study_learn` card-study logs
+ * so `totalReviews` stays consistent with accuracy and Android parity.
+ */
+export function countQuizReviews(logs: Pick<ReviewLogRecord, 'exercise_mode'>[]): number {
+  return logs.filter((l) => l.exercise_mode !== 'study_learn').length;
+}
 
 const MODE_DISPLAY_LABELS: Record<ExerciseMode, string> = {
   context_choice: '语境选义',
@@ -143,7 +151,7 @@ export function StatsPage() {
       transTotal,
       cultMastered,
       cultTotal,
-      totalLogs: logs.length,
+      totalLogs: countQuizReviews(logs),
       accuracy,
       days: activity.days,
       maxCount,

@@ -23,7 +23,7 @@ import {
   getWordbookSummaries,
   type WordbookSummary,
 } from '@/db/queries';
-import { db, ensureDefaultSettings } from '@/db/schema';
+import { db, updateUserSettings } from '@/db/schema';
 import { EXTRA_DICT_PACK_ID } from '@/packs/packManager';
 import { usePackBootstrap } from '@/packs/PackBootstrapContext';
 import type { LexiconIndexRecord, RegistryPackItem } from '@/types/contracts';
@@ -166,8 +166,7 @@ export function WordbooksPacksPage() {
   }, [registry]);
 
   const handleSelectWordbook = async (wordbookId: string) => {
-    const cur = await ensureDefaultSettings(db);
-    await db.settings.put({ ...cur, activeWordbookId: wordbookId });
+    await updateUserSettings({ activeWordbookId: wordbookId });
   };
 
   const handleOpenPreview = async (summary: WordbookSummary) => {

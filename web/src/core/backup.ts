@@ -181,6 +181,13 @@ export function validateAndNormalizeBackup(raw: unknown): ParsedBackupResult {
   };
 }
 
+/**
+ * Deduplicates and lexicographically sorts `read_passages` IDs for deterministic union merge.
+ */
+export function mergeReadPassageIds(localIds: string[], remoteIds: string[]): string[] {
+  return Array.from(new Set([...localIds, ...remoteIds])).sort();
+}
+
 export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
   const settings = await ensureDefaultSettings(database);
   const [sense_states, drill_states, review_logs, bookmarks, installed_packs] = await Promise.all([
@@ -191,7 +198,7 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
     database.installed_packs.toArray(),
   ]);
 
-  const readPassages = getReadPassageIds();
+  const readPassages = mergeReadPassageIds(getReadPassageIds(), []);
   return {
     schema_version: 1,
     exported_at: new Date().toISOString(),
@@ -390,7 +397,7 @@ export async function importBackup(
     if (mode === 'replace_all') {
       setReadPassageIds(normalizedReadPassages);
     } else {
-      const merged = Array.from(new Set([...getReadPassageIds(), ...normalizedReadPassages]));
+      const merged = mergeReadPassageIds(getReadPassageIds(), normalizedReadPassages);
       setReadPassageIds(merged);
     }
   }
