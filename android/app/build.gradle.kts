@@ -184,16 +184,6 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-val copyRoomSchemasForCi by tasks.registering(Copy::class) {
-    from(file("schemas"))
-    into(layout.buildDirectory.dir("reports/tests/testDebugUnitTest/room-schemas"))
-    onlyIf { file("schemas").exists() }
-}
-
-tasks.matching { it.name == "testDebugUnitTest" }.configureEach {
-    finalizedBy(copyRoomSchemasForCi)
-}
-
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
