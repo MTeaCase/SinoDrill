@@ -52,9 +52,10 @@ import com.sinodrill.app.core.quiz.CultureEngine
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.ExtraExamV2DownloadCard
+import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.components.SealGlyphCanvas
 import com.sinodrill.app.ui.viewmodel.LearnUiState
 import com.sinodrill.app.ui.viewmodel.LearnViewModel
@@ -104,8 +105,7 @@ fun LearnScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
 
     Column(
         modifier = Modifier
@@ -341,7 +341,7 @@ fun LearnScreenContent(
                                             HorizontalDivider(color = colors.divider)
                                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                                 Text(
-                                                    text = "出处例句 · 《${card.source.work}》",
+                                                    text = "出处例句 · ${UxParityHelpers.formatWorkTitle(card.source.work)}",
                                                     fontSize = 11.sp,
                                                     color = colors.textMuted
                                                 )
@@ -465,7 +465,7 @@ fun LearnScreenContent(
                                             ) {
                                                 Text(
                                                     text = card.char,
-                                                    fontFamily = FontFamily.Serif,
+                                                    fontFamily = readingFont,
                                                     fontSize = 42.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = colors.textPrimary
@@ -525,28 +525,29 @@ fun LearnScreenContent(
                                                         verticalAlignment = Alignment.CenterVertically
                                                     ) {
                                                         Text(
-                                                            text = "《${sent.source.work}》",
+                                                            text = UxParityHelpers.formatWorkTitle(sent.source.work),
                                                             fontSize = 11.sp,
                                                             color = colors.textMuted
                                                         )
                                                         IconButton(
                                                             onClick = { onSpeak(sent.text, sent.ttsText, sent.audioKey) },
-                                                            modifier = Modifier.size(28.dp)
+                                                            modifier = Modifier.size(44.dp)
                                                         ) {
                                                             Icon(
                                                                 Icons.AutoMirrored.Outlined.VolumeUp,
                                                                 contentDescription = "朗读例句",
                                                                 tint = colors.primary,
-                                                                modifier = Modifier.size(16.dp)
+                                                                modifier = Modifier.size(18.dp)
                                                             )
                                                         }
                                                     }
-                                                    Text(
+                                                    RubySentence(
                                                         text = sent.text,
-                                                        fontFamily = readingFont,
-                                                        fontSize = 16.sp,
-                                                        lineHeight = 24.sp,
-                                                        color = colors.textPrimary
+                                                        highlightSpan = sent.targetSpan,
+                                                        contextPinyin = sent.contextPinyin,
+                                                        showPinyin = true,
+                                                        fontSize = 18.sp,
+                                                        horizontalArrangement = Arrangement.Start
                                                     )
                                                     if (formattedTrans.displayText.isNotBlank()) {
                                                         Text(

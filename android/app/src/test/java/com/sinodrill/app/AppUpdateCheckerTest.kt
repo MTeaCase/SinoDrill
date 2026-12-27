@@ -79,8 +79,8 @@ class AppUpdateCheckerTest {
     @Test
     fun buildConfigConstants_matchLockedPackageIdAndEndpoints() {
         assertEquals("com.mteacase.sinodrill", BuildConfig.APPLICATION_ID)
-        assertEquals(10304, BuildConfig.VERSION_CODE)
-        assertEquals("1.3.4", BuildConfig.VERSION_NAME)
+        assertEquals(10305, BuildConfig.VERSION_CODE)
+        assertEquals("1.3.5", BuildConfig.VERSION_NAME)
         assertEquals(
             "https://sinodrill-cdn.mteacase.dpdns.org/packs",
             BuildConfig.PACK_CDN_BASE_URL
@@ -187,17 +187,20 @@ class AppUpdateCheckerTest {
             changelog = listOf("测试镜像回退与 SHA-256 校验")
         )
 
-        val downloaded = checker.downloadAndVerifyApk(manifest)
+        val downloaded = checker.downloadAndVerifyApk(
+            manifest = manifest,
+            enforceSizeAndArchiveVerification = false
+        )
         val expectedDir = File(context.cacheDir, "updates").canonicalFile
         assertEquals(expectedDir, downloaded.parentFile?.canonicalFile)
-        assertEquals("SinoDrill-v1.0.1.apk", downloaded.name)
+        assertEquals("SinoDrill-v10001.apk", downloaded.name)
         assertEquals(expectedSha, Sha256Util.sha256Hex(downloaded.readBytes()))
 
         val installIntent = checker.buildInstallApkIntent(downloaded)
         assertEquals(Intent.ACTION_VIEW, installIntent.action)
         assertEquals("application/vnd.android.package-archive", installIntent.type)
         assertEquals(
-            "content://${context.packageName}.fileprovider/updates/SinoDrill-v1.0.1.apk",
+            "content://${context.packageName}.fileprovider/updates/SinoDrill-v10001.apk",
             installIntent.data.toString()
         )
         assertTrue((installIntent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0)
@@ -243,5 +246,67 @@ class AppUpdateCheckerTest {
             retryResult
         )
         controller.stop()
+    }
+
+    @Test
+    fun securityHardening_v135_enforcesAllowlists_sizeBounds_pathSafety_andStreamingSha() = runBlocking {
+        // P0-02: Updater URL allowlist & integer filename
+        assertTrue(AppUpdateChecker.isAllowedUpdateHttpsUrl("https://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json"))
+        assertTrue(AppUpdateChecker.isAllowedUpdateHttpsUrl("https://sinodrill-cdn.mteacase.dpdns.org/releases/android/SinoDrill-v10305.apk"))
+        assertTrue(AppUpdateChecker.isAllowedUpdateHttpsUrl("https://github.com/MTeaCase/SinoDrill/releases/download/v1.3.5/app-release.apk"))
+        assertFalse(AppUpdateChecker.isAllowedUpdateHttpsUrl("http://gitee.com/MTeaCase/SinoDrill/raw/main/app-version.json"))
+        assertFalse(AppUpdateChecker.isAllowedUpdateHttpsUrl("https://evil.example.com/app.apk"))
+        assertEquals("SinoDrill-v10305.apk", AppUpdateChecker.safeApkFileName(10305))
+
+        // Browser fallback rejects non-HTTPS
+        val checker = buildCheckerWithStubs(emptyMap())
+        val rejectedHttp = runCatching { checker.buildBrowserFallbackIntent("http://gitee.com/releases") }.isFailure
+        val rejectedJs = runCatching { checker.buildBrowserFallbackIntent("javascript:alert(1)") }.isFailure
+        assertTrue(rejectedHttp)
+        assertTrue(rejectedJs)
+
+        // Default strict mode rejects sub-1MB APKs
+        val tinyApk = byteArrayOf(0x50, 0x4B, 0x03, 0x04) + "TINY".toByteArray()
+        val strictManifest = AppVersionManifest(
+            schemaVersion = 1,
+            latestVersionCode = 10305,
+            latestVersionName = "1.3.5",
+            minSupportedCode = 10300,
+            apkUrl = "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.5/app.apk",
+            apkSha256 = Sha256Util.sha256Hex(tinyApk),
+            apkSizeBytes = tinyApk.size.toLong()
+        )
+        val rejectedTiny = runCatching { checker.downloadAndVerifyApk(strictManifest) }.isFailure
+        assertTrue(rejectedTiny)
+
+        // P1-20 & P1-22: Pack path & URL safety + streaming SHA-256 cap
+        assertEquals("extra-exam-v1", com.sinodrill.app.data.pack.PackRepository.validatePackId("extra-exam-v1"))
+        assertTrue(runCatching { com.sinodrill.app.data.pack.PackRepository.validatePackId("../evil") }.isFailure)
+        assertTrue(runCatching { com.sinodrill.app.data.pack.PackRepository.validateRelativePath("a/../b.json") }.isFailure)
+        assertTrue(runCatching { com.sinodrill.app.data.pack.PackRepository.validateRelativePath("a\\b.json") }.isFailure)
+        assertFalse(com.sinodrill.app.data.pack.PackRepository.isAllowedHttpsUrl("http://sinodrill-cdn.mteacase.dpdns.org/packs/registry.json"))
+        assertFalse(com.sinodrill.app.data.pack.PackRepository.isAllowedHttpsUrl("https://evil.example.com/packs/registry.json"))
+
+        val payload = "streaming-pack-shard-test".repeat(500).toByteArray()
+        val outFile = File(context.cacheDir, "updates/shard_test.json").apply { parentFile?.mkdirs() }
+        val written = Sha256Util.streamAndVerifyToFile(
+            inputStream = payload.inputStream(),
+            targetFile = outFile,
+            expectedSha256Hex = Sha256Util.sha256Hex(payload),
+            maxBytes = payload.size.toLong() + 10L
+        )
+        assertEquals(payload.size.toLong(), written)
+        assertTrue(outFile.exists())
+
+        val capped = runCatching {
+            Sha256Util.streamAndVerifyToFile(
+                inputStream = payload.inputStream(),
+                targetFile = outFile,
+                expectedSha256Hex = Sha256Util.sha256Hex(payload),
+                maxBytes = 100L
+            )
+        }.isFailure
+        assertTrue(capped)
+        assertFalse("Partial file must be deleted on limit error", outFile.exists())
     }
 }

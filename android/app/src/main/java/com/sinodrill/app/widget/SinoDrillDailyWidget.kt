@@ -338,7 +338,7 @@ private fun DailyWidgetContent(
                 val quote = snapshot.quoteText
                 if (!quote.isNullOrBlank()) {
                     Spacer(GlanceModifier.height(4.dp))
-                    val workPrefix = snapshot.quoteWork?.let { "《$it》" }.orEmpty()
+                    val workPrefix = snapshot.quoteWork?.let { com.sinodrill.app.core.quiz.UxParityHelpers.formatWorkTitle(it) }.orEmpty()
                     Text(
                         text = "$workPrefix $quote".trim(),
                         style = TextStyle(

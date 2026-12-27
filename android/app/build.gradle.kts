@@ -49,8 +49,8 @@ android {
         applicationId = "com.mteacase.sinodrill"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10304
-        versionName = "1.3.4"
+        versionCode = 10305
+        versionName = "1.3.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -220,7 +220,6 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.fsrs)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

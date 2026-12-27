@@ -129,4 +129,18 @@ object UxParityHelpers {
             displayText = if (isNote) trimmed.replaceFirst(ANNOTATION_TRANSLATION_REGEX, "").trim() else trimmed
         )
     }
+
+    /**
+     * Wraps a work title in Chinese book-title marks without producing double marks when the
+     * title already includes `《》` (e.g. `《论语》十二章` -> `《论语》十二章`, `劝学` -> `《劝学》`) (P1-08).
+     */
+    fun formatWorkTitle(work: String): String {
+        val trimmed = work.trim()
+        if (trimmed.isEmpty()) return ""
+        return if (trimmed.contains('《') && trimmed.contains('》')) {
+            trimmed
+        } else {
+            "《$trimmed》"
+        }
+    }
 }

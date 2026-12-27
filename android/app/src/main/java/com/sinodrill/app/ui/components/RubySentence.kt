@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.sp
 import com.sinodrill.app.core.model.ContextPinyinItem
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.core.unicode.UnicodeSpan
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -40,8 +40,7 @@ fun RubySentence(
     horizontalArrangement: Arrangement.Horizontal = Arrangement.Center
 ) {
     val colors = LocalSinoDrillColors.current
-    val style = LocalSinoDrillStyle.current
-    val readingFamily = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFamily = LocalSinoDrillReadingFont.current
     val tokens = remember(text, highlightSpan, contextPinyin) {
         UnicodeSpan.tokenizeSentenceWithRuby(text, highlightSpan, contextPinyin)
     }

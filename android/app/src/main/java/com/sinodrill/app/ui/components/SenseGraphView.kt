@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +60,7 @@ fun SenseGraphView(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
+    val fontScale = LocalDensity.current.fontScale.coerceIn(1f, 1.4f)
     val layout = remember(nodes, edges) { SenseGraphLayout.compute(nodes, edges) }
 
     BoxWithConstraints(
@@ -184,7 +186,7 @@ fun SenseGraphView(
                         modifier = Modifier
                             .offset(x = (item.xDp + centerShiftDp).dp, y = item.yDp.dp)
                             .width(item.widthDp.dp)
-                            .height(item.heightDp.dp)
+                            .height((item.heightDp * fontScale).dp)
                             .then(
                                 if (useDashedBorder) {
                                     Modifier.drawBehind {

@@ -58,7 +58,7 @@ import com.sinodrill.app.core.quiz.PunctuationEngine
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.ui.viewmodel.StudyUiState
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -75,8 +75,7 @@ fun PunctuationDrillContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val chars = PunctuationEngine.toCodePointStrings(q.drill.rawText)
     val hasCandidateSlots = q.drill.candidateSlots.isNotEmpty()
     val effectiveSubMode = if (state.punctSubMode == "slots" && hasCandidateSlots) "slots" else "free"
@@ -106,7 +105,7 @@ fun PunctuationDrillContent(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "《${q.drill.source.work}》 · 难度 ${"★".repeat(q.drill.difficulty)}",
+            text = "${UxParityHelpers.formatWorkTitle(q.drill.source.work)} · 难度 ${"★".repeat(q.drill.difficulty)}",
             fontSize = 12.sp,
             color = colors.textMuted
         )
@@ -162,7 +161,8 @@ fun PunctuationDrillContent(
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    itemVerticalAlignment = Alignment.Bottom
                 ) {
                     chars.forEachIndexed { idx, ch ->
                         val isClue = inClueSpan(idx)
@@ -219,9 +219,8 @@ fun PunctuationDrillContent(
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
-                                        .widthIn(min = if (selected) 36.dp else 22.dp)
-                                        .heightIn(min = 38.dp)
-                                        .padding(top = if (state.showPinyin && pinyinByIndex.isNotEmpty()) 8.dp else 0.dp)
+                                        .widthIn(min = 36.dp)
+                                        .heightIn(min = 40.dp)
                                         .clickable { onToggleBreak(breakPos) }
                                 ) {
                                     Surface(
@@ -510,8 +509,7 @@ fun DictationDrillContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val blanks = q.drill.errorProneBlanks
     val hasPinyin = q.drill.contextPinyin.isNotEmpty()
     val pinyinByIndex = q.drill.contextPinyin.associateBy { it.index }
@@ -539,7 +537,7 @@ fun DictationDrillContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "《${q.drill.source.work}》" + (q.drill.source.author?.let { " · $it" }.orEmpty()),
+                text = UxParityHelpers.formatWorkTitle(q.drill.source.work) + (q.drill.source.author?.let { " · $it" }.orEmpty()),
                 fontSize = 12.sp,
                 color = colors.textMuted
             )
@@ -597,7 +595,8 @@ fun DictationDrillContent(
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    itemVerticalAlignment = Alignment.Bottom
                 ) {
                     var cpIdx = 0
                     while (cpIdx < chars.size) {
@@ -611,7 +610,10 @@ fun DictationDrillContent(
                             val isBlankWrong = state.hasSubmitted && chosen != blank.char
                             val py = if (state.showPinyin) pinyinByIndex[cpIdx]?.pinyin else null
 
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.align(Alignment.Bottom)
+                            ) {
                                 if (py != null) {
                                     Text(text = py, fontSize = 9.sp, color = colors.pinyinText, lineHeight = 11.sp)
                                 }

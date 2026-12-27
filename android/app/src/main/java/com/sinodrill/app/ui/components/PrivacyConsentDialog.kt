@@ -33,7 +33,7 @@ import com.sinodrill.app.core.model.PrivacyPolicy
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 
 @Composable
 fun PrivacyConsentDialog(
@@ -43,8 +43,7 @@ fun PrivacyConsentDialog(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     var expanded by remember { mutableStateOf(false) }
 
     Dialog(

@@ -75,14 +75,66 @@ class PackRepository @Inject constructor(
         return json.decodeFromString(raw)
     }
 
+    companion object {
+        private val PACK_ID_REGEX = Regex("^[a-z0-9]+(?:-[a-z0-9]+)*$")
+        private val SAFE_REL_PATH_REGEX = Regex("^[a-zA-Z0-9._/-]+$")
+        val ALLOWED_PACK_HOSTS = setOf(
+            "sinodrill-cdn.mteacase.dpdns.org",
+            "sinodrill-edge.mteacase.dpdns.org",
+            "gitee.com",
+            "github.com"
+        )
+
+        fun validatePackId(packId: String): String {
+            require(packId.length in 1..64 && PACK_ID_REGEX.matches(packId)) {
+                "非法的资源包标识"
+            }
+            return packId
+        }
+
+        fun validateRelativePath(path: String): String {
+            val cleaned = path.trimStart('/')
+            require(
+                cleaned.isNotEmpty() &&
+                    !cleaned.contains("..") &&
+                    !cleaned.contains('\\') &&
+                    !cleaned.contains('?') &&
+                    !cleaned.contains('#') &&
+                    SAFE_REL_PATH_REGEX.matches(cleaned)
+            ) {
+                "非法的资源包文件路径"
+            }
+            return cleaned
+        }
+
+        fun isAllowedHttpsUrl(url: String): Boolean {
+            return runCatching {
+                val uri = java.net.URI(url)
+                uri.scheme.equals("https", ignoreCase = true) &&
+                    uri.host?.lowercase(java.util.Locale.US) in ALLOWED_PACK_HOSTS
+            }.getOrDefault(false)
+        }
+    }
+
+    private fun resolveSafeChild(rootDir: File, relativeName: String): File {
+        val rootCanonical = rootDir.canonicalFile
+        val child = File(rootCanonical, relativeName).canonicalFile
+        require(child.path.startsWith(rootCanonical.path + File.separator)) {
+            "检测到非法路径访问"
+        }
+        return child
+    }
+
     fun candidatePackBaseUrls(overrideBaseUrl: String? = null): List<String> {
         if (!overrideBaseUrl.isNullOrBlank()) {
-            return listOf(overrideBaseUrl.trimEnd('/'))
+            val cleaned = overrideBaseUrl.trimEnd('/')
+            require(isAllowedHttpsUrl(cleaned)) { "不支持的词库下载域名" }
+            return listOf(cleaned)
         }
         return listOf(
             BuildConfig.PACK_CDN_BASE_URL.trimEnd('/'),
             BuildConfig.PACK_BASE_URL.trimEnd('/')
-        ).distinct()
+        ).filter { isAllowedHttpsUrl(it) }.distinct()
     }
 
     suspend fun fetchRemoteOrBundledRegistry(): PackRegistry = withContext(Dispatchers.IO) {
@@ -171,14 +223,16 @@ class PackRepository @Inject constructor(
         verifySha256: Boolean = true,
         onProgress: (PackInstallProgress) -> Unit = {}
     ) = withContext(Dispatchers.IO) {
-        val packId = registryItem.packId
-        val manifestAssetPath = "packs/${registryItem.manifestUrl.trimStart('/')}"
+        val packId = validatePackId(registryItem.packId)
+        val manifestRel = validateRelativePath(registryItem.manifestUrl)
+        val manifestAssetPath = "packs/$manifestRel"
         onProgress(PackInstallProgress(packId, "manifest", 0, 1, "manifest.json"))
 
         val manifestBytes = context.assets.open(manifestAssetPath).use { input ->
             Sha256Util.readAndVerify(
                 input,
-                if (verifySha256) registryItem.manifestSha256 else null
+                if (verifySha256) registryItem.manifestSha256 else null,
+                maxBytes = 2L * 1024L * 1024L
             )
         }
         val manifest = json.decodeFromString<PackManifest>(manifestBytes.toString(Charsets.UTF_8))
@@ -205,26 +259,32 @@ class PackRepository @Inject constructor(
             return@withContext
         }
 
-        val packDirPrefix = "packs/${registryItem.manifestUrl.removeSuffix("/manifest.json").trimStart('/')}"
-        val stagingDir = File(context.cacheDir, "pack_staging/$packId")
+        val packDirPrefix = "packs/${manifestRel.removeSuffix("/manifest.json")}"
+        val stagingRoot = File(context.cacheDir, "pack_staging").apply { mkdirs() }
+        val stagingDir = resolveSafeChild(stagingRoot, packId)
         if (stagingDir.exists()) stagingDir.deleteRecursively()
         stagingDir.mkdirs()
 
         try {
             val stagedPayloads = changedShards.mapIndexed { idx, shard ->
-                val shardAssetPath = "$packDirPrefix/${shard.file}"
-                val rawBytes = context.assets.open(shardAssetPath).use { input ->
-                    Sha256Util.readAndVerify(input, if (verifySha256) shard.sha256 else null)
+                val safeShardFile = validateRelativePath(shard.file)
+                val shardAssetPath = "$packDirPrefix/$safeShardFile"
+                val stagedFile = resolveSafeChild(stagingDir, safeShardFile.replace("/", "_"))
+                context.assets.open(shardAssetPath).use { input ->
+                    Sha256Util.streamAndVerifyToFile(
+                        inputStream = input,
+                        targetFile = stagedFile,
+                        expectedSha256Hex = if (verifySha256) shard.sha256 else null,
+                        maxBytes = Sha256Util.MAX_SHARD_SIZE_BYTES
+                    )
                 }
-                val stagedFile = File(stagingDir, shard.file.replace("/", "_"))
-                stagedFile.writeBytes(rawBytes)
                 onProgress(
                     PackInstallProgress(
                         packId = packId,
                         phase = "importing",
                         completedShards = idx + 1,
                         totalShards = changedShards.size,
-                        currentFile = shard.file
+                        currentFile = safeShardFile
                     )
                 )
                 shard to stagedFile
@@ -241,17 +301,19 @@ class PackRepository @Inject constructor(
         baseUrl: String? = null,
         onProgress: (PackInstallProgress) -> Unit = {}
     ) = withContext(Dispatchers.IO) {
-        val packId = registryItem.packId
+        val packId = validatePackId(registryItem.packId)
+        val manifestRel = validateRelativePath(registryItem.manifestUrl)
         val bases = candidatePackBaseUrls(baseUrl)
         var lastError: Throwable? = null
 
         for (candidateBase in bases) {
-            val stagingDir = File(context.cacheDir, "pack_staging/$packId")
+            val stagingRoot = File(context.cacheDir, "pack_staging").apply { mkdirs() }
+            val stagingDir = resolveSafeChild(stagingRoot, packId)
             if (stagingDir.exists()) stagingDir.deleteRecursively()
             stagingDir.mkdirs()
 
             try {
-                val manifestUrl = resolveUrl(candidateBase, registryItem.manifestUrl)
+                val manifestUrl = resolveUrl(candidateBase, manifestRel)
                 onProgress(PackInstallProgress(packId, "manifest", 0, 1, "manifest.json"))
 
                 val manifestBytes = downloadAndVerifyBytes(manifestUrl, registryItem.manifestSha256)
@@ -276,13 +338,19 @@ class PackRepository @Inject constructor(
                     return@withContext
                 }
 
-                val packRelDir = registryItem.manifestUrl.removeSuffix("/manifest.json").trimStart('/')
+                val packRelDir = manifestRel.removeSuffix("/manifest.json")
                 val payloads = ArrayList<Pair<ShardDescriptor, File>>(changedShards.size)
 
                 changedShards.forEachIndexed { idx, shard ->
-                    val shardUrl = resolveUrl(candidateBase, "$packRelDir/${shard.file}")
-                    val stagedFile = File(stagingDir, shard.file.replace("/", "_"))
-                    downloadAndVerifyToFile(shardUrl, shard.sha256, stagedFile)
+                    val safeShardFile = validateRelativePath(shard.file)
+                    val shardUrl = resolveUrl(candidateBase, "$packRelDir/$safeShardFile")
+                    val stagedFile = resolveSafeChild(stagingDir, safeShardFile.replace("/", "_"))
+                    val maxCap = if (shard.sizeBytes > 0L) {
+                        minOf(shard.sizeBytes, Sha256Util.MAX_SHARD_SIZE_BYTES)
+                    } else {
+                        Sha256Util.MAX_SHARD_SIZE_BYTES
+                    }
+                    downloadAndVerifyToFile(shardUrl, shard.sha256, stagedFile, maxCap)
                     payloads.add(shard to stagedFile)
                     onProgress(
                         PackInstallProgress(
@@ -290,7 +358,7 @@ class PackRepository @Inject constructor(
                             phase = "downloading",
                             completedShards = idx + 1,
                             totalShards = changedShards.size,
-                            currentFile = shard.file
+                            currentFile = safeShardFile
                         )
                     )
                 }
@@ -350,27 +418,41 @@ class PackRepository @Inject constructor(
     }
 
     private fun downloadAndVerifyBytes(url: String, expectedSha256: String): ByteArray {
+        require(isAllowedHttpsUrl(url)) { "不支持的词库下载域名或非加密链接" }
         val req = Request.Builder().url(url).get().build()
         okHttpClient.newCall(req).execute().use { res ->
-            if (!res.isSuccessful) error("下载失败 (${res.code}): $url")
-            val body = res.body ?: error("空响应体: $url")
-            return Sha256Util.readAndVerify(body.byteStream(), expectedSha256)
+            if (!res.isSuccessful) error("下载失败，请稍后重试")
+            val body = res.body ?: error("空响应体")
+            return Sha256Util.readAndVerify(body.byteStream(), expectedSha256, maxBytes = 2L * 1024L * 1024L)
         }
     }
 
-    private fun downloadAndVerifyToFile(url: String, expectedSha256: String, target: File) {
-        val bytes = downloadAndVerifyBytes(url, expectedSha256)
-        target.writeBytes(bytes)
+    private fun downloadAndVerifyToFile(
+        url: String,
+        expectedSha256: String,
+        target: File,
+        maxBytes: Long = Sha256Util.MAX_SHARD_SIZE_BYTES
+    ) {
+        require(isAllowedHttpsUrl(url)) { "不支持的词库下载域名或非加密链接" }
+        val req = Request.Builder().url(url).get().build()
+        okHttpClient.newCall(req).execute().use { res ->
+            if (!res.isSuccessful) error("下载失败，请稍后重试")
+            val body = res.body ?: error("空响应体")
+            Sha256Util.streamAndVerifyToFile(body.byteStream(), target, expectedSha256, maxBytes)
+        }
     }
 
     private fun resolveUrl(base: String, relOrAbs: String): String {
-        return if (relOrAbs.startsWith("http://", ignoreCase = true) ||
+        val resolved = if (relOrAbs.startsWith("http://", ignoreCase = true) ||
             relOrAbs.startsWith("https://", ignoreCase = true)
         ) {
             relOrAbs
         } else {
-            "$base/${relOrAbs.trimStart('/')}"
+            val safeRel = validateRelativePath(relOrAbs)
+            "${base.trimEnd('/')}/$safeRel"
         }
+        require(isAllowedHttpsUrl(resolved)) { "不支持的词库下载域名或非加密链接" }
+        return resolved
     }
 
     private suspend fun commitPackShards(

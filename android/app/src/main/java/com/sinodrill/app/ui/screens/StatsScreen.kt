@@ -64,7 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.ui.viewmodel.StatsUiState
 import com.sinodrill.app.ui.viewmodel.StatsViewModel
 
@@ -99,8 +99,7 @@ fun StatsScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val maxDayCount = (state.sevenDayCounts.maxOfOrNull { it.count } ?: 1).coerceAtLeast(1)
 
     var selectedTab by remember { mutableStateOf("badges") } // "badges" | "mistakes" | "diagnosis" | "bookmarks"

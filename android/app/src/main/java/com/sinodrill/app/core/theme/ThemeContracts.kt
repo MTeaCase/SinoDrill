@@ -84,7 +84,8 @@ data class TokenStyleDto(
     val description: String,
     val fontRole: String,
     val radii: TokenRadiiDto,
-    val borderWidthPx: Int = 1
+    val borderWidthPx: Int = 1,
+    val cardSurfaceTexture: String = "none"
 )
 
 @Serializable

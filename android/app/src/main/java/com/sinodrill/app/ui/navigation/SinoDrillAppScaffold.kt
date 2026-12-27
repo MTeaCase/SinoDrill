@@ -49,6 +49,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.paperGrainOverlay
 import com.sinodrill.app.ui.components.InAppUpdateDialog
 import com.sinodrill.app.ui.components.PrivacyConsentDialog
 import com.sinodrill.app.ui.screens.DashboardScreen
@@ -195,11 +197,19 @@ fun SinoDrillAppRoot(
                     )
                 }
             } else if (loadedSettings.privacyAcceptedVersion < mainViewModel.privacyPolicy.policyVersion) {
-                PrivacyConsentDialog(
-                    policy = mainViewModel.privacyPolicy,
-                    onAccept = { mainViewModel.acceptPrivacyPolicy() },
-                    onDeclineAndExit = onDeclinePrivacyAndExit
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(colors.background)
+                        .paperGrainOverlay(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    PrivacyConsentDialog(
+                        policy = mainViewModel.privacyPolicy,
+                        onAccept = { mainViewModel.acceptPrivacyPolicy() },
+                        onDeclineAndExit = onDeclinePrivacyAndExit
+                    )
+                }
             } else {
                 SinoDrillMainNavContent(
                     pendingWidgetNav = pendingWidgetNav,
@@ -336,6 +346,7 @@ fun SinoDrillMainNavContent(
     }
 
     Scaffold(
+        modifier = Modifier.paperGrainOverlay(),
         containerColor = colors.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {

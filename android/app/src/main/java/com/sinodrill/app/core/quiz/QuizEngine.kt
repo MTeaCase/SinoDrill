@@ -144,6 +144,16 @@ sealed interface BuiltQuestion {
 }
 
 object QuizEngine {
+    val CORE_QUOTA_EXCLUDED_MODES: Set<String> = setOf(
+        "punctuation_drill",
+        "dictation_drill",
+        "translation_drill",
+        "culture_drill",
+        "study_learn"
+    )
+
+    fun countCoreNewDone(todayNewLogModes: Iterable<String>): Int =
+        todayNewLogModes.count { it !in CORE_QUOTA_EXCLUDED_MODES }
     private val CHOICE_LABELS = listOf("A", "B", "C", "D")
 
     /**
@@ -189,7 +199,7 @@ object QuizEngine {
 
         for (log in reviewLogs) {
             if (log.reviewedAtEpochMs < dayStartMs) continue
-            if (log.exerciseMode == "study_learn") continue
+            if (log.exerciseMode in CORE_QUOTA_EXCLUDED_MODES) continue
             val key = "${log.targetType}:${log.targetId}"
             when (log.stateBefore) {
                 FsrsCardState.New -> todayNewIds.add(key)
@@ -662,7 +672,7 @@ object QuizEngine {
             cues.add("繁体「${UnicodeSpan.normalizeDisplayCjk(branch.tradForm)}」")
         }
         if (sentence.source.work.isNotBlank()) {
-            cues.add("出处：《${sentence.source.work}》")
+            cues.add("出处：${UxParityHelpers.formatWorkTitle(sentence.source.work)}")
         }
 
         var shuowenExcerpt = branch?.shuowenRaw?.let { UnicodeSpan.normalizeDisplayCjk(it).trim() }.orEmpty()
@@ -705,7 +715,7 @@ object QuizEngine {
         return if (cues.isNotEmpty()) {
             cues.joinToString(" ｜ ")
         } else {
-            "提示：请结合《${sentence.source.work}》语境作答"
+            "提示：请结合${UxParityHelpers.formatWorkTitle(sentence.source.work)}语境作答"
         }
     }
 

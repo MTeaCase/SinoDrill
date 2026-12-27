@@ -59,7 +59,7 @@ import com.sinodrill.app.core.model.RegistryPackItem
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.ui.components.TextbookLabels
 import com.sinodrill.app.ui.viewmodel.PassagesUiState
 import com.sinodrill.app.ui.viewmodel.PassagesViewModel
@@ -99,8 +99,7 @@ fun PassagesScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     var filtersExpanded by rememberSaveable { mutableStateOf(false) }
 
     val missingPacks = state.textbookPacks.filter { it.packId !in state.installedPackIds }

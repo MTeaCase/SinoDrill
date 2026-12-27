@@ -73,6 +73,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.core.unicode.PinyinNormalizer
 import com.sinodrill.app.data.study.WordbookSummary
@@ -125,7 +126,7 @@ fun WordbooksScreenContent(
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val barColor = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary
 
     val activeSummary = state.summaries.firstOrNull { it.wordbook.wordbookId == state.activeWordbookId }

@@ -80,7 +80,7 @@
     "schema_version": 1,
     "exported_at": "2026-12-09T14:00:00Z",
     "client_platform": "web",
-    "fsrs_config_version": "fsrs-6-default-v1",
+    "fsrs_config_version": "fsrs-6-v2-daily",
     "settings": {
       "themeStyle": "paper",
       "colorMode": "system",
@@ -97,6 +97,7 @@
         "difficulty": 4.85,
         "elapsed_days": 3,
         "scheduled_days": 7,
+        "learning_steps": 0,
         "reps": 3,
         "lapses": 0,
         "state": "Review",
@@ -106,7 +107,13 @@
     ],
     "drill_states": [],
     "review_logs": [],
-    "bookmarks": ["e_bing_5175"],
+    "bookmarks": [
+      {
+        "target_type": "entry",
+        "target_id": "e_bing_5175",
+        "created_at": "2026-12-09T13:30:00Z"
+      }
+    ],
     "installed_packs": [
       { "pack_id": "core-exam-v1", "version": "1.0.0", "installed_at": "2026-12-09T13:00:00Z" },
       { "pack_id": "textbook-g7a-v1", "version": "1.0.0", "installed_at": "2026-12-09T13:05:00Z" }
@@ -925,6 +932,79 @@
         "local_read_passages": ["p_g7a_01", "p_g7a_02"],
         "remote_read_passages": ["p_g7a_02", "p_h1a_01"],
         "expected_merged_sorted": ["p_g7a_01", "p_g7a_02", "p_h1a_01"]
+      }
+    ]
+  },
+  "v1_3_5_vectors": {
+    "description": "Shared golden vectors for SinoDrill v1.3.5 (core quota exclusion of exam drills, 16:00 CST FSRS interval label accuracy, unified Levenshtein 5B blind dictation diff, and cloud sync convergence hash excluding installed_packs).",
+    "core_quota_exclusion_cases": [
+      {
+        "id": "exam_drills_and_study_learn_never_consume_core_daily_new_limit",
+        "today_new_log_modes": [
+          "context_choice",
+          "punctuation_drill",
+          "punctuation_drill",
+          "dictation_drill",
+          "translation_drill",
+          "culture_drill",
+          "study_learn"
+        ],
+        "expected_core_new_done": 1,
+        "note": "Only core vocabulary modes (context_choice, same_char_compare, grammar_drill) consume core dailyNewLimit."
+      }
+    ],
+    "daily_interval_label_1600_cst_cases": [
+      {
+        "id": "review_2000_cst_1d_shows_tomorrow",
+        "reviewedAtUtcIso": "2026-12-18T12:00:00Z",
+        "scheduledDays": 1,
+        "dueUtcIso": "2026-12-18T20:00:00Z",
+        "expected_label": "明天复习"
+      },
+      {
+        "id": "review_2000_cst_2d_shows_2_days_not_tomorrow",
+        "reviewedAtUtcIso": "2026-12-18T12:00:00Z",
+        "scheduledDays": 2,
+        "dueUtcIso": "2026-12-19T20:00:00Z",
+        "expected_label": "2 天后复习",
+        "note": "32h wall-clock diff rounds to 1 day if using raw ms; MUST use scheduledDays or CST study-day diff."
+      },
+      {
+        "id": "review_2000_cst_4d_shows_4_days",
+        "reviewedAtUtcIso": "2026-12-18T12:00:00Z",
+        "scheduledDays": 4,
+        "dueUtcIso": "2026-12-21T20:00:00Z",
+        "expected_label": "4 天后复习"
+      }
+    ],
+    "blind_dictation_multi_edit_cases": [
+      {
+        "id": "levenshtein_sub_before_del_tiebreak",
+        "target_text": "春和景明",
+        "user_input": "春风明",
+        "expected_wrong_count": 1,
+        "expected_missing_count": 1,
+        "expected_extra_count": 0,
+        "expected_is_correct": false
+      },
+      {
+        "id": "single_missing_char_in_8_chars_is_hard",
+        "target_text": "不以物喜，不以己悲。",
+        "user_input": "不以物喜不己悲",
+        "expected_wrong_count": 0,
+        "expected_missing_count": 1,
+        "expected_extra_count": 0,
+        "expected_is_correct": false,
+        "expected_rating": 2
+      }
+    ],
+    "cloud_sync_convergence_hash_cases": [
+      {
+        "id": "different_installed_packs_same_progress_and_settings_converge",
+        "local_installed_packs": ["core-exam-v1"],
+        "remote_installed_packs": ["core-exam-v1", "extra-shuowen-dict-v1"],
+        "expected_convergence_hash_equal": true,
+        "note": "installed_packs is device-local inventory and MUST NOT trigger push-back ping-pong."
       }
     ]
   }

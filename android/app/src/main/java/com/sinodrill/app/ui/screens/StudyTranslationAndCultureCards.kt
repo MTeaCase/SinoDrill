@@ -46,9 +46,10 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.BuiltQuestion
 import com.sinodrill.app.core.quiz.CultureEngine
 import com.sinodrill.app.core.quiz.TranslationEngine
+import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.viewmodel.StudyUiState
 
@@ -69,8 +70,7 @@ fun TranslationDrillContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val points = q.drill.scoringPoints
     val activeIdx = state.transActivePointIndex.coerceIn(0, (points.size - 1).coerceAtLeast(0))
 
@@ -81,7 +81,7 @@ fun TranslationDrillContent(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "句子翻译 · 《${q.drill.source.work}》",
+            text = "句子翻译 · ${UxParityHelpers.formatWorkTitle(q.drill.source.work)}",
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             color = colors.textSecondary
@@ -368,8 +368,7 @@ fun CultureDrillContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val catLabel = CultureEngine.categoryLabel(q.drill.category)
 
     Row(
@@ -451,7 +450,7 @@ fun CultureDrillContent(
             if (state.hintVisible && !state.hasSubmitted) {
                 // Anti-spoiler: only reveal category + source work (NEVER mnemonic_tip or explanation!)
                 Text(
-                    text = "线索：属于「$catLabel」专题，相关出处《${q.drill.source.work}》",
+                    text = "线索：属于「$catLabel」专题，相关出处${UxParityHelpers.formatWorkTitle(q.drill.source.work)}",
                     fontSize = 12.sp,
                     color = colors.info
                 )

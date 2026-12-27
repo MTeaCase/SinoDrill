@@ -61,7 +61,7 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.GrammarTagLabels
 import com.sinodrill.app.ui.components.RubySentence
@@ -100,8 +100,7 @@ fun EntryDetailScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(state.ttsNotice) {
@@ -518,7 +517,7 @@ fun EntryDetailScreenContent(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = "《${sent.source.work}》" +
+                                            text = UxParityHelpers.formatWorkTitle(sent.source.work) +
                                                 if (sent.source.isTextbook) " · 统编教材" else " · 课外迁移",
                                             fontSize = 12.sp,
                                             color = colors.textMuted

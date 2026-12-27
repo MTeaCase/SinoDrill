@@ -92,7 +92,8 @@ class FsrsEngine(val config: FsrsConfig) {
         current: FsrsCardSnapshot?,
         ratingValue: Int,
         now: Instant = Instant.now(),
-        enableFuzz: Boolean = config.enableFuzz
+        enableFuzz: Boolean = config.enableFuzz,
+        fuzzSeed: Long? = null
     ): FsrsCardSnapshot {
         require(ratingValue in 1..4) { "Invalid rating: $ratingValue" }
         val base = current ?: FsrsCardSnapshot(
@@ -115,27 +116,38 @@ class FsrsEngine(val config: FsrsConfig) {
         }
 
         return when (base.state) {
-            FsrsCardState.New -> scheduleNew(base, ratingValue, now, elapsedDays, enableFuzz)
+            FsrsCardState.New -> scheduleNew(base, ratingValue, now, elapsedDays, enableFuzz, fuzzSeed)
             FsrsCardState.Learning, FsrsCardState.Relearning ->
-                scheduleLearning(base, ratingValue, now, elapsedDays, enableFuzz)
+                scheduleLearning(base, ratingValue, now, elapsedDays, enableFuzz, fuzzSeed)
             FsrsCardState.Review ->
-                scheduleReview(base, ratingValue, now, elapsedDays, enableFuzz)
+                scheduleReview(base, ratingValue, now, elapsedDays, enableFuzz, fuzzSeed)
         }
     }
 
     fun previewAllRatings(
         current: FsrsCardSnapshot?,
         now: Instant = Instant.now(),
-        enableFuzz: Boolean = config.enableFuzz
+        enableFuzz: Boolean = config.enableFuzz,
+        fuzzSeed: Long? = null
     ): Map<Int, RatingPreview> {
         val labels = mapOf(1 to "重来", 2 to "困难", 3 to "良好", 4 to "简单")
         val dailyOnly = !config.enableShortTerm
         return (1..4).associateWith { r ->
-            val next = review(current, r, now, enableFuzz)
+            val next = review(current, r, now, enableFuzz, fuzzSeed)
+            val daysOverride = if (dailyOnly && next.scheduledDays >= 1.0) {
+                next.scheduledDays.roundToInt().coerceAtLeast(1)
+            } else {
+                null
+            }
             RatingPreview(
                 rating = r,
                 label = labels.getValue(r),
-                intervalLabel = formatIntervalChinese(next.due, now, dailyOnly = dailyOnly),
+                intervalLabel = formatIntervalChinese(
+                    due = next.due,
+                    now = now,
+                    dailyOnly = dailyOnly,
+                    scheduledDays = daysOverride
+                ),
                 nextDue = next.due,
                 nextSnapshot = next
             )
@@ -177,7 +189,8 @@ class FsrsEngine(val config: FsrsConfig) {
         rating: Int,
         now: Instant,
         elapsedDays: Double,
-        enableFuzz: Boolean
+        enableFuzz: Boolean,
+        fuzzSeed: Long? = null
     ): FsrsCardSnapshot {
         val nextD = clamp(initDifficulty(rating), 1.0, 10.0)
         val nextS = initStability(rating)
@@ -189,9 +202,9 @@ class FsrsEngine(val config: FsrsConfig) {
             lastReview = now
         )
         return if (config.enableShortTerm) {
-            applyLearningSteps(candidate, base.state, base.learningSteps, rating, FsrsCardState.Learning, now, elapsedDays, enableFuzz)
+            applyLearningSteps(candidate, base.state, base.learningSteps, rating, FsrsCardState.Learning, now, elapsedDays, enableFuzz, fuzzSeed)
         } else {
-            val ivl = nextInterval(nextS, elapsedDays, enableFuzz)
+            val ivl = nextInterval(nextS, elapsedDays, enableFuzz, fuzzSeed)
             candidate.copy(
                 state = FsrsCardState.Review,
                 learningSteps = 0,
@@ -206,7 +219,8 @@ class FsrsEngine(val config: FsrsConfig) {
         rating: Int,
         now: Instant,
         elapsedDays: Double,
-        enableFuzz: Boolean
+        enableFuzz: Boolean,
+        fuzzSeed: Long? = null
     ): FsrsCardSnapshot {
         val (nextD, nextS) = nextDs(base.difficulty, base.stability, elapsedDays, rating, null)
         val candidate = base.copy(
@@ -216,7 +230,7 @@ class FsrsEngine(val config: FsrsConfig) {
             reps = base.reps + 1,
             lastReview = now
         )
-        return applyLearningSteps(candidate, base.state, base.learningSteps, rating, base.state, now, elapsedDays, enableFuzz)
+        return applyLearningSteps(candidate, base.state, base.learningSteps, rating, base.state, now, elapsedDays, enableFuzz, fuzzSeed)
     }
 
     private fun scheduleReview(
@@ -224,7 +238,8 @@ class FsrsEngine(val config: FsrsConfig) {
         rating: Int,
         now: Instant,
         elapsedDays: Double,
-        enableFuzz: Boolean
+        enableFuzz: Boolean,
+        fuzzSeed: Long? = null
     ): FsrsCardSnapshot {
         val r = forgettingCurve(elapsedDays, base.stability)
         if (rating == 1) {
@@ -238,9 +253,9 @@ class FsrsEngine(val config: FsrsConfig) {
                 lastReview = now
             )
             return if (config.enableShortTerm) {
-                applyLearningSteps(candidate, FsrsCardState.Review, base.learningSteps, 1, FsrsCardState.Relearning, now, elapsedDays, enableFuzz)
+                applyLearningSteps(candidate, FsrsCardState.Review, base.learningSteps, 1, FsrsCardState.Relearning, now, elapsedDays, enableFuzz, fuzzSeed)
             } else {
-                val ivl = nextInterval(nextS, elapsedDays, enableFuzz)
+                val ivl = nextInterval(nextS, elapsedDays, enableFuzz, fuzzSeed)
                 candidate.copy(
                     state = FsrsCardState.Review,
                     learningSteps = 0,
@@ -254,11 +269,11 @@ class FsrsEngine(val config: FsrsConfig) {
         val (_, sGood) = nextDs(base.difficulty, base.stability, elapsedDays, 3, r)
         val (_, sEasy) = nextDs(base.difficulty, base.stability, elapsedDays, 4, r)
 
-        var hardIvl = nextInterval(sHard, elapsedDays, enableFuzz)
-        var goodIvl = nextInterval(sGood, elapsedDays, enableFuzz)
+        var hardIvl = nextInterval(sHard, elapsedDays, enableFuzz, fuzzSeed)
+        var goodIvl = nextInterval(sGood, elapsedDays, enableFuzz, fuzzSeed)
         hardIvl = min(hardIvl, goodIvl)
         goodIvl = max(goodIvl, hardIvl + 1)
-        val easyIvl = max(nextInterval(sEasy, elapsedDays, enableFuzz), goodIvl + 1)
+        val easyIvl = max(nextInterval(sEasy, elapsedDays, enableFuzz, fuzzSeed), goodIvl + 1)
 
         val (nextD, nextS) = nextDs(base.difficulty, base.stability, elapsedDays, rating, r)
         val chosenIvl = when (rating) {
@@ -291,7 +306,8 @@ class FsrsEngine(val config: FsrsConfig) {
         toState: FsrsCardState,
         now: Instant,
         elapsedDays: Double,
-        enableFuzz: Boolean
+        enableFuzz: Boolean,
+        fuzzSeed: Long? = null
     ): FsrsCardSnapshot {
         val steps = if (sourceState == FsrsCardState.Relearning || sourceState == FsrsCardState.Review) {
             config.relearningStepsMinutes
@@ -308,19 +324,28 @@ class FsrsEngine(val config: FsrsConfig) {
                 due = now.plus(scheduledMinutes.toLong(), ChronoUnit.MINUTES)
             )
         } else if (scheduledMinutes >= 1440) {
+            val days = floor(scheduledMinutes / 1440.0).toInt().coerceAtLeast(1)
             candidate.copy(
                 state = FsrsCardState.Review,
                 learningSteps = nextStep,
-                scheduledDays = floor(scheduledMinutes / 1440.0),
-                due = now.plus(scheduledMinutes.toLong(), ChronoUnit.MINUTES)
+                scheduledDays = days.toDouble(),
+                due = if (config.enableShortTerm) {
+                    now.plus(scheduledMinutes.toLong(), ChronoUnit.MINUTES)
+                } else {
+                    computeDailyDue(now, days)
+                }
             )
         } else {
-            val ivl = nextInterval(candidate.stability, elapsedDays, enableFuzz)
+            val ivl = nextInterval(candidate.stability, elapsedDays, enableFuzz, fuzzSeed)
             candidate.copy(
                 state = FsrsCardState.Review,
                 learningSteps = 0,
                 scheduledDays = ivl.toDouble(),
-                due = now.plus(ivl.toLong(), ChronoUnit.DAYS)
+                due = if (config.enableShortTerm) {
+                    now.plus(ivl.toLong(), ChronoUnit.DAYS)
+                } else {
+                    computeDailyDue(now, ivl)
+                }
             )
         }
     }
@@ -418,7 +443,7 @@ class FsrsEngine(val config: FsrsConfig) {
         return nextDifficulty(d, g) to newS
     }
 
-    private fun nextInterval(s: Double, elapsedDays: Double, enableFuzz: Boolean): Int {
+    private fun nextInterval(s: Double, elapsedDays: Double, enableFuzz: Boolean, fuzzSeed: Long? = null): Int {
         val minDays = config.minIntervalDays.coerceAtLeast(1)
         val raw = (s * intervalModifier).roundToInt()
             .coerceAtLeast(minDays)
@@ -431,7 +456,9 @@ class FsrsEngine(val config: FsrsConfig) {
         )
         val maxIvl = min((raw + delta).roundToInt(), config.maximumInterval)
         val safeMin = min(minIvl, maxIvl)
-        return if (safeMin >= maxIvl) safeMin else Random.nextInt(safeMin, maxIvl + 1)
+        if (safeMin >= maxIvl) return safeMin
+        val rng = if (fuzzSeed != null) Random(fuzzSeed) else Random.Default
+        return rng.nextInt(safeMin, maxIvl + 1)
     }
 
     private fun computeFuzzDelta(ivl: Double): Double {
@@ -481,9 +508,30 @@ class FsrsEngine(val config: FsrsConfig) {
             return ChronoUnit.DAYS.between(d1, d2).coerceAtLeast(0L)
         }
 
-        fun formatIntervalChinese(due: Instant, now: Instant, dailyOnly: Boolean = true): String {
-            val diffMs = max(0L, Duration.between(now, due).toMillis())
+        /**
+         * Derives a deterministic Fuzz seed from `(targetId, reps, studyDayKey)` so rating
+         * previews and commits always agree identically when `enableFuzz == true` (P1-15).
+         */
+        fun computeFuzzSeed(targetId: String, reps: Int, now: Instant): Long {
+            val zoned = now.atZone(SHANGHAI_ZONE)
+            val studyDay = if (zoned.hour < 4) zoned.toLocalDate().minusDays(1) else zoned.toLocalDate()
+            val key = "$targetId:$reps:$studyDay"
+            var hash = -3750763034362895579L // FNV-1a 64-bit offset basis
+            for (ch in key) {
+                hash = hash xor ch.code.toLong()
+                hash *= 1099511628211L
+            }
+            return hash
+        }
+
+        fun formatIntervalChinese(
+            due: Instant,
+            now: Instant,
+            dailyOnly: Boolean = true,
+            scheduledDays: Int? = null
+        ): String {
             if (!dailyOnly) {
+                val diffMs = max(0L, Duration.between(now, due).toMillis())
                 val minutes = (diffMs / 60_000.0).roundToInt()
                 if (minutes < 60) {
                     return "${max(1, minutes)}分钟"
@@ -493,19 +541,25 @@ class FsrsEngine(val config: FsrsConfig) {
                     return "${hours}小时"
                 }
             }
-            val days = max(1, (diffMs / 86_400_000.0).roundToInt())
+            val days = scheduledDays?.coerceAtLeast(1) ?: run {
+                val startZoned = now.atZone(SHANGHAI_ZONE)
+                val startDay = if (startZoned.hour < 4) startZoned.toLocalDate().minusDays(1) else startZoned.toLocalDate()
+                val dueZoned = due.atZone(SHANGHAI_ZONE)
+                val dueDay = if (dueZoned.hour < 4) dueZoned.toLocalDate().minusDays(1) else dueZoned.toLocalDate()
+                ChronoUnit.DAYS.between(startDay, dueDay).toInt().coerceAtLeast(1)
+            }
             if (days == 1) {
                 return "明天复习"
             }
             if (days < 30) {
-                return "${days} 天后"
+                return "$days 天后复习"
             }
             val months = max(1, (days / 30.0).roundToInt())
             if (months < 12) {
-                return "${months} 个月后"
+                return "$months 个月后复习"
             }
             val years = String.format(Locale.US, "%.1f", days / 365.0).removeSuffix(".0")
-            return "${years} 年后"
+            return "$years 年后复习"
         }
     }
 }

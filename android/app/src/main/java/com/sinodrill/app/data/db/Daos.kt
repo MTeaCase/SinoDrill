@@ -365,6 +365,9 @@ interface UserStateDao {
     @Query("SELECT * FROM review_logs")
     suspend fun getAllReviewLogs(): List<ReviewLogEntity>
 
+    @Query("SELECT * FROM review_logs WHERE reviewedAtIso >= :sinceIso ORDER BY reviewedAtIso DESC")
+    suspend fun getReviewLogsSince(sinceIso: String): List<ReviewLogEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertReviewLog(log: ReviewLogEntity)
 

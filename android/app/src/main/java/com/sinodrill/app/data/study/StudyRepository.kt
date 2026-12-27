@@ -381,7 +381,9 @@ class StudyRepository private constructor(
                 reps = d.reps
             )
         }
-        val reviewLogs = stateDao.getAllReviewLogs().mapNotNull { l ->
+        val now = Instant.now()
+        val dayStartIso = QuizEngine.getStudyDayStart(now).toString()
+        val reviewLogs = stateDao.getReviewLogsSince(dayStartIso).mapNotNull { l ->
             val ts = runCatching { Instant.parse(l.reviewedAtIso).toEpochMilli() }.getOrNull() ?: return@mapNotNull null
             ReviewLogSummary(
                 targetType = l.targetType,
@@ -405,7 +407,7 @@ class StudyRepository private constructor(
                 reviewLogs = reviewLogs,
                 dailyNewLimit = settings.dailyNewLimit,
                 dailyReviewLimit = settings.dailyReviewLimit,
-                now = Instant.now(),
+                now = now,
                 modeFilter = modeFilter
             )
         } else {
@@ -558,7 +560,9 @@ class StudyRepository private constructor(
                 reps = d.reps
             )
         }
-        val reviewLogs = stateDao.getAllReviewLogs().mapNotNull { l ->
+        val now = Instant.now()
+        val dayStartIso = QuizEngine.getStudyDayStart(now).toString()
+        val reviewLogs = stateDao.getReviewLogsSince(dayStartIso).mapNotNull { l ->
             val ts = runCatching { Instant.parse(l.reviewedAtIso).toEpochMilli() }.getOrNull() ?: return@mapNotNull null
             ReviewLogSummary(
                 targetType = l.targetType,
@@ -577,7 +581,7 @@ class StudyRepository private constructor(
             reviewLogs = reviewLogs,
             dailyNewLimit = newLim,
             dailyReviewLimit = revLim,
-            now = Instant.now()
+            now = now
         )
     }
 
@@ -1032,10 +1036,11 @@ class StudyRepository private constructor(
     suspend fun countYesterdayStudyLearnDue(now: Instant = Instant.now()): Int =
         withContext(Dispatchers.IO) {
             val todayStartMs = QuizEngine.getStudyDayStart(now).toEpochMilli()
-            val yesterdayStartMs = QuizEngine.getStudyDayStart(now.minusSeconds(86_400L)).toEpochMilli()
+            val yesterdayStartInstant = QuizEngine.getStudyDayStart(now.minusSeconds(86_400L))
+            val yesterdayStartMs = yesterdayStartInstant.toEpochMilli()
             val nowMs = now.toEpochMilli()
             val latestLearnByKey = HashMap<String, Long>()
-            for (log in stateDao.getAllReviewLogs()) {
+            for (log in stateDao.getReviewLogsSince(yesterdayStartInstant.toString())) {
                 if (log.exerciseMode != "study_learn") continue
                 val ts = runCatching { Instant.parse(log.reviewedAtIso).toEpochMilli() }.getOrNull() ?: continue
                 val key = "${log.targetType}:${log.targetId}"
@@ -1279,12 +1284,14 @@ class StudyRepository private constructor(
         targetId: String
     ): Map<Int, RatingPreview> = withContext(Dispatchers.IO) {
         val settings = preferences.getCurrentSettings()
+        val now = Instant.now()
         val snapshot = if (targetType == "sense") {
             stateDao.getSenseState(targetId)?.toSnapshot()
         } else {
             stateDao.getDrillState(targetId)?.toSnapshot()
         }
-        fsrsEngine.previewAllRatings(snapshot, Instant.now(), settings.enableFuzz)
+        val seed = FsrsEngine.computeFuzzSeed(targetId, snapshot?.reps ?: 0, now)
+        fsrsEngine.previewAllRatings(snapshot, now, settings.enableFuzz, seed)
     }
 
     suspend fun commitReview(
@@ -1310,7 +1317,8 @@ class StudyRepository private constructor(
             if (targetType == "sense") {
                 val prevEntity = stateDao.getSenseState(targetId)
                 val prevSnap = prevEntity?.toSnapshot()
-                val nextSnap = fsrsEngine.review(prevSnap, rating, now, settings.enableFuzz)
+                val seed = FsrsEngine.computeFuzzSeed(targetId, prevSnap?.reps ?: 0, now)
+                val nextSnap = fsrsEngine.review(prevSnap, rating, now, settings.enableFuzz, seed)
                 val prevRecent = prevEntity?.let {
                     json.decodeFromString<List<String>>(it.recentSentenceIdsJson)
                 }.orEmpty()
@@ -1361,7 +1369,8 @@ class StudyRepository private constructor(
             } else {
                 val prevEntity = stateDao.getDrillState(targetId)
                 val prevSnap = prevEntity?.toSnapshot()
-                val nextSnap = fsrsEngine.review(prevSnap, rating, now, settings.enableFuzz)
+                val seed = FsrsEngine.computeFuzzSeed(targetId, prevSnap?.reps ?: 0, now)
+                val nextSnap = fsrsEngine.review(prevSnap, rating, now, settings.enableFuzz, seed)
 
                 stateDao.upsertDrillState(
                     DrillStateEntity(
@@ -1516,7 +1525,60 @@ class StudyRepository private constructor(
         val likeLiteral = "%$escapedQ%"
         val tradLiteral = "%/$escapedQ/%"
 
-        val matchBranches = ArrayList<String>(6)
+        val baseWhereClauses = ArrayList<String>(whereClauses)
+
+        // Phase 1: Pure FTS4 MATCH query (never OR'd with LIKE so SQLite uses the FTS index, P1-18)
+        val ftsRows = if (ftsMatchExpr != null) {
+            val ftsArgs = ArrayList<Any>(16)
+            val ftsWhere = ArrayList<String>(baseWhereClauses)
+            if (category != "all") ftsArgs.add(category)
+            ftsWhere.add("entryId IN (SELECT entryId FROM lexicon_fts WHERE lexicon_fts MATCH ?)")
+            ftsArgs.add(ftsMatchExpr)
+
+            val ftsRank = StringBuilder("CASE ")
+            ftsRank.append("WHEN char = ? THEN 0 ")
+            ftsArgs.add(cleanQ)
+            ftsRank.append("WHEN primaryTradForm = ? OR '/' || tradForms || '/' LIKE ? ESCAPE '\\' THEN 1 ")
+            ftsArgs.add(cleanQ)
+            ftsArgs.add(tradLiteral)
+            ftsRank.append("WHEN radical = ? ")
+            ftsArgs.add(cleanQ)
+            if (asciiTokens.isNotEmpty()) {
+                val exactSyllaConds = asciiTokens.joinToString(" OR ") { "' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\'" }
+                ftsRank.append("OR ($exactSyllaConds) ")
+                asciiTokens.forEach { tok -> ftsArgs.add("% ${escapeLikePattern(tok)} %") }
+            }
+            ftsRank.append("THEN 2 ")
+            ftsRank.append("WHEN char LIKE ? ESCAPE '\\' THEN 3 ")
+            ftsArgs.add("$escapedQ%")
+            if (asciiQ.isNotEmpty()) {
+                ftsRank.append("WHEN ' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\' THEN 4 ")
+                ftsArgs.add("% $escapedAsciiQ%")
+            }
+            ftsRank.append("WHEN previewGloss LIKE ? ESCAPE '\\' THEN 5 ELSE 6 END")
+            ftsArgs.add(likeLiteral)
+
+            val ftsSql = """
+                SELECT * FROM lexicon_index
+                WHERE ${ftsWhere.joinToString(" AND ")}
+                ORDER BY $ftsRank ASC, sourceTier ASC, hasTextbookAlign DESC, senseCount DESC, entryId ASC
+                LIMIT ? OFFSET ?
+            """.trimIndent()
+            ftsArgs.add(safeLimit)
+            ftsArgs.add(safeOffset)
+            runCatching {
+                contentDao.rawSearchLexicon(SimpleSQLiteQuery(ftsSql, ftsArgs.toTypedArray()))
+            }.getOrDefault(emptyList())
+        } else {
+            emptyList()
+        }
+
+        if (ftsRows.size >= safeLimit) {
+            return@withContext ftsRows
+        }
+
+        // Phase 2: Escaped LIKE supplement when FTS returns fewer than `safeLimit`
+        val matchBranches = ArrayList<String>(5)
         matchBranches.add("char = ?")
         args.add(cleanQ)
         matchBranches.add("'/' || tradForms || '/' LIKE ? ESCAPE '\\'")
@@ -1528,10 +1590,6 @@ class StudyRepository private constructor(
         if (asciiQ.isNotEmpty()) {
             matchBranches.add("' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\'")
             args.add("%$escapedAsciiQ%")
-        }
-        if (ftsMatchExpr != null) {
-            matchBranches.add("entryId IN (SELECT entryId FROM lexicon_fts WHERE lexicon_fts MATCH ?)")
-            args.add(ftsMatchExpr)
         }
         whereClauses.add("(${matchBranches.joinToString(" OR ")})")
 
@@ -1559,54 +1617,32 @@ class StudyRepository private constructor(
         args.add(likeLiteral)
 
         val whereSql = "WHERE ${whereClauses.joinToString(" AND ")}"
+        val remaining = (safeLimit - ftsRows.size).coerceAtLeast(1)
+        val likeOffset = if (ftsRows.isEmpty()) safeOffset else 0
         val sql = """
             SELECT * FROM lexicon_index
             $whereSql
             ORDER BY $rankCaseParts ASC, sourceTier ASC, hasTextbookAlign DESC, senseCount DESC, entryId ASC
             LIMIT ? OFFSET ?
         """.trimIndent()
-        args.add(safeLimit)
-        args.add(safeOffset)
+        args.add(if (ftsRows.isEmpty()) safeLimit else remaining + ftsRows.size)
+        args.add(likeOffset)
 
-        runCatching {
+        val likeRows = runCatching {
             contentDao.rawSearchLexicon(SimpleSQLiteQuery(sql, args.toTypedArray()))
         }.getOrElse {
-            // Safe fallback if any special FTS operator triggers SQLite syntax exception
-            val fbArgs = ArrayList<Any>(10)
-            val fbWhere = ArrayList<String>(3)
-            when (scope) {
-                "core" -> fbWhere.add("sourceTier = 0")
-                "textbook" -> fbWhere.add("hasTextbookAlign = 1")
-                "shuowen" -> fbWhere.add("sourceTier = 2")
-            }
-            if (category != "all") {
-                fbWhere.add("category = ?")
-                fbArgs.add(category)
-            }
-            fbWhere.add("(char LIKE ? ESCAPE '\\' OR tradForms LIKE ? ESCAPE '\\' OR pinyinNorm LIKE ? ESCAPE '\\' OR previewGloss LIKE ? ESCAPE '\\')")
-            fbArgs.add(likeLiteral)
-            fbArgs.add(likeLiteral)
-            fbArgs.add("%${escapedAsciiQ.ifEmpty { escapedQ }}%")
-            fbArgs.add(likeLiteral)
-            val fbRank = buildString {
-                append("CASE WHEN char = ? THEN 0 ")
-                fbArgs.add(cleanQ)
-                if (asciiQ.isNotEmpty()) {
-                    append("WHEN ' ' || pinyinNorm || ' ' LIKE ? ESCAPE '\\' THEN 1 ")
-                    fbArgs.add("% $escapedAsciiQ %")
-                }
-                append("ELSE 2 END")
-            }
-            val fbSql = """
-                SELECT * FROM lexicon_index
-                WHERE ${fbWhere.joinToString(" AND ")}
-                ORDER BY $fbRank ASC, sourceTier ASC, hasTextbookAlign DESC, senseCount DESC
-                LIMIT ? OFFSET ?
-            """.trimIndent()
-            fbArgs.add(safeLimit)
-            fbArgs.add(safeOffset)
-            contentDao.rawSearchLexicon(SimpleSQLiteQuery(fbSql, fbArgs.toTypedArray()))
+            emptyList()
         }
+
+        if (ftsRows.isEmpty()) return@withContext likeRows
+        val seen = ftsRows.mapTo(HashSet(ftsRows.size)) { it.entryId }
+        val merged = ArrayList<LexiconIndexEntity>(safeLimit)
+        merged.addAll(ftsRows)
+        for (row in likeRows) {
+            if (merged.size >= safeLimit) break
+            if (seen.add(row.entryId)) merged.add(row)
+        }
+        return@withContext merged
     }
 
     private fun buildFtsMatchExpression(cleanQ: String, asciiQ: String): String? {

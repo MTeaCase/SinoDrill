@@ -2,7 +2,9 @@ package com.sinodrill.app.data.update
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import com.sinodrill.app.BuildConfig
@@ -22,6 +24,7 @@ import okhttp3.Request
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.net.URI
 import java.security.MessageDigest
 import java.util.Locale
 import javax.inject.Inject
@@ -148,6 +151,29 @@ class AppUpdateChecker @Inject constructor(
 ) {
     companion object {
         const val STARTUP_CHECK_INTERVAL_MS: Long = 24L * 60L * 60L * 1000L
+        const val MIN_APK_SIZE_BYTES: Long = 1L * 1024L * 1024L // 1 MB
+        const val MAX_APK_SIZE_BYTES: Long = 100L * 1024L * 1024L // 100 MB
+        val ALLOWED_UPDATE_HOSTS = setOf(
+            "gitee.com",
+            "sinodrill-cdn.mteacase.dpdns.org",
+            "github.com"
+        )
+
+        fun isAllowedUpdateHttpsUrl(url: String): Boolean = runCatching {
+            val uri = URI(url)
+            uri.scheme.equals("https", ignoreCase = true) &&
+                uri.host?.lowercase(Locale.US) in ALLOWED_UPDATE_HOSTS
+        }.getOrDefault(false)
+
+        fun isSafeHttpsUrl(url: String): Boolean = runCatching {
+            val uri = URI(url)
+            uri.scheme.equals("https", ignoreCase = true) && !uri.host.isNullOrBlank()
+        }.getOrDefault(false)
+
+        fun safeApkFileName(versionCode: Int): String {
+            require(versionCode > 0) { "非法版本号" }
+            return "SinoDrill-v$versionCode.apk"
+        }
 
         fun shouldRunStartupCheck(
             lastCheckEpochMs: Long,
@@ -192,6 +218,10 @@ class AppUpdateChecker @Inject constructor(
         var manifest: AppVersionManifest? = null
 
         for (url in urls.distinct()) {
+            if (!isAllowedUpdateHttpsUrl(url)) {
+                lastError = SecurityException("更新源地址不在安全白名单中")
+                continue
+            }
             try {
                 val req = Request.Builder()
                     .url(url)
@@ -229,13 +259,16 @@ class AppUpdateChecker @Inject constructor(
 
     suspend fun downloadAndVerifyApk(
         manifest: AppVersionManifest,
+        enforceSizeAndArchiveVerification: Boolean = true,
         onProgress: (ApkDownloadProgress) -> Unit = {}
     ): File = withContext(Dispatchers.IO) {
         val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
-        val apkFile = File(updatesDir, "SinoDrill-v${manifest.latestVersionName}.apk")
+        val fileName = safeApkFileName(manifest.latestVersionCode)
+        val apkFile = File(updatesDir.canonicalFile, fileName).canonicalFile
+        require(apkFile.parentFile == updatesDir.canonicalFile) { "检测到非法下载路径" }
 
         // Reuse an already-downloaded, SHA-256-verified APK (e.g. after returning from unknown-sources settings)
-        if (apkFile.isFile && isVerifiedApkFile(apkFile, manifest)) {
+        if (apkFile.isFile && isVerifiedApkFile(apkFile, manifest, enforceSizeAndArchiveVerification)) {
             onProgress(
                 ApkDownloadProgress(
                     downloadedBytes = apkFile.length(),
@@ -247,11 +280,22 @@ class AppUpdateChecker @Inject constructor(
             return@withContext apkFile
         }
 
-        val candidates = (listOf(manifest.apkUrl) + manifest.fallbackUrls).distinct()
+        if (enforceSizeAndArchiveVerification && manifest.apkSizeBytes > 0L) {
+            require(manifest.apkSizeBytes in MIN_APK_SIZE_BYTES..MAX_APK_SIZE_BYTES) {
+                "安装包大小异常，已阻止下载"
+            }
+        }
+
+        val candidates = (listOf(manifest.apkUrl) + manifest.fallbackUrls)
+            .distinct()
+            .filter { isAllowedUpdateHttpsUrl(it) }
+        if (candidates.isEmpty()) {
+            throw SecurityException("没有可用的安全下载源")
+        }
         var lastError: Throwable? = null
 
         candidates.forEachIndexed { index, url ->
-            val tmpFile = File(updatesDir, "SinoDrill-v${manifest.latestVersionName}.apk.tmp")
+            val tmpFile = File(updatesDir.canonicalFile, "$fileName.tmp").canonicalFile
             try {
                 tmpFile.delete()
                 val req = Request.Builder()
@@ -275,13 +319,16 @@ class AppUpdateChecker @Inject constructor(
                                 if (read == -1) break
                                 if (!checkedMagic) {
                                     if (!hasZipMagicBytes(buffer, read)) {
-                                        error("下载内容非有效 APK 压缩包（可能被登录页或拦截页替代）")
+                                        error("下载内容非有效安装包（可能被登录页或拦截页替代）")
                                     }
                                     checkedMagic = true
                                 }
+                                downloaded += read
+                                if (downloaded > MAX_APK_SIZE_BYTES) {
+                                    throw SecurityException("安装包超出最大安全大小限制")
+                                }
                                 output.write(buffer, 0, read)
                                 md.update(buffer, 0, read)
-                                downloaded += read
                                 onProgress(
                                     ApkDownloadProgress(
                                         downloadedBytes = downloaded,
@@ -297,6 +344,9 @@ class AppUpdateChecker @Inject constructor(
                     if (!checkedMagic || downloaded < 4L) {
                         error("安装包文件不完整，请重新下载")
                     }
+                    if (enforceSizeAndArchiveVerification && downloaded !in MIN_APK_SIZE_BYTES..MAX_APK_SIZE_BYTES) {
+                        throw SecurityException("安装包文件大小异常，请重新下载")
+                    }
                     if (manifest.apkSizeBytes > 0L && downloaded != manifest.apkSizeBytes) {
                         error("安装包文件大小不一致，请重新下载")
                     }
@@ -304,6 +354,10 @@ class AppUpdateChecker @Inject constructor(
                     if (!actualSha.equals(manifest.apkSha256, ignoreCase = true)) {
                         error("文件完整性校验未通过")
                     }
+                }
+
+                if (enforceSizeAndArchiveVerification) {
+                    verifyApkArchiveIdentityAndSignature(tmpFile, manifest.latestVersionCode)
                 }
 
                 if (apkFile.exists()) apkFile.delete()
@@ -322,7 +376,62 @@ class AppUpdateChecker @Inject constructor(
         throw (lastError ?: IllegalStateException("所有更新源下载失败"))
     }
 
-    private fun isVerifiedApkFile(file: File, manifest: AppVersionManifest): Boolean {
+    @Suppress("DEPRECATION")
+    private fun verifyApkArchiveIdentityAndSignature(apkFile: File, expectedVersionCode: Int) {
+        val pm = context.packageManager
+        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            PackageManager.GET_SIGNING_CERTIFICATES
+        } else {
+            PackageManager.GET_SIGNATURES
+        }
+        val archiveInfo = pm.getPackageArchiveInfo(apkFile.absolutePath, flags)
+            ?: throw SecurityException("无法解析安装包信息，已阻止安装")
+        if (archiveInfo.packageName != context.packageName) {
+            throw SecurityException("安装包身份不匹配，已阻止安装")
+        }
+        val archiveVersionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            archiveInfo.longVersionCode
+        } else {
+            archiveInfo.versionCode.toLong()
+        }
+        if (archiveVersionCode != expectedVersionCode.toLong()) {
+            throw SecurityException("安装包版本号与更新信息不一致，已阻止安装")
+        }
+
+        val installedCerts = getSigningCertSha256Set(pm.getPackageInfo(context.packageName, flags))
+        val archiveCerts = getSigningCertSha256Set(archiveInfo)
+        if (installedCerts.isNotEmpty() && (archiveCerts.isEmpty() || installedCerts != archiveCerts)) {
+            throw SecurityException("安装包签名校验未通过，已阻止安装")
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun getSigningCertSha256Set(pkgInfo: android.content.pm.PackageInfo): Set<String> {
+        val sigs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val signingInfo = pkgInfo.signingInfo
+            when {
+                signingInfo == null -> emptyArray()
+                signingInfo.hasMultipleSigners() -> signingInfo.apkContentsSigners
+                else -> signingInfo.signingCertificateHistory
+            }
+        } else {
+            pkgInfo.signatures ?: emptyArray()
+        }
+        return sigs.map { sig ->
+            MessageDigest.getInstance("SHA-256")
+                .digest(sig.toByteArray())
+                .joinToString("") { "%02x".format(it) }
+        }.toSet()
+    }
+
+    private fun isVerifiedApkFile(
+        file: File,
+        manifest: AppVersionManifest,
+        enforceSizeAndArchiveVerification: Boolean
+    ): Boolean {
+        if (enforceSizeAndArchiveVerification && file.length() !in MIN_APK_SIZE_BYTES..MAX_APK_SIZE_BYTES) {
+            return false
+        }
         if (manifest.apkSizeBytes > 0L && file.length() != manifest.apkSizeBytes) {
             return false
         }
@@ -345,7 +454,11 @@ class AppUpdateChecker @Inject constructor(
                 }
             }
             val actualSha = md.digest().joinToString("") { "%02x".format(it) }
-            actualSha.equals(manifest.apkSha256, ignoreCase = true)
+            if (!actualSha.equals(manifest.apkSha256, ignoreCase = true)) return false
+            if (enforceSizeAndArchiveVerification) {
+                verifyApkArchiveIdentityAndSignature(file, manifest.latestVersionCode)
+            }
+            true
         }.getOrDefault(false)
     }
 
@@ -387,6 +500,7 @@ class AppUpdateChecker @Inject constructor(
     }
 
     fun buildBrowserFallbackIntent(releasePageUrl: String): Intent {
+        require(isSafeHttpsUrl(releasePageUrl)) { "仅支持通过安全链接（HTTPS）打开下载页" }
         return Intent(Intent.ACTION_VIEW, Uri.parse(releasePageUrl)).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }

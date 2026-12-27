@@ -72,7 +72,7 @@ import com.sinodrill.app.core.model.PassageAnnotation
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.GrammarTagLabels
 import com.sinodrill.app.ui.components.TextbookLabels
@@ -137,8 +137,7 @@ fun PassageReaderScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val passage = state.passage
     val snackbarHostState = remember { SnackbarHostState() }
     var showFontBar by remember { mutableStateOf(false) }
@@ -775,7 +774,7 @@ fun PassageReaderScreenContent(
                         text = if (sheet.extraDictInstalled) {
                             "当前词典索引暂未收录「${sheet.title}」。"
                         } else {
-                            "核心考纲词库暂未收录「${sheet.title}」。前往「字源」标签页下载《说文》全库扩展词典（$countDesc），即可点击正文任意汉字秒查！"
+                            "核心考纲词库暂未收录「${sheet.title}」。前往「词典」标签页下载《说文》全库扩展词典（$countDesc），即可点击正文任意汉字秒查！"
                         },
                         fontSize = 13.sp,
                         lineHeight = 19.sp,

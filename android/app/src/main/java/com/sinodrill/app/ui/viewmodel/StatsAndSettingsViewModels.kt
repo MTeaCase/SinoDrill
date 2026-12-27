@@ -190,17 +190,17 @@ class StatsViewModel @Inject constructor(
                         when {
                             r.targetId in punctMap -> {
                                 val p = punctMap[r.targetId]!!
-                                title = "《${p.source.work}》断句"
+                                title = "${com.sinodrill.app.core.quiz.UxParityHelpers.formatWorkTitle(p.source.work)}断句"
                                 subtitle = "${p.rawText.take(16)}… · 失误 ${r.mistakeCount} 次"
                             }
                             r.targetId in dictMap -> {
                                 val d = dictMap[r.targetId]!!
-                                title = "《${d.source.work}》默写"
+                                title = "${com.sinodrill.app.core.quiz.UxParityHelpers.formatWorkTitle(d.source.work)}默写"
                                 subtitle = "${d.quoteText.take(16)}… · 失误 ${r.mistakeCount} 次"
                             }
                             r.targetId in transMap -> {
                                 val t = transMap[r.targetId]!!
-                                title = "《${t.source.work}》翻译"
+                                title = "${com.sinodrill.app.core.quiz.UxParityHelpers.formatWorkTitle(t.source.work)}翻译"
                                 subtitle = "${t.sourceText.take(16)}… · 失误 ${r.mistakeCount} 次"
                             }
                             r.targetId in cultMap -> {
@@ -339,9 +339,9 @@ class StatsViewModel @Inject constructor(
                         }
                         else -> {
                             val title = when {
-                                bm.targetId in punctMap -> "《${punctMap[bm.targetId]!!.source.work}》断句"
-                                bm.targetId in dictMap -> "《${dictMap[bm.targetId]!!.source.work}》默写"
-                                bm.targetId in transMap -> "《${transMap[bm.targetId]!!.source.work}》翻译"
+                                bm.targetId in punctMap -> "${com.sinodrill.app.core.quiz.UxParityHelpers.formatWorkTitle(punctMap[bm.targetId]!!.source.work)}断句"
+                                bm.targetId in dictMap -> "${com.sinodrill.app.core.quiz.UxParityHelpers.formatWorkTitle(dictMap[bm.targetId]!!.source.work)}默写"
+                                bm.targetId in transMap -> "${com.sinodrill.app.core.quiz.UxParityHelpers.formatWorkTitle(transMap[bm.targetId]!!.source.work)}翻译"
                                 bm.targetId in cultMap -> "文化常识 · ${cultMap[bm.targetId]!!.term}"
                                 bm.targetId in grammarMap -> "《${grammarMap[bm.targetId]!!.sourceWork}》语法题"
                                 else -> "已收藏题目（所属分册未安装）"

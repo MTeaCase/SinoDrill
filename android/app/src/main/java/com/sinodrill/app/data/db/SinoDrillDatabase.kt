@@ -200,11 +200,6 @@ abstract class SinoDrillDatabase : RoomDatabase() {
                 super.onCreate(db)
                 db.execSQL(FTS_CREATE_SQL)
             }
-
-            override fun onOpen(db: SupportSQLiteDatabase) {
-                super.onOpen(db)
-                db.execSQL(FTS_CREATE_SQL)
-            }
         }
     }
 }

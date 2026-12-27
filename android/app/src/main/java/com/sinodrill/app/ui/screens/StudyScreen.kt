@@ -93,7 +93,7 @@ import com.sinodrill.app.core.quiz.QuizEngine
 import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.ui.components.ExamScopeSheet
 import com.sinodrill.app.ui.components.ExtraExamV2DownloadCard
 import com.sinodrill.app.ui.components.GrammarTagLabels
@@ -204,8 +204,7 @@ fun StudyScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     val haptics = LocalHapticFeedback.current
     var showScopeSheet by remember { mutableStateOf(false) }
     val isCompareMode = state.question is BuiltQuestion.SameCharCompare4Choice ||
@@ -932,7 +931,7 @@ fun StudyScreenContent(
                                         )
 
                                         Text(
-                                            text = "《${q.sentence.source.work}》" +
+                                            text = UxParityHelpers.formatWorkTitle(q.sentence.source.work) +
                                                 if (q.sentence.source.isTextbook) " · 统编教材" else " · 课外迁移",
                                             fontSize = 12.sp,
                                             color = colors.textMuted,
@@ -1081,7 +1080,7 @@ fun StudyScreenContent(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text(
-                                                text = "例句 · 《${q.stemSentence.source.work}》",
+                                                text = "例句 · ${UxParityHelpers.formatWorkTitle(q.stemSentence.source.work)}",
                                                 fontSize = 12.sp,
                                                 color = colors.primary,
                                                 fontWeight = FontWeight.SemiBold
@@ -1176,7 +1175,7 @@ fun StudyScreenContent(
                                                             verticalAlignment = Alignment.CenterVertically
                                                         ) {
                                                             Text(
-                                                                text = "《${choice.sentence.source.work}》",
+                                                                text = UxParityHelpers.formatWorkTitle(choice.sentence.source.work),
                                                                 fontSize = 11.sp,
                                                                 color = colors.textMuted
                                                             )
@@ -1212,7 +1211,7 @@ fun StudyScreenContent(
                                                 color = colors.surfaceVariant.copy(alpha = 0.6f)
                                             ) {
                                                 Text(
-                                                    text = "${choice.id} · 《${choice.sentence.source.work}》 → ${choice.sense.gloss}",
+                                                    text = "${choice.id} · ${UxParityHelpers.formatWorkTitle(choice.sentence.source.work)} → ${choice.sense.gloss}",
                                                     fontSize = 11.sp,
                                                     color = colors.textMuted,
                                                     maxLines = 1,
@@ -1287,7 +1286,7 @@ fun StudyScreenContent(
                                                     verticalAlignment = Alignment.CenterVertically,
                                                     modifier = Modifier.padding(start = 24.dp)
                                                 ) {
-                                                    Text("《${sent.source.work}》", fontSize = 11.sp, color = colors.textMuted)
+                                                    Text(UxParityHelpers.formatWorkTitle(sent.source.work), fontSize = 11.sp, color = colors.textMuted)
                                                     Surface(
                                                         shape = RoundedCornerShape(radii.xs),
                                                         color = if (sent.source.isTextbook) colors.secondaryContainer else colors.surfaceVariant,
@@ -1614,7 +1613,9 @@ private fun ChoiceBadge(
         else -> colors.surface
     }
     val fg = when {
-        (hasSubmitted && (isCorrectOption || isSelected)) || isSelected -> colors.onPrimary
+        hasSubmitted && isCorrectOption -> colors.onSecondary
+        hasSubmitted && isSelected && !isCorrectOption -> colors.onError
+        isSelected -> colors.onPrimary
         else -> colors.textSecondary
     }
     val border = when {
@@ -1651,7 +1652,9 @@ private fun CompareLetterBadge(
         else -> colors.surfaceVariant
     }
     val fg = when {
-        (hasSubmitted && (isCorrectOption || isSelected)) || isSelected -> colors.onPrimary
+        hasSubmitted && isCorrectOption -> colors.onSecondary
+        hasSubmitted && isSelected && !isCorrectOption -> colors.onError
+        isSelected -> colors.onPrimary
         else -> colors.textSecondary
     }
     Surface(

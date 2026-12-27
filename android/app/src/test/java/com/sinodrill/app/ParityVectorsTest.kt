@@ -5,9 +5,13 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.sinodrill.app.core.backup.BackupImportMode
 import com.sinodrill.app.core.backup.BackupManager
+import com.sinodrill.app.core.backup.CloudSyncClient
 import com.sinodrill.app.core.fsrs.FsrsConfigLoader
 import com.sinodrill.app.core.fsrs.FsrsEngine
 import com.sinodrill.app.core.fsrs.RatingMappingInput
+import com.sinodrill.app.core.model.BackupInstalledPack
+import com.sinodrill.app.core.model.BackupUserSettings
+import com.sinodrill.app.core.model.BackupV1
 import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.CountsPreview
 import com.sinodrill.app.core.model.Entry
@@ -431,6 +435,50 @@ private data class V134VectorsDocument(
 )
 
 @Serializable
+private data class CoreQuotaExclusionCase(
+    val id: String,
+    val today_new_log_modes: List<String>,
+    val expected_core_new_done: Int
+)
+
+@Serializable
+private data class DailyIntervalLabel1600CstCase(
+    val id: String,
+    val reviewedAtUtcIso: String,
+    val scheduledDays: Int,
+    val dueUtcIso: String,
+    val expected_label: String
+)
+
+@Serializable
+private data class BlindDictationMultiEditCase(
+    val id: String,
+    val target_text: String,
+    val user_input: String,
+    val expected_wrong_count: Int,
+    val expected_missing_count: Int,
+    val expected_extra_count: Int,
+    val expected_is_correct: Boolean,
+    val expected_rating: Int? = null
+)
+
+@Serializable
+private data class CloudSyncConvergenceHashCase(
+    val id: String,
+    val local_installed_packs: List<String>,
+    val remote_installed_packs: List<String>,
+    val expected_convergence_hash_equal: Boolean
+)
+
+@Serializable
+private data class V135VectorsDocument(
+    val core_quota_exclusion_cases: List<CoreQuotaExclusionCase>,
+    val daily_interval_label_1600_cst_cases: List<DailyIntervalLabel1600CstCase>,
+    val blind_dictation_multi_edit_cases: List<BlindDictationMultiEditCase>,
+    val cloud_sync_convergence_hash_cases: List<CloudSyncConvergenceHashCase>
+)
+
+@Serializable
 private data class ParityTestVectorsDocument(
     val schema_version: Int,
     val unicode_span_cases: List<UnicodeSpanCase>,
@@ -442,7 +490,8 @@ private data class ParityTestVectorsDocument(
     val v1_2_vectors: V12VectorsDocument,
     val v1_2_1_ux_vectors: V121UxVectorsDocument,
     val v1_3_0_vectors: V130VectorsDocument,
-    val v1_3_4_vectors: V134VectorsDocument
+    val v1_3_4_vectors: V134VectorsDocument,
+    val v1_3_5_vectors: V135VectorsDocument
 )
 
 @RunWith(RobolectricTestRunner::class)
@@ -1099,17 +1148,115 @@ class ParityVectorsTest {
             )
         }
 
-        // 5. tokens.json v1.3.4 onError contrast parity across all 4 themes
+        // 5. tokens.json v1.3.5 onError contrast parity across all 4 themes
         val tokensDoc = TokensLoader.parseTokens(
             resolvePublicDir().resolve("design/tokens.json").readText(Charsets.UTF_8)
         )
-        assertEquals("1.3.4", tokensDoc.version)
+        assertEquals("1.3.5", tokensDoc.version)
         for (key in listOf("paper-light", "paper-dark", "minimal-light", "minimal-dark")) {
             val parsed = tokensDoc.themes.getValue(key).colors.toSinoDrillColors()
             val fallback = TokensLoader.defaultPalette(key)
             assertEquals("$key onError mismatch", fallback.onError, parsed.onError)
+            assertEquals("$key textMuted mismatch", fallback.textMuted, parsed.textMuted)
+            assertEquals("$key warning mismatch", fallback.warning, parsed.warning)
+            assertEquals("$key error mismatch", fallback.error, parsed.error)
+            assertEquals("$key surfaceElevated mismatch", fallback.surfaceElevated, parsed.surfaceElevated)
             val isDark = key.endsWith("-dark")
             assertEquals("$key M3 onError mismatch", parsed.onError, parsed.toMaterial3ColorScheme(isDark).onError)
         }
+    }
+
+    @Test
+    fun v1_3_5_vectors_allGroupsPassParity() {
+        val v135 = loadVectors().v1_3_5_vectors
+        val engine = createFsrsEngine()
+
+        // 1. Core quota excludes all 4 exam modes + study_learn (P1-12)
+        assertTrue(v135.core_quota_exclusion_cases.isNotEmpty())
+        for (c in v135.core_quota_exclusion_cases) {
+            assertEquals(c.id, c.expected_core_new_done, QuizEngine.countCoreNewDone(c.today_new_log_modes))
+        }
+
+        // 2. 16:00 CST FSRS interval label accuracy (P1-14)
+        assertTrue(v135.daily_interval_label_1600_cst_cases.isNotEmpty())
+        for (c in v135.daily_interval_label_1600_cst_cases) {
+            val label = FsrsEngine.formatIntervalChinese(
+                due = Instant.parse(c.dueUtcIso),
+                now = Instant.parse(c.reviewedAtUtcIso),
+                dailyOnly = true,
+                scheduledDays = c.scheduledDays
+            )
+            assertEquals(c.id, c.expected_label, label)
+            val labelFromCstDiff = FsrsEngine.formatIntervalChinese(
+                due = Instant.parse(c.dueUtcIso),
+                now = Instant.parse(c.reviewedAtUtcIso),
+                dailyOnly = true
+            )
+            assertEquals("${c.id} (cst diff)", c.expected_label, labelFromCstDiff)
+        }
+
+        // 3. Blind dictation 5B multi-edit Levenshtein diff (P2-14)
+        assertTrue(v135.blind_dictation_multi_edit_cases.isNotEmpty())
+        for (c in v135.blind_dictation_multi_edit_cases) {
+            val res = DictationEngine.gradeBlindWrite(
+                quoteText = c.target_text,
+                errorProneBlanks = emptyList(),
+                userInput = c.user_input,
+                usedHint = false,
+                elapsedMs = 10_000L
+            )
+            val wrong = res.diffOps.count { it is DictationDiffOp.Substitute }
+            val missing = res.diffOps.count { it is DictationDiffOp.Delete }
+            val extra = res.diffOps.count { it is DictationDiffOp.Insert }
+            assertEquals("${c.id} wrong", c.expected_wrong_count, wrong)
+            assertEquals("${c.id} missing", c.expected_missing_count, missing)
+            assertEquals("${c.id} extra", c.expected_extra_count, extra)
+            assertEquals("${c.id} isCorrect", c.expected_is_correct, res.isCorrect)
+            if (c.expected_rating != null) {
+                assertEquals("${c.id} rating", c.expected_rating, res.recommendedRating)
+            }
+        }
+
+        // 4. Cloud sync convergence hash excludes installed_packs (P1-16)
+        assertTrue(v135.cloud_sync_convergence_hash_cases.isNotEmpty())
+        for (c in v135.cloud_sync_convergence_hash_cases) {
+            val baseSettings = BackupUserSettings(
+                themeStyle = "paper",
+                colorMode = "system",
+                activeWordbookId = "wb_gk_120_shici"
+            )
+            val localBackup = BackupV1(
+                schemaVersion = 1,
+                exportedAt = "2026-12-27T00:00:00Z",
+                clientPlatform = "android",
+                fsrsConfigVersion = "fsrs-6-v2-daily",
+                settings = baseSettings,
+                installedPacks = c.local_installed_packs.map {
+                    BackupInstalledPack(it, "1.0.0", "2026-12-27T00:00:00Z")
+                }
+            )
+            val remoteBackup = localBackup.copy(
+                clientPlatform = "web",
+                installedPacks = c.remote_installed_packs.map {
+                    BackupInstalledPack(it, "1.0.0", "2026-12-27T00:00:00Z")
+                }
+            )
+            val h1 = CloudSyncClient.computeProgressAndSettingsHash(localBackup, json)
+            val h2 = CloudSyncClient.computeProgressAndSettingsHash(remoteBackup, json)
+            assertEquals(c.id, c.expected_convergence_hash_equal, h1 == h2)
+        }
+
+        // 5. Deterministic Fuzz seed makes preview & commit match identically (P1-15)
+        val now = Instant.parse("2026-12-27T12:00:00Z")
+        val card = engine.review(null, 4, now.minusSeconds(10 * 86400L), enableFuzz = false)
+        val seed = FsrsEngine.computeFuzzSeed("s_test_fuzz", card.reps, now)
+        val preview = engine.previewAllRatings(card, now, enableFuzz = true, fuzzSeed = seed).getValue(3)
+        val committed = engine.review(card, 3, now, enableFuzz = true, fuzzSeed = seed)
+        assertEquals(preview.nextSnapshot.scheduledDays, committed.scheduledDays, 1e-6)
+        assertEquals(preview.nextDue, committed.due)
+
+        // 6. formatWorkTitle eliminates double guillemets (P1-08)
+        assertEquals("《劝学》", UxParityHelpers.formatWorkTitle("劝学"))
+        assertEquals("《论语》十二章", UxParityHelpers.formatWorkTitle("《论语》十二章"))
     }
 }

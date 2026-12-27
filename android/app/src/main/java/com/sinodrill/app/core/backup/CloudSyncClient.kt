@@ -27,6 +27,16 @@ private data class SyncPushResponse(
 )
 
 @Serializable
+private data class CanonicalConvergenceDigest(
+    val settings: com.sinodrill.app.core.model.BackupUserSettings,
+    val sense_states: List<com.sinodrill.app.core.model.BackupSenseState>,
+    val drill_states: List<com.sinodrill.app.core.model.BackupDrillState>,
+    val review_logs: List<com.sinodrill.app.core.model.BackupReviewLog>,
+    val bookmarks: List<com.sinodrill.app.core.model.BackupBookmark>,
+    val read_passages: List<String> = emptyList()
+)
+
+@Serializable
 private data class CanonicalStateDigest(
     val settings: com.sinodrill.app.core.model.BackupUserSettings,
     val sense_states: List<com.sinodrill.app.core.model.BackupSenseState>,
@@ -95,6 +105,26 @@ class CloudSyncClient @Inject constructor(
                     append(ALPHABET[b.toInt() and 63])
                 }
             }
+        }
+
+        /**
+         * Computes convergence hash over progress + settings ONLY, excluding device-local
+         * `installed_packs` so differing pack inventories never trigger push-back ping-pong (P1-16).
+         */
+        fun computeProgressAndSettingsHash(backup: BackupV1, json: Json): String {
+            val canonical = CanonicalConvergenceDigest(
+                settings = backup.settings,
+                sense_states = backup.senseStates.sortedBy { it.senseId },
+                drill_states = backup.drillStates.sortedBy { it.drillId },
+                review_logs = backup.reviewLogs.sortedBy { it.logId },
+                bookmarks = backup.bookmarks.sortedBy { "${it.targetType}:${it.targetId}" },
+                read_passages = backup.readPassages
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .distinct()
+                    .sorted()
+            )
+            return Sha256Util.sha256Hex(json.encodeToString(canonical))
         }
     }
 
@@ -247,11 +277,11 @@ class CloudSyncClient @Inject constructor(
             }
             is PullResult.Merged -> {
                 val mergedLocal = backupManager.exportBackup()
-                val mergedStateHash = computeStateHash(mergedLocal)
-                val remoteStateHash = computeStateHash(pullRes.remoteBackup)
-                if (mergedStateHash == remoteStateHash) {
+                val mergedConvergenceHash = computeProgressAndSettingsHash(mergedLocal, json)
+                val remoteConvergenceHash = computeProgressAndSettingsHash(pullRes.remoteBackup, json)
+                if (mergedConvergenceHash == remoteConvergenceHash) {
                     preferences.saveSyncRemoteMeta(
-                        contentHash = mergedStateHash,
+                        contentHash = computeStateHash(mergedLocal),
                         updateContentHash = true
                     )
                     CloudSyncResult(

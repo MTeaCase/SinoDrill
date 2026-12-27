@@ -92,7 +92,7 @@ object TokensLoader {
     )
 
     /**
-     * Exact fallback palettes matching `public/design/tokens.json` v1.0.0 so previews and
+     * Exact fallback palettes matching `public/design/tokens.json` v1.3.5 so previews and
      * headless tests always have identical hex parity even without Context assets.
      */
     fun defaultPalette(themeKey: String): SinoDrillColors = when (themeKey) {
@@ -103,7 +103,7 @@ object TokensLoader {
             surfaceElevated = Color(0xFFFFFFFF),
             textPrimary = Color(0xFF231F1A),
             textSecondary = Color(0xFF575046),
-            textMuted = Color(0xFF7C7366),
+            textMuted = Color(0xFF6B6256),
             border = Color(0xFFDFD6C5),
             divider = Color(0xFFE9E1D2),
             primary = Color(0xFF9E2A22),
@@ -119,7 +119,7 @@ object TokensLoader {
             highlightTargetBg = Color(0xFFF9E5E1),
             success = Color(0xFF2D6A4F),
             successBg = Color(0xFFE3F2EA),
-            warning = Color(0xFF9A6316),
+            warning = Color(0xFF8A550F),
             warningBg = Color(0xFFFBF0DA),
             error = Color(0xFFB42318),
             onError = Color(0xFFFFFDF8),
@@ -144,7 +144,7 @@ object TokensLoader {
             surfaceElevated = Color(0xFF353029),
             textPrimary = Color(0xFFEFE8DA),
             textSecondary = Color(0xFFBFB5A4),
-            textMuted = Color(0xFF918777),
+            textMuted = Color(0xFFA39888),
             border = Color(0xFF3E3830),
             divider = Color(0xFF312C26),
             primary = Color(0xFFE06D60),
@@ -185,7 +185,7 @@ object TokensLoader {
             surfaceElevated = Color(0xFFFFFFFF),
             textPrimary = Color(0xFF111827),
             textSecondary = Color(0xFF4B5563),
-            textMuted = Color(0xFF6B7280),
+            textMuted = Color(0xFF5B6472),
             border = Color(0xFFE2E6EE),
             divider = Color(0xFFEDF0F5),
             primary = Color(0xFF2563EB),
@@ -203,7 +203,7 @@ object TokensLoader {
             successBg = Color(0xFFDCFCE7),
             warning = Color(0xFFB45309),
             warningBg = Color(0xFFFEF3C7),
-            error = Color(0xFFDC2626),
+            error = Color(0xFFB91C1C),
             onError = Color(0xFFFFFFFF),
             errorBg = Color(0xFFFEE2E2),
             info = Color(0xFF0369A1),
@@ -223,7 +223,7 @@ object TokensLoader {
             background = Color(0xFF0E1014),
             surface = Color(0xFF161920),
             surfaceVariant = Color(0xFF1F242E),
-            surfaceElevated = Color(0xFF252B37),
+            surfaceElevated = Color(0xFF2A3140),
             textPrimary = Color(0xFFF3F4F6),
             textSecondary = Color(0xFFB4BDC9),
             textMuted = Color(0xFF8590A2),

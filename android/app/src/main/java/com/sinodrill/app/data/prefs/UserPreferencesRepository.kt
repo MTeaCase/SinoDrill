@@ -105,7 +105,7 @@ class UserPreferencesRepository @Inject constructor(
             dailyReviewLimit = (prefs[Keys.DAILY_REVIEW_LIMIT] ?: 80).coerceIn(1, 500),
             enableFuzz = prefs[Keys.ENABLE_FUZZ] ?: false,
             autoPlayTts = prefs[Keys.AUTO_PLAY_TTS] ?: false,
-            syncKey = prefs[Keys.SYNC_KEY] ?: "",
+            syncKey = SyncKeyCrypto.decrypt(prefs[Keys.SYNC_KEY] ?: ""),
             syncEtag = prefs[Keys.SYNC_ETAG],
             syncUpdatedAt = prefs[Keys.SYNC_UPDATED_AT],
             syncContentHash = prefs[Keys.SYNC_CONTENT_HASH],
@@ -322,16 +322,28 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun saveSyncKey(syncKey: String) {
         val trimmed = syncKey.trim()
         context.userPrefsDataStore.edit { prefs ->
-            val prev = prefs[Keys.SYNC_KEY] ?: ""
+            val prev = SyncKeyCrypto.decrypt(prefs[Keys.SYNC_KEY] ?: "")
             if (prev != trimmed) {
                 prefs.remove(Keys.SYNC_ETAG)
                 prefs.remove(Keys.SYNC_UPDATED_AT)
                 prefs.remove(Keys.SYNC_CONTENT_HASH)
             }
             if (trimmed.isNotEmpty()) {
-                prefs[Keys.SYNC_KEY] = trimmed
+                prefs[Keys.SYNC_KEY] = SyncKeyCrypto.encrypt(trimmed)
             } else {
                 prefs.remove(Keys.SYNC_KEY)
+            }
+        }
+    }
+
+    suspend fun migrateLegacyPlaintextSyncKeyIfNeeded() {
+        context.userPrefsDataStore.edit { prefs ->
+            val raw = prefs[Keys.SYNC_KEY].orEmpty()
+            if (raw.isNotEmpty() && !SyncKeyCrypto.isEncrypted(raw) && SyncKeyCrypto.isKeystoreAvailable()) {
+                val encrypted = SyncKeyCrypto.encrypt(raw)
+                if (SyncKeyCrypto.isEncrypted(encrypted)) {
+                    prefs[Keys.SYNC_KEY] = encrypted
+                }
             }
         }
     }

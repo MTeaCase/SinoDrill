@@ -69,7 +69,8 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.ExamScopeFilter
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.sinoDrillSliderColors
 import com.sinodrill.app.ui.components.ExamScopeSheet
 import com.sinodrill.app.ui.viewmodel.DashboardUiState
 import com.sinodrill.app.ui.viewmodel.DashboardViewModel
@@ -120,8 +121,7 @@ fun DashboardScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
 
     var showQuotaSheet by remember { mutableStateOf(initialQuotaSheetOpen) }
     var editingScopeMode by remember { mutableStateOf<ExerciseMode?>(null) }
@@ -661,8 +661,8 @@ fun DashboardScreenContent(
                         value = draftNew,
                         onValueChange = { draftNew = it },
                         onValueChangeFinished = { onSetDailyNewLimit(draftNew.toInt()) },
-                        valueRange = 5f..80f,
-                        colors = SliderDefaults.colors(thumbColor = colors.primary, activeTrackColor = colors.primary)
+                        valueRange = 5f..60f,
+                        colors = sinoDrillSliderColors(colors, colors.primary)
                     )
                 }
                 Column {
@@ -671,8 +671,8 @@ fun DashboardScreenContent(
                         value = draftReview,
                         onValueChange = { draftReview = it },
                         onValueChangeFinished = { onSetDailyReviewLimit(draftReview.toInt()) },
-                        valueRange = 20f..200f,
-                        colors = SliderDefaults.colors(thumbColor = colors.primary, activeTrackColor = colors.primary)
+                        valueRange = 20f..250f,
+                        colors = sinoDrillSliderColors(colors, colors.primary)
                     )
                 }
                 Column {
@@ -682,7 +682,7 @@ fun DashboardScreenContent(
                         onValueChange = { draftPerMode = it },
                         onValueChangeFinished = { onSetDailyMixedExamPerMode(draftPerMode.toInt()) },
                         valueRange = 1f..15f,
-                        colors = SliderDefaults.colors(thumbColor = colors.secondary, activeTrackColor = colors.secondary)
+                        colors = sinoDrillSliderColors(colors, colors.secondary)
                     )
                 }
 

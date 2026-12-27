@@ -27,6 +27,8 @@ import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Upload
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -56,6 +58,8 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -69,7 +73,9 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.quiz.ExamCountdown
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
-import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.sinoDrillSliderColors
+import com.sinodrill.app.core.theme.sinoDrillSwitchColors
 import com.sinodrill.app.data.prefs.UserSettingsState
 import com.sinodrill.app.ui.components.InAppUpdateDialog
 import com.sinodrill.app.ui.components.ThemeSwitcherCard
@@ -213,7 +219,8 @@ fun SettingsScreen(
                         Text("同时覆盖本机主题与配额设置", fontSize = 12.sp)
                         Switch(
                             checked = overwriteSettingsOnImport,
-                            onCheckedChange = { overwriteSettingsOnImport = it }
+                            onCheckedChange = { overwriteSettingsOnImport = it },
+                            colors = sinoDrillSwitchColors(colors)
                         )
                     }
                 }
@@ -269,8 +276,7 @@ fun SettingsScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val style = LocalSinoDrillStyle.current
-    val readingFont = if (style == ThemeStyle.PAPER) FontFamily.Serif else FontFamily.SansSerif
+    val readingFont = LocalSinoDrillReadingFont.current
     var showPrivacyDialog by remember { mutableStateOf(false) }
     var showLicenseDialog by remember { mutableStateOf(false) }
 
@@ -390,7 +396,8 @@ fun SettingsScreenContent(
                             onCheckedChange = { checked ->
                                 goalEnabled = checked
                                 onSaveExamGoal(checked, goalType, goalLabel, goalDate)
-                            }
+                            },
+                            colors = sinoDrillSwitchColors(colors)
                         )
                     }
 
@@ -476,13 +483,7 @@ fun SettingsScreenContent(
                 ) {
                     Text("学习配额与朗读参数", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
 
-                        val sliderColors = SliderDefaults.colors(
-                            thumbColor = colors.primary,
-                            activeTrackColor = colors.primary,
-                            inactiveTrackColor = colors.surfaceVariant,
-                            activeTickColor = colors.primary,
-                            inactiveTickColor = colors.surfaceVariant
-                        )
+                        val sliderColors = sinoDrillSliderColors(colors)
 
                     var draftDailyNew by remember(settings.dailyNewLimit) {
                         mutableFloatStateOf(settings.dailyNewLimit.toFloat())
@@ -547,7 +548,8 @@ fun SettingsScreenContent(
                         }
                         Switch(
                             checked = settings.showFsrsRatingBar,
-                            onCheckedChange = onShowFsrsRatingBarChange
+                            onCheckedChange = onShowFsrsRatingBarChange,
+                            colors = sinoDrillSwitchColors(colors)
                         )
                     }
 
@@ -562,7 +564,8 @@ fun SettingsScreenContent(
                         }
                         Switch(
                             checked = settings.enableFuzz,
-                            onCheckedChange = onEnableFuzzChange
+                            onCheckedChange = onEnableFuzzChange,
+                            colors = sinoDrillSwitchColors(colors)
                         )
                     }
 
@@ -577,7 +580,8 @@ fun SettingsScreenContent(
                         }
                         Switch(
                             checked = settings.autoPlayTts,
-                            onCheckedChange = onAutoPlayTtsChange
+                            onCheckedChange = onAutoPlayTtsChange,
+                            colors = sinoDrillSwitchColors(colors)
                         )
                     }
                 }
@@ -665,6 +669,7 @@ fun SettingsScreenContent(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     var syncKeyDraft by remember(settings.syncKey) { mutableStateOf(settings.syncKey) }
+                    var syncKeyVisible by remember { mutableStateOf(false) }
                     val validKey = CloudSyncClient.isValidSyncKey(syncKeyDraft)
                     Text("跨端同步", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
                     OutlinedTextField(
@@ -672,6 +677,16 @@ fun SettingsScreenContent(
                         onValueChange = { syncKeyDraft = it },
                         label = { Text("同步口令（网页端与手机端填写同一口令即可同步）", fontSize = 11.sp) },
                         singleLine = true,
+                        visualTransformation = if (syncKeyVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        trailingIcon = {
+                            IconButton(onClick = { syncKeyVisible = !syncKeyVisible }) {
+                                Icon(
+                                    imageVector = if (syncKeyVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                    contentDescription = if (syncKeyVisible) "隐藏同步口令" else "显示同步口令",
+                                    tint = colors.textSecondary
+                                )
+                            }
+                        },
                         modifier = Modifier
                             .fillMaxWidth()
                             .onFocusChanged { focusState ->
