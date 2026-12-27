@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "latest_version_code": 10304,
-  "latest_version_name": "1.3.4",
+  "latest_version_code": 10305,
+  "latest_version_name": "1.3.5",
   "min_supported_code": 10000,
-  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.4/sinodrill-v1.3.4.apk",
+  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.5/sinodrill-v1.3.5.apk",
   "fallback_urls": [
-    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.3.4.apk"
+    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.3.5.apk"
   ],
   "release_page_url": "https://gitee.com/MTeaCase/SinoDrill/releases",
-  "apk_sha256": "2d06fc7098f7bd64785e9ef3ff468789ddd34f7f9ecd014f1f93aa12f88b8651",
-  "apk_size_bytes": 4279939,
-  "released_at": "2026-12-26T00:23:34Z",
+  "apk_sha256": "908a14a181edcf60a2e5948357f35e0d6367d89abbeba360e3e6543d659e4933",
+  "apk_size_bytes": 4307329,
+  "released_at": "2026-12-27T02:28:08Z",
   "changelog": [
-    "万字词典与书架性能优化：消除词书预览 N+1 查询与错题队列全表扫描，词典搜索支持分页并转义通配符",
-    "输入体验与对比度优化：默写盲写与翻译自评输入时适配软键盘避让，同步 4 套主题错误按钮无障碍对比度",
-    "跨端同步与复习统计对齐：备份与云同步新增已读课文记录（跨端并集合并），FSRS 复习与连胜天数统一按北京时间 04:00 跨日",
-    "启用 Room 数据库 Schema 导出与多端一致性测试向量校验，支持从旧版本无损覆盖升级"
+    "安全全面加固：禁用明文 HTTP 与系统自动备份，同步口令改为 Keystore 加密存储并默认密文输入；应用内更新新增域名白名单、大小上限与安装包签名校验",
+    "词库下载安全与稳定升级：改为流式 SHA-256 校验与安全路径检查，避免大文件占用过多内存",
+    "视觉与交互打磨：升级 4 套主题分层表面色与控件配色，优化隐私弹窗居中与深色适配、断句选项对齐及书名号显示，统一动效与字体缩放体验",
+    "跨端一致性与性能提升：四大专项题型不再挤占核心新词配额，优化 FTS4 检索与统计索引查询；修复 FSRS 复习跨日与间隔文案对齐"
   ]
 }
