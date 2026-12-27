@@ -161,8 +161,7 @@ fun PunctuationDrillContent(
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    itemVerticalAlignment = Alignment.Bottom
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     chars.forEachIndexed { idx, ch ->
                         val isClue = inClueSpan(idx)
@@ -173,6 +172,7 @@ fun PunctuationDrillContent(
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
+                                .align(Alignment.Bottom)
                                 .then(
                                     if (effectiveSubMode == "free") {
                                         Modifier.pointerInput(idx, chars.size) {
@@ -219,6 +219,7 @@ fun PunctuationDrillContent(
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
+                                        .align(Alignment.Bottom)
                                         .widthIn(min = 36.dp)
                                         .heightIn(min = 40.dp)
                                         .clickable { onToggleBreak(breakPos) }
@@ -247,7 +248,9 @@ fun PunctuationDrillContent(
                                     shape = RoundedCornerShape(6.dp),
                                     color = if (selected) colors.primary else colors.secondaryContainer,
                                     border = BorderStroke(1.dp, if (selected) colors.primary else colors.border),
-                                    modifier = Modifier.heightIn(min = 32.dp)
+                                    modifier = Modifier
+                                        .align(Alignment.Bottom)
+                                        .heightIn(min = 32.dp)
                                 ) {
                                     Box(
                                         contentAlignment = Alignment.Center,
@@ -595,8 +598,7 @@ fun DictationDrillContent(
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    itemVerticalAlignment = Alignment.Bottom
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     var cpIdx = 0
                     while (cpIdx < chars.size) {

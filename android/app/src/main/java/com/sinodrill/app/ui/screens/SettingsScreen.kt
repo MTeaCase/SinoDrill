@@ -220,7 +220,7 @@ fun SettingsScreen(
                         Switch(
                             checked = overwriteSettingsOnImport,
                             onCheckedChange = { overwriteSettingsOnImport = it },
-                            colors = sinoDrillSwitchColors(colors)
+                            colors = sinoDrillSwitchColors()
                         )
                     }
                 }

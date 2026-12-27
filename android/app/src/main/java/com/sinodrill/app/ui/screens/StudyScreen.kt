@@ -94,6 +94,7 @@ import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.ui.components.ExamScopeSheet
 import com.sinodrill.app.ui.components.ExtraExamV2DownloadCard
 import com.sinodrill.app.ui.components.GrammarTagLabels
@@ -204,6 +205,7 @@ fun StudyScreenContent(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
+    val style = LocalSinoDrillStyle.current
     val readingFont = LocalSinoDrillReadingFont.current
     val haptics = LocalHapticFeedback.current
     var showScopeSheet by remember { mutableStateOf(false) }
