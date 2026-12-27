@@ -2,11 +2,17 @@ package com.sinodrill.app.ui.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
@@ -72,7 +78,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
@@ -105,6 +113,9 @@ import com.sinodrill.app.ui.components.ExtraExamV2DownloadCard
 import com.sinodrill.app.ui.components.GrammarTagLabels
 import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.components.SealGlyphCanvas
+import com.sinodrill.app.ui.components.SmoothProgressBar
+import com.sinodrill.app.ui.components.rememberReducedMotion
+import com.sinodrill.app.ui.components.shakeOnError
 import com.sinodrill.app.ui.viewmodel.StudyUiState
 import com.sinodrill.app.ui.viewmodel.StudyViewModel
 
@@ -324,7 +335,17 @@ fun StudyScreenContent(
                                         )
                                     }
                                 }
-                                if (state.streakCount >= 2) {
+                                AnimatedVisibility(
+                                    visible = state.streakCount >= 2,
+                                    enter = scaleIn(
+                                        initialScale = 0.72f,
+                                        animationSpec = spring(
+                                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                                            stiffness = Spring.StiffnessMedium
+                                        )
+                                    ) + fadeIn(tween(SinoDrillMotion.FAST_MS)),
+                                    exit = scaleOut(tween(SinoDrillMotion.FAST_MS)) + fadeOut(tween(SinoDrillMotion.FAST_MS))
+                                ) {
                                     Surface(
                                         shape = RoundedCornerShape(radii.pill),
                                         color = colors.successBg
@@ -372,25 +393,43 @@ fun StudyScreenContent(
                             }
                         }
 
-                        LinearProgressIndicator(
-                            progress = { progress },
+                        SmoothProgressBar(
+                            targetProgress = progress,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(3.5.dp)
                                 .clip(RoundedCornerShape(999.dp)),
                             color = if (style == ThemeStyle.PAPER) colors.secondary else colors.primary,
                             trackColor = colors.surfaceVariant,
-                            strokeCap = StrokeCap.Round,
-                            gapSize = 0.dp,
-                            drawStopIndicator = {}
+                            durationMs = SinoDrillMotion.NORMAL_MS
                         )
                     }
 
-                    IconButton(onClick = onToggleBookmark) {
+                    val reducedMotionTop = rememberReducedMotion()
+                    val bookmarkScale by animateFloatAsState(
+                        targetValue = if (state.bookmarked && !reducedMotionTop) 1.16f else 1f,
+                        animationSpec = if (reducedMotionTop) {
+                            tween(0)
+                        } else {
+                            spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMedium
+                            )
+                        },
+                        label = "study_bookmark_scale"
+                    )
+                    IconButton(onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onToggleBookmark()
+                    }) {
                         Icon(
                             imageVector = if (state.bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                             contentDescription = "收藏疑难",
-                            tint = if (state.bookmarked) colors.accentSeal else colors.textSecondary
+                            tint = if (state.bookmarked) colors.accentSeal else colors.textSecondary,
+                            modifier = Modifier.graphicsLayer {
+                                scaleX = bookmarkScale
+                                scaleY = bookmarkScale
+                            }
                         )
                     }
                 }
@@ -869,6 +908,10 @@ fun StudyScreenContent(
                             .fillMaxSize()
                             .verticalScroll(scrollState)
                             .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 28.dp)
+                            .shakeOnError(
+                                trigger = state.hasSubmitted && !state.isCorrect,
+                                key = state.cursor
+                            )
                             .animateContentSize(),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -1705,20 +1748,27 @@ private fun ChoiceCardRow(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val bg = when {
+    val reducedMotion = rememberReducedMotion()
+    val colorSpec = tween<Color>(if (reducedMotion) 0 else SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)
+    val bgTarget = when {
         hasSubmitted && isCorrectOption -> colors.successBg
         hasSubmitted && isSelected && !isCorrectOption -> colors.errorBg
         isSelected -> colors.primaryContainer.copy(alpha = 0.5f)
         else -> colors.surface
     }
-    val borderColor = when {
+    val borderTarget = when {
         hasSubmitted && isCorrectOption -> colors.success
         hasSubmitted && isSelected && !isCorrectOption -> colors.error
         isSelected -> colors.primary
         else -> colors.border
     }
-
-    val contentAlpha = if (hasSubmitted && !isCorrectOption && !isSelected) 0.55f else 1f
+    val bg by animateColorAsState(bgTarget, colorSpec, label = "choice_bg")
+    val borderColor by animateColorAsState(borderTarget, colorSpec, label = "choice_border")
+    val contentAlpha by animateFloatAsState(
+        targetValue = if (hasSubmitted && !isCorrectOption && !isSelected) 0.55f else 1f,
+        animationSpec = tween(if (reducedMotion) 0 else SinoDrillMotion.FAST_MS),
+        label = "choice_alpha"
+    )
     val compactMuted = hasSubmitted && !isCorrectOption && !isSelected
 
     Surface(

@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -54,6 +55,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +65,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import com.sinodrill.app.BuildConfig
+import com.sinodrill.app.ui.components.SmoothProgressBar
+import com.sinodrill.app.ui.components.pressScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -297,17 +301,14 @@ fun WordbooksScreenContent(
                                             color = barColor
                                         )
                                     }
-                                    LinearProgressIndicator(
-                                        progress = { (pct / 100f).coerceIn(0f, 1f) },
+                                    SmoothProgressBar(
+                                        targetProgress = (pct / 100f).coerceIn(0f, 1f),
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .height(7.dp)
                                             .clip(RoundedCornerShape(999.dp)),
                                         color = barColor,
-                                        trackColor = colors.surfaceVariant,
-                                        strokeCap = StrokeCap.Round,
-                                        gapSize = 0.dp,
-                                        drawStopIndicator = {}
+                                        trackColor = colors.surfaceVariant
                                     )
                                 }
 
@@ -876,17 +877,14 @@ private fun WordbookShelfBookCard(
                         color = barColor
                     )
                 }
-                LinearProgressIndicator(
-                    progress = { (pct / 100f).coerceIn(0f, 1f) },
+                SmoothProgressBar(
+                    targetProgress = (pct / 100f).coerceIn(0f, 1f),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(5.dp)
                         .clip(RoundedCornerShape(999.dp)),
                     color = barColor,
-                    trackColor = colors.surfaceVariant,
-                    strokeCap = StrokeCap.Round,
-                    gapSize = 0.dp,
-                    drawStopIndicator = {}
+                    trackColor = colors.surfaceVariant
                 )
             }
 

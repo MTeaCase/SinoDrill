@@ -1,6 +1,10 @@
 package com.sinodrill.app.ui.screens
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -48,6 +52,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -153,11 +160,32 @@ fun EntryDetailScreenContent(
                             fontWeight = FontWeight.Bold,
                             color = colors.secondary
                         )
-                        IconButton(onClick = onToggleBookmark) {
+                        val haptics = LocalHapticFeedback.current
+                        val reducedMotionBm = com.sinodrill.app.ui.components.rememberReducedMotion()
+                        val bookmarkScale by animateFloatAsState(
+                            targetValue = if (state.bookmarked && !reducedMotionBm) 1.16f else 1f,
+                            animationSpec = if (reducedMotionBm) {
+                                tween(0)
+                            } else {
+                                spring(
+                                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                                    stiffness = Spring.StiffnessMedium
+                                )
+                            },
+                            label = "entry_bookmark_scale"
+                        )
+                        IconButton(onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onToggleBookmark()
+                        }) {
                             Icon(
                                 imageVector = if (state.bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                                 contentDescription = "收藏词条",
-                                tint = if (state.bookmarked) colors.accentSeal else colors.textSecondary
+                                tint = if (state.bookmarked) colors.accentSeal else colors.textSecondary,
+                                modifier = Modifier.graphicsLayer {
+                                    scaleX = bookmarkScale
+                                    scaleY = bookmarkScale
+                                }
                             )
                         }
                     }

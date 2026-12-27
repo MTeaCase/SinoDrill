@@ -1,6 +1,8 @@
 package com.sinodrill.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
@@ -36,12 +38,16 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import kotlinx.coroutines.launch
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -158,6 +164,12 @@ fun PunctuationDrillContent(
             )
 
             if (!state.hasSubmitted) {
+                val punctHaptics = LocalHapticFeedback.current
+                val punctReduced = com.sinodrill.app.ui.components.rememberReducedMotion()
+                val punctSpec = tween<Color>(
+                    if (punctReduced) 0 else com.sinodrill.app.core.theme.SinoDrillMotion.FAST_MS,
+                    easing = com.sinodrill.app.core.theme.SinoDrillMotion.EasingStandard
+                )
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -216,17 +228,30 @@ fun PunctuationDrillContent(
                             val selected = breakPos in state.punctSelectedBreaks
                             val slotLetter = slotLetterMap[breakPos]
                             if (effectiveSubMode == "free") {
+                                val slotBg by animateColorAsState(
+                                    if (selected) colors.primaryContainer else colors.surfaceVariant.copy(alpha = 0.45f),
+                                    punctSpec,
+                                    label = "punct_slot_bg"
+                                )
+                                val slotFg by animateColorAsState(
+                                    if (selected) colors.primary else colors.textMuted,
+                                    punctSpec,
+                                    label = "punct_slot_fg"
+                                )
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
                                         .align(Alignment.Bottom)
                                         .widthIn(min = 36.dp)
                                         .heightIn(min = 40.dp)
-                                        .clickable { onToggleBreak(breakPos) }
+                                        .clickable {
+                                            punctHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            onToggleBreak(breakPos)
+                                        }
                                 ) {
                                     Surface(
                                         shape = RoundedCornerShape(6.dp),
-                                        color = if (selected) colors.primaryContainer else colors.surfaceVariant.copy(alpha = 0.45f),
+                                        color = slotBg,
                                         border = if (selected) BorderStroke(1.2.dp, colors.primary) else null
                                     ) {
                                         Box(
@@ -237,16 +262,29 @@ fun PunctuationDrillContent(
                                                 text = if (selected) "/" else "·",
                                                 fontSize = 18.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = if (selected) colors.primary else colors.textMuted
+                                                color = slotFg
                                             )
                                         }
                                     }
                                 }
                             } else if (slotLetter != null) {
+                                val omrBg by animateColorAsState(
+                                    if (selected) colors.primary else colors.secondaryContainer,
+                                    punctSpec,
+                                    label = "punct_omr_bg"
+                                )
+                                val omrFg by animateColorAsState(
+                                    if (selected) colors.onPrimary else colors.onSecondaryContainer,
+                                    punctSpec,
+                                    label = "punct_omr_fg"
+                                )
                                 Surface(
-                                    onClick = { onToggleBreak(breakPos) },
+                                    onClick = {
+                                        punctHaptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onToggleBreak(breakPos)
+                                    },
                                     shape = RoundedCornerShape(6.dp),
-                                    color = if (selected) colors.primary else colors.secondaryContainer,
+                                    color = omrBg,
                                     border = BorderStroke(1.dp, if (selected) colors.primary else colors.border),
                                     modifier = Modifier
                                         .align(Alignment.Bottom)
@@ -260,7 +298,7 @@ fun PunctuationDrillContent(
                                             text = slotLetter,
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (selected) colors.onPrimary else colors.onSecondaryContainer
+                                            color = omrFg
                                         )
                                     }
                                 }

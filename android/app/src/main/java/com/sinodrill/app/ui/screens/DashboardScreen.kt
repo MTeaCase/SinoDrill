@@ -1,8 +1,17 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,6 +65,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -71,8 +82,14 @@ import com.sinodrill.app.core.quiz.ExamScopeFilter
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.SinoDrillMotion
 import com.sinodrill.app.core.theme.sinoDrillSliderColors
+import com.sinodrill.app.ui.components.AnimatedIntText
 import com.sinodrill.app.ui.components.ExamScopeSheet
+import com.sinodrill.app.ui.components.SmoothProgressBar
+import com.sinodrill.app.ui.components.StaggeredReveal
+import com.sinodrill.app.ui.components.pressScale
+import com.sinodrill.app.ui.components.rememberReducedMotion
 import com.sinodrill.app.ui.viewmodel.DashboardUiState
 import com.sinodrill.app.ui.viewmodel.DashboardViewModel
 
@@ -123,6 +140,9 @@ fun DashboardScreenContent(
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val readingFont = LocalSinoDrillReadingFont.current
+    val haptics = LocalHapticFeedback.current
+    val reducedMotion = rememberReducedMotion()
+    val segColorSpec = tween<Color>(if (reducedMotion) 0 else SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)
 
     var showQuotaSheet by remember { mutableStateOf(initialQuotaSheetOpen) }
     var editingScopeMode by remember { mutableStateOf<ExerciseMode?>(null) }
@@ -216,11 +236,16 @@ fun DashboardScreenContent(
             ) {
                 listOf("mixed" to "综合模式", "special" to "专项练习").forEach { (key, label) ->
                     val selected = state.practiceTab == key
+                    val pillColor by animateColorAsState(if (selected) colors.surfaceElevated else Color.Transparent, segColorSpec, label = "dash_tab_bg")
+                    val textColor by animateColorAsState(if (selected) colors.primary else colors.textSecondary, segColorSpec, label = "dash_tab_fg")
                     Surface(
-                        onClick = { onSelectPracticeTab(key) },
+                        onClick = {
+                            if (!selected) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onSelectPracticeTab(key)
+                        },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(radii.sm),
-                        color = if (selected) colors.surfaceElevated else Color.Transparent,
+                        color = pillColor,
                         border = if (selected) BorderStroke(1.dp, colors.border) else null,
                         shadowElevation = 0.dp,
                         tonalElevation = 0.dp
@@ -233,7 +258,7 @@ fun DashboardScreenContent(
                                 text = label,
                                 fontSize = 13.sp,
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                color = if (selected) colors.primary else colors.textSecondary
+                                color = textColor
                             )
                         }
                     }
@@ -267,8 +292,27 @@ fun DashboardScreenContent(
             }
         }
 
-        if (state.practiceTab == "mixed") {
+        AnimatedContent(
+            targetState = state.practiceTab,
+            transitionSpec = {
+                if (reducedMotion) {
+                    fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                } else {
+                    val forward = targetState == "special"
+                    (slideInHorizontally(tween(SinoDrillMotion.NORMAL_MS, easing = SinoDrillMotion.EasingStandard)) {
+                        if (forward) it / 8 else -it / 8
+                    } + fadeIn(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard))) togetherWith
+                        (slideOutHorizontally(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)) {
+                            if (forward) -it / 10 else it / 10
+                        } + fadeOut(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)))
+                }
+            },
+            label = "dashboard_practice_tab"
+        ) { currentPracticeTab ->
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (currentPracticeTab == "mixed") {
             // Active Wordbook Hero Card
+            StaggeredReveal(offsetYPx = 16) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(radii.lg),
@@ -336,23 +380,22 @@ fun DashboardScreenContent(
                                     style = TextStyle(fontSize = 12.sp, fontFeatureSettings = "tnum"),
                                     color = colors.textSecondary
                                 )
-                                Text(
-                                    text = "$pct%",
-                                    style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
+                                AnimatedIntText(
+                                    value = pct,
+                                    suffix = "%",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
                                     color = colors.secondary
                                 )
                             }
-                            LinearProgressIndicator(
-                                progress = { (pct / 100f).coerceIn(0f, 1f) },
+                            SmoothProgressBar(
+                                targetProgress = (pct / 100f).coerceIn(0f, 1f),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(7.dp)
                                     .clip(RoundedCornerShape(999.dp)),
                                 color = colors.secondary,
-                                trackColor = colors.surfaceVariant,
-                                strokeCap = StrokeCap.Round,
-                                gapSize = 0.dp,
-                                drawStopIndicator = {}
+                                trackColor = colors.surfaceVariant
                             )
                         }
 
@@ -471,12 +514,18 @@ fun DashboardScreenContent(
                             }
                         }
 
+                        val ctaInteraction = remember { MutableInteractionSource() }
                         Button(
-                            onClick = { onStartStudy("mixed", active?.wordbook?.wordbookId, true) },
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onStartStudy("mixed", active?.wordbook?.wordbookId, true)
+                            },
                             enabled = state.totalSessionCount > 0,
+                            interactionSource = ctaInteraction,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 48.dp),
+                                .heightIn(min = 48.dp)
+                                .pressScale(ctaInteraction, 0.975f),
                             shape = RoundedCornerShape(radii.md),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = colors.primary,
@@ -498,6 +547,7 @@ fun DashboardScreenContent(
                             Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                         }
                 }
+            }
             }
         } else {
             // 专项练习: Clean 2-column compact grid (3 wordbook single modes + 4 exam specials)
@@ -616,6 +666,8 @@ fun DashboardScreenContent(
                     modifier = Modifier.weight(1f)
                 )
             }
+        }
+        }
         }
 
         // Active mistakes shortcut
@@ -765,13 +817,10 @@ private fun StatMiniTile(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text(
-                    text = value,
-                    style = TextStyle(
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFeatureSettings = "tnum"
-                    ),
+                AnimatedIntText(
+                    value = value.toIntOrNull() ?: 0,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold,
                     color = valueColor,
                     maxLines = 1
                 )
@@ -815,9 +864,13 @@ private fun CompactSpecialCard(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
+    val interactionSource = remember { MutableInteractionSource() }
     Surface(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 98.dp),
+        interactionSource = interactionSource,
+        modifier = modifier
+            .heightIn(min = 98.dp)
+            .pressScale(interactionSource, 0.965f),
         shape = RoundedCornerShape(radii.md),
         color = colors.surface,
         border = BorderStroke(1.dp, colors.border)

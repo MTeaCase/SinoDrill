@@ -1,5 +1,7 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -67,6 +69,9 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.SinoDrillMotion
+import com.sinodrill.app.ui.components.SmoothProgressBar
+import com.sinodrill.app.ui.components.rememberReducedMotion
 import com.sinodrill.app.ui.viewmodel.StatsUiState
 import com.sinodrill.app.ui.viewmodel.StatsViewModel
 
@@ -248,6 +253,23 @@ fun StatsScreenContent(
                                 } else {
                                     (d.count.toFloat() / maxDayCount).coerceIn(0.14f, 1f)
                                 }
+                                val reducedBar = rememberReducedMotion()
+                                var barEntered by remember(d.count) { mutableStateOf(reducedBar) }
+                                LaunchedEffect(d.count) {
+                                    if (!reducedBar) {
+                                        kotlinx.coroutines.delay(idx * 35L)
+                                        barEntered = true
+                                    }
+                                }
+                                val animatedFrac by animateFloatAsState(
+                                    targetValue = if (barEntered) frac else 0.04f,
+                                    animationSpec = if (reducedBar) {
+                                        tween(0)
+                                    } else {
+                                        tween(SinoDrillMotion.EMPHASIS_MS + 80, easing = SinoDrillMotion.EasingStandard)
+                                    },
+                                    label = "stats_bar_$idx"
+                                )
                                 Column(
                                     modifier = Modifier
                                         .weight(1f)
@@ -276,7 +298,7 @@ fun StatsScreenContent(
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .fillMaxHeight(frac)
+                                                .fillMaxHeight(animatedFrac)
                                                 .background(
                                                     when {
                                                         d.count == 0 -> colors.border
@@ -398,17 +420,14 @@ fun StatsScreenContent(
                                                         style = TextStyle(fontSize = 10.sp, fontFeatureSettings = "tnum"),
                                                         color = colors.textMuted
                                                     )
-                                                    LinearProgressIndicator(
-                                                        progress = { eval.progress },
+                                                    SmoothProgressBar(
+                                                        targetProgress = eval.progress,
                                                         modifier = Modifier
                                                             .fillMaxWidth()
                                                             .height(4.dp)
                                                             .clip(RoundedCornerShape(999.dp)),
                                                         color = sealColor,
-                                                        trackColor = colors.surfaceVariant,
-                                                        strokeCap = StrokeCap.Round,
-                                                        gapSize = 0.dp,
-                                                        drawStopIndicator = {}
+                                                        trackColor = colors.surfaceVariant
                                                     )
                                                 }
                                             }

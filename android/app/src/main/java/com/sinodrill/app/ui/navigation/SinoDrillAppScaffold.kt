@@ -1,5 +1,13 @@
 package com.sinodrill.app.ui.navigation
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,8 +39,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -50,9 +61,11 @@ import androidx.navigation.compose.rememberNavController
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.SinoDrillMotion
 import com.sinodrill.app.core.theme.paperGrainOverlay
 import com.sinodrill.app.ui.components.InAppUpdateDialog
 import com.sinodrill.app.ui.components.PrivacyConsentDialog
+import com.sinodrill.app.ui.components.rememberReducedMotion
 import com.sinodrill.app.ui.screens.DashboardScreen
 import com.sinodrill.app.ui.screens.EntryDetailScreen
 import com.sinodrill.app.ui.screens.LearnScreen
@@ -316,6 +329,8 @@ fun SinoDrillMainNavContent(
     }
 ) {
     val colors = LocalSinoDrillColors.current
+    val haptics = LocalHapticFeedback.current
+    val reducedMotion = rememberReducedMotion()
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
@@ -366,16 +381,38 @@ fun SinoDrillMainNavContent(
                                 SinoDrillRoute.Settings -> currentDestination?.hasRoute<SinoDrillRoute.Settings>() == true
                                 else -> false
                             }
+                            val iconScale by animateFloatAsState(
+                                targetValue = if (selected && !reducedMotion) 1.08f else 1f,
+                                animationSpec = if (reducedMotion) {
+                                    tween(0)
+                                } else {
+                                    spring(
+                                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                                        stiffness = Spring.StiffnessMedium
+                                    )
+                                },
+                                label = "nav_icon_scale"
+                            )
                             NavigationBarItem(
                                 selected = selected,
                                 onClick = {
                                     if (!selected) {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         navigateToTopLevel(navController, tab.route)
                                     }
                                 },
                                 alwaysShowLabel = true,
                                 modifier = Modifier.testTag("nav_tab_${tab.label}"),
-                                icon = { Icon(tab.icon, contentDescription = tab.label) },
+                                icon = {
+                                    Icon(
+                                        tab.icon,
+                                        contentDescription = tab.label,
+                                        modifier = Modifier.graphicsLayer {
+                                            scaleX = iconScale
+                                            scaleY = iconScale
+                                        }
+                                    )
+                                },
                                 label = { Text(tab.label, fontSize = 11.sp, maxLines = 1) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = colors.primary,
@@ -391,9 +428,45 @@ fun SinoDrillMainNavContent(
             }
         }
     ) { innerPadding ->
+        val tabEnter = if (reducedMotion) {
+            fadeIn(tween(0))
+        } else {
+            fadeIn(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard))
+        }
+        val tabExit = if (reducedMotion) {
+            fadeOut(tween(0))
+        } else {
+            fadeOut(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard))
+        }
+        val pushEnter = if (reducedMotion) {
+            fadeIn(tween(0))
+        } else {
+            slideInHorizontally(tween(SinoDrillMotion.NORMAL_MS, easing = SinoDrillMotion.EasingStandard)) { it / 10 } +
+                fadeIn(tween(SinoDrillMotion.NORMAL_MS, easing = SinoDrillMotion.EasingStandard))
+        }
+        val pushExit = if (reducedMotion) {
+            fadeOut(tween(0))
+        } else {
+            fadeOut(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard))
+        }
+        val popEnter = if (reducedMotion) {
+            fadeIn(tween(0))
+        } else {
+            fadeIn(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard))
+        }
+        val popExit = if (reducedMotion) {
+            fadeOut(tween(0))
+        } else {
+            slideOutHorizontally(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)) { it / 10 } +
+                fadeOut(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard))
+        }
         NavHost(
             navController = navController,
             startDestination = SinoDrillRoute.Dashboard,
+            enterTransition = { tabEnter },
+            exitTransition = { tabExit },
+            popEnterTransition = { tabEnter },
+            popExitTransition = { tabExit },
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
@@ -432,7 +505,12 @@ fun SinoDrillMainNavContent(
                     }
                 )
             }
-            composable<SinoDrillRoute.Study> {
+            composable<SinoDrillRoute.Study>(
+                enterTransition = { pushEnter },
+                exitTransition = { pushExit },
+                popEnterTransition = { popEnter },
+                popExitTransition = { popExit }
+            ) {
                 studySlot(
                     { navController.popBackStack() },
                     { entryId, senseId -> navController.navigate(SinoDrillRoute.EntryDetail(entryId, senseId)) }
@@ -443,7 +521,12 @@ fun SinoDrillMainNavContent(
                     navController.navigate(SinoDrillRoute.EntryDetail(entryId, null))
                 }
             }
-            composable<SinoDrillRoute.EntryDetail> {
+            composable<SinoDrillRoute.EntryDetail>(
+                enterTransition = { pushEnter },
+                exitTransition = { pushExit },
+                popEnterTransition = { popEnter },
+                popExitTransition = { popExit }
+            ) {
                 entryDetailSlot { navController.popBackStack() }
             }
             composable<SinoDrillRoute.Passages> {
@@ -452,13 +535,23 @@ fun SinoDrillMainNavContent(
                     { navController.navigate(SinoDrillRoute.Wordbooks) }
                 )
             }
-            composable<SinoDrillRoute.PassageReader> {
+            composable<SinoDrillRoute.PassageReader>(
+                enterTransition = { pushEnter },
+                exitTransition = { pushExit },
+                popEnterTransition = { popEnter },
+                popExitTransition = { popExit }
+            ) {
                 passageReaderSlot(
                     { navController.popBackStack() },
                     { entryId, senseId -> navController.navigate(SinoDrillRoute.EntryDetail(entryId, senseId)) }
                 )
             }
-            composable<SinoDrillRoute.Wordbooks> {
+            composable<SinoDrillRoute.Wordbooks>(
+                enterTransition = { pushEnter },
+                exitTransition = { pushExit },
+                popEnterTransition = { popEnter },
+                popExitTransition = { popExit }
+            ) {
                 wordbooksSlot { wbId ->
                     navController.navigate(SinoDrillRoute.Study(mode = "mixed", wordbookId = wbId))
                 }

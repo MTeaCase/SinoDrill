@@ -1,6 +1,8 @@
 package com.sinodrill.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
@@ -39,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.launch
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -52,7 +55,9 @@ import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.SinoDrillMotion
 import com.sinodrill.app.ui.components.RubySentence
+import com.sinodrill.app.ui.components.rememberReducedMotion
 import com.sinodrill.app.ui.viewmodel.StudyUiState
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
@@ -524,20 +529,24 @@ fun CultureDrillContent(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val reducedMotion = rememberReducedMotion()
+        val colorSpec = tween<Color>(if (reducedMotion) 0 else SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)
         q.options.forEach { opt ->
             val selected = state.selectedChoiceId == opt.key
-            val borderColor = when {
+            val borderTarget = when {
                 state.hasSubmitted && opt.isCorrect -> colors.success
                 state.hasSubmitted && selected && !opt.isCorrect -> colors.error
                 selected -> colors.primary
                 else -> colors.border
             }
-            val bgColor = when {
+            val bgTarget = when {
                 state.hasSubmitted && opt.isCorrect -> colors.successBg
                 state.hasSubmitted && selected && !opt.isCorrect -> colors.errorBg
                 selected -> colors.primaryContainer
                 else -> colors.surface
             }
+            val borderColor by animateColorAsState(borderTarget, colorSpec, label = "culture_opt_border")
+            val bgColor by animateColorAsState(bgTarget, colorSpec, label = "culture_opt_bg")
             Surface(
                 onClick = { if (!state.hasSubmitted) onSubmitChoice(opt.key, opt.isCorrect) },
                 modifier = Modifier.fillMaxWidth(),

@@ -1,7 +1,16 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,10 +46,15 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -53,10 +67,14 @@ import com.sinodrill.app.core.quiz.UxParityHelpers
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.SinoDrillMotion
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.ExtraExamV2DownloadCard
 import com.sinodrill.app.ui.components.RubySentence
 import com.sinodrill.app.ui.components.SealGlyphCanvas
+import com.sinodrill.app.ui.components.SmoothProgressBar
+import com.sinodrill.app.ui.components.pressScale
+import com.sinodrill.app.ui.components.rememberReducedMotion
 import com.sinodrill.app.ui.viewmodel.LearnUiState
 import com.sinodrill.app.ui.viewmodel.LearnViewModel
 
@@ -106,6 +124,9 @@ fun LearnScreenContent(
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val readingFont = LocalSinoDrillReadingFont.current
+    val haptics = LocalHapticFeedback.current
+    val reducedMotion = rememberReducedMotion()
+    val segSpec = tween<Color>(if (reducedMotion) 0 else SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)
 
     Column(
         modifier = Modifier
@@ -143,11 +164,16 @@ fun LearnScreenContent(
                     )
                     tabs.forEach { (key, label) ->
                         val active = state.activeSubTab == key
+                        val pillBg by animateColorAsState(if (active) colors.surfaceElevated else Color.Transparent, segSpec, label = "learn_tab_bg")
+                        val pillFg by animateColorAsState(if (active) colors.primary else colors.textSecondary, segSpec, label = "learn_tab_fg")
                         Surface(
-                            onClick = { onSelectSubTab(key) },
+                            onClick = {
+                                if (!active) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelectSubTab(key)
+                            },
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(radii.sm),
-                            color = if (active) colors.surfaceElevated else androidx.compose.ui.graphics.Color.Transparent,
+                            color = pillBg,
                             border = if (active) BorderStroke(1.dp, colors.border) else null,
                             shadowElevation = 0.dp,
                             tonalElevation = 0.dp
@@ -160,7 +186,7 @@ fun LearnScreenContent(
                                     text = label,
                                     fontSize = 13.sp,
                                     fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (active) colors.primary else colors.textSecondary
+                                    color = pillFg
                                 )
                             }
                         }
@@ -169,17 +195,29 @@ fun LearnScreenContent(
             }
         }
 
-        when (state.activeSubTab) {
+        AnimatedContent(
+            targetState = state.activeSubTab,
+            modifier = Modifier.weight(1f),
+            transitionSpec = {
+                if (reducedMotion) {
+                    fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                } else {
+                    fadeIn(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)) togetherWith
+                        fadeOut(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard))
+                }
+            },
+            label = "learn_subtab_transition"
+        ) { currentSubTab ->
+        when (currentSubTab) {
             "passages" -> {
-                Box(modifier = Modifier.weight(1f)) {
+                Box(modifier = Modifier.fillMaxSize()) {
                     passagesContent()
                 }
             }
             "culture" -> {
                 Column(
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
+                        .fillMaxSize()
                         .padding(horizontal = 16.dp)
                 ) {
                     if (!state.extraExamV2Installed) {
@@ -285,9 +323,36 @@ fun LearnScreenContent(
                             Spacer(Modifier.width(40.dp))
                         }
                         if (card != null) {
+                            SmoothProgressBar(
+                                targetProgress = ((state.cultureIndex + 1).toFloat() / state.cultureCards.size.coerceAtLeast(1)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(3.5.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .padding(bottom = 0.dp),
+                                color = colors.secondary,
+                                trackColor = colors.surfaceVariant
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            AnimatedContent(
+                                targetState = Pair(state.cultureIndex, card),
+                                contentKey = { (idx, _) -> idx },
+                                modifier = Modifier.weight(1f),
+                                transitionSpec = {
+                                    if (reducedMotion) {
+                                        fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                                    } else {
+                                        (slideInHorizontally(tween(SinoDrillMotion.NORMAL_MS, easing = SinoDrillMotion.EasingStandard)) { it / 4 } +
+                                            fadeIn(tween(SinoDrillMotion.FAST_MS))) togetherWith
+                                            (slideOutHorizontally(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)) { -it / 4 } +
+                                                fadeOut(tween(SinoDrillMotion.FAST_MS)))
+                                    }
+                                },
+                                label = "learn_culture_card"
+                            ) { (_, animCard) ->
                             Column(
                                 modifier = Modifier
-                                    .weight(1f)
+                                    .fillMaxSize()
                                     .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
@@ -311,7 +376,7 @@ fun LearnScreenContent(
                                                 color = colors.secondaryContainer
                                             ) {
                                                 Text(
-                                                    text = CultureEngine.categoryLabel(card.category),
+                                                    text = CultureEngine.categoryLabel(animCard.category),
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.SemiBold,
                                                     color = colors.onSecondaryContainer,
@@ -319,34 +384,34 @@ fun LearnScreenContent(
                                                 )
                                             }
                                             IconButton(
-                                                onClick = { onSpeak(card.contextSentence ?: card.term, card.ttsText, card.audioKey) }
+                                                onClick = { onSpeak(animCard.contextSentence ?: animCard.term, animCard.ttsText, animCard.audioKey) }
                                             ) {
                                                 Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = "朗读", tint = colors.primary)
                                             }
                                         }
                                         Text(
-                                            text = card.term,
+                                            text = animCard.term,
                                             fontFamily = readingFont,
                                             fontSize = 26.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.textPrimary
                                         )
                                         Text(
-                                            text = card.summary,
+                                            text = animCard.summary,
                                             fontSize = 15.sp,
                                             lineHeight = 23.sp,
                                             color = colors.textPrimary
                                         )
-                                        if (!card.contextSentence.isNullOrBlank()) {
+                                        if (!animCard.contextSentence.isNullOrBlank()) {
                                             HorizontalDivider(color = colors.divider)
                                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                                 Text(
-                                                    text = "出处例句 · ${UxParityHelpers.formatWorkTitle(card.source.work)}",
+                                                    text = "出处例句 · ${UxParityHelpers.formatWorkTitle(animCard.source.work)}",
                                                     fontSize = 11.sp,
                                                     color = colors.textMuted
                                                 )
                                                 Text(
-                                                    text = card.contextSentence,
+                                                    text = animCard.contextSentence,
                                                     fontFamily = readingFont,
                                                     fontSize = 16.sp,
                                                     lineHeight = 24.sp,
@@ -354,13 +419,13 @@ fun LearnScreenContent(
                                                 )
                                             }
                                         }
-                                        if (card.mnemonicTip.isNotBlank()) {
+                                        if (animCard.mnemonicTip.isNotBlank()) {
                                             Surface(
                                                 shape = RoundedCornerShape(radii.sm),
                                                 color = colors.primaryContainer.copy(alpha = 0.55f)
                                             ) {
                                                 Text(
-                                                    text = "记忆提示：${card.mnemonicTip}",
+                                                    text = "记忆提示：${animCard.mnemonicTip}",
                                                     fontSize = 13.sp,
                                                     color = colors.onPrimaryContainer,
                                                     modifier = Modifier
@@ -372,9 +437,16 @@ fun LearnScreenContent(
                                     }
                                 }
                             }
+                            }
                             LearnCardActionBar(
-                                onLearnTomorrow = { onCultureLearnAction("learn_tomorrow") },
-                                onSkipFamiliar = { onCultureLearnAction("skip_familiar") }
+                                onLearnTomorrow = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onCultureLearnAction("learn_tomorrow")
+                                },
+                                onSkipFamiliar = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onCultureLearnAction("skip_familiar")
+                                }
                             )
                         }
                     }
@@ -384,8 +456,7 @@ fun LearnScreenContent(
                 // 文言字词 5-word card learning
                 Column(
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
+                        .fillMaxSize()
                         .padding(horizontal = 16.dp)
                 ) {
                     when {
@@ -438,9 +509,35 @@ fun LearnScreenContent(
                                     color = colors.primary
                                 )
                             }
+                            SmoothProgressBar(
+                                targetProgress = ((state.vocabIndex + 1).toFloat() / state.vocabCards.size.coerceAtLeast(1)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(3.5.dp)
+                                    .clip(RoundedCornerShape(999.dp)),
+                                color = colors.secondary,
+                                trackColor = colors.surfaceVariant
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            AnimatedContent(
+                                targetState = Pair(state.vocabIndex, card),
+                                contentKey = { (idx, _) -> idx },
+                                modifier = Modifier.weight(1f),
+                                transitionSpec = {
+                                    if (reducedMotion) {
+                                        fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                                    } else {
+                                        (slideInHorizontally(tween(SinoDrillMotion.NORMAL_MS, easing = SinoDrillMotion.EasingStandard)) { it / 4 } +
+                                            fadeIn(tween(SinoDrillMotion.FAST_MS))) togetherWith
+                                            (slideOutHorizontally(tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)) { -it / 4 } +
+                                                fadeOut(tween(SinoDrillMotion.FAST_MS)))
+                                    }
+                                },
+                                label = "learn_vocab_card"
+                            ) { (_, animCard) ->
                             Column(
                                 modifier = Modifier
-                                    .weight(1f)
+                                    .fillMaxSize()
                                     .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
@@ -464,7 +561,7 @@ fun LearnScreenContent(
                                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                                             ) {
                                                 Text(
-                                                    text = card.char,
+                                                    text = animCard.char,
                                                     fontFamily = readingFont,
                                                     fontSize = 42.sp,
                                                     fontWeight = FontWeight.Bold,
@@ -472,15 +569,15 @@ fun LearnScreenContent(
                                                 )
                                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                     Text(
-                                                        text = "${card.sense.pinyin} · ${card.sense.pos}",
+                                                        text = "${animCard.sense.pinyin} · ${animCard.sense.pos}",
                                                         fontSize = 15.sp,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = colors.primary
                                                     )
-                                                    val idsText = UnicodeSpan.formatIdsStructure(card.idsDecomposition)
+                                                    val idsText = UnicodeSpan.formatIdsStructure(animCard.idsDecomposition)
                                                     Text(
                                                         text = listOfNotNull(
-                                                            card.radical.takeIf { it.isNotBlank() }?.let { "部首：$it" },
+                                                            animCard.radical.takeIf { it.isNotBlank() }?.let { "部首：$it" },
                                                             idsText.takeIf { it.isNotBlank() }
                                                         ).joinToString(" · "),
                                                         fontSize = 11.sp,
@@ -488,11 +585,11 @@ fun LearnScreenContent(
                                                     )
                                                 }
                                             }
-                                            if (!card.sealPathD.isNullOrBlank()) {
+                                            if (!animCard.sealPathD.isNullOrBlank()) {
                                                 SealGlyphCanvas(
-                                                    glyphKey = card.sealGlyphKey,
-                                                    tradForm = card.sense.tradForm.ifBlank { card.char },
-                                                    pathD = card.sealPathD,
+                                                    glyphKey = animCard.sealGlyphKey,
+                                                    tradForm = animCard.sense.tradForm.ifBlank { animCard.char },
+                                                    pathD = animCard.sealPathD,
                                                     size = 44.dp
                                                 )
                                             }
@@ -501,14 +598,14 @@ fun LearnScreenContent(
                                         HorizontalDivider(color = colors.divider)
 
                                         Text(
-                                            text = card.sense.gloss,
+                                            text = animCard.sense.gloss,
                                             fontSize = 18.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = colors.textPrimary
                                         )
 
-                                        if (card.sampleSentence != null) {
-                                            val sent = card.sampleSentence
+                                        if (animCard.sampleSentence != null) {
+                                            val sent = animCard.sampleSentence
                                             val formattedTrans = UxParityHelpers.formatTranslationDisplay(sent.translation)
                                             Surface(
                                                 modifier = Modifier.fillMaxWidth(),
@@ -561,13 +658,13 @@ fun LearnScreenContent(
                                             }
                                         }
 
-                                        if (card.sense.mnemonicTip.isNotBlank()) {
+                                        if (animCard.sense.mnemonicTip.isNotBlank()) {
                                             Surface(
                                                 shape = RoundedCornerShape(radii.sm),
                                                 color = colors.primaryContainer.copy(alpha = 0.55f)
                                             ) {
                                                 Text(
-                                                    text = "记忆提示：${card.sense.mnemonicTip}",
+                                                    text = "记忆提示：${animCard.sense.mnemonicTip}",
                                                     fontSize = 13.sp,
                                                     color = colors.onPrimaryContainer,
                                                     modifier = Modifier
@@ -579,14 +676,22 @@ fun LearnScreenContent(
                                     }
                                 }
                             }
+                            }
                             LearnCardActionBar(
-                                onLearnTomorrow = { onVocabLearnAction("learn_tomorrow") },
-                                onSkipFamiliar = { onVocabLearnAction("skip_familiar") }
+                                onLearnTomorrow = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onVocabLearnAction("learn_tomorrow")
+                                },
+                                onSkipFamiliar = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onVocabLearnAction("skip_familiar")
+                                }
                             )
                         }
                     }
                 }
             }
+        }
         }
     }
 }
@@ -598,6 +703,8 @@ private fun LearnCardActionBar(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
+    val primaryInteraction = remember { MutableInteractionSource() }
+    val skipInteraction = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -606,18 +713,22 @@ private fun LearnCardActionBar(
     ) {
         OutlinedButton(
             onClick = onSkipFamiliar,
+            interactionSource = skipInteraction,
             modifier = Modifier
                 .weight(1f)
-                .heightIn(min = 46.dp),
+                .heightIn(min = 46.dp)
+                .pressScale(skipInteraction, 0.965f),
             shape = RoundedCornerShape(radii.md)
         ) {
             Text("已熟悉，跳过", fontSize = 13.sp)
         }
         Button(
             onClick = onLearnTomorrow,
+            interactionSource = primaryInteraction,
             modifier = Modifier
                 .weight(1.4f)
-                .heightIn(min = 46.dp),
+                .heightIn(min = 46.dp)
+                .pressScale(primaryInteraction, 0.965f),
             shape = RoundedCornerShape(radii.md),
             colors = ButtonDefaults.buttonColors(
                 containerColor = colors.primary,

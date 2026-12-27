@@ -2,6 +2,9 @@ package com.sinodrill.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -57,6 +60,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -74,9 +80,11 @@ import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
+import com.sinodrill.app.core.theme.SinoDrillMotion
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import com.sinodrill.app.ui.components.GrammarTagLabels
 import com.sinodrill.app.ui.components.TextbookLabels
+import com.sinodrill.app.ui.components.rememberReducedMotion
 import com.sinodrill.app.ui.viewmodel.PassageReaderUiState
 import com.sinodrill.app.ui.viewmodel.PassageReaderViewModel
 import java.text.NumberFormat
@@ -139,6 +147,9 @@ fun PassageReaderScreenContent(
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val readingFont = LocalSinoDrillReadingFont.current
+    val haptics = LocalHapticFeedback.current
+    val reducedMotion = rememberReducedMotion()
+    val segColorSpec = tween<Color>(if (reducedMotion) 0 else SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)
     val passage = state.passage
     val snackbarHostState = remember { SnackbarHostState() }
     var showFontBar by remember { mutableStateOf(false) }
@@ -230,13 +241,18 @@ fun PassageReaderScreenContent(
                             "cloze" to "挖空自测"
                         ).forEach { (modeKey, label) ->
                             val active = state.readerMode == modeKey
+                            val pillBg by animateColorAsState(if (active) colors.surfaceElevated else colors.surfaceVariant, segColorSpec, label = "reader_mode_bg")
+                            val pillFg by animateColorAsState(if (active) colors.primary else colors.textSecondary, segColorSpec, label = "reader_mode_fg")
                             Surface(
-                                onClick = { onSetReaderMode(modeKey) },
+                                onClick = {
+                                    if (!active) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onSetReaderMode(modeKey)
+                                },
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 32.dp),
                                 shape = RoundedCornerShape(radii.sm),
-                                color = if (active) colors.surfaceElevated else colors.surfaceVariant,
+                                color = pillBg,
                                 border = if (active) BorderStroke(1.dp, colors.border) else null,
                                 shadowElevation = if (active) 1.dp else 0.dp
                             ) {
@@ -245,7 +261,7 @@ fun PassageReaderScreenContent(
                                         text = label,
                                         fontSize = 12.sp,
                                         fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (active) colors.primary else colors.textSecondary
+                                        color = pillFg
                                     )
                                 }
                             }
@@ -347,12 +363,19 @@ fun PassageReaderScreenContent(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            val chevronAngle by animateFloatAsState(
+                                targetValue = if (backgroundExpanded) 180f else 0f,
+                                animationSpec = tween(if (reducedMotion) 0 else SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard),
+                                label = "bg_chevron_rot"
+                            )
                             Text("题解与写作背景", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
                             Icon(
-                                imageVector = if (backgroundExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                                imageVector = Icons.Outlined.ExpandMore,
                                 contentDescription = null,
                                 tint = colors.primary,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .graphicsLayer { rotationZ = chevronAngle }
                             )
                         }
                         Text(

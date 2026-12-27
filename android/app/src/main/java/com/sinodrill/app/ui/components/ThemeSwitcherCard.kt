@@ -1,5 +1,7 @@
 package com.sinodrill.app.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -14,9 +16,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,6 +29,7 @@ import com.sinodrill.app.core.model.ColorMode
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
+import com.sinodrill.app.core.theme.SinoDrillMotion
 
 /**
  * Compact inline 2x2 appearance switcher matching `04_wordbooks_minimal_light.png`.
@@ -38,6 +44,12 @@ fun ThemeSwitcherCard(
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
+    val haptics = LocalHapticFeedback.current
+    val reducedMotion = rememberReducedMotion()
+    val colorSpec = tween<androidx.compose.ui.graphics.Color>(
+        if (reducedMotion) 0 else SinoDrillMotion.FAST_MS,
+        easing = SinoDrillMotion.EasingStandard
+    )
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -81,13 +93,18 @@ fun ThemeSwitcherCard(
                         ThemeStyle.MINIMAL to "极简"
                     ).forEach { (style, label) ->
                         val active = themeStyle == style
+                        val pillBg by animateColorAsState(if (active) colors.surfaceElevated else colors.surfaceVariant, colorSpec, label = "style_bg")
+                        val labelFg by animateColorAsState(if (active) colors.primary else colors.textSecondary, colorSpec, label = "style_fg")
                         Surface(
-                            onClick = { onSelectStyle(style) },
+                            onClick = {
+                                if (!active) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelectStyle(style)
+                            },
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 38.dp),
                             shape = RoundedCornerShape(radii.sm),
-                            color = if (active) colors.surfaceElevated else colors.surfaceVariant,
+                            color = pillBg,
                             border = if (active) BorderStroke(1.dp, colors.border) else null,
                             shadowElevation = 0.dp,
                             tonalElevation = 0.dp
@@ -97,7 +114,7 @@ fun ThemeSwitcherCard(
                                     text = label,
                                     fontSize = 12.sp,
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                                    color = if (active) colors.primary else colors.textSecondary
+                                    color = labelFg
                                 )
                             }
                         }
@@ -131,13 +148,18 @@ fun ThemeSwitcherCard(
                         ColorMode.SYSTEM to "跟随系统"
                     ).forEach { (mode, label) ->
                         val active = colorMode == mode
+                        val pillBg by animateColorAsState(if (active) colors.surfaceElevated else colors.surfaceVariant, colorSpec, label = "mode_bg")
+                        val labelFg by animateColorAsState(if (active) colors.primary else colors.textSecondary, colorSpec, label = "mode_fg")
                         Surface(
-                            onClick = { onSelectColorMode(mode) },
+                            onClick = {
+                                if (!active) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelectColorMode(mode)
+                            },
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 38.dp),
                             shape = RoundedCornerShape(radii.sm),
-                            color = if (active) colors.surfaceElevated else colors.surfaceVariant,
+                            color = pillBg,
                             border = if (active) BorderStroke(1.dp, colors.border) else null,
                             shadowElevation = 0.dp,
                             tonalElevation = 0.dp
@@ -147,7 +169,7 @@ fun ThemeSwitcherCard(
                                     text = label,
                                     fontSize = 12.sp,
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                                    color = if (active) colors.primary else colors.textSecondary,
+                                    color = labelFg,
                                     maxLines = 1
                                 )
                             }
