@@ -752,10 +752,17 @@ export function PassageReaderPage() {
                 className="font-reading tracking-wide"
                 style={{ fontSize: `${fontSizePx}px`, lineHeight: 1.85 }}
               >
-                {segments.map((seg) => {
+                {segments.map((seg, segIdx) => {
                   const ann = seg.annotation;
                   if (!ann) {
-                    const chars = Array.from(seg.text);
+                    // Strip leading closing punctuation already grouped with previous annotation
+                    const prevSeg = segIdx > 0 ? segments[segIdx - 1] : undefined;
+                    let textToRender = seg.text;
+                    if (prevSeg?.annotation) {
+                      textToRender = textToRender.replace(/^[，。；：？！、》）”’]+/, '');
+                    }
+                    if (!textToRender) return null;
+                    const chars = Array.from(textToRender);
                     return (
                       <span key={seg.key}>
                         {chars.map((ch, idx) => {
@@ -765,18 +772,25 @@ export function PassageReaderPage() {
                           const isLookedUp =
                             lookupSheet?.annotation === null && lookupSheet?.title === ch;
                           return (
-                            <button
+                            <span
                               key={`${seg.key}_${idx}`}
-                              type="button"
+                              role="button"
+                              tabIndex={0}
                               onClick={() => void handleLookupChar(ch)}
-                              className={`inline p-0 m-0 border-0 bg-transparent font-inherit cursor-pointer transition-colors ${
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  void handleLookupChar(ch);
+                                }
+                              }}
+                              className={`inline cursor-pointer transition-colors ${
                                 isLookedUp
                                   ? 'bg-[var(--sd-highlight-target-bg)] text-[var(--sd-highlight-target)] font-bold rounded'
                                   : 'text-inherit hover:text-[var(--sd-primary)]'
                               }`}
                             >
                               {ch}
-                            </button>
+                            </span>
                           );
                         })}
                       </span>
@@ -792,21 +806,38 @@ export function PassageReaderPage() {
                       ? '＿'.repeat(Math.max(1, Math.min(4, Array.from(seg.text).length)))
                       : seg.text;
 
+                  // Glue trailing closing CJK punctuation onto the annotated span to preserve UAX #14 line-start rules
+                  const nextSeg = segIdx + 1 < segments.length ? segments[segIdx + 1] : undefined;
+                  const trailingPunctMatch =
+                    nextSeg && !nextSeg.annotation
+                      ? nextSeg.text.match(/^[，。；：？！、》）”’]+/)
+                      : null;
+                  const trailingPunct = trailingPunctMatch ? trailingPunctMatch[0] : '';
+
                   return (
-                    <button
-                      key={seg.key}
-                      type="button"
-                      onClick={() => void handleSelectAnnotation(ann, seg.key)}
-                      className={`inline underline underline-offset-4 px-0.5 rounded transition-colors ${
-                        isClozeMode && !isRevealed
-                          ? 'whitespace-nowrap decoration-solid decoration-2 decoration-[var(--sd-primary)] text-[var(--sd-primary)] font-bold'
-                          : active
-                            ? 'decoration-dotted decoration-2 bg-[var(--sd-highlight-target-bg)] text-[var(--sd-highlight-target)] font-semibold'
-                            : 'decoration-dotted decoration-2 decoration-[var(--sd-primary)] hover:bg-[var(--sd-primary-container)]/50'
-                      }`}
-                    >
-                      {maskedText}
-                    </button>
+                    <span key={seg.key} className="whitespace-nowrap">
+                      <span
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => void handleSelectAnnotation(ann, seg.key)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            void handleSelectAnnotation(ann, seg.key);
+                          }
+                        }}
+                        className={`inline cursor-pointer underline underline-offset-4 px-0.5 rounded transition-colors ${
+                          isClozeMode && !isRevealed
+                            ? 'decoration-solid decoration-2 decoration-[var(--sd-primary)] text-[var(--sd-primary)] font-bold'
+                            : active
+                              ? 'decoration-dotted decoration-2 bg-[var(--sd-highlight-target-bg)] text-[var(--sd-highlight-target)] font-semibold'
+                              : 'decoration-dotted decoration-2 decoration-[var(--sd-primary)] hover:bg-[var(--sd-primary-container)]/50'
+                        }`}
+                      >
+                        {maskedText}
+                      </span>
+                      {trailingPunct}
+                    </span>
                   );
                 })}
               </p>

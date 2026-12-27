@@ -49,7 +49,7 @@ export function LearnPage() {
   if (activeTab === 'passages') {
     return (
       <div>
-        <AppShell wideDesktop>
+        <AppShell>
           <div className="px-4 sm:px-6 pt-5">
             <LearnHeaderTabs activeTab={activeTab} onSwitch={switchTab} />
           </div>
@@ -62,7 +62,7 @@ export function LearnPage() {
   }
 
   return (
-    <AppShell wideDesktop>
+    <AppShell>
       <div className="px-4 sm:px-6 pt-5 pb-8 space-y-5">
         <LearnHeaderTabs activeTab={activeTab} onSwitch={switchTab} />
         {activeTab === 'words' ? <WordLearnPanel /> : <CultureLearnPanel />}

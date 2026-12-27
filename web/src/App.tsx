@@ -1,19 +1,29 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PwaUpdateBanner } from '@/components/PwaUpdateBanner';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { PackBootstrapProvider, usePackBootstrap } from '@/packs/PackBootstrapContext';
 import { DashboardPage } from '@/pages/DashboardPage';
-import { LearnPage } from '@/pages/LearnPage';
-import { StudyPage } from '@/pages/StudyPage';
-import { LexiconPage } from '@/pages/LexiconPage';
-import { EntryDetailPage } from '@/pages/EntryDetailPage';
-import { PassagesPage } from '@/pages/PassagesPage';
-import { PassageReaderPage } from '@/pages/PassageReaderPage';
-import { WordbooksPacksPage } from '@/pages/WordbooksPacksPage';
-import { StatsPage } from '@/pages/StatsPage';
-import { SettingsPage } from '@/pages/SettingsPage';
-import { BookmarksPage } from '@/pages/BookmarksPage';
-import { PrivacyPage } from '@/pages/PrivacyPage';
+
+const LearnPage = lazy(() => import('@/pages/LearnPage').then((m) => ({ default: m.LearnPage })));
+const StudyPage = lazy(() => import('@/pages/StudyPage').then((m) => ({ default: m.StudyPage })));
+const LexiconPage = lazy(() => import('@/pages/LexiconPage').then((m) => ({ default: m.LexiconPage })));
+const EntryDetailPage = lazy(() => import('@/pages/EntryDetailPage').then((m) => ({ default: m.EntryDetailPage })));
+const PassagesPage = lazy(() => import('@/pages/PassagesPage').then((m) => ({ default: m.PassagesPage })));
+const PassageReaderPage = lazy(() => import('@/pages/PassageReaderPage').then((m) => ({ default: m.PassageReaderPage })));
+const WordbooksPacksPage = lazy(() => import('@/pages/WordbooksPacksPage').then((m) => ({ default: m.WordbooksPacksPage })));
+const StatsPage = lazy(() => import('@/pages/StatsPage').then((m) => ({ default: m.StatsPage })));
+const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const BookmarksPage = lazy(() => import('@/pages/BookmarksPage').then((m) => ({ default: m.BookmarksPage })));
+const PrivacyPage = lazy(() => import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
+
+function RouteLoadingFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center p-6 bg-[var(--sd-background)] text-[var(--sd-text-muted)] text-sm">
+      正在打开页面…
+    </div>
+  );
+}
 
 function AppRoutes() {
   const { ready, seeding, error, progress } = usePackBootstrap();
@@ -55,22 +65,24 @@ function AppRoutes() {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<DashboardPage />} />
-      <Route path="/learn" element={<LearnPage />} />
-      <Route path="/study" element={<StudyPage />} />
-      <Route path="/lexicon" element={<LexiconPage />} />
-      <Route path="/lexicon/:entryId" element={<EntryDetailPage />} />
-      <Route path="/passages" element={<PassagesPage />} />
-      <Route path="/passages/:passageId" element={<PassageReaderPage />} />
-      <Route path="/packs" element={<WordbooksPacksPage />} />
-      <Route path="/stats" element={<StatsPage />} />
-      <Route path="/bookmarks" element={<BookmarksPage />} />
-      <Route path="/me" element={<SettingsPage />} />
-      <Route path="/settings" element={<SettingsPage />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Suspense fallback={<RouteLoadingFallback />}>
+      <Routes>
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/learn" element={<LearnPage />} />
+        <Route path="/study" element={<StudyPage />} />
+        <Route path="/lexicon" element={<LexiconPage />} />
+        <Route path="/lexicon/:entryId" element={<EntryDetailPage />} />
+        <Route path="/passages" element={<PassagesPage />} />
+        <Route path="/passages/:passageId" element={<PassageReaderPage />} />
+        <Route path="/packs" element={<WordbooksPacksPage />} />
+        <Route path="/stats" element={<StatsPage />} />
+        <Route path="/bookmarks" element={<BookmarksPage />} />
+        <Route path="/me" element={<SettingsPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }
 

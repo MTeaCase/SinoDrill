@@ -297,7 +297,7 @@ export function DictationDrillCard({
         {/* Sub-Mode 5A: Blank Tiles */}
         {subMode === 'blank_tiles' && (
           <div className="pt-2 border-t border-[var(--sd-divider)] space-y-3">
-            <div className="text-[20px] sm:text-[22px] leading-[2] font-reading text-center py-1 flex flex-wrap items-center justify-center gap-y-1">
+            <div className="text-[20px] sm:text-[22px] leading-[2.45] font-reading text-center py-1 break-normal">
               {quoteSegments.map((seg) => {
                 if (seg.kind === 'text') {
                   return <span key={seg.key}>{seg.text}</span>;
@@ -328,7 +328,7 @@ export function DictationDrillCard({
                     disabled={hasSubmitted}
                     onClick={() => setActiveBlankIdx(seg.blankIdx)}
                     aria-label={`易错空位 ${seg.blankIdx + 1}`}
-                    className={`inline-flex items-center justify-center min-w-[44px] h-10 px-2 mx-1 border-2 rounded-lg font-bold transition-all ${btnStyle}`}
+                    className={`inline-flex align-middle items-center justify-center min-w-[44px] h-10 px-2 mx-1 border-2 rounded-lg font-bold transition-all ${btnStyle}`}
                   >
                     {chosen ?? `①②③④⑤⑥`[seg.blankIdx]}
                   </button>
@@ -440,7 +440,7 @@ export function DictationDrillCard({
             subMode === 'blank_tiles' ? handleSubmitBlanks() : handleSubmitBlindWrite()
           }
           disabled={subMode === 'blank_tiles' ? !allBlanksFilled : userInput.trim().length === 0}
-          className="w-full min-h-[46px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 disabled:opacity-45 transition-all"
+          className="w-full min-h-[46px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 disabled:bg-[var(--sd-surface-variant)] disabled:text-[var(--sd-text-muted)] disabled:border disabled:border-[var(--sd-border)] disabled:cursor-not-allowed transition-all"
         >
           提交默写核对
         </button>

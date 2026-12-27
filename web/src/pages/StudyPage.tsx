@@ -228,6 +228,8 @@ export function StudyPage() {
     []
   );
   const advanceLockRef = useRef(false);
+  const hasAutoCommittedRef = useRef(false);
+  const showFsrsRatingBar = settings?.showFsrsRatingBar ?? false;
 
   // Per-question state
   const [showPinyin, setShowPinyin] = useState(true);
@@ -311,6 +313,7 @@ export function StudyPage() {
     setAutoSwitchedToGrammar(false);
     setSelectedChoice(null);
     setHasSubmitted(false);
+    hasAutoCommittedRef.current = false;
     setIsCorrect(false);
     setUsedHint(false);
     setHesitatedOrChanged(false);
@@ -488,6 +491,7 @@ export function StudyPage() {
     const gen = sessionGenRef.current;
     setSelectedChoice(null);
     setHasSubmitted(false);
+    hasAutoCommittedRef.current = false;
     setIsCorrect(false);
     setUsedHint(false);
     setHesitatedOrChanged(false);
@@ -603,6 +607,45 @@ export function StudyPage() {
     [settings?.ttsRate]
   );
 
+  const triggerAutoCommit = useCallback(
+    (
+      rating: NumericRating,
+      correct: boolean,
+      usedHintFlag: boolean,
+      elapsedMs: number
+    ) => {
+      if (showFsrsRatingBar || hasAutoCommittedRef.current || !currentItem || !question) {
+        return;
+      }
+      const retryDecision = evaluateSessionRetryDecision(rating, Boolean(currentItem.isRetry));
+      hasAutoCommittedRef.current = true;
+      if (!retryDecision.shouldWriteReviewLog) {
+        return;
+      }
+      const sentenceId =
+        question.mode === 'context_choice'
+          ? question.sentence.sentence_id
+          : question.mode === 'same_char_compare'
+            ? question.variant === 'exam_4choice'
+              ? question.stemSentence.sentence_id
+              : question.sentenceA.sentence_id
+            : null;
+      void commitReview({
+        targetType: currentItem.targetType,
+        targetId: currentItem.targetId,
+        exerciseMode: currentItem.mode,
+        sentenceId,
+        rating,
+        responseMs: elapsedMs,
+        usedHint: usedHintFlag,
+        isCorrect: correct,
+        enableFuzz: settings?.enableFuzz ?? false,
+        previewCard: ratingPreviews[rating].card,
+      });
+    },
+    [showFsrsRatingBar, currentItem, question, settings?.enableFuzz, ratingPreviews]
+  );
+
   const finalizeSelection = useCallback(
     (choiceId: string, correct: boolean, markedEasy = false) => {
       if (hasSubmitted) return;
@@ -620,8 +663,9 @@ export function StudyPage() {
       });
       setRecommendedRating(autoRating);
       setChosenRating(autoRating);
+      triggerAutoCommit(autoRating, correct, usedHint, elapsedMs);
     },
-    [hasSubmitted, usedHint, hesitatedOrChanged]
+    [hasSubmitted, usedHint, hesitatedOrChanged, triggerAutoCommit]
   );
 
   const handleQuickEasy = useCallback(async () => {
@@ -681,7 +725,8 @@ export function StudyPage() {
         Boolean(currentItem.isRetry)
       );
 
-      if (retryDecision.shouldWriteReviewLog) {
+      if (retryDecision.shouldWriteReviewLog && !hasAutoCommittedRef.current) {
+        hasAutoCommittedRef.current = true;
         await commitReview({
           targetType: currentItem.targetType,
           targetId: currentItem.targetId,
@@ -692,6 +737,7 @@ export function StudyPage() {
           usedHint,
           isCorrect,
           enableFuzz: settings?.enableFuzz ?? false,
+          previewCard: ratingPreviews[chosenRating].card,
         });
       }
 
@@ -763,8 +809,6 @@ export function StudyPage() {
   }, [question, handlePlayTts]);
 
   const hasPinyinData = useMemo(() => questionHasPinyinData(question), [question]);
-
-  const showFsrsRatingBar = settings?.showFsrsRatingBar ?? false;
 
   // Desktop keyboard shortcuts: 1-4 / A-D, H, P, R, B, Enter/Space
   useEffect(() => {
@@ -1481,19 +1525,22 @@ export function StudyPage() {
               <div className="h-px bg-[var(--sd-divider)]" />
 
               <div className="flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  disabled={!hasPinyinData}
-                  onClick={() => setShowPinyin((v) => !v)}
-                  className={`px-3 py-1.5 text-xs font-medium border transition-all disabled:opacity-45 ${
-                    hasPinyinData && showPinyin
-                      ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/30'
-                      : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
-                  }`}
-                  style={{ borderRadius: 'var(--sd-radius-sm)' }}
-                >
-                  {!hasPinyinData ? '无生僻注音' : showPinyin ? '隐藏注音' : '显示注音'}
-                </button>
+                {hasPinyinData ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowPinyin((v) => !v)}
+                    className={`px-3 py-1.5 text-xs font-medium border transition-all ${
+                      showPinyin
+                        ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] border-[var(--sd-primary)]/30'
+                        : 'bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border-[var(--sd-border)]'
+                    }`}
+                    style={{ borderRadius: 'var(--sd-radius-sm)' }}
+                  >
+                    {showPinyin ? '隐藏注音' : '显示注音'}
+                  </button>
+                ) : (
+                  <span />
+                )}
 
                 <button
                   type="button"
@@ -1984,14 +2031,17 @@ export function StudyPage() {
               </p>
 
               <div className="flex items-center justify-between pt-2 border-t border-[var(--sd-divider)]">
-                <button
-                  type="button"
-                  disabled={!hasPinyinData}
-                  onClick={() => setShowPinyin((v) => !v)}
-                  className="px-3 py-1.5 text-xs bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] rounded disabled:opacity-45"
-                >
-                  {!hasPinyinData ? '无生僻注音' : showPinyin ? '隐藏注音' : '显示注音'}
-                </button>
+                {hasPinyinData ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowPinyin((v) => !v)}
+                    className="px-3 py-1.5 text-xs bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] rounded"
+                  >
+                    {showPinyin ? '隐藏注音' : '显示注音'}
+                  </button>
+                ) : (
+                  <span />
+                )}
                 <button
                   type="button"
                   onClick={() =>
@@ -2111,6 +2161,7 @@ export function StudyPage() {
               setChosenRating(res.rating);
               setHasSubmitted(true);
               setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+              triggerAutoCommit(res.rating, res.isCorrect, res.usedHint, getElapsedMs());
             }}
           />
         )}
@@ -2140,6 +2191,7 @@ export function StudyPage() {
               setChosenRating(res.rating);
               setHasSubmitted(true);
               setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+              triggerAutoCommit(res.rating, res.isCorrect, res.usedHint, getElapsedMs());
             }}
           />
         )}
@@ -2170,6 +2222,7 @@ export function StudyPage() {
               setChosenRating(res.rating);
               setHasSubmitted(true);
               setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+              triggerAutoCommit(res.rating, res.isCorrect, res.usedHint, res.elapsedMs);
             }}
           />
         )}
@@ -2197,6 +2250,7 @@ export function StudyPage() {
               setChosenRating(res.rating);
               setHasSubmitted(true);
               setStreakCount((prev) => (res.isCorrect ? prev + 1 : 0));
+              triggerAutoCommit(res.rating, res.isCorrect, res.usedHint, res.elapsedMs);
             }}
           />
         )}
@@ -2204,7 +2258,7 @@ export function StudyPage() {
 
       {/* Non-occluding Flex Footer: merged submit / quick-easy OR clean Advance */}
       <footer className="shrink-0 bg-[var(--sd-surface)]/95 backdrop-blur-sm border-t border-[var(--sd-border)]">
-        <div className="max-w-[640px] mx-auto px-4 py-2.5">
+        <div className="max-w-[640px] mx-auto px-4 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
           {!hasSubmitted ? (
             question.mode === 'punctuation_drill' ||
             question.mode === 'dictation_drill' ||
@@ -2217,7 +2271,7 @@ export function StudyPage() {
                   type="button"
                   disabled={!drillSubmitMeta.canSubmit}
                   onClick={() => drillSubmitRef.current?.()}
-                  className="flex-1 min-h-[46px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 disabled:opacity-45 transition-all"
+                  className="flex-1 min-h-[46px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 disabled:bg-[var(--sd-surface-variant)] disabled:text-[var(--sd-text-muted)] disabled:border disabled:border-[var(--sd-border)] disabled:cursor-not-allowed transition-all"
                 >
                   {drillSubmitMeta.label}
                 </button>
@@ -2269,9 +2323,9 @@ export function StudyPage() {
               </div>
             )
           ) : (
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
               {showFsrsRatingBar && (
-                <div className="flex-1 grid grid-cols-4 gap-1 p-1 bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded-lg">
+                <div className="flex-1 grid grid-cols-4 gap-1 p-0.5 bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded-lg">
                   {([1, 2, 3, 4] as NumericRating[]).map((r) => {
                     const p = ratingPreviews[r];
                     const active = chosenRating === r;
@@ -2281,7 +2335,7 @@ export function StudyPage() {
                         key={r}
                         type="button"
                         onClick={() => setChosenRating(r)}
-                        className={`py-1 px-1 text-center rounded-md border transition-all ${
+                        className={`min-h-[44px] py-1 px-0.5 text-center rounded-md border transition-all ${
                           active
                             ? 'bg-[var(--sd-surface-elevated)] text-[var(--sd-primary)] border-[var(--sd-border)] font-bold shadow-xs'
                             : 'border-transparent text-[var(--sd-text-secondary)] hover:text-[var(--sd-text-primary)]'

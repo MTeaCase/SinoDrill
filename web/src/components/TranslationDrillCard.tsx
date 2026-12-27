@@ -294,18 +294,17 @@ export function TranslationDrillCard({
               提示
             </button>
           )}
-          <button
-            type="button"
-            onClick={hasPinyin ? onTogglePinyin : undefined}
-            disabled={!hasPinyin}
-            className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-[var(--sd-surface-variant)]/70 border border-[var(--sd-divider)] text-[var(--sd-text-secondary)] disabled:opacity-45"
-            style={{ borderRadius: 'var(--sd-radius-sm)' }}
-          >
-            {hasPinyin ? (
-              showPinyin ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />
-            ) : null}
-            <span>{!hasPinyin ? '无生僻注音' : showPinyin ? '隐藏注音' : '显示注音'}</span>
-          </button>
+          {hasPinyin && (
+            <button
+              type="button"
+              onClick={onTogglePinyin}
+              className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-[var(--sd-surface-variant)]/70 border border-[var(--sd-divider)] text-[var(--sd-text-secondary)]"
+              style={{ borderRadius: 'var(--sd-radius-sm)' }}
+            >
+              {showPinyin ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              <span>{showPinyin ? '隐藏注音' : '显示注音'}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onSpeak}
@@ -610,7 +609,7 @@ export function TranslationDrillCard({
           type="button"
           onClick={handleSubmit}
           disabled={disabled || (subMode === 'blanks' && !allBlanksSelected)}
-          className="w-full py-3 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold disabled:opacity-45"
+          className="w-full py-3 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold disabled:bg-[var(--sd-surface-variant)] disabled:text-[var(--sd-text-muted)] disabled:border disabled:border-[var(--sd-border)] disabled:cursor-not-allowed transition-colors"
           style={{ borderRadius: 'var(--sd-radius-md)' }}
         >
           {subMode === 'blanks' ? '提交核对' : selfRevealed ? '完成自评' : '核对采分点'}

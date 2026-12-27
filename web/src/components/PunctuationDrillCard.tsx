@@ -316,10 +316,10 @@ export function PunctuationDrillCard({
                     type="button"
                     onClick={() => toggleBreak(breakIdx)}
                     aria-label={`字缝 ${breakIdx}${isSelected ? ' 已断' : ''}`}
-                    className={`inline-flex items-center justify-center self-center min-w-[28px] h-9 px-1 mx-0.5 rounded-md transition-all ${
+                    className={`inline-flex items-center justify-center self-center min-w-[26px] h-9 px-0.5 mx-0 rounded-md transition-all ${
                       isSelected
                         ? 'bg-[var(--sd-primary-container)] text-[var(--sd-primary)] font-bold text-lg'
-                        : 'text-[var(--sd-text-muted)]/60 hover:text-[var(--sd-primary)] hover:bg-[var(--sd-surface-variant)] text-sm'
+                        : 'text-[var(--sd-text-muted)] hover:text-[var(--sd-primary)] hover:bg-[var(--sd-surface-variant)] text-sm'
                     }`}
                   >
                     {isSelected ? '/' : '·'}
@@ -422,14 +422,15 @@ export function PunctuationDrillCard({
               <Volume2 className={`w-4 h-4 ${isSpeaking ? 'text-[var(--sd-primary)] animate-pulse' : ''}`} />
               <span>{isSpeaking ? '朗读中…' : '朗读'}</span>
             </button>
-            <button
-              type="button"
-              disabled={!hasPinyinData}
-              onClick={onTogglePinyin}
-              className="min-h-[38px] px-2.5 border border-[var(--sd-border)] text-xs text-[var(--sd-text-secondary)] rounded-lg disabled:opacity-45"
-            >
-              {!hasPinyinData ? '无生僻注音' : showPinyin ? '隐藏注音' : '显示注音'}
-            </button>
+            {hasPinyinData && (
+              <button
+                type="button"
+                onClick={onTogglePinyin}
+                className="min-h-[38px] px-2.5 border border-[var(--sd-border)] text-xs text-[var(--sd-text-secondary)] rounded-lg"
+              >
+                {showPinyin ? '隐藏注音' : '显示注音'}
+              </button>
+            )}
           </div>
 
           {!hasSubmitted && (
@@ -469,7 +470,7 @@ export function PunctuationDrillCard({
           type="button"
           onClick={() => handleSubmit()}
           disabled={userBreaks.length === 0}
-          className="w-full min-h-[46px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 disabled:opacity-45 transition-all"
+          className="w-full min-h-[46px] px-5 bg-[var(--sd-primary)] text-[var(--sd-on-primary)] text-sm font-semibold rounded-xl hover:opacity-95 disabled:bg-[var(--sd-surface-variant)] disabled:text-[var(--sd-text-muted)] disabled:border disabled:border-[var(--sd-border)] disabled:cursor-not-allowed transition-all"
         >
           提交断句答案（已选 {userBreaks.length} 处）
         </button>

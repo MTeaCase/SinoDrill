@@ -315,7 +315,7 @@ export function BookmarksPage() {
       {/* Lightweight Flashcard Flip Self-Check Modal for all & reference-only vocab */}
       {flashcardIdx !== null && flashcardDeck[flashcardIdx] && (
         <div
-          className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[var(--sd-scrim)] flex items-center justify-center p-4"
           onClick={() => setFlashcardIdx(null)}
         >
           {(() => {

@@ -79,7 +79,7 @@ export function ExamScopePopover({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--sd-scrim)] p-0 sm:p-4"
       onClick={onClose}
     >
       <div

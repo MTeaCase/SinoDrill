@@ -178,8 +178,8 @@ export interface BlindWriteDiffResult {
 }
 
 /**
- * Computes exact Unicode code-point LCS alignment and strict exam-grade scoring
- * for Sub-Mode 5B (Full-Sentence Keyboard Blind Write Diff).
+ * Computes exact Unicode code-point Levenshtein DP alignment (`equal -> sub -> del -> ins`)
+ * and strict exam-grade scoring for Sub-Mode 5B (Full-Sentence Keyboard Blind Write Diff).
  */
 export function computeBlindWriteDiff(input: BlindWriteDiffInput): BlindWriteDiffResult {
   const exp = normalizeForDictation(input.quoteText);
@@ -189,102 +189,62 @@ export function computeBlindWriteDiff(input: BlindWriteDiffInput): BlindWriteDif
   const m = E.length;
   const n = A.length;
 
-  // Compute LCS table bottom-up
+  // Unified Levenshtein DP (v1.3.5 `QUIZ_ENGINE_SPEC §10`, `P2-14`)
+  // Deterministic forward tie-break order: equal -> substitute -> delete -> insert
   const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
+  for (let i = 0; i <= m; i += 1) {
+    dp[i][n] = m - i;
+  }
+  for (let j = 0; j <= n; j += 1) {
+    dp[m][j] = n - j;
+  }
   for (let i = m - 1; i >= 0; i -= 1) {
     for (let j = n - 1; j >= 0; j -= 1) {
       if (E[i] === A[j]) {
-        dp[i][j] = 1 + dp[i + 1][j + 1];
+        dp[i][j] = dp[i + 1][j + 1];
       } else {
-        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        dp[i][j] = 1 + Math.min(dp[i + 1][j + 1], dp[i + 1][j], dp[i][j + 1]);
       }
     }
   }
 
-  type RawOp =
-    | { op: 'equal'; eIdx: number; expected: string; actual: string; quote_index: number }
-    | { op: 'delete'; eIdx: number; expected: string; quote_index: number }
-    | { op: 'insert'; actual: string };
-
-  const rawOps: RawOp[] = [];
+  const ops: DictationDiffOp[] = [];
+  const equalExpectedIndices = new Set<number>();
   let i = 0;
   let j = 0;
   while (i < m || j < n) {
     if (i < m && j < n && E[i] === A[j]) {
-      rawOps.push({
+      equalExpectedIndices.add(i);
+      ops.push({
         op: 'equal',
-        eIdx: i,
         expected: E[i],
         actual: A[j],
         quote_index: exp.origIndices[i],
       });
       i += 1;
       j += 1;
-    } else if (i < m && (j === n || dp[i + 1][j] >= dp[i][j + 1])) {
-      rawOps.push({
+    } else if (i < m && j < n && dp[i][j] === 1 + dp[i + 1][j + 1]) {
+      ops.push({
+        op: 'substitute',
+        expected: E[i],
+        actual: A[j],
+        quote_index: exp.origIndices[i],
+      });
+      i += 1;
+      j += 1;
+    } else if (i < m && dp[i][j] === 1 + dp[i + 1][j]) {
+      ops.push({
         op: 'delete',
-        eIdx: i,
         expected: E[i],
         quote_index: exp.origIndices[i],
       });
       i += 1;
     } else {
-      rawOps.push({
+      ops.push({
         op: 'insert',
         actual: A[j],
       });
       j += 1;
-    }
-  }
-
-  // Collapse adjacent 1-to-1 delete + insert blocks into substitute ops
-  const ops: DictationDiffOp[] = [];
-  const equalExpectedIndices = new Set<number>();
-  let idx = 0;
-  while (idx < rawOps.length) {
-    const cur = rawOps[idx];
-    if (cur.op === 'equal') {
-      equalExpectedIndices.add(cur.eIdx);
-      ops.push({
-        op: 'equal',
-        expected: cur.expected,
-        actual: cur.actual,
-        quote_index: cur.quote_index,
-      });
-      idx += 1;
-      continue;
-    }
-
-    const deletes: Array<Extract<RawOp, { op: 'delete' }>> = [];
-    const inserts: Array<Extract<RawOp, { op: 'insert' }>> = [];
-    while (idx < rawOps.length && rawOps[idx].op !== 'equal') {
-      const item = rawOps[idx];
-      if (item.op === 'delete') deletes.push(item);
-      else if (item.op === 'insert') inserts.push(item);
-      idx += 1;
-    }
-
-    const pairedCount = Math.min(deletes.length, inserts.length);
-    for (let k = 0; k < pairedCount; k += 1) {
-      ops.push({
-        op: 'substitute',
-        expected: deletes[k].expected,
-        actual: inserts[k].actual,
-        quote_index: deletes[k].quote_index,
-      });
-    }
-    for (let k = pairedCount; k < deletes.length; k += 1) {
-      ops.push({
-        op: 'delete',
-        expected: deletes[k].expected,
-        quote_index: deletes[k].quote_index,
-      });
-    }
-    for (let k = pairedCount; k < inserts.length; k += 1) {
-      ops.push({
-        op: 'insert',
-        actual: inserts[k].actual,
-      });
     }
   }
 

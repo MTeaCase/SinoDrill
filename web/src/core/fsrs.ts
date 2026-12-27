@@ -235,13 +235,24 @@ export interface RatingPreview {
 }
 
 /**
- * Pure day-level interval formatting (v1.3.0 `fsrs-6-v2-daily`):
- * NEVER outputs "分钟" or "小时". Minimum interval is 1 day ("明天复习").
+ * Pure day-level interval formatting (v1.3.5 `fsrs-6-v2-daily`):
+ * ALWAYS derives day count from `scheduledDays` (or `Asia/Shanghai` 04:00 study-day difference),
+ * NEVER raw `Math.round((due - now) / 86400000)` which undercounts by 1 day after 16:00 CST.
  */
-export function formatIntervalChinese(due: Date, now: Date): string {
-  const diffMs = Math.max(0, due.getTime() - now.getTime());
-  const rawDays = Math.round(diffMs / DAY_MS);
-  const days = Math.max(MIN_INTERVAL_DAYS, rawDays);
+export function formatIntervalChinese(
+  due: Date,
+  now: Date,
+  scheduledDays?: number
+): string {
+  let days: number;
+  if (typeof scheduledDays === 'number' && Number.isFinite(scheduledDays) && scheduledDays >= 1) {
+    days = Math.round(scheduledDays);
+  } else {
+    const startNow = getShanghaiStudyDayStart(now).getTime();
+    const startDue = getShanghaiStudyDayStart(due).getTime();
+    days = Math.round((startDue - startNow) / DAY_MS);
+  }
+  days = Math.max(MIN_INTERVAL_DAYS, days);
   if (days === 1) {
     return '明天复习';
   }
@@ -299,7 +310,7 @@ export function previewAllRatings(
     return {
       rating,
       label: labels[rating],
-      intervalLabel: formatIntervalChinese(safeCard.due, now),
+      intervalLabel: formatIntervalChinese(safeCard.due, now, safeCard.scheduled_days),
       nextDue: safeCard.due.toISOString(),
       card: safeCard,
     };

@@ -1,4 +1,4 @@
-import { useEffect, useState, type MutableRefObject } from 'react';
+import { useEffect, useMemo, useState, type MutableRefObject } from 'react';
 import {
   Bookmark,
   CheckCircle2,
@@ -12,6 +12,7 @@ import { RubySentence } from './RubySentence';
 import { gradeCultureDrill } from '@/core/examScope';
 import type { NumericRating } from '@/core/fsrs';
 import { getCultureCategoryLabel } from '@/core/labels';
+import { shuffleCultureOptions } from '@/core/quizEngine';
 import type { CultureDrill } from '@/types/contracts';
 
 export interface CultureDrillSubmitResult {
@@ -58,6 +59,10 @@ export function CultureDrillCard({
   const [selectedKey, setSelectedKey] = useState<'A' | 'B' | 'C' | 'D' | null>(null);
   const [hintShown, setHintShown] = useState(false);
   const [startMs, setStartMs] = useState(() => Date.now());
+  const shuffledOptions = useMemo(
+    () => shuffleCultureOptions(drill),
+    [drill.drill_id, drill.options]
+  );
 
   useEffect(() => {
     setSelectedKey(null);
@@ -74,7 +79,7 @@ export function CultureDrillCard({
 
   const handleChoose = (key: 'A' | 'B' | 'C' | 'D') => {
     if (submitted || disabled) return;
-    const option = drill.options.find((o) => o.key === key);
+    const option = shuffledOptions.find((o) => o.key === key);
     if (!option) return;
     const elapsedMs = getElapsedMs ? getElapsedMs() : Date.now() - startMs;
     const graded = gradeCultureDrill({
@@ -128,18 +133,15 @@ export function CultureDrillCard({
               提示
             </button>
           )}
-          {drill.context_sentence && (
+          {drill.context_sentence && hasPinyin && (
             <button
               type="button"
-              onClick={hasPinyin ? onTogglePinyin : undefined}
-              disabled={!hasPinyin}
-              className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-[var(--sd-surface-variant)]/70 border border-[var(--sd-divider)] text-[var(--sd-text-secondary)] disabled:opacity-45"
+              onClick={onTogglePinyin}
+              className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-[var(--sd-surface-variant)]/70 border border-[var(--sd-divider)] text-[var(--sd-text-secondary)]"
               style={{ borderRadius: 'var(--sd-radius-sm)' }}
             >
-              {hasPinyin ? (
-                showPinyin ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />
-              ) : null}
-              <span>{!hasPinyin ? '无生僻注音' : showPinyin ? '隐藏注音' : '显示注音'}</span>
+              {showPinyin ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              <span>{showPinyin ? '隐藏注音' : '显示注音'}</span>
             </button>
           )}
           <button
@@ -202,7 +204,7 @@ export function CultureDrillCard({
 
       {/* 4 Options */}
       <div className="space-y-2.5">
-        {drill.options.map((opt) => {
+        {shuffledOptions.map((opt) => {
           const isPicked = selectedKey === opt.key;
           let cls =
             'bg-[var(--sd-surface)] border-[var(--sd-border)] text-[var(--sd-text-primary)] hover:border-[var(--sd-primary)]';

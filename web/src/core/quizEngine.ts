@@ -819,10 +819,38 @@ export function buildExamDrillSessionQueue(params: {
 
   return {
     dueLearning: bucketA.length,
-    dueReview: bucketBDue.length,
+    dueReview: bucketB.length,
     newRemaining: bucketCTrimmed.length,
     todayNewDone: todayNewIds.size,
     todayReviewDone: todayReviewIds.size,
     queue: [...bucketA, ...bucketB, ...bucketCTrimmed],
   };
+}
+
+/**
+ * Deterministically shuffles `culture_drill` options using seed `"cult:" + drill.drill_id`
+ * and relabels them `'A' | 'B' | 'C' | 'D'`, matching Android `QuizEngine.kt` (`P2-18`).
+ */
+export function shuffleCultureOptions(
+  drill: Pick<CultureDrill, 'drill_id' | 'options'>
+): CultureDrill['options'] {
+  const keys: Array<'A' | 'B' | 'C' | 'D'> = ['A', 'B', 'C', 'D'];
+  let state = deterministicHash(`cult:${drill.drill_id}`) || 1;
+  const nextRand = () => {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    return (state >>> 0) / 0x100000000;
+  };
+  const copy = [...drill.options];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(nextRand() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy.map((opt, idx) => ({
+    ...opt,
+    key: keys[idx] ?? opt.key,
+  }));
 }

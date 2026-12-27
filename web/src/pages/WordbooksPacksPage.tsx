@@ -572,7 +572,7 @@ export function WordbooksPacksPage() {
       {/* Wordbook Vocabulary Preview Modal */}
       {previewSummary && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4"
+          className="fixed inset-0 z-50 bg-[var(--sd-scrim)] flex items-end sm:items-center justify-center sm:p-4"
           onClick={() => setPreviewSummary(null)}
         >
           <div
@@ -711,7 +711,7 @@ export function WordbooksPacksPage() {
       {/* Uninstall Confirmation Modal for Extra Pack */}
       {confirmUninstallPackId && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[var(--sd-scrim)] flex items-center justify-center p-4"
           onClick={() => setConfirmUninstallPackId(null)}
         >
           <div

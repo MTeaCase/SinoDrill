@@ -22,6 +22,27 @@ export const ANDROID_VERSION_MANIFEST_URLS = [
 
 export const ANDROID_RELEASE_PAGE_FALLBACK = 'https://gitee.com/MTeaCase/SinoDrill/releases';
 
+export const ALLOWED_RELEASE_HOSTS = new Set([
+  'sinodrill-cdn.mteacase.dpdns.org',
+  'gitee.com',
+  'github.com',
+]);
+
+/**
+ * Validates that an Android release/manifest URL uses `https://` and targets an allowlisted host.
+ */
+export function isAllowedReleaseUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return (
+      parsed.protocol === 'https:' &&
+      ALLOWED_RELEASE_HOSTS.has(parsed.hostname.toLowerCase())
+    );
+  } catch {
+    return false;
+  }
+}
+
 export interface FetchAndroidReleaseOptions {
   urls?: readonly string[];
   timeoutMs?: number;
@@ -61,6 +82,10 @@ export async function fetchLatestAndroidRelease(
   const dedupedUrls = Array.from(new Set(urls));
 
   for (const url of dedupedUrls) {
+    if (!isAllowedReleaseUrl(url)) {
+      lastError = new Error('拒绝从非官方或非 HTTPS 地址获取版本清单');
+      continue;
+    }
     try {
       const response = await fetchWithTimeout(url, timeoutMs, fetchImpl);
       if (!response.ok) {
@@ -81,14 +106,24 @@ export async function fetchLatestAndroidRelease(
       ) {
         throw new Error('版本清单缺少必填字段');
       }
+      if (!isAllowedReleaseUrl(parsed.apk_url)) {
+        throw new Error('安装包下载地址不在官方安全白名单内');
+      }
+      const safeFallbacks = Array.isArray(parsed.fallback_urls)
+        ? parsed.fallback_urls.filter((u): u is string => typeof u === 'string' && isAllowedReleaseUrl(u))
+        : [];
+      const safeReleasePage =
+        typeof parsed.release_page_url === 'string' && isAllowedReleaseUrl(parsed.release_page_url)
+          ? parsed.release_page_url
+          : ANDROID_RELEASE_PAGE_FALLBACK;
       return {
         schema_version: parsed.schema_version ?? 1,
         latest_version_code: parsed.latest_version_code,
         latest_version_name: parsed.latest_version_name,
         min_supported_code: parsed.min_supported_code ?? parsed.latest_version_code,
         apk_url: parsed.apk_url,
-        fallback_urls: Array.isArray(parsed.fallback_urls) ? parsed.fallback_urls : [],
-        release_page_url: parsed.release_page_url ?? ANDROID_RELEASE_PAGE_FALLBACK,
+        fallback_urls: safeFallbacks,
+        release_page_url: safeReleasePage,
         apk_sha256: parsed.apk_sha256 ?? '',
         apk_size_bytes: parsed.apk_size_bytes ?? 0,
         released_at: parsed.released_at ?? '',

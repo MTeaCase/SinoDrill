@@ -13,6 +13,31 @@ const STORAGE_KEYS = {
   contentHash: 'sinodrill:syncContentHash',
 } as const;
 
+const SYNC_REQUEST_TIMEOUT_MS = 20_000;
+
+async function fetchSyncWithTimeout(
+  fetcher: typeof fetch,
+  url: string,
+  init: RequestInit,
+  timeoutMs = SYNC_REQUEST_TIMEOUT_MS
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetcher(url, {
+      ...init,
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw new Error('云端同步请求超时，请检查网络后重试。');
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export interface SyncStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
@@ -149,12 +174,9 @@ export async function computeBackupProgressHash(backup: BackupV1): Promise<strin
 
 export async function computeBackupStateHash(backup: BackupV1): Promise<string> {
   return sha256Text(
-    JSON.stringify({
+    stableJson({
       settings: backup.settings,
       ...canonicalizeProgress(backup),
-      installed_packs: [...backup.installed_packs].sort((a, b) =>
-        a.pack_id.localeCompare(b.pack_id)
-      ),
     })
   );
 }
@@ -220,7 +242,7 @@ export async function pullFromCloud(
     headers['If-None-Match'] = storedEtag;
   }
 
-  const res = await fetcher(`${apiBase}/api/sync/pull`, {
+  const res = await fetchSyncWithTimeout(fetcher, `${apiBase}/api/sync/pull`, {
     method: 'GET',
     headers,
   });
@@ -294,7 +316,7 @@ export async function pushToCloud(
   const apiBase = (options.apiBaseUrl || getSyncApiBaseUrl()).replace(/\/+$/, '');
 
   const payload = await exportBackup(database);
-  const res = await fetcher(`${apiBase}/api/sync/push`, {
+  const res = await fetchSyncWithTimeout(fetcher, `${apiBase}/api/sync/push`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

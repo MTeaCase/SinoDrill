@@ -30,6 +30,7 @@ export function RubySentence({
             <ruby key={tok.index} className={highlightClasses} title={tok.pinyinNote}>
               {tok.char}
               <rt
+                aria-hidden={!showPinyin}
                 className={`transition-opacity duration-150 ${
                   showPinyin ? 'opacity-100' : 'opacity-0 select-none'
                 }`}

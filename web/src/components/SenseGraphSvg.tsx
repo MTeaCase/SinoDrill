@@ -28,10 +28,13 @@ export function SenseGraphSvg({
   }
 
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full overflow-x-auto pb-1">
       <svg
+        width={layout.width}
+        height={layout.height}
         viewBox={`0 0 ${layout.width} ${layout.height}`}
-        className="w-full h-auto min-w-[320px] select-none"
+        style={{ minWidth: layout.width }}
+        className="block h-auto select-none"
         role="img"
         aria-label="本义与引申义关系图"
       >
@@ -104,13 +107,31 @@ export function SenseGraphSvg({
             <g
               key={node.id}
               transform={`translate(${node.x}, ${node.y})`}
-              className={clickable ? 'cursor-pointer' : 'cursor-default'}
+              className={
+                clickable
+                  ? 'cursor-pointer focus:outline-none focus-visible:opacity-90'
+                  : 'cursor-default'
+              }
+              role={clickable ? 'button' : undefined}
+              tabIndex={clickable ? 0 : undefined}
+              aria-label={
+                clickable
+                  ? `${isRoot ? '本义：' : ''}${node.label}${isMastered ? '（已掌握）' : ''}`
+                  : undefined
+              }
               onClick={() => {
                 if (node.sense_id && onSelectSense) {
                   onSelectSense(node.sense_id);
                 }
               }}
+              onKeyDown={(e) => {
+                if (clickable && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  onSelectSense!(node.sense_id!);
+                }
+              }}
             >
+              {node.label.length > 7 && <title>{`${isRoot ? '本义：' : ''}${node.label}`}</title>}
               {isActive && (
                 <rect
                   x={-3}

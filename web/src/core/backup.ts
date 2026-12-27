@@ -203,7 +203,7 @@ export async function exportBackup(database: SinoDrillDB): Promise<BackupV1> {
     schema_version: 1,
     exported_at: new Date().toISOString(),
     client_platform: 'web',
-    client_version: '1.3.0',
+    client_version: typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '1.3.5',
     fsrs_config_version: FSRS_CONFIG_VERSION,
     settings: {
       themeStyle: settings.themeStyle,
@@ -242,8 +242,10 @@ function pickWinningRecord<
   T extends { last_review: string | null; reps: number }
 >(local: T | undefined, incoming: T): { winner: T; loser?: T } {
   if (!local) return { winner: incoming };
-  const tLocal = local.last_review ? new Date(local.last_review).getTime() : 0;
-  const tIncoming = incoming.last_review ? new Date(incoming.last_review).getTime() : 0;
+  const rawLocal = local.last_review ? new Date(local.last_review).getTime() : 0;
+  const rawIncoming = incoming.last_review ? new Date(incoming.last_review).getTime() : 0;
+  const tLocal = Number.isFinite(rawLocal) ? rawLocal : 0;
+  const tIncoming = Number.isFinite(rawIncoming) ? rawIncoming : 0;
   if (tIncoming > tLocal) return { winner: incoming, loser: local };
   if (tIncoming < tLocal) return { winner: local, loser: incoming };
   if (incoming.reps >= local.reps) return { winner: incoming, loser: local };
@@ -393,13 +395,11 @@ export async function importBackup(
   );
 
   const localPacks: InstalledPack[] = await database.installed_packs.toArray();
-  if (normalizedReadPassages !== undefined) {
-    if (mode === 'replace_all') {
-      setReadPassageIds(normalizedReadPassages);
-    } else {
-      const merged = mergeReadPassageIds(getReadPassageIds(), normalizedReadPassages);
-      setReadPassageIds(merged);
-    }
+  if (mode === 'replace_all') {
+    setReadPassageIds(normalizedReadPassages ?? []);
+  } else if (normalizedReadPassages !== undefined) {
+    const merged = mergeReadPassageIds(getReadPassageIds(), normalizedReadPassages);
+    setReadPassageIds(merged);
   }
   const localPackIds = new Set(localPacks.map((p) => p.pack_id));
   const missingPackIds = (backup.installed_packs ?? [])

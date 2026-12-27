@@ -11,6 +11,8 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Eye,
+  EyeOff,
   KeyRound,
   Library,
   RefreshCw,
@@ -19,9 +21,9 @@ import {
   Upload,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
+import { Switch } from '@/components/Switch';
 import { ThemeSwitcherCard } from '@/components/ThemeSwitcherCard';
 import {
-  ANDROID_APP_PACKAGE_ID,
   ANDROID_RELEASE_PAGE_FALLBACK,
   fetchLatestAndroidRelease,
   type AndroidVersionManifest,
@@ -67,6 +69,7 @@ export function SettingsPage() {
   // Cloud Sync state
   const initialSyncMeta = loadSyncMeta();
   const [syncKey, setSyncKey] = useState<string>(initialSyncMeta.syncKey);
+  const [showSyncKey, setShowSyncKey] = useState(false);
   const [syncEtag, setSyncEtag] = useState<string | null>(initialSyncMeta.etag);
   const [syncUpdatedAt, setSyncUpdatedAt] = useState<string | null>(initialSyncMeta.updatedAt);
   const [syncBackend, setSyncBackend] = useState<string | null>(null);
@@ -289,7 +292,7 @@ export function SettingsPage() {
   };
 
   return (
-    <AppShell wideDesktop>
+    <AppShell>
       <header className="px-4 sm:px-6 pt-5 pb-3 border-b border-[var(--sd-divider)]">
         <h1 className="text-xl sm:text-2xl font-bold font-reading tracking-tight">我的</h1>
         <p className="text-xs text-[var(--sd-text-muted)] mt-0.5">
@@ -363,24 +366,24 @@ export function SettingsPage() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <div className="text-sm">每日新学上限</div>
-                <div className="text-xs text-[var(--sd-text-muted)]">默认 15 义项</div>
+                <div className="text-xs text-[var(--sd-text-muted)]">默认 15 义项（设 0 为仅复习日）</div>
               </div>
               <input
                 type="number"
-                min={1}
+                min={0}
                 max={200}
                 value={newLimitDraft}
                 onChange={(e) => {
                   setNewLimitDraft(e.target.value);
                   const n = Number(e.target.value);
-                  if (Number.isFinite(n) && n >= 1 && n <= 200) {
+                  if (Number.isFinite(n) && n >= 0 && n <= 200) {
                     void updateSetting({ dailyNewLimit: Math.round(n) });
                   }
                 }}
                 onBlur={() => {
                   const n = Number(newLimitDraft);
                   const clamped =
-                    Number.isFinite(n) && n >= 1 ? Math.max(1, Math.min(200, Math.round(n))) : 15;
+                    Number.isFinite(n) && n >= 0 ? Math.max(0, Math.min(200, Math.round(n))) : 15;
                   setNewLimitDraft(String(clamped));
                   void updateSetting({ dailyNewLimit: clamped });
                 }}
@@ -441,11 +444,10 @@ export function SettingsPage() {
                   默认关闭，作答后自动计入复习计划；开启后可手动调整重来、困难、良好、简单
                 </div>
               </div>
-              <input
-                type="checkbox"
+              <Switch
                 checked={Boolean(settings.showFsrsRatingBar)}
-                onChange={(e) => void updateSetting({ showFsrsRatingBar: e.target.checked })}
-                className="w-5 h-5 accent-[var(--sd-primary)]"
+                ariaLabel="答题后显示四档难度微调条"
+                onCheckedChange={(checked) => void updateSetting({ showFsrsRatingBar: checked })}
               />
             </label>
 
@@ -456,11 +458,10 @@ export function SettingsPage() {
                   把同天到期的复习分散到相近日期，避免单日扎堆
                 </div>
               </div>
-              <input
-                type="checkbox"
+              <Switch
                 checked={settings.enableFuzz}
-                onChange={(e) => void updateSetting({ enableFuzz: e.target.checked })}
-                className="w-5 h-5 accent-[var(--sd-primary)]"
+                ariaLabel="复习日期随机微调"
+                onCheckedChange={(checked) => void updateSetting({ enableFuzz: checked })}
               />
             </label>
           </section>
@@ -481,15 +482,14 @@ export function SettingsPage() {
                   中高考倒计时（首页展示）
                 </h2>
                 <p className="text-xs text-[var(--sd-text-muted)] mt-1">
-                  严格按北京时间（UTC+08:00）计算，支持导出/云同步跨端互通。
+                  按北京时间计算，支持导出与跨端同步。
                 </p>
               </div>
-              <input
-                type="checkbox"
+              <Switch
                 checked={Boolean(settings.examGoal?.enabled)}
-                aria-label="启用中高考倒计时"
-                onChange={(e) => {
-                  if (e.target.checked) {
+                ariaLabel="启用中高考倒计时"
+                onCheckedChange={(checked) => {
+                  if (checked) {
                     if (settings.examGoal?.targetDate) {
                       void updateSetting({
                         examGoal: { ...settings.examGoal, enabled: true },
@@ -503,7 +503,6 @@ export function SettingsPage() {
                     });
                   }
                 }}
-                className="w-5 h-5 accent-[var(--sd-primary)] shrink-0 mt-0.5"
               />
             </div>
 
@@ -597,7 +596,7 @@ export function SettingsPage() {
           </section>
         )}
 
-        {/* EdgeOne Cloud Sync */}
+        {/* Cloud Sync */}
         <section
           className="bg-[var(--sd-surface)] border border-[var(--sd-border)] p-4 space-y-3.5"
           style={{ borderRadius: 'var(--sd-radius-lg)' }}
@@ -607,15 +606,20 @@ export function SettingsPage() {
             <div>
               <h2 className="text-sm font-semibold flex items-center gap-1.5">
                 <Cloud className="w-4 h-4 text-[var(--sd-primary)]" />
-                EdgeOne 云同步（Web ↔ Android 免登录口令）
+                跨端云同步（免登录口令）
               </h2>
-              <p className="text-xs text-[var(--sd-text-muted)] mt-1 break-all">
-                节点：{syncApiBaseUrl}
-              </p>
+              <details className="mt-1">
+                <summary className="text-[11px] text-[var(--sd-text-muted)] cursor-pointer select-none">
+                  高级连接信息
+                </summary>
+                <p className="text-[11px] text-[var(--sd-text-muted)] mt-1 break-all">
+                  同步地址：{syncApiBaseUrl}
+                </p>
+              </details>
             </div>
             {syncBackend && (
               <span className="text-[11px] px-2 py-0.5 rounded bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] shrink-0">
-                {syncBackend}
+                已连接
               </span>
             )}
           </div>
@@ -625,16 +629,26 @@ export function SettingsPage() {
               跨端同步口令（用于 Web 与手机端互传进度，可点击生成或复制）
             </label>
             <div className="flex gap-2">
-              <input
-                id="sync-key-input"
-                type="text"
-                value={syncKey}
-                onChange={(e) => handleSyncKeyChange(e.target.value)}
-                placeholder="粘贴已有口令或点击右侧生成…"
-                spellCheck={false}
-                autoComplete="off"
-                className="flex-1 min-w-0 px-3 py-2 text-xs font-mono-tabular bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded focus:outline-none focus:border-[var(--sd-primary)]"
-              />
+              <div className="flex-1 min-w-0 relative flex items-center">
+                <input
+                  id="sync-key-input"
+                  type={showSyncKey ? 'text' : 'password'}
+                  value={syncKey}
+                  onChange={(e) => handleSyncKeyChange(e.target.value)}
+                  placeholder="粘贴已有口令或点击右侧生成…"
+                  spellCheck={false}
+                  autoComplete="off"
+                  className="w-full min-w-0 pl-3 pr-9 py-2 text-xs font-mono-tabular bg-[var(--sd-surface-variant)] border border-[var(--sd-border)] rounded focus:outline-none focus:border-[var(--sd-primary)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowSyncKey((v) => !v)}
+                  aria-label={showSyncKey ? '隐藏口令' : '显示口令'}
+                  className="absolute right-2 p-1 text-[var(--sd-text-muted)] hover:text-[var(--sd-text-primary)]"
+                >
+                  {showSyncKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={handleGenerateKey}
@@ -847,7 +861,7 @@ export function SettingsPage() {
                 Android 客户端下载（与 Web 云同步互通）
               </h2>
               <p className="text-xs text-[var(--sd-text-muted)] mt-1">
-                包名 <code className="font-mono-tabular">{ANDROID_APP_PACKAGE_ID}</code> · 同口令与 Web 双向同步，覆盖安装保留本地记录
+                同口令与 Web 双向同步，覆盖安装保留本地记录
               </p>
             </div>
             <button
@@ -922,7 +936,7 @@ export function SettingsPage() {
             <div className="space-y-2">
               {androidReleaseError && (
                 <p className="text-xs text-[var(--sd-text-muted)]">
-                  动态版本清单暂未拉取成功（{androidReleaseError}），可直接前往 Gitee 发布页获取最新安装包。
+                  暂未获取到最新版本信息，可直接前往下载页获取最新安装包。
                 </p>
               )}
               <a

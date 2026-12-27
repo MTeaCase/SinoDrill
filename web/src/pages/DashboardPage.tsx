@@ -17,7 +17,7 @@ import {
   PenLine,
   Scissors,
   SlidersHorizontal,
-  WifiOff,
+  ShieldCheck,
 } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { ExamScopePopover } from '@/components/ExamScopePopover';
@@ -249,8 +249,8 @@ export function DashboardPage() {
               className="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-[11px] bg-[var(--sd-surface-variant)] text-[var(--sd-text-secondary)] border border-[var(--sd-divider)] whitespace-nowrap"
               style={{ borderRadius: 'var(--sd-radius-sm)' }}
             >
-              <WifiOff className="w-3 h-3" />
-              离线可用
+              <ShieldCheck className="w-3 h-3 text-[var(--sd-secondary)]" />
+              已离线就绪
             </span>
             <Link
               to="/packs"

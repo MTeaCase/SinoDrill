@@ -1,9 +1,14 @@
 @import "tailwindcss" source("..");
 
 :root {
-  --sd-font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sd-font-serif: "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
   --sd-font-sans: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --sd-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --sd-motion-fast: 150ms;
+  --sd-motion-normal: 200ms;
+  --sd-motion-emphasis: 240ms;
+  --sd-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sd-shadow-card: var(--sd-shadow-md);
 }
 
 [data-style="paper"] {
@@ -33,7 +38,7 @@
   --sd-surface-elevated: #FFFFFF;
   --sd-text-primary: #231F1A;
   --sd-text-secondary: #575046;
-  --sd-text-muted: #7C7366;
+  --sd-text-muted: #6B6256;
   --sd-border: #DFD6C5;
   --sd-divider: #E9E1D2;
   --sd-primary: #9E2A22;
@@ -49,7 +54,7 @@
   --sd-highlight-target-bg: #F9E5E1;
   --sd-success: #2D6A4F;
   --sd-success-bg: #E3F2EA;
-  --sd-warning: #9A6316;
+  --sd-warning: #8A550F;
   --sd-warning-bg: #FBF0DA;
   --sd-error: #B42318;
   --sd-on-error: #FFFDF8;
@@ -78,7 +83,7 @@
   --sd-surface-elevated: #353029;
   --sd-text-primary: #EFE8DA;
   --sd-text-secondary: #BFB5A4;
-  --sd-text-muted: #918777;
+  --sd-text-muted: #A39888;
   --sd-border: #3E3830;
   --sd-divider: #312C26;
   --sd-primary: #E06D60;
@@ -123,7 +128,7 @@
   --sd-surface-elevated: #FFFFFF;
   --sd-text-primary: #111827;
   --sd-text-secondary: #4B5563;
-  --sd-text-muted: #6B7280;
+  --sd-text-muted: #5B6472;
   --sd-border: #E2E6EE;
   --sd-divider: #EDF0F5;
   --sd-primary: #2563EB;
@@ -141,7 +146,7 @@
   --sd-success-bg: #DCFCE7;
   --sd-warning: #B45309;
   --sd-warning-bg: #FEF3C7;
-  --sd-error: #DC2626;
+  --sd-error: #B91C1C;
   --sd-on-error: #FFFFFF;
   --sd-error-bg: #FEE2E2;
   --sd-info: #0369A1;
@@ -165,7 +170,7 @@
   --sd-background: #0E1014;
   --sd-surface: #161920;
   --sd-surface-variant: #1F242E;
-  --sd-surface-elevated: #252B37;
+  --sd-surface-elevated: #2A3140;
   --sd-text-primary: #F3F4F6;
   --sd-text-secondary: #B4BDC9;
   --sd-text-muted: #8590A2;
@@ -251,6 +256,44 @@ body {
   font-family: var(--sd-font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle Xuan-paper grain texture for paper themes (inline SVG, zero network cost) */
+[data-theme="paper-light"] body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.75) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+[data-theme="paper-dark"] body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(224, 109, 96, 0.04) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+[data-style="paper"] h1,
+[data-style="paper"] h2 {
+  font-family: var(--sd-font-reading);
+}
+
+[data-style="paper"] .font-reading {
+  letter-spacing: 0.03em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sd-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .font-reading {

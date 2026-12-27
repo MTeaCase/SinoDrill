@@ -5,6 +5,7 @@ import {
   tokenizePinyin,
 } from '@/core/pinyin';
 import { normalizeDisplayCjk } from '@/core/unicode';
+import { invalidateLexiconCache } from '@/db/lexiconCache';
 import type { SinoDrillDB } from '@/db/schema';
 import type {
   CultureDrill,
@@ -30,28 +31,64 @@ export const EXTRA_EXAM_PACK_ID = 'extra-exam-v1';
 export const EXTRA_EXAM_V2_PACK_ID = 'extra-exam-v2';
 export const DEFAULT_PACK_CDN_BASE_URL = 'https://sinodrill-cdn.mteacase.dpdns.org/packs';
 const LARGE_PACK_BYTES_THRESHOLD = 8 * 1024 * 1024;
+export const SHA256_HEX_RE = /^[0-9a-f]{64}$/i;
+
+export const ALLOWED_PACK_HOSTS = new Set([
+  'sinodrill-cdn.mteacase.dpdns.org',
+  'sinodrill-edge.mteacase.dpdns.org',
+  'gitee.com',
+  'github.com',
+  'raw.githubusercontent.com',
+]);
+
+/**
+ * Validates that a pack URL is either a same-origin relative path or an HTTPS URL
+ * on the official SinoDrill allowlist (blocks `http://` downgrade, `javascript:`, unknown hosts).
+ */
+export function isAllowedPackUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  if (/^\/\//.test(trimmed)) return false;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== 'https:') return false;
+      const currentHost =
+        typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+      const host = parsed.hostname.toLowerCase();
+      return ALLOWED_PACK_HOSTS.has(host) || (Boolean(currentHost) && host === currentHost);
+    } catch {
+      return false;
+    }
+  }
+  return !trimmed.includes('..');
+}
 
 export async function computeSha256Hex(buffer: ArrayBuffer): Promise<string> {
+  if (typeof crypto === 'undefined' || !crypto.subtle?.digest) {
+    throw new Error('当前浏览器环境不支持安全校验，请通过 HTTPS 地址访问本应用后重试。');
+  }
   const digest = await crypto.subtle.digest('SHA-256', buffer);
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 export async function fetchVerifiedJson<T>(
   url: string,
-  expectedSha256?: string,
+  expectedSha256: string,
   fetchImpl: typeof fetch = fetch
 ): Promise<T> {
+  const expected = (expectedSha256 ?? '').trim().toLowerCase();
+  if (!SHA256_HEX_RE.test(expected)) {
+    throw new Error('资源清单缺少有效的文件校验码，已拒绝加载以保障安全。');
+  }
   const response = await fetchImpl(url);
   if (!response.ok) {
     throw new Error(`下载失败 (${response.status})`);
   }
   const buffer = await response.arrayBuffer();
-  if (expectedSha256 && expectedSha256.trim()) {
-    const actual = await computeSha256Hex(buffer);
-    const expected = expectedSha256.trim().toLowerCase();
-    if (actual !== expected) {
-      throw new Error(`文件完整性校验未通过（期望 ${expected.slice(0, 8)}，实际 ${actual.slice(0, 8)}）`);
-    }
+  const actual = await computeSha256Hex(buffer);
+  if (actual !== expected) {
+    throw new Error(`文件完整性校验未通过（期望 ${expected.slice(0, 8)}，实际 ${actual.slice(0, 8)}）`);
   }
   const text = new TextDecoder('utf-8').decode(buffer);
   return JSON.parse(text) as T;
@@ -123,12 +160,20 @@ export function getPackBaseUrlsForItem(
 }
 
 export function resolvePackUrl(baseUrl: string | undefined, relativeOrAbsolute: string): string {
-  if (/^https?:\/\//i.test(relativeOrAbsolute)) {
-    return relativeOrAbsolute;
+  const trimmed = relativeOrAbsolute.trim();
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed) || /^\/\//.test(trimmed)) {
+    if (!isAllowedPackUrl(trimmed)) {
+      throw new Error('拒绝访问非官方来源或不安全的资源地址。');
+    }
+    return trimmed;
   }
-  const cleanRel = relativeOrAbsolute.replace(/^\/+/, '');
+  const cleanRel = trimmed.replace(/^\/+/, '');
   const effectiveBase = baseUrl ? baseUrl.replace(/\/+$/, '') : getDefaultPackBaseUrl();
-  return `${effectiveBase}/${cleanRel}`;
+  const resolved = `${effectiveBase}/${cleanRel}`;
+  if (!isAllowedPackUrl(resolved)) {
+    throw new Error('拒绝访问非官方来源或不安全的资源地址。');
+  }
+  return resolved;
 }
 
 export async function fetchPackRegistry(
@@ -136,7 +181,7 @@ export async function fetchPackRegistry(
   fetchImpl: typeof fetch = fetch
 ): Promise<PackRegistry> {
   const primaryUrl = resolvePackUrl(baseUrl, 'registry.json');
-  const res = await fetchImpl(primaryUrl);
+  const res = await fetchImpl(primaryUrl, { cache: 'no-cache' });
   if (!res.ok) {
     throw new Error(`无法获取资源目录（${res.status}）`);
   }
@@ -328,7 +373,7 @@ export async function installOrUpdatePack(
   ];
 
   let completedCount = 0;
-  const downloadedPayloads = await mapConcurrent(changedShards, 6, async (shard) => {
+  const downloadedPayloads = await mapConcurrent(changedShards, 3, async (shard) => {
     let parsed: unknown;
     let lastErr: Error | null = null;
     for (const baseCandidate of orderedBases) {
@@ -538,6 +583,7 @@ export async function installOrUpdatePack(
     }
   );
 
+  invalidateLexiconCache(database);
   return manifest;
 }
 
@@ -583,4 +629,5 @@ export async function uninstallPack(database: SinoDrillDB, packId: string): Prom
       ]);
     }
   );
+  invalidateLexiconCache(database);
 }

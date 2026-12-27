@@ -3,8 +3,16 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
+import fs from 'node:fs';
+
+const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, './package.json'), 'utf8')) as {
+  version: string;
+};
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   publicDir: path.resolve(__dirname, '../public'),
   resolve: {
     alias: {
@@ -15,6 +23,22 @@ export default defineConfig({
   server: {
     fs: {
       allow: [path.resolve(__dirname, '..')],
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react-router')) return 'vendor-router';
+            if (id.includes('react-dom') || id.includes('/react/')) return 'vendor-react';
+            if (id.includes('dexie')) return 'vendor-dexie';
+            if (id.includes('lucide-react')) return 'vendor-icons';
+            if (id.includes('ts-fsrs')) return 'vendor-fsrs';
+          }
+          return undefined;
+        },
+      },
     },
   },
   plugins: [
@@ -43,11 +67,39 @@ export default defineConfig({
         globPatterns: [
           '**/*.{js,css,html,svg,png,woff2}',
           'packs/core-exam-v1/*.json',
-          'packs/registry.json',
+          'packs/extra-exam-v1/*.json',
           'schema/fsrs_config.json',
           'design/tokens.json',
         ],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: /\/packs\/registry\.json(\?.*)?$/i,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'sd-pack-registry',
+              networkTimeoutSeconds: 3,
+              expiration: {
+                maxEntries: 4,
+                maxAgeSeconds: 24 * 60 * 60,
+              },
+            },
+          },
+          {
+            urlPattern: /\.woff2(\?.*)?$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'sd-serif-fonts',
+              expiration: {
+                maxEntries: 64,
+                maxAgeSeconds: 365 * 24 * 60 * 60,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+        ],
       },
     }),
   ],

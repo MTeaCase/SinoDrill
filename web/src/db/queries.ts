@@ -1,4 +1,13 @@
+import { getCachedLexiconRows } from './lexiconCache';
 import { db, ensureDefaultSettings, type SinoDrillDB } from './schema';
+import type { Card } from 'ts-fsrs';
+
+function generateLogId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `log_${crypto.randomUUID()}`;
+  }
+  return `log_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+}
 import {
   computeStudyLearnSchedule,
   fromTsFsrsCard,
@@ -36,17 +45,21 @@ import type {
   BookmarkRecord,
   CultureCategory,
   CultureDrill,
+  DictationDrill,
   DrillFsrsState,
   Entry,
   ExamScopePref,
   ExerciseMode,
+  GrammarDrill,
   LexiconIndexRecord,
   MixedSessionModule,
+  PunctuationDrill,
   ReviewLogExerciseMode,
   ReviewLogRecord,
   Sense,
   SenseFsrsState,
   Sentence,
+  TranslationDrill,
   Wordbook,
 } from '@/types/contracts';
 
@@ -351,6 +364,7 @@ export async function commitReview(params: {
   usedHint: boolean;
   isCorrect: boolean;
   enableFuzz: boolean;
+  previewCard?: Card;
   database?: SinoDrillDB;
 }): Promise<void> {
   const database = params.database ?? db;
@@ -364,8 +378,9 @@ export async function commitReview(params: {
       if (params.targetType === 'sense') {
         const existing = await database.sense_states.get(params.targetId);
         const cardBefore = toTsFsrsCard(existing, now);
-        const previews = previewAllRatings(existing, now, params.enableFuzz);
-        const nextCard = previews[params.rating].card;
+        const nextCard =
+          params.previewCard ??
+          previewAllRatings(existing, now, params.enableFuzz)[params.rating].card;
         const converted = fromTsFsrsCard(nextCard);
 
         const nextRecent = params.sentenceId
@@ -380,7 +395,7 @@ export async function commitReview(params: {
         await database.sense_states.put(nextState);
 
         const log: ReviewLogRecord = {
-          log_id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+          log_id: generateLogId(),
           target_type: 'sense',
           target_id: params.targetId,
           exercise_mode: params.exerciseMode,
@@ -401,8 +416,9 @@ export async function commitReview(params: {
       } else {
         const existing = await database.drill_states.get(params.targetId);
         const cardBefore = toTsFsrsCard(existing, now);
-        const previews = previewAllRatings(existing, now, params.enableFuzz);
-        const nextCard = previews[params.rating].card;
+        const nextCard =
+          params.previewCard ??
+          previewAllRatings(existing, now, params.enableFuzz)[params.rating].card;
         const converted = fromTsFsrsCard(nextCard);
 
         const nextState: DrillFsrsState = {
@@ -412,7 +428,7 @@ export async function commitReview(params: {
         await database.drill_states.put(nextState);
 
         const log: ReviewLogRecord = {
-          log_id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+          log_id: generateLogId(),
           target_type: 'drill',
           target_id: params.targetId,
           exercise_mode: params.exerciseMode,
@@ -505,10 +521,7 @@ export async function searchLexicon(params: {
   const limit = Math.max(1, Math.min(200, params.limit ?? 60));
   const offset = Math.max(0, params.offset ?? 0);
 
-  const [allRows, counts] = await Promise.all([
-    database.lexicon_index.toArray(),
-    getLexiconScopeCounts(database),
-  ]);
+  const { rows: allRows, counts } = await getCachedLexiconRows(database);
 
   const rawQ = params.query.trim();
   const cleanQ = normalizeDisplayCjk(rawQ).trim();
@@ -896,42 +909,15 @@ export function matchesMistakeCategory(
 export async function loadMistakeNotebookData(
   database: SinoDrillDB = db
 ): Promise<MistakeNotebookData> {
-  const [
-    senseStates,
-    drillStates,
-    reviewLogs,
-    senses,
-    entries,
-    grammarDrills,
-    punctDrills,
-    dictDrills,
-    transDrills,
-    cultDrills,
-    sentences,
-  ] = await Promise.all([
+  // Phase 1: read only compact state/log tables to identify actual mistake candidates
+  const [senseStates, drillStates, reviewLogs] = await Promise.all([
     database.sense_states.toArray(),
     database.drill_states.toArray(),
     database.review_logs.toArray(),
-    database.senses.toArray(),
-    database.entries.toArray(),
-    database.grammar_drills.toArray(),
-    database.punctuation_drills.toArray(),
-    database.dictation_drills.toArray(),
-    database.translation_drills.toArray(),
-    database.culture_drills.toArray(),
-    database.sentences.toArray(),
   ]);
 
   const senseStateMap = new Map(senseStates.map((s) => [s.sense_id, s]));
   const drillStateMap = new Map(drillStates.map((d) => [d.drill_id, d]));
-  const senseMap = new Map(senses.map((s) => [s.sense_id, s]));
-  const entryMap = new Map(entries.map((e) => [e.entry_id, e]));
-  const grammarMap = new Map(grammarDrills.map((d) => [d.drill_id, d]));
-  const punctMap = new Map(punctDrills.map((d) => [d.drill_id, d]));
-  const dictMap = new Map(dictDrills.map((d) => [d.drill_id, d]));
-  const transMap = new Map(transDrills.map((d) => [d.drill_id, d]));
-  const cultMap = new Map(cultDrills.map((d) => [d.drill_id, d]));
-  const sentenceMap = new Map(sentences.map((s) => [s.sentence_id, s]));
 
   const logsByTargetKey = new Map<string, ReviewLogRecord[]>();
   for (const log of reviewLogs) {
@@ -950,18 +936,26 @@ export async function loadMistakeNotebookData(
     allTargetKeys.add(`drill:${st.drill_id}`);
   }
 
-  const items: MistakeNotebookEntry[] = [];
-  const modeCounts: Record<ExerciseMode, number> = {
-    context_choice: 0,
-    same_char_compare: 0,
-    grammar_drill: 0,
-    punctuation_drill: 0,
-    dictation_drill: 0,
-    translation_drill: 0,
-    culture_drill: 0,
-  };
-  const grammarTagCounter = new Map<string, number>();
-  const blankCounter = new Map<string, { char: string; tip: string; work: string; count: number }>();
+  const candidateEvaluations: Array<{
+    targetType: 'sense' | 'drill';
+    targetId: string;
+    logs: ReviewLogRecord[];
+    lapses: number;
+    evalRes: ReturnType<typeof evaluateMistakeStatus>;
+    wrongLogs: ReviewLogRecord[];
+    sortedLogs: ReviewLogRecord[];
+    latestWrong?: ReviewLogRecord;
+    latestLog?: ReviewLogRecord;
+    exerciseMode: ExerciseMode;
+  }> = [];
+
+  const neededSenseIds = new Set<string>();
+  const neededGrammarIds = new Set<string>();
+  const neededPunctIds = new Set<string>();
+  const neededDictIds = new Set<string>();
+  const neededTransIds = new Set<string>();
+  const neededCultIds = new Set<string>();
+  const neededSentenceIds = new Set<string>();
 
   for (const key of allTargetKeys) {
     const colonIdx = key.indexOf(':');
@@ -977,8 +971,6 @@ export async function loadMistakeNotebookData(
     if (evalRes.status === 'none') continue;
 
     const wrongLogs = logs.filter((l) => !l.is_correct);
-    const wrongCount = Math.max(wrongLogs.length, lapses);
-
     const sortedLogs = [...logs].sort(
       (a, b) => new Date(a.reviewed_at).getTime() - new Date(b.reviewed_at).getTime()
     );
@@ -988,20 +980,120 @@ export async function loadMistakeNotebookData(
     const latestLog = sortedLogs[sortedLogs.length - 1];
 
     let exerciseMode: ExerciseMode;
-    let title = targetId;
-    let subtitle = '';
-    let entryId: string | undefined;
-
     if (targetType === 'sense') {
       const m = latestWrong?.exercise_mode ?? latestLog?.exercise_mode;
       exerciseMode = m === 'same_char_compare' ? 'same_char_compare' : 'context_choice';
+      neededSenseIds.add(targetId);
+      for (const wLog of wrongLogs) {
+        if (wLog.sentence_id) neededSentenceIds.add(wLog.sentence_id);
+      }
+    } else {
+      exerciseMode = inferDrillMode(targetId, sortedLogs);
+      if (exerciseMode === 'punctuation_drill') neededPunctIds.add(targetId);
+      else if (exerciseMode === 'dictation_drill') neededDictIds.add(targetId);
+      else if (exerciseMode === 'translation_drill') neededTransIds.add(targetId);
+      else if (exerciseMode === 'culture_drill') neededCultIds.add(targetId);
+      else neededGrammarIds.add(targetId);
+    }
+
+    candidateEvaluations.push({
+      targetType,
+      targetId,
+      logs,
+      lapses,
+      evalRes,
+      wrongLogs,
+      sortedLogs,
+      latestWrong,
+      latestLog,
+      exerciseMode,
+    });
+  }
+
+  // Phase 2: fetch ONLY referenced rows by primary key (eliminates 8 full content table scans)
+  const [
+    sensesRaw,
+    grammarRaw,
+    punctRaw,
+    dictRaw,
+    transRaw,
+    cultRaw,
+    sentencesRaw,
+  ] = await Promise.all([
+    neededSenseIds.size ? database.senses.bulkGet(Array.from(neededSenseIds)) : Promise.resolve([]),
+    neededGrammarIds.size ? database.grammar_drills.bulkGet(Array.from(neededGrammarIds)) : Promise.resolve([]),
+    neededPunctIds.size ? database.punctuation_drills.bulkGet(Array.from(neededPunctIds)) : Promise.resolve([]),
+    neededDictIds.size ? database.dictation_drills.bulkGet(Array.from(neededDictIds)) : Promise.resolve([]),
+    neededTransIds.size ? database.translation_drills.bulkGet(Array.from(neededTransIds)) : Promise.resolve([]),
+    neededCultIds.size ? database.culture_drills.bulkGet(Array.from(neededCultIds)) : Promise.resolve([]),
+    neededSentenceIds.size ? database.sentences.bulkGet(Array.from(neededSentenceIds)) : Promise.resolve([]),
+  ]);
+
+  const senseMap = new Map<string, Sense>();
+  for (const s of sensesRaw) {
+    if (s) senseMap.set(s.sense_id, s);
+  }
+  const neededEntryIds = new Set<string>();
+  for (const s of senseMap.values()) neededEntryIds.add(s.entry_id);
+  const entriesRaw = neededEntryIds.size
+    ? await database.entries.bulkGet(Array.from(neededEntryIds))
+    : [];
+  const entryMap = new Map<string, Entry>();
+  for (const e of entriesRaw) {
+    if (e) entryMap.set(e.entry_id, e);
+  }
+  const grammarMap = new Map<string, GrammarDrill>();
+  for (const d of grammarRaw) {
+    if (d) grammarMap.set(d.drill_id, d);
+  }
+  const punctMap = new Map<string, PunctuationDrill>();
+  for (const d of punctRaw) {
+    if (d) punctMap.set(d.drill_id, d);
+  }
+  const dictMap = new Map<string, DictationDrill>();
+  for (const d of dictRaw) {
+    if (d) dictMap.set(d.drill_id, d);
+  }
+  const transMap = new Map<string, TranslationDrill>();
+  for (const d of transRaw) {
+    if (d) transMap.set(d.drill_id, d);
+  }
+  const cultMap = new Map<string, CultureDrill>();
+  for (const d of cultRaw) {
+    if (d) cultMap.set(d.drill_id, d);
+  }
+  const sentenceMap = new Map<string, Sentence>();
+  for (const s of sentencesRaw) {
+    if (s) sentenceMap.set(s.sentence_id, s);
+  }
+
+  const items: MistakeNotebookEntry[] = [];
+  const modeCounts: Record<ExerciseMode, number> = {
+    context_choice: 0,
+    same_char_compare: 0,
+    grammar_drill: 0,
+    punctuation_drill: 0,
+    dictation_drill: 0,
+    translation_drill: 0,
+    culture_drill: 0,
+  };
+  const grammarTagCounter = new Map<string, number>();
+  const blankCounter = new Map<string, { char: string; tip: string; work: string; count: number }>();
+
+  for (const cand of candidateEvaluations) {
+    const { targetType, targetId, lapses, evalRes, wrongLogs, exerciseMode } = cand;
+    const wrongCount = Math.max(wrongLogs.length, lapses);
+
+    let title = targetId;
+    let subtitle = '';
+    let entryId: string | undefined;
+    if (targetType === 'sense') {
       const sense = senseMap.get(targetId);
       const entry = sense ? entryMap.get(sense.entry_id) : undefined;
       entryId = entry?.entry_id;
       title = entry ? `「${entry.char}」[${sense?.pos ?? ''}] ${sense?.gloss ?? ''}` : '已学义项（离线词库未安装）';
       subtitle = sense ? `${sense.pinyin}${sense.mnemonic_tip ? ` · ${sense.mnemonic_tip}` : ''}` : '安装对应词库后即可查看释义';
     } else {
-      exerciseMode = inferDrillMode(targetId, sortedLogs);
       if (exerciseMode === 'punctuation_drill') {
         const d = punctMap.get(targetId);
         title = d ? d.punctuated_text : '已练断句题（专项包未安装）';
@@ -1072,7 +1164,7 @@ export async function loadMistakeNotebookData(
       targetType,
       targetId,
       exerciseMode,
-      status: evalRes.status,
+      status: evalRes.status === 'resolved' ? 'resolved' : 'active',
       active: evalRes.active,
       lapses,
       wrongCount,
