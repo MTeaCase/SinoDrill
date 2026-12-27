@@ -91,18 +91,22 @@ async function main() {
     SYNC_KV_NAMESPACE: 'SINODRILL_SYNC_KV',
     SINODRILL_SYNC_KV: kv,
     SYNC_MAX_BYTES: '2097152',
-    SYNC_ALLOWED_ORIGINS: '*',
+    SYNC_ALLOWED_ORIGINS: 'https://sinodrill.zzlltt.xyz,https://mteacase.github.io',
   };
   const validKey = 'SinoDrill_Test_SyncKey_2026_HighEntropy_99';
 
-  // 1. OPTIONS preflight
+  // 1. OPTIONS preflight with allowed Origin
   {
     const res = await pushHandler({
-      request: new Request('https://example.com/api/sync/push', { method: 'OPTIONS' }),
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'OPTIONS',
+        headers: { Origin: 'https://sinodrill.zzlltt.xyz' },
+      }),
       env,
     });
     assert.equal(res.status, 204);
-    assert.equal(res.headers.get('Access-Control-Allow-Origin'), '*');
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://sinodrill.zzlltt.xyz');
+    assert.match(res.headers.get('Access-Control-Allow-Headers') || '', /\bIf-Match\b/);
   }
 
   // 2. Reject short Sync Key
@@ -393,7 +397,272 @@ async function main() {
     );
   }
 
-  console.log('[PASS] All 11 EdgeOne Sync Edge Function assertions passed.');
+  // 12. CORS whitelist hardening (P1-24): never fall back to '*'
+  {
+    const unsetEnv = { ...env };
+    delete unsetEnv.SYNC_ALLOWED_ORIGINS;
+    const wildcardEnv = { ...env, SYNC_ALLOWED_ORIGINS: '*' };
+
+    for (const testEnv of [unsetEnv, wildcardEnv]) {
+      // Allowed default origin succeeds
+      const okOpt = await pullHandler({
+        request: new Request('https://example.com/api/sync/pull', {
+          method: 'OPTIONS',
+          headers: { Origin: 'https://mteacase.github.io' },
+        }),
+        env: testEnv,
+      });
+      assert.equal(okOpt.status, 204);
+      assert.equal(okOpt.headers.get('Access-Control-Allow-Origin'), 'https://mteacase.github.io');
+
+      // Disallowed origin gets 403 on preflight and no ACAO
+      const badOpt = await pushHandler({
+        request: new Request('https://example.com/api/sync/push', {
+          method: 'OPTIONS',
+          headers: { Origin: 'https://evil.example' },
+        }),
+        env: testEnv,
+      });
+      assert.equal(badOpt.status, 403);
+      assert.equal(badOpt.headers.get('Access-Control-Allow-Origin'), null);
+
+      // Disallowed origin gets no ACAO header on actual request
+      const badGet = await pullHandler({
+        request: new Request('https://example.com/api/sync/pull', {
+          method: 'GET',
+          headers: { 'X-Sync-Key': validKey, Origin: 'https://evil.example' },
+        }),
+        env: testEnv,
+      });
+      assert.equal(badGet.headers.get('Access-Control-Allow-Origin'), null);
+      assert.notEqual(badGet.headers.get('Access-Control-Allow-Origin'), '*');
+    }
+  }
+
+  // 13. If-Match optimistic locking on POST /api/sync/push (P1-24)
+  {
+    const lockKey = 'SinoDrill_Test_SyncKey_IfMatch_Lock_2026_AA';
+
+    // 13a. If-Match against missing record -> 412
+    const missingRes = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: {
+          'X-Sync-Key': lockKey,
+          'Content-Type': 'application/json',
+          'If-Match': '"nonexistent00000000000000000000"',
+        },
+        body: JSON.stringify(makeBackupPayload()),
+      }),
+      env,
+    });
+    assert.equal(missingRes.status, 412);
+    const missingBody = await missingRes.json();
+    assert.equal(missingBody.error, 'ETAG_MISMATCH');
+    assert.equal(missingBody.current_etag, null);
+
+    // 13b. Seed initial version without If-Match -> 200
+    const firstRes = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: { 'X-Sync-Key': lockKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify(makeBackupPayload({ client_version: '1.3.3' })),
+      }),
+      env,
+    });
+    assert.equal(firstRes.status, 200);
+    const firstEtag = firstRes.headers.get('ETag');
+
+    // 13c. Stale If-Match -> 412 with current ETag
+    const conflictRes = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: {
+          'X-Sync-Key': lockKey,
+          'Content-Type': 'application/json',
+          'If-Match': '"00000000000000000000000000000000"',
+        },
+        body: JSON.stringify(makeBackupPayload({ client_version: '1.3.4' })),
+      }),
+      env,
+    });
+    assert.equal(conflictRes.status, 412);
+    assert.equal(conflictRes.headers.get('ETag'), firstEtag);
+    const conflictBody = await conflictRes.json();
+    assert.equal(conflictBody.error, 'ETAG_MISMATCH');
+    assert.equal(conflictBody.current_etag, firstEtag);
+
+    // 13d. Matching If-Match (weak ETag form) -> 200 with updated ETag
+    const matchRes = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: {
+          'X-Sync-Key': lockKey,
+          'Content-Type': 'application/json',
+          'If-Match': `W/${firstEtag}`,
+        },
+        body: JSON.stringify(makeBackupPayload({ client_version: '1.3.4' })),
+      }),
+      env,
+    });
+    assert.equal(matchRes.status, 200);
+    assert.notEqual(matchRes.headers.get('ETag'), firstEtag);
+
+    // 13e. If-Match: * on existing record -> 200
+    const starRes = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: {
+          'X-Sync-Key': lockKey,
+          'Content-Type': 'application/json',
+          'If-Match': '*',
+        },
+        body: JSON.stringify(makeBackupPayload({ client_version: '1.3.5' })),
+      }),
+      env,
+    });
+    assert.equal(starRes.status, 200);
+  }
+
+  // 14. validateBackupV1 v1.3.4 hardening (P2-28): read_passages, learning_steps, array caps
+  {
+    const v134Key = 'SinoDrill_Test_SyncKey_V134_Passages_99AA';
+    const validWithPassages = makeBackupPayload({
+      client_version: '1.3.4',
+      fsrs_config_version: 'fsrs-6-v2-daily',
+      read_passages: ['p_g7a_01', 'p_g7a_02'],
+    });
+    const okRes = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: { 'X-Sync-Key': v134Key, 'Content-Type': 'application/json' },
+        body: JSON.stringify(validWithPassages),
+      }),
+      env,
+    });
+    assert.equal(okRes.status, 200);
+    const pulledRes = await pullHandler({
+      request: new Request('https://example.com/api/sync/pull', {
+        method: 'GET',
+        headers: { 'X-Sync-Key': v134Key },
+      }),
+      env,
+    });
+    assert.deepEqual((await pulledRes.json()).read_passages, ['p_g7a_01', 'p_g7a_02']);
+
+    const invalidCases = [
+      makeBackupPayload({ read_passages: null }),
+      makeBackupPayload({ read_passages: 'p_001' }),
+      makeBackupPayload({ read_passages: ['p_001', 123] }),
+      makeBackupPayload({ read_passages: ['   '] }),
+      makeBackupPayload({ read_passages: Array.from({ length: 5001 }, (_, i) => `p_${i}`) }),
+      makeBackupPayload({
+        sense_states: [{ ...makeBackupPayload().sense_states[0], learning_steps: undefined }],
+      }),
+      makeBackupPayload({
+        sense_states: [{ ...makeBackupPayload().sense_states[0], learning_steps: -1 }],
+      }),
+      makeBackupPayload({
+        sense_states: [{ ...makeBackupPayload().sense_states[0], learning_steps: 1.5 }],
+      }),
+      makeBackupPayload({
+        sense_states: [
+          {
+            ...makeBackupPayload().sense_states[0],
+            recent_sentence_ids: Array.from({ length: 11 }, (_, i) => `sent_x_${i}`),
+          },
+        ],
+      }),
+      makeBackupPayload({
+        installed_packs: Array.from({ length: 101 }, (_, i) => ({
+          pack_id: `pack-${i}`,
+          version: '1.0.0',
+          installed_at: '2026-12-09T12:00:00.000Z',
+        })),
+      }),
+    ];
+
+    for (const [idx, badPayload] of invalidCases.entries()) {
+      const res = await pushHandler({
+        request: new Request('https://example.com/api/sync/push', {
+          method: 'POST',
+          headers: { 'X-Sync-Key': v134Key, 'Content-Type': 'application/json' },
+          body: JSON.stringify(badPayload),
+        }),
+        env,
+      });
+      assert.equal(res.status, 400, `Expected 400 for invalidCase[${idx}]`);
+    }
+  }
+
+  // 15. HTTP 500 error sanitization (P1-24): never leak env var names or R2 XML
+  {
+    const missingR2Env = {
+      SYNC_STORAGE_BACKEND: 'r2',
+      SYNC_ALLOWED_ORIGINS: 'https://sinodrill.zzlltt.xyz',
+    };
+    const pushErr = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: {
+          'X-Sync-Key': validKey,
+          'Content-Type': 'application/json',
+          Origin: 'https://sinodrill.zzlltt.xyz',
+        },
+        body: JSON.stringify(makeBackupPayload()),
+      }),
+      env: missingR2Env,
+    });
+    assert.equal(pushErr.status, 500);
+    const pushErrText = await pushErr.text();
+    assert.doesNotMatch(
+      pushErrText,
+      /R2_ACCESS_KEY_ID|R2_SECRET_ACCESS_KEY|R2_ENDPOINT|R2_BUCKET|SYNC_KV_NAMESPACE/
+    );
+    assert.equal(pushErr.headers.get('X-Content-Type-Options'), 'nosniff');
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async () =>
+      new Response('<Error><Code>AccessDenied</Code><Message>secret-xml</Message></Error>', {
+        status: 403,
+      });
+    try {
+      const r2BadEnv = {
+        SYNC_STORAGE_BACKEND: 'r2',
+        SYNC_ALLOWED_ORIGINS: 'https://sinodrill.zzlltt.xyz',
+        R2_ENDPOINT: 'https://example.r2.cloudflarestorage.com',
+        R2_BUCKET: 'sinodrill-assets',
+        R2_ACCESS_KEY_ID: 'key-id',
+        R2_SECRET_ACCESS_KEY: 'secret',
+      };
+      const pullXmlErr = await pullHandler({
+        request: new Request('https://example.com/api/sync/pull', {
+          method: 'GET',
+          headers: { 'X-Sync-Key': validKey },
+        }),
+        env: r2BadEnv,
+      });
+      assert.equal(pullXmlErr.status, 500);
+      const pullXmlText = await pullXmlErr.text();
+      assert.doesNotMatch(pullXmlText, /<Error>|AccessDenied|secret-xml/);
+
+      const pushXmlErr = await pushHandler({
+        request: new Request('https://example.com/api/sync/push', {
+          method: 'POST',
+          headers: { 'X-Sync-Key': validKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify(makeBackupPayload()),
+        }),
+        env: r2BadEnv,
+      });
+      assert.equal(pushXmlErr.status, 500);
+      const pushXmlText = await pushXmlErr.text();
+      assert.doesNotMatch(pushXmlText, /<Error>|AccessDenied|secret-xml/);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+
+  console.log('[PASS] All 15 EdgeOne Sync Edge Function assertions passed.');
 }
 
 main().catch((err) => {

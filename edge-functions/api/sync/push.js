@@ -1,5 +1,7 @@
 import {
+  etagMatches,
   getEnvVar,
+  getSyncObject,
   handlePreflight,
   jsonResponse,
   putSyncObject,
@@ -76,6 +78,37 @@ async function handlePush(context) {
       });
     }
 
+    const ifMatchHeader = (context.request.headers.get('If-Match') || '').trim();
+    if (ifMatchHeader) {
+      const existing = await getSyncObject(context, keyInfo);
+      if (!existing) {
+        return jsonResponse(context, 412, {
+          ok: false,
+          error: 'ETAG_MISMATCH',
+          message: '云端尚无匹配版本，请先拉取合并后再重试同步。',
+          current_etag: null,
+        });
+      }
+      if (!etagMatches(ifMatchHeader, existing.etag)) {
+        return jsonResponse(
+          context,
+          412,
+          {
+            ok: false,
+            error: 'ETAG_MISMATCH',
+            message: '云端备份已被其他设备更新，请先拉取合并后再重试同步。',
+            current_etag: existing.etag,
+            updated_at: existing.updated_at,
+          },
+          {
+            ETag: existing.etag,
+            'X-Sync-Updated-At': existing.updated_at,
+            'X-Sync-Backend': existing.backend,
+          }
+        );
+      }
+    }
+
     const canonicalPayload = JSON.stringify(parsed);
     const canonicalBytes = encoder.encode(canonicalPayload);
     const contentHash = await sha256Hex(canonicalBytes);
@@ -105,10 +138,11 @@ async function handlePush(context) {
       }
     );
   } catch (err) {
+    console.error('[sync/push] internal error:', err?.name || 'Error');
     return jsonResponse(context, 500, {
       ok: false,
       error: 'SYNC_PUSH_FAILED',
-      message: err?.message || '云同步写入失败',
+      message: '云同步写入失败，请稍后重试。',
     });
   }
 }

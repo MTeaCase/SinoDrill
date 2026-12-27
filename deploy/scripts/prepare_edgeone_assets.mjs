@@ -35,12 +35,13 @@ async function main() {
   await copyDir(path.join(REPO_ROOT, 'public', 'packs'), path.join(OUT_DIR, 'packs'));
   await copyDir(path.join(REPO_ROOT, 'public', 'schema'), path.join(OUT_DIR, 'schema'));
 
-  const appVersionPath = path.join(DEPLOY_DIR, 'app-version.json');
+  const appVersionPath = path.join(REPO_ROOT, 'app-version.json');
   try {
     await fs.access(appVersionPath);
     await fs.copyFile(appVersionPath, path.join(OUT_DIR, 'app-version.json'));
+    console.log(`[EdgeOne Assets] Copied ${path.relative(REPO_ROOT, appVersionPath)}`);
   } catch {
-    // app-version.json is optional until first Android release is published
+    console.warn(`[EdgeOne Assets] Optional ${path.relative(REPO_ROOT, appVersionPath)} not found; skipping.`);
   }
 
   const health = {

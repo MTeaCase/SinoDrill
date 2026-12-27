@@ -1,19 +1,20 @@
 {
   "schema_version": 1,
-  "latest_version_code": 10201,
-  "latest_version_name": "1.2.1",
+  "latest_version_code": 10304,
+  "latest_version_name": "1.3.4",
   "min_supported_code": 10000,
-  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.2.1/sinodrill-v1.2.1.apk",
+  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.4/sinodrill-v1.3.4.apk",
   "fallback_urls": [
-    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.2.1.apk"
+    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.3.4.apk"
   ],
   "release_page_url": "https://gitee.com/MTeaCase/SinoDrill/releases",
-  "apk_sha256": "87479485ab949e39155396a06623d26558ea2e9a74e3d86d91f64b2c7998b346",
-  "apk_size_bytes": 4241006,
-  "released_at": "2026-12-14T16:20:32Z",
+  "apk_sha256": "2d06fc7098f7bd64785e9ef3ff468789ddd34f7f9ecd014f1f93aa12f88b8651",
+  "apk_size_bytes": 4279939,
+  "released_at": "2026-12-26T00:23:34Z",
   "changelog": [
-    "全站交互与桌面端重构：桌面端新增左侧边栏 + 双栏工作台，刷题改用防遮挡布局、一键直通 FSRS 推进与全套键盘快捷键",
-    "修复题型三「虚词与特殊句式」0 题队列、深色模式分段按钮对比度反转、统计页北京时间统一与《说文》分母隔离",
-    "刷题防剧透升级（字源线索去剧透、断句逐次提示、盲写隐答案字、错题/断句/默写隐藏「斩」），补全 997 条课内例句完整白话译文（core-exam-v1 1.1.0）"
+    "万字词典与书架性能优化：消除词书预览 N+1 查询与错题队列全表扫描，词典搜索支持分页并转义通配符",
+    "输入体验与对比度优化：默写盲写与翻译自评输入时适配软键盘避让，同步 4 套主题错误按钮无障碍对比度",
+    "跨端同步与复习统计对齐：备份与云同步新增已读课文记录（跨端并集合并），FSRS 复习与连胜天数统一按北京时间 04:00 跨日",
+    "启用 Room 数据库 Schema 导出与多端一致性测试向量校验，支持从旧版本无损覆盖升级"
   ]
 }

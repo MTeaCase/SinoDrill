@@ -33,6 +33,7 @@ async function handlePull(context, { headOnly = false } = {}) {
       'X-Sync-Updated-At': record.updated_at,
       'X-Sync-Backend': record.backend,
       'Cache-Control': 'no-store, no-cache, max-age=0',
+      'X-Content-Type-Options': 'nosniff',
     };
 
     const ifNoneMatch = context.request.headers.get('If-None-Match');
@@ -51,10 +52,11 @@ async function handlePull(context, { headOnly = false } = {}) {
       },
     });
   } catch (err) {
+    console.error('[sync/pull] internal error:', err?.name || 'Error');
     return jsonResponse(context, 500, {
       ok: false,
       error: 'SYNC_PULL_FAILED',
-      message: err?.message || '云同步拉取失败',
+      message: '云同步拉取失败，请稍后重试。',
     });
   }
 }

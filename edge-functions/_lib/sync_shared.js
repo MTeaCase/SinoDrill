@@ -10,6 +10,20 @@ const THEME_STYLES = new Set(['paper', 'minimal']);
 const COLOR_MODES = new Set(['light', 'dark', 'system']);
 const BOOKMARK_TYPES = new Set(['entry', 'sense', 'sentence', 'drill', 'passage']);
 const SUPPORTED_FSRS_VERSIONS = new Set(['fsrs-6-v1', 'fsrs-6-v2-daily']);
+export const DEFAULT_ALLOWED_ORIGINS = [
+  'https://sinodrill.zzlltt.xyz',
+  'https://mteacase.github.io',
+];
+export const BACKUP_LIMITS = {
+  sense_states: 5000,
+  drill_states: 10000,
+  review_logs: 50000,
+  bookmarks: 10000,
+  installed_packs: 100,
+  read_passages: 5000,
+  recent_sentence_ids: 10,
+  passage_id_length: 200,
+};
 
 const encoder = new TextEncoder();
 
@@ -25,31 +39,38 @@ export function getEnvVar(context, name, fallback = '') {
   return fallback;
 }
 
+export function resolveAllowedOrigins(context) {
+  const allowedRaw = getEnvVar(context, 'SYNC_ALLOWED_ORIGINS', '');
+  const parsed = allowedRaw
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0 && s !== '*');
+  return parsed.length > 0 ? parsed : DEFAULT_ALLOWED_ORIGINS;
+}
+
+export function isOriginAllowed(context, requestOrigin) {
+  if (!requestOrigin) return true;
+  const allowedList = resolveAllowedOrigins(context);
+  return allowedList.includes(requestOrigin);
+}
+
 export function buildCorsHeaders(context) {
-  const allowedRaw = getEnvVar(context, 'SYNC_ALLOWED_ORIGINS', '*');
-  const requestOrigin = context.request.headers.get('Origin') || '';
+  const allowedList = resolveAllowedOrigins(context);
+  const requestOrigin = (context.request.headers.get('Origin') || '').trim();
 
-  let allowOrigin = '*';
-  if (allowedRaw !== '*') {
-    const allowedList = allowedRaw
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (requestOrigin && allowedList.includes(requestOrigin)) {
-      allowOrigin = requestOrigin;
-    } else if (allowedList.length > 0) {
-      allowOrigin = allowedList[0];
-    }
-  }
-
-  return {
-    'Access-Control-Allow-Origin': allowOrigin,
+  const headers = {
     'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Sync-Key, If-None-Match',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Sync-Key, If-None-Match, If-Match',
     'Access-Control-Expose-Headers': 'ETag, X-Sync-Updated-At, X-Sync-Backend',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   };
+
+  if (requestOrigin && allowedList.includes(requestOrigin)) {
+    headers['Access-Control-Allow-Origin'] = requestOrigin;
+  }
+
+  return headers;
 }
 
 export function jsonResponse(context, status, body, extraHeaders = {}) {
@@ -58,6 +79,7 @@ export function jsonResponse(context, status, body, extraHeaders = {}) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store, no-cache, max-age=0',
+      'X-Content-Type-Options': 'nosniff',
       ...buildCorsHeaders(context),
       ...extraHeaders,
     },
@@ -65,6 +87,17 @@ export function jsonResponse(context, status, body, extraHeaders = {}) {
 }
 
 export function handlePreflight(context) {
+  const requestOrigin = (context.request.headers.get('Origin') || '').trim();
+  if (requestOrigin && !isOriginAllowed(context, requestOrigin)) {
+    return new Response(null, {
+      status: 403,
+      headers: {
+        Vary: 'Origin',
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
+  }
   return new Response(null, {
     status: 204,
     headers: {
@@ -178,6 +211,28 @@ export function validateBackupV1(data) {
     if (!Array.isArray(data[field])) {
       return `${field} 必须为数组`;
     }
+    if (data[field].length > BACKUP_LIMITS[field]) {
+      return `${field} 长度超过上限 (${BACKUP_LIMITS[field]})`;
+    }
+  }
+
+  if (data.read_passages !== undefined) {
+    if (!Array.isArray(data.read_passages)) {
+      return 'read_passages 必须为字符串数组';
+    }
+    if (data.read_passages.length > BACKUP_LIMITS.read_passages) {
+      return `read_passages 长度超过上限 (${BACKUP_LIMITS.read_passages})`;
+    }
+    for (let i = 0; i < data.read_passages.length; i += 1) {
+      const passageId = data.read_passages[i];
+      if (
+        typeof passageId !== 'string' ||
+        passageId.trim().length === 0 ||
+        passageId.length > BACKUP_LIMITS.passage_id_length
+      ) {
+        return `read_passages[${i}] 必须为非空字符串`;
+      }
+    }
   }
 
   for (let i = 0; i < data.sense_states.length; i += 1) {
@@ -188,9 +243,56 @@ export function validateBackupV1(data) {
       !/^s_[a-z0-9_]+$/.test(item.sense_id) ||
       !FSRS_STATES.has(item.state) ||
       !Number.isInteger(item.reps) ||
-      item.reps < 0
+      item.reps < 0 ||
+      !Number.isInteger(item.learning_steps) ||
+      item.learning_steps < 0
     ) {
       return `sense_states[${i}] 缺少必要字段或格式不合法`;
+    }
+    if (item.lapses !== undefined && (!Number.isInteger(item.lapses) || item.lapses < 0)) {
+      return `sense_states[${i}].lapses 必须为非负整数`;
+    }
+    if (
+      item.stability !== undefined &&
+      (typeof item.stability !== 'number' || !Number.isFinite(item.stability) || item.stability < 0)
+    ) {
+      return `sense_states[${i}].stability 必须为非负数字`;
+    }
+    if (
+      item.difficulty !== undefined &&
+      (typeof item.difficulty !== 'number' ||
+        !Number.isFinite(item.difficulty) ||
+        item.difficulty < 0 ||
+        item.difficulty > 10)
+    ) {
+      return `sense_states[${i}].difficulty 必须在 0–10 之间`;
+    }
+    if (
+      item.elapsed_days !== undefined &&
+      (typeof item.elapsed_days !== 'number' ||
+        !Number.isFinite(item.elapsed_days) ||
+        item.elapsed_days < 0)
+    ) {
+      return `sense_states[${i}].elapsed_days 必须为非负数字`;
+    }
+    if (
+      item.scheduled_days !== undefined &&
+      (typeof item.scheduled_days !== 'number' ||
+        !Number.isFinite(item.scheduled_days) ||
+        item.scheduled_days < 0)
+    ) {
+      return `sense_states[${i}].scheduled_days 必须为非负数字`;
+    }
+    if (item.recent_sentence_ids !== undefined) {
+      if (
+        !Array.isArray(item.recent_sentence_ids) ||
+        item.recent_sentence_ids.length > BACKUP_LIMITS.recent_sentence_ids ||
+        item.recent_sentence_ids.some(
+          (sid) => typeof sid !== 'string' || !/^sent_[a-z0-9_]+$/.test(sid)
+        )
+      ) {
+        return `sense_states[${i}].recent_sentence_ids 格式或长度不合法`;
+      }
     }
   }
 
@@ -203,6 +305,12 @@ export function validateBackupV1(data) {
       !FSRS_STATES.has(item.state)
     ) {
       return `drill_states[${i}] 缺少必要字段或格式不合法`;
+    }
+    if (
+      item.learning_steps !== undefined &&
+      (!Number.isInteger(item.learning_steps) || item.learning_steps < 0)
+    ) {
+      return `drill_states[${i}].learning_steps 必须为非负整数`;
     }
   }
 
