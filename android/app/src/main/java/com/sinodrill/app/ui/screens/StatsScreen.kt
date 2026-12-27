@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -29,7 +30,6 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -53,6 +53,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -197,7 +199,7 @@ fun StatsScreenContent(
                         modifier = Modifier.weight(1f)
                     )
                     MetricBox(
-                        icon = Icons.Outlined.TrendingUp,
+                        icon = Icons.AutoMirrored.Outlined.TrendingUp,
                         iconTint = colors.secondary,
                         label = "综合正确率",
                         value = "${state.accuracyPercent}%",
@@ -373,7 +375,7 @@ fun StatsScreenContent(
                                                     Box(contentAlignment = Alignment.Center) {
                                                         Text(
                                                             text = b.sealText,
-                                                            fontFamily = FontFamily.Serif,
+                                                            fontFamily = readingFont,
                                                             fontSize = 13.sp,
                                                             fontWeight = FontWeight.Bold,
                                                             color = sealColor
@@ -420,31 +422,45 @@ fun StatsScreenContent(
                 }
                 "mistakes" -> {
                     item {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            listOf(
-                                "all" to "全部",
-                                "vocab" to "实词",
-                                "grammar" to "虚词与句式",
-                                "punctuation" to "断句",
-                                "dictation" to "默写",
-                                "translation" to "翻译",
-                                "culture" to "常识"
-                            ).forEach { (key, label) ->
-                                FilterChip(
-                                    selected = mistakeModeFilter == key,
-                                    onClick = { mistakeModeFilter = key },
-                                    label = { Text(label, fontSize = 11.sp) },
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = colors.secondaryContainer,
-                                        selectedLabelColor = colors.onSecondaryContainer
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState())
+                                    .padding(end = 24.dp),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                listOf(
+                                    "all" to "全部",
+                                    "vocab" to "实词",
+                                    "grammar" to "虚词与句式",
+                                    "punctuation" to "断句",
+                                    "dictation" to "默写",
+                                    "translation" to "翻译",
+                                    "culture" to "常识"
+                                ).forEach { (key, label) ->
+                                    FilterChip(
+                                        selected = mistakeModeFilter == key,
+                                        onClick = { mistakeModeFilter = key },
+                                        label = { Text(label, fontSize = 11.sp, maxLines = 1) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = colors.secondaryContainer,
+                                            selectedLabelColor = colors.onSecondaryContainer
+                                        )
                                     )
-                                )
+                                }
                             }
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .width(28.dp)
+                                    .height(40.dp)
+                                    .background(
+                                        Brush.horizontalGradient(
+                                            colors = listOf(Color.Transparent, colors.background)
+                                        )
+                                    )
+                            )
                         }
                     }
 

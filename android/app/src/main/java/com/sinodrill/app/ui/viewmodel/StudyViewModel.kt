@@ -723,7 +723,11 @@ class StudyViewModel @Inject constructor(
         val item = state.queue.getOrNull(state.cursor)
         val q = state.question
         val autoCommit = !state.showFsrsRatingBar && item != null && q != null
-        val shouldRequeue = if (autoCommit) fsrsEngine.shouldRequeueAndLog(recommendedRating, item!!.isRetry).first else false
+        val shouldRequeue = if (!state.showFsrsRatingBar && item != null && q != null) {
+            fsrsEngine.shouldRequeueAndLog(recommendedRating, item.isRetry).first
+        } else {
+            false
+        }
         val nextQueue = if (shouldRequeue && item != null) state.queue + item.copy(isRetry = true) else state.queue
         val retryNote = if (autoCommit && shouldRequeue) "已安排明天复习，本轮稍后再巩固一次" else null
 
@@ -740,7 +744,7 @@ class StudyViewModel @Inject constructor(
             )
         )
 
-        if (autoCommit && item != null && q != null) {
+        if (!state.showFsrsRatingBar && item != null && q != null) {
             viewModelScope.launch {
                 studyRepository.commitReview(
                     targetType = item.targetType,

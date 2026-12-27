@@ -65,6 +65,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -526,6 +527,7 @@ fun PassageReaderScreenContent(
                         fontFamily = readingFont,
                         fontSize = textSize,
                         lineHeight = lineHeightSp,
+                        letterSpacing = 0.03.em,
                         color = colors.textPrimary
                     )
 

@@ -166,12 +166,13 @@ private fun DailyWidgetContent(
         colorMode = snapshot?.colorMode ?: ColorMode.SYSTEM
     )
 
+    val widgetRadius = if (snapshot?.themeStyle == ThemeStyle.MINIMAL) 20.dp else 14.dp
     if (snapshot == null) {
         Box(
             modifier = GlanceModifier
                 .fillMaxSize()
                 .background(palette.surface)
-                .cornerRadius(16.dp)
+                .cornerRadius(widgetRadius)
                 .clickable(actionStartActivity(SinoDrillDailyWidget.createStudyIntent(context)))
                 .padding(14.dp),
             contentAlignment = Alignment.CenterStart
@@ -209,7 +210,7 @@ private fun DailyWidgetContent(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(palette.surface)
-            .cornerRadius(16.dp)
+            .cornerRadius(widgetRadius)
             .clickable(openEntryAction)
             .padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
@@ -235,15 +236,15 @@ private fun DailyWidgetContent(
             }
 
             if (snapshot.examLabel != null && snapshot.examDaysRemaining != null) {
-                Spacer(GlanceModifier.width(6.dp))
+                Spacer(GlanceModifier.width(4.dp))
                 Box(
                     modifier = GlanceModifier
                         .background(palette.surfaceVariant)
                         .cornerRadius(8.dp)
-                        .padding(horizontal = 7.dp, vertical = 3.dp)
+                        .padding(horizontal = 6.dp, vertical = 3.dp)
                 ) {
                     val badgeText = if (snapshot.examDaysRemaining == 0 && snapshot.examStatusLabel == "已开考/已结束") {
-                        "${snapshot.examLabel} 已结束"
+                        "${snapshot.examLabel} 结束"
                     } else if (snapshot.examDaysRemaining == 0) {
                         "${snapshot.examLabel} 今日"
                     } else {
@@ -268,10 +269,10 @@ private fun DailyWidgetContent(
                     .background(if (snapshot.dueCount > 0) palette.primary else palette.surfaceVariant)
                     .cornerRadius(999.dp)
                     .clickable(openStudyAction)
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                    .padding(horizontal = 9.dp, vertical = 4.dp)
             ) {
                 Text(
-                    text = if (snapshot.dueCount > 0) "待复习 ${snapshot.dueCount}" else "去刷题",
+                    text = if (snapshot.dueCount > 0) "待复习 ${snapshot.dueCount}" else "去练习",
                     style = TextStyle(
                         color = if (snapshot.dueCount > 0) palette.onPrimary else palette.textPrimary,
                         fontSize = 11.sp,

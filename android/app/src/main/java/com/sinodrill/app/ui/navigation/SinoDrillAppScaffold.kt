@@ -150,7 +150,7 @@ fun SinoDrillAppRoot(
                         Box(contentAlignment = Alignment.Center) {
                             Text(
                                 text = "文",
-                                fontFamily = FontFamily.Serif,
+                                fontFamily = com.sinodrill.app.core.theme.LocalSinoDrillReadingFont.current,
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = colors.onPrimary

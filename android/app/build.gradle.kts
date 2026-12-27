@@ -49,8 +49,8 @@ android {
         applicationId = "com.mteacase.sinodrill"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10305
-        versionName = "1.3.5"
+        versionCode = 10306
+        versionName = "1.3.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

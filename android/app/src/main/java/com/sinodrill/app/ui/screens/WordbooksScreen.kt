@@ -57,7 +57,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import com.sinodrill.app.BuildConfig
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -389,7 +394,9 @@ fun WordbooksScreenContent(
             // 2-Column Shelf Cards for Wordbooks in Active Stage
             items(shelfRows, key = { row -> row.joinToString("_") { it.wordbook.wordbookId } }) { row ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Max),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     row.forEach { summary ->
@@ -403,7 +410,9 @@ fun WordbooksScreenContent(
                                 onSelectWordbook(summary.wordbook.wordbookId)
                                 onStartStudy(summary.wordbook.wordbookId)
                             },
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
                         )
                     }
                     if (row.size == 1) {
@@ -452,12 +461,24 @@ fun WordbooksScreenContent(
                         )
                     }
                 }
-                AnimatedVisibility(visible = state.textbooksExpanded && state.hasLocalDevTextbooks) {
+                AnimatedVisibility(visible = BuildConfig.DEBUG && state.textbooksExpanded && state.hasLocalDevTextbooks) {
                     OutlinedButton(
                         onClick = onInstallAllDevPacks,
+                        border = null,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp),
+                            .padding(top = 8.dp)
+                            .drawWithContent {
+                                drawContent()
+                                drawRoundRect(
+                                    color = colors.primary.copy(alpha = 0.55f),
+                                    cornerRadius = CornerRadius(radii.md.toPx(), radii.md.toPx()),
+                                    style = Stroke(
+                                        width = 1.dp.toPx(),
+                                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
+                                    )
+                                )
+                            },
                         shape = RoundedCornerShape(radii.md)
                     ) {
                         Text("开发模式：本地导入测试全部 11 册统编分包", fontSize = 12.sp, color = colors.primary)
@@ -777,7 +798,9 @@ private fun WordbookShelfBookCard(
         shadowElevation = if (isActive) 1.dp else 0.dp
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
@@ -878,6 +901,8 @@ private fun WordbookShelfBookCard(
                     color = colors.textSecondary
                 )
             }
+
+            Spacer(modifier = Modifier.weight(1f))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),

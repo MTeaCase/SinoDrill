@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckBox
@@ -103,6 +105,57 @@ fun TranslationDrillContent(
     }
 
     // Source sentence card
+    val (pointFgColors, pointBgColors) = remember(
+        q.drill.sourceText,
+        points,
+        activeIdx,
+        state.transSubMode,
+        state.hasSubmitted,
+        state.transPointAnswers,
+        colors
+    ) {
+        val fgMap = mutableMapOf<Int, androidx.compose.ui.graphics.Color>()
+        val bgMap = mutableMapOf<Int, androidx.compose.ui.graphics.Color>()
+        val sourceText = q.drill.sourceText
+        var searchFromUtf16 = 0
+        points.forEachIndexed { idx, sp ->
+            val term = sp.term
+            if (term.isNotBlank()) {
+                val matchUtf16 = sourceText.indexOf(term, startIndex = searchFromUtf16)
+                    .takeIf { it >= 0 }
+                    ?: sourceText.indexOf(term)
+                if (matchUtf16 >= 0) {
+                    val startCp = sourceText.codePointCount(0, matchUtf16)
+                    val termCpCount = term.codePointCount(0, term.length)
+                    val selected = state.transSubMode == "blanks" && idx == activeIdx && !state.hasSubmitted
+                    val picked = state.transPointAnswers[idx]
+                    val isRight = state.hasSubmitted && picked == sp.correctTranslation
+                    val isWrong = state.hasSubmitted && picked != null && picked != sp.correctTranslation
+                    val fg = when {
+                        isRight -> colors.success
+                        isWrong -> colors.error
+                        selected -> colors.highlightTarget
+                        else -> colors.secondary
+                    }
+                    val bg = when {
+                        isRight -> colors.successBg
+                        isWrong -> colors.errorBg
+                        selected -> colors.highlightTargetBg.copy(alpha = 0.55f)
+                        else -> colors.secondaryContainer.copy(alpha = 0.35f)
+                    }
+                    for (offset in 0 until termCpCount) {
+                        fgMap[startCp + offset] = fg
+                        bgMap[startCp + offset] = bg
+                    }
+                    if (matchUtf16 >= searchFromUtf16) {
+                        searchFromUtf16 = matchUtf16 + term.length
+                    }
+                }
+            }
+        }
+        fgMap to bgMap
+    }
+
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(radii.lg),
@@ -119,6 +172,8 @@ fun TranslationDrillContent(
                 showPinyin = state.showPinyin,
                 fontSize = 18.sp,
                 horizontalArrangement = Arrangement.Start,
+                perCharHighlightColors = pointFgColors,
+                perCharHighlightBackgrounds = pointBgColors,
                 modifier = Modifier.fillMaxWidth()
             )
             // Numbered scoring-point badges (never leak translation before submission!)
@@ -495,10 +550,37 @@ fun CultureDrillContent(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.Top
                     ) {
-                        Text(opt.key, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = borderColor)
+                        val badgeBg = when {
+                            state.hasSubmitted && opt.isCorrect -> colors.success
+                            state.hasSubmitted && selected && !opt.isCorrect -> colors.error
+                            selected -> colors.primary
+                            else -> colors.surfaceVariant
+                        }
+                        val badgeFg = when {
+                            state.hasSubmitted && opt.isCorrect -> colors.onSecondary
+                            state.hasSubmitted && selected && !opt.isCorrect -> colors.onError
+                            selected -> colors.onPrimary
+                            else -> colors.textSecondary
+                        }
+                        val badgeBorder = when {
+                            state.hasSubmitted && opt.isCorrect -> colors.success
+                            state.hasSubmitted && selected && !opt.isCorrect -> colors.error
+                            selected -> colors.primary
+                            else -> colors.border
+                        }
+                        Surface(
+                            modifier = Modifier.size(26.dp),
+                            shape = CircleShape,
+                            color = badgeBg,
+                            border = BorderStroke(1.dp, badgeBorder)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(opt.key, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = badgeFg)
+                            }
+                        }
                         Text(opt.text, fontSize = 13.sp, lineHeight = 19.sp, color = colors.textPrimary)
                     }
                     if (state.hasSubmitted && opt.itemNote.isNotBlank()) {

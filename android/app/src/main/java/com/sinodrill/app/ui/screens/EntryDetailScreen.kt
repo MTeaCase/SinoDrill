@@ -525,20 +525,21 @@ fun EntryDetailScreenContent(
                                         Surface(
                                             onClick = { onSpeak(sent.text, sent.ttsText, sent.audioKey) },
                                             shape = RoundedCornerShape(radii.sm),
-                                            color = colors.secondary
+                                            color = colors.surfaceVariant,
+                                            border = BorderStroke(1.dp, colors.border)
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                                             ) {
                                                 Icon(
                                                     Icons.AutoMirrored.Outlined.VolumeUp,
                                                     contentDescription = "朗读",
-                                                    tint = colors.onSecondary,
+                                                    tint = colors.secondary,
                                                     modifier = Modifier.size(14.dp)
                                                 )
-                                                Text("朗读", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSecondary)
+                                                Text("朗读", fontSize = 11.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
                                             }
                                         }
                                     }

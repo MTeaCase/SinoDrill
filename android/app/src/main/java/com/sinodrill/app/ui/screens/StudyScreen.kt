@@ -1,11 +1,14 @@
 package com.sinodrill.app.ui.screens
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -71,6 +74,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
@@ -95,6 +99,7 @@ import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
 import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
+import com.sinodrill.app.core.theme.SinoDrillMotion
 import com.sinodrill.app.ui.components.ExamScopeSheet
 import com.sinodrill.app.ui.components.ExtraExamV2DownloadCard
 import com.sinodrill.app.ui.components.GrammarTagLabels
@@ -829,17 +834,41 @@ fun StudyScreenContent(
                     }
                 }
                 else -> {
+                    val context = LocalContext.current
+                    val reducedMotion = remember(context) { SinoDrillMotion.isReducedMotion(context) }
                     val q = state.question
                     val scrollState = rememberScrollState()
                     LaunchedEffect(state.cursor) {
                         scrollState.animateScrollTo(0)
                     }
+                    LaunchedEffect(state.hasSubmitted, state.cursor) {
+                        if (state.hasSubmitted && scrollState.maxValue > 0) {
+                            kotlinx.coroutines.delay(180)
+                            scrollState.animateScrollTo(scrollState.maxValue)
+                        }
+                    }
 
+                    AnimatedContent(
+                        targetState = Pair(state.cursor, q),
+                        contentKey = { (cursor, itemQ) -> Pair(cursor, itemQ.javaClass.simpleName) },
+                        transitionSpec = {
+                            if (reducedMotion) {
+                                fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                            } else {
+                                fadeIn(
+                                    tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)
+                                ) togetherWith fadeOut(
+                                    tween(SinoDrillMotion.FAST_MS, easing = SinoDrillMotion.EasingStandard)
+                                )
+                            }
+                        },
+                        label = "study_question_transition"
+                    ) { (_, q) ->
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .verticalScroll(scrollState)
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                            .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 28.dp)
                             .animateContentSize(),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -960,42 +989,41 @@ fun StudyScreenContent(
                                         HorizontalDivider(color = colors.divider)
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                                PinyinToggleChip(
-                                                    hasPinyin = q.sentence.contextPinyin.isNotEmpty(),
-                                                    showPinyin = state.showPinyin,
-                                                    onToggle = onTogglePinyin
-                                                )
-                                                if (!state.hasSubmitted) {
-                                                    Surface(
-                                                        onClick = onRequestHint,
-                                                        shape = RoundedCornerShape(radii.sm),
-                                                        color = if (state.hintVisible) colors.infoBg else colors.surfaceVariant
+                                            PinyinToggleChip(
+                                                hasPinyin = q.sentence.contextPinyin.isNotEmpty(),
+                                                showPinyin = state.showPinyin,
+                                                onToggle = onTogglePinyin
+                                            )
+                                            if (!state.hasSubmitted) {
+                                                Surface(
+                                                    onClick = onRequestHint,
+                                                    shape = RoundedCornerShape(radii.sm),
+                                                    color = if (state.hintVisible) colors.infoBg else colors.surfaceVariant
+                                                ) {
+                                                    Row(
+                                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                                                     ) {
-                                                        Row(
-                                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                                                            verticalAlignment = Alignment.CenterVertically,
-                                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                                        ) {
-                                                            Icon(
-                                                                Icons.Outlined.Lightbulb,
-                                                                contentDescription = null,
-                                                                tint = if (state.hintVisible) colors.info else colors.textSecondary,
-                                                                modifier = Modifier.size(14.dp)
-                                                            )
-                                                            Text(
-                                                                text = if (state.hintVisible) "已看线索" else "字源线索",
-                                                                fontSize = 11.sp,
-                                                                fontWeight = FontWeight.Medium,
-                                                                color = if (state.hintVisible) colors.info else colors.textSecondary
-                                                            )
-                                                        }
+                                                        Icon(
+                                                            Icons.Outlined.Lightbulb,
+                                                            contentDescription = null,
+                                                            tint = if (state.hintVisible) colors.info else colors.textSecondary,
+                                                            modifier = Modifier.size(14.dp)
+                                                        )
+                                                        Text(
+                                                            text = if (state.hintVisible) "已看线索" else "字源线索",
+                                                            fontSize = 11.sp,
+                                                            fontWeight = FontWeight.Medium,
+                                                            color = if (state.hintVisible) colors.info else colors.textSecondary
+                                                        )
                                                     }
                                                 }
                                             }
+                                            Spacer(Modifier.weight(1f))
                                             SpeakSentenceChip(
                                                 onClick = {
                                                     onSpeakSentence(
@@ -1510,6 +1538,7 @@ fun StudyScreenContent(
                             }
                         }
                     }
+                    }
                 }
             }
         }
@@ -1532,15 +1561,13 @@ internal fun PinyinToggleChip(
     showPinyin: Boolean,
     onToggle: () -> Unit
 ) {
+    if (!hasPinyin) return
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
-    val active = hasPinyin && showPinyin
     Surface(
-        onClick = { if (hasPinyin) onToggle() },
-        enabled = hasPinyin,
+        onClick = onToggle,
         shape = RoundedCornerShape(radii.sm),
-        color = if (active) colors.secondaryContainer else colors.surfaceVariant,
-        modifier = Modifier.alpha(if (hasPinyin) 1f else 0.6f)
+        color = if (showPinyin) colors.secondaryContainer else colors.surfaceVariant
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -1550,18 +1577,14 @@ internal fun PinyinToggleChip(
             Icon(
                 Icons.Outlined.Translate,
                 contentDescription = null,
-                tint = if (active) colors.onSecondaryContainer else colors.textSecondary,
+                tint = if (showPinyin) colors.onSecondaryContainer else colors.textSecondary,
                 modifier = Modifier.size(14.dp)
             )
             Text(
-                text = when {
-                    !hasPinyin -> "无生僻注音"
-                    showPinyin -> "隐藏注音"
-                    else -> "显示注音"
-                },
+                text = if (showPinyin) "隐藏注音" else "显示注音",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
-                color = if (active) colors.onSecondaryContainer else colors.textSecondary
+                color = if (showPinyin) colors.onSecondaryContainer else colors.textSecondary
             )
         }
     }

@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
@@ -37,7 +38,9 @@ fun RubySentence(
     showPinyin: Boolean = true,
     fontSize: TextUnit = 22.sp,
     modifier: Modifier = Modifier,
-    horizontalArrangement: Arrangement.Horizontal = Arrangement.Center
+    horizontalArrangement: Arrangement.Horizontal = Arrangement.Center,
+    perCharHighlightColors: Map<Int, Color> = emptyMap(),
+    perCharHighlightBackgrounds: Map<Int, Color> = emptyMap()
 ) {
     val colors = LocalSinoDrillColors.current
     val readingFamily = LocalSinoDrillReadingFont.current
@@ -51,8 +54,12 @@ fun RubySentence(
         horizontalArrangement = horizontalArrangement,
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        for (token in tokens) {
-            val highlightColor = colors.highlightTarget
+        for ((index, token) in tokens.withIndex()) {
+            val customFg = perCharHighlightColors[index]
+            val customBg = perCharHighlightBackgrounds[index]
+            val isAccentHighlighted = token.isHighlighted || customFg != null
+            val highlightColor = customFg ?: colors.highlightTarget
+            val highlightBgColor = customBg ?: colors.highlightTargetBg.copy(alpha = 0.35f)
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
@@ -81,9 +88,9 @@ fun RubySentence(
                 Box(
                     modifier = Modifier
                         .then(
-                            if (token.isHighlighted) {
+                            if (isAccentHighlighted) {
                                 Modifier
-                                    .background(colors.highlightTargetBg.copy(alpha = 0.35f), RoundedCornerShape(4.dp))
+                                    .background(highlightBgColor, RoundedCornerShape(4.dp))
                                     .drawBehind {
                                         val strokePx = 2.dp.toPx()
                                         val y = size.height - strokePx / 2f
@@ -105,8 +112,8 @@ fun RubySentence(
                         fontFamily = readingFamily,
                         fontSize = fontSize,
                         lineHeight = (fontSize.value * 1.45f).sp,
-                        fontWeight = if (token.isHighlighted) FontWeight.Bold else FontWeight.Medium,
-                        color = if (token.isHighlighted) highlightColor else colors.textPrimary
+                        fontWeight = if (isAccentHighlighted) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isAccentHighlighted) highlightColor else colors.textPrimary
                     )
                 }
             }

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import com.sinodrill.app.core.model.ThemeStyle
 import com.sinodrill.app.core.theme.LocalSinoDrillColors
 import com.sinodrill.app.core.theme.LocalSinoDrillRadii
+import com.sinodrill.app.core.theme.LocalSinoDrillReadingFont
 import com.sinodrill.app.core.theme.LocalSinoDrillStyle
 import com.sinodrill.app.core.unicode.UnicodeSpan
 import kotlin.math.min
@@ -114,7 +115,7 @@ fun SealGlyphCanvas(
                 }
                 Text(
                     text = safeTrad,
-                    fontFamily = FontFamily.Serif,
+                    fontFamily = LocalSinoDrillReadingFont.current,
                     fontSize = (size.value * fontScale).sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,

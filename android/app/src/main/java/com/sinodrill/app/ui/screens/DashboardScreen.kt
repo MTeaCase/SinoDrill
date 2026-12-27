@@ -2,13 +2,14 @@ package com.sinodrill.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -384,27 +385,36 @@ fun DashboardScreenContent(
                         }
 
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Max),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             StatMiniTile(
                                 value = "${state.dueCount}",
                                 label = "今日待复习",
                                 valueColor = colors.primary,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
                             )
                             StatMiniTile(
                                 value = "${state.newCount}",
-                                label = "今日新学配额",
+                                label = "新学配额",
                                 valueColor = colors.secondary,
+                                showEditIcon = true,
                                 onClick = { showQuotaSheet = true },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
                             )
                             StatMiniTile(
                                 value = "${state.todayDone}",
                                 label = "今日已完成",
                                 valueColor = colors.textPrimary,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
                             )
                         }
 
@@ -426,10 +436,12 @@ fun DashboardScreenContent(
                             }
                         }
 
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             val chips = listOf(
                                 Triple("vocab_core", "词书核心", true),
@@ -513,16 +525,15 @@ fun DashboardScreenContent(
                     modifier = Modifier.weight(1f)
                 )
             }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(modifier = Modifier.fillMaxWidth()) {
                 CompactSpecialCard(
                     badge = "语法",
                     title = "虚词与句式",
-                    subtitle = "常见虚词与特殊句式",
+                    subtitle = "常见虚词与特殊句式专项突破",
                     statusText = "专项词书",
                     onClick = { onStartStudy("grammar_drill", active?.wordbook?.wordbookId, false) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth()
                 )
-                Spacer(modifier = Modifier.weight(1f))
             }
 
             Text(
@@ -728,28 +739,50 @@ private fun StatMiniTile(
     label: String,
     valueColor: Color,
     modifier: Modifier = Modifier,
+    showEditIcon: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
     val colors = LocalSinoDrillColors.current
     val radii = LocalSinoDrillRadii.current
     val content: @Composable () -> Unit = {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp, horizontal = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            Text(
-                text = value,
-                style = TextStyle(
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFeatureSettings = "tnum"
-                ),
-                color = valueColor
-            )
-            Text(text = label, fontSize = 11.sp, color = colors.textMuted)
+        Box(modifier = Modifier.fillMaxSize()) {
+            if (showEditIcon) {
+                Icon(
+                    imageVector = Icons.Outlined.Tune,
+                    contentDescription = "调节配额",
+                    tint = colors.secondary.copy(alpha = 0.72f),
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(6.dp)
+                        .size(12.dp)
+                )
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.Center)
+                    .padding(vertical = 10.dp, horizontal = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = value,
+                    style = TextStyle(
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum"
+                    ),
+                    color = valueColor,
+                    maxLines = 1
+                )
+                Text(
+                    text = label,
+                    fontSize = 11.sp,
+                    color = colors.textMuted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
     if (onClick != null) {
@@ -758,13 +791,14 @@ private fun StatMiniTile(
             modifier = modifier,
             shape = RoundedCornerShape(radii.md),
             color = colors.surfaceVariant.copy(alpha = 0.65f),
-            border = BorderStroke(1.dp, colors.border.copy(alpha = 0.7f))
+            border = BorderStroke(0.8.dp, colors.border)
         ) { content() }
     } else {
         Surface(
             modifier = modifier,
             shape = RoundedCornerShape(radii.md),
-            color = colors.surfaceVariant.copy(alpha = 0.65f)
+            color = colors.surfaceVariant.copy(alpha = 0.65f),
+            border = BorderStroke(0.8.dp, colors.border.copy(alpha = 0.75f))
         ) { content() }
     }
 }
