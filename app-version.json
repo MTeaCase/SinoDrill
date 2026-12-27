@@ -1,20 +1,19 @@
 {
   "schema_version": 1,
-  "latest_version_code": 10305,
-  "latest_version_name": "1.3.5",
+  "latest_version_code": 10307,
+  "latest_version_name": "1.3.7",
   "min_supported_code": 10000,
-  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.5/sinodrill-v1.3.5.apk",
+  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.7/sinodrill-v1.3.7.apk",
   "fallback_urls": [
-    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.3.5.apk"
+    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.3.7.apk"
   ],
   "release_page_url": "https://gitee.com/MTeaCase/SinoDrill/releases",
-  "apk_sha256": "908a14a181edcf60a2e5948357f35e0d6367d89abbeba360e3e6543d659e4933",
-  "apk_size_bytes": 4307329,
-  "released_at": "2026-12-27T02:28:08Z",
+  "apk_sha256": "dc42ef7e986e57034b6c1e6c5545030cffd6d137366357f1bc33325e3eae12ae",
+  "apk_size_bytes": 4323713,
+  "released_at": "2026-12-27T02:56:33Z",
   "changelog": [
-    "安全全面加固：禁用明文 HTTP 与系统自动备份，同步口令改为 Keystore 加密存储并默认密文输入；应用内更新新增域名白名单、大小上限与安装包签名校验",
-    "词库下载安全与稳定升级：改为流式 SHA-256 校验与安全路径检查，避免大文件占用过多内存",
-    "视觉与交互打磨：升级 4 套主题分层表面色与控件配色，优化隐私弹窗居中与深色适配、断句选项对齐及书名号显示，统一动效与字体缩放体验",
-    "跨端一致性与性能提升：四大专项题型不再挤占核心新词配额，优化 FTS4 检索与统计索引查询；修复 FSRS 复习跨日与间隔文案对齐"
+    "全面升级动效与微交互体验：新增统一动效组件、流畅页面转场、触觉反馈及按压反馈，优化主题切换、学习卡片与刷题切换过渡",
+    "界面细节全面打磨（含 v1.3.6）：优化练习主页、刷题页、翻译与文化常识卡片、统计页、课文精读、词书书架、小篆/注音排版与桌面小组件视觉一致性",
+    "延续正式包签名与包名锁定，支持从旧版本无损覆盖升级"
   ]
 }
