@@ -589,6 +589,7 @@ class QuizEngineAndPackTest {
                         db.execSQL("CREATE INDEX IF NOT EXISTS `index_lexicon_index_packId` ON `lexicon_index` (`packId`)")
                         db.execSQL("CREATE INDEX IF NOT EXISTS `index_lexicon_index_sourceTier_char` ON `lexicon_index` (`sourceTier`, `char`)")
                         db.execSQL("CREATE INDEX IF NOT EXISTS `index_lexicon_index_category` ON `lexicon_index` (`category`)")
+                        db.execSQL(SinoDrillDatabase.FTS_CREATE_SQL)
                         db.execSQL("CREATE TABLE IF NOT EXISTS `sense_states` (`senseId` TEXT NOT NULL, `state` TEXT NOT NULL, `dueEpochMs` INTEGER NOT NULL, `dueIso` TEXT NOT NULL, `stability` REAL NOT NULL, `difficulty` REAL NOT NULL, `elapsedDays` REAL NOT NULL, `scheduledDays` REAL NOT NULL, `learningSteps` INTEGER NOT NULL, `reps` INTEGER NOT NULL, `lapses` INTEGER NOT NULL, `lastReviewIso` TEXT, `recentSentenceIdsJson` TEXT NOT NULL, PRIMARY KEY(`senseId`))")
                         db.execSQL("CREATE INDEX IF NOT EXISTS `index_sense_states_state_dueEpochMs` ON `sense_states` (`state`, `dueEpochMs`)")
                         db.execSQL("CREATE TABLE IF NOT EXISTS `drill_states` (`drillId` TEXT NOT NULL, `state` TEXT NOT NULL, `dueEpochMs` INTEGER NOT NULL, `dueIso` TEXT NOT NULL, `stability` REAL NOT NULL, `difficulty` REAL NOT NULL, `elapsedDays` REAL NOT NULL, `scheduledDays` REAL NOT NULL, `learningSteps` INTEGER NOT NULL, `reps` INTEGER NOT NULL, `lapses` INTEGER NOT NULL, `lastReviewIso` TEXT, PRIMARY KEY(`drillId`))")
