@@ -3,7 +3,20 @@ import type { BackupV1 } from '@/types/contracts';
 import { exportBackup, importBackup, type ImportBackupSummary } from './backup';
 
 export const DEFAULT_SYNC_API_BASE_URL = 'https://sinodrill-edge.mteacase.dpdns.org';
+export const DEFAULT_SYNC_MAX_BYTES = 2 * 1024 * 1024; // 2 MiB
 export const SYNC_KEY_PATTERN = /^[A-Za-z0-9_-]{24,128}$/;
+export const MAX_SYNC_CONFLICT_RETRIES = 2;
+
+export class SyncPreconditionError extends Error {
+  readonly status = 412;
+  readonly currentEtag: string | null;
+
+  constructor(message: string, currentEtag: string | null = null) {
+    super(message);
+    this.name = 'SyncPreconditionError';
+    this.currentEtag = currentEtag;
+  }
+}
 
 const SYNC_KEY_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const STORAGE_KEYS = {
@@ -302,6 +315,9 @@ export async function pushToCloud(
   options: {
     syncKey: string;
     apiBaseUrl?: string;
+    ifMatch?: string | null;
+    ifNoneMatch?: string | null;
+    forceOverwrite?: boolean;
     storage?: SyncStorage | null;
     fetchImpl?: typeof fetch;
   }
@@ -316,14 +332,39 @@ export async function pushToCloud(
   const apiBase = (options.apiBaseUrl || getSyncApiBaseUrl()).replace(/\/+$/, '');
 
   const payload = await exportBackup(database);
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    'X-Sync-Key': cleanKey,
+  };
+  if (!options.forceOverwrite) {
+    if (options.ifMatch) {
+      headers['If-Match'] = options.ifMatch;
+    } else if (options.ifNoneMatch) {
+      headers['If-None-Match'] = options.ifNoneMatch;
+    }
+  }
+
   const res = await fetchSyncWithTimeout(fetcher, `${apiBase}/api/sync/push`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Sync-Key': cleanKey,
-    },
+    headers,
     body: JSON.stringify(payload),
   });
+
+  if (res.status === 412) {
+    let message = '云端进度已被其他设备更新，正在重新拉取合并。';
+    let currentEtag: string | null = res.headers.get('ETag');
+    try {
+      const errBody = (await res.json()) as {
+        message?: string;
+        current_etag?: string | null;
+      };
+      if (errBody.message) message = errBody.message;
+      if (errBody.current_etag !== undefined) currentEtag = errBody.current_etag;
+    } catch {
+      // Fallback to header/default message
+    }
+    throw new SyncPreconditionError(message, currentEtag);
+  }
 
   if (!res.ok) {
     throw new Error(await parseErrorMessage(res, `云端推送失败 (${res.status})`));
@@ -358,13 +399,15 @@ export interface CloudSyncResult {
   updatedAt: string | null;
   backend: string | null;
   summary?: ImportBackupSummary;
+  conflictRetries?: number;
 }
 
 /**
- * Full bi-directional convergence flow:
+ * Full bi-directional convergence flow with optimistic locking (`If-Match` / `If-None-Match: *`):
  * 1) GET /api/sync/pull (with If-None-Match)
  * 2) Smart-merge remote into local by last_review / log_id / created_at
- * 3) Push back only when local contains un-synced changes or remote did not exist
+ * 3) Push back conditionally (`If-None-Match: *` on initial create, `If-Match: <etag>` on update)
+ * 4) On HTTP 412 Precondition Failed, automatically re-pull -> merge -> retry (max 2 retries)
  */
 export async function syncWithCloud(
   database: SinoDrillDB,
@@ -372,98 +415,126 @@ export async function syncWithCloud(
     syncKey: string;
     apiBaseUrl?: string;
     overwriteSettings?: boolean;
+    maxConflictRetries?: number;
     storage?: SyncStorage | null;
     fetchImpl?: typeof fetch;
   }
 ): Promise<CloudSyncResult> {
   const storage = options.storage === undefined ? getDefaultStorage() : options.storage;
-  const pullRes = await pullFromCloud(database, {
-    syncKey: options.syncKey,
-    apiBaseUrl: options.apiBaseUrl,
-    overwriteSettings: options.overwriteSettings,
-    storage,
-    fetchImpl: options.fetchImpl,
-  });
+  const maxRetries = Math.max(0, options.maxConflictRetries ?? MAX_SYNC_CONFLICT_RETRIES);
 
-  if (pullRes.status === 'not_found') {
-    const pushRes = await pushToCloud(database, {
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    const isRetry = attempt > 0;
+    const pullRes = await pullFromCloud(database, {
       syncKey: options.syncKey,
       apiBaseUrl: options.apiBaseUrl,
+      ignoreEtag: isRetry,
+      overwriteSettings: options.overwriteSettings,
       storage,
       fetchImpl: options.fetchImpl,
     });
-    return {
-      action: 'pushed_initial',
-      etag: pushRes.etag,
-      updatedAt: pushRes.updatedAt,
-      backend: pushRes.backend,
-    };
-  }
 
-  if (pullRes.status === 'not_modified') {
-    const localBackup = await exportBackup(database);
-    const localStateHash = await computeBackupStateHash(localBackup);
-    const storedHash = loadSyncMeta(storage).contentHash;
-    if (storedHash && localStateHash === storedHash) {
+    try {
+      if (pullRes.status === 'not_found') {
+        const pushRes = await pushToCloud(database, {
+          syncKey: options.syncKey,
+          apiBaseUrl: options.apiBaseUrl,
+          ifNoneMatch: '*',
+          storage,
+          fetchImpl: options.fetchImpl,
+        });
+        return {
+          action: 'pushed_initial',
+          etag: pushRes.etag,
+          updatedAt: pushRes.updatedAt,
+          backend: pushRes.backend,
+          ...(isRetry ? { conflictRetries: attempt } : {}),
+        };
+      }
+
+      if (pullRes.status === 'not_modified') {
+        const localBackup = await exportBackup(database);
+        const localStateHash = await computeBackupStateHash(localBackup);
+        const storedHash = loadSyncMeta(storage).contentHash;
+        if (storedHash && localStateHash === storedHash) {
+          return {
+            action: 'up_to_date',
+            etag: pullRes.etag,
+            updatedAt: pullRes.updatedAt,
+            backend: pullRes.backend,
+          };
+        }
+        const pushRes = await pushToCloud(database, {
+          syncKey: options.syncKey,
+          apiBaseUrl: options.apiBaseUrl,
+          ifMatch: pullRes.etag ?? undefined,
+          storage,
+          fetchImpl: options.fetchImpl,
+        });
+        return {
+          action: 'pushed_local_changes',
+          etag: pushRes.etag,
+          updatedAt: pushRes.updatedAt,
+          backend: pushRes.backend,
+          ...(isRetry ? { conflictRetries: attempt } : {}),
+        };
+      }
+
+      // status === 'merged': check whether merged progress AND settings differ from remote
+      const mergedLocal = await exportBackup(database);
+      const [
+        mergedProgressHash,
+        remoteProgressHash,
+        mergedSettingsHash,
+        remoteSettingsHash,
+        mergedStateHash,
+      ] = await Promise.all([
+        computeBackupProgressHash(mergedLocal),
+        computeBackupProgressHash(pullRes.remoteBackup),
+        sha256Text(stableJson(mergedLocal.settings)),
+        sha256Text(stableJson(pullRes.remoteBackup.settings)),
+        computeBackupStateHash(mergedLocal),
+      ]);
+
+      if (mergedProgressHash === remoteProgressHash && mergedSettingsHash === remoteSettingsHash) {
+        saveRemoteSyncMeta({ contentHash: mergedStateHash }, storage);
+        return {
+          action: 'pulled_only',
+          etag: pullRes.etag,
+          updatedAt: pullRes.updatedAt,
+          backend: pullRes.backend,
+          summary: pullRes.summary,
+          ...(isRetry ? { conflictRetries: attempt } : {}),
+        };
+      }
+
+      const pushRes = await pushToCloud(database, {
+        syncKey: options.syncKey,
+        apiBaseUrl: options.apiBaseUrl,
+        ifMatch: pullRes.etag ?? undefined,
+        storage,
+        fetchImpl: options.fetchImpl,
+      });
       return {
-        action: 'up_to_date',
-        etag: pullRes.etag,
-        updatedAt: pullRes.updatedAt,
-        backend: pullRes.backend,
+        action: 'merged_and_pushed',
+        etag: pushRes.etag,
+        updatedAt: pushRes.updatedAt,
+        backend: pushRes.backend,
+        summary: pullRes.summary,
+        ...(isRetry ? { conflictRetries: attempt } : {}),
       };
+    } catch (err) {
+      if (err instanceof SyncPreconditionError) {
+        if (attempt < maxRetries) {
+          continue;
+        }
+        throw new Error(
+          `云端进度持续被其他设备更新，已自动合并并重试 ${maxRetries} 次仍未成功，请稍后重试。`
+        );
+      }
+      throw err;
     }
-    const pushRes = await pushToCloud(database, {
-      syncKey: options.syncKey,
-      apiBaseUrl: options.apiBaseUrl,
-      storage,
-      fetchImpl: options.fetchImpl,
-    });
-    return {
-      action: 'pushed_local_changes',
-      etag: pushRes.etag,
-      updatedAt: pushRes.updatedAt,
-      backend: pushRes.backend,
-    };
   }
 
-  // status === 'merged': check whether merged progress AND settings differ from remote
-  const mergedLocal = await exportBackup(database);
-  const [
-    mergedProgressHash,
-    remoteProgressHash,
-    mergedSettingsHash,
-    remoteSettingsHash,
-    mergedStateHash,
-  ] = await Promise.all([
-    computeBackupProgressHash(mergedLocal),
-    computeBackupProgressHash(pullRes.remoteBackup),
-    sha256Text(stableJson(mergedLocal.settings)),
-    sha256Text(stableJson(pullRes.remoteBackup.settings)),
-    computeBackupStateHash(mergedLocal),
-  ]);
-
-  if (mergedProgressHash === remoteProgressHash && mergedSettingsHash === remoteSettingsHash) {
-    saveRemoteSyncMeta({ contentHash: mergedStateHash }, storage);
-    return {
-      action: 'pulled_only',
-      etag: pullRes.etag,
-      updatedAt: pullRes.updatedAt,
-      backend: pullRes.backend,
-      summary: pullRes.summary,
-    };
-  }
-
-  const pushRes = await pushToCloud(database, {
-    syncKey: options.syncKey,
-    apiBaseUrl: options.apiBaseUrl,
-    storage,
-    fetchImpl: options.fetchImpl,
-  });
-  return {
-    action: 'merged_and_pushed',
-    etag: pushRes.etag,
-    updatedAt: pushRes.updatedAt,
-    backend: pushRes.backend,
-    summary: pullRes.summary,
-  };
+  throw new Error('云端同步冲突重试已达上限，请稍后重试。');
 }

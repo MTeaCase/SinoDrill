@@ -491,6 +491,7 @@ export interface InstalledShard {
   pack_id: string;
   file: string;
   sha256: string;
+  kind?: ShardDescriptor['kind'];
 }
 
 export interface SenseFsrsState {

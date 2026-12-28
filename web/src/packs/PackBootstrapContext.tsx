@@ -7,6 +7,7 @@ import {
   installOrUpdatePack,
   rebuildLexiconIndex,
   uninstallPack,
+  type InstallPackOptions,
   type InstallProgress,
 } from './packManager';
 
@@ -29,7 +30,8 @@ export async function runPackBootstrapFlow(deps: {
   installPackFn: (
     item: RegistryPackItem,
     baseUrl?: string,
-    onProgress?: (p: InstallProgress) => void
+    onProgress?: (p: InstallProgress) => void,
+    options?: InstallPackOptions
   ) => Promise<unknown>;
   rebuildIndexFn: () => Promise<number>;
   onReady: () => void;
@@ -60,8 +62,21 @@ export async function runPackBootstrapFlow(deps: {
         deps.onRegistry(reg);
 
         const coreItem = reg.packs.find((p) => p.pack_id === 'core-exam-v1');
-        if (coreItem && installedCore!.version !== coreItem.version) {
-          await deps.installPackFn(coreItem, reg.base_url);
+        if (coreItem) {
+          const [wbCount, sentCount, grammarCount] = await Promise.all([
+            deps.database.wordbooks.where('pack_id').equals('core-exam-v1').count(),
+            deps.database.sentences.where('pack_id').equals('core-exam-v1').count(),
+            deps.database.grammar_drills.where('pack_id').equals('core-exam-v1').count(),
+          ]);
+          const coreMissingTables = wbCount === 0 || sentCount === 0 || grammarCount === 0;
+          if (installedCore!.version !== coreItem.version || coreMissingTables) {
+            await deps.installPackFn(
+              coreItem,
+              reg.base_url,
+              undefined,
+              coreMissingTables ? { force: false } : undefined
+            );
+          }
         }
 
         const extraExamItem = reg.packs.find((p) => p.pack_id === EXTRA_EXAM_PACK_ID);
@@ -71,13 +86,18 @@ export async function runPackBootstrapFlow(deps: {
             deps.database.punctuation_drills.count(),
             deps.database.dictation_drills.count(),
           ]);
+          const missingExamRows = punctCount === 0 || dictCount === 0;
           if (
             !installedExam ||
             installedExam.version !== extraExamItem.version ||
-            punctCount === 0 ||
-            dictCount === 0
+            missingExamRows
           ) {
-            await deps.installPackFn(extraExamItem, reg.base_url);
+            await deps.installPackFn(
+              extraExamItem,
+              reg.base_url,
+              undefined,
+              missingExamRows ? { force: true } : undefined
+            );
           }
         }
       } catch (bgErr) {
@@ -128,8 +148,8 @@ export function PackBootstrapProvider({ children }: { children: React.ReactNode 
       await runPackBootstrapFlow({
         database: db,
         fetchRegistryFn: () => fetchPackRegistry(),
-        installPackFn: (item, baseUrl, onProg) =>
-          installOrUpdatePack(db, item, baseUrl, onProg),
+        installPackFn: (item, baseUrl, onProg, options) =>
+          installOrUpdatePack(db, item, baseUrl, onProg, fetch, options),
         rebuildIndexFn: () => rebuildLexiconIndex(db),
         onReady: () => setReady(true),
         onRegistry: (reg) => setRegistry(reg),

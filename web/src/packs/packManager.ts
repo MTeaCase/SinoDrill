@@ -22,9 +22,207 @@ import type {
   SealGlyph,
   Sense,
   Sentence,
+  ShardDescriptor,
   TranslationDrill,
   Wordbook,
 } from '@/types/contracts';
+
+export function getCurrentAppVersion(): string {
+  return typeof __APP_VERSION__ === 'string' && __APP_VERSION__.trim()
+    ? __APP_VERSION__.trim()
+    : '1.3.8';
+}
+
+export function compareSemver(a: string, b: string): number {
+  const parse = (v: string) => {
+    const clean = v.trim().replace(/^v/i, '');
+    const [core, pre = ''] = clean.split('-', 2);
+    const nums = core.split('.').map((part) => {
+      const n = Number.parseInt(part, 10);
+      return Number.isFinite(n) ? n : 0;
+    });
+    return {
+      major: nums[0] ?? 0,
+      minor: nums[1] ?? 0,
+      patch: nums[2] ?? 0,
+      pre,
+    };
+  };
+  const pa = parse(a);
+  const pb = parse(b);
+  if (pa.major !== pb.major) return pa.major > pb.major ? 1 : -1;
+  if (pa.minor !== pb.minor) return pa.minor > pb.minor ? 1 : -1;
+  if (pa.patch !== pb.patch) return pa.patch > pb.patch ? 1 : -1;
+  if (!pa.pre && pb.pre) return 1;
+  if (pa.pre && !pb.pre) return -1;
+  if (pa.pre === pb.pre) return 0;
+  return pa.pre.localeCompare(pb.pre);
+}
+
+function assertCompatibleAppVersion(
+  minAppVersion: string | undefined,
+  appVersion: string,
+  packTitle: string
+): void {
+  const required = (minAppVersion ?? '').trim();
+  if (!required) return;
+  if (compareSemver(required, appVersion) > 0) {
+    throw new Error(
+      `资源包「${packTitle}」需要应用版本 v${required} 或更高，当前版本为 v${appVersion}，请先刷新更新应用后再安装。`
+    );
+  }
+}
+
+function inferShardKindFromFile(file: string): ShardDescriptor['kind'] | null {
+  const lower = file.toLowerCase();
+  if (lower.startsWith('wordbooks')) return 'wordbooks';
+  if (lower.startsWith('entries')) return 'entries';
+  if (lower.startsWith('sentences')) return 'sentences';
+  if (lower.startsWith('grammar_drills')) return 'grammar_drills';
+  if (lower.startsWith('passages')) return 'passages';
+  if (lower.startsWith('glyphs_seal')) return 'glyphs_seal';
+  if (lower.startsWith('punctuation_drills')) return 'punctuation_drills';
+  if (lower.startsWith('dictation_drills')) return 'dictation_drills';
+  if (lower.startsWith('translation_drills')) return 'translation_drills';
+  if (lower.startsWith('culture_drills')) return 'culture_drills';
+  return null;
+}
+
+function getExpectedCountForKind(
+  manifest: PackManifest,
+  kind: ShardDescriptor['kind'],
+  shardsOfKind: ShardDescriptor[]
+): number | null {
+  const hasAnyItemCount = shardsOfKind.some((s) => typeof s.item_count === 'number');
+  if (hasAnyItemCount) {
+    return shardsOfKind.reduce((sum, s) => sum + (s.item_count ?? 0), 0);
+  }
+  const counts = manifest.counts;
+  switch (kind) {
+    case 'wordbooks':
+      return counts.wordbooks;
+    case 'entries':
+      return counts.entries;
+    case 'sentences':
+      return counts.sentences;
+    case 'grammar_drills':
+      return counts.grammar_drills;
+    case 'passages':
+      return counts.passages;
+    case 'glyphs_seal':
+      return counts.seal_glyphs;
+    case 'punctuation_drills':
+      return counts.punctuation_drills ?? null;
+    case 'dictation_drills':
+      return counts.dictation_drills ?? null;
+    case 'translation_drills':
+      return counts.translation_drills ?? null;
+    case 'culture_drills':
+      return counts.culture_drills ?? null;
+    default:
+      return null;
+  }
+}
+
+async function countRowsForKind(
+  database: SinoDrillDB,
+  packId: string,
+  kind: ShardDescriptor['kind']
+): Promise<number | null> {
+  switch (kind) {
+    case 'wordbooks':
+      return database.wordbooks.where('pack_id').equals(packId).count();
+    case 'entries':
+      return database.entries.where('pack_id').equals(packId).count();
+    case 'sentences':
+      return database.sentences.where('pack_id').equals(packId).count();
+    case 'grammar_drills':
+      return database.grammar_drills.where('pack_id').equals(packId).count();
+    case 'passages':
+      return database.passages.where('pack_id').equals(packId).count();
+    case 'glyphs_seal':
+      return database.seal_glyphs.where('pack_id').equals(packId).count();
+    case 'punctuation_drills':
+      return database.punctuation_drills.where('pack_id').equals(packId).count();
+    case 'dictation_drills':
+      return database.dictation_drills.where('pack_id').equals(packId).count();
+    case 'translation_drills':
+      return database.translation_drills.where('pack_id').equals(packId).count();
+    case 'culture_drills':
+      return database.culture_drills.where('pack_id').equals(packId).count();
+    default:
+      return null;
+  }
+}
+
+async function clearRowsForKind(
+  database: SinoDrillDB,
+  packId: string,
+  kind: ShardDescriptor['kind']
+): Promise<void> {
+  switch (kind) {
+    case 'wordbooks':
+      await database.wordbooks.where('pack_id').equals(packId).delete();
+      return;
+    case 'entries':
+      await database.entries.where('pack_id').equals(packId).delete();
+      await database.senses.where('pack_id').equals(packId).delete();
+      await database.lexicon_index.where('pack_id').equals(packId).delete();
+      return;
+    case 'sentences':
+      await database.sentences.where('pack_id').equals(packId).delete();
+      return;
+    case 'grammar_drills':
+      await database.grammar_drills.where('pack_id').equals(packId).delete();
+      return;
+    case 'passages':
+      await database.passages.where('pack_id').equals(packId).delete();
+      return;
+    case 'glyphs_seal':
+      await database.seal_glyphs.where('pack_id').equals(packId).delete();
+      return;
+    case 'punctuation_drills':
+      await database.punctuation_drills.where('pack_id').equals(packId).delete();
+      return;
+    case 'dictation_drills':
+      await database.dictation_drills.where('pack_id').equals(packId).delete();
+      return;
+    case 'translation_drills':
+      await database.translation_drills.where('pack_id').equals(packId).delete();
+      return;
+    case 'culture_drills':
+      await database.culture_drills.where('pack_id').equals(packId).delete();
+      return;
+    default:
+      return;
+  }
+}
+
+async function rebuildLexiconIndexForPack(database: SinoDrillDB, packId: string): Promise<void> {
+  const [entries, sentences] = await Promise.all([
+    database.entries.where('pack_id').equals(packId).toArray(),
+    database.sentences.where('pack_id').equals(packId).toArray(),
+  ]);
+  const worksByEntryId = new Map<string, Set<string>>();
+  for (const sent of sentences) {
+    if (!sent.source?.work) continue;
+    let set = worksByEntryId.get(sent.entry_id);
+    if (!set) {
+      set = new Set<string>();
+      worksByEntryId.set(sent.entry_id, set);
+    }
+    set.add(sent.source.work);
+  }
+  await database.lexicon_index.where('pack_id').equals(packId).delete();
+  if (entries.length === 0) return;
+  const rows = entries.map((e) =>
+    buildLexiconIndexRecord(e, e.pack_id, Array.from(worksByEntryId.get(e.entry_id) ?? []))
+  );
+  const CHUNK = 1000;
+  for (let i = 0; i < rows.length; i += CHUNK) {
+    await database.lexicon_index.bulkPut(rows.slice(i, i + CHUNK));
+  }
+}
 
 export const EXTRA_DICT_PACK_ID = 'extra-shuowen-dict-v1';
 export const EXTRA_EXAM_PACK_ID = 'extra-exam-v1';
@@ -296,13 +494,25 @@ export interface InstallProgress {
   currentFile?: string;
 }
 
+export interface InstallPackOptions {
+  force?: boolean;
+  appVersion?: string;
+}
+
 export async function installOrUpdatePack(
   database: SinoDrillDB,
   registryItem: RegistryPackItem,
   baseUrl?: string,
   onProgress?: (p: InstallProgress) => void,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  options?: InstallPackOptions
 ): Promise<PackManifest> {
+  const appVersion = options?.appVersion?.trim() || getCurrentAppVersion();
+  const forceReload = Boolean(options?.force);
+
+  // Enforce min_app_version before touching network shards or local DB
+  assertCompatibleAppVersion(registryItem.min_app_version, appVersion, registryItem.title);
+
   const candidateBases = getPackBaseUrlsForItem(registryItem, baseUrl);
   let activeBase = candidateBases[0];
   let manifest: PackManifest | null = null;
@@ -335,6 +545,13 @@ export async function installOrUpdatePack(
     throw manifestError ?? new Error(`无法获取数据包清单（${registryItem.title}）`);
   }
 
+  // Re-verify min_app_version from verified manifest before applying any changes
+  assertCompatibleAppVersion(
+    manifest.min_app_version,
+    appVersion,
+    manifest.title || registryItem.title
+  );
+
   // Check dependencies
   if (manifest.dependencies.length > 0) {
     const installed = await database.installed_packs.toArray();
@@ -346,18 +563,65 @@ export async function installOrUpdatePack(
     }
   }
 
-  // Diff shards against locally installed shard hashes
+  // Plan shards to download & kinds to clear (supports hash diff, removed shards, missing tables, and force reload)
   const existingShards = await database.installed_shards
     .where('pack_id')
     .equals(manifest.pack_id)
     .toArray();
   const existingHashMap = new Map(existingShards.map((s) => [s.file, s.sha256]));
+  const manifestFileSet = new Set(manifest.shards.map((s) => s.file));
 
-  const changedShards = manifest.shards.filter(
-    (s) => existingHashMap.get(s.file)?.toLowerCase() !== s.sha256.toLowerCase()
-  );
+  const removedKinds = new Set<ShardDescriptor['kind']>();
+  for (const prev of existingShards) {
+    if (!manifestFileSet.has(prev.file)) {
+      const inferred = prev.kind ?? inferShardKindFromFile(prev.file);
+      if (inferred) {
+        removedKinds.add(inferred);
+      }
+    }
+  }
 
-  if (changedShards.length === 0) {
+  const shardsByKind = new Map<ShardDescriptor['kind'], ShardDescriptor[]>();
+  for (const s of manifest.shards) {
+    const arr = shardsByKind.get(s.kind) ?? [];
+    arr.push(s);
+    shardsByKind.set(s.kind, arr);
+  }
+
+  const affectedKinds = new Set<ShardDescriptor['kind']>();
+  if (forceReload) {
+    for (const kind of shardsByKind.keys()) {
+      affectedKinds.add(kind);
+    }
+  } else {
+    // Any shard hash mismatch marks its entire kind for clean reload so deleted rows cannot linger
+    for (const s of manifest.shards) {
+      if (existingHashMap.get(s.file)?.toLowerCase() !== s.sha256.toLowerCase()) {
+        affectedKinds.add(s.kind);
+      }
+    }
+    // Any removed shard whose kind still exists in the new manifest forces a clean reload of that kind
+    for (const removedKind of removedKinds) {
+      if (shardsByKind.has(removedKind)) {
+        affectedKinds.add(removedKind);
+      }
+    }
+    // Verify actual local row counts for every expected non-empty kind (bypass hash early-return if table is empty)
+    for (const [kind, kindShards] of shardsByKind.entries()) {
+      if (affectedKinds.has(kind)) continue;
+      const expectedCount = getExpectedCountForKind(manifest, kind, kindShards);
+      if (expectedCount === 0) continue;
+      const actualCount = await countRowsForKind(database, manifest.pack_id, kind);
+      if (actualCount === 0) {
+        affectedKinds.add(kind);
+      }
+    }
+  }
+
+  const shardsToDownload = manifest.shards.filter((s) => affectedKinds.has(s.kind));
+  const kindsToClear = new Set<ShardDescriptor['kind']>([...removedKinds, ...affectedKinds]);
+
+  if (!forceReload && shardsToDownload.length === 0 && removedKinds.size === 0) {
     await database.installed_packs.put({
       pack_id: manifest.pack_id,
       version: manifest.version,
@@ -373,7 +637,7 @@ export async function installOrUpdatePack(
   ];
 
   let completedCount = 0;
-  const downloadedPayloads = await mapConcurrent(changedShards, 3, async (shard) => {
+  const downloadedPayloads = await mapConcurrent(shardsToDownload, 3, async (shard) => {
     let parsed: unknown;
     let lastErr: Error | null = null;
     for (const baseCandidate of orderedBases) {
@@ -393,7 +657,7 @@ export async function installOrUpdatePack(
       packId: manifest!.pack_id,
       phase: 'downloading',
       completedShards: completedCount,
-      totalShards: changedShards.length,
+      totalShards: shardsToDownload.length,
       currentFile: shard.file,
     });
     return { shard, parsed };
@@ -402,8 +666,8 @@ export async function installOrUpdatePack(
   onProgress?.({
     packId: manifest.pack_id,
     phase: 'committing',
-    completedShards: changedShards.length,
-    totalShards: changedShards.length,
+    completedShards: shardsToDownload.length,
+    totalShards: shardsToDownload.length,
   });
 
   // Collect sentence source works upfront so lexicon_index includes textbook work tags
@@ -445,48 +709,9 @@ export async function installOrUpdatePack(
     async () => {
       const packId = manifest!.pack_id;
 
-      // Clear previous shards' content if this is a full/updated import for changed kinds
-      const kindsChanged = new Set(downloadedPayloads.map((p) => p.shard.kind));
-      if (kindsChanged.has('wordbooks')) {
-        await database.wordbooks.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('entries') && changedShards.length === manifest!.shards.length) {
-        await database.entries.where('pack_id').equals(packId).delete();
-        await database.senses.where('pack_id').equals(packId).delete();
-        await database.lexicon_index.where('pack_id').equals(packId).delete();
-      } else if (kindsChanged.has('entries')) {
-        // Partial shard update fallback cleanup
-        const existingIndexCount = await database.lexicon_index
-          .where('pack_id')
-          .equals(packId)
-          .count();
-        if (existingIndexCount === 0) {
-          await database.lexicon_index.where('pack_id').equals(packId).delete();
-        }
-      }
-      if (kindsChanged.has('sentences') && changedShards.length === manifest!.shards.length) {
-        await database.sentences.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('grammar_drills')) {
-        await database.grammar_drills.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('passages')) {
-        await database.passages.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('glyphs_seal')) {
-        await database.seal_glyphs.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('punctuation_drills')) {
-        await database.punctuation_drills.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('dictation_drills')) {
-        await database.dictation_drills.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('translation_drills')) {
-        await database.translation_drills.where('pack_id').equals(packId).delete();
-      }
-      if (kindsChanged.has('culture_drills')) {
-        await database.culture_drills.where('pack_id').equals(packId).delete();
+      // Clear every removed or changed kind cleanly before writing new rows
+      for (const kind of kindsToClear) {
+        await clearRowsForKind(database, packId, kind);
       }
 
       for (const { shard, parsed } of downloadedPayloads) {
@@ -568,10 +793,15 @@ export async function installOrUpdatePack(
         }
       }
 
+      if (kindsToClear.has('entries') || kindsToClear.has('sentences')) {
+        await rebuildLexiconIndexForPack(database, packId);
+      }
+
       const shardRecords: InstalledShard[] = manifest!.shards.map((s) => ({
         pack_id: packId,
         file: s.file,
         sha256: s.sha256,
+        kind: s.kind,
       }));
       await database.installed_shards.where('pack_id').equals(packId).delete();
       await database.installed_shards.bulkPut(shardRecords);

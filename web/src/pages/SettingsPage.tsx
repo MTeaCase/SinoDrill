@@ -30,6 +30,7 @@ import {
 } from '@/core/androidRelease';
 import { exportBackup, importBackup, type BackupImportMode } from '@/core/backup';
 import {
+  DEFAULT_SYNC_MAX_BYTES,
   generateSyncKey,
   getSyncApiBaseUrl,
   isValidSyncKey,
@@ -76,8 +77,40 @@ export function SettingsPage() {
   const [syncBusy, setSyncBusy] = useState(false);
   const [syncStatus, setSyncStatus] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [backupSizeBytes, setBackupSizeBytes] = useState<number | null>(null);
   const syncApiBaseUrl = getSyncApiBaseUrl();
   const syncKeyValid = isValidSyncKey(syncKey);
+
+  const senseCount = useLiveQuery(() => db.sense_states.count(), []) ?? 0;
+  const drillCount = useLiveQuery(() => db.drill_states.count(), []) ?? 0;
+  const logCount = useLiveQuery(() => db.review_logs.count(), []) ?? 0;
+
+  useEffect(() => {
+    let cancelled = false;
+    void exportBackup(db)
+      .then((payload) => {
+        if (cancelled) return;
+        const size = new TextEncoder().encode(JSON.stringify(payload)).byteLength;
+        setBackupSizeBytes(size);
+      })
+      .catch(() => {
+        if (!cancelled) setBackupSizeBytes(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [senseCount, drillCount, logCount, bookmarksCount, installedPacksCount, syncUpdatedAt, statusMessage]);
+
+  const formatBackupSize = (bytes: number): string => {
+    if (bytes < 1024) return '不足 1 KB';
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  };
+  const isBackupOverLimit = backupSizeBytes !== null && backupSizeBytes > DEFAULT_SYNC_MAX_BYTES;
+  const isBackupNearLimit =
+    backupSizeBytes !== null &&
+    !isBackupOverLimit &&
+    backupSizeBytes >= DEFAULT_SYNC_MAX_BYTES * 0.8;
 
   // Android release manifest state (fetched dynamically from app-version.json)
   const [androidRelease, setAndroidRelease] = useState<AndroidVersionManifest | null>(null);
@@ -221,12 +254,12 @@ export function SettingsPage() {
     setSyncError(null);
     setSyncStatus(null);
     try {
-      const res = await pushToCloud(db, { syncKey });
+      const res = await pushToCloud(db, { syncKey, forceOverwrite: true });
       setSyncEtag(res.etag);
       setSyncUpdatedAt(res.updatedAt);
       setSyncBackend(res.backend);
       setSyncStatus(
-        `已上传本地进度至云端（${Math.max(1, Math.round(res.sizeBytes / 1024))} KB）`
+        `已以本机进度强制覆盖云端（${Math.max(1, Math.round(res.sizeBytes / 1024))} KB）`
       );
     } catch (err) {
       setSyncError(err instanceof Error ? err.message : String(err));
@@ -685,7 +718,7 @@ export function SettingsPage() {
               style={{ borderRadius: 'var(--sd-radius-md)' }}
             >
               <RefreshCw className={`w-4 h-4 ${syncBusy ? 'animate-spin' : ''}`} />
-              立即双向云同步（拉取合并 → 回传）
+              立即双向云同步（自动合并冲突）
             </button>
 
             <div className="grid grid-cols-2 gap-2">
@@ -707,9 +740,31 @@ export function SettingsPage() {
                 style={{ borderRadius: 'var(--sd-radius-md)' }}
               >
                 <CloudUpload className="w-3.5 h-3.5" />
-                仅上传本地快照
+                强制覆盖云端
               </button>
             </div>
+
+            <div className="text-[11px] leading-relaxed text-[var(--sd-text-muted)] space-y-1 pt-0.5">
+              <p>
+                智能合并保留双端新增内容；若在另一台设备仍保留旧收藏，合并后可能重新出现。自动双向同步会校验版本并自动合并冲突，仅在确认要替换云端时使用「强制覆盖云端」。
+              </p>
+              {backupSizeBytes !== null && (
+                <p className="tabular-nums">
+                  当前备份估算体积：约 {formatBackupSize(backupSizeBytes)} / 2 MB 上限
+                </p>
+              )}
+            </div>
+
+            {isBackupOverLimit && (
+              <div className="p-2.5 text-xs bg-[var(--sd-error-bg)] text-[var(--sd-error)] rounded-lg">
+                当前备份已超过 2 MB 云同步上限，请改用下方「导出进度备份」离线保存。
+              </div>
+            )}
+            {isBackupNearLimit && (
+              <div className="p-2.5 text-xs bg-[var(--sd-warning-bg)] text-[var(--sd-warning)] rounded-lg">
+                当前备份已接近 2 MB 云同步上限，建议同时使用下方「导出进度备份」离线留存。
+              </div>
+            )}
           </div>
 
           {syncUpdatedAt && (
