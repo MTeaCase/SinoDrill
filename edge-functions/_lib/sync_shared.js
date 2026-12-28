@@ -472,53 +472,133 @@ async function signedR2Fetch(r2Config, method, objectKey, bodyBytes = null, extr
   });
 }
 
-export async function putSyncObject(context, keyInfo, payloadText, meta) {
+export class PreconditionFailedError extends Error {
+  constructor(
+    message = '云端版本不匹配，请先拉取合并后再重试同步。',
+    { reason = 'etag_mismatch' } = {}
+  ) {
+    super(message);
+    this.name = 'PreconditionFailedError';
+    this.status = 412;
+    this.reason = reason;
+  }
+}
+
+export function normalizeStrongEtag(etag) {
+  if (typeof etag !== 'string') return '';
+  const trimmed = etag.trim();
+  if (!trimmed) return '';
+  if (trimmed === '*') return '*';
+  const unweak = trimmed.replace(/^W\//i, '').trim();
+  if (!unweak) return '';
+  const inner = unweak.replace(/^"+|"+$/g, '');
+  return inner ? `"${inner}"` : '';
+}
+
+export function normalizeIfMatchHeader(raw) {
+  if (typeof raw !== 'string') return '';
+  const parts = raw
+    .split(',')
+    .map((p) => normalizeStrongEtag(p))
+    .filter(Boolean);
+  if (parts.length === 0) return '';
+  if (parts.includes('*')) return '*';
+  return parts.join(', ');
+}
+
+export async function putSyncObject(context, keyInfo, payloadText, meta, options = {}) {
   const backend = getEnvVar(context, 'SYNC_STORAGE_BACKEND', 'kv');
   const softMax = Number.parseInt(getEnvVar(context, 'SYNC_KV_SOFT_MAX_BYTES', '950000'), 10);
   const kv = resolveKVNamespace(context);
   const r2Config = resolveR2Config(context);
+  const ifMatch = normalizeIfMatchHeader(options.ifMatch || '');
+  const ifNoneMatch = (options.ifNoneMatch || '').trim();
+
+  const checkKvPreconditions = async () => {
+    if (!ifMatch && !ifNoneMatch) return;
+    const rawExisting = await kv.get(keyInfo.kvKey);
+    if (ifNoneMatch === '*') {
+      if (rawExisting) {
+        throw new PreconditionFailedError('云端备份已存在，请先拉取合并后再重试同步。', {
+          reason: 'already_exists',
+        });
+      }
+      return;
+    }
+    if (ifMatch) {
+      if (!rawExisting) {
+        throw new PreconditionFailedError('云端尚无匹配版本，请先拉取合并后再重试同步。', {
+          reason: 'etag_mismatch',
+        });
+      }
+      const parsedExisting = typeof rawExisting === 'string' ? JSON.parse(rawExisting) : rawExisting;
+      if (!etagMatches(ifMatch, parsedExisting?.etag)) {
+        throw new PreconditionFailedError('云端备份已被其他设备更新，请先拉取合并后再重试同步。', {
+          reason: 'etag_mismatch',
+        });
+      }
+    }
+  };
 
   const writeToR2 = async () => {
     if (!r2Config) {
       throw new Error('R2 存储后端未配置完整环境变量 (R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY)');
     }
     const bytes = encoder.encode(payloadText);
-    const res = await signedR2Fetch(r2Config, 'PUT', keyInfo.r2Key, bytes, {
+    const putHeaders = {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
       'x-amz-meta-sync-etag': meta.etag,
       'x-amz-meta-updated-at': meta.updated_at,
-    });
+    };
+    if (ifMatch) {
+      putHeaders['if-match'] = ifMatch;
+    }
+    if (ifNoneMatch) {
+      putHeaders['if-none-match'] = ifNoneMatch;
+    }
+    const res = await signedR2Fetch(r2Config, 'PUT', keyInfo.r2Key, bytes, putHeaders);
+    if (res.status === 412) {
+      throw new PreconditionFailedError(
+        ifNoneMatch === '*'
+          ? '云端备份已存在，请先拉取合并后再重试同步。'
+          : '云端备份已被其他设备更新，请先拉取合并后再重试同步。',
+        { reason: ifNoneMatch === '*' ? 'already_exists' : 'etag_mismatch' }
+      );
+    }
     if (!res.ok) {
       const errText = await res.text();
       throw new Error(`R2 PUT 失败 (${res.status}): ${errText.slice(0, 200)}`);
     }
+    return normalizeStrongEtag(res.headers.get('etag')) || meta.etag;
   };
 
   if (backend === 'r2') {
-    await writeToR2();
-    return 'r2';
+    const etag = await writeToR2();
+    return { backend: 'r2', etag };
   }
 
   if (!kv) {
     if (backend === 'kv_with_r2_fallback' && r2Config) {
-      await writeToR2();
-      return 'r2';
+      const etag = await writeToR2();
+      return { backend: 'r2', etag };
     }
     throw new Error('未检测到绑定的 EdgeOne KV 命名空间 (SYNC_KV_NAMESPACE)');
   }
 
+  await checkKvPreconditions();
+
   if (backend === 'kv_with_r2_fallback' && meta.size_bytes > softMax && r2Config) {
-    await writeToR2();
+    const etag = await writeToR2();
     const pointer = JSON.stringify({
       __storage: 'r2',
       objectKey: keyInfo.r2Key,
-      etag: meta.etag,
+      etag,
       updated_at: meta.updated_at,
       size_bytes: meta.size_bytes,
     });
     await kv.put(keyInfo.kvKey, pointer);
-    return 'r2';
+    return { backend: 'r2', etag };
   }
 
   const envelope = JSON.stringify({
@@ -531,19 +611,19 @@ export async function putSyncObject(context, keyInfo, payloadText, meta) {
 
   try {
     await kv.put(keyInfo.kvKey, envelope);
-    return 'kv';
+    return { backend: 'kv', etag: meta.etag };
   } catch (err) {
     if (backend === 'kv_with_r2_fallback' && r2Config) {
-      await writeToR2();
+      const etag = await writeToR2();
       const pointer = JSON.stringify({
         __storage: 'r2',
         objectKey: keyInfo.r2Key,
-        etag: meta.etag,
+        etag,
         updated_at: meta.updated_at,
         size_bytes: meta.size_bytes,
       });
       await kv.put(keyInfo.kvKey, pointer);
-      return 'r2';
+      return { backend: 'r2', etag };
     }
     throw err;
   }
@@ -567,13 +647,15 @@ export async function getSyncObject(context, keyInfo) {
       throw new Error(`R2 GET 失败 (${res.status}): ${errText.slice(0, 200)}`);
     }
     const payload = await res.text();
-    const headerEtag = res.headers.get('x-amz-meta-sync-etag');
+    const nativeEtag = normalizeStrongEtag(res.headers.get('etag'));
+    const headerEtag = normalizeStrongEtag(res.headers.get('x-amz-meta-sync-etag'));
     const headerUpdatedAt = res.headers.get('x-amz-meta-updated-at');
-    const computedEtag = fallbackMeta.etag || headerEtag || `"${(await sha256Hex(payload)).slice(0, 32)}"`;
+    const resolvedEtag =
+      nativeEtag || fallbackMeta.etag || headerEtag || `"${(await sha256Hex(payload)).slice(0, 32)}"`;
     return {
       backend: 'r2',
       payload,
-      etag: computedEtag,
+      etag: resolvedEtag,
       updated_at: fallbackMeta.updated_at || headerUpdatedAt || new Date().toISOString(),
     };
   };

@@ -1,9 +1,10 @@
 import {
-  etagMatches,
+  PreconditionFailedError,
   getEnvVar,
   getSyncObject,
   handlePreflight,
   jsonResponse,
+  normalizeIfMatchHeader,
   putSyncObject,
   resolveSyncKey,
   sha256Hex,
@@ -78,48 +79,73 @@ async function handlePush(context) {
       });
     }
 
-    const ifMatchHeader = (context.request.headers.get('If-Match') || '').trim();
-    if (ifMatchHeader) {
-      const existing = await getSyncObject(context, keyInfo);
-      if (!existing) {
-        return jsonResponse(context, 412, {
-          ok: false,
-          error: 'ETAG_MISMATCH',
-          message: '云端尚无匹配版本，请先拉取合并后再重试同步。',
-          current_etag: null,
-        });
-      }
-      if (!etagMatches(ifMatchHeader, existing.etag)) {
+    const rawIfMatch = (context.request.headers.get('If-Match') || '').trim();
+    const rawIfNoneMatch = (context.request.headers.get('If-None-Match') || '').trim();
+    if (rawIfMatch && rawIfNoneMatch) {
+      return jsonResponse(context, 400, {
+        ok: false,
+        error: 'CONFLICTING_PRECONDITIONS',
+        message: '不能同时指定 If-Match 与 If-None-Match 请求头。',
+      });
+    }
+    if (rawIfNoneMatch && rawIfNoneMatch !== '*') {
+      return jsonResponse(context, 400, {
+        ok: false,
+        error: 'UNSUPPORTED_IF_NONE_MATCH',
+        message: 'POST /api/sync/push 仅支持 If-None-Match: *。',
+      });
+    }
+    const ifMatch = normalizeIfMatchHeader(rawIfMatch);
+    const ifNoneMatch = rawIfNoneMatch;
+
+    const canonicalPayload = JSON.stringify(parsed);
+    const canonicalBytes = encoder.encode(canonicalPayload);
+    const contentHash = await sha256Hex(canonicalBytes);
+    const fallbackEtag = `"${contentHash.slice(0, 32)}"`;
+    const updatedAt = new Date().toISOString();
+
+    let result;
+    try {
+      result = await putSyncObject(
+        context,
+        keyInfo,
+        canonicalPayload,
+        {
+          etag: fallbackEtag,
+          updated_at: updatedAt,
+          size_bytes: canonicalBytes.byteLength,
+        },
+        { ifMatch, ifNoneMatch }
+      );
+    } catch (err) {
+      if (err instanceof PreconditionFailedError) {
+        let current = null;
+        try {
+          current = await getSyncObject(context, keyInfo);
+        } catch {
+          // Best-effort metadata fetch for conflict retry hints
+        }
+        const extraHeaders = {};
+        if (current?.etag) extraHeaders.ETag = current.etag;
+        if (current?.updated_at) extraHeaders['X-Sync-Updated-At'] = current.updated_at;
+        if (current?.backend) extraHeaders['X-Sync-Backend'] = current.backend;
         return jsonResponse(
           context,
           412,
           {
             ok: false,
             error: 'ETAG_MISMATCH',
-            message: '云端备份已被其他设备更新，请先拉取合并后再重试同步。',
-            current_etag: existing.etag,
-            updated_at: existing.updated_at,
+            message: err.message,
+            current_etag: current?.etag ?? null,
+            ...(current?.updated_at ? { updated_at: current.updated_at } : {}),
           },
-          {
-            ETag: existing.etag,
-            'X-Sync-Updated-At': existing.updated_at,
-            'X-Sync-Backend': existing.backend,
-          }
+          extraHeaders
         );
       }
+      throw err;
     }
 
-    const canonicalPayload = JSON.stringify(parsed);
-    const canonicalBytes = encoder.encode(canonicalPayload);
-    const contentHash = await sha256Hex(canonicalBytes);
-    const etag = `"${contentHash.slice(0, 32)}"`;
-    const updatedAt = new Date().toISOString();
-
-    const backend = await putSyncObject(context, keyInfo, canonicalPayload, {
-      etag,
-      updated_at: updatedAt,
-      size_bytes: canonicalBytes.byteLength,
-    });
+    const { backend, etag } = result;
 
     return jsonResponse(
       context,

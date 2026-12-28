@@ -662,7 +662,236 @@ async function main() {
     }
   }
 
-  console.log('[PASS] All 15 EdgeOne Sync Edge Function assertions passed.');
+  // 16. R2 atomic conditional writes (If-None-Match: * & If-Match) with zero GET-before-PUT race
+  {
+    const originalFetch = globalThis.fetch;
+    const crypto = await import('node:crypto');
+    const r2Objects = new Map();
+    const r2Trace = [];
+    const md5Tag = (text) => `"${crypto.createHash('md5').update(text, 'utf8').digest('hex')}"`;
+
+    globalThis.fetch = async (url, init = {}) => {
+      const target = String(url);
+      if (!target.includes('.r2.cloudflarestorage.com')) {
+        return originalFetch(url, init);
+      }
+      const method = (init.method || 'GET').toUpperCase();
+      const headers = new Headers(init.headers || {});
+      r2Trace.push({
+        method,
+        ifMatch: headers.get('if-match'),
+        ifNoneMatch: headers.get('if-none-match'),
+        auth: headers.get('authorization') || '',
+      });
+
+      if (method === 'PUT') {
+        const bodyText = new TextDecoder().decode(init.body);
+        const existing = r2Objects.get(target);
+        const ifNoneMatch = headers.get('if-none-match');
+        const ifMatch = headers.get('if-match');
+
+        if (ifNoneMatch === '*' && existing) {
+          return new Response('<Error><Code>PreconditionFailed</Code></Error>', { status: 412 });
+        }
+        if (ifMatch) {
+          if (!existing || (ifMatch !== '*' && existing.etag !== ifMatch)) {
+            return new Response('<Error><Code>PreconditionFailed</Code></Error>', { status: 412 });
+          }
+        }
+        const etag = md5Tag(bodyText);
+        r2Objects.set(target, {
+          body: bodyText,
+          etag,
+          updatedAt: headers.get('x-amz-meta-updated-at') || new Date().toISOString(),
+        });
+        return new Response('', { status: 200, headers: { ETag: etag } });
+      }
+
+      if (method === 'GET') {
+        const existing = r2Objects.get(target);
+        if (!existing) return new Response('Not Found', { status: 404 });
+        return new Response(existing.body, {
+          status: 200,
+          headers: {
+            ETag: existing.etag,
+            'x-amz-meta-sync-etag': '"legacy-sha256-meta-should-not-win"',
+            'x-amz-meta-updated-at': existing.updatedAt,
+          },
+        });
+      }
+
+      return new Response('Method Not Allowed', { status: 405 });
+    };
+
+    try {
+      const r2Env = {
+        SYNC_STORAGE_BACKEND: 'r2',
+        SYNC_MAX_BYTES: '2097152',
+        SYNC_ALLOWED_ORIGINS: 'https://sinodrill.zzlltt.xyz',
+        R2_ENDPOINT: 'https://example.r2.cloudflarestorage.com',
+        R2_BUCKET: 'sinodrill-assets',
+        R2_ACCESS_KEY_ID: 'key-id',
+        R2_SECRET_ACCESS_KEY: 'secret',
+      };
+      const atomicKey = 'SinoDrill_Test_SyncKey_R2_Atomic_2026_ZZ';
+
+      // 16a. Invalid precondition combinations -> 400
+      const bothRes = await pushHandler({
+        request: new Request('https://example.com/api/sync/push', {
+          method: 'POST',
+          headers: {
+            'X-Sync-Key': atomicKey,
+            'Content-Type': 'application/json',
+            'If-Match': '"abc"',
+            'If-None-Match': '*',
+          },
+          body: JSON.stringify(makeBackupPayload()),
+        }),
+        env: r2Env,
+      });
+      assert.equal(bothRes.status, 400);
+
+      const nonStarRes = await pushHandler({
+        request: new Request('https://example.com/api/sync/push', {
+          method: 'POST',
+          headers: {
+            'X-Sync-Key': atomicKey,
+            'Content-Type': 'application/json',
+            'If-None-Match': '"abc"',
+          },
+          body: JSON.stringify(makeBackupPayload()),
+        }),
+        env: r2Env,
+      });
+      assert.equal(nonStarRes.status, 400);
+
+      // 16b. Concurrent first-time create with If-None-Match: * -> exactly one 200 and one 412
+      r2Trace.length = 0;
+      const [c1, c2] = await Promise.all([
+        pushHandler({
+          request: new Request('https://example.com/api/sync/push', {
+            method: 'POST',
+            headers: {
+              'X-Sync-Key': atomicKey,
+              'Content-Type': 'application/json',
+              'If-None-Match': '*',
+            },
+            body: JSON.stringify(makeBackupPayload({ client_version: '1.3.5' })),
+          }),
+          env: r2Env,
+        }),
+        pushHandler({
+          request: new Request('https://example.com/api/sync/push', {
+            method: 'POST',
+            headers: {
+              'X-Sync-Key': atomicKey,
+              'Content-Type': 'application/json',
+              'If-None-Match': '*',
+            },
+            body: JSON.stringify(makeBackupPayload({ client_version: '1.3.7' })),
+          }),
+          env: r2Env,
+        }),
+      ]);
+      const statuses = [c1.status, c2.status].sort((a, b) => a - b);
+      assert.deepEqual(statuses, [200, 412]);
+      const winner = c1.status === 200 ? c1 : c2;
+      const loser = c1.status === 412 ? c1 : c2;
+      const v1Etag = winner.headers.get('ETag');
+      const loserBody = await loser.json();
+      assert.equal(loserBody.error, 'ETAG_MISMATCH');
+      assert.equal(loserBody.current_etag, v1Etag);
+      assert.doesNotMatch(JSON.stringify(loserBody), /<Error>|PreconditionFailed/);
+      // Both PUTs carried native if-none-match: * and were signed
+      const firstTwoPuts = r2Trace.filter((t) => t.method === 'PUT');
+      assert.equal(firstTwoPuts.length, 2);
+      assert.ok(firstTwoPuts.every((t) => t.ifNoneMatch === '*'));
+      assert.ok(firstTwoPuts.every((t) => t.auth.includes('if-none-match')));
+
+      // 16c. Pull returns native R2 ETag (not legacy x-amz-meta-sync-etag)
+      const pullNative = await pullHandler({
+        request: new Request('https://example.com/api/sync/pull', {
+          method: 'GET',
+          headers: { 'X-Sync-Key': atomicKey },
+        }),
+        env: r2Env,
+      });
+      assert.equal(pullNative.status, 200);
+      assert.equal(pullNative.headers.get('ETag'), v1Etag);
+
+      // 16d. Concurrent updates with the same If-Match -> exactly one 200 and one 412
+      r2Trace.length = 0;
+      const [u1, u2] = await Promise.all([
+        pushHandler({
+          request: new Request('https://example.com/api/sync/push', {
+            method: 'POST',
+            headers: {
+              'X-Sync-Key': atomicKey,
+              'Content-Type': 'application/json',
+              'If-Match': `W/${v1Etag}`,
+            },
+            body: JSON.stringify(makeBackupPayload({ client_version: '1.3.8' })),
+          }),
+          env: r2Env,
+        }),
+        pushHandler({
+          request: new Request('https://example.com/api/sync/push', {
+            method: 'POST',
+            headers: {
+              'X-Sync-Key': atomicKey,
+              'Content-Type': 'application/json',
+              'If-Match': v1Etag,
+            },
+            body: JSON.stringify(makeBackupPayload({ client_version: '1.3.9' })),
+          }),
+          env: r2Env,
+        }),
+      ]);
+      assert.deepEqual([u1.status, u2.status].sort((a, b) => a - b), [200, 412]);
+      const updatePuts = r2Trace.filter((t) => t.method === 'PUT');
+      assert.equal(updatePuts.length, 2);
+      assert.ok(updatePuts.every((t) => t.ifMatch === v1Etag));
+      assert.ok(updatePuts.every((t) => t.auth.includes('if-match')));
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+
+  // 17. KV backend If-None-Match: * conflict check
+  {
+    const createKey = 'SinoDrill_Test_SyncKey_KV_IfNoneMatch_2026';
+    const firstCreate = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: {
+          'X-Sync-Key': createKey,
+          'Content-Type': 'application/json',
+          'If-None-Match': '*',
+        },
+        body: JSON.stringify(makeBackupPayload()),
+      }),
+      env,
+    });
+    assert.equal(firstCreate.status, 200);
+    const secondCreate = await pushHandler({
+      request: new Request('https://example.com/api/sync/push', {
+        method: 'POST',
+        headers: {
+          'X-Sync-Key': createKey,
+          'Content-Type': 'application/json',
+          'If-None-Match': '*',
+        },
+        body: JSON.stringify(makeBackupPayload({ client_version: '1.3.8' })),
+      }),
+      env,
+    });
+    assert.equal(secondCreate.status, 412);
+    const body = await secondCreate.json();
+    assert.equal(body.error, 'ETAG_MISMATCH');
+    assert.equal(body.current_etag, firstCreate.headers.get('ETag'));
+  }
+
+  console.log('[PASS] All 17 EdgeOne Sync Edge Function assertions passed.');
 }
 
 main().catch((err) => {

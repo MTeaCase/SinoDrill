@@ -36,15 +36,36 @@ jobs:
           cache: "npm"
           cache-dependency-path: "web/package-lock.json"
 
-      - name: Install & Build Web PWA
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies & Typecheck
+        working-directory: web
+        run: |
+          npm ci
+          npx tsc -b
+
+      - name: Run Web Unit Tests
+        working-directory: web
+        run: npm test
+
+      - name: Run Sync Edge Function Tests
+        run: node deploy/scripts/test_sync_functions.mjs
+
+      - name: Validate Data Packs
+        run: |
+          python3 -c "import jsonschema" 2>/dev/null || python3 -m pip install --quiet jsonschema
+          python3 pipeline/scripts/validate_packs.py
+
+      - name: Build Web PWA
         working-directory: web
         env:
           VITE_PACK_BASE_URL: ${{ vars.PACK_BASE_URL }}
           VITE_SYNC_API_BASE_URL: ${{ vars.SYNC_API_BASE_URL }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          npm ci
-          npx tsc -b
           case "$PAGES_BASE_PATH" in
             "") BASE_NORM="/" ;;
             */) BASE_NORM="$PAGES_BASE_PATH" ;;
