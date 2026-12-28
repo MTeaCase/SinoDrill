@@ -85,7 +85,7 @@ class ReliabilityV138Test {
             exerciseMode = "context_choice",
             sentenceId = "sent_1",
             rating = rating,
-            stateBefore = FsrsCardState.NEW,
+            stateBefore = FsrsCardState.New,
             dueBefore = "2026-12-28T00:00:00Z",
             stabilityBefore = 0.0,
             difficultyBefore = 0.0,
