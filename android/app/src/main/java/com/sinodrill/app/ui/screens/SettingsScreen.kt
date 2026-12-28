@@ -672,6 +672,64 @@ fun SettingsScreenContent(
                     var syncKeyVisible by remember { mutableStateOf(false) }
                     val validKey = CloudSyncClient.isValidSyncKey(syncKeyDraft)
                     Text("跨端同步", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.textPrimary)
+                    Text(
+                        text = "智能合并会按并集保留两台设备的新增内容；若另一台设备仍留有旧收藏，合并后旧收藏可能会重新出现。",
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                        color = colors.textMuted
+                    )
+                    if (uiState.estimatedBackupBytes > 0L) {
+                        val maxBytes = CloudSyncClient.SYNC_MAX_BYTES
+                        val ratio = uiState.estimatedBackupBytes.toFloat() / maxBytes.toFloat()
+                        val overLimit = uiState.estimatedBackupBytes > maxBytes
+                        val nearLimit = ratio >= 0.75f
+                        val sizeText = if (uiState.estimatedBackupBytes >= 1024L * 1024L) {
+                            String.format(java.util.Locale.US, "%.2f MB", uiState.estimatedBackupBytes / (1024.0 * 1024.0))
+                        } else {
+                            "${maxOf(1L, uiState.estimatedBackupBytes / 1024L)} KB"
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(radii.sm),
+                            color = when {
+                                overLimit -> colors.errorBg
+                                nearLimit -> colors.warningBg
+                                else -> colors.surfaceVariant.copy(alpha = 0.65f)
+                            }
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 10.dp, vertical = 7.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = when {
+                                        overLimit -> "当前备份约 $sizeText，已超出云端 2 MB 上限"
+                                        nearLimit -> "当前备份约 $sizeText，接近云端 2 MB 上限"
+                                        else -> "当前备份约 $sizeText（云端上限 2 MB）"
+                                    },
+                                    fontSize = 11.sp,
+                                    color = when {
+                                        overLimit -> colors.error
+                                        nearLimit -> colors.warning
+                                        else -> colors.textSecondary
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                )
+                                if (nearLimit || overLimit) {
+                                    TextButton(onClick = onExportBackupClick) {
+                                        Text(
+                                            text = "本地备份",
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = if (overLimit) colors.error else colors.warning
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
                     OutlinedTextField(
                         value = syncKeyDraft,
                         onValueChange = { syncKeyDraft = it },

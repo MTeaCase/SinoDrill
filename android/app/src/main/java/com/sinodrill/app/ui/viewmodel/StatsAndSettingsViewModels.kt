@@ -431,6 +431,7 @@ data class SettingsUiState(
     val syncBusy: Boolean = false,
     val syncStatus: String? = null,
     val syncError: String? = null,
+    val estimatedBackupBytes: Long = 0L,
     val updateChecking: Boolean = false,
     val updateStatus: String? = null
 )
@@ -458,6 +459,22 @@ class SettingsViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(SettingsUiState())
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
+
+    init {
+        refreshEstimatedBackupSize()
+    }
+
+    fun refreshEstimatedBackupSize() {
+        viewModelScope.launch {
+            val sizeBytes = runCatching {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    val backup = backupManager.exportBackup()
+                    backupManager.encodeBackup(backup).toByteArray(Charsets.UTF_8).size.toLong()
+                }
+            }.getOrDefault(0L)
+            _uiState.value = _uiState.value.copy(estimatedBackupBytes = sizeBytes)
+        }
+    }
 
     fun setThemeStyle(style: ThemeStyle) {
         viewModelScope.launch {
@@ -547,7 +564,11 @@ class SettingsViewModel @Inject constructor(
 
     suspend fun buildExportBackupJson(): String {
         val backup = backupManager.exportBackup()
-        return backupManager.encodeBackup(backup)
+        val encoded = backupManager.encodeBackup(backup)
+        _uiState.value = _uiState.value.copy(
+            estimatedBackupBytes = encoded.toByteArray(Charsets.UTF_8).size.toLong()
+        )
+        return encoded
     }
 
     fun markExportSuccess() {
@@ -593,6 +614,7 @@ class SettingsViewModel @Inject constructor(
                     missingPackIds = summary.missingPackIds,
                     statusMessage = "导入成功（$modeLabel）：义项 ${summary.senseStatesCount} 条，语法题 ${summary.drillStatesCount} 条，日志 ${summary.reviewLogsCount} 条"
                 )
+                refreshEstimatedBackupSize()
             }.onFailure { err ->
                 _uiState.value = _uiState.value.copy(
                     errorMessage = err.message ?: "导入失败"
@@ -634,6 +656,7 @@ class SettingsViewModel @Inject constructor(
                     syncStatus = msg,
                     missingPackIds = res.summary?.missingPackIds ?: _uiState.value.missingPackIds
                 )
+                refreshEstimatedBackupSize()
             }.onFailure { err ->
                 _uiState.value = _uiState.value.copy(
                     syncBusy = false,
@@ -661,6 +684,7 @@ class SettingsViewModel @Inject constructor(
                     missingPackIds = (res as? PullResult.Merged)?.summary?.missingPackIds
                         ?: _uiState.value.missingPackIds
                 )
+                refreshEstimatedBackupSize()
             }.onFailure { err ->
                 _uiState.value = _uiState.value.copy(
                     syncBusy = false,
@@ -681,6 +705,7 @@ class SettingsViewModel @Inject constructor(
                     syncBusy = false,
                     syncStatus = "已上传本地进度至云端（${maxOf(1L, res.sizeBytes / 1024L)} KB）"
                 )
+                refreshEstimatedBackupSize()
             }.onFailure { err ->
                 _uiState.value = _uiState.value.copy(
                     syncBusy = false,

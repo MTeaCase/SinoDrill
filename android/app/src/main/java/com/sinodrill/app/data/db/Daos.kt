@@ -319,6 +319,39 @@ interface ContentDao {
 
     @Query("DELETE FROM lexicon_index WHERE packId = :packId")
     suspend fun deleteLexiconIndexByPack(packId: String)
+
+    @Query("SELECT COUNT(*) FROM wordbooks WHERE packId = :packId")
+    suspend fun countWordbooksByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM entries WHERE packId = :packId")
+    suspend fun countEntriesByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM sentences WHERE packId = :packId")
+    suspend fun countSentencesByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM grammar_drills WHERE packId = :packId")
+    suspend fun countGrammarDrillsByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM punctuation_drills WHERE packId = :packId")
+    suspend fun countPunctuationDrillsByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM dictation_drills WHERE packId = :packId")
+    suspend fun countDictationDrillsByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM translation_drills WHERE packId = :packId")
+    suspend fun countTranslationDrillsByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM culture_drills WHERE packId = :packId")
+    suspend fun countCultureDrillsByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM passages WHERE packId = :packId")
+    suspend fun countPassagesByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM seal_glyphs WHERE packId = :packId")
+    suspend fun countSealGlyphsByPack(packId: String): Int
+
+    @Query("SELECT COUNT(*) FROM lexicon_index WHERE packId = :packId")
+    suspend fun countLexiconIndexByPack(packId: String): Int
 }
 
 @Dao

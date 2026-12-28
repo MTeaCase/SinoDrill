@@ -82,6 +82,12 @@ data class CloudSyncResult(
     }
 }
 
+class SyncConflictException(
+    val serverEtag: String?,
+    val serverUpdatedAt: String?,
+    message: String
+) : RuntimeException(message)
+
 @Singleton
 class CloudSyncClient @Inject constructor(
     private val okHttpClient: OkHttpClient,
@@ -92,6 +98,8 @@ class CloudSyncClient @Inject constructor(
     companion object {
         private val SYNC_KEY_REGEX = Regex("^[A-Za-z0-9_-]{24,128}$")
         private const val ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+        const val MAX_CONFLICT_RETRIES = 2
+        const val SYNC_MAX_BYTES = 2L * 1024L * 1024L
 
         fun isValidSyncKey(key: String): Boolean = SYNC_KEY_REGEX.matches(key.trim())
 
@@ -149,6 +157,13 @@ class CloudSyncClient @Inject constructor(
     }
 
     suspend fun pull(syncKey: String, overwriteSettings: Boolean = false): PullResult =
+        pullInternal(syncKey = syncKey, overwriteSettings = overwriteSettings, skipIfNoneMatch = false)
+
+    private suspend fun pullInternal(
+        syncKey: String,
+        overwriteSettings: Boolean,
+        skipIfNoneMatch: Boolean
+    ): PullResult =
         withContext(Dispatchers.IO) {
             val cleanKey = syncKey.trim()
             require(isValidSyncKey(cleanKey)) {
@@ -159,7 +174,7 @@ class CloudSyncClient @Inject constructor(
                 .url("$baseUrl/api/sync/pull")
                 .header("X-Sync-Key", cleanKey)
                 .get()
-            if (!prefs.syncEtag.isNullOrBlank()) {
+            if (!skipIfNoneMatch && !prefs.syncEtag.isNullOrBlank()) {
                 reqBuilder.header("If-None-Match", prefs.syncEtag)
             }
 
@@ -203,20 +218,55 @@ class CloudSyncClient @Inject constructor(
             }
         }
 
-    suspend fun push(syncKey: String): PushResult = withContext(Dispatchers.IO) {
+    suspend fun push(
+        syncKey: String,
+        expectedEtag: String? = null,
+        expectAbsent: Boolean = false,
+        forceOverwrite: Boolean = false
+    ): PushResult = withContext(Dispatchers.IO) {
         val cleanKey = syncKey.trim()
         require(isValidSyncKey(cleanKey)) {
             "跨端同步口令格式无效：需为 24–128 位字母、数字、下划线或连字符"
         }
         val payload = backupManager.exportBackup()
         val bodyJson = backupManager.encodeBackup(payload)
-        val req = Request.Builder()
+        val bodyBytes = bodyJson.toByteArray(Charsets.UTF_8)
+        if (bodyBytes.size.toLong() > SYNC_MAX_BYTES) {
+            error("备份体积超过云端 2 MB 上限，请先导出本地备份文件")
+        }
+
+        val reqBuilder = Request.Builder()
             .url("$baseUrl/api/sync/push")
             .header("X-Sync-Key", cleanKey)
-            .post(bodyJson.toRequestBody("application/json; charset=utf-8".toMediaType()))
+        if (!forceOverwrite) {
+            when {
+                expectAbsent -> reqBuilder.header("If-None-Match", "*")
+                !expectedEtag.isNullOrBlank() -> reqBuilder.header("If-Match", expectedEtag)
+                else -> {
+                    val savedEtag = preferences.getCurrentSettings().syncEtag
+                    if (!savedEtag.isNullOrBlank()) {
+                        reqBuilder.header("If-Match", savedEtag)
+                    } else {
+                        reqBuilder.header("If-None-Match", "*")
+                    }
+                }
+            }
+        }
+        val req = reqBuilder
+            .post(bodyBytes.toRequestBody("application/json; charset=utf-8".toMediaType()))
             .build()
 
         okHttpClient.newCall(req).execute().use { res ->
+            if (res.code == 412) {
+                throw SyncConflictException(
+                    serverEtag = res.header("ETag"),
+                    serverUpdatedAt = res.header("X-Sync-Updated-At"),
+                    message = "云端进度已被其他设备更新，请重新拉取合并后重试"
+                )
+            }
+            if (res.code == 413) {
+                error("备份体积超过云端 2 MB 上限，请先导出本地备份文件")
+            }
             if (!res.isSuccessful) {
                 error("云端推送失败 (${res.code})")
             }
@@ -237,71 +287,95 @@ class CloudSyncClient @Inject constructor(
             PushResult(
                 updatedAt = updatedAt,
                 etag = etag,
-                sizeBytes = parsed?.size_bytes ?: bodyJson.toByteArray().size.toLong(),
+                sizeBytes = parsed?.size_bytes ?: bodyBytes.size.toLong(),
                 backend = backend
             )
         }
     }
 
     suspend fun sync(syncKey: String, overwriteSettings: Boolean = false): CloudSyncResult {
-        return when (val pullRes = pull(syncKey, overwriteSettings)) {
-            is PullResult.NotFound -> {
-                val pushRes = push(syncKey)
-                CloudSyncResult(
-                    action = CloudSyncResult.Action.PUSHED_INITIAL,
-                    etag = pushRes.etag,
-                    updatedAt = pushRes.updatedAt,
-                    backend = pushRes.backend
-                )
-            }
-            is PullResult.NotModified -> {
-                val localBackup = backupManager.exportBackup()
-                val localHash = computeStateHash(localBackup)
-                val storedHash = preferences.getCurrentSettings().syncContentHash
-                if (storedHash != null && storedHash == localHash) {
-                    CloudSyncResult(
-                        action = CloudSyncResult.Action.UP_TO_DATE,
-                        etag = pullRes.etag,
-                        updatedAt = pullRes.updatedAt,
-                        backend = pullRes.backend
-                    )
-                } else {
-                    val pushRes = push(syncKey)
-                    CloudSyncResult(
-                        action = CloudSyncResult.Action.PUSHED_LOCAL_CHANGES,
-                        etag = pushRes.etag,
-                        updatedAt = pushRes.updatedAt,
-                        backend = pushRes.backend
-                    )
+        var skipIfNoneMatch = false
+        for (attempt in 0..MAX_CONFLICT_RETRIES) {
+            try {
+                return when (val pullRes = pullInternal(syncKey, overwriteSettings, skipIfNoneMatch)) {
+                    is PullResult.NotFound -> {
+                        val pushRes = push(
+                            syncKey = syncKey,
+                            expectedEtag = null,
+                            expectAbsent = true
+                        )
+                        CloudSyncResult(
+                            action = CloudSyncResult.Action.PUSHED_INITIAL,
+                            etag = pushRes.etag,
+                            updatedAt = pushRes.updatedAt,
+                            backend = pushRes.backend
+                        )
+                    }
+                    is PullResult.NotModified -> {
+                        val localBackup = backupManager.exportBackup()
+                        val localHash = computeStateHash(localBackup)
+                        val storedHash = preferences.getCurrentSettings().syncContentHash
+                        if (storedHash != null && storedHash == localHash) {
+                            CloudSyncResult(
+                                action = CloudSyncResult.Action.UP_TO_DATE,
+                                etag = pullRes.etag,
+                                updatedAt = pullRes.updatedAt,
+                                backend = pullRes.backend
+                            )
+                        } else {
+                            val pushRes = push(
+                                syncKey = syncKey,
+                                expectedEtag = pullRes.etag,
+                                expectAbsent = pullRes.etag.isNullOrBlank()
+                            )
+                            CloudSyncResult(
+                                action = CloudSyncResult.Action.PUSHED_LOCAL_CHANGES,
+                                etag = pushRes.etag,
+                                updatedAt = pushRes.updatedAt,
+                                backend = pushRes.backend
+                            )
+                        }
+                    }
+                    is PullResult.Merged -> {
+                        val mergedLocal = backupManager.exportBackup()
+                        val mergedConvergenceHash = computeProgressAndSettingsHash(mergedLocal, json)
+                        val remoteConvergenceHash = computeProgressAndSettingsHash(pullRes.remoteBackup, json)
+                        if (mergedConvergenceHash == remoteConvergenceHash) {
+                            preferences.saveSyncRemoteMeta(
+                                contentHash = computeStateHash(mergedLocal),
+                                updateContentHash = true
+                            )
+                            CloudSyncResult(
+                                action = CloudSyncResult.Action.PULLED_ONLY,
+                                etag = pullRes.etag,
+                                updatedAt = pullRes.updatedAt,
+                                backend = pullRes.backend,
+                                summary = pullRes.summary
+                            )
+                        } else {
+                            val pushRes = push(
+                                syncKey = syncKey,
+                                expectedEtag = pullRes.etag,
+                                expectAbsent = pullRes.etag.isNullOrBlank()
+                            )
+                            CloudSyncResult(
+                                action = CloudSyncResult.Action.MERGED_AND_PUSHED,
+                                etag = pushRes.etag,
+                                updatedAt = pushRes.updatedAt,
+                                backend = pushRes.backend,
+                                summary = pullRes.summary
+                            )
+                        }
+                    }
                 }
-            }
-            is PullResult.Merged -> {
-                val mergedLocal = backupManager.exportBackup()
-                val mergedConvergenceHash = computeProgressAndSettingsHash(mergedLocal, json)
-                val remoteConvergenceHash = computeProgressAndSettingsHash(pullRes.remoteBackup, json)
-                if (mergedConvergenceHash == remoteConvergenceHash) {
-                    preferences.saveSyncRemoteMeta(
-                        contentHash = computeStateHash(mergedLocal),
-                        updateContentHash = true
-                    )
-                    CloudSyncResult(
-                        action = CloudSyncResult.Action.PULLED_ONLY,
-                        etag = pullRes.etag,
-                        updatedAt = pullRes.updatedAt,
-                        backend = pullRes.backend,
-                        summary = pullRes.summary
-                    )
-                } else {
-                    val pushRes = push(syncKey)
-                    CloudSyncResult(
-                        action = CloudSyncResult.Action.MERGED_AND_PUSHED,
-                        etag = pushRes.etag,
-                        updatedAt = pushRes.updatedAt,
-                        backend = pushRes.backend,
-                        summary = pullRes.summary
-                    )
+            } catch (_: SyncConflictException) {
+                if (attempt >= MAX_CONFLICT_RETRIES) {
+                    error("云端进度并发冲突，已保留本机数据，请稍后重试同步")
                 }
+                // Re-pull fresh remote snapshot without If-None-Match so we actually fetch the concurrent update
+                skipIfNoneMatch = true
             }
         }
+        error("云端进度并发冲突，已保留本机数据，请稍后重试同步")
     }
 }

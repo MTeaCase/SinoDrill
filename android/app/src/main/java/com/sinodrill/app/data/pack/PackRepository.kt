@@ -114,6 +114,36 @@ class PackRepository @Inject constructor(
                     uri.host?.lowercase(java.util.Locale.US) in ALLOWED_PACK_HOSTS
             }.getOrDefault(false)
         }
+
+        fun compareSemVer(a: String, b: String): Int {
+            fun parse(v: String): List<Int> = v.trim()
+                .removePrefix("v")
+                .removePrefix("V")
+                .substringBefore("-")
+                .substringBefore("+")
+                .split(".")
+                .map { it.toIntOrNull() ?: 0 }
+            val pa = parse(a)
+            val pb = parse(b)
+            val maxLen = maxOf(pa.size, pb.size, 3)
+            for (i in 0 until maxLen) {
+                val ai = pa.getOrElse(i) { 0 }
+                val bi = pb.getOrElse(i) { 0 }
+                if (ai != bi) return ai.compareTo(bi)
+            }
+            return 0
+        }
+
+        fun checkMinAppVersion(
+            minAppVersion: String,
+            currentAppVersion: String = BuildConfig.VERSION_NAME
+        ) {
+            val required = minAppVersion.trim()
+            if (required.isEmpty()) return
+            require(compareSemVer(currentAppVersion, required) >= 0) {
+                "该数据包需要应用版本 $required 及以上（当前为 $currentAppVersion），请先更新应用后再安装"
+            }
+        }
     }
 
     private fun resolveSafeChild(rootDir: File, relativeName: String): File {
@@ -166,12 +196,15 @@ class PackRepository @Inject constructor(
         val coreItem = registry.packs.firstOrNull { it.packId == "core-exam-v1" }
             ?: error("registry.json 缺少 core-exam-v1")
         val existing = contentDao.getInstalledPack("core-exam-v1")
-        if (existing != null && existing.version == coreItem.version) {
+        val coreMissingRows = contentDao.countWordbooksByPack("core-exam-v1") == 0 ||
+            contentDao.countEntriesByPack("core-exam-v1") == 0 ||
+            contentDao.countSentencesByPack("core-exam-v1") == 0
+        if (existing != null && existing.version == coreItem.version && !coreMissingRows) {
             if (contentDao.countLexiconIndex() == 0) {
                 rebuildLexiconIndexFromDatabase()
             }
         } else {
-            installPackFromAssets(coreItem, verifySha256 = true, onProgress = onProgress)
+            installPackFromAssets(coreItem, verifySha256 = true, force = coreMissingRows, onProgress = onProgress)
         }
 
         // v1.2+: auto-import any additional bundled packs (e.g. extra-exam-v1) if bundled in APK assets
@@ -179,13 +212,113 @@ class PackRepository @Inject constructor(
             if (!bundledItem.bundled || bundledItem.packId == "core-exam-v1") continue
             if (!hasLocalDevPackAsset(bundledItem.packId)) continue
             val existingExtra = contentDao.getInstalledPack(bundledItem.packId)
-            val needsPunctBackfill = bundledItem.packId == "extra-exam-v1" &&
-                contentDao.getAllPunctuationDrills().isEmpty()
-            if (existingExtra == null || existingExtra.version != bundledItem.version || needsPunctBackfill) {
-                installPackFromAssets(bundledItem, verifySha256 = true, onProgress = onProgress)
+            val missingExpectedRows = hasMissingPreviewKinds(bundledItem)
+            if (existingExtra == null || existingExtra.version != bundledItem.version || missingExpectedRows) {
+                installPackFromAssets(
+                    registryItem = bundledItem,
+                    verifySha256 = true,
+                    force = missingExpectedRows,
+                    onProgress = onProgress
+                )
             }
         }
         WidgetRefreshHelper.refreshAsync(context)
+    }
+
+    private suspend fun countRowsForKind(packId: String, kind: String): Int = when (kind) {
+        "wordbooks" -> contentDao.countWordbooksByPack(packId)
+        "entries" -> contentDao.countEntriesByPack(packId)
+        "sentences" -> contentDao.countSentencesByPack(packId)
+        "grammar_drills" -> contentDao.countGrammarDrillsByPack(packId)
+        "punctuation_drills" -> contentDao.countPunctuationDrillsByPack(packId)
+        "dictation_drills" -> contentDao.countDictationDrillsByPack(packId)
+        "translation_drills" -> contentDao.countTranslationDrillsByPack(packId)
+        "culture_drills" -> contentDao.countCultureDrillsByPack(packId)
+        "passages" -> contentDao.countPassagesByPack(packId)
+        "glyphs_seal" -> contentDao.countSealGlyphsByPack(packId)
+        else -> 0
+    }
+
+    private suspend fun deleteRowsForKind(packId: String, kind: String) {
+        when (kind) {
+            "wordbooks" -> contentDao.deleteWordbooksByPack(packId)
+            "entries" -> {
+                val db = database.openHelper.writableDatabase
+                db.execSQL(
+                    "DELETE FROM lexicon_fts WHERE entryId IN (SELECT entryId FROM lexicon_index WHERE packId = ?)",
+                    arrayOf(packId)
+                )
+                contentDao.deleteLexiconIndexByPack(packId)
+                contentDao.deleteEntriesByPack(packId)
+                contentDao.deleteSensesByPack(packId)
+            }
+            "sentences" -> contentDao.deleteSentencesByPack(packId)
+            "grammar_drills" -> contentDao.deleteGrammarDrillsByPack(packId)
+            "punctuation_drills" -> contentDao.deletePunctuationDrillsByPack(packId)
+            "dictation_drills" -> contentDao.deleteDictationDrillsByPack(packId)
+            "translation_drills" -> contentDao.deleteTranslationDrillsByPack(packId)
+            "culture_drills" -> contentDao.deleteCultureDrillsByPack(packId)
+            "passages" -> contentDao.deletePassagesByPack(packId)
+            "glyphs_seal" -> contentDao.deleteSealGlyphsByPack(packId)
+        }
+    }
+
+    private fun expectedCountForKind(counts: com.sinodrill.app.core.model.PackCounts, kind: String): Int =
+        when (kind) {
+            "wordbooks" -> counts.wordbooks
+            "entries" -> counts.entries
+            "sentences" -> counts.sentences
+            "grammar_drills" -> counts.grammarDrills
+            "punctuation_drills" -> counts.punctuationDrills
+            "dictation_drills" -> counts.dictationDrills
+            "translation_drills" -> counts.translationDrills
+            "culture_drills" -> counts.cultureDrills
+            "passages" -> counts.passages
+            "glyphs_seal" -> counts.sealGlyphs
+            else -> 0
+        }
+
+    private suspend fun hasMissingPreviewKinds(item: RegistryPackItem): Boolean {
+        val cp = item.countsPreview
+        val packId = item.packId
+        if (cp != null) {
+            if (cp.wordbooks > 0 && contentDao.countWordbooksByPack(packId) == 0) return true
+            if (cp.entries > 0 && contentDao.countEntriesByPack(packId) == 0) return true
+            if (cp.sentences > 0 && contentDao.countSentencesByPack(packId) == 0) return true
+            if (cp.grammarDrills > 0 && contentDao.countGrammarDrillsByPack(packId) == 0) return true
+            if (cp.punctuationDrills > 0 && contentDao.countPunctuationDrillsByPack(packId) == 0) return true
+            if (cp.dictationDrills > 0 && contentDao.countDictationDrillsByPack(packId) == 0) return true
+            if (cp.translationDrills > 0 && contentDao.countTranslationDrillsByPack(packId) == 0) return true
+            if (cp.cultureDrills > 0 && contentDao.countCultureDrillsByPack(packId) == 0) return true
+            if (cp.passages > 0 && contentDao.countPassagesByPack(packId) == 0) return true
+            if (cp.sealGlyphs > 0 && contentDao.countSealGlyphsByPack(packId) == 0) return true
+        }
+        val installedShards = contentDao.getInstalledShards(packId)
+        for (kind in installedShards.map { it.kind }.distinct()) {
+            if (kind in setOf(
+                    "wordbooks", "entries", "sentences", "grammar_drills",
+                    "punctuation_drills", "dictation_drills", "translation_drills",
+                    "culture_drills", "passages", "glyphs_seal"
+                ) && countRowsForKind(packId, kind) == 0
+            ) {
+                return true
+            }
+        }
+        return false
+    }
+
+    private suspend fun detectMissingShardKinds(packId: String, manifest: PackManifest): Set<String> {
+        val missing = LinkedHashSet<String>()
+        for (kind in manifest.shards.map { it.kind }.distinct()) {
+            val expected = expectedCountForKind(manifest.counts, kind)
+            val actual = countRowsForKind(packId, kind)
+            if (expected > 0 && actual == 0) {
+                missing.add(kind)
+            } else if (expected == 0 && actual == 0 && manifest.shards.any { it.kind == kind && (it.itemCount ?: 0) > 0 }) {
+                missing.add(kind)
+            }
+        }
+        return missing
     }
 
     suspend fun rebuildLexiconIndexFromDatabase() = withContext(Dispatchers.IO) {
@@ -221,9 +354,12 @@ class PackRepository @Inject constructor(
     suspend fun installPackFromAssets(
         registryItem: RegistryPackItem,
         verifySha256: Boolean = true,
+        force: Boolean = false,
+        appVersion: String = BuildConfig.VERSION_NAME,
         onProgress: (PackInstallProgress) -> Unit = {}
     ) = withContext(Dispatchers.IO) {
         val packId = validatePackId(registryItem.packId)
+        checkMinAppVersion(registryItem.minAppVersion, appVersion)
         val manifestRel = validateRelativePath(registryItem.manifestUrl)
         val manifestAssetPath = "packs/$manifestRel"
         onProgress(PackInstallProgress(packId, "manifest", 0, 1, "manifest.json"))
@@ -236,14 +372,25 @@ class PackRepository @Inject constructor(
             )
         }
         val manifest = json.decodeFromString<PackManifest>(manifestBytes.toString(Charsets.UTF_8))
+        checkMinAppVersion(manifest.minAppVersion, appVersion)
         checkDependencies(manifest)
 
-        val existingHashes = contentDao.getInstalledShards(packId).associate { it.file to it.sha256 }
-        val changedShards = manifest.shards.filter {
-            !existingHashes[it.file].equals(it.sha256, ignoreCase = true)
+        val existingShards = contentDao.getInstalledShards(packId)
+        val existingHashes = existingShards.associate { it.file to it.sha256 }
+        val newFiles = manifest.shards.map { it.file }.toHashSet()
+        val newKinds = manifest.shards.map { it.kind }.toHashSet()
+        val removedShards = existingShards.filter { it.file !in newFiles }
+        val removedKinds = removedShards.map { it.kind }.toHashSet()
+        val missingKinds = detectMissingShardKinds(packId, manifest)
+        val kindsNeedingFullReload = if (force) newKinds else (missingKinds + (removedKinds intersect newKinds))
+
+        val changedShards = manifest.shards.filter { shard ->
+            force ||
+                shard.kind in kindsNeedingFullReload ||
+                !existingHashes[shard.file].equals(shard.sha256, ignoreCase = true)
         }
 
-        if (changedShards.isEmpty()) {
+        if (changedShards.isEmpty() && removedKinds.isEmpty()) {
             contentDao.upsertInstalledPack(
                 InstalledPackEntity(
                     packId = packId,
@@ -290,7 +437,13 @@ class PackRepository @Inject constructor(
                 shard to stagedFile
             }
 
-            commitPackShards(manifest, changedShards.size == manifest.shards.size, stagedPayloads)
+            commitPackShards(
+                manifest = manifest,
+                isFullReplace = force || changedShards.size == manifest.shards.size,
+                payloads = stagedPayloads,
+                removedKindsToClear = removedKinds - newKinds,
+                reloadedKindsToClear = kindsNeedingFullReload
+            )
         } finally {
             stagingDir.deleteRecursively()
         }
@@ -299,9 +452,12 @@ class PackRepository @Inject constructor(
     suspend fun installPackFromRemote(
         registryItem: RegistryPackItem,
         baseUrl: String? = null,
+        force: Boolean = false,
+        appVersion: String = BuildConfig.VERSION_NAME,
         onProgress: (PackInstallProgress) -> Unit = {}
     ) = withContext(Dispatchers.IO) {
         val packId = validatePackId(registryItem.packId)
+        checkMinAppVersion(registryItem.minAppVersion, appVersion)
         val manifestRel = validateRelativePath(registryItem.manifestUrl)
         val bases = candidatePackBaseUrls(baseUrl)
         var lastError: Throwable? = null
@@ -318,14 +474,25 @@ class PackRepository @Inject constructor(
 
                 val manifestBytes = downloadAndVerifyBytes(manifestUrl, registryItem.manifestSha256)
                 val manifest = json.decodeFromString<PackManifest>(manifestBytes.toString(Charsets.UTF_8))
+                checkMinAppVersion(manifest.minAppVersion, appVersion)
                 checkDependencies(manifest)
 
-                val existingHashes = contentDao.getInstalledShards(packId).associate { it.file to it.sha256 }
-                val changedShards = manifest.shards.filter {
-                    !existingHashes[it.file].equals(it.sha256, ignoreCase = true)
+                val existingShards = contentDao.getInstalledShards(packId)
+                val existingHashes = existingShards.associate { it.file to it.sha256 }
+                val newFiles = manifest.shards.map { it.file }.toHashSet()
+                val newKinds = manifest.shards.map { it.kind }.toHashSet()
+                val removedShards = existingShards.filter { it.file !in newFiles }
+                val removedKinds = removedShards.map { it.kind }.toHashSet()
+                val missingKinds = detectMissingShardKinds(packId, manifest)
+                val kindsNeedingFullReload = if (force) newKinds else (missingKinds + (removedKinds intersect newKinds))
+
+                val changedShards = manifest.shards.filter { shard ->
+                    force ||
+                        shard.kind in kindsNeedingFullReload ||
+                        !existingHashes[shard.file].equals(shard.sha256, ignoreCase = true)
                 }
 
-                if (changedShards.isEmpty()) {
+                if (changedShards.isEmpty() && removedKinds.isEmpty()) {
                     contentDao.upsertInstalledPack(
                         InstalledPackEntity(
                             packId = packId,
@@ -371,7 +538,13 @@ class PackRepository @Inject constructor(
                         totalShards = changedShards.size
                     )
                 )
-                commitPackShards(manifest, changedShards.size == manifest.shards.size, payloads)
+                commitPackShards(
+                    manifest = manifest,
+                    isFullReplace = force || changedShards.size == manifest.shards.size,
+                    payloads = payloads,
+                    removedKindsToClear = removedKinds - newKinds,
+                    reloadedKindsToClear = kindsNeedingFullReload
+                )
                 return@withContext
             } catch (t: Throwable) {
                 lastError = t
@@ -458,24 +631,27 @@ class PackRepository @Inject constructor(
     private suspend fun commitPackShards(
         manifest: PackManifest,
         isFullReplace: Boolean,
-        payloads: List<Pair<ShardDescriptor, File>>
+        payloads: List<Pair<ShardDescriptor, File>>,
+        removedKindsToClear: Set<String> = emptySet(),
+        reloadedKindsToClear: Set<String> = emptySet()
     ) {
         val packId = manifest.packId
         val changedKinds = payloads.map { it.first.kind }.toHashSet()
+        val fullClearKinds = changedKinds.filter {
+            it in reloadedKindsToClear || isFullReplace
+        }.toHashSet()
 
         database.withTransaction {
             val db = database.openHelper.writableDatabase
-            if ("wordbooks" in changedKinds) contentDao.deleteWordbooksByPack(packId)
-            if ("entries" in changedKinds && isFullReplace) {
-                db.execSQL(
-                    "DELETE FROM lexicon_fts WHERE entryId IN (SELECT entryId FROM lexicon_index WHERE packId = ?)",
-                    arrayOf(packId)
-                )
-                contentDao.deleteLexiconIndexByPack(packId)
-                contentDao.deleteEntriesByPack(packId)
-                contentDao.deleteSensesByPack(packId)
+            // Clear rows for kinds whose shards were completely removed in this upgrade
+            for (kind in removedKindsToClear) {
+                deleteRowsForKind(packId, kind)
             }
-            if ("sentences" in changedKinds && isFullReplace) {
+            if ("wordbooks" in changedKinds) contentDao.deleteWordbooksByPack(packId)
+            if ("entries" in changedKinds && ("entries" in fullClearKinds)) {
+                deleteRowsForKind(packId, "entries")
+            }
+            if ("sentences" in changedKinds && ("sentences" in fullClearKinds)) {
                 contentDao.deleteSentencesByPack(packId)
             }
             if ("grammar_drills" in changedKinds) contentDao.deleteGrammarDrillsByPack(packId)
@@ -486,11 +662,12 @@ class PackRepository @Inject constructor(
             if ("passages" in changedKinds) contentDao.deletePassagesByPack(packId)
             if ("glyphs_seal" in changedKinds) contentDao.deleteSealGlyphsByPack(packId)
 
-            for ((shard, shardFile) in payloads) {
+            val insertedByKind = mutableMapOf<String, Int>()
                 val rawJson = shardFile.readText(Charsets.UTF_8)
                 when (shard.kind) {
                     "wordbooks" -> {
                         val parsed = json.decodeFromString<WordbooksShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.wordbooks.size
                         if (parsed.wordbooks.isNotEmpty()) {
                             contentDao.upsertWordbooks(
                                 parsed.wordbooks.map { w ->
@@ -512,6 +689,7 @@ class PackRepository @Inject constructor(
                     }
                     "entries" -> {
                         val parsed = json.decodeFromString<EntriesShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.entries.size
                         val entryEntities = ArrayList<EntryEntity>(parsed.entries.size)
                         val senseEntities = ArrayList<SenseEntity>(parsed.entries.size * 2)
                         val lexiconRows = ArrayList<LexiconIndexEntity>(parsed.entries.size)
@@ -578,6 +756,7 @@ class PackRepository @Inject constructor(
                     }
                     "sentences" -> {
                         val parsed = json.decodeFromString<SentencesShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.sentences.size
                         parsed.sentences.map { s ->
                             SentenceEntity(
                                 sentenceId = s.sentenceId,
@@ -604,6 +783,7 @@ class PackRepository @Inject constructor(
                     }
                     "grammar_drills" -> {
                         val parsed = json.decodeFromString<GrammarDrillsShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.drills.size
                         parsed.drills.map { d ->
                             GrammarDrillEntity(
                                 drillId = d.drillId,
@@ -628,6 +808,7 @@ class PackRepository @Inject constructor(
                     }
                     "punctuation_drills" -> {
                         val parsed = json.decodeFromString<PunctuationDrillsShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.drills.size
                         parsed.drills.map { d ->
                             PunctuationDrillEntity(
                                 drillId = d.drillId,
@@ -655,6 +836,7 @@ class PackRepository @Inject constructor(
                     }
                     "dictation_drills" -> {
                         val parsed = json.decodeFromString<DictationDrillsShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.drills.size
                         parsed.drills.map { d ->
                             DictationDrillEntity(
                                 drillId = d.drillId,
@@ -680,6 +862,7 @@ class PackRepository @Inject constructor(
                     }
                     "translation_drills" -> {
                         val parsed = json.decodeFromString<TranslationDrillsShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.drills.size
                         parsed.drills.map { d ->
                             TranslationDrillEntity(
                                 drillId = d.drillId,
@@ -703,6 +886,7 @@ class PackRepository @Inject constructor(
                     }
                     "culture_drills" -> {
                         val parsed = json.decodeFromString<CultureDrillsShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.drills.size
                         parsed.drills.map { d ->
                             CultureDrillEntity(
                                 drillId = d.drillId,
@@ -733,6 +917,7 @@ class PackRepository @Inject constructor(
                     }
                     "passages" -> {
                         val parsed = json.decodeFromString<PassagesShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.passages.size
                         parsed.passages.map { p ->
                             PassageEntity(
                                 passageId = p.passageId,
@@ -750,6 +935,7 @@ class PackRepository @Inject constructor(
                     }
                     "glyphs_seal" -> {
                         val parsed = json.decodeFromString<SealGlyphsShard>(rawJson)
+                        insertedByKind[shard.kind] = (insertedByKind[shard.kind] ?: 0) + parsed.glyphs.size
                         parsed.glyphs.entries.map { (key, g) ->
                             SealGlyphEntity(
                                 glyphKey = key,
@@ -776,6 +962,17 @@ class PackRepository @Inject constructor(
                     )
                 }
             )
+            // Verify non-zero row counts before committing transaction for expected reloaded kinds
+            for (kind in changedKinds) {
+                val expectedTotal = expectedCountForKind(manifest.counts, kind)
+                val insertedCount = insertedByKind[kind] ?: 0
+                if (expectedTotal > 0 || insertedCount > 0) {
+                    val actualRows = countRowsForKind(packId, kind)
+                    if (actualRows == 0) {
+                        error("数据包写入校验失败：$packId/$kind 行数为 0")
+                    }
+                }
+            }
             contentDao.upsertInstalledPack(
                 InstalledPackEntity(
                     packId = packId,
@@ -785,6 +982,9 @@ class PackRepository @Inject constructor(
                     installedAtIso = Instant.now().toString()
                 )
             )
+        }
+        if ("entries" in removedKindsToClear || "entries" in reloadedKindsToClear) {
+            rebuildLexiconIndexFromDatabase()
         }
         WidgetRefreshHelper.refreshAsync(context)
     }
