@@ -67,6 +67,7 @@ class ReliabilityV138Test {
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
         db = Room.inMemoryDatabaseBuilder(context, SinoDrillDatabase::class.java)
+            .addCallback(SinoDrillDatabase.FTS_CALLBACK)
             .allowMainThreadQueries()
             .build()
         prefs = UserPreferencesRepository(context)
