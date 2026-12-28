@@ -663,6 +663,7 @@ class PackRepository @Inject constructor(
             if ("glyphs_seal" in changedKinds) contentDao.deleteSealGlyphsByPack(packId)
 
             val insertedByKind = mutableMapOf<String, Int>()
+            for ((shard, shardFile) in payloads) {
                 val rawJson = shardFile.readText(Charsets.UTF_8)
                 when (shard.kind) {
                     "wordbooks" -> {
