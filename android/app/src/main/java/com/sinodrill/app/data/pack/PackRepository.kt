@@ -282,7 +282,6 @@ class PackRepository @Inject constructor(
         val cp = item.countsPreview
         val packId = item.packId
         if (cp != null) {
-            if (cp.wordbooks > 0 && contentDao.countWordbooksByPack(packId) == 0) return true
             if (cp.entries > 0 && contentDao.countEntriesByPack(packId) == 0) return true
             if (cp.sentences > 0 && contentDao.countSentencesByPack(packId) == 0) return true
             if (cp.grammarDrills > 0 && contentDao.countGrammarDrillsByPack(packId) == 0) return true
@@ -291,7 +290,6 @@ class PackRepository @Inject constructor(
             if (cp.translationDrills > 0 && contentDao.countTranslationDrillsByPack(packId) == 0) return true
             if (cp.cultureDrills > 0 && contentDao.countCultureDrillsByPack(packId) == 0) return true
             if (cp.passages > 0 && contentDao.countPassagesByPack(packId) == 0) return true
-            if (cp.sealGlyphs > 0 && contentDao.countSealGlyphsByPack(packId) == 0) return true
         }
         val installedShards = contentDao.getInstalledShards(packId)
         for (kind in installedShards.map { it.kind }.distinct()) {
