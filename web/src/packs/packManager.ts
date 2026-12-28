@@ -266,7 +266,15 @@ export async function computeSha256Hex(buffer: ArrayBuffer): Promise<string> {
   if (typeof crypto === 'undefined' || !crypto.subtle?.digest) {
     throw new Error('当前浏览器环境不支持安全校验，请通过 HTTPS 地址访问本应用后重试。');
   }
-  const digest = await crypto.subtle.digest('SHA-256', buffer);
+  const bytes = new Uint8Array(buffer);
+  const nodeBuffer = (
+    globalThis as { Buffer?: { from(data: Uint8Array): Uint8Array } }
+  ).Buffer;
+  const input =
+    nodeBuffer && typeof nodeBuffer.from === 'function'
+      ? nodeBuffer.from(bytes)
+      : bytes;
+  const digest = await crypto.subtle.digest('SHA-256', input as BufferSource);
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
