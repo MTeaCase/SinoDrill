@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "latest_version_code": 10307,
-  "latest_version_name": "1.3.7",
+  "latest_version_code": 10308,
+  "latest_version_name": "1.3.8",
   "min_supported_code": 10000,
-  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.7/sinodrill-v1.3.7.apk",
+  "apk_url": "https://gitee.com/MTeaCase/SinoDrill/releases/download/v1.3.8/sinodrill-v1.3.8.apk",
   "fallback_urls": [
-    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.3.7.apk"
+    "https://sinodrill-cdn.mteacase.dpdns.org/releases/android/sinodrill-v1.3.8.apk"
   ],
   "release_page_url": "https://gitee.com/MTeaCase/SinoDrill/releases",
-  "apk_sha256": "dc42ef7e986e57034b6c1e6c5545030cffd6d137366357f1bc33325e3eae12ae",
-  "apk_size_bytes": 4323713,
-  "released_at": "2026-12-27T02:56:33Z",
+  "apk_sha256": "adc35f81a41645e0c2922d925d2f6f803b495866874bd1fcabbfcb47e62a56b9",
+  "apk_size_bytes": 4340093,
+  "released_at": "2026-12-29T13:44:06Z",
   "changelog": [
-    "全面升级动效与微交互体验：新增统一动效组件、流畅页面转场、触觉反馈及按压反馈，优化主题切换、学习卡片与刷题切换过渡",
-    "界面细节全面打磨（含 v1.3.6）：优化练习主页、刷题页、翻译与文化常识卡片、统计页、课文精读、词书书架、小篆/注音排版与桌面小组件视觉一致性",
-    "延续正式包签名与包名锁定，支持从旧版本无损覆盖升级"
+    "云同步并发安全升级：接入 If-Match / If-None-Match 原子条件写乐观锁，多端同时同步冲突时自动拉取合并并重试，杜绝静默覆盖进度",
+    "词库包自愈与升级保护：按内容类型核对实际行数并自动重载缺失分片，升级移除旧分片时自动清理残留；新增 min_app_version 最低版本校验",
+    "备份体验优化：设置页新增本地备份体积估算提示，延续正式包签名与包名锁定，支持从旧版本无损覆盖升级"
   ]
 }
